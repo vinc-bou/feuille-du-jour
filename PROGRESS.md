@@ -106,6 +106,7 @@
 
 ## Historique en « fromages » (2026-11-07, V1.15)
 - Période « Aujourd’hui » ajoutée. Barres remplacées par 4 donuts SVG (pieHtml) : sport, fiabilité, type, cote mini
+  (tranches 1,03-1,10 / 1,11-1,20 / 1,21-1,49 / 1,50-1,95 / 1,96+)
   (part = nb de paris, légende = réussite) ; clic part/légende → state.hv.pie → détail des paris (pieDetail).
   Palette catégorielle validée (dataviz) sur fond #0f1113, 6 couleurs + « Autres » gris.
 

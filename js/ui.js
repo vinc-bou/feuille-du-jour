@@ -603,7 +603,7 @@
     }
     if (bets.length) {
       const fiab = v => { const p = v.bet.p; return p >= 0.95 ? '95 % et plus' : p >= 0.9 ? '90 - 94 %' : p >= 0.8 ? '80 - 89 %' : p >= 0.7 ? '70 - 79 %' : 'moins de 70 %'; };
-      const cote = v => { const o = 1 / v.bet.p; return o < 1.1 ? '1,03 - 1,09' : o < 1.2 ? '1,10 - 1,19' : o < 1.3 ? '1,20 - 1,29' : '1,30 et plus'; };
+      const cote = v => { const o = Math.round(100 / v.bet.p) / 100; return o <= 1.1 ? '1,03 - 1,10' : o <= 1.2 ? '1,11 - 1,20' : o <= 1.49 ? '1,21 - 1,49' : o <= 1.95 ? '1,50 - 1,95' : '1,96 et plus'; };
       const byKey = (a, b) => a[0].localeCompare(b[0]);
       const pies = [
         ['sport', 'Sport', pieGroups(bets, v => SP[v.bet.sport] || v.bet.sport)],
