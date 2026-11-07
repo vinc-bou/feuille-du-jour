@@ -79,38 +79,14 @@
   marché pour les matchs ESPN. Test 06/11 : 108 matchs analysés (44 avant), 6 sports.
 - PC sans clé : pas de données marché en local ; l'app du PC affiche la version en ligne si plus complète.
 
-## Tri et filtre de cotes (2026-11-06, V1.7)
-- Sélection : tri au choix (fiabilité, heure, cote ↑/↓, sport, compétition, confiance, type) par liste ou clic
-  sur les titres de colonnes ; fourchette de cotes (dès / jusqu'à) = nouveau top 100 dans la fourchette, pris
-  parmi tous les paris (30 par match gardés dans l'analyse enregistrée). Combinés : tri + fourchette.
-- Attention aux apostrophes dans les chaînes JS (utiliser ’) ; vérifier avec `node -e "new Function(...)"`.
-
-## Explications, recherche, grosses cotes (2026-11-06, V1.8)
-- Tri : clic sur une colonne = tri, 2e clic = ordre inverse (flèche ▼/▲) ; la liste propose les deux sens.
-- js/pourquoi.js (App.why) : paragraphe « Pourquoi ce pari » (buts attendus, chances 1N2, forme, classement,
-  bookmakers, contexte, cote mini) affiché dans le détail ; enregistré dans l'historique avec les facteurs et l'heure.
-- Historique : clic sur un pronostic = heure de publication + explication + analyse.
-- Barre de recherche fixe en haut : équipe, joueur, compétition, date (7/11, 7 novembre, samedi, hier).
-- Combinés grosse cote 5 / 10 / 15 (engine.hardCombos) : version sûre (paris les plus fiables) et courte
-  (cotes 1,40-2,30), 1 pari par match, 2 matchs max par championnat ; suivis dans l'historique (kind 'hard').
-
-## Filtre « jamais sur Winamax » (2026-11-06, V1.9)
-- Exclus (collecte_api.hors_winamax + marche.js horsWinamax/exclu, aussi sur les analyses déjà enregistrées) :
-  pays Russia / Belarus (ANJ depuis 2022, KHL et VTB retirés des priorités), jeunes et réserves (U15-U23, Sub-20,
-  Youth, Junior, Primavera, Reserve). Attention : pas de  dans un heredoc Python non brut (devient ).
-
-## Cotes basses, direct, heures tennis (2026-11-06, V1.10)
-- Cote mini par défaut 1,03 (Winamax propose 1,01-1,03) ; filtres « Cote dès » dès 1,01. Grosses cotes : legs ≥ 1,15.
-- Bloc « En direct » (Sélection) : pronostics dont le match a commencé (< 6 h), score + minute ESPN chaque minute
-  (engine.live), Gagné/Perdu à la fin ; une nouvelle analyse garde les matchs commencés (r.started).
-  Marché (API-Football) : score non suivi en direct. Matchs suspendus/reportés jamais réglés (engine.paused).
-- Tennis : heure « ≈ » (ESPN donne l'heure estimée ; le match suit le précédent sur le court).
-
-## Onglet En direct + paris joués (2026-11-06, V1.11)
-- Onglet « En direct » (le bloc quitte la Sélection, lien rappel) ; option « seulement mes paris joués ».
-- Case « Joué » (Sélection, Combinés, grosses cotes) : engine.togglePlayed → entrée d'historique played:true
-  (créée avec extra:true si hors top 100 ; extra exclu des stats de la sélection, jamais supprimée par saveHistory).
-  Filtre « Mes paris joués » ; Historique : bloc « Mes paris joués » (taux réel, combinés). Stocké par appareil.
+## Sélection, recherche, direct (2026-11-06, V1.7-V1.11)
+- Tri par colonne (2e clic = inverse), fourchette de cotes (nouveau top 100). Apostrophes JS : utiliser ’ ;
+  vérifier avec `node -e "new Function(...)"`. Heredoc Python : écrire les regex en chaîne brute.
+- js/pourquoi.js (App.why) : « Pourquoi ce pari », enregistré dans l'historique avec facteurs et heure.
+- Recherche fixe en haut (équipe, joueur, compétition, date). Grosses cotes 5/10/15 (hardCombos, kind 'hard').
+- Exclus (hors_winamax / marche.exclu) : Russie, Biélorussie, jeunes U15-U23, réserves, Primavera.
+- Cote mini 1,03. Onglet « En direct » (ESPN chaque minute, engine.live ; suspendus jamais réglés, engine.paused).
+  Tennis : heure « ≈ ». Case « Joué » → engine.togglePlayed (extra:true si hors top 100, exclu des stats).
 
 ## Bilans, calendrier, portefeuille + retards GitHub (2026-11-07, V1.12)
 - 7/11 : crons GitHub retardés de 3 h → analyse sautée (contrôle « minuit »). analyse.yml : crons de secours
@@ -127,6 +103,11 @@
   ev = p × cote ; gardé si p ≥ 0,40, conf ≥ 0,6, ev ≤ 1,25. Filtre Sélection « Paris qui rapportent » (ev ≥ 1,02,
   tri par ev). appPicks « bonnes cotes » = même calcul (ev ≥ 1,03, cote 1,4-3,5). serialize garde aussi ces paris.
 - Constat 6/11 : 2 € × 100 paris (cotes 1,15-1,29) → 82 G / 12 P ; +9,9 € à la cote mini, −7,9 € à la cote Winamax.
+
+## Historique en « fromages » (2026-11-07, V1.15)
+- Période « Aujourd’hui » ajoutée. Barres remplacées par 4 donuts SVG (pieHtml) : sport, fiabilité, type, cote mini
+  (part = nb de paris, légende = réussite) ; clic part/légende → state.hv.pie → détail des paris (pieDetail).
+  Palette catégorielle validée (dataviz) sur fond #0f1113, 6 couleurs + « Autres » gris.
 
 ## Sources étudiées et écartées (2026-11-06)
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.

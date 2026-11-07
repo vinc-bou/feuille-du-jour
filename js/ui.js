@@ -383,10 +383,11 @@
   const expOf = l => l.length ? l.reduce((a, v) => a + v.bet.p, 0) / l.length : 0;
   const groupBy = (l, f) => { const g = {}; l.forEach(v => { const k = f(v); (g[k] = g[k] || []).push(v); }); return g; };
   const euro = v => `${v < 0 ? '−' : ''}${t.num(Math.abs(v), 2)} €`;
-  const PERIODS = [['yday', 'Hier'], ['week', 'Cette semaine'], ['month', 'Ce mois'], ['year', 'Cette année'], ['all', 'Depuis le début'], ['cal', 'Calendrier'], ['wallet', 'Portefeuille de l’app']];
+  const PERIODS = [['today', 'Aujourd’hui'], ['yday', 'Hier'], ['week', 'Cette semaine'], ['month', 'Ce mois'], ['year', 'Cette année'], ['all', 'Depuis le début'], ['cal', 'Calendrier'], ['wallet', 'Portefeuille de l’app']];
 
   function periodRange(per) {
     const today = d.window(0).key, t0 = keyDate(today);
+    if (per === 'today') return [today, today, 'aujourd’hui'];
     if (per === 'yday') { const y = d.window(-1).key; return [y, y, 'hier']; }
     if (per === 'day') return [state.hv.day, state.hv.day, `le ${longDate(keyDate(state.hv.day))}`];
     if (per === 'week') { const s = new Date(t0); s.setDate(s.getDate() - ((s.getDay() + 6) % 7)); return [d.ymd(s), today, 'cette semaine']; }
@@ -416,19 +417,6 @@
     return out.join(' ');
   }
 
-  // Barres horizontales : réussite réelle (barre) et annoncée (trait)
-  function barsSvg(rows) {
-    if (!rows.length) return '';
-    const W = 640, rh = 30, lw = 150, bw = W - lw - 120, H = rows.length * rh + 6;
-    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Réussite réelle et annoncée">
-      ${rows.map(([lab, real, exp, n, w], i) => { const y = i * rh + 4; return `
-        <text x="0" y="${y + 17}" class="ct">${esc(lab)}</text>
-        <rect x="${lw}" y="${y + 5}" width="${bw}" height="16" class="cbg"/>
-        <rect x="${lw}" y="${y + 5}" width="${Math.max(1, bw * real)}" height="16" class="${real >= exp - 0.03 ? 'cok' : 'cko'}"/>
-        <line x1="${lw + bw * exp}" x2="${lw + bw * exp}" y1="${y + 1}" y2="${y + 25}" class="cexp"/>
-        <text x="${lw + bw + 10}" y="${y + 17}" class="cv">${t.pct(real)} · ${w}/${n}</text>`; }).join('')}
-    </svg>`;
-  }
   // Colonnes : réussite jour par jour
   function daysSvg(days) {
     if (days.length < 2) return '';
@@ -449,6 +437,42 @@
     const seg = (k, lab) => c[k] ? `<div class="s-${k}" style="flex:${c[k]}" title="${lab} : ${c[k]}">${c[k] / n >= 0.08 ? c[k] : ''}</div>` : '';
     return `<div class="stack">${seg('won', 'Gagnés')}${seg('lost', 'Perdus')}${seg('void', 'Annulés')}${seg('pend', 'En attente')}</div>
       <div class="stackleg"><span class="s-won"></span>Gagnés ${c.won} <span class="s-lost"></span>Perdus ${c.lost} ${c.void ? `<span class="s-void"></span>Annulés ${c.void} ` : ''}${c.pend ? `<span class="s-pend"></span>En attente ${c.pend}` : ''}</div>`;
+  }
+
+  // « Fromages » : une part par catégorie (taille = nombre de paris), cliquable pour ouvrir le détail
+  const PIE_C = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#9085e9'], PIE_OTHER = '#5f646a';
+  function pieGroups(list, f, order) {
+    let g = Object.entries(groupBy(list, f)).sort(order || ((a, b) => b[1].length - a[1].length));
+    if (g.length > PIE_C.length) g = [...g.slice(0, PIE_C.length - 1), ['Autres', g.slice(PIE_C.length - 1).flatMap(x => x[1])]];
+    return g.map(([k, l], i) => ({ k, l, c: k === 'Autres' ? PIE_OTHER : PIE_C[i] }));
+  }
+  function pieHtml(id, title, groups) {
+    const n = groups.reduce((a, x) => a + x.l.length, 0); if (!n) return '';
+    const R = 70, r = 42, C = 80;
+    const pt = (a, rad) => `${(C + rad * Math.sin(a)).toFixed(2)} ${(C - rad * Math.cos(a)).toFixed(2)}`;
+    let a0 = 0;
+    const parts = groups.map(x => {
+      const sel = state.hv.pie === `${id}|${x.k}`, a1 = a0 + 2 * Math.PI * x.l.length / n;
+      const big = a1 - a0 > Math.PI ? 1 : 0, dn = x.l.filter(isDone);
+      const tip = `${x.k} : ${x.l.length} paris${dn.length ? `, ${wonN(dn)}/${dn.length} gagnés` : ''}`;
+      const path = groups.length === 1
+        ? `<circle cx="${C}" cy="${C}" r="${(R + r) / 2}" fill="none" stroke="${x.c}" stroke-width="${R - r}" data-pie="${esc(id)}|${esc(x.k)}"><title>${esc(tip)}</title></circle>`
+        : `<path d="M${pt(a0, R)} A${R} ${R} 0 ${big} 1 ${pt(a1, R)} L${pt(a1, r)} A${r} ${r} 0 ${big} 0 ${pt(a0, r)}Z" fill="${x.c}" class="${sel ? 'psel' : ''}" data-pie="${esc(id)}|${esc(x.k)}"><title>${esc(tip)}</title></path>`;
+      a0 = a1; return path;
+    }).join('');
+    const leg = groups.map(x => {
+      const dn = x.l.filter(isDone), rt = rateOf(dn), ok = rt >= expOf(dn) - 0.03, sel = state.hv.pie === `${id}|${x.k}`;
+      return `<button class="pleg${sel ? ' on' : ''}" data-pie="${esc(id)}|${esc(x.k)}"><i style="background:${x.c}"></i><span>${esc(x.k)}</span><b>${x.l.length}</b><em class="${dn.length ? (ok ? 'res-won' : 'res-lost') : ''}">${dn.length ? `${t.pct(rt)}` : 'attente'}</em></button>`;
+    }).join('');
+    return `<div class="pie"><h4>${esc(title)}</h4><div class="pbody"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(title)}">${parts}<text x="${C}" y="${C + 2}" text-anchor="middle" class="pn">${n}</text><text x="${C}" y="${C + 18}" text-anchor="middle" class="pl">paris</text></svg><div class="plegs">${leg}</div></div></div>`;
+  }
+  function pieDetail(id, groups, title) {
+    const sel = state.hv.pie && state.hv.pie.startsWith(id + '|') ? state.hv.pie.slice(id.length + 1) : null;
+    const x = sel && groups.find(g => g.k === sel); if (!x) return '';
+    const dn = x.l.filter(isDone), ord = { lost: 0, null: 1, void: 2, won: 3 };
+    const list = [...x.l].sort((a, b) => ord[a.result] - ord[b.result] || a.bet.ts - b.bet.ts);
+    return `<div class="sect pdet"><h3><i style="background:${x.c}"></i>${esc(title)} : ${esc(x.k)} <span style="color:var(--muted);font-size:14px">${dn.length ? `${wonN(dn)}/${dn.length} gagnés · réussite ${t.pct(rateOf(dn))} pour ${t.pct(expOf(dn))} annoncés` : 'en attente'}</span><button class="btn2" data-pie="${esc(state.hv.pie)}" style="float:right">Fermer</button></h3>
+      <table class="mini">${list.slice(0, 80).map(histRow).join('')}</table>${list.length > 80 ? `<p class="warn">Les 80 premiers sur ${list.length}.</p>` : ''}</div>`;
   }
 
   function calendarHtml(bets) {
@@ -576,12 +600,22 @@
         <div class="kpi"><div class="l">Combinés</div><div class="v num">${cd.length ? `${wonN(cd)}/${cd.length}` : '-'}</div></div>
         <div class="kpi"><div class="l">Grosses cotes</div><div class="v num">${hd.length ? `${wonN(hd)}/${hd.length}` : '-'}</div></div>
       </div>`;
-      const rows = (f, order) => Object.entries(groupBy(done, f)).map(([k, l]) => [k, rateOf(l), expOf(l), l.length, wonN(l)]).sort(order || ((a, b) => b[3] - a[3]));
+    }
+    if (bets.length) {
       const fiab = v => { const p = v.bet.p; return p >= 0.95 ? '95 % et plus' : p >= 0.9 ? '90 - 94 %' : p >= 0.8 ? '80 - 89 %' : p >= 0.7 ? '70 - 79 %' : 'moins de 70 %'; };
-      html += `<div class="sect"><h3>Par sport</h3>${barsSvg(rows(v => SP[v.bet.sport] || v.bet.sport))}</div>
-        <div class="sect"><h3>Par niveau de fiabilité</h3>${barsSvg(rows(fiab, (a, b) => b[0].localeCompare(a[0])))}</div>
-      <div class="sect"><h3>Par type de pari</h3>${barsSvg(rows(v => v.bet.group).slice(0, 10))}</div>
-      <p class="warn">Barre : réussite réelle (vert si au niveau annoncé, rouge sinon). Trait blanc : fiabilité annoncée.</p>`;
+      const cote = v => { const o = 1 / v.bet.p; return o < 1.1 ? '1,03 - 1,09' : o < 1.2 ? '1,10 - 1,19' : o < 1.3 ? '1,20 - 1,29' : '1,30 et plus'; };
+      const byKey = (a, b) => a[0].localeCompare(b[0]);
+      const pies = [
+        ['sport', 'Sport', pieGroups(bets, v => SP[v.bet.sport] || v.bet.sport)],
+        ['fiab', 'Fiabilité', pieGroups(bets, fiab, (a, b) => b[0].localeCompare(a[0]))],
+        ['type', 'Type de pari', pieGroups(bets, v => v.bet.group)],
+        ['cote', 'Cote mini', pieGroups(bets, cote, byKey)],
+      ];
+      html += `<div class="pies">${pies.map(([id, ti, g]) => pieHtml(id, ti, g)).join('')}</div>
+        <p class="warn">Chaque part = nombre de paris. Le pourcentage à droite = réussite réelle (vert si au niveau annoncé, rouge sinon). Cliquez sur une part ou une ligne pour voir ses paris.</p>
+        ${pies.map(([id, ti, g]) => pieDetail(id, g, ti)).join('')}`;
+    }
+    if (done.length) {
       const byDay = Object.entries(groupBy(done, v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
       if (byDay.length > 1) html += `<div class="sect"><h3>Jour par jour</h3>${daysSvg(byDay.map(([k, l]) => [k, rateOf(l), l.length]))}</div>`;
     }
@@ -815,7 +849,9 @@
     if (row) { state.open = state.open === row.dataset.id ? null : row.dataset.id; render(); return; }
     if (e.target.id === 'liveMine') { state.liveMine = e.target.checked; render(); return; }
     const hp = e.target.closest('[data-hper]');
-    if (hp) { state.hv.per = hp.dataset.hper; state.hopen = null; render(); return; }
+    if (hp) { state.hv.per = hp.dataset.hper; state.hopen = null; state.hv.pie = null; render(); return; }
+    const pk = e.target.closest('[data-pie]');
+    if (pk) { state.hv.pie = state.hv.pie === pk.dataset.pie ? null : pk.dataset.pie; Promise.resolve(render()).then(() => setTimeout(() => { const el = state.hv.pie && document.querySelector('.pdet'); if (el) el.scrollIntoView({ block: 'start' }); }, 80)); return; }
     const hd = e.target.closest('[data-hday]');
     if (hd) { state.hv.per = 'day'; state.hv.day = hd.dataset.hday; state.hv.cal = hd.dataset.hday.slice(0, 6); state.hopen = null; render(); window.scrollTo(0, 0); return; }
     const cl = e.target.closest('[data-cal]');
