@@ -8,7 +8,7 @@ on:
       mode:
         description: 'test = vérifier les clés et les quotas'
         type: choice
-        options: [test]
+        options: [test, echantillon]
         default: test
 
 permissions:
@@ -27,4 +27,4 @@ jobs:
         env:
           PULSESCORE_KEY: ${{ secrets.PULSESCORE_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python cotes_api.py --test
+        run: python cotes_api.py --${{ inputs.mode }}

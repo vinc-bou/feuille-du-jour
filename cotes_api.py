@@ -118,7 +118,37 @@ def test_odds_api(key):
         break
 
 
+def echantillon(key):
+    """Affiche un exemple de chaque type de pari (structure des sélections), pour écrire la correspondance."""
+    H = {'X-Secret': key}
+    B = 'https://api.pulsescore.net/api'
+    for sport in ('soccer', 'basketball', 'tennis', 'ice-hockey', 'rugby-union', 'rugby-league'):
+        st, h, body, _ = call(f'{B}/winamax/{sport}/events?limit=30&page=1', H)
+        print(f'
+##### {sport} HTTP {st}')
+        time.sleep(1.2)
+        if st != 200:
+            continue
+        ev = json.loads(body).get('events') or []
+        if ev:
+            print('cles evenement :', {k: (v if not isinstance(v, (list, dict)) else type(v).__name__) for k, v in ev[0].items()})
+        seen = set()
+        for e in ev:
+            for m in e.get('markets') or []:
+                k = (m.get('canonicalMarket'), m.get('period'))
+                if k in seen or k[0] == 'OTHER':
+                    continue
+                seen.add(k)
+                sel = [{kk: vv for kk, vv in x.items() if kk not in ('selectionId', 'isActive')} for x in (m.get('selections') or [])[:4]]
+                extra = {kk: vv for kk, vv in m.items() if kk not in ('selections', 'canonicalMarket', 'period', 'isActive')}
+                print(k, extra, json.dumps(sel, ensure_ascii=False)[:420])
+        oth = [m.get('rawName') for e in ev[:3] for m in (e.get('markets') or []) if m.get('canonicalMarket') == 'OTHER']
+        print('OTHER (noms) :', sorted(set(oth))[:80])
+
+
 if __name__ == '__main__':
+    if '--echantillon' in sys.argv:
+        echantillon(os.environ.get('PULSESCORE_KEY', '').strip())
     if '--test' in sys.argv:
         test_pulsescore(os.environ.get('PULSESCORE_KEY', '').strip())
         test_odds_api(os.environ.get('ODDS_API_KEY', '').strip())
