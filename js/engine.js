@@ -457,7 +457,7 @@ App.engine = (() => {
     const others = [];
     // on garde 30 paris par match : de quoi refaire un classement par fourchette de cotes
     // + tous les paris comparables aux bookmakers (1N2, double chance, ±2,5 buts) pour le filtre « paris qui rapportent »
-    r.analyses.forEach(a => r.all.filter(b => b.a === a).filter((b, i) => i < 30 || marketP(b) !== null).forEach(b => others.push(betOut(b, idx.get(a)))));
+    r.analyses.forEach(a => r.all.filter(b => b.a === a).filter((b, i) => i < 30 || marketP(b) !== null || b.group === 'Buteur').forEach(b => others.push(betOut(b, idx.get(a)))));
     const cmb = list => list.map(c => ({ p: c.p, conf: c.conf, id: c.id, legs: c.legs.map(l => r.top.indexOf(l)) }));
     const app = (r.app || []).map(({ b, ...x }) => ({ ...x, bet: betOut(b, idx.get(b.a)) }));
     return { W: r.W, ranAt: r.ranAt, auto: !!r.auto, analyses, top, others, app, combos: { doubles: cmb(r.combos.doubles), triples: cmb(r.combos.triples),

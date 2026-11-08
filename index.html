@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=36">
+  <link rel="stylesheet" href="css/style.css?v=37">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -30,6 +30,7 @@
     <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.7h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.4M14.5 15.1l2.6 3.7M9.5 15.1l-2.6 3.7M8 10.4L3.7 9"/></symbol>
     <symbol id="i-mark" viewBox="0 0 100 100"><path d="M18 84 L50 16 L82 84" fill="none" stroke="#f2efe9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 63 L43 55 L54 61 L73 43" fill="none" stroke="#2fbf71" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="40" r="7" fill="#2fbf71"/></symbol>
   </svg>
   <div class="app">
@@ -40,6 +41,7 @@
         <button data-tab="top"><svg class="ic"><use href="#i-list"/></svg><span>Sélection</span></button>
         <button data-tab="live"><svg class="ic"><use href="#i-live"/></svg><span>En direct</span><b class="badge" data-livebadge hidden></b></button>
         <button data-tab="combos"><svg class="ic"><use href="#i-layers"/></svg><span>Combinés</span></button>
+        <button data-tab="scorers"><svg class="ic"><use href="#i-ball"/></svg><span>Buteurs</span></button>
         <button data-tab="matches"><svg class="ic"><use href="#i-cal"/></svg><span>Matchs</span></button>
         <button data-tab="history"><svg class="ic"><use href="#i-chart"/></svg><span>Historique</span></button>
         <button data-tab="wallet"><svg class="ic"><use href="#i-wallet"/></svg><span>Portefeuille</span></button>
@@ -83,23 +85,24 @@
     <button data-more><svg class="ic"><use href="#i-more"/></svg><span>Plus</span></button>
   </nav>
   <div class="moresheet" id="moresheet" hidden>
+    <button data-tab="scorers"><svg class="ic"><use href="#i-ball"/></svg><span>Buteurs</span></button>
     <button data-tab="matches"><svg class="ic"><use href="#i-cal"/></svg><span>Matchs</span></button>
     <button data-tab="history"><svg class="ic"><use href="#i-chart"/></svg><span>Historique</span></button>
     <button data-tab="wallet"><svg class="ic"><use href="#i-wallet"/></svg><span>Portefeuille de l’app</span></button>
     <button data-tab="settings"><svg class="ic"><use href="#i-gear"/></svg><span>Réglages</span></button>
   </div>
-  <script src="js/config.js?v=36"></script>
-  <script src="js/core.js?v=36"></script>
-  <script src="js/winamax.js?v=36"></script>
-  <script src="js/data.js?v=36"></script>
-  <script src="js/soccer.js?v=36"></script>
-  <script src="js/tennis.js?v=36"></script>
-  <script src="js/basket.js?v=36"></script>
-  <script src="js/extras.js?v=36"></script>
-  <script src="js/marche.js?v=36"></script>
-  <script src="js/pourquoi.js?v=36"></script>
-  <script src="js/engine.js?v=36"></script>
-  <script src="js/ui.js?v=36"></script>
+  <script src="js/config.js?v=37"></script>
+  <script src="js/core.js?v=37"></script>
+  <script src="js/winamax.js?v=37"></script>
+  <script src="js/data.js?v=37"></script>
+  <script src="js/soccer.js?v=37"></script>
+  <script src="js/tennis.js?v=37"></script>
+  <script src="js/basket.js?v=37"></script>
+  <script src="js/extras.js?v=37"></script>
+  <script src="js/marche.js?v=37"></script>
+  <script src="js/pourquoi.js?v=37"></script>
+  <script src="js/engine.js?v=37"></script>
+  <script src="js/ui.js?v=37"></script>
   <script>
     // Horloge de l'en-tête façon afficheur LED 7 segments (heure de l'appareil)
     (function () {

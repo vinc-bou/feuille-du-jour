@@ -912,12 +912,39 @@
     document.querySelectorAll('[data-livebadge]').forEach(el => { el.hidden = !n; el.textContent = n; });
   }
 
+  /* ---------- Buteurs du jour ---------- */
+  function scorerTeam(b) {
+    const x = b.a && b.a.match, sc = (b.a && b.a.scorers || []).find(s => s.name === b.settle.pn);
+    if (!x || !x.h) return { side: 0, team: '', opp: '' };
+    const side = sc && sc.team === x.a.short ? 1 : 0;
+    return { side, team: side ? x.a.short : x.h.short, opp: side ? x.h.short : x.a.short, sc };
+  }
+  function renderScorers() {
+    const r = state.result, now = Date.now(), seen = new Set();
+    const list = [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.settle && b.settle.k === 'scorer' && !seen.has(b.id) && seen.add(b.id))
+      .sort((a, b) => (a.ts <= now) - (b.ts <= now) || b.p - a.p);
+    const intro = `<div class="sh" style="margin-bottom:6px"><h2>Buteurs du jour</h2><span class="sub">${list.length} joueur${list.length > 1 ? 's' : ''} analysé${list.length > 1 ? 's' : ''}</span></div>
+      <p class="why"><b>À savoir</b>Un buteur marque rarement plus d’une fois sur deux, même le meilleur attaquant : ces paris ont des cotes plus hautes (souvent 1,8 à 3) mais sont bien plus risqués que la sélection. À jouer petit, et seulement si Winamax propose au moins la cote mini. Si le joueur ne joue pas, Winamax rembourse en général le pari ; s’il entre en cours de match, le pari compte.</p>`;
+    if (!list.length) return intro + `<div class="empty">Aucun pari buteur pour cette journée.${r.ranAt < Date.parse('2026-11-09') ? ' Les buteurs seront gardés à partir de la prochaine analyse (cette nuit).' : ''}</div>`;
+    return intro + `<section class="bets">${list.slice(0, 60).map((b, i) => {
+      const { side, team, opp } = scorerTeam(b), x = b.a.match, on = state.played.has(b.id), started = b.ts <= now;
+      const st = (state.lineups || {})[b.id];
+      return `<article class="card bc ${started ? 'past' : ''}" data-sopen="${esc(b.id)}">
+        <div class="r1"><span class="rank">${i + 1}</span><span class="c">${esc(b.comp)}</span><span class="tm num">${started ? 'commencé' : d.hm(b.ts)}</span></div>
+        <div class="mt2">${crestOf(x, side)}<span class="nm">${esc(team)}</span><span class="x">contre</span><span class="nm" style="color:var(--muted)">${esc(opp)}</span></div>
+        <div class="r3"><div class="pk">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">marque pendant le match</div></div>${miniRing(b.p)}</div>
+        ${(b.notes || []).length || st ? `<div class="r1">${st ? `<span class="spb" style="color:${st === 'Titulaire' ? 'var(--win)' : 'var(--live)'}">${esc(st)}</span>` : ''}${(b.notes || []).map(n => `<span class="spb">${esc(n)}</span>`).join('')}</div>` : ''}
+        <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${started ? '' : `<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`}</div>
+      </article>${state.open === b.id ? `<div class="card detail" style="grid-column:1/-1;padding:16px">${detailHtml(b.a, b.id)}</div>` : ''}`;
+    }).join('')}</section>`;
+  }
+
   /* ---------- Rendu ---------- */
   let renderTok = 0;
   async function render() {
     const searching = !!state.q.trim();
     document.querySelectorAll('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]').forEach(b => b.classList.toggle('on', !searching && b.dataset.tab === state.tab));
-    const more = $('#tabbar [data-more]'); if (more) more.classList.toggle('on', !searching && ['matches', 'history', 'wallet', 'settings'].includes(state.tab));
+    const more = $('#tabbar [data-more]'); if (more) more.classList.toggle('on', !searching && ['scorers', 'matches', 'history', 'wallet', 'settings'].includes(state.tab));
     liveBadge();
     // une seule mise à jour gagne si plusieurs rendus se chevauchent (frappe rapide dans la recherche)
     const tok = ++renderTok;
@@ -939,6 +966,7 @@
     else if (state.tab === 'live') view.innerHTML = renderLive(state.result);
     else if (state.tab === 'combos') view.innerHTML = renderCombos();
     else if (state.tab === 'matches') view.innerHTML = renderMatches();
+    else if (state.tab === 'scorers') view.innerHTML = renderScorers();
   }
 
   /* ---------- Événements ---------- */
@@ -1030,6 +1058,8 @@
     if (cl) { state.hv.cal = cl.dataset.cal; render(); return; }
     const gt = e.target.closest('[data-gotab]');
     if (gt) { e.preventDefault(); goTab(gt.dataset.gotab); return; }
+    const so = e.target.closest('[data-sopen]');
+    if (so) { state.open = state.open === so.dataset.sopen ? null : so.dataset.sopen; render(); return; }
     if (e.target.closest('[data-ftoggle]')) { state.fopen = !state.fopen; render(); return; }
     const gh = e.target.closest('[data-gohist]');
     if (gh) { state.hv.per = gh.dataset.gohist; state.hv.pie = null; goTab('history'); return; }

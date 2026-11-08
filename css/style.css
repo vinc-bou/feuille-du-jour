@@ -527,3 +527,4 @@ main { padding: 24px 32px 60px; max-width: 1560px; width: 100%; }
 .alchip { display: inline-block; align-self: flex-start; background: rgba(255,90,79,.14); color: #ff8a80; border: 1px solid rgba(255,90,79,.4); border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 600; margin: 6px 0 0; }
 .notes span.altag { background: var(--live); color: #fff; border-radius: 4px; padding: 0 6px; font-weight: 600; }
 .altag2 { background: var(--live); color: #fff; border-radius: 4px; padding: 0 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.bc.past { opacity: .55; }
