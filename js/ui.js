@@ -87,7 +87,7 @@
 
   /* ---------- Alertes compositions ---------- */
   // même match : même numéro, ou mêmes équipes à la même heure (l'analyse du PC et celle en ligne peuvent différer)
-  const sameMatch = (al, b) => String(al.match_id) === String(b.ref.id)
+  const sameMatch = (al, b) => String(al.match_id) === String((b.ref || {}).id)
     || (Math.abs(al.kickoff * 1000 - b.ts) < 3 * 3600000 && String(al.match || '').split(' - ').every(p => p.trim() && t.norm(b.matchName).includes(t.norm(p.trim()))));
   const alertsFor = (r) => state.alerts.filter(al => [...r.top, ...r.all].some(b => sameMatch(al, b)));
   function renderAlerts(r) {
@@ -393,7 +393,7 @@
   }
   function histRow(v) {
     const b = v.bet;
-    return `<tr class="hrow ${v.played ? 'is-played' : ''}" data-h="${esc(v._k)}"><td class="n" style="width:30px;color:var(--muted)">${v.extra ? '' : b.rank}</td><td>${v.played ? '<span class="mine">Joué</span> ' : ''}${esc(b.label)}</td><td style="color:var(--muted)">${esc(b.matchName)}</td><td class="n" style="color:var(--muted)">${d.hm(b.ts)}</td><td class="n">${t.pct(b.p)}</td><td class="n res-${v.result || 'pending'}" style="width:80px">${RESTXT(v)}</td></tr>`
+    return `<tr class="hrow ${v.played ? 'is-played' : ''}" data-h="${esc(v._k)}"><td class="n" style="width:30px;color:var(--muted)">${v.extra ? '' : b.rank}</td><td>${v.played ? '<span class="mine">Joué</span> ' : ''}${esc(b.label)}${v.result === null && matchAlert(b) ? ` <span class="altag2">${betAlert(b) ? 'Alerte compo' : 'Compo modifiée'}</span>` : ''}</td><td style="color:var(--muted)">${esc(b.matchName)}</td><td class="n" style="color:var(--muted)">${d.hm(b.ts)}</td><td class="n">${t.pct(b.p)}</td><td class="n res-${v.result || 'pending'}" style="width:80px">${RESTXT(v)}</td></tr>`
       + (state.hopen === v._k ? `<tr class="hdetail"><td colspan="6">${histDetail(v)}</td></tr>` : '');
   }
   /* ---------- Historique : bilan par période, calendrier, portefeuille simulé ---------- */
@@ -701,11 +701,15 @@
       if (list.length) {
         found += list.length;
         html += `<h3>Matchs · ${esc(d.dayLabel(r.W.start))}</h3>`;
+        const pseudo = a => ({ ref: { id: a.match.id }, ts: a.match.ts, matchName: a.match.h ? `${a.match.h.short} - ${a.match.a.short}` : (a.match.players || []).map(p => p.name).join(' - ') });
+        const als = state.alerts.filter(al => list.some(a => sameMatch(al, pseudo(a))));
+        if (als.length) html += als.map(al => `<section class="card alcard" style="margin:8px 0"><div class="cardh"><span class="aldot">!</span>Alerte compo<span class="r">${d.hm(al.kickoff * 1000)} · ${esc(al.match)}</span></div><p>${esc(al.text)}</p>${(al.bets || []).length ? `<div class="alb">Paris visés par l’alerte : ${al.bets.map(esc).join(' · ')}</div>` : ''}<div class="alw">À vérifier avant de jouer : la fiabilité a été calculée avec l’équipe habituelle.</div></section>`).join('');
         list.forEach(a => {
           const bets = r.top.filter(b => b.a === a);
           const id = 's' + a.match.id;
+          const hasAl = state.alerts.some(al => sameMatch(al, pseudo(a)));
           html += `<div class="hit" data-s="${esc(id)}"><div class="num m">${d.hm(a.match.ts)}</div><div>${teamsHtml(a)} <span class="m">· ${esc(SP[a.sport])} · ${esc(a.comp)}</span></div>
-            <div class="m">${bets.length ? `${bets.length} pari${bets.length > 1 ? 's' : ''} dans la sélection` : 'hors sélection'}</div></div>`;
+            <div class="m">${hasAl ? '<span class="altag2">Alerte compo</span> ' : ''}${bets.length ? `${bets.length} pari${bets.length > 1 ? 's' : ''} dans la sélection` : 'hors sélection'}</div></div>`;
           if (state.open === id) {
             const best = bets[0] || r.all.find(b => b.a === a);
             html += `<div class="detail" style="padding:12px 4px">${bets.length ? `<table class="mini" style="margin-bottom:10px">${bets.map(b => `<tr><td class="n" style="width:30px;color:var(--muted)">${b.rank}</td><td>${esc(b.label)}</td><td class="n">${t.pct(b.p)}</td><td class="n">${t.odd(b.p)}</td></tr>`).join('')}</table>` : ''}${detailHtml(a, best ? best.id : null)}</div>`;
