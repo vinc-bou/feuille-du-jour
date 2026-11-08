@@ -37,7 +37,6 @@
 - Alertes téléphone : application ntfy, sujet dans le secret NTFY_TOPIC (copie locale non publiée :
   abonnement-ntfy.txt). Premier essai sur GitHub : 100 paris, 44 matchs en 58 s, ESPN accepte GitHub.
 - Fichiers de l'app versionnés (?v=5 dans index.html) : augmenter à chaque mise à jour.
-
 ## Tous les matchs des bookmakers : API-Football gratuit (2026-11-06, V1.6)
 - Clé dans le secret GitHub APIFOOTBALL_KEY (jamais en clair). Formule Free : 100 req/jour/sport, 10/min,
   dates hier-aujourd'hui-demain seulement, saison en cours bloquée pour classements/historique,
@@ -50,7 +49,6 @@
 - js/marche.js : analyses « marché » pour les matchs non analysés en détail ; Pinnacle sert aussi d'avis du
   marché pour les matchs ESPN. Test 06/11 : 108 matchs analysés (44 avant), 6 sports.
 - PC sans clé : pas de données marché en local ; l'app du PC affiche la version en ligne si plus complète.
-
 ## Sélection, recherche, direct (2026-11-06, V1.7-V1.11)
 - Tri par colonne (2e clic = inverse), fourchette de cotes (nouveau top 100). Apostrophes JS : utiliser ’ ;
   vérifier avec `node -e "new Function(...)"`. Heredoc Python : écrire les regex en chaîne brute.
