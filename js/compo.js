@@ -124,7 +124,10 @@ App.compo = (() => {
         const res = await fetch(url, { cache: 'no-store' });
         if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
           const j = await res.json();
-          if (Array.isArray(j)) j.forEach(c => { if (!all[c.match_id] || all[c.match_id].src === 'actu' || all[c.match_id].at < c.at) all[c.match_id] = c; });
+          if (Array.isArray(j)) j.forEach(c => {
+            const o = all[c.match_id];
+            if (!o || o.src === 'actu' || o.at < c.at) all[c.match_id] = o && o.tv && !c.tv ? { ...c, tv: o.tv } : c; // la chaîne vérifiée par l'IA reste
+          });
         }
       } catch (e) { /* source suivante */ }
     }

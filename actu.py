@@ -9,7 +9,11 @@ Format brut attendu (liste JSON) :
 [{"match_id": "401876424",
   "h": {"absents": [{"nom": "Esteban Lepaul", "statut": "absent", "raison": "blessure"}], "rotation": false},
   "a": {"absents": [], "rotation": true},
-  "contexte": "phrase courte, factuelle", "sources": ["https://..."]}]
+  "contexte": "phrase courte, factuelle", "sources": ["https://..."],
+  "tv_france": {"chaines": ["beIN Sports 6"], "sources": ["https://...", "https://..."], "source_officielle": false}}]
+tv_france : chaîne(s) qui diffusent le match EN FRANCE ; gardée seulement si 2 sites différents concordent ou si la
+source est le diffuseur lui-même (source_officielle true). Si deux sources disent qu'il n'y a pas de diffusion :
+{"aucune_diffusion": true, "sources": [...]}. Sinon, ne pas mettre tv_france.
 statut : "absent" (forfait sûr) ou "incertain". rotation : true seulement si l'entraîneur ou la presse annonce
 un turnover important. Ne rien inventer : sans information fiable, listes vides et rotation false.
 """
@@ -48,6 +52,8 @@ def load(p, default):
 
 def targets(d):
     now = time.time() * 1000
+    tvj = load(os.path.join(RES, 'tv.json'), {})
+    tvnow = {k: (v.get('fr') or ([v['frp'] + ' (probable)'] if v.get('frp') else [])) for k, v in (tvj.get('matches') or {}).items()} if tvj.get('day') == d['W']['key'] else {}
     ids = {b['ai'] for b in d.get('top', [])} | {x['bet']['ai'] for x in d.get('app') or [] if 'ai' in x['bet']}
     out = []
     for i in sorted(ids, key=lambda i: d['analyses'][i]['match']['ts']):
@@ -57,6 +63,7 @@ def targets(d):
             continue
         out.append({'match_id': str(x['id']), 'match': f"{x['h']['name']} - {x['a']['name']}", 'competition': a.get('comp'),
                     'coup_envoi_paris': datetime.fromtimestamp(x['ts'] / 1000, ZoneInfo('Europe/Paris')).strftime('%d/%m %H:%M'),
+                    'tv_actuelle_france': tvnow.get(str(x['id']), []),
                     'buteurs_cles': [{'equipe': s['team'], 'nom': s['name'], 'part_des_buts': round(s.get('share') or 0, 2)}
                                      for s in (a.get('scorers') or [])[:6]]})
     return out[:MAX_MATCHES]
@@ -155,6 +162,16 @@ def ecrire(path):
         if ctx:
             r['notes'].append(ctx)
         r['sources'] = [clean_str(u, 200) for u in (m.get('sources') or [])[:5] if str(u).startswith('https://')]
+        # chaîne TV en France vérifiée : 2 sources concordantes, ou le diffuseur lui-même
+        tv = m.get('tv_france') if isinstance(m.get('tv_france'), dict) else {}
+        ch = [clean_str(c, 40) for c in (tv.get('chaines') or [])[:3] if clean_str(c, 40)]
+        ts = [clean_str(u, 200) for u in (tv.get('sources') or [])[:4] if str(u).startswith('https://')]
+        if ch and (len(set(u.split('/')[2] for u in ts)) >= 2 or tv.get('source_officielle') is True and ts):
+            r['tv'] = {'fr': ch, 'sources': ts}
+        elif tv.get('aucune_diffusion') is True and len(ts) >= 2:
+            r['tv'] = {'fr': [], 'none': True, 'sources': ts}
+        if 'tv' not in r and rec.get(mid, {}).get('tv'):
+            r['tv'] = rec[mid]['tv']
         rec[mid] = r
         n += 1
     with open(OUT, 'w', encoding='utf-8') as f:

@@ -55,11 +55,18 @@
   async function loadTv() {
     try { const r = await fetch('en-ligne/tv.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); const ch = JSON.stringify(j) !== JSON.stringify(state.tv); state.tv = j; if (ch && state.result) render(); } } catch (e) { /* pas de fichier */ }
   }
-  const tvOf = a => { const T = state.tv, r = state.result; return T && r && T.day === r.W.key && a && a.match ? T.matches[String(a.match.id)] || null : null; };
+  const tvOf = a => {
+    const T = state.tv, r = state.result;
+    const base = T && r && T.day === r.W.key && a && a.match ? T.matches[String(a.match.id)] || null : null;
+    // chaîne vérifiée par l'IA (2 sources concordantes ou le diffuseur lui-même) : prioritaire
+    const ia = a && a.match && (state.compos || []).find(c => String(c.match_id) === String(a.match.id) && c.tv);
+    if (!ia) return base;
+    return { ...(base || {}), fr: ia.tv.fr, frp: null, verified: true, none: !!ia.tv.none, tvsrc: ia.tv.sources || [] };
+  };
   const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
   const tvLine = a => {
     const v = tvOf(a); if (!v) return '';
-    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${esc(v.fr.join(', '))}`] : [v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${esc(o.ch)}`)];
+    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${esc(v.fr.join(', '))}${v.verified ? ` <span class="tvok" title="Vérifié sur ${v.tvsrc.length} sources">✓ vérifié</span>` : ''}`] : [v.verified && v.none ? '<b>France</b> pas de diffusion (vérifié)' : v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${esc(o.ch)}`)];
     return `<div class="tvline"><svg class="ic"><use href="#i-tv"/></svg>${parts.join(' · ')}</div>`;
   };
   // Vraie cote Winamax (relevé de 5 h 30, js/cotes.js)
