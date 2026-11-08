@@ -113,6 +113,11 @@
 ## Nom + horloge (2026-11-08, V1.16)
 - Nom « L’Analyste » (titre, en-tête, notifications). Horloge LED 7 segments (SVG dessiné en JS, script inline index.html, jaune doré var(--accent)).
 
+## Refonte « premium » (2026-11-08, en cours)
+- maquette.html (autonome, données d'exemple) : accueil tableau de bord (pari phare + anneau, chiffres clés, cartes
+  de paris, direct, grosse cote, portefeuille, « bientôt »), menu latéral PC, barre d'onglets en bas sur téléphone.
+  En attente de l'avis de l'utilisateur avant de transformer l'app.
+
 ## Sources étudiées et écartées (2026-11-06)
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
 - Archive tennis Sackmann (miroir) : arrêtée au 25/06/2026. TML-Database : 2026 incomplet. ClubElo : en panne.
