@@ -70,6 +70,13 @@ jobs:
         continue-on-error: true
         run: python cotes_api.py --associer
 
+      - name: Cote Winamax juste avant le match (cote de clôture)
+        if: steps.besoin.outputs.go == '1'
+        continue-on-error: true
+        env:
+          PULSESCORE_KEY: ${{ secrets.PULSESCORE_KEY }}
+        run: python cotes_api.py --cloture
+
       - name: Enregistrement des alertes
         if: steps.besoin.outputs.go == '1'
         run: |

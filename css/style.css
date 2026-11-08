@@ -546,3 +546,9 @@ main { padding: 24px 32px 60px; max-width: 1560px; width: 100%; }
 .wxc.lo { background: rgba(224, 160, 48, .15); color: #e0a030; }
 .wxc.no { background: rgba(255, 255, 255, .06); color: var(--muted); font-weight: 500; }
 td.odd .wxc { display: block; margin: 3px 0 0; width: max-content; margin-left: auto; }
+
+/* Cote du matin contre cote finale */
+.clvbox { margin: 12px 0 16px; padding: 16px 18px; }
+.clvbox h4 { margin: 0 0 8px; }
+.clvbox .clvn { font-weight: 600; margin-bottom: 8px; }
+.clvbox table.mini { width: 100%; }

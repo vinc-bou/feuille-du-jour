@@ -121,8 +121,10 @@
   setscore). Quota : en-ligne/cotes-quota.json. compos.yml relance --associer (sans requête). Modes --test,
   --echantillon, --noms (diagnostic). App : js/cotes.js (info(b) = {odd} | false = pas proposé | null), pastille
   « Winamax x,xx » (verte ≥ cote mini, orange ▼ dessous, grise « Pas sur Winamax »), betOk retire les paris absents,
-  valueOf / appPicks / portefeuille de l'app au vrai prix (v.app.wx). Constat 08/11 : Winamax paie « +0,5 but » ≈ 1,01
-  (sous la cote mini). Pas fait : apprentissage de la marge pour les matchs non couverts.
+  valueOf / appPicks / portefeuille de l'app au vrai prix (v.app.wx). Winamax paie « +0,5 but » ≈ 1,01. Pas fait : marge apprise.
+- Cote de clôture (08/11) : cotes_api.py --cloture dans compos.yml (15 min) : paris suivis (top + app) qui commencent
+  dans 35 min -> page 1-2 PulseScore (max 8 req/jour, réserve 14/jour pour le matin) -> en-ligne/clv.json {rec[mo, co]}.
+  Historique : carte « Cote du matin contre cote finale » (conclure à partir de 200 paris). Ensuite : lecture de l'actu par IA.
 - Cote mini la plus basse acceptée = 1,15 (choix utilisateur 08/11) : config minOdd, plancher dans engine (réglage
   ne descend plus dessous), deserialize complète une sélection faite avec l'ancien seuil, filtre aussi à l'affichage.
 - Banc d'essai foot 08/11 (copie Python du cœur de soccer.js, 4 165 matchs, 12 championnats, nov. 2025 -> nov. 2026,

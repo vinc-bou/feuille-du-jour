@@ -540,6 +540,135 @@ def reassocier():
         print(f'Cotes reliées à nouveau : {len(ids)} matchs')
 
 
+# ===================== Cote juste avant le match (« cote de clôture ») =====================
+# Le vrai test d'un parieur : si la cote Winamax baisse entre le matin et le coup d'envoi sur les paris choisis,
+# c'est que le marché finit par donner raison à l'app (« battre la cote de clôture »).
+CLV = os.path.join(RES, 'clv.json')
+CLOSE_MAX_DAY = 8          # requêtes PulseScore par jour au plus pour ce relevé
+MORNING_NEED = 14          # requêtes réservées pour chaque relevé du matin à venir
+
+
+def L2(x):
+    return fl(x)
+
+
+def key_of(s, sw=False):
+    """Clé d'un pari de l'app (copie de keyOf dans js/cotes.js)."""
+    flip = lambda v: ''.join('2' if c == '1' else '1' if c == '2' else c for c in v)
+    hw = lambda who: 'h' if ((who in (0, 'h')) != bool(sw)) else 'a'
+    k = s.get('k')
+    if k == '1x2': return f"1x2:{flip(s['sel']) if sw else s['sel']}"
+    if k == 'dc': return f"dc:{flip(s['sel'])[::-1] if sw else s['sel']}"
+    if k == 'tot': return f"tot:{s['side']}:{L2(s['line'])}"
+    if k == 'team': return f"team:{hw(s['who'])}:{s['side']}:{L2(s['line'])}"
+    if k == 'btts': return f"btts:{1 if s['sel'] else 0}"
+    if k == 'nil': return f"nil:{hw(s['who'])}"
+    if k == 'hcp': return f"hcp:{hw(s['who'])}:{L2(s['line'])}"
+    if k == 'cs': return f"cs:{s['a']}-{s['h']}" if sw else f"cs:{s['h']}-{s['a']}"
+    if k == 'ht1x2': return f"ht1x2:{flip(s['sel']) if sw else s['sel']}"
+    if k == 'htot': return f"htot:{s['half']}:{s['side']}:{L2(s['line'])}"
+    if k == 'htft': return f"htft:{flip(s['sel']) if sw else s['sel']}"
+    if k in ('win', 'h1win', 'set1'): return f"{k}:{hw(s['who'])}"
+    if k in ('h1tot', 'nsets', 'games'): return f"{k}:{s['side']}:{L2(s['line'])}"
+    if k == 'ghcp': return f"ghcp:{hw(s['who'])}:{L2(s['line'])}"
+    if k == 'setscore': return 'setscore:' + ('-'.join(s['sel'].split('-')[::-1]) if sw else s['sel'])
+    if k == 'scorer': return 'sc:' + norm(s.get('pn', ''))
+    return None
+
+
+def odd_in(o, key):
+    if not key:
+        return None
+    if key.startswith('sc:'):  # buteur : nom de famille + initiale
+        p = key[3:].split()
+        for k, v in o.items():
+            q = k[3:].split() if k.startswith('sc:') else None
+            if q and p and q[-1] == p[-1] and q[0][0] == p[0][0]:
+                return v
+        return None
+    return o.get(key)
+
+
+def cloture():
+    now = datetime.now(PARIS)
+    ms = time.time() * 1000
+    start, end = window()
+    day = start.strftime('%Y%m%d')
+    d = analysis_for(day)
+    morning = load_json(OUT, {})
+    if not d or morning.get('day') != day:
+        print('Pas d\'analyse ou pas de relevé du matin pour aujourd\'hui.')
+        return
+    clv = load_json(CLV, {'rec': []})
+    done = {(r['day'], r['id']) for r in clv['rec']}
+    # paris suivis : la sélection et les paris de l'app
+    bets = {}
+    for b in d.get('top', []):
+        bets[b['id']] = b
+    for x in d.get('app') or []:
+        bets.setdefault(x['bet']['id'], x['bet'])
+    soon = [b for b in bets.values() if ms <= b['ts'] <= ms + 35 * 60000 and (day, b['id']) not in done
+            and str(b['ref']['id']) in morning.get('ids', {})]
+    if not soon:
+        print('Aucun pari suivi ne commence dans les 35 minutes.')
+        return
+    q = month_quota(now)
+    today_close = q.get('close', {}).get(day, 0)
+    spare = PS_MONTH - PS_RESERVE - q['ps'] - MORNING_NEED * max(0, days_left(now) - 1)
+    key = os.environ.get('PULSESCORE_KEY', '').strip()
+    if not key or spare < 1 or today_close >= CLOSE_MAX_DAY:
+        print(f'Relevé de clôture sauté (budget : reste {spare}, déjà {today_close} aujourd\'hui).')
+        return
+    sports = sorted({b['sport'] for b in soon})
+    events, used = [], 0
+    for sp in sports:
+        last = max(b['ts'] for b in soon if b['sport'] == sp)
+        for page in (1, 2):
+            if used >= min(spare, CLOSE_MAX_DAY - today_close):
+                break
+            st, h, body, _ = call(f'{PS}/{PS_SPORT[sp]}/events?limit=30&page={page}', {'X-Secret': key})
+            used += 1
+            time.sleep(1.2)
+            if st != 200:
+                break
+            j = json.loads(body)
+            ev = j.get('events') or []
+            for e in ev:
+                t = datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000
+                if not e.get('live') and e.get('home'):
+                    o = ps_keys(sp, e)
+                    if o:
+                        events.append({'s': sp, 'h': e['home'], 'a': e['away'], 't': int(t), 'src': 'ps', 'o': o})
+            lt = max((datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000 for e in ev), default=0)
+            if lt >= last or not j.get('hasNextPage'):
+                break
+    q['ps'] += used
+    q.setdefault('close', {})[day] = today_close + used
+    q['close'] = {k: v for k, v in q['close'].items() if k >= (now - timedelta(days=3)).strftime('%Y%m%d')}
+    json.dump(q, open(QUOTA, 'w', encoding='utf-8'))
+    sub = dict(d)
+    ids = associate(sub, events)
+    n = 0
+    for b in soon:
+        mid = str(b['ref']['id'])
+        mv, cv = morning['ids'].get(mid), ids.get(mid)
+        if mv is None or cv is None:
+            continue
+        mi, msw = (mv if isinstance(mv, list) else [mv, 0])
+        ci, csw = (cv if isinstance(cv, list) else [cv, 0])
+        mo = odd_in(morning['ev'][mi]['o'], key_of(b['settle'], msw))
+        co = odd_in(events[ci]['o'], key_of(b['settle'], csw))
+        if mo and co:
+            clv['rec'].append({'day': day, 'id': b['id'], 'm': b.get('matchName'), 'l': b['label'], 'g': b.get('group'),
+                               'sp': b['sport'], 'p': round(b['p'], 4), 'mo': mo, 'co': co, 'ts': b['ts'],
+                               'app': any(x['bet']['id'] == b['id'] for x in d.get('app') or [])})
+            n += 1
+    clv['rec'] = clv['rec'][-5000:]
+    with open(CLV, 'w', encoding='utf-8') as f:
+        json.dump(clv, f, ensure_ascii=False, separators=(',', ':'))
+    print(f'Cote de clôture : {used} requête(s), {n} paris enregistrés (total {len(clv["rec"])}).')
+
+
 def noms(key):
     """1 requête : noms Winamax des paris « plus / moins » du foot (pour vérifier la correspondance)."""
     st, h, body, _ = call(f'{PS}/soccer/events?limit=30&page=3', {'X-Secret': key})
@@ -561,6 +690,8 @@ def noms(key):
 if __name__ == '__main__':
     if '--releve' in sys.argv:
         releve(force='--force' in sys.argv)
+    if '--cloture' in sys.argv:
+        cloture()
     if '--associer' in sys.argv:
         reassocier()
     if '--noms' in sys.argv:

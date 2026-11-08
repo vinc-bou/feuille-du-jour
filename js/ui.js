@@ -642,6 +642,32 @@
     return html + `<p class="warn">Cote utilisée : la vraie cote Winamax relevée vers 5 h 30 quand elle est connue ; sinon une estimation (cote des bookmakers moins 12,5 % pour les « bonnes cotes », cote mini moins 9 % pour les paris « sûrs »). Cliquez sur un pari pour voir son analyse.</p>`;
   }
 
+  // « Cote du matin contre cote finale » (en-ligne/clv.json, relevé juste avant chaque match) : le vrai test de l'app
+  async function clvHtml() {
+    let rec = [];
+    try { const r = await fetch('en-ligne/clv.json', { cache: 'no-store' }); if (r.ok) rec = (await r.json()).rec || []; } catch (e) { /* pas encore de relevé */ }
+    const box = inner => `<section class="card clvbox"><h4>Cote du matin contre cote finale</h4>${inner}<p class="why">Chaque matin vers 5 h 30, l’app relève la cote Winamax de ses paris, puis à nouveau juste avant le coup d’envoi. Si la cote baisse, le marché a fini par penser comme l’app : c’est le meilleur signe d’un vrai avantage, plus fiable que quelques jours de résultats. Il faut au moins 200 paris pour conclure.</p></section>`;
+    if (!rec.length) return box('<div class="clvn">Pas encore de relevé : les premiers chiffres arrivent avec les matchs de demain.</div>');
+    const stat = l => {
+      const n = l.length, down = l.filter(r => r.co < r.mo).length, up = l.filter(r => r.co > r.mo).length;
+      const avg = l.reduce((s, r) => s + (r.mo / r.co - 1), 0) / (n || 1);
+      return { n, down, up, avg };
+    };
+    const line = (lab, l) => {
+      if (!l.length) return '';
+      const x = stat(l), c = x.avg > 0.005 ? 'var(--win)' : x.avg < -0.005 ? 'var(--loss)' : 'var(--muted)';
+      return `<tr><td>${lab}</td><td class="n">${x.n}</td><td class="n">${t.pct(x.down / x.n)}</td><td class="n">${t.pct(x.up / x.n)}</td><td class="n" style="color:${c};font-weight:600">${x.avg >= 0 ? '+' : ''}${t.num(x.avg * 100, 1)} %</td></tr>`;
+    };
+    const all = stat(rec);
+    const verdict = all.n < 200 ? `Encore trop peu de paris (${all.n}) pour conclure.`
+      : all.avg > 0.01 ? 'L’app bat la cote finale : bon signe, elle trouve de la valeur avant le marché.'
+      : all.avg < -0.01 ? 'La cote finale est meilleure que celle du matin : le marché corrige l’app, mieux vaut jouer tard ou moins.'
+      : 'Pas d’écart net avec le marché pour l’instant.';
+    const byG = {}; rec.forEach(r => (byG[r.g || 'Autre'] = byG[r.g || 'Autre'] || []).push(r));
+    return box(`<div class="clvn">${verdict}</div><table class="mini"><tr><th></th><th class="n">Paris</th><th class="n">Cote en baisse</th><th class="n">Cote en hausse</th><th class="n">Écart moyen</th></tr>
+      ${line('Tous les paris suivis', rec)}${line('Paris joués par l’app', rec.filter(r => r.app))}${Object.entries(byG).sort((a, b) => b[1].length - a[1].length).slice(0, 6).map(([g, l]) => line(esc(g), l)).join('')}</table>`);
+  }
+
   async function renderHistory() {
     const raw = await App.db.all('history');
     raw.forEach(([k, v]) => { v._k = k; });
@@ -652,6 +678,7 @@
     let html = `<div class="seg hseg">${PERIODS.map(([k, l]) => `<button data-hper="${k}" class="${per === k || (per === 'day' && k === 'cal') ? 'on' : ''}">${l}</button>`).join('')}</div>`;
     if (per === 'wallet') return html + walletHtml(allBets);
     if (per === 'cal') return html + calendarHtml(allBets.filter(v => !v.extra));
+    html += await clvHtml();
 
     const [from, to, label] = periodRange(per);
     const inP = v => v.day >= from && v.day <= to;
