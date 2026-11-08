@@ -696,3 +696,11 @@ body.sheet-open { overflow: hidden; }
   .bets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .tvok { color: var(--win); font-size: 11.5px; font-weight: 700; margin-left: 4px; }
+
+/* Pari phare : les deux écussons en fond, très discrets */
+.hero .hbg { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.hero .hbg img { position: absolute; top: 50%; width: 340px; height: 340px; object-fit: contain; opacity: .07; filter: grayscale(.3) blur(.5px); }
+.hero .hbg img.l { left: -30px; transform: translateY(-50%) rotate(-12deg); }
+.hero .hbg img.r { left: 46%; transform: translateY(-50%) rotate(10deg); }
+.hero > div:not(.hbg) { position: relative; z-index: 1; }
+@media (max-width: 860px) { .hero .hbg img { width: 220px; height: 220px; } .hero .hbg img.l { left: -60px; } .hero .hbg img.r { left: auto; right: -50px; } }

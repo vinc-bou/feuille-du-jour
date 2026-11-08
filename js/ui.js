@@ -952,6 +952,12 @@
 
   /* ---------- Accueil : tableau de bord du jour ---------- */
   const initials = s => String(s || '?').split(/[\s-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 3).toUpperCase();
+  // grand écusson en fond du pari phare (drapeau pour le tennis)
+  const logoUrl = (x, side) => !x ? '' : x.players ? ((x.players[side] || {}).flag || '') : ((side ? x.a : x.h) || {}).logo || '';
+  function heroBg(x) {
+    const l = logoUrl(x, 0), r = logoUrl(x, 1);
+    return l || r ? `<div class="hbg" aria-hidden="true">${l ? `<img class="l" src="${esc(l)}" alt="">` : ''}${r ? `<img class="r" src="${esc(r)}" alt="">` : ''}</div>` : '';
+  }
   function crestOf(x, side) {
     if (!x) return '<div class="crest txt">?</div>';
     if (x.sp === 'tennis' && x.players) {
@@ -1017,7 +1023,7 @@
     let heroHtml;
     if (hero) {
       const x = hero.a && hero.a.match, on = state.played.has(hero.id);
-      heroHtml = `<section class="card hero fade"><div>
+      heroHtml = `<section class="card hero fade">${heroBg(x)}<div>
         <div class="tag">Pari phare ${up.length < r.top.length ? 'à venir' : 'du jour'}</div>
         <div class="hteams" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
         <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(hero.comp)}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span>${tvShort(hero.a) ? `<span><svg class="ic" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-tv"/></svg> <b>${esc(tvShort(hero.a))}</b></span>` : ''}</div>
