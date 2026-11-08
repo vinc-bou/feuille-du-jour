@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const view = $('#view');
   const SP = { soccer: 'Foot', tennis: 'Tennis', basket: 'Basket', hockey: 'Hockey', handball: 'Handball', volley: 'Volley', rugby: 'Rugby' };
-  const state = { tab: 'top', day: 0, result: null, running: false, alerts: [], filters: { sport: '', comp: '', group: '', time: '', q: '', oddMin: '', oddMax: '', mine: '', value: '' }, open: null,
+  const state = { tab: 'home', day: 0, result: null, running: false, alerts: [], filters: { sport: '', comp: '', group: '', time: '', q: '', oddMin: '', oddMax: '', mine: '', value: '' }, open: null,
     sort: 'rel', rev: false, hv: { per: 'yday', day: null, cal: null }, live: {}, played: new Set(), liveMine: false, q: '', hopen: null, cfilters: { oddMin: '', oddMax: '', sort: 'rel' } };
   // Tri (Sélection) : [nom, ordre normal, ordre inversé, comparaison dans l'ordre normal]
   // Un clic sur un titre de colonne trie ; un 2e clic sur la même colonne inverse l'ordre.
@@ -46,6 +46,8 @@
   function dateline() {
     const W = d.window(state.day);
     const r = state.result;
+    const h = new Date().getHours();
+    $('#greet').textContent = h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir';
     $('#dateline').textContent = d.dayLabel(W.start) + (r && r.W.key === W.key ? ` · ${r.auto ? 'analyse automatique' : 'analysé'} à ${d.hm(r.ranAt)}` : '');
   }
 
@@ -144,7 +146,7 @@
       if (JSON.stringify(v) !== JSON.stringify(old)) { state.live[b.id] = v; changed = true; }
     }
     liveBusy = false;
-    if (changed && state.tab === 'live' && !state.q.trim()) render();
+    if (changed && (state.tab === 'live' || state.tab === 'home') && !state.q.trim()) render(); else if (changed) liveBadge();
   }
   function renderLive(r) {
     let list = liveBets(r);
@@ -263,7 +265,8 @@
     html += renderSurprises(r);
     if (r.warnings.length) html += `<p class="warn">${r.warnings.map(esc).join(' · ')}</p>`;
     if (r.extras && !r.extras.ok) html += `<p class="warn">Données ouvertes inactives (xG, arbitres, transferts) : ouvrez l'app avec Lancer.bat pour en profiter.</p>`;
-    html += `<div class="filters">
+    const nAct = ['sport', 'comp', 'group', 'time', 'oddMin', 'oddMax', 'value', 'mine', 'q'].filter(k => f[k]).length;
+    html += `<button class="btn2 ftoggle" data-ftoggle>Filtres et tri${nAct ? ` (${nAct} actif${nAct > 1 ? 's' : ''})` : ''} ${state.fopen ? '▲' : '▼'}</button><div class="filters ${state.fopen ? 'fopen' : ''}">
       <select data-f="sport">${options(Object.entries(SP).filter(([k]) => r.top.some(b => b.sport === k)).map(([k, v]) => [k, v]), f.sport, 'Tous les sports')}</select>
       <select data-f="comp">${options(comps, f.comp, 'Toutes les compétitions')}</select>
       <select data-f="group">${options(groups, f.group, 'Tous les types de paris')}</select>
@@ -383,7 +386,7 @@
   const expOf = l => l.length ? l.reduce((a, v) => a + v.bet.p, 0) / l.length : 0;
   const groupBy = (l, f) => { const g = {}; l.forEach(v => { const k = f(v); (g[k] = g[k] || []).push(v); }); return g; };
   const euro = v => `${v < 0 ? '−' : ''}${t.num(Math.abs(v), 2)} €`;
-  const PERIODS = [['today', 'Aujourd’hui'], ['yday', 'Hier'], ['week', 'Cette semaine'], ['month', 'Ce mois'], ['year', 'Cette année'], ['all', 'Depuis le début'], ['cal', 'Calendrier'], ['wallet', 'Portefeuille de l’app']];
+  const PERIODS = [['today', 'Aujourd’hui'], ['yday', 'Hier'], ['week', 'Cette semaine'], ['month', 'Ce mois'], ['year', 'Cette année'], ['all', 'Depuis le début'], ['cal', 'Calendrier']];
 
   function periodRange(per) {
     const today = d.window(0).key, t0 = keyDate(today);
@@ -749,16 +752,154 @@
     </div>`;
   }
 
+  /* ---------- Accueil : tableau de bord du jour ---------- */
+  const initials = s => String(s || '?').split(/[\s-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 3).toUpperCase();
+  function crestOf(x, side) {
+    if (!x) return '<div class="crest txt">?</div>';
+    if (x.sp === 'tennis' && x.players) {
+      const p = x.players[side] || {};
+      return p.flag ? `<div class="crest flag"><img src="${esc(p.flag)}" alt=""></div>` : `<div class="crest txt">${esc(initials(p.name))}</div>`;
+    }
+    const s = (side ? x.a : x.h) || {};
+    return s.logo ? `<div class="crest"><img src="${esc(s.logo)}" alt="" loading="lazy"></div>` : `<div class="crest txt">${esc(initials(s.short || s.name))}</div>`;
+  }
+  const nameOf = (x, side) => !x ? '' : x.sp === 'tennis' && x.players ? (x.players[side] || {}).name || '' : ((side ? x.a : x.h) || {}).short || '';
+  const bigRing = p => { const c = 2 * Math.PI * 52; return `<svg class="ring" viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52" fill="none" stroke-width="8"/>
+    <circle class="fg" cx="60" cy="60" r="52" fill="none" stroke-width="8" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-off="${(c * (1 - p)).toFixed(1)}" transform="rotate(-90 60 60)"/>
+    <text class="v num" x="60" y="66" text-anchor="middle" data-countp="${Math.round(p * 100)}">${Math.round(p * 100)} %</text><text class="l" x="60" y="84" text-anchor="middle">FIABILITÉ</text></svg>`; };
+  const miniRing = p => { const c = 2 * Math.PI * 19; return `<svg class="mring" viewBox="0 0 48 48"><circle class="bgc" cx="24" cy="24" r="19" fill="none" stroke-width="4"/>
+    <circle class="fg" cx="24" cy="24" r="19" fill="none" stroke-width="4" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - p)).toFixed(1)}" transform="rotate(-90 24 24)"/><text x="24" y="29" text-anchor="middle">${Math.round(p * 100)}</text></svg>`; };
+  const untilTxt = ts => { const m = Math.round((ts - Date.now()) / 60000); return m <= 0 ? 'commencé' : m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `${m} min`; };
+  const shortWhy = s => { if (!s) return ''; const parts = s.match(/[^.!?]+[.!?]+/g) || [s]; let out = ''; for (const x of parts) { if ((out + x).length > 330 && out) break; out += x; } return out.trim(); };
+  function betCard(b, i) {
+    const x = b.a && b.a.match, on = state.played.has(b.id);
+    return `<article class="card bc fade" style="animation-delay:${(0.15 + i * 0.04).toFixed(2)}s" data-openbet="${esc(b.id)}">
+      <div class="r1"><span class="rank">${b.rank}</span><span class="spb">${esc(SP[b.sport] || b.sport)}</span><span class="c">${esc(b.comp)}</span><span class="tm num">${timeHtml(b)}</span></div>
+      <div class="mt2">${crestOf(x, 0)}<span class="nm">${esc(nameOf(x, 0))}</span><span class="x">–</span>${crestOf(x, 1)}<span class="nm">${esc(nameOf(x, 1))}</span></div>
+      <div class="r3"><div class="pk">${esc(b.label)}</div>${miniRing(b.p)}</div>
+      <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span><button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button></div>
+    </article>`;
+  }
+  function sparkSvg(curve) {
+    if (!curve || curve.length < 2) return '';
+    const xs = curve.map(c => c[0]), ys = curve.map(c => c[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys, APP_START), y1 = Math.max(...ys, APP_START), dy = (y1 - y0) || 1;
+    const P = ([x, y]) => `${((x - x0) / ((x1 - x0) || 1) * 300).toFixed(1)} ${(8 + (1 - (y - y0) / dy) * 64).toFixed(1)}`;
+    const line = curve.map(P).join(' L'), base = (8 + (1 - (APP_START - y0) / dy) * 64).toFixed(1), last = P(curve[curve.length - 1]).split(' ');
+    return `<svg class="wchart" viewBox="0 0 300 80" preserveAspectRatio="none"><defs><linearGradient id="wg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2fbf71" stop-opacity=".28"/><stop offset="1" stop-color="#2fbf71" stop-opacity="0"/></linearGradient></defs>
+      <line x1="0" x2="300" y1="${base}" y2="${base}" stroke="#252a30" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+      <path d="M${line} L300 80 L0 80Z" fill="url(#wg)"/><path d="M${line}" fill="none" stroke="#2fbf71" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="#2fbf71"/></svg>`;
+  }
+  async function renderHome() {
+    const r = state.result, now = Date.now();
+    const raw = await App.db.all('history');
+    raw.forEach(([k, v]) => { v._k = k; });
+    const entries = raw.map(([, v]) => v), bets = entries.filter(v => v.type === 'B');
+    const yk = d.window(-1).key, inY = v => v.day === yk && !v.extra;
+    const yd = bets.filter(v => inY(v) && isDone(v));
+    const y10 = yd.filter(v => v.bet.rank <= 10).sort((a, b) => a.bet.rank - b.bet.rank);
+    const yc = entries.filter(v => v.type === 'C' && v.kind !== 'hard' && inY(v) && isDone(v));
+    const yh = entries.filter(v => v.type === 'C' && v.kind === 'hard' && inY(v) && isDone(v));
+    const w = appWallet(bets), profit = w.bank - APP_START;
+    const kpis = `<section class="hkpis">
+      <div class="card hk fade" data-gohist="yday" style="animation-delay:.06s"><div class="l">Bilan d’hier</div>${yd.length ? `<div class="v num"><span data-count="${Math.round(rateOf(yd) * 100)}">${Math.round(rateOf(yd) * 100)}</span> %</div><div class="s"><span class="res-won">${wonN(yd)}</span> gagnés sur ${yd.length} · annoncé ${t.pct(expOf(yd))}</div>` : '<div class="v">–</div><div class="s">pas encore vérifié</div>'}</div>
+      <div class="card hk fade" data-gohist="yday" style="animation-delay:.1s"><div class="l">Top 10 d’hier</div>${y10.length ? `<div class="v num">${wonN(y10)}/${y10.length}</div><div class="dots">${y10.map(v => `<i class="${v.result === 'lost' ? 'l' : ''}" title="${esc(v.bet.label)}"></i>`).join('')}</div>` : '<div class="v">–</div>'}</div>
+      <div class="card hk fade" data-gohist="yday" style="animation-delay:.14s"><div class="l">Combinés d’hier</div>${yc.length ? `<div class="v num">${wonN(yc)}/${yc.length}</div>` : '<div class="v">–</div>'}<div class="s">${yh.length ? `grosses cotes : ${wonN(yh)}/${yh.length}` : ''}</div></div>
+      <div class="card hk fade" data-gotab="wallet" style="animation-delay:.18s"><div class="l">Portefeuille de l’app</div>${w.rows.length ? `<div class="v num"><span data-count="${w.bank.toFixed(2)}" data-dec="2">${t.num(w.bank, 2)}</span> €</div><div class="s"><span class="${profit >= 0 ? 'res-won' : 'res-lost'}">${profit >= 0 ? '+' : ''}${euro(profit)}</span> depuis le départ</div>` : `<div class="v num">${euro(APP_START)}</div><div class="s">pas encore de pari</div>`}</div>
+    </section>`;
+    if (!r) {
+      return `<div class="home"><div class="hcol"><section class="card hero fade"><div><div class="tag">${state.day ? (state.day > 0 ? 'Demain' : 'Test à l’aveugle') : 'Aujourd’hui'}</div>
+        <div class="hbet"><small>Pas encore d’analyse</small>${state.day < 0 ? 'Rejouez une journée passée' : 'Lancez l’analyse du jour'}</div>
+        <p class="why">${state.day < 0 ? 'L’app se place au matin de ce jour-là, fait sa sélection avec uniquement les données connues à ce moment, puis la compare aux vrais résultats.' : 'L’analyse se fait toute seule chaque nuit. Si elle n’est pas encore là, cliquez sur Analyser : l’app étudie les matchs de foot, tennis et basket (quelques minutes la première fois).'}</p>
+        <div class="hacts"><button class="btn go" data-run>Analyser</button></div></div></section>${kpis}</div></div>`;
+    }
+    const up = r.top.filter(b => b.ts > now).sort((a, b) => a.rank - b.rank);
+    const hero = up[0];
+    let heroHtml;
+    if (hero) {
+      const x = hero.a && hero.a.match, on = state.played.has(hero.id);
+      heroHtml = `<section class="card hero fade"><div>
+        <div class="tag">Pari phare ${up.length < r.top.length ? 'à venir' : 'du jour'}</div>
+        <div class="hteams"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
+        <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(hero.comp)}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span></div>
+        <div class="hbet"><small>Le pari</small>${esc(hero.label)}</div>
+        <p class="why">${esc(shortWhy(App.why(hero)))}</p>
+        <div class="hacts"><button class="btn go ${on ? 'on' : ''}" data-play="${esc(hero.id)}">${on ? '✓ Joué' : 'Je le joue'}</button><button class="btn ghost" data-openbet="${esc(hero.id)}">Voir l’analyse</button><span class="count">Début dans <b data-cd="${hero.ts}">${untilTxt(hero.ts)}</b></span></div>
+      </div><div class="ringbox">${bigRing(hero.p)}<div class="odds"><div class="oddb"><div class="l">Cote mini</div><div class="v num">${t.odd(hero.p)}</div></div><div class="oddb"><div class="l">Classement</div><div class="v num">${hero.rank}<span style="font-size:13px;color:var(--muted)"> / ${r.top.length}</span></div></div></div></div></section>`;
+    } else {
+      heroHtml = `<section class="card hero fade"><div><div class="tag">Sélection du jour</div><div class="hbet"><small>Tous les matchs ont commencé</small>Suivez-les en direct</div>
+        <p class="why">Les ${r.top.length} paris de la sélection sont en cours ou terminés. Les résultats arrivent au fil de la journée, et le bilan complet sera prêt demain matin.</p>
+        <div class="hacts"><button class="btn go" data-gotab="live">En direct</button><button class="btn ghost" data-gohist="today">Bilan du jour</button></div></div></section>`;
+    }
+    const cards = up.slice(1, 7);
+    const listHtml = cards.length ? `<div class="sh"><h2>Les plus fiables à venir</h2><span class="sub">${up.length} paris pas encore commencés · ${r.analyses.length} matchs analysés</span><a data-gotab="top">Tout voir ›</a></div>
+      <section class="bets">${cards.map(betCard).join('')}</section>` : '';
+    // colonne de droite
+    const lb = liveBets(r), inPlay = lb.filter(b => (state.live[b.id] || {}).st === 'in');
+    const lv = inPlay[0] || lb.filter(b => !(state.live[b.id] || {}).result).sort((a, b) => b.ts - a.ts)[0];
+    let liveHtml;
+    if (lv) {
+      const l = state.live[lv.id] || {}, x = lv.a && lv.a.match;
+      const st = l.result ? `<span class="res-${l.result}">${RES[l.result]}</span>` : l.st === 'in' ? '<span style="color:var(--live)">en cours</span>' : '<span>bientôt</span>';
+      liveHtml = `<section class="card lcard fade" data-gotab="live" style="cursor:pointer"><div class="cardh">${l.st === 'in' ? '<span class="pulse"></span>' : ''}En direct<span class="r">${esc(lv.comp)}</span></div>
+        <div class="lm"><div class="t">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><div class="score num">${esc(l.score || '–')}<small>${esc(l.st === 'in' ? l.detail || '' : '')}</small></div><div class="t">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
+        <div class="lpick"><span>${esc(lv.label)} · <b>${t.pct(lv.p)}</b></span>${st}</div>
+        ${inPlay.length > 1 ? `<div class="lmore">+ ${inPlay.length - 1} autre${inPlay.length > 2 ? 's' : ''} en cours ›</div>` : ''}</section>`;
+    } else {
+      const nx = [...up].sort((a, b) => a.ts - b.ts)[0];
+      liveHtml = `<section class="card lcard fade"><div class="cardh">En direct</div><p style="color:var(--muted);margin:10px 0 0;font-size:14px">Aucun match de la sélection en cours.${nx ? `<br>Prochain : <b style="color:var(--text)">${esc(nx.matchName)}</b> à ${d.hm(nx.ts)}.` : ''}</p></section>`;
+    }
+    const H = (r.combos && r.combos.hard) || [];
+    const hc = H.find(c => c.target === 5 && c.style !== 'courte') || H[0];
+    const comboHtml = hc ? `<section class="card ccard fade" data-gotab="combos" style="animation-delay:.08s"><div class="cardh" style="color:var(--accent)">Grosse cote du jour</div>
+      <div class="cbig"><b class="num">${t.num(1 / hc.p, 2)}</b><span>${hc.legs.length} paris · ${hc.style === 'courte' ? 'version courte' : 'version sûre'}<br>passe environ ${Math.max(1, Math.round(hc.p * 10))} fois sur 10</span></div>
+      <div class="legs2">${hc.legs.slice(0, 4).map(l => `<div class="leg"><span class="spb">${esc(SP[l.sport] || '')}</span><span>${esc(l.label)}</span><em>${t.pct(l.p)}</em></div>`).join('')}</div>
+      ${hc.legs.length > 4 ? `<div class="more2">+ ${hc.legs.length - 4} autres paris · <span style="color:var(--accent)">voir le combiné</span></div>` : ''}</section>` : '';
+    const todayRows = w.rows.filter(x => x.day === d.window(0).key);
+    const walletCard = `<section class="card wcard fade" data-gotab="wallet" style="animation-delay:.14s"><div class="cardh">Portefeuille de l’app</div>
+      <div class="v num">${euro(w.bank)}</div><div style="color:var(--muted);font-size:13px"><span class="${profit >= 0 ? 'res-won' : 'res-lost'}">${profit >= 0 ? '+' : ''}${t.num(profit / APP_START * 100, 1)} %</span> · ${todayRows.length} pari${todayRows.length > 1 ? 's' : ''} aujourd’hui${w.inPlay ? `, ${euro(w.inPlay)} en jeu` : ''}</div>
+      ${sparkSvg(w.curve)}</section>`;
+    const soon = [...up].sort((a, b) => a.ts - b.ts).slice(0, 5);
+    const soonHtml = soon.length ? `<section class="card soon fade" style="animation-delay:.2s"><div class="cardh">Ça commence bientôt</div>
+      ${soon.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="h num">${d.hm(b.ts)}</span><span>${esc(b.matchName)}</span><em>${t.pct(b.p)}</em></div>`).join('')}</section>` : '';
+    return `<div class="home"><div class="hcol">${heroHtml}${kpis}${listHtml}</div><aside class="side">${liveHtml}${comboHtml}${walletCard}${soonHtml}</aside></div>`;
+  }
+  // animations de l'accueil : anneau qui se remplit, chiffres qui défilent
+  function animateHome() {
+    requestAnimationFrame(() => view.querySelectorAll('.ring .fg[data-off]').forEach(c => { c.style.strokeDashoffset = c.dataset.off; }));
+    view.querySelectorAll('[data-count], [data-countp]').forEach(n => {
+      const target = +(n.dataset.count || n.dataset.countp), dec = +(n.dataset.dec || 0), suf = n.dataset.countp ? ' %' : '', s0 = performance.now();
+      const st = tm => { const k = Math.min(1, (tm - s0) / 1100), e = 1 - Math.pow(1 - k, 3); n.textContent = t.num(target * e, dec) + suf; if (k < 1) requestAnimationFrame(st); };
+      requestAnimationFrame(st);
+    });
+  }
+  setInterval(() => document.querySelectorAll('[data-cd]').forEach(el => { el.textContent = untilTxt(+el.dataset.cd); }), 30000);
+  async function renderWallet() {
+    const raw = await App.db.all('history');
+    raw.forEach(([k, v]) => { v._k = k; });
+    return walletHtml(raw.map(([, v]) => v).filter(v => v.type === 'B'));
+  }
+  // pastille rouge « en direct » dans le menu
+  function liveBadge() {
+    const n = state.result ? liveBets(state.result).filter(b => (state.live[b.id] || {}).st === 'in').length : 0;
+    document.querySelectorAll('[data-livebadge]').forEach(el => { el.hidden = !n; el.textContent = n; });
+  }
+
   /* ---------- Rendu ---------- */
   let renderTok = 0;
   async function render() {
     const searching = !!state.q.trim();
-    document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', !searching && b.dataset.tab === state.tab));
+    document.querySelectorAll('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]').forEach(b => b.classList.toggle('on', !searching && b.dataset.tab === state.tab));
+    const more = $('#tabbar [data-more]'); if (more) more.classList.toggle('on', !searching && ['matches', 'history', 'wallet', 'settings'].includes(state.tab));
+    liveBadge();
     // une seule mise à jour gagne si plusieurs rendus se chevauchent (frappe rapide dans la recherche)
     const tok = ++renderTok;
     const put = html => { if (tok === renderTok) view.innerHTML = html; };
     if (searching) { put(await renderSearch().catch(e => { console.error(e); return `<div class="empty">Erreur de recherche : ${esc(e.message)}</div>`; })); return; }
     if (state.tab === 'history') { put(await renderHistory()); return; }
+    if (state.tab === 'home') { const h = await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); } return; }
+    if (state.tab === 'wallet') { put(await renderWallet()); return; }
     if (state.tab === 'settings') { view.innerHTML = await renderSettings(); return; }
     if (!state.result) {
       if (state.day < 0) {
@@ -783,10 +924,15 @@
     if (state.result && state.result.W.key !== d.window(state.day).key) state.result = null;
     dateline(); render();
   });
-  $('#tabs').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    state.tab = b.dataset.tab; state.open = null; state.hopen = null; clearSearch(); render();
-    if (state.tab === 'live') pollLive();
+  const goTab = tab => {
+    state.tab = tab; state.open = null; state.hopen = null; clearSearch(); $('#moresheet').hidden = true; render(); window.scrollTo(0, 0);
+    if (tab === 'live') pollLive();
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]');
+    if (b) { goTab(b.dataset.tab); return; }
+    if (e.target.closest('#tabbar [data-more]')) { $('#moresheet').hidden = !$('#moresheet').hidden; return; }
+    if (!e.target.closest('#moresheet')) $('#moresheet').hidden = true;
   });
   const sInput = $('#search');
   const clearSearch = () => { state.q = ''; sInput.value = ''; };
@@ -828,7 +974,7 @@
     }, 250);
   });
   view.addEventListener('click', async e => {
-    const pb = e.target.closest('input[data-play], input[data-playc]');
+    const pb = e.target.closest('[data-play], [data-playc]');
     if (pb) {
       const isC = !!pb.dataset.playc, id = isC ? pb.dataset.playc : pb.dataset.play;
       const r = state.result, C = r.combos;
@@ -857,7 +1003,13 @@
     const cl = e.target.closest('[data-cal]');
     if (cl) { state.hv.cal = cl.dataset.cal; render(); return; }
     const gt = e.target.closest('[data-gotab]');
-    if (gt) { e.preventDefault(); document.querySelector(`#tabs button[data-tab="${gt.dataset.gotab}"]`).click(); return; }
+    if (gt) { e.preventDefault(); goTab(gt.dataset.gotab); return; }
+    if (e.target.closest('[data-ftoggle]')) { state.fopen = !state.fopen; render(); return; }
+    const gh = e.target.closest('[data-gohist]');
+    if (gh) { state.hv.per = gh.dataset.gohist; state.hv.pie = null; goTab('history'); return; }
+    const ob = e.target.closest('[data-openbet]');
+    if (ob) { const id = ob.dataset.openbet; goTab('top'); state.open = id; await render(); const row = view.querySelector(`tr.row[data-id="${CSS.escape(id)}"]`); if (row) row.scrollIntoView({ block: 'center' }); return; }
+    if (e.target.closest('[data-run]')) { run(); return; }
     const gd = e.target.closest('[data-goday]');
     if (gd) { clearSearch(); document.querySelector(`#daySeg button[data-day="${gd.dataset.goday}"]`).click(); return; }
     const hit = e.target.closest('.hit');

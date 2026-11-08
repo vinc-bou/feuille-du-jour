@@ -113,10 +113,16 @@
 ## Nom + horloge (2026-11-08, V1.16)
 - Nom « L’Analyste » (titre, en-tête, notifications). Horloge LED 7 segments (SVG dessiné en JS, script inline index.html, jaune doré var(--accent)).
 
-## Refonte « premium » (2026-11-08, en cours)
-- maquette.html (autonome, données d'exemple) : accueil tableau de bord (pari phare + anneau, chiffres clés, cartes
-  de paris, direct, grosse cote, portefeuille, « bientôt »), menu latéral PC, barre d'onglets en bas sur téléphone.
-  En attente de l'avis de l'utilisateur. logos.html : logo choisi « A qui monte », pas de doré (« fait IA ») ; variante B choisie (A blanc #f2efe9, courbe vert pelouse #2fbf71) ; maquette passée en vert.
+## Refonte « premium » V2 (2026-11-08, V2.0)
+- Logo « A qui monte » (A blanc #f2efe9, courbe vert pelouse) ; accent vert #2fbf71 partout (plus de doré : « fait IA »).
+  icons/ (logo.svg, PNG 180/192/512 + maskable faits avec PIL), manifest.webmanifest : installable plein écran.
+- Coque : menu latéral (#tabs, PC), barre d'onglets en bas + menu « Plus » (#tabbar, #moresheet, ≤ 860 px),
+  en-tête : salutation + date, horloge LED au centre, recherche, jours + Analyser (cachés sur téléphone).
+- Onglet « Accueil » (state.tab 'home', renderHome dans ui.js) : pari phare (1er du top pas commencé, anneau animé,
+  pourquoi, compte à rebours), chiffres d'hier, 6 cartes de paris, direct, grosse cote, portefeuille, « bientôt ».
+  Onglet « Portefeuille » à part (renderWallet). data-openbet / data-gohist / data-play sur boutons. Pastille direct.
+- Sélection sur téléphone : filtres repliés derrière « Filtres et tri ». maquette.html / logos.html gardés pour mémoire.
+- À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 
 ## Sources étudiées et écartées (2026-11-06)
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
