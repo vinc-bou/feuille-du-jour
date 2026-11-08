@@ -697,10 +697,10 @@ body.sheet-open { overflow: hidden; }
 }
 .tvok { color: var(--win); font-size: 11.5px; font-weight: 700; margin-left: 4px; }
 
-/* Pari phare : les deux écussons en fond, très discrets */
+/* Pari phare : les deux écussons en fond, face à face côté droit (derrière la fiabilité), là où il n'y a pas de texte */
 .hero .hbg { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.hero .hbg img { position: absolute; top: 50%; width: 340px; height: 340px; object-fit: contain; opacity: .07; filter: grayscale(.3) blur(.5px); }
-.hero .hbg img.l { left: -30px; transform: translateY(-50%) rotate(-12deg); }
-.hero .hbg img.r { left: 46%; transform: translateY(-50%) rotate(10deg); }
+.hero .hbg img { position: absolute; top: 50%; width: 300px; height: 300px; object-fit: contain; opacity: .11; filter: grayscale(.2); }
+.hero .hbg img.l { left: auto; right: 210px; transform: translateY(-50%) rotate(-10deg); }
+.hero .hbg img.r { left: auto; right: -60px; transform: translateY(-50%) rotate(10deg); }
 .hero > div:not(.hbg) { position: relative; z-index: 1; }
-@media (max-width: 860px) { .hero .hbg img { width: 220px; height: 220px; } .hero .hbg img.l { left: -60px; } .hero .hbg img.r { left: auto; right: -50px; } }
+@media (max-width: 860px) { .hero .hbg img { width: 200px; height: 200px; top: 30%; opacity: .09; } .hero .hbg img.l { right: 110px; } .hero .hbg img.r { right: -50px; } }
