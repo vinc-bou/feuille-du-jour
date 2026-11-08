@@ -62,6 +62,14 @@
     const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${esc(v.fr.join(', '))}`] : ['<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${esc(o.ch)}`)];
     return `<div class="tvline"><svg class="ic"><use href="#i-tv"/></svg>${parts.join(' · ')}</div>`;
   };
+  // Vraie cote Winamax (relevé de 5 h 30, js/cotes.js)
+  const wxChip = b => {
+    const r = App.cotes.info(b);
+    if (r === false) return ' <span class="wxc no" title="Le relevé du matin ne trouve pas ce pari sur Winamax pour ce match">Pas sur Winamax</span>';
+    if (!r) return '';
+    const ok = r.odd >= Math.round(100 / b.p) / 100;
+    return ` <span class="wxc ${ok ? 'ok' : 'lo'}" title="Cote Winamax relevée ce matin (${esc(r.src)})${ok ? ' : au-dessus de la cote mini' : ' : sous la cote mini, le pari ne vaut pas le coup'}">Winamax ${t.num(r.odd, 2)}${ok ? '' : ' ▼'}</span>`;
+  };
   const adjTag = b => b.adj && Math.abs(b.p - b.adj.p0) >= 0.005 ? ` <s class="p0" title="Valeur de la nuit, avant la compo officielle">${t.pct(b.adj.p0)}</s>` : '';
 
   function teamsHtml(a) {
@@ -338,7 +346,7 @@
       <select data-sort-sel="top" class="sortsel">${Object.entries(SORTS).filter(([k]) => k !== 'res' || r.replay).map(([k, v]) => [0, 1].map(rv => `<option value="${k}|${rv}" ${k === state.sort && !!rv === state.rev ? 'selected' : ''}>Trier : ${v[0]} (${v[1 + rv]})</option>`).join('')).join('')}</select>
       <span class="count">${rows.length} pari${rows.length > 1 ? 's' : ''}${f.oddMin || f.oddMax ? ' dans cette fourchette de cotes' : ''} · ${r.analyses.length} matchs analysés</span>
     </div>`;
-    if (f.value) html += `<p class="why"><b>Paris qui rapportent</b>Ici, l’app ne classe plus par fiabilité mais par gain attendu : ce sont les paris où la cote Winamax estimée (cote des bookmakers moins la marge habituelle de Winamax, environ 12 %) reste plus haute que la cote mini de l’app. Exemple : +8 % veut dire qu’en moyenne, 100 € misés sur ce type de pari rapportent 108 €. Jouez-le seulement si Winamax propose au moins la cote mini. Pour l’instant, seuls les matchs de foot avec des cotes de bookmakers connues peuvent être évalués (1N2, double chance, plus ou moins de 2,5 buts).</p>`;
+    if (f.value) html += `<p class="why"><b>Paris qui rapportent</b>Ici, l’app ne classe plus par fiabilité mais par gain attendu : ce sont les paris où la cote Winamax estimée (cote des bookmakers moins la marge habituelle de Winamax, environ 12 %) reste plus haute que la cote mini de l’app. Exemple : +8 % veut dire qu’en moyenne, 100 € misés sur ce type de pari rapportent 108 €. Jouez-le seulement si Winamax propose au moins la cote mini. Quand le relevé du matin a trouvé la vraie cote Winamax du pari (pastille « Winamax »), c’est elle qui est utilisée ; sinon l’app garde l’estimation.</p>`;
     if (!rows.length) return html + `<div class="empty">${f.value ? 'Aucun pari qui rapporte n’a été trouvé pour cette journée (ou avec ces filtres).' : 'Aucun pari ne correspond à ces filtres.'}</div>`;
     const th = (k, txt, st) => `<th data-sort="${k}" class="${state.sort === k ? 'sorted' : ''}" ${st ? `style="${st}"` : ''} title="Trier (cliquer à nouveau pour inverser)">${txt}${state.sort === k ? (state.rev ? ' ▲' : ' ▼') : ''}</th>`;
     html += `<table class="grid"><thead><tr><th class="pl" title="Cochez les paris que vous jouez">Joué</th><th style="text-align:right">#</th>${th('time', 'Heure')}${th('comp', 'Compétition')}${th('match', 'Match')}${th('group', 'Pari')}${th('rel', 'Fiabilité')}${th('odd', 'Cote mini')}${th('conf', 'Confiance')}<th>À savoir</th>${r.replay ? th('res', 'Résultat') : ''}</tr></thead><tbody>`;
@@ -353,7 +361,7 @@
         <td class="mt">${teamsHtml(b.a)}</td>
         <td class="bet">${esc(b.label)}</td>
         <td class="rel"><span class="v num">${t.pct(b.p)}</span>${adjTag(b)}<div class="bar"><div style="width:${Math.round(b.p * 100)}%"></div></div></td>
-        <td class="odd num">${t.odd(b.p)}</td>
+        <td class="odd num">${t.odd(b.p)}${wxChip(b)}</td>
         <td class="conf ${confCls(b.conf)}"><i></i>${confTxt(b.conf)}</td>
         <td class="notes" data-meta="${esc(d.hm(b.ts) + ' · ' + b.comp)}">${f.value && b.val ? `<span class="valn">Winamax ≈ ${t.num(b.val.odd, 2)} · +${Math.round((b.val.ev - 1) * 100)} %</span>` : ''}${aIds.has(b.id) ? '<span class="appn">Joué par l’app</span>' : ''}${betAlert(b) ? '<span class="altag">Alerte compo</span>' : matchAlert(b) ? '<span class="trap">Compo modifiée</span>' : ''}${b.a.compo ? '<span class="cmpn">Compo prise en compte</span>' : ''}${[...b.notes, ...b.a.tags.filter(x => !b.notes.includes(x) && x !== 'Match piège')].slice(0, 3).map(n => `<span class="${n === 'Match piège' ? 'trap' : ''}">${esc(n)}</span>`).join('')}</td>
         ${r.replay ? `<td class="res res-${b.result}">${RES[b.result] || ''}<div style="color:var(--dim);font-size:12px">${esc(realScore(b.a))}</div></td>` : ''}
@@ -585,7 +593,7 @@
       l.sort((a, b) => a.bet.ts - b.bet.ts).forEach(v => {
         const stake = Math.max(1, Math.round(start * APP_FRAC * 100) / 100);
         // paris « sûrs » : cote estimée corrigée (Winamax paie moins que prévu au départ)
-        const odd = v.app.kind === 'fiable' ? Math.max(1.01, Math.round(App.engine.SAFE_F / v.bet.p * 100) / 100)
+        const odd = v.app.wx ? v.app.wx : v.app.kind === 'fiable' ? Math.max(1.01, Math.round(App.engine.SAFE_F / v.bet.p * 100) / 100)
           : v.app.pm ? Math.round(App.engine.VALUE_F / v.app.pm * 100) / 100 : v.app.odd;
         const gain = v.result === 'won' ? stake * (odd - 1) : v.result === 'lost' ? -stake : 0;
         if (v.result === 'won' || v.result === 'lost') staked += stake;
@@ -629,7 +637,7 @@
       html += `<div class="sect"><h3>${day === today ? 'Aujourd’hui · ' : ''}${esc(longDate(keyDate(day)))} <span style="color:var(--muted);font-size:14px">${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés · ` : ''}${dn.length ? `<span class="${g >= 0 ? 'res-won' : 'res-lost'}">${g >= 0 ? '+' : ''}${euro(g)}</span>` : 'en attente'}</span></h3>
         <table class="mini"><tr style="color:var(--muted)"><td>Heure</td><td>Pari</td><td>Type</td><td class="n">Cote</td><td class="n">Mise</td><td class="n">Résultat</td></tr>${l.map(appBetRow).join('')}</table></div>`;
     });
-    return html + `<p class="warn">L’app ne voit pas la cote exacte de Winamax : elle prend la cote des bookmakers moins 12,5 % pour les « bonnes cotes » et la cote mini moins 9 % pour les paris « sûrs », comme relevé sur Winamax. Cliquez sur un pari pour voir son analyse.</p>`;
+    return html + `<p class="warn">Cote utilisée : la vraie cote Winamax relevée vers 5 h 30 quand elle est connue ; sinon une estimation (cote des bookmakers moins 12,5 % pour les « bonnes cotes », cote mini moins 9 % pour les paris « sûrs »). Cliquez sur un pari pour voir son analyse.</p>`;
   }
 
   async function renderHistory() {
@@ -845,7 +853,7 @@
       ${betAlert(b) ? '<div class="alchip">Alerte compo : à vérifier</div>' : ''}<div class="r1"><span class="rank">${b.rank}</span><span class="spb">${esc(SP[b.sport] || b.sport)}</span><span class="c">${esc(b.comp)}</span><span class="tm num">${timeHtml(b)}</span></div>
       <div class="mt2">${crestOf(x, 0)}<span class="nm">${esc(nameOf(x, 0))}</span><span class="x">–</span>${crestOf(x, 1)}<span class="nm">${esc(nameOf(x, 1))}</span></div>
       <div class="r3"><div class="pk">${esc(b.label)}</div>${miniRing(b.p)}</div>${tvShort(b.a) ? `<div class="tvs"><svg class="ic"><use href="#i-tv"/></svg>${esc(tvShort(b.a))}</div>` : ''}
-      <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span><button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button></div>
+      <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${wxChip(b)}<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button></div>
     </article>`;
   }
   function sparkSvg(curve) {
@@ -894,7 +902,7 @@
         <div class="hbet"><small>Le pari</small>${esc(hero.label)}</div>${hero.adj ? `<div class="alchip" style="background:rgba(47,191,113,.12);color:var(--accent);border-color:rgba(47,191,113,.4)">Compo officielle prise en compte : ${t.pct(hero.adj.p0)} → ${t.pct(hero.p)}</div>` : ''}${matchAlert(hero) ? `<div class="alchip">Alerte compo sur ce match${betAlert(hero) ? ' : ce pari est concerné' : ''}</div>` : ''}
         <p class="why">${esc(shortWhy(App.why(hero)))}</p>
         <div class="hacts"><button class="btn go ${on ? 'on' : ''}" data-play="${esc(hero.id)}">${on ? '✓ Joué' : 'Je le joue'}</button><button class="btn ghost" data-openbet="${esc(hero.id)}">Voir l’analyse</button><span class="count">Début dans <b data-cd="${hero.ts}">${untilTxt(hero.ts)}</b></span></div>
-      </div><div class="ringbox">${bigRing(hero.p)}<div class="odds"><div class="oddb"><div class="l">Cote mini</div><div class="v num">${t.odd(hero.p)}</div></div><div class="oddb"><div class="l">Classement</div><div class="v num">${hero.rank}<span style="font-size:13px;color:var(--muted)"> / ${r.top.length}</span></div></div></div></div></section>`;
+      </div><div class="ringbox">${bigRing(hero.p)}<div class="odds"><div class="oddb"><div class="l">Cote mini</div><div class="v num">${t.odd(hero.p)}</div></div>${(w => w ? `<div class="oddb"><div class="l">Winamax</div><div class="v num" style="color:var(${w.odd >= Math.round(100 / hero.p) / 100 ? '--win' : '--warn, #e0a030'})">${t.num(w.odd, 2)}</div></div>` : '')(App.cotes.info(hero))}<div class="oddb"><div class="l">Classement</div><div class="v num">${hero.rank}<span style="font-size:13px;color:var(--muted)"> / ${r.top.length}</span></div></div></div></div></section>`;
     } else {
       heroHtml = `<section class="card hero fade"><div><div class="tag">Sélection du jour</div><div class="hbet"><small>Tous les matchs ont commencé</small>Suivez-les en direct</div>
         <p class="why">Les ${r.top.length} paris de la sélection sont en cours ou terminés. Les résultats arrivent au fil de la journée, et le bilan complet sera prêt demain matin.</p>
@@ -976,7 +984,7 @@
         <div class="mt2">${crestOf(x, side)}<span class="nm">${esc(team)}</span><span class="x">contre</span><span class="nm" style="color:var(--muted)">${esc(opp)}</span></div>
         <div class="r3"><div class="pk">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">marque pendant le match</div></div>${miniRing(b.p)}</div>
         ${(b.notes || []).length || st ? `<div class="r1">${st ? `<span class="spb" style="color:${st === 'Titulaire' ? 'var(--win)' : 'var(--live)'}">${esc(st)}</span>` : ''}${(b.notes || []).map(n => `<span class="spb">${esc(n)}</span>`).join('')}</div>` : ''}
-        <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${started ? '' : `<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`}</div>
+        <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${wxChip(b)}${started ? '' : `<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`}</div>
       </article>${state.open === b.id ? `<div class="card detail" style="grid-column:1/-1;padding:16px">${detailHtml(b.a, b.id)}</div>` : ''}`;
     }).join('')}</section>`;
   }
@@ -1169,6 +1177,7 @@
   pollAlerts();
   setInterval(pollAlerts, 120000);
   loadTv(); setInterval(loadTv, 1800000);
+  setInterval(async () => { if (await App.cotes.load() && state.result && !state.q.trim()) render(); }, 1800000); // cotes Winamax (relevé 5 h 30, nouvel essai 6 h)
   setInterval(() => refreshCompos(false), 120000);
   setInterval(pollLive, 60000);
 

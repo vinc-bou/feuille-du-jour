@@ -27,7 +27,7 @@ App.engine = (() => {
 
   /* ---------- Analyse complète d'une journée ---------- */
   async function run(dayOffset, onStep) {
-    await App.winamax.ready;
+    await Promise.all([App.winamax.ready, App.cotes.ready]);
     let horsWx = [];
     const S = await settings();
     const W = d.window(dayOffset);
@@ -331,9 +331,10 @@ App.engine = (() => {
   function valueOf(b) {
     const pm = marketP(b);
     // au moins 40 % de chances (pas de coups de poker) ; un écart énorme avec le marché = donnée douteuse
-    if (!pm || b.conf < 0.6 || b.p < 0.4) return null;
-    const odd = VALUE_F / pm, ev = b.p * odd;
-    return ev > 1.25 ? null : { pm, odd, ev };
+    const wx = App.cotes.odd(b); // vraie cote Winamax (relevé du matin) si on l'a
+    if ((!pm && !wx) || b.conf < 0.6 || b.p < 0.4) return null;
+    const odd = wx || VALUE_F / pm, ev = b.p * odd;
+    return ev > 1.25 ? null : { pm, odd, ev, real: !!wx };
   }
   function appPicks(all, now = Date.now()) {
     const ok = b => b.ts > now + 5 * 60000 && b.conf >= 0.6 && !(b.notes || []).includes('Match piège') && b.a && b.a.analysisType !== 'marche';
@@ -341,10 +342,10 @@ App.engine = (() => {
     all.filter(ok).map(b => ({ b, v: valueOf(b) })).filter(x => x.v && x.v.ev >= 1.03 && x.v.odd >= 1.4 && x.v.odd <= 3.5)
       .map(x => ({ ...x, pm: x.v.pm, odd: x.v.odd }))
       .sort((x, y) => y.v.ev - x.v.ev)
-      .forEach(x => { if (out.length < APP.value && !used.has(x.b.ref.id)) { used.add(x.b.ref.id); out.push({ id: x.b.id, odd: +x.odd.toFixed(2), kind: 'valeur', pm: x.pm, b: x.b }); } });
+      .forEach(x => { if (out.length < APP.value && !used.has(x.b.ref.id)) { used.add(x.b.ref.id); out.push({ id: x.b.id, odd: +x.odd.toFixed(2), wx: x.v.real ? x.odd : null, kind: 'valeur', pm: x.pm, b: x.b }); } });
     const nV = out.length;
     all.filter(b => ok(b) && 1 / b.p >= APP.minOdd && 1 / b.p <= APP.maxOdd).sort((x, y) => y.score - x.score)
-      .forEach(b => { if (out.length < nV + APP.reliable && !used.has(b.ref.id)) { used.add(b.ref.id); out.push({ id: b.id, odd: +Math.max(1.01, SAFE_F / b.p).toFixed(2), kind: 'fiable', b }); } });
+      .forEach(b => { if (out.length < nV + APP.reliable && !used.has(b.ref.id)) { used.add(b.ref.id); out.push({ id: b.id, odd: +(App.cotes.odd(b) || Math.max(1.01, SAFE_F / b.p)).toFixed(2), wx: App.cotes.odd(b), kind: 'fiable', b }); } });
     return out;
   }
 
@@ -381,7 +382,7 @@ App.engine = (() => {
       const prev = await App.db.get('history', k);
       if (prev && prev.app && x.b.ts <= now) continue;
       const v = prev || { type: 'B', day: dayKey, bet: slim(x.b), result: null, savedAt: now, at: at || now, extra: !topIds.has(x.id) };
-      v.app = { odd: x.odd, kind: x.kind, pm: x.pm, at: at || now };
+      v.app = { odd: x.odd, kind: x.kind, pm: x.pm, wx: x.wx || (prev && prev.app && prev.app.wx) || null, at: at || now };
       await App.db.put('history', k, v);
     }
     for (const c of [...combos.doubles, ...combos.triples, ...H]) {
@@ -488,7 +489,7 @@ App.engine = (() => {
   }
   // Dernière analyse : serveur local (PC) ou fichier publié (version en ligne, GitHub Pages)
   async function loadRemote() {
-    await App.winamax.ready;
+    await Promise.all([App.winamax.ready, App.cotes.ready]);
     const found = [];
     for (const url of ['/api/last-analysis', 'en-ligne/dernier.json', 'https://vinc-bou.github.io/feuille-du-jour/en-ligne/dernier.json']) {
       try {

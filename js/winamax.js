@@ -21,6 +21,7 @@ App.winamax = (() => {
     return (R[country] && R[country].test(league)) || (R['*'] && R['*'].test(league)) || false;
   }
   function betOk(b) {
+    if (App.cotes && App.cotes.info(b) === false) return false; // relevé Winamax : ce pari n'y est pas proposé
     if (!rules) return true;
     if (b.a && b.a.sport === 'soccer' && rules.groupsOut.has(b.group)) return false;
     return !rules.labelsOut.some(re => re.test(b.label));

@@ -188,6 +188,11 @@ FR = {'naples': 'napoli', 'seville': 'sevilla', 'munich': 'munchen', 'athenes': 
       'serbie': 'serbia', 'portugal': 'portugal', 'mexique': 'mexico', 'colombie': 'colombia', 'chili': 'chile', 'perou': 'peru'}
 
 
+GENERIC = {'santa', 'santo', 'real', 'sporting', 'united', 'city', 'athletic', 'atletico', 'deportivo', 'union', 'olympique',
+           'racing', 'dynamo', 'dinamo', 'inter', 'saint', 'sport', 'sports', 'basket', 'basketball', 'hapoel', 'maccabi', 'ironi',
+           'volley', 'town', 'county', 'rovers', 'wanderers', 'stade', 'unido', 'juniors', 'academico', 'nacional', 'club'}
+
+
 def norm(s):
     s = unicodedata.normalize('NFD', _html.unescape(str(s or '')))
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower()
@@ -209,7 +214,7 @@ def sim(a, b):
     if min(len(a), len(b)) >= 4 and (a in b or b in a):
         return 0.92
     ta, tb = set(a.split()), set(b.split())
-    common = {x for x in ta & tb if len(x) >= 4}
+    common = {x for x in ta & tb if len(x) >= 4 and x not in GENERIC}
     r = difflib.SequenceMatcher(None, a, b).ratio()
     return max(r, 0.88 if common else 0)
 
@@ -241,7 +246,9 @@ def ps_keys(sport, ev):
     foot = sport == 'soccer'
     for m in mk:
         cm, per = m.get('canonicalMarket'), m.get('period')
-        sels = [s for s in (m.get('selections') or []) if s.get('odds')]
+        if m.get('isActive') is False:  # pari fermé ou suspendu
+            continue
+        sels = [s for s in (m.get('selections') or []) if s.get('odds') and s.get('isActive') is not False]
         three = any(s.get('canonicalOutcome') == 'DRAW' for s in sels)
         for s in sels:
             oc, odd, raw = s.get('canonicalOutcome'), float(s['odds']), s.get('rawName') or ''
@@ -367,16 +374,18 @@ def associate(d, events):
                 continue
             f = person_sim if person else sim
             sh, sa = f(h, e['h']), f(aw, e['a'])
-            sw = (f(h, e['a']) + f(aw, e['h'])) / 2  # domicile / extérieur inversés
-            if person and sw > (sh + sa) / 2:
-                continue
+            swap = False
+            if person:  # tennis : l'ordre des joueurs peut être inversé
+                xh, xa = f(h, e['a']), f(aw, e['h'])
+                if xh + xa > sh + sa:
+                    sh, sa, swap = xh, xa, True
             same_t = abs(e['t'] - ts) <= 5 * 60000
-            ok = (min(sh, sa) >= 0.6) or (max(sh, sa) >= 0.88 and min(sh, sa) >= (0.3 if same_t else 0.5))
+            ok = (min(sh, sa) >= 0.6) or (max(sh, sa) >= 0.88 and min(sh, sa) >= (0.45 if same_t else 0.55))
             s = sh + sa + (0.2 if same_t else 0) + (0.05 if e['src'] == 'ps' else 0)
             if ok and s > score:
-                best, score = i, s
+                best, score, bswap = i, s, swap
         if best is not None:
-            ids[str(a['match']['id'])] = best
+            ids[str(a['match']['id'])] = [best, 1] if bswap else best
     return ids
 
 
@@ -451,7 +460,7 @@ def releve(force=False):
                 ev = j.get('events') or []
                 for e in ev:
                     t = datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000
-                    if t0 - 3600000 <= t < t1 and e.get('home') and e.get('away'):
+                    if max(t0 - 3600000, time.time() * 1000) <= t < t1 and e.get('home') and e.get('away') and not e.get('live'):
                         o = ps_keys(sp, e)
                         if o:
                             events.append({'s': sp, 'h': e['home'], 'a': e['away'], 't': int(t), 'lg': e.get('league'),
@@ -476,7 +485,7 @@ def releve(force=False):
         miss = {}
         for a in d['analyses']:
             lg = OA_LG.get(a['match'].get('lg'))
-            if lg and str(a['match']['id']) not in ids and t0 <= a['match']['ts'] < t1:
+            if lg and str(a['match']['id']) not in ids and max(t0, time.time() * 1000) <= a['match']['ts'] < t1:
                 miss[lg] = miss.get(lg, 0) + 1
         left = q.get('oa_left')
         budget = 16 if left is None else max(0, int((left - OA_RESERVE) / max(1, days_left(now))))
