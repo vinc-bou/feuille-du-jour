@@ -652,3 +652,14 @@ body.sheet-open { overflow: hidden; }
 .hc.st-won .hbet { color: var(--win); }
 .hc.st-lost .hbet { color: var(--loss); }
 .hc.st-void .hbet { color: var(--muted); }
+
+/* Accueil : carte « En direct » qui tourne, pari phare cliquable */
+.hero .hteams { cursor: pointer; }
+.lcard .lslides { display: grid; }
+.lcard .lslide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .45s ease; cursor: pointer; }
+.lcard .lslide.on { opacity: 1; visibility: visible; }
+.lcard .lcomp { color: var(--muted); font-size: 12px; text-align: right; margin: -2px 0 2px; }
+.lcard .ldots { display: inline-flex; gap: 5px; align-items: center; }
+.lcard .ldots i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); cursor: pointer; }
+.lcard .ldots i.on { background: var(--accent); }
+.lcard a.lmore { display: block; cursor: pointer; }

@@ -1012,7 +1012,7 @@
       const x = hero.a && hero.a.match, on = state.played.has(hero.id);
       heroHtml = `<section class="card hero fade"><div>
         <div class="tag">Pari phare ${up.length < r.top.length ? 'à venir' : 'du jour'}</div>
-        <div class="hteams"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
+        <div class="hteams" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
         <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(hero.comp)}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span>${tvShort(hero.a) ? `<span><svg class="ic" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-tv"/></svg> <b>${esc(tvShort(hero.a))}</b></span>` : ''}</div>
         <div class="hbet"><small>Le pari</small>${esc(hero.label)}</div>${hero.adj ? `<div class="alchip" style="background:rgba(47,191,113,.12);color:var(--accent);border-color:rgba(47,191,113,.4)">Compo officielle prise en compte : ${t.pct(hero.adj.p0)} → ${t.pct(hero.p)}</div>` : ''}${matchAlert(hero) ? `<div class="alchip">Alerte compo sur ce match${betAlert(hero) ? ' : ce pari est concerné' : ''}</div>` : ''}
         <p class="why">${esc(shortWhy(App.why(hero)))}</p>
@@ -1031,12 +1031,19 @@
     const lv = inPlay[0] || lb.filter(b => !(state.live[b.id] || {}).result).sort((a, b) => b.ts - a.ts)[0];
     let liveHtml;
     if (lv) {
-      const l = state.live[lv.id] || {}, x = lv.a && lv.a.match;
-      const st = l.result ? `<span class="res-${l.result}">${RES[l.result]}</span>` : l.st === 'in' ? '<span style="color:var(--live)">en cours</span>' : '<span>bientôt</span>';
-      liveHtml = `<section class="card lcard fade" data-gotab="live" style="cursor:pointer"><div class="cardh">${l.st === 'in' ? '<span class="pulse"></span>' : ''}En direct<span class="r">${esc(lv.comp)}</span></div>
-        <div class="lm"><div class="t">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><div class="score num">${esc(l.score || '–')}<small>${esc(l.st === 'in' ? l.detail || '' : '')}</small></div><div class="t">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
-        <div class="lpick"><span>${esc(lv.label)} · <b>${t.pct(lv.p)}</b></span>${st}</div>
-        ${inPlay.length > 1 ? `<div class="lmore">+ ${inPlay.length - 1} autre${inPlay.length > 2 ? 's' : ''} en cours ›</div>` : ''}</section>`;
+      // carte « En direct » qui tourne entre les matchs en cours (un clic ouvre l'analyse du match affiché)
+      const slides = inPlay.length ? inPlay.slice(0, 12) : [lv];
+      const cur = (state.liveIdx || 0) % slides.length;
+      const slide = (b, i) => {
+        const l = state.live[b.id] || {}, x = b.a && b.a.match;
+        const st = l.result ? `<span class="res-${l.result}">${RES[l.result]}</span>` : l.st === 'in' ? '<span style="color:var(--live)">en cours</span>' : '<span>bientôt</span>';
+        return `<div class="lslide${i === cur ? ' on' : ''}" data-openbet="${esc(b.id)}" title="Voir l’analyse du match"><div class="lcomp">${esc(b.comp)}</div>
+          <div class="lm"><div class="t">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><div class="score num">${esc(l.score || '–')}<small>${esc(l.st === 'in' ? l.detail || '' : '')}</small></div><div class="t">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
+          <div class="lpick"><span>${esc(b.label)} · <b>${t.pct(b.p)}</b></span>${st}</div></div>`;
+      };
+      liveHtml = `<section class="card lcard fade"><div class="cardh">${inPlay.length ? '<span class="pulse"></span>' : ''}En direct${slides.length > 1 ? `<span class="r ldots">${slides.map((_, i) => `<i data-ldot="${i}" class="${i === cur ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div>
+        <div class="lslides">${slides.map(slide).join('')}</div>
+        ${inPlay.length > 1 ? `<a class="lmore" data-gotab="live">Les ${inPlay.length} matchs en cours ›</a>` : ''}</section>`;
     } else {
       const nx = [...up].sort((a, b) => a.ts - b.ts)[0];
       liveHtml = `<section class="card lcard fade"><div class="cardh">En direct</div><p style="color:var(--muted);margin:10px 0 0;font-size:14px">Aucun match de la sélection en cours.${nx ? `<br>Prochain : <b style="color:var(--text)">${esc(nx.matchName)}</b> à ${d.hm(nx.ts)}.` : ''}</p></section>`;
@@ -1151,6 +1158,13 @@
   window.addEventListener('popstate', () => { if (state.sheet) closeSheet(true); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sheet) closeSheet(); });
   async function render() { await renderView(); if (state.sheet) renderSheet(); }
+  function showLive(i) {
+    const sl = view.querySelectorAll('.lcard .lslide'); if (sl.length < 2) return;
+    state.liveIdx = ((i % sl.length) + sl.length) % sl.length;
+    sl.forEach((x, k) => x.classList.toggle('on', k === state.liveIdx));
+    view.querySelectorAll('.lcard .ldots i').forEach((x, k) => x.classList.toggle('on', k === state.liveIdx));
+  }
+  setInterval(() => { if (state.tab === 'home' && !state.sheet && !document.hidden) showLive((state.liveIdx || 0) + 1); }, 6000);
   async function renderView() {
     const searching = !!state.q.trim();
     document.querySelectorAll('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]').forEach(b => b.classList.toggle('on', !searching && b.dataset.tab === state.tab));
@@ -1281,6 +1295,8 @@
       try { if (navigator.share) await navigator.share({ title: 'L’Analyste', text: 'L’Analyste : analyse des matchs du jour', url }); else { await navigator.clipboard.writeText(url); e.target.textContent = 'Lien copié ✓'; } } catch (err) { /* partage annulé */ }
       return;
     }
+    const ld = e.target.closest('[data-ldot]');
+    if (ld) { showLive(+ld.dataset.ldot); return; }
     const am = !e.target.closest('[data-openbet], button, a') && e.target.closest('[data-almatch]');
     if (am && am.dataset.almatch) {
       const id = am.dataset.almatch;
