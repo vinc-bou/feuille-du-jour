@@ -123,7 +123,11 @@
   valueOf / appPicks / portefeuille de l'app au vrai prix (v.app.wx). Winamax paie « +0,5 but » ≈ 1,01. Pas fait : marge apprise.
 - Cote de clôture (08/11) : cotes_api.py --cloture dans compos.yml (15 min) : paris suivis (top + app) qui commencent
   dans 35 min -> page 1-2 PulseScore (max 8 req/jour, réserve 14/jour pour le matin) -> en-ligne/clv.json {rec[mo, co]}.
-  Historique : carte « Cote du matin contre cote finale » (conclure à partir de 200 paris). Ensuite : lecture de l'actu par IA.
+  Historique : carte « Cote du matin contre cote finale » (conclure à partir de 200 paris).
+- Actualité par IA (08/11) : routine cloud trig_01QCHJej1S7hKQSZDBnNvWzD (Sonnet, cron 0 7,15 UTC = 8 h/16 h l'hiver,
+  9 h/17 h l'été) : actu.py --liste -> recherche web (absents, incertains, rotation, contexte, sources https ; jamais de
+  site de paris) -> actu.py --ecrire -> en-ligne/actu.json (format compos, src 'actu') -> push main. js/compo.js l'applique
+  (incertain = poids 0,4 ; buteur incertain p×0,6) jusqu'à la compo officielle. Gérer : claude.ai/code/routines.
 - Cote mini la plus basse acceptée = 1,15 (choix utilisateur 08/11) : config minOdd, plancher dans engine (réglage
   ne descend plus dessous), deserialize complète une sélection faite avec l'ancien seuil, filtre aussi à l'affichage.
 - Banc d'essai foot 08/11 (copie Python du cœur de soccer.js, 4 165 matchs, 12 championnats, nov. 2025 -> nov. 2026,
@@ -138,13 +142,6 @@
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
 - Archive tennis Sackmann (miroir) : arrêtée au 25/06/2026. TML-Database : 2026 incomplet. ClubElo : en panne.
 
-## Limites connues
-- Pas d'Euroligue / Betclic Élite (absentes de la source), pas de changement d'entraîneur (aucune source
-  gratuite à jour : Transfermarkt arrêté au 6/07/2026), arbitres seulement Angleterre/Écosse,
-  pas de compositions, pas de cotes Winamax. Tennis : pas de source ouverte joignable (JeffSackmann introuvable).
-- Accès téléphone : nécessite d'héberger les fichiers (ex. GitHub Pages, gratuit) — non fait.
-
-## À faire / idées
-- Nom définitif de l'app.
-- Hébergement gratuit pour le téléphone.
-- Suivre l'historique réel quelques semaines puis réajuster les modèles.
+## Limites connues / à faire
+- Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
+  ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles.
