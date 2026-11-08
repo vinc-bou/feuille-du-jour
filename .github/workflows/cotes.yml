@@ -13,7 +13,7 @@ on:
       mode:
         description: 'releve = relevé du jour ; test = vérifier les clés ; echantillon = structure des paris'
         type: choice
-        options: [releve, test, echantillon]
+        options: [releve, test, echantillon, noms]
         default: releve
 
 permissions:

@@ -540,11 +540,31 @@ def reassocier():
         print(f'Cotes reliées à nouveau : {len(ids)} matchs')
 
 
+def noms(key):
+    """1 requête : noms Winamax des paris « plus / moins » du foot (pour vérifier la correspondance)."""
+    st, h, body, _ = call(f'{PS}/soccer/events?limit=30&page=3', {'X-Secret': key})
+    import collections
+    cnt = collections.Counter()
+    for e in (json.loads(body).get('events') or [])[:12]:
+        for m in e.get('markets') or []:
+            if 'OVER_UNDER' in (m.get('canonicalMarket') or ''):
+                sel = {x.get('canonicalOutcome'): x.get('odds') for x in m.get('selections') or []}
+                cnt[(m.get('canonicalMarket'), m.get('period'), m.get('rawName'), m.get('marketId', '').split('|')[0])] += 1
+                if e is (json.loads(body).get('events') or [None])[0]:
+                    pass
+        print(e['home'], e['away'], [(m.get('rawName'), m.get('line'), m.get('isActive'), [x.get('odds') for x in m.get('selections') or []]) for m in e.get('markets') or [] if m.get('canonicalMarket') == 'OVER_UNDER' and m.get('period') == 'FULL_TIME'])
+        break
+    for k, v in cnt.most_common(40):
+        print(v, k)
+
+
 if __name__ == '__main__':
     if '--releve' in sys.argv:
         releve(force='--force' in sys.argv)
     if '--associer' in sys.argv:
         reassocier()
+    if '--noms' in sys.argv:
+        noms(os.environ.get('PULSESCORE_KEY', '').strip())
     if '--echantillon' in sys.argv:
         echantillon(os.environ.get('PULSESCORE_KEY', '').strip())
     if '--test' in sys.argv:
