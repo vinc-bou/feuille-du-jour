@@ -1,6 +1,6 @@
 {
 "day": "20261108",
-"made": 1794161508.7471318,
+"made": 1794168713.1223319,
 "rec": [
 {
 "match_id": "401875549",
@@ -207,7 +207,7 @@
 "match_id": "api:soccer:1493232",
 "match": "Central Cordoba - Lanus",
 "kickoff": 1794177000.0,
-"at": 1794161508.7471318,
+"at": 1794168713.1223319,
 "src": "actu",
 "sides": {
 "h": {
@@ -222,8 +222,12 @@
 }
 },
 "players": {},
-"notes": [],
-"sources": []
+"notes": [
+"Match de la 16e journée de la zone A du Torneo Clausura, dimanche au Madre de Ciudades ; Central Córdoba cherche à stopper sa mauvaise série face à Lanús."
+],
+"sources": [
+"https://www.diariopanorama.com/noticia/571790/central-cordoba-ya-tiene-arbitro-confirmado-para-recibir-lanus-liga-profesional"
+]
 }
 ]
 }
