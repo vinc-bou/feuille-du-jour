@@ -112,15 +112,17 @@
 - NE PAS lire winamax.fr automatiquement : leurs CGU interdisent robots et récupération de données (risque de
   fermeture du compte de l'utilisateur). Essai du 08/11 abandonné. Cotes Winamax = estimations (VALUE_F, SAFE_F)
   ou saisie manuelle par l'utilisateur. Constaté sur une page : « X gagne sans concéder de but » existe (groupe Score gardé).
-- Cotes Winamax par API (accord utilisateur 08/11) : PulseScore (source principale, 500 req/mois, /api/winamax/...,
-  en-tête X-Secret) + The Odds API (complément, winamax_fr, 500 crédits/mois = sport+marché+région). cotes_api.py --test
-  et workflow cotes.yml (lancement manuel). Secrets OK. Test 08/11 : PulseScore https://api.pulsescore.net/api/winamax/
-  {soccer,tennis,basketball,handball,volleyball}/events?limit=30&page=N (Winamax FR : noms en français ; foot 389 matchs
-  = 13 pages ; marchés canonicalMarket MATCH_RESULT, DOUBLE_CHANCE, OVER_UNDER, HOME/AWAY_OVER_UNDER, ASIAN_HANDICAP,
-  HOME/AWAY_WIN_TO_NIL, ANYTIME_GOALSCORER, mi-temps… ; icehockey/rugby = 404, nom à trouver ; 1 req/s). The Odds API :
-  winamax_fr OK (Ligue 1 15/15), 2 crédits par championnat pour h2h+totals. À FAIRE : relevé 5 h 30 Paris (crons UTC +
-  contrôle heure Paris), fichier daté, relance 6 h si absent/incomplet, compteur de quota ; app : vraie cote, retrait
-  des paris absents de Winamax, portefeuille et « paris qui rapportent » au vrai prix.
+- Cotes Winamax par API (08/11, EN SERVICE) : cotes_api.py --releve (workflow cotes.yml, crons 03:30/04:30/05:00 UTC,
+  le script attend 5 h 15 Paris ; 2e passage = sports manquants seulement). PulseScore (500 req/mois, budget du jour =
+  reste/jours restants, max 20 ; sports tennis, ice-hockey, rugby-union, handball, volleyball, basketball, soccer ; pages
+  jusqu'au dernier match analysé) puis The Odds API (championnats OA_LG dont des matchs à venir manquent, budget du jour).
+  Sortie en-ligne/cotes.json {day, ids: idMatch -> index (ou [index,1] = joueurs inversés), ev[{s,h,a,t,src,o}]} ; clés
+  ps_keys (1x2, dc, tot, team, btts, nil, hcp ,5, cs, ht1x2, htot, htft, sc:<nom>, win, set1, nsets, games, ghcp,
+  setscore). Quota : en-ligne/cotes-quota.json. compos.yml relance --associer (sans requête). Modes --test,
+  --echantillon, --noms (diagnostic). App : js/cotes.js (info(b) = {odd} | false = pas proposé | null), pastille
+  « Winamax x,xx » (verte ≥ cote mini, orange ▼ dessous, grise « Pas sur Winamax »), betOk retire les paris absents,
+  valueOf / appPicks / portefeuille de l'app au vrai prix (v.app.wx). Constat 08/11 : Winamax paie « +0,5 but » ≈ 1,01
+  (sous la cote mini). Pas fait : apprentissage de la marge pour les matchs non couverts.
 - À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 
 ## Sources étudiées et écartées (2026-11-06)
