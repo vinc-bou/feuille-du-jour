@@ -365,8 +365,8 @@
         <td class="mt">${teamsHtml(b.a)}</td>
         <td class="bet">${esc(b.label)}</td>
         <td class="rel"><span class="v num">${t.pct(b.p)}</span>${adjTag(b)}<div class="bar"><div style="width:${Math.round(b.p * 100)}%"></div></div></td>
-        <td class="odd num">${t.odd(b.p)}${wxChip(b)}</td>
-        <td class="conf ${confCls(b.conf)}"><i></i>${confTxt(b.conf)}</td>
+        <td class="odd num"><span class="oddv">${t.odd(b.p)}</span>${wxChip(b)}</td>
+        <td class="conf ${confCls(b.conf)}"><span class="oddm">cote mini <b class="num">${t.odd(b.p)}</b> · </span><i></i>${confTxt(b.conf)}</td>
         <td class="notes" data-meta="${esc(d.hm(b.ts) + ' · ' + b.comp)}">${f.value && b.val ? `<span class="valn">Winamax ≈ ${t.num(b.val.odd, 2)} · +${Math.round((b.val.ev - 1) * 100)} %</span>` : ''}${aIds.has(b.id) ? '<span class="appn">Joué par l’app</span>' : ''}${betAlert(b) ? '<span class="altag">Alerte compo</span>' : matchAlert(b) ? '<span class="trap">Compo modifiée</span>' : ''}${b.a.compo ? '<span class="cmpn">Compo prise en compte</span>' : ''}${[...b.notes, ...b.a.tags.filter(x => !b.notes.includes(x) && x !== 'Match piège')].slice(0, 3).map(n => `<span class="${n === 'Match piège' ? 'trap' : ''}">${esc(n)}</span>`).join('')}</td>
         ${r.replay ? `<td class="res res-${b.result}">${RES[b.result] || ''}<div style="color:var(--dim);font-size:12px">${esc(realScore(b.a))}</div></td>` : ''}
       </tr>`;

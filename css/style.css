@@ -149,6 +149,9 @@ tr.detail td { background: var(--panel); padding: 12px 16px 14px 50px; }
   .grid td.rel .bar { display: none; }
   .grid td.odd { grid-area: odd; width: auto; text-align: right; }
   .grid td.conf { grid-area: conf; text-align: right; }
+  .grid td.odd .oddv { display: none; }
+  .grid td.conf .oddm { display: inline; color: var(--muted); }
+  .grid td.conf .oddm b { color: var(--text, #e8e8e8); font-weight: 600; }
   .grid td.notes { grid-area: meta; }
   .grid td.notes::before { content: attr(data-meta); color: var(--dim); margin-right: 6px; }
   tr.detail { display: block; } tr.detail td { display: block; padding: 10px 12px; }
@@ -558,3 +561,6 @@ td.odd .wxc { display: block; margin: 3px 0 0; width: max-content; margin-left: 
 .hsortbar span { color: var(--muted); margin-right: 2px; }
 .hsortbar button { background: transparent; border: 1px solid var(--line2); color: var(--muted); border-radius: 999px; padding: 3px 10px; font: inherit; cursor: pointer; }
 .hsortbar button.on { border-color: var(--accent); color: var(--accent); background: rgba(47, 191, 113, .1); }
+
+/* cote mini à côté de la confiance (téléphone seulement) */
+.oddm { display: none; }
