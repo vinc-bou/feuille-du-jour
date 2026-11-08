@@ -490,7 +490,7 @@
   // cote d'un pronostic passé : cote mini + vraie cote Winamax si elle a été relevée le matin
   function histOdd(v) {
     const b = v.bet, wx = v.wx || (v.app && v.app.wx), mini = Math.round(100 / b.p) / 100;
-    return `<span title="Cote mini">${t.odd(b.p)}</span>${wx ? ` <span class="wxc ${wx >= mini ? 'ok' : 'lo'}" title="Cote Winamax relevée le matin">W ${t.num(wx, 2)}</span>` : ''}`;
+    return `<span class="hch" title="Cote mini">cote mini ${t.odd(b.p)}</span>${wx ? `<span class="hch ${wx >= mini ? 'ok' : 'lo'}" title="Cote Winamax relevée le matin">W ${t.num(wx, 2)}${wx >= mini ? '' : ' ▼'}</span>` : ''}`;
   }
   // Garde dans l'historique la vraie cote Winamax du matin (les cotes du jour sont remplacées le lendemain)
   async function stampWx() {
@@ -502,10 +502,29 @@
       if (odd) { v.wx = odd; await App.db.put('history', k, v); }
     }
   }
-  function histRow(v) {
-    const b = v.bet;
-    return `<tr class="hrow ${v.played ? 'is-played' : ''}" data-h="${esc(v._k)}"><td class="n" style="width:30px;color:var(--muted)">${v.extra ? '' : b.rank}</td><td>${v.played ? '<span class="mine">Joué</span> ' : ''}${esc(b.label)}${v.result === null && matchAlert(b) ? ` <span class="altag2">${betAlert(b) ? 'Alerte compo' : 'Compo modifiée'}</span>` : ''}</td><td style="color:var(--muted)">${esc(b.matchName)}</td><td class="n" style="color:var(--muted)">${d.hm(b.ts)}</td><td class="n hodd">${histOdd(v)}</td><td class="n">${t.pct(b.p)}</td><td class="n res-${v.result || 'pending'}" style="width:80px">${RESTXT(v)}</td></tr>`
-      + (state.hopen === v._k ? `<tr class="hdetail"><td colspan="7">${histDetail(v)}</td></tr>` : '');
+  // Historique en cartes : barre de couleur (gagné / perdu / en attente), pari, match, cotes en pastilles
+  const RICON = { won: 'ti-check', lost: 'ti-x', void: 'ti-minus' };
+  function histRow(v, showDay) {
+    const b = v.bet, st = v.result || 'pending';
+    const when = showDay ? `${esc(longDate(b.ts))} · ${d.hm(b.ts)}` : `${b.sport === 'tennis' ? '≈ ' : ''}${d.hm(b.ts)}`;
+    return `<div class="hc hrow st-${st}${v.played ? ' is-played' : ''}${state.hopen === v._k ? ' open' : ''}" data-h="${esc(v._k)}"><i class="hs"></i>
+      <div class="hb"><div class="ht">${v.played ? '<span class="mine">Joué</span> ' : ''}${esc(b.label)}${v.result === null && matchAlert(b) ? ` <span class="altag2">${betAlert(b) ? 'Alerte compo' : 'Compo modifiée'}</span>` : ''}</div>
+        <div class="hm">${esc(b.matchName)} · ${esc(b.comp || '')} · ${when}</div><div class="hchips">${histOdd(v)}${!v.extra && b.rank ? `<span class="hch">n° ${b.rank}</span>` : ''}</div></div>
+      <div class="hr"><div class="hp num">${t.pct(b.p)}</div><div class="hres">${RICON[v.result] ? `<i class="hic ${RICON[v.result]}"></i>` : ''}${RESTXT(v)}</div></div></div>`
+      + (state.hopen === v._k ? `<div class="hdetail hcard-detail">${histDetail(v)}</div>` : '');
+  }
+  // Liste de cartes ; regroupée par jour (avec bilan du jour) quand l'ordre est chronologique
+  function histList(list, withHead) {
+    const k = state.hv.sort || 'auto';
+    const days = [...new Set(list.map(v => v.day))];
+    const head = (day, l) => {
+      const dn = l.filter(isDone), r = rateOf(dn);
+      return `<div class="hday"><b>${esc(longDate(keyDate(day)))}</b><span>${dn.length ? `${wonN(dn)} / ${dn.length} gagnés · ${t.pct(r)}` : 'en attente'}</span></div>${dn.length ? `<div class="hbar"><i style="width:${Math.round(r * 100)}%"></i></div>` : ''}`;
+    };
+    if ((days.length > 1 && (k === 'auto' || k === 'time')) || (withHead && days.length === 1)) {
+      return `<div class="hlist">${days.map(day => { const l = list.filter(v => v.day === day); return head(day, l) + l.map(v => histRow(v)).join(''); }).join('')}</div>`;
+    }
+    return `<div class="hlist">${list.map(v => histRow(v, days.length > 1)).join('')}</div>`;
   }
   /* ---------- Historique : bilan par période, calendrier, portefeuille simulé ---------- */
   const keyDate = k => new Date(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6));
@@ -604,7 +623,7 @@
     const dn = x.l.filter(isDone), ord = { lost: 0, null: 1, void: 2, won: 3 };
     const list = hsort(x.l, (a, b) => ord[a.result] - ord[b.result] || a.bet.ts - b.bet.ts);
     return `<div class="sect pdet"><h3><i style="background:${x.c}"></i>${esc(title)} : ${esc(x.k)} <span style="color:var(--muted);font-size:14px">${dn.length ? `${wonN(dn)}/${dn.length} gagnés · réussite ${t.pct(rateOf(dn))} pour ${t.pct(expOf(dn))} annoncés` : 'en attente'}</span><button class="btn2" data-pie="${esc(state.hv.pie)}" style="float:right">Fermer</button></h3>
-      ${hsortBar()}<table class="mini">${list.slice(0, 80).map(histRow).join('')}</table>${list.length > 80 ? `<p class="warn">Les 80 premiers sur ${list.length}.</p>` : ''}</div>`;
+      ${hsortBar()}${histList(list.slice(0, 80))}${list.length > 80 ? `<p class="warn">Les 80 premiers sur ${list.length}.</p>` : ''}</div>`;
   }
 
   function calendarHtml(bets) {
@@ -783,11 +802,11 @@
     if (mine.length) {
       const md = mine.filter(isDone);
       html += `<div class="sect"><h3>Mes paris joués <span style="color:var(--muted);font-size:14px">${md.length ? `${wonN(md)}/${md.length} gagnés` : 'en attente'}</span></h3>
-        ${hsortBar()}<table class="mini">${hsort(mine, (a, b) => b.bet.ts - a.bet.ts).slice(0, 60).map(histRow).join('')}</table></div>`;
+        ${hsortBar()}${histList(hsort(mine, (a, b) => b.bet.ts - a.bet.ts).slice(0, 60))}</div>`;
     } else if (per === 'yday' || per === 'day') html += '<p class="warn">Astuce : cochez la case <strong>Joué</strong> devant les paris que vous jouez, ils seront suivis à part ici.</p>';
     // Détail : un jour → tous ses pronostics ; plusieurs jours → un résumé par jour
     if (from === to) {
-      html += `<div class="sect"><h3>Tous les pronostics</h3>${hsortBar()}<table class="mini">${hsort(bets, (a, b) => a.bet.rank - b.bet.rank).map(histRow).join('')}</table></div>`;
+      html += `<div class="sect"><h3>Tous les pronostics</h3>${hsortBar()}${histList(hsort(bets, (a, b) => a.bet.rank - b.bet.rank), true)}</div>`;
     } else {
       const days = Object.entries(groupBy(bets, v => v.day)).sort((a, b) => b[0].localeCompare(a[0]));
       html += `<div class="sect"><h3>Par jour</h3><table class="mini"><tr><td style="color:var(--muted)">Jour</td><td class="n" style="color:var(--muted)">Gagnés</td><td class="n" style="color:var(--muted)">Réel</td><td class="n" style="color:var(--muted)">Annoncé</td></tr>${days.map(([k, l]) => { const dn = l.filter(isDone); return `<tr class="hrow" data-hday="${k}"><td>${esc(longDate(keyDate(k)))}</td><td class="n">${dn.length ? `${wonN(dn)}/${dn.length}` : 'en attente'}</td><td class="n">${dn.length ? t.pct(rateOf(dn)) : ''}</td><td class="n">${dn.length ? t.pct(expOf(dn)) : ''}</td></tr>`; }).join('')}</table></div>`;
@@ -865,7 +884,7 @@
       html += `<h3>Historique des pronostics${key ? ` · ${esc(longDate(date))}` : ''}</h3>`;
       [...new Set(hist.map(v => v.day))].forEach(day => {
         const l = hist.filter(v => v.day === day);
-        html += `<div style="color:var(--muted);margin:10px 0 4px">${esc(longDate(new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6))))}</div><table class="mini">${l.map(histRow).join('')}</table>`;
+        html += `<div style="color:var(--muted);margin:10px 0 4px">${esc(longDate(new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6))))}</div><div class="hlist">${l.map(v => histRow(v)).join('')}</div>`;
       });
     }
     // 3. Date : proposer d'ouvrir ce jour
@@ -1228,7 +1247,7 @@
     if (gd) { clearSearch(); document.querySelector(`#daySeg button[data-day="${gd.dataset.goday}"]`).click(); return; }
     const hit = e.target.closest('.hit');
     if (hit) { state.open = state.open === hit.dataset.s ? null : hit.dataset.s; render(); return; }
-    const hr = e.target.closest('tr.hrow');
+    const hr = !e.target.closest('a, button, input') && e.target.closest('.hrow');
     if (hr) { state.hopen = state.hopen === hr.dataset.h ? null : hr.dataset.h; render(); return; }
     const mr = e.target.closest('.mrow');
     if (mr) { state.open = state.open === mr.dataset.m ? null : mr.dataset.m; render(); return; }

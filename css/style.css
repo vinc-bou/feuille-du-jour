@@ -580,3 +580,33 @@ td.hodd .wxc { margin-left: 4px; }
 .share img { background: #fff; border-radius: 10px; padding: 6px; flex: 0 0 auto; }
 .share > div { flex: 1 1 240px; }
 .share p { margin: 0 0 8px; }
+
+/* Historique en cartes (08/11) */
+.hlist { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.hday { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 14px 0 2px; }
+.hday:first-child { margin-top: 2px; }
+.hday b { font-family: var(--display, inherit); font-size: 15px; display: inline-block; }
+.hday b::first-letter { text-transform: uppercase; }
+.hday span { color: var(--muted); font-size: 13px; }
+.hbar { height: 5px; border-radius: 3px; background: rgba(208, 87, 78, .55); overflow: hidden; margin-bottom: 4px; }
+.hbar i { display: block; height: 100%; background: var(--win); }
+.hc { display: grid; grid-template-columns: 4px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line2); border-radius: 12px; padding: 10px 14px 10px 0; cursor: pointer; overflow: hidden; transition: border-color .15s; }
+.hc:hover, .hc.open { border-color: rgba(47, 191, 113, .45); }
+.hc .hs { align-self: stretch; margin: -10px 0; background: var(--line2); }
+.hc.st-won .hs { background: var(--win); } .hc.st-lost .hs { background: var(--loss); } .hc.st-void .hs { background: var(--dim, #666); }
+.hc .ht { font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.hc .hm { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.hchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.hch { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, .06); color: var(--muted); white-space: nowrap; }
+.hch.ok { background: rgba(47, 191, 113, .14); color: var(--win); font-weight: 600; }
+.hch.lo { background: rgba(224, 160, 48, .15); color: #e0a030; font-weight: 600; }
+.hc .hr { text-align: right; white-space: nowrap; }
+.hc .hp { font-size: 17px; font-weight: 600; }
+.hc .hres { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.hc.st-won .hres { color: var(--win); } .hc.st-lost .hres { color: var(--loss); }
+.hc .hic { font-style: normal; margin-right: 4px; }
+.hc .hic.ti-check::before { content: '✓'; } .hc .hic.ti-x::before { content: '✗'; } .hc .hic.ti-minus::before { content: '–'; }
+.hc.is-played { border-color: rgba(47, 191, 113, .35); }
+.hcard-detail { background: var(--panel, rgba(255,255,255,.03)); border: 1px solid var(--line2); border-radius: 12px; padding: 12px 14px; margin-top: -4px; }
+@media (max-width: 860px) { .hc { gap: 10px; padding-right: 10px; } .hc .ht { font-size: 14px; } .hc .hp { font-size: 15px; } }
+@media (min-width: 1100px) { .hlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .hlist .hday, .hlist .hbar, .hlist .hcard-detail { grid-column: 1 / -1; } }
