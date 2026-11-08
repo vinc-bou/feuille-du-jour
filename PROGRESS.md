@@ -11,11 +11,9 @@
 - `Lancer.bat` : ouverture via un petit serveur local (python) si besoin.
 
 ## Fait (V1 à V1.3, 2026-11-06)
-- ESPN (sans clé) : foot Poisson + Dixon-Coles, corners/cartons, buteurs, revenants, contexte ; tennis Elo + surface ;
-  NBA forces att/déf. Backtest 6 semaines bien calibré. Cote juste mini réglable, 2 paris max par match.
+- ESPN (sans clé) : foot Poisson + Dixon-Coles, corners/cartons, buteurs ; tennis Elo ; NBA att/déf (backtest 6 sem.).
 - serveur.py : app + /api/fd (football-data : xG, arbitres, cotes), /api/tm (Transfermarkt), /api/euro (Euroligue).
 - Test à l'aveugle (Avant-hier/Hier) : sélection refaite au matin du jour J puis notée.
-
 ## Analyse automatique + compositions (2026-11-06, V1.4)
 - Tâches Windows (installer-tache.ps1 / desinstaller-tache.ps1) : « analyse 00h10 » (quotidienne, réveil du PC,
   rattrapage si manquée) et « ouverture de session » (auto.py --si-besoin).
@@ -140,11 +138,13 @@
   sans ballon gagne MOINS que prévu, 11 % vs 17 %). Affichage : classements dom/ext, possession, tag « Choc dom/ext ».
   Non testé : effet une fois mélangé aux bookmakers (MKW 0,7).
 - À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
-
 ## Sources étudiées et écartées (2026-11-06)
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
 - Archive tennis Sackmann (miroir) : arrêtée au 25/06/2026. TML-Database : 2026 incomplet. ClubElo : en panne.
-
 ## Limites connues / à faire
 - Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
   ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles.
+- EN COURS (08/11) passage privé : js/backup.js (sauvegarde/restauration + pont iframe ancienne adresse -> *.workers.dev),
+  worker/ (Worker « analyste » : sert le dépôt privé via jeton GH lecture, Cloudflare Access vérifié par JWT, crons
+  */30 compos si match proche + cotes 3h30/4h30/5h), worker.yml (secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
+  WORKER_GH_TOKEN, ACCESS_TEAM, ACCESS_AUD). Reste : jetons, Access, test, restreindre okOrigin, dépôt privé, compos cron 2 h.
