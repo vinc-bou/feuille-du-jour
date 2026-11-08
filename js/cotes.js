@@ -1,7 +1,10 @@
 /* Vraies cotes Winamax du jour (en-ligne/cotes.json), relevées vers 5 h 30 par des API de cotes
    (PulseScore, The Odds API) — jamais en lisant winamax.fr. cotes_api.py relie chaque match de l'analyse à sa cote. */
 App.cotes = (() => {
-  let C = null;
+  let C = null, F = null;
+  // facteurs de marge appris (en-ligne/marge.json, 30 jours de vraies cotes) : cote Winamax ≈ cote juste × facteur
+  fetch('en-ligne/marge.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { F = j && j.fac; }).catch(() => {});
+  const factor = (kind, k) => { const g = F && F[kind]; const x = g && (g[k] || g['*']); return x ? x.f : null; };
   const load = () => fetch('en-ligne/cotes.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
     .then(j => { const ch = JSON.stringify(j && [j.made, j.ids]) !== JSON.stringify(C && [C.made, C.ids]); C = j; return ch; })
     .catch(() => false);
@@ -70,5 +73,5 @@ App.cotes = (() => {
   }
   const odd = b => { const r = info(b); return r ? r.odd : null; };
   const meta = () => C ? { day: C.day, made: C.made, n: Object.keys(C.ids || {}).length, src: C.src } : null;
-  return { ready, load, info, odd, meta };
+  return { ready, load, info, odd, meta, factor };
 })();

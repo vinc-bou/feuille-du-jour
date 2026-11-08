@@ -333,7 +333,7 @@ App.engine = (() => {
     // au moins 40 % de chances (pas de coups de poker) ; un écart énorme avec le marché = donnée douteuse
     const wx = App.cotes.odd(b); // vraie cote Winamax (relevé du matin) si on l'a
     if ((!pm && !wx) || b.conf < 0.6 || b.p < 0.4) return null;
-    const odd = wx || VALUE_F / pm, ev = b.p * odd;
+    const odd = wx || (App.cotes.factor('value', b.settle.k) || VALUE_F) / pm, ev = b.p * odd;
     return ev > 1.25 ? null : { pm, odd, ev, real: !!wx };
   }
   function appPicks(all, now = Date.now()) {
@@ -345,7 +345,7 @@ App.engine = (() => {
       .forEach(x => { if (out.length < APP.value && !used.has(x.b.ref.id)) { used.add(x.b.ref.id); out.push({ id: x.b.id, odd: +x.odd.toFixed(2), wx: x.v.real ? x.odd : null, kind: 'valeur', pm: x.pm, b: x.b }); } });
     const nV = out.length;
     all.filter(b => ok(b) && 1 / b.p >= APP.minOdd && 1 / b.p <= APP.maxOdd).sort((x, y) => y.score - x.score)
-      .forEach(b => { if (out.length < nV + APP.reliable && !used.has(b.ref.id)) { used.add(b.ref.id); out.push({ id: b.id, odd: +(App.cotes.odd(b) || Math.max(1.01, SAFE_F / b.p)).toFixed(2), wx: App.cotes.odd(b), kind: 'fiable', b }); } });
+      .forEach(b => { if (out.length < nV + APP.reliable && !used.has(b.ref.id)) { used.add(b.ref.id); out.push({ id: b.id, odd: +(App.cotes.odd(b) || Math.max(1.01, (App.cotes.factor('safe', b.settle.k) || SAFE_F) / b.p)).toFixed(2), wx: App.cotes.odd(b), kind: 'fiable', b }); } });
     return out;
   }
 

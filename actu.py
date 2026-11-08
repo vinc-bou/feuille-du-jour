@@ -74,6 +74,37 @@ def liste():
     print(json.dumps(t, ensure_ascii=False, indent=1))
 
 
+_ROSTERS = {}
+
+
+def roster(lg, team_id):
+    """Effectif ESPN d'une équipe : {nom: (poste G/D/M/F, part des matchs commencés comme titulaire)}."""
+    k = (lg, team_id)
+    if k in _ROSTERS:
+        return _ROSTERS[k]
+    out = {}
+    try:
+        import urllib.request, gzip
+        req = urllib.request.Request(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/teams/{team_id}/roster',
+                                     headers={'User-Agent': 'L-Analyste/1.0', 'Accept-Encoding': 'gzip'})
+        raw = urllib.request.urlopen(req, timeout=20).read()
+        try:
+            raw = gzip.decompress(raw)
+        except Exception:
+            pass
+        rows = []
+        for x in json.loads(raw).get('athletes', []):
+            st = {s['name']: s.get('value') or 0 for c in (x.get('statistics') or {}).get('splits', {}).get('categories', []) for s in c['stats']}
+            rows.append((x.get('displayName'), (x.get('position') or {}).get('abbreviation', '?'), st.get('appearances', 0) - st.get('subIns', 0), st.get('appearances', 0)))
+        games = max([r[3] for r in rows] + [1])
+        out = {r[0]: (r[1], round(max(0, r[2]) / games, 2)) for r in rows if r[0]}
+        time.sleep(0.5)
+    except Exception as e:
+        print('effectif ESPN indisponible', lg, team_id, e)
+    _ROSTERS[k] = out
+    return out
+
+
 def clean_str(s, n):
     return re.sub(r'\s+', ' ', str(s or '')).strip()[:n]
 
@@ -103,6 +134,7 @@ def ecrire(path):
             S = m.get(s) if isinstance(m.get(s), dict) else {}
             team = x[s]['short']
             scorers = [sc for sc in (a.get('scorers') or []) if sc.get('team') == team]
+            ros = roster(x.get('lg'), x[s].get('id')) if x.get('lg') and '.' in str(x.get('lg')) and x[s].get('id') else {}
             out = []
             for p in (S.get('absents') or [])[:12]:
                 if not isinstance(p, dict):
@@ -113,8 +145,10 @@ def ecrire(path):
                     continue
                 sc = next((sc for sc in scorers if same_player(sc['name'], nom)), None)
                 pn = sc['name'] if sc else nom
+                rk = next((n for n in ros if same_player(n, nom)), None)
+                pos, start = ros[rk] if rk else (None, None)
                 out.append({'pn': pn, 'st': st, 'share': round(sc.get('share') or 0, 4) if sc else 0,
-                            'raison': clean_str(p.get('raison'), 60)})
+                            'raison': clean_str(p.get('raison'), 60), 'pos': pos, 'start': start})
                 r['players'][pn] = st
             r['sides'][s] = {'team': team, 'out': out, 'changes': 4 if S.get('rotation') is True else None}
         ctx = clean_str(m.get('contexte'), 200)

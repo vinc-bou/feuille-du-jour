@@ -43,6 +43,24 @@ App.compo = (() => {
         f[s].att *= 1 - Math.min(0.3, lost * 0.6);
         why.push(`${S.team} : ${out.map(lab).join(', ')} (${pct(lost)} des buts de l’équipe)`);
       } else if (out.length && rec.src === 'actu') why.push(`${S.team} : ${out.map(lab).join(', ')}`);
+      // Titulaires habituels absents (poste + part des matchs commencés, effectif ESPN) : gardien et défenseurs
+      // affaiblissent la défense, milieux un peu les deux, attaquants l'attaque (si leurs buts ne sont pas déjà comptés).
+      // Effets volontairement prudents (estimation, pas encore validée sur des matchs passés).
+      let dAtt = 1, dDef = 1;
+      const regs = [];
+      out.forEach(o => {
+        if (!o.pos || !(o.start >= 0.4)) return;
+        const w = (W[o.st] ?? 0.7) * o.start;
+        if (o.pos === 'G') dDef *= 1 + 0.06 * w;
+        else if (o.pos === 'D') dDef *= 1 + 0.035 * w;
+        else if (o.pos === 'M') { dAtt *= 1 - 0.015 * w; dDef *= 1 + 0.015 * w; }
+        else if (o.pos === 'F' && !(o.share > 0.005)) dAtt *= 1 - 0.025 * w;
+        regs.push(`${o.pn} (${{ G: 'gardien', D: 'défenseur', M: 'milieu', F: 'attaquant' }[o.pos] || o.pos}, titulaire ${pct(o.start)} des matchs)`);
+      });
+      if (regs.length) {
+        f[s].att *= Math.max(0.85, dAtt); f[s].def *= Math.min(1.15, dDef);
+        why.push(`${S.team} : titulaires habituels touchés — ${regs.join(', ')}`);
+      }
       const c = S.changes;
       if (c >= 3) {
         f[s].att *= 1 - 0.02 * (c - 2);

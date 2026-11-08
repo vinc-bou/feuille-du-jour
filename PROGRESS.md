@@ -128,6 +128,11 @@
   9 h/17 h l'été) : actu.py --liste -> recherche web (absents, incertains, rotation, contexte, sources https ; jamais de
   site de paris) -> actu.py --ecrire -> en-ligne/actu.json (format compos, src 'actu') -> push main. js/compo.js l'applique
   (incertain = poids 0,4 ; buteur incertain p×0,6) jusqu'à la compo officielle. Gérer : claude.ai/code/routines.
+- Absents titulaires (08/11) : actu.py ajoute poste + part de titularisations (effectif ESPN /teams/{id}/roster) ;
+  compo.js : gardien def +6 %, défenseur +3,5 %, milieu att −1,5 %/def +1,5 %, attaquant non buteur att −2,5 % (× statut ×
+  titularisations, plafonds ±15 %, estimation non validée). Marge Winamax apprise : cotes_api.marge -> en-ligne/marge.json
+  (médiane cote Winamax × proba, par type, 30 j, n ≥ 30) ; App.cotes.factor remplace SAFE_F 0,91 / VALUE_F 0,875 (mesuré
+  08/11 : sûrs 0,877, valeur 0,886).
 - Cote mini la plus basse acceptée = 1,15 (choix utilisateur 08/11) : config minOdd, plancher dans engine (réglage
   ne descend plus dessous), deserialize complète une sélection faite avec l'ancien seuil, filtre aussi à l'affichage.
 - Banc d'essai foot 08/11 (copie Python du cœur de soccer.js, 4 165 matchs, 12 championnats, nov. 2025 -> nov. 2026,

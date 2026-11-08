@@ -350,7 +350,7 @@
       <select data-sort-sel="top" class="sortsel">${Object.entries(SORTS).filter(([k]) => k !== 'res' || r.replay).map(([k, v]) => [0, 1].map(rv => `<option value="${k}|${rv}" ${k === state.sort && !!rv === state.rev ? 'selected' : ''}>Trier : ${v[0]} (${v[1 + rv]})</option>`).join('')).join('')}</select>
       <span class="count">${rows.length} pari${rows.length > 1 ? 's' : ''}${f.oddMin || f.oddMax ? ' dans cette fourchette de cotes' : ''} · ${r.analyses.length} matchs analysés</span>
     </div>`;
-    if (f.value) html += `<p class="why"><b>Paris qui rapportent</b>Ici, l’app ne classe plus par fiabilité mais par gain attendu : ce sont les paris où la cote Winamax estimée (cote des bookmakers moins la marge habituelle de Winamax, environ 12 %) reste plus haute que la cote mini de l’app. Exemple : +8 % veut dire qu’en moyenne, 100 € misés sur ce type de pari rapportent 108 €. Jouez-le seulement si Winamax propose au moins la cote mini. Quand le relevé du matin a trouvé la vraie cote Winamax du pari (pastille « Winamax »), c’est elle qui est utilisée ; sinon l’app garde l’estimation.</p>`;
+    if (f.value) html += `<p class="why"><b>Paris qui rapportent</b>Ici, l’app ne classe plus par fiabilité mais par gain attendu : ce sont les paris où la cote Winamax estimée (cote des bookmakers moins la marge de Winamax, mesurée chaque matin) reste plus haute que la cote mini de l’app. Exemple : +8 % veut dire qu’en moyenne, 100 € misés sur ce type de pari rapportent 108 €. Jouez-le seulement si Winamax propose au moins la cote mini. Quand le relevé du matin a trouvé la vraie cote Winamax du pari (pastille « Winamax »), c’est elle qui est utilisée ; sinon l’app garde l’estimation.</p>`;
     if (!rows.length) return html + `<div class="empty">${f.value ? 'Aucun pari qui rapporte n’a été trouvé pour cette journée (ou avec ces filtres).' : 'Aucun pari ne correspond à ces filtres.'}</div>`;
     const th = (k, txt, st) => `<th data-sort="${k}" class="${state.sort === k ? 'sorted' : ''}" ${st ? `style="${st}"` : ''} title="Trier (cliquer à nouveau pour inverser)">${txt}${state.sort === k ? (state.rev ? ' ▲' : ' ▼') : ''}</th>`;
     html += `<table class="grid"><thead><tr><th class="pl" title="Cochez les paris que vous jouez">Joué</th><th style="text-align:right">#</th>${th('time', 'Heure')}${th('comp', 'Compétition')}${th('match', 'Match')}${th('group', 'Pari')}${th('rel', 'Fiabilité')}${th('odd', 'Cote mini')}${th('conf', 'Confiance')}<th>À savoir</th>${r.replay ? th('res', 'Résultat') : ''}</tr></thead><tbody>`;
@@ -597,8 +597,9 @@
       l.sort((a, b) => a.bet.ts - b.bet.ts).forEach(v => {
         const stake = Math.max(1, Math.round(start * APP_FRAC * 100) / 100);
         // paris « sûrs » : cote estimée corrigée (Winamax paie moins que prévu au départ)
-        const odd = v.app.wx ? v.app.wx : v.app.kind === 'fiable' ? Math.max(1.01, Math.round(App.engine.SAFE_F / v.bet.p * 100) / 100)
-          : v.app.pm ? Math.round(App.engine.VALUE_F / v.app.pm * 100) / 100 : v.app.odd;
+        const k = v.bet.settle && v.bet.settle.k;
+        const odd = v.app.wx ? v.app.wx : v.app.kind === 'fiable' ? Math.max(1.01, Math.round((App.cotes.factor('safe', k) || App.engine.SAFE_F) / v.bet.p * 100) / 100)
+          : v.app.pm ? Math.round((App.cotes.factor('value', k) || App.engine.VALUE_F) / v.app.pm * 100) / 100 : v.app.odd;
         const gain = v.result === 'won' ? stake * (odd - 1) : v.result === 'lost' ? -stake : 0;
         if (v.result === 'won' || v.result === 'lost') staked += stake;
         if (v.result === null) inPlay += stake;
@@ -641,7 +642,7 @@
       html += `<div class="sect"><h3>${day === today ? 'Aujourd’hui · ' : ''}${esc(longDate(keyDate(day)))} <span style="color:var(--muted);font-size:14px">${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés · ` : ''}${dn.length ? `<span class="${g >= 0 ? 'res-won' : 'res-lost'}">${g >= 0 ? '+' : ''}${euro(g)}</span>` : 'en attente'}</span></h3>
         <table class="mini"><tr style="color:var(--muted)"><td>Heure</td><td>Pari</td><td>Type</td><td class="n">Cote</td><td class="n">Mise</td><td class="n">Résultat</td></tr>${l.map(appBetRow).join('')}</table></div>`;
     });
-    return html + `<p class="warn">Cote utilisée : la vraie cote Winamax relevée vers 5 h 30 quand elle est connue ; sinon une estimation (cote des bookmakers moins 12,5 % pour les « bonnes cotes », cote mini moins 9 % pour les paris « sûrs »). Cliquez sur un pari pour voir son analyse.</p>`;
+    return html + `<p class="warn">Cote utilisée : la vraie cote Winamax relevée vers 5 h 30 quand elle est connue ; sinon une estimation d’après la marge de Winamax mesurée chaque matin sur ses vraies cotes (30 derniers jours). Cliquez sur un pari pour voir son analyse.</p>`;
   }
 
   // « Cote du matin contre cote finale » (en-ligne/clv.json, relevé juste avant chaque match) : le vrai test de l'app

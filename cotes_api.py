@@ -524,6 +524,63 @@ def releve(force=False):
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     print('\n'.join(log))
     print(f"Matchs de l'analyse reliés à une cote Winamax : {len(out['ids'])} / {n_an}")
+    try:
+        marge(d, out)
+    except Exception as e:
+        print('Marge Winamax : calcul impossible', e)
+
+
+# ===================== Marge de Winamax apprise =====================
+# Pour les matchs sans cote relevée, l'app estime la cote Winamax : cote juste × facteur. Les facteurs étaient fixés
+# à la main (0,875 et 0,91). Ici on les mesure chaque matin sur les vraies cotes, par type de pari, sur 30 jours.
+MARGE = os.path.join(RES, 'marge.json')
+
+
+def marge(d, cot):
+    if not d or not cot.get('ids'):
+        return
+    import statistics
+    an = d['analyses']
+    samp = {'value': {}, 'safe': {}}
+    def add(kind, k, v):
+        if 0.5 < v < 1.2:
+            samp[kind].setdefault(k, []).append(round(v, 4))
+    for b in d.get('top', []) + d.get('others', []):
+        a = an[b['ai']] if 0 <= b.get('ai', -1) < len(an) else None
+        v = cot['ids'].get(str(b['ref']['id']))
+        if not a or v is None:
+            continue
+        i, sw = v if isinstance(v, list) else [v, 0]
+        o = odd_in(cot['ev'][i]['o'], key_of(b['settle'], sw))
+        if not o:
+            continue
+        s, m = b['settle'], a.get('market') or {}
+        pm = None
+        if a['sport'] == 'soccer' and m.get('p1') is not None:
+            if s['k'] == '1x2': pm = {'1': m['p1'], 'X': m['pX'], '2': m['p2']}[s['sel']]
+            elif s['k'] == 'dc': pm = {'1X': m['p1'] + m['pX'], 'X2': m['pX'] + m['p2'], '12': m['p1'] + m['p2']}[s['sel']]
+            elif s['k'] == 'tot' and s.get('line') == 2.5 and m.get('pO') is not None: pm = m['pO'] if s['side'] == 'o' else 1 - m['pO']
+        if pm:
+            add('value', s['k'], o * pm)
+        if 0.4 <= b['p'] <= 0.8:
+            add('safe', s['k'], o * b['p'])
+    M = load_json(MARGE, {'days': {}})
+    M['days'][cot['day']] = samp
+    M['days'] = dict(sorted(M['days'].items())[-30:])
+    fac = {}
+    for kind in ('value', 'safe'):
+        pool = {}
+        for dd in M['days'].values():
+            for k, l in dd.get(kind, {}).items():
+                pool.setdefault(k, []).extend(l)
+        allv = [x for l in pool.values() for x in l]
+        fac[kind] = {k: {'f': round(statistics.median(l), 3), 'n': len(l)} for k, l in pool.items() if len(l) >= 30}
+        if len(allv) >= 30:
+            fac[kind]['*'] = {'f': round(statistics.median(allv), 3), 'n': len(allv)}
+    M['fac'] = fac
+    with open(MARGE, 'w', encoding='utf-8') as f:
+        json.dump(M, f, ensure_ascii=False, separators=(',', ':'))
+    print('Marge Winamax apprise :', {k: {kk: vv['f'] for kk, vv in v.items()} for k, v in fac.items()})
 
 
 def reassocier():
