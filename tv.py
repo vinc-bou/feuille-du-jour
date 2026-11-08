@@ -119,6 +119,59 @@ def foreign(x, lg):
     return out
 
 
+LIG = os.path.join(RES, 'tv-ligues.json')
+
+
+def family(c):
+    """« Bein Sports 4 » -> « beIN Sports », « Canal+ Foot » -> « Canal+ » : la chaîne « mère » d'un diffuseur."""
+    c = re.sub(r'\s*(max\s*)?\d+$', '', str(c).strip(), flags=re.I)
+    n = c.lower()
+    if 'bein' in n: return 'beIN Sports'
+    if n.startswith('canal+') or n.startswith('canal +'): return 'Canal+'
+    if 'dazn' in n: return 'DAZN'
+    if 'ligue 1+' in n or 'ligue1+' in n: return 'Ligue 1+'
+    if 'eurosport' in n: return 'Eurosport'
+    if 'rmc' in n: return 'RMC Sport'
+    return c
+
+
+def learn(d, res):
+    """Retient, championnat par championnat, les diffuseurs français annoncés (30 derniers jours)."""
+    L = {}
+    try:
+        L = json.load(open(LIG, encoding='utf-8'))
+    except Exception:
+        pass
+    day = d['W']['key']
+    seen = {}
+    for a in d['analyses']:
+        r = res.get(str(a['match']['id']))
+        lg = a['match'].get('lg')
+        if a['sport'] != 'soccer' or not lg or lg == 'soccer' or not r or not r.get('fr'):
+            continue
+        for f in {family(c) for c in r['fr']}:
+            seen.setdefault(lg, {}).setdefault(f, 0)
+            seen[lg][f] += 1
+    for lg, fams in seen.items():
+        L.setdefault(lg, {})[day] = fams
+        L[lg] = dict(sorted(L[lg].items())[-30:])
+    with open(LIG, 'w', encoding='utf-8') as f:
+        json.dump(L, f, ensure_ascii=False)
+    return L
+
+
+def probable(L, lg):
+    """Diffuseur habituel d'un championnat : au moins 80 % des matchs annoncés vont chez lui."""
+    tot = {}
+    for fams in (L.get(lg) or {}).values():
+        for f, n in fams.items():
+            tot[f] = tot.get(f, 0) + n
+    if not tot:
+        return None
+    f, n = max(tot.items(), key=lambda x: x[1])
+    return f if n / sum(tot.values()) >= 0.8 else None
+
+
 def main():
     try:
         d = json.load(open(os.path.join(RES, 'dernier.json'), encoding='utf-8'))
@@ -154,6 +207,18 @@ def main():
             rec['fr'] = old[str(x['id'])]['fr']
         if rec['fr'] or rec.get('other'):
             res[str(x['id'])] = rec
+    L = learn(d, res)
+    for a in d['analyses']:  # pas de chaîne annoncée : diffuseur habituel du championnat, marqué « probable »
+        x = a['match']
+        if a['sport'] != 'soccer' or not x.get('h'):
+            continue
+        rec = res.get(str(x['id']))
+        if rec and rec.get('fr'):
+            continue
+        f = probable(L, x.get('lg'))
+        if f:
+            rec = res.setdefault(str(x['id']), {'fr': []})
+            rec['frp'] = f
     out = {'day': d['W']['key'], 'made': time.time(), 'source': 'Foot Mercato (France), TheSportsDB (autres pays)', 'matches': res}
     with open(os.path.join(RES, 'tv.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False)

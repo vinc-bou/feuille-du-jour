@@ -56,10 +56,10 @@
     try { const r = await fetch('en-ligne/tv.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); const ch = JSON.stringify(j) !== JSON.stringify(state.tv); state.tv = j; if (ch && state.result) render(); } } catch (e) { /* pas de fichier */ }
   }
   const tvOf = a => { const T = state.tv, r = state.result; return T && r && T.day === r.W.key && a && a.match ? T.matches[String(a.match.id)] || null : null; };
-  const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : ''; };
+  const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
   const tvLine = a => {
     const v = tvOf(a); if (!v) return '';
-    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${esc(v.fr.join(', '))}`] : ['<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${esc(o.ch)}`)];
+    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${esc(v.fr.join(', '))}`] : [v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${esc(o.ch)}`)];
     return `<div class="tvline"><svg class="ic"><use href="#i-tv"/></svg>${parts.join(' · ')}</div>`;
   };
   // Vraie cote Winamax (relevé de 5 h 30, js/cotes.js)
@@ -1042,7 +1042,7 @@
           <div class="lpick"><span>${esc(b.label)} · <b>${t.pct(b.p)}</b></span>${st}</div></div>`;
       };
       liveHtml = `<section class="card lcard fade"><div class="cardh">${inPlay.length ? '<span class="pulse"></span>' : ''}En direct${slides.length > 1 ? `<span class="r ldots">${slides.map((_, i) => `<i data-ldot="${i}" class="${i === cur ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div>
-        <div class="lslides">${slides.map(slide).join('')}</div>${slides.length > 1 ? '<div class="lprog"><i></i></div>' : ''}
+        <div class="lslides">${slides.map(slide).join('')}</div>
         ${inPlay.length > 1 ? `<a class="lmore" data-gotab="live">Les ${inPlay.length} matchs en cours ›</a>` : ''}</section>`;
     } else {
       const nx = [...up].sort((a, b) => a.ts - b.ts)[0];
