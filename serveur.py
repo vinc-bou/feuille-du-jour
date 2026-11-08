@@ -241,5 +241,5 @@ if __name__ == '__main__':
     WATCHER = Watcher(ROOT)
     if not os.environ.get('FEUILLE_CLOUD'):  # en ligne, la surveillance a sa propre automatisation (toutes les 15 min)
         WATCHER.start()
-    print(f'Feuille du jour : http://localhost:{PORT}  (fermez cette fenêtre pour arrêter)', flush=True)
+    print(f'L’Analyste : http://localhost:{PORT}  (fermez cette fenêtre pour arrêter)', flush=True)
     srv.serve_forever()

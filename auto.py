@@ -99,7 +99,7 @@ def main():
         return
     if not ensure_server():
         log('Serveur impossible à démarrer.')
-        toast('Feuille du jour', "Analyse automatique impossible : le serveur local n'a pas démarré.")
+        toast('L’Analyste', "Analyse automatique impossible : le serveur local n'a pas démarré.")
         return
     browser = next((b for b in BROWSERS if os.path.exists(b)), None)
     if not browser:
@@ -143,10 +143,10 @@ def main():
         except Exception:
             n = m = 0
         log(f'Analyse terminée en {round(time.time() - start)} s : {n} paris, {m} matchs.')
-        toast('Feuille du jour', f'Analyse du jour prête : {n} paris sur {m} matchs. Surveillance des compositions active.')
+        toast('L’Analyste', f'Analyse du jour prête : {n} paris sur {m} matchs. Surveillance des compositions active.')
     else:
         log('Analyse non terminée (délai dépassé ou erreur, voir erreur-auto.txt).')
-        toast('Feuille du jour', "L'analyse automatique n'a pas abouti. Ouvrez l'app et cliquez sur Analyser.")
+        toast('L’Analyste', "L'analyse automatique n'a pas abouti. Ouvrez l'app et cliquez sur Analyser.")
 
 
 if __name__ == '__main__':
