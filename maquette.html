@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%230f1411%22/%3E%3Cg%20transform%3D%22translate%2810%208%29%20scale%28.8%29%22%3E%3Cpath%20d%3D%22M18%2084%20L50%2016%20L82%2084%22%20fill%3D%22none%22%20stroke%3D%22%23f2efe9%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M30%2063%20L43%2055%20L54%2061%20L73%2043%22%20fill%3D%22none%22%20stroke%3D%22%232fbf71%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2240%22%20r%3D%227%22%20fill%3D%22%232fbf71%22/%3E%3C/g%3E%3C/svg%3E">
 <title>L’Analyste · maquette</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,8 +12,8 @@
 :root {
   --bg: #0b0c0e; --bg2: #111316; --card: #15181c; --card2: #1a1e23; --line: #252a30; --line2: #1d2126;
   --text: #ece8e1; --muted: #8d939a; --dim: #5d636a;
-  --gold: #d9a441; --gold2: #f0c56a; --goldbg: rgba(217,164,65,.10);
-  --win: #5bb27f; --loss: #d0574e; --live: #ff5a4f;
+  --gold: #2fbf71; --gold2: #52d68d; --goldbg: rgba(47,191,113,.10);
+  --win: #2fbf71; --loss: #d0574e; --live: #ff5a4f;
   --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', 'Segoe UI', sans-serif;
   --r: 10px;
 }
@@ -25,7 +26,9 @@ button { font: inherit; color: inherit; }
 .app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
 .rail { position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--line2); padding: 22px 14px; display: flex; flex-direction: column; gap: 4px; background: var(--bg); }
 .logo { font: 700 28px/1 var(--cond); text-transform: uppercase; letter-spacing: .5px; padding: 0 10px 18px; }
-.logo span { color: var(--gold); }
+.logo { display: flex; align-items: center; gap: 10px; }
+.mob { display: none; }
+.logo .mark { width: 30px; height: 30px; flex: none; overflow: visible; }
 .nav { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 500; cursor: pointer; border: 0; background: none; text-align: left; }
 .nav svg { width: 20px; height: 20px; flex: none; }
 .nav:hover { color: var(--text); background: var(--line2); }
@@ -41,13 +44,13 @@ main { min-width: 0; }
 .search input { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 10px 12px 10px 38px; font: inherit; font-size: 14px; }
 .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; color: var(--dim); }
 .topbar > .clock { margin: 0 auto; }
-.clock { display: inline-flex; align-items: flex-end; gap: 4px; padding: 6px 9px; background: #0a0907; border: 1px solid #2a2314; border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,.8); }
+.clock { display: inline-flex; align-items: flex-end; gap: 4px; padding: 6px 9px; background: #060a07; border: 1px solid #173022; border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,.8); }
 .led { height: 30px; width: auto; display: block; overflow: visible; }
 .led.sec { height: 17px; }
-.led .on { fill: var(--gold); filter: drop-shadow(0 0 1.5px rgba(217,164,65,.85)); }
+.led .on { fill: var(--gold); filter: drop-shadow(0 0 1.5px rgba(47,191,113,.85)); }
 .led .off { fill: var(--gold); opacity: .08; }
 .btn { border: 0; border-radius: 8px; padding: 10px 16px; font: 700 14px var(--cond); letter-spacing: .8px; text-transform: uppercase; cursor: pointer; }
-.btn.gold { background: var(--gold); color: #17130a; }
+.btn.gold { background: var(--gold); color: #06140c; }
 .btn.gold:hover { background: var(--gold2); }
 .btn.ghost { background: var(--card2); color: var(--text); border: 1px solid var(--line); }
 
@@ -62,7 +65,7 @@ main { min-width: 0; }
 
 /* ---------- pari phare ---------- */
 .hero { position: relative; overflow: hidden; padding: 26px 28px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
-  background: radial-gradient(120% 140% at 100% 0%, rgba(217,164,65,.13), transparent 55%), var(--card); border-color: #2c2618; }
+  background: radial-gradient(120% 140% at 100% 0%, rgba(47,191,113,.13), transparent 55%), var(--card); border-color: #17301f; }
 .hero .tag { display: inline-flex; align-items: center; gap: 7px; color: var(--gold); font: 600 13px var(--cond); text-transform: uppercase; letter-spacing: 1.4px; }
 .hero .tag::before { content: ''; width: 18px; height: 2px; background: var(--gold); }
 .teams { display: flex; align-items: center; gap: 14px; margin: 16px 0 6px; }
@@ -80,7 +83,7 @@ main { min-width: 0; }
 .ringbox { text-align: center; }
 .ring { width: 150px; height: 150px; }
 .ring .bgc { stroke: var(--line); }
-.ring .fg { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 6px rgba(217,164,65,.35)); }
+.ring .fg { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 6px rgba(47,191,113,.35)); }
 .ring text.v { fill: var(--text); font: 700 38px var(--cond); }
 .ring text.l { fill: var(--muted); font: 500 11px var(--body); letter-spacing: 1px; }
 .odds { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
@@ -140,7 +143,7 @@ main { min-width: 0; }
 .lpick b { color: var(--text); }
 .ok { color: var(--win); font-weight: 600; }
 
-.combo { padding: 16px; background: linear-gradient(160deg, #1d1912, var(--card) 60%); border-color: #2c2618; }
+.combo { padding: 16px; background: linear-gradient(160deg, #122019, var(--card) 60%); border-color: #17301f; }
 .combo .big { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 12px; }
 .combo .big b { font: 700 46px/1 var(--cond); color: var(--gold); }
 .combo .big span { color: var(--muted); font-size: 13px; }
@@ -180,7 +183,8 @@ main { min-width: 0; }
   .rail { display: none; }
   .topbar { padding: 12px 16px; gap: 10px; flex-wrap: wrap; }
   .hello { flex: 1; min-width: 0; }
-  .hello h1 { font-size: 22px; }
+  .hello h1 { font-size: 22px; display: flex; align-items: center; gap: 8px; }
+  .mob { display: block; width: 24px; height: 24px; overflow: visible; }
   .hello p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sh .sub { display: none; }
   .search { order: 5; flex-basis: 100%; max-width: none; }
@@ -219,7 +223,7 @@ main { min-width: 0; }
 
 <div class="app">
   <aside class="rail">
-    <div class="logo">L’Analyste<span>.</span></div>
+    <div class="logo"><svg viewBox="0 0 100 100" class="mark"><path d="M18 84 L50 16 L82 84" fill="none" stroke="#f2efe9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 63 L43 55 L54 61 L73 43" fill="none" stroke="#2fbf71" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="40" r="7" fill="#2fbf71"/></svg>L’Analyste</div>
     <button class="nav on"><svg><use href="#i-home"/></svg>Accueil</button>
     <button class="nav"><svg><use href="#i-list"/></svg>Sélection</button>
     <button class="nav"><svg><use href="#i-live"/></svg>En direct<span class="badge">1</span></button>
@@ -233,7 +237,7 @@ main { min-width: 0; }
 
   <main>
     <header class="topbar">
-      <div class="hello"><h1 id="greet">Bonjour</h1><p id="today">Dimanche 8 novembre</p></div>
+      <div class="hello"><h1><svg viewBox="0 0 100 100" class="mark mob"><path d="M18 84 L50 16 L82 84" fill="none" stroke="#f2efe9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 63 L43 55 L54 61 L73 43" fill="none" stroke="#2fbf71" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="40" r="7" fill="#2fbf71"/></svg><span id="greet">Bonjour</span></h1><p id="today">Dimanche 8 novembre</p></div>
       <div class="clock" id="clock"></div>
       <label class="search"><svg><use href="#i-search"/></svg><input placeholder="Équipe, joueur, compétition, date…"></label>
       <button class="btn gold">Analyser</button>
@@ -313,11 +317,11 @@ main { min-width: 0; }
           <div class="v num">103,42 €</div>
           <div class="s" style="color:var(--muted);font-size:13px"><span class="up">+3,4 %</span> · 6 paris aujourd’hui, 2 en jeu</div>
           <svg class="wchart" viewBox="0 0 300 90" preserveAspectRatio="none">
-            <defs><linearGradient id="wg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9a441" stop-opacity=".28"/><stop offset="1" stop-color="#d9a441" stop-opacity="0"/></linearGradient></defs>
+            <defs><linearGradient id="wg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2fbf71" stop-opacity=".28"/><stop offset="1" stop-color="#2fbf71" stop-opacity="0"/></linearGradient></defs>
             <line x1="0" x2="300" y1="62" y2="62" stroke="#252a30" stroke-dasharray="3 4"/>
             <path d="M0 62 L60 58 L120 66 L180 44 L240 38 L300 24 L300 90 L0 90Z" fill="url(#wg)"/>
-            <path d="M0 62 L60 58 L120 66 L180 44 L240 38 L300 24" fill="none" stroke="#d9a441" stroke-width="2"/>
-            <circle cx="300" cy="24" r="3.5" fill="#d9a441"/>
+            <path d="M0 62 L60 58 L120 66 L180 44 L240 38 L300 24" fill="none" stroke="#2fbf71" stroke-width="2"/>
+            <circle cx="300" cy="24" r="3.5" fill="#2fbf71"/>
           </svg>
         </section>
 
