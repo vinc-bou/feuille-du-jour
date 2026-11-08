@@ -24,8 +24,6 @@ jobs:
           T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # si toute la commande de test a été collée (curl … Bearer JETON …), on n'en garde que le jeton
-          case "$T" in *Bearer*) T=$(printf '%s' "$T" | sed -E 's/.*Bearer[[:space:]]*//' | grep -oE '^[A-Za-z0-9_-]+' | head -1);; esac
           T=$(printf '%s' "$T" | tr -d '[:space:]')
           A=$(printf '%s' "$A" | tr -d '[:space:]')
           echo "::add-mask::$T"
