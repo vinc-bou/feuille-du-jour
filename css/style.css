@@ -528,3 +528,9 @@ main { padding: 24px 32px 60px; max-width: 1560px; width: 100%; }
 .notes span.altag { background: var(--live); color: #fff; border-radius: 4px; padding: 0 6px; font-weight: 600; }
 .altag2 { background: var(--live); color: #fff; border-radius: 4px; padding: 0 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .bc.past { opacity: .55; }
+.p0 { color: var(--dim); font-size: 12px; margin-left: 4px; }
+.notes span.cmpn { color: var(--accent); }
+.compobox { border-left: 2px solid var(--accent); background: rgba(47,191,113,.06); padding: 8px 12px; margin: 0 0 12px; border-radius: 0 6px 6px 0; }
+.compobox b { font-family: var(--cond); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); }
+.compobox ul { margin: 6px 0; padding-left: 18px; }
+.cmpv { margin-top: 4px; } .cmpv span { color: var(--muted); } .cmpv strong { color: var(--text); }

@@ -195,6 +195,9 @@ class Handler(SimpleHTTPRequestHandler):
                 if not os.path.exists(p):
                     return self.send_body(b'aucune', 'text/plain', 404)
                 return self.send_body(open(p, 'rb').read(), 'application/json; charset=utf-8')
+            if u.path == '/api/compos':
+                body = json.dumps(WATCHER.compos() if WATCHER else [], ensure_ascii=False).encode('utf-8')
+                return self.send_body(body, 'application/json; charset=utf-8')
             if u.path == '/api/alerts':
                 body = json.dumps(WATCHER.alerts() if WATCHER else [], ensure_ascii=False).encode('utf-8')
                 return self.send_body(body, 'application/json; charset=utf-8')

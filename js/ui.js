@@ -27,6 +27,26 @@
   const confCls = c => c >= 0.7 ? 'h' : c >= 0.4 ? 'm' : 'l';
   const confTxt = c => c >= 0.7 ? 'Haute' : c >= 0.4 ? 'Moyenne' : 'Faible';
   const esc = t.esc;
+  // Compositions officielles : refait l'analyse des matchs concernés et garde la trace dans l'historique
+  state.compos = [];
+  async function saveAdj(list) {
+    const r = state.result; if (!r || r.replay) return;
+    for (const b of list) {
+      const k = `${r.W.key}|B|${b.id}`, v = await App.db.get('history', k);
+      if (v && v.result === null && b.adj) { v.adj = { p: b.p, p0: b.adj.p0, at: b.adj.at, why: b.adj.why, note: b.adj.note }; await App.db.put('history', k, v); }
+    }
+  }
+  async function refreshCompos(force) {
+    const c = await App.compo.load().catch(() => []);
+    const changed = JSON.stringify(c) !== JSON.stringify(state.compos);
+    if (!changed && !force) return;
+    state.compos = c;
+    if (!state.result || state.result.replay) return;
+    const ch = App.compo.apply(state.result, c);
+    await saveAdj(ch);
+    if (changed && !state.q.trim()) render();
+  }
+  const adjTag = b => b.adj && Math.abs(b.p - b.adj.p0) >= 0.005 ? ` <s class="p0" title="Valeur de la nuit, avant la compo officielle">${t.pct(b.adj.p0)}</s>` : '';
 
   function teamsHtml(a) {
     const x = a.match;
@@ -64,6 +84,7 @@
       await App.engine.settleAll().catch(e => console.warn(e));
       const prev = state.result;
       state.result = await App.engine.run(state.day, s => { step = s; setStatus(s); });
+      await refreshCompos(true);
       // les matchs déjà commencés ne sont plus analysés : on garde leurs pronostics pour le suivi en direct
       if (prev && !state.result.replay && prev.W.key === state.result.W.key) {
         const ids = new Set(state.result.top.map(b => b.id)), seen = new Set();
@@ -265,7 +286,11 @@
     }
     const st = a.standings && (a.standings.h || a.standings.a) ? `<div style="margin-top:6px;color:var(--muted)">Classement : ${a.standings.h ? `${esc(a.match.h.short)} ${a.standings.h.rank}e (${a.standings.h.pts} pts)` : ''}${a.standings.h && a.standings.a ? ' · ' : ''}${a.standings.a ? `${esc(a.match.a.short)} ${a.standings.a.rank}e (${a.standings.a.pts} pts)` : ''}</div>` : '';
     const sc = a.scorers && a.scorers.length ? `<h4 style="margin-top:12px">Buteurs</h4><table class="mini">${a.scorers.map(s => `<tr><td>${esc(s.name)} <span style="color:var(--dim)">${esc(s.team)}</span>${s.rev ? ' <span style="color:var(--accent)">revenant</span>' : ''}</td><td class="n">${s.g} but${s.g > 1 ? 's' : ''}</td><td class="n">${s.rank ? s.rank + 'e du championnat' : ''}</td></tr>`).join('')}</table>` : '';
-    return `${fb ? whyHtml(App.why(fb)) : ''}<div class="cols">
+    const cmp = a.compo ? `<div class="compobox"><b>Analyse avec la composition officielle</b> <span style="color:var(--muted)">(${d.hm(a.compo.at)})</span>
+      ${fb && fb.adj ? `<div class="cmpv">Ce pari : <span>${t.pct(fb.adj.p0)}</span> la nuit → <strong>${t.pct(fb.p)}</strong> avec la compo${fb.adj.note ? ` · ${esc(fb.adj.note)}` : ''}</div>` : ''}
+      <ul>${a.compo.why.map(w => `<li>${esc(w)}</li>`).join('') || '<li>Compositions habituelles : rien ne change.</li>'}</ul>
+      <div style="color:var(--muted);font-size:12.5px">Buts attendus : ${t.num(a.lh, 1)} - ${t.num(a.la, 1)} la nuit → ${t.num(a.compo.lh, 1)} - ${t.num(a.compo.la, 1)} avec la compo. L’analyse de la nuit reste gardée pour comparer.</div></div>` : '';
+    return `${cmp}${fb ? whyHtml(App.why(fb)) : ''}<div class="cols">
       <div><h4>Analyse</h4><ul>${a.factors.map(f => `<li>${esc(f)}</li>`).join('') || '<li>Rien de particulier</li>'}</ul>${form ? `<h4 style="margin-top:12px">Forme (du plus récent au plus ancien)</h4>${form}` : ''}${st}</div>
       <div><h4>Autres paris sur ce match</h4><table class="mini">${others.map(b => `<tr><td>${esc(b.label)}</td><td class="n">${t.pct(b.p)}</td><td class="n">${t.odd(b.p)}</td></tr>`).join('')}</table>${sc}</div>
     </div>`;
@@ -311,10 +336,10 @@
         <td class="comp"><span class="sp">${SP[b.sport]}</span>${esc(b.comp)}</td>
         <td class="mt">${teamsHtml(b.a)}</td>
         <td class="bet">${esc(b.label)}</td>
-        <td class="rel"><span class="v num">${t.pct(b.p)}</span><div class="bar"><div style="width:${Math.round(b.p * 100)}%"></div></div></td>
+        <td class="rel"><span class="v num">${t.pct(b.p)}</span>${adjTag(b)}<div class="bar"><div style="width:${Math.round(b.p * 100)}%"></div></div></td>
         <td class="odd num">${t.odd(b.p)}</td>
         <td class="conf ${confCls(b.conf)}"><i></i>${confTxt(b.conf)}</td>
-        <td class="notes" data-meta="${esc(d.hm(b.ts) + ' · ' + b.comp)}">${f.value && b.val ? `<span class="valn">Winamax ≈ ${t.num(b.val.odd, 2)} · +${Math.round((b.val.ev - 1) * 100)} %</span>` : ''}${aIds.has(b.id) ? '<span class="appn">Joué par l’app</span>' : ''}${betAlert(b) ? '<span class="altag">Alerte compo</span>' : matchAlert(b) ? '<span class="trap">Compo modifiée</span>' : ''}${[...b.notes, ...b.a.tags.filter(x => !b.notes.includes(x) && x !== 'Match piège')].slice(0, 3).map(n => `<span class="${n === 'Match piège' ? 'trap' : ''}">${esc(n)}</span>`).join('')}</td>
+        <td class="notes" data-meta="${esc(d.hm(b.ts) + ' · ' + b.comp)}">${f.value && b.val ? `<span class="valn">Winamax ≈ ${t.num(b.val.odd, 2)} · +${Math.round((b.val.ev - 1) * 100)} %</span>` : ''}${aIds.has(b.id) ? '<span class="appn">Joué par l’app</span>' : ''}${betAlert(b) ? '<span class="altag">Alerte compo</span>' : matchAlert(b) ? '<span class="trap">Compo modifiée</span>' : ''}${b.a.compo ? '<span class="cmpn">Compo prise en compte</span>' : ''}${[...b.notes, ...b.a.tags.filter(x => !b.notes.includes(x) && x !== 'Match piège')].slice(0, 3).map(n => `<span class="${n === 'Match piège' ? 'trap' : ''}">${esc(n)}</span>`).join('')}</td>
         ${r.replay ? `<td class="res res-${b.result}">${RES[b.result] || ''}<div style="color:var(--dim);font-size:12px">${esc(realScore(b.a))}</div></td>` : ''}
       </tr>`;
       if (open) html += `<tr class="detail"><td colspan="11">${detailHtml(b.a, b.id)}</td></tr>`;
@@ -388,6 +413,7 @@
     const why = b.why || (live ? App.why(live) : '');
     const factors = (b.factors && b.factors.length) ? b.factors : live ? live.a.factors : [];
     return `<div style="color:var(--muted);margin-bottom:6px">Pronostic donné le ${esc(longDate(at))} à ${d.hm(at)} · match le ${esc(longDate(b.ts))} à ${d.hm(b.ts)} · ${esc(b.comp)} · fiabilité ${t.pct(b.p)} · cote mini ${t.odd(b.p)}</div>
+      ${v.adj ? `<div class="compobox"><b>Avec la composition officielle</b> (${d.hm(v.adj.at)}) : <strong>${t.pct(v.adj.p)}</strong> au lieu de ${t.pct(v.adj.p0)} la nuit${v.adj.note ? ` · ${esc(v.adj.note)}` : ''}<ul>${(v.adj.why || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       ${why ? whyHtml(why) : '<p class="why">Analyse détaillée non enregistrée pour ce pronostic (donné avant la mise à jour du 6 novembre).</p>'}
       ${factors.length ? `<h4>Analyse</h4><ul>${factors.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}`;
   }
@@ -849,7 +875,7 @@
         <div class="tag">Pari phare ${up.length < r.top.length ? 'à venir' : 'du jour'}</div>
         <div class="hteams"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
         <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(hero.comp)}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span></div>
-        <div class="hbet"><small>Le pari</small>${esc(hero.label)}</div>${matchAlert(hero) ? `<div class="alchip">Alerte compo sur ce match${betAlert(hero) ? ' : ce pari est concerné' : ''}</div>` : ''}
+        <div class="hbet"><small>Le pari</small>${esc(hero.label)}</div>${hero.adj ? `<div class="alchip" style="background:rgba(47,191,113,.12);color:var(--accent);border-color:rgba(47,191,113,.4)">Compo officielle prise en compte : ${t.pct(hero.adj.p0)} → ${t.pct(hero.p)}</div>` : ''}${matchAlert(hero) ? `<div class="alchip">Alerte compo sur ce match${betAlert(hero) ? ' : ce pari est concerné' : ''}</div>` : ''}
         <p class="why">${esc(shortWhy(App.why(hero)))}</p>
         <div class="hacts"><button class="btn go ${on ? 'on' : ''}" data-play="${esc(hero.id)}">${on ? '✓ Joué' : 'Je le joue'}</button><button class="btn ghost" data-openbet="${esc(hero.id)}">Voir l’analyse</button><span class="count">Début dans <b data-cd="${hero.ts}">${untilTxt(hero.ts)}</b></span></div>
       </div><div class="ringbox">${bigRing(hero.p)}<div class="odds"><div class="oddb"><div class="l">Cote mini</div><div class="v num">${t.odd(hero.p)}</div></div><div class="oddb"><div class="l">Classement</div><div class="v num">${hero.rank}<span style="font-size:13px;color:var(--muted)"> / ${r.top.length}</span></div></div></div></div></section>`;
@@ -928,7 +954,7 @@
     if (!list.length) return intro + `<div class="empty">Aucun pari buteur pour cette journée.${r.ranAt < Date.parse('2026-11-09') ? ' Les buteurs seront gardés à partir de la prochaine analyse (cette nuit).' : ''}</div>`;
     return intro + `<section class="bets">${list.slice(0, 60).map((b, i) => {
       const { side, team, opp } = scorerTeam(b), x = b.a.match, on = state.played.has(b.id), started = b.ts <= now;
-      const st = (state.lineups || {})[b.id];
+      const st = b.lineup;
       return `<article class="card bc ${started ? 'past' : ''}" data-sopen="${esc(b.id)}">
         <div class="r1"><span class="rank">${i + 1}</span><span class="c">${esc(b.comp)}</span><span class="tm num">${started ? 'commencé' : d.hm(b.ts)}</span></div>
         <div class="mt2">${crestOf(x, side)}<span class="nm">${esc(team)}</span><span class="x">contre</span><span class="nm" style="color:var(--muted)">${esc(opp)}</span></div>
@@ -1101,6 +1127,7 @@
     const r = await App.engine.loadRemote();
     if (r && !state.result && r.W.key === d.window(state.day).key) {
       state.result = r;
+      await refreshCompos(true);
       // analyse publiée avant le portefeuille de l'app : elle choisit ses paris maintenant (matchs à venir seulement)
       if (!r.app) r.app = App.engine.appPicks(r.all);
       const flag = `hist2|${r.W.key}|${r.ranAt}`;
@@ -1125,6 +1152,7 @@
   setInterval(checkVersion, 600000);
   pollAlerts();
   setInterval(pollAlerts, 120000);
+  setInterval(() => refreshCompos(false), 120000);
   setInterval(pollLive, 60000);
 
   dateline();

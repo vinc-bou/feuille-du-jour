@@ -1,0 +1,106 @@
+/* Analyse avec la composition officielle (publiée ~1 h avant le match).
+   La surveillance (PC ou GitHub) écrit compos.json : joueurs importants absents ou remplaçants, nombre de titulaires changés.
+   Ici, l'app refait le calcul de buts du match avec ces informations et met à jour la fiabilité de chaque pari,
+   en gardant la valeur de la nuit (b.p0) pour comparer. */
+App.compo = (() => {
+  const { t } = App;
+  const pois = (l, max = 10) => { const out = [Math.exp(-l)]; for (let k = 1; k <= max; k++) out.push(out[k - 1] * l / k); return out; };
+  const mat = (lh, la) => { const ph = pois(lh), pa = pois(la); return ph.map(x => pa.map(y => x * y)); };
+  const sum = (M, f) => { let s = 0; M.forEach((r, i) => r.forEach((v, j) => { if (f(i, j)) s += v; })); return s; };
+  const FH = 0.45; // part des buts en 1re mi-temps (valeur moyenne)
+  // Probabilité brute d'un pari à partir des buts attendus (mêmes définitions que js/soccer.js)
+  function raw(s, lh, la) {
+    const M = mat(lh, la);
+    switch (s.k) {
+      case '1x2': return sum(M, (i, j) => s.sel === '1' ? i > j : s.sel === '2' ? i < j : i === j);
+      case 'dc': return sum(M, (i, j) => s.sel === '1X' ? i >= j : s.sel === 'X2' ? i <= j : i !== j);
+      case 'tot': { const o = sum(M, (i, j) => i + j > s.line); return s.side === 'o' ? o : 1 - o; }
+      case 'team': { const o = sum(M, (i, j) => (s.who === 'h' ? i : j) > s.line); return s.side === 'o' ? o : 1 - o; }
+      case 'btts': { const y = sum(M, (i, j) => i > 0 && j > 0); return s.sel ? y : 1 - y; }
+      case 'nil': return sum(M, (i, j) => s.who === 'h' ? i > j && j === 0 : j > i && i === 0);
+      case 'hcp': return sum(M, (i, j) => (s.who === 'h' ? i - j : j - i) + s.line > 0);
+      case 'cs': return M[s.h] && M[s.h][s.a] || 0;
+      case 'ht1x2': return sum(mat(lh * FH, la * FH), (i, j) => s.sel === '1' ? i > j : s.sel === '2' ? i < j : i === j);
+      case 'htot': { const f = s.half === 1 ? FH : 1 - FH; const o = sum(mat(lh * f, la * f), (i, j) => i + j > s.line); return s.side === 'o' ? o : 1 - o; }
+      case 'bothHalves': { const a = mat(lh * FH, la * FH)[0][0], b = mat(lh * (1 - FH), la * (1 - FH))[0][0]; return (1 - a) * (1 - b); }
+      default: return null; // corners, cartons… : la compo ne change rien au calcul
+    }
+  }
+  const pct = x => `${Math.round(x * 100)} %`;
+  // Effet de la compo sur les deux équipes : attaque (buts marqués) et défense (buts encaissés)
+  function effect(rec) {
+    const f = { h: { att: 1, def: 1 }, a: { att: 1, def: 1 } }, why = [];
+    ['h', 'a'].forEach(s => {
+      const S = rec.sides && rec.sides[s];
+      if (!S) return;
+      const out = S.out || [];
+      // un buteur absent : sa part des buts disparaît en partie (son remplaçant marque aussi un peu) ; remplaçant : il peut entrer
+      const lost = out.reduce((acc, o) => acc + (o.share || 0) * (o.st === 'Absent' ? 1 : 0.7), 0);
+      if (lost > 0.005) {
+        f[s].att *= 1 - Math.min(0.3, lost * 0.6);
+        why.push(`${S.team} : ${out.map(o => `${o.pn} ${o.st === 'Absent' ? 'absent' : 'remplaçant'}`).join(', ')} (${pct(lost)} des buts de l’équipe)`);
+      }
+      const c = S.changes;
+      if (c >= 3) {
+        f[s].att *= 1 - 0.02 * (c - 2);
+        f[s].def *= 1 + 0.015 * (c - 2);
+        why.push(`${S.team} change ${c} titulaires par rapport à son dernier match`);
+      } else if (c !== null && c !== undefined && !why.some(w => w.startsWith(S.team))) why.push(`${S.team} : équipe habituelle (${c} changement${c > 1 ? 's' : ''})`);
+    });
+    return { f, why };
+  }
+  const same = (rec, a) => String(rec.match_id) === String(a.match.id)
+    || (Math.abs(rec.kickoff * 1000 - a.match.ts) < 3 * 3600000 && a.match.h && String(rec.match || '').split(' - ').every(p => t.norm(`${a.match.h.short} ${a.match.a.short}`).includes(t.norm(p.trim()))));
+  // Applique toutes les compos connues à une analyse chargée (r). Toujours recalculé à partir de la valeur de la nuit.
+  function apply(r, compos) {
+    if (!r || !compos || !compos.length) return [];
+    const changed = [];
+    const bets = [...new Set([...r.top, ...r.all])];
+    r.analyses.filter(a => a.sport === 'soccer' && a.lh && a.la).forEach(a => {
+      const rec = compos.find(c => same(c, a));
+      if (!rec) return;
+      const { f, why } = effect(rec);
+      const lh2 = a.lh * f.h.att * f.a.def, la2 = a.la * f.a.att * f.h.def;
+      a.compo = { at: rec.at * 1000, why, lh: lh2, la: la2, players: rec.players || {} };
+      bets.filter(b => b.a === a).forEach(b => {
+        if (b.p0 === undefined) b.p0 = b.p;
+        let p = b.p0, note = '';
+        const s = b.settle || {};
+        if (s.k === 'scorer') {
+          const st = (rec.players || {})[s.pn];
+          const side = (a.scorers || []).find(x => x.name === s.pn && x.team === a.match.a.short) ? 'a' : 'h';
+          const ratio = side === 'h' ? lh2 / a.lh : la2 / a.la;
+          if (st === 'Absent') { p = 0; note = 'Absent : pari en général remboursé'; } else if (st === 'Remplaçant') { p = b.p0 * 0.35; note = 'Remplaçant'; } else p = 1 - Math.pow(1 - b.p0, ratio);
+          if (st) b.lineup = st;
+        } else {
+          const r0 = raw(s, a.lh, a.la), r1 = raw(s, lh2, la2);
+          if (r0 !== null && r1 !== null) p = b.p0 + (App.m.temper(r1) - App.m.temper(r0));
+        }
+        p = Math.max(0, Math.min(0.995, p));
+        const before = b.p;
+        b.p = p;
+        if (b.score !== undefined) { if (b.score0 === undefined) b.score0 = b.score; b.score = b.score0 + (p - b.p0); }
+        b.adj = { at: rec.at * 1000, p0: b.p0, why, note };
+        if (Math.abs(before - p) > 1e-6) changed.push(b);
+      });
+    });
+    // nouveau classement de la sélection avec les valeurs à jour
+    r.top.sort((x, y) => (y.score ?? y.p) - (x.score ?? x.p));
+    r.top.forEach((b, i) => { b.rank = i + 1; });
+    return changed;
+  }
+  async function load() {
+    const all = {};
+    for (const url of ['/api/compos', 'en-ligne/compos.json']) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
+          const j = await res.json();
+          if (Array.isArray(j)) j.forEach(c => { if (!all[c.match_id] || all[c.match_id].at < c.at) all[c.match_id] = c; });
+        }
+      } catch (e) { /* source suivante */ }
+    }
+    return Object.values(all);
+  }
+  return { apply, load, effect };
+})();

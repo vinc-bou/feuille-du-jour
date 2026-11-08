@@ -24,7 +24,7 @@ ESPN = 'https://site.api.espn.com/apis/site/v2/sports'
 NOREPLY = {'name': 'feuille-du-jour', 'email': 'feuille-du-jour@users.noreply.github.com'}
 
 
-def publish_online(root, new_alerts):
+def publish_online(root, new_alerts, fname='alertes.json', key='id'):
     """Sur le PC : recopie les alertes dans en-ligne/alertes.json du dépôt GitHub (via « gh api »),
     pour qu'elles s'affichent aussi sur le site et le téléphone. Ne touche pas aux fichiers locaux."""
     if os.environ.get('FEUILLE_CLOUD') or not new_alerts:
@@ -36,17 +36,17 @@ def publish_online(root, new_alerts):
             repo = run(['gh', 'repo', 'view', '--json', 'nameWithOwner', '-q', '.nameWithOwner']).stdout.strip()
             if not repo:
                 return
-            path = f'repos/{repo}/contents/en-ligne/alertes.json'
+            path = f'repos/{repo}/contents/en-ligne/{fname}'
             for _ in range(3):  # réessaie si le fichier a changé entre-temps
                 r = run(['gh', 'api', path])
                 cur = json.loads(r.stdout) if r.returncode == 0 else None
                 old = json.loads(base64.b64decode(cur['content']).decode('utf-8')) if cur else []
-                keep = {x['id']: x for x in old if x.get('kickoff', 0) > time.time() - 2 * 86400}
-                if all(a['id'] in keep for a in new_alerts):
+                keep = {x[key]: x for x in old if x.get('kickoff', 0) > time.time() - 2 * 86400}
+                if key == 'id' and all(a['id'] in keep for a in new_alerts):
                     return
                 for a in new_alerts:
-                    keep[a['id']] = a
-                body = {'message': 'Alerte compo (PC)', 'committer': NOREPLY, 'author': NOREPLY,
+                    keep[a[key]] = a
+                body = {'message': f'{fname} (PC)', 'committer': NOREPLY, 'author': NOREPLY,
                         'content': base64.b64encode(json.dumps(list(keep.values()), ensure_ascii=False).encode('utf-8')).decode('ascii')}
                 if cur:
                     body['sha'] = cur['sha']
@@ -142,6 +142,7 @@ class Watcher(threading.Thread):
         self.res_dir = os.path.join(root, os.environ.get('FEUILLE_RESULTATS', 'resultats'))
         os.makedirs(self.res_dir, exist_ok=True)
         self.alerts_path = os.path.join(self.res_dir, 'alertes.json')
+        self.compos_path = os.path.join(self.res_dir, 'compos.json')
         self.state_path = os.path.join(self.res_dir, 'surveillance.json')
         self.lock = threading.Lock()
         self.sel = None
@@ -181,6 +182,18 @@ class Watcher(threading.Thread):
         hm = time.strftime('%H:%M', time.localtime(al['kickoff']))
         notify(f"Alerte compo · {al['match']} ({hm})", al['text'] + (f" Paris : {', '.join(al['bets'][:3])}" if al['bets'] else ''))
 
+    def compos(self):
+        with self.lock:
+            return self._read(self.compos_path, [])
+
+    def _save_compo(self, rec):
+        with self.lock:
+            lst = [c for c in self._read(self.compos_path, []) if c.get('kickoff', 0) > time.time() - 2 * 86400 and c.get('match_id') != rec['match_id']]
+            lst.append(rec)
+            with open(self.compos_path, 'w', encoding='utf-8') as f:
+                json.dump(lst, f, ensure_ascii=False)
+        publish_online(self.root, [rec], 'compos.json', 'match_id')
+
     def _load_selection(self):
         path = os.path.join(self.res_dir, 'dernier.json')
         try:
@@ -214,6 +227,8 @@ class Watcher(threading.Thread):
             ko = x['ts'] / 1000
             key = f"{a['sport']}|{x['id']}"
             if key in self.done or now > ko + 15 * 60:
+                continue
+            if str(x.get('id', '')).startswith('api:'):  # match vu seulement par les cotes : pas de compo ESPN
                 continue
             if a['sport'] == 'soccer' and ko - 75 * 60 <= now:
                 if now - self.last_try.get(key, 0) >= 300:
@@ -269,37 +284,59 @@ class Watcher(threading.Thread):
                 continue
             self._add_alert({**base, 'id': f"{x['id']}|scorer|{pid}", 'level': 'forte', 'text': txt, 'bets': [b['label']]})
 
+        # Composition officielle : état des joueurs importants et rotation, pour les deux équipes.
+        # Enregistré dans compos.json : l'app s'en sert pour refaire l'analyse du match (« analyse avec la compo »).
+        nk = lambda n: ''.join(ch for ch in str(n or '').lower() if ch.isalnum())
+        rec = {'match_id': str(x['id']), 'match': name, 'kickoff': x['ts'] / 1000, 'at': time.time(), 'sides': {}, 'players': {}}
         for side, team in sides.items():
-            pl = lu.get(str(team['id']))
-            if not pl:
-                continue
-            hit = [b for b in bets if harmed(b['settle'], side)]
-            if not hit:
-                continue
-            labels = [b['label'] for b in hit]
-            # 2) Joueurs clés
+            pl = lu.get(str(team['id'])) or {}
+            by_name = {nk(v['name']): v for v in pl.values()}
+
+            def status(pid=None, pn=None):
+                v = pl.get(str(pid)) if pid is not None else None
+                v = v or by_name.get(nk(pn))
+                return 'Titulaire' if v and v['starter'] else 'Remplaçant' if v else 'Absent'
+            out, seen = [], set()
             for kp in (a.get('keyPlayers') or {}).get(side, []):
-                pid = str(kp['pid'])
-                if pid in pl and pl[pid]['starter']:
+                st = status(kp.get('pid'), kp.get('pn'))
+                rec['players'][kp['pn']] = st
+                if st != 'Titulaire':
+                    seen.add(nk(kp['pn']))
+                    out.append({'pn': kp['pn'], 'share': kp.get('share', 0), 'st': st, 'key': True})
+            for sc in a.get('scorers') or []:
+                if sc.get('team') != team.get('short'):
                     continue
-                etat = 'remplaçant' if pid in pl else 'absent'
-                txt = f"{kp['pn']} ({round(kp['share'] * 100)} % des buts de {team['short']}) est {etat}."
-                self._add_alert({**base, 'id': f"{x['id']}|key|{pid}", 'level': 'forte', 'text': txt, 'bets': labels})
-            # 3) Grosse rotation par rapport au match précédent
-            # on compare au dernier match de la MÊME compétition (sinon une rotation de coupe fausserait tout)
+                st = status(None, sc.get('name'))
+                rec['players'][sc['name']] = st
+                if st != 'Titulaire' and nk(sc['name']) not in seen:
+                    seen.add(nk(sc['name']))
+                    out.append({'pn': sc['name'], 'share': sc.get('share', 0), 'st': st})
+            # rotation : comparée au dernier match de la MÊME compétition (une rotation de coupe fausserait tout)
+            changes, opp = None, None
             forms = [f for f in ((a.get('forms') or {}).get(side) or []) if f.get('lg') == x['lg'] and f.get('id')]
-            if forms:
+            if forms and pl:
                 try:
                     prev = self.lineup(x['lg'], forms[0]['id']).get(str(team['id']))
                 except Exception:
                     prev = None
                 if prev:
-                    now_st = {p for p, v in pl.items() if v['starter']}
-                    prev_st = {p for p, v in prev.items() if v['starter']}
-                    changes = len(prev_st - now_st)
-                    if changes >= 5:
-                        txt = f"{team['short']} change {changes} titulaires par rapport à son dernier match (contre {forms[0].get('opp', '?')})."
-                        self._add_alert({**base, 'id': f"{x['id']}|rot|{team['id']}", 'level': 'moyenne', 'text': txt, 'bets': labels})
+                    now_st = {q for q, v in pl.items() if v['starter']}
+                    prev_st = {q for q, v in prev.items() if v['starter']}
+                    changes, opp = len(prev_st - now_st), forms[0].get('opp', '?')
+            rec['sides'][side] = {'team': team.get('short'), 'out': out, 'changes': changes}
+
+            # Alertes : seulement si un pari de la sélection compte sur cette équipe
+            hit = [b for b in bets if harmed(b['settle'], side)]
+            if not hit or not pl:
+                continue
+            labels = [b['label'] for b in hit]
+            for o in [o for o in out if o.get('key')]:
+                txt = f"{o['pn']} ({round(o['share'] * 100)} % des buts de {team['short']}) est {o['st'].lower()}."
+                self._add_alert({**base, 'id': f"{x['id']}|key|{nk(o['pn'])}", 'level': 'forte', 'text': txt, 'bets': labels})
+            if changes is not None and changes >= 5:
+                txt = f"{team['short']} change {changes} titulaires par rapport à son dernier match (contre {opp})."
+                self._add_alert({**base, 'id': f"{x['id']}|rot|{team['id']}", 'level': 'moyenne', 'text': txt, 'bets': labels})
+        self._save_compo(rec)
         return True
 
     # ---------- Tennis ----------
