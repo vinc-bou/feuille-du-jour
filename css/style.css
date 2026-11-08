@@ -647,3 +647,8 @@ body.sheet-open { overflow: hidden; }
   .shfull .cols { grid-template-columns: 1fr; }
 }
 .hc .hbet { font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+/* le pari prend la couleur de son résultat */
+.hc .hbet { color: var(--text); }
+.hc.st-won .hbet { color: var(--win); }
+.hc.st-lost .hbet { color: var(--loss); }
+.hc.st-void .hbet { color: var(--muted); }
