@@ -116,7 +116,7 @@
 ## Refonte « premium » (2026-11-08, en cours)
 - maquette.html (autonome, données d'exemple) : accueil tableau de bord (pari phare + anneau, chiffres clés, cartes
   de paris, direct, grosse cote, portefeuille, « bientôt »), menu latéral PC, barre d'onglets en bas sur téléphone.
-  En attente de l'avis de l'utilisateur. logos.html : 4 pistes de logo (A qui monte, anneau, loupe, A en LED).
+  En attente de l'avis de l'utilisateur. logos.html : logo choisi « A qui monte », pas de doré (« fait IA ») ; 6 variantes de couleurs proposées.
 
 ## Sources étudiées et écartées (2026-11-06)
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
