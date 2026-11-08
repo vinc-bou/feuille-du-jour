@@ -111,7 +111,7 @@
   Palette catégorielle validée (dataviz) sur fond #0f1113, 6 couleurs + « Autres » gris.
 
 ## Nom + horloge (2026-11-08, V1.16)
-- Nom « L’Analyste » (titre, en-tête, notifications). Horloge LED 7 segments (SVG dessiné en JS, script inline index.html, rouge #ff3b30).
+- Nom « L’Analyste » (titre, en-tête, notifications). Horloge LED 7 segments (SVG dessiné en JS, script inline index.html, jaune doré var(--accent)).
 
 ## Sources étudiées et écartées (2026-11-06)
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
