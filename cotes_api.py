@@ -124,8 +124,7 @@ def echantillon(key):
     B = 'https://api.pulsescore.net/api'
     for sport in ('soccer', 'basketball', 'tennis', 'ice-hockey', 'rugby-union', 'rugby-league'):
         st, h, body, _ = call(f'{B}/winamax/{sport}/events?limit=30&page=1', H)
-        print(f'
-##### {sport} HTTP {st}')
+        print(f'##### {sport} HTTP {st}')
         time.sleep(1.2)
         if st != 200:
             continue
