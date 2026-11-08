@@ -37,12 +37,13 @@ main { min-width: 0; }
 .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 18px; padding: 14px 32px; background: rgba(11,12,14,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line2); }
 .hello h1 { margin: 0; font: 600 26px/1.1 var(--cond); text-transform: uppercase; letter-spacing: .4px; }
 .hello p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
-.search { flex: 1; max-width: 460px; margin-left: auto; position: relative; }
+.search { flex: 1; max-width: 460px; position: relative; }
 .search input { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 10px 12px 10px 38px; font: inherit; font-size: 14px; }
 .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; color: var(--dim); }
+.topbar > .clock { margin: 0 auto; }
 .clock { display: inline-flex; align-items: flex-end; gap: 4px; padding: 6px 9px; background: #0a0907; border: 1px solid #2a2314; border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,.8); }
-.led { height: 24px; width: auto; display: block; overflow: visible; }
-.led.sec { height: 14px; }
+.led { height: 30px; width: auto; display: block; overflow: visible; }
+.led.sec { height: 17px; }
 .led .on { fill: var(--gold); filter: drop-shadow(0 0 1.5px rgba(217,164,65,.85)); }
 .led .off { fill: var(--gold); opacity: .08; }
 .btn { border: 0; border-radius: 8px; padding: 10px 16px; font: 700 14px var(--cond); letter-spacing: .8px; text-transform: uppercase; cursor: pointer; }
@@ -233,8 +234,8 @@ main { min-width: 0; }
   <main>
     <header class="topbar">
       <div class="hello"><h1 id="greet">Bonjour</h1><p id="today">Dimanche 8 novembre</p></div>
-      <label class="search"><svg><use href="#i-search"/></svg><input placeholder="Équipe, joueur, compétition, date…"></label>
       <div class="clock" id="clock"></div>
+      <label class="search"><svg><use href="#i-search"/></svg><input placeholder="Équipe, joueur, compétition, date…"></label>
       <button class="btn gold">Analyser</button>
     </header>
 
