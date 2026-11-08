@@ -52,22 +52,26 @@ App.soccer = (() => {
       ids.forEach(id => { att[id] = nA[id] / dA[id]; def[id] = nD[id] / dD[id]; });
     }
 
-    // Domicile / extérieur séparés (rapprochés de la note générale si peu de matchs)
-    const K2 = 5;
+    // Domicile / extérieur séparés (rapprochés de la note générale si peu de matchs).
+    // K2 = 15 : banc d'essai du 08/11/2026 (4 165 matchs, 12 championnats) — les séries domicile/extérieur propres à une
+    // équipe sont en grande partie du hasard ; 15 se trompe moins que 5 (ancien réglage) dans les deux moitiés de l'année.
+    const K2 = 15;
     ids.forEach(id => {
       const T = { id, att: att[id], def: def[id], n: 0 };
-      const acc = { hA: [0, 0], hD: [0, 0], aA: [0, 0], aD: [0, 0], cf: [0, 0], ca: [0, 0], kf: [0, 0], ka: [0, 0] };
+      const acc = { hA: [0, 0], hD: [0, 0], aA: [0, 0], aD: [0, 0], cf: [0, 0], ca: [0, 0], kf: [0, 0], ka: [0, 0], poss: [0, 0] };
       done.forEach(x => {
         const ww = w(x);
         if (x.h.id === id) {
           T.n += ww; T.name = x.h.name; T.logo = x.h.logo;
           acc.hA[0] += ww * eg(x.h); acc.hA[1] += ww * L.avgH * def[x.a.id];
+          if (x.h.poss > 0) { acc.poss[0] += ww * x.h.poss; acc.poss[1] += ww; }
           acc.hD[0] += ww * eg(x.a); acc.hD[1] += ww * L.avgA * att[x.a.id];
           if (x.hasStats) { acc.cf[0] += ww * x.h.cor / L.corH; acc.cf[1] += ww; acc.ca[0] += ww * x.a.cor / L.corA; acc.ca[1] += ww;
             acc.kf[0] += ww * x.h.cards / L.kH; acc.kf[1] += ww; acc.ka[0] += ww * x.a.cards / L.kA; acc.ka[1] += ww; }
         } else if (x.a.id === id) {
           T.n += ww; T.name = x.a.name; T.logo = x.a.logo;
           acc.aA[0] += ww * eg(x.a); acc.aA[1] += ww * L.avgA * def[x.h.id];
+          if (x.a.poss > 0) { acc.poss[0] += ww * x.a.poss; acc.poss[1] += ww; }
           acc.aD[0] += ww * eg(x.h); acc.aD[1] += ww * L.avgH * att[x.h.id];
           if (x.hasStats) { acc.cf[0] += ww * x.a.cor / L.corA; acc.cf[1] += ww; acc.ca[0] += ww * x.h.cor / L.corH; acc.ca[1] += ww;
             acc.kf[0] += ww * x.a.cards / L.kA; acc.kf[1] += ww; acc.ka[0] += ww * x.h.cards / L.kH; acc.ka[1] += ww; }
@@ -80,6 +84,8 @@ App.soccer = (() => {
       T.aDef = (acc.aD[0] + K2 * mbar * T.def) / (acc.aD[1] + K2 * mbar);
       T.cf = sh(acc.cf, 1, 4); T.ca = sh(acc.ca, 1, 4); T.kf = sh(acc.kf, 1, 5); T.ka = sh(acc.ka, 1, 5);
       T.statN = acc.cf[1];
+      // Style de jeu : possession moyenne (récente d'abord), rapprochée de 50 % si peu de matchs
+      T.poss = acc.poss[1] >= 2 ? (acc.poss[0] + 3 * 50) / (acc.poss[1] + 3) : null;
       L.teams[id] = T;
     });
 
@@ -95,6 +101,18 @@ App.soccer = (() => {
       if (x.h.g > x.a.g) H.pts += 3; else if (x.h.g < x.a.g) A.pts += 3; else { H.pts++; A.pts++; }
     });
     L.table = Object.values(table).sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+    // Classements à domicile et à l'extérieur (saison en cours)
+    [['home', 'h'], ['away', 'a']].forEach(([key, s]) => {
+      const tb = {};
+      cur.forEach(x => {
+        const me = x[s], op = x[s === 'h' ? 'a' : 'h'];
+        const r = tb[me.id] || (tb[me.id] = { id: me.id, pts: 0, gp: 0, gf: 0, ga: 0, w: 0, d: 0, l: 0 });
+        r.gp++; r.gf += me.g; r.ga += op.g;
+        if (me.g > op.g) { r.pts += 3; r.w++; } else if (me.g === op.g) { r.pts++; r.d++; } else r.l++;
+      });
+      const list = Object.values(tb).sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+      list.forEach((r, i) => { r.rank = i + 1; r.of = list.length; if (L.teams[r.id]) L.teams[r.id][key] = r; });
+    });
     L.table.forEach((r, i) => { r.rank = i + 1; if (L.teams[r.id]) L.teams[r.id].row = r; });
 
     // Buteurs (saison en cours et précédente)
@@ -264,6 +282,23 @@ App.soccer = (() => {
       factors.push(`Écart de niveau entre championnats (${t.num(coefH, 2)} contre ${t.num(coefA, 2)})`);
     }
     // Neutralise un peu l'avantage du terrain pour les finales sur terrain neutre (non détectable) : rien à faire ici.
+
+    // Style de jeu (possession) — banc d'essai du 08/11/2026 : garder le ballon fait marquer un peu plus et concéder un
+    // peu moins, au-delà de la force déjà mesurée. Effet par 10 points de possession (appris sur 4 165 matchs).
+    if (TH && TA && TH.poss && TA.poss && LH === LA) {
+      const zH = (TH.poss - 50) / 10, zA = (TA.poss - 50) / 10;
+      lh *= Math.exp(0.071 * zH - 0.047 * zA);
+      la *= Math.exp(0.085 * zA - 0.065 * zH);
+      const sty = p => p >= 54 ? 'jeu de possession' : p <= 46 ? 'jeu de transition (laisse le ballon)' : 'jeu équilibré';
+      factors.push(`Style : ${fx.h.short} ${sty(TH.poss)} (${Math.round(TH.poss)} % de possession) · ${fx.a.short} ${sty(TA.poss)} (${Math.round(TA.poss)} %)`);
+      if (TH.poss >= 54 && TA.poss <= 46) factors.push(`Possession contre transition : sur 271 matchs de ce type, l’équipe qui laisse le ballon a gagné à l’extérieur moins souvent que prévu (11 % au lieu de 17 %)`);
+    }
+    // Classement à domicile de l'équipe qui reçoit, à l'extérieur de l'équipe qui se déplace
+    if (TH && TA && TH.home && TA.away && TH.home.gp >= 3 && TA.away.gp >= 3) {
+      const rk = (r, w) => `${r.rank}${r.rank === 1 ? 'er' : 'e'} ${w} (${r.w} V, ${r.d} N, ${r.l} D, ${r.gf}-${r.ga})`;
+      factors.push(`${fx.h.short} ${rk(TH.home, 'à domicile')} · ${fx.a.short} ${rk(TA.away, 'à l’extérieur')}`);
+      if (TH.home.rank <= 3 && TA.away.rank <= 3) tags.push('Choc dom/ext');
+    }
 
     const mult = { h: { att: 1, def: 1 }, a: { att: 1, def: 1 } };
     const sides = { h: fx.h, a: fx.a };
@@ -529,6 +564,9 @@ App.soccer = (() => {
       match: fx, sport: 'soccer', comp: lgCfg.name, compId: fx.lg, country: lgCfg.country,
       lh, la, p1, pX, p2, conf, bets, market: marketInfo, keyPlayers, factors, tags: [...new Set(tags)], scorers: scorerInfo,
       forms, standings: { h: TH && TH.row, a: TA && TA.row },
+      ha: { h: TH && TH.home ? { rank: TH.home.rank, of: TH.home.of, pts: TH.home.pts, gp: TH.home.gp } : null,
+        a: TA && TA.away ? { rank: TA.away.rank, of: TA.away.of, pts: TA.away.pts, gp: TA.away.gp } : null },
+      poss: { h: TH && TH.poss ? Math.round(TH.poss) : null, a: TA && TA.poss ? Math.round(TA.poss) : null },
       fav: { side: favSide, name: sides[favSide].short, pWin: favWin, fragility, isFav: favWin >= 0.5 },
     };
   }

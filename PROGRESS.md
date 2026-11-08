@@ -125,6 +125,12 @@
   (sous la cote mini). Pas fait : apprentissage de la marge pour les matchs non couverts.
 - Cote mini la plus basse acceptée = 1,15 (choix utilisateur 08/11) : config minOdd, plancher dans engine (réglage
   ne descend plus dessous), deserialize complète une sélection faite avec l'ancien seuil, filtre aussi à l'affichage.
+- Banc d'essai foot 08/11 (copie Python du cœur de soccer.js, 4 165 matchs, 12 championnats, nov. 2025 -> nov. 2026,
+  forces recalculées chaque semaine) : séries dom/ext propres à une équipe = surtout du hasard -> K2 5 -> 15 ; possession
+  moyenne (ESPN, lissée vers 50 %) ajoutée : buts dom ×exp(0,071 zH − 0,047 zA), ext ×exp(0,085 zA − 0,065 zH), z =
+  (poss−50)/10 (gain hors échantillon dans les 2 sens). « Transition contre possession » : pas d'effet propre (l'équipe
+  sans ballon gagne MOINS que prévu, 11 % vs 17 %). Affichage : classements dom/ext, possession, tag « Choc dom/ext ».
+  Non testé : effet une fois mélangé aux bookmakers (MKW 0,7).
 - À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 
 ## Sources étudiées et écartées (2026-11-06)
