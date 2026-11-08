@@ -589,6 +589,12 @@ def odd_in(o, key):
     return o.get(key)
 
 
+def morning_odd(morning, b):
+    v = morning['ids'].get(str(b['ref']['id']))
+    i, sw = v if isinstance(v, list) else [v, 0]
+    return odd_in(morning['ev'][i]['o'], key_of(b['settle'], sw))
+
+
 def cloture():
     now = datetime.now(PARIS)
     ms = time.time() * 1000
@@ -608,7 +614,7 @@ def cloture():
     for x in d.get('app') or []:
         bets.setdefault(x['bet']['id'], x['bet'])
     soon = [b for b in bets.values() if ms <= b['ts'] <= ms + 35 * 60000 and (day, b['id']) not in done
-            and str(b['ref']['id']) in morning.get('ids', {})]
+            and str(b['ref']['id']) in morning.get('ids', {}) and morning_odd(morning, b)]
     if not soon:
         print('Aucun pari suivi ne commence dans les 35 minutes.')
         return
