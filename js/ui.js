@@ -253,6 +253,8 @@
     const odds = f.oddMin || f.oddMax;
     if (!odds) state.result.top.forEach(b => { b.vr = b.rank; });
     let base = odds ? rerank(f) : state.result.top;
+    // cote mini la plus basse acceptée (1,15) : aussi après une ré-analyse avec la compo, qui peut monter la fiabilité
+    if (!state.result.replay) base = base.filter(b => 1 / b.p >= App.config.settings.minOdd - 0.005);
     if (f.value) {
       // paris qui rapportent : gain moyen attendu d'au moins +2 %, du meilleur au moins bon, un par match au plus deux
       const seen = new Set(), per = {};

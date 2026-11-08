@@ -123,6 +123,8 @@
   « Winamax x,xx » (verte ≥ cote mini, orange ▼ dessous, grise « Pas sur Winamax »), betOk retire les paris absents,
   valueOf / appPicks / portefeuille de l'app au vrai prix (v.app.wx). Constat 08/11 : Winamax paie « +0,5 but » ≈ 1,01
   (sous la cote mini). Pas fait : apprentissage de la marge pour les matchs non couverts.
+- Cote mini la plus basse acceptée = 1,15 (choix utilisateur 08/11) : config minOdd, plancher dans engine (réglage
+  ne descend plus dessous), deserialize complète une sélection faite avec l'ancien seuil, filtre aussi à l'affichage.
 - À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 
 ## Sources étudiées et écartées (2026-11-06)

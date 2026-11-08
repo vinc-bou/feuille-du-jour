@@ -473,8 +473,18 @@ App.engine = (() => {
     const topAll = j.top.map(b => ({ ...b, a: analyses0[b.ai] }));
     const floor = App.config.settings.minOdd; // sélections enregistrées avec l'ancien seuil : on retire les cotes trop basses
     const top = topAll.filter(b => !bad.has(b.a) && App.winamax.betOk(b) && 1 / b.p >= floor - 1e-9);
+    let all = j.others.map(b => ({ ...b, a: analyses0[b.ai] })).filter(b => !bad.has(b.a) && App.winamax.betOk(b));
+    // sélection faite avec un seuil plus bas : on la complète avec les meilleurs paris restants (un par match)
+    if (top.length < topAll.length) {
+      const used = new Set(top.map(b => b.a)), extra = [];
+      all.filter(b => 1 / b.p >= floor - 1e-9 && b.conf >= 0.6 && !used.has(b.a))
+        .sort((x, y) => (y.score || y.p) - (x.score || x.p))
+        .forEach(b => { if (top.length + extra.length < topAll.length && !used.has(b.a)) { used.add(b.a); extra.push(b); } });
+      top.push(...extra);
+      top.sort((x, y) => (y.score || y.p) - (x.score || x.p));
+      const ex = new Set(extra); all = all.filter(b => !ex.has(b));
+    }
     top.forEach((b, i) => { b.rank = i + 1; });
-    const all = j.others.map(b => ({ ...b, a: analyses0[b.ai] })).filter(b => !bad.has(b.a) && App.winamax.betOk(b));
     const okC = c => c.legs.every(l => l && !bad.has(l.a) && App.winamax.betOk(l));
     const app = j.app ? j.app.map(({ bet, ...x }) => ({ ...x, b: { ...bet, a: analyses0[bet.ai] } })).filter(x => !bad.has(x.b.a)) : null;
     const cmb = list => list.map(c => ({ ...c, legs: c.legs.map(i => topAll[i]) })).filter(okC);
