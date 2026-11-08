@@ -60,6 +60,11 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python surveillance.py --une-fois
 
+      - name: Chaînes TV (mise à jour France)
+        if: steps.besoin.outputs.go == '1'
+        continue-on-error: true
+        run: timeout 120 python tv.py --sans-etranger --garder
+
       - name: Enregistrement des alertes
         if: steps.besoin.outputs.go == '1'
         run: |

@@ -84,6 +84,11 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python auto.py --quitter-serveur && cat en-ligne/auto.log | tail -3
 
+      - name: Chaînes TV du jour (Foot Mercato + TheSportsDB)
+        if: steps.heure.outputs.go == '1'
+        continue-on-error: true
+        run: timeout 1500 python tv.py
+
       - name: Publication de la sélection
         if: steps.heure.outputs.go == '1'
         run: |

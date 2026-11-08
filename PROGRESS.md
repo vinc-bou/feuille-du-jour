@@ -11,38 +11,11 @@
 - `js/engine.js` : orchestration, top 100, combinés, historique.
 - `Lancer.bat` : ouverture via un petit serveur local (python) si besoin.
 
-## Fait
-- Source gratuite ESPN validée (sans clé, CORS ouvert). Requêtes : `dates=AAAA&limit=1000` (foot),
-  `dates=AAAAMM` (tennis, NBA), `dates=AAAAMMJJ` (jour).
-- Foot : Poisson pondéré + Dixon-Coles, dom/ext, corners/cartons (binomiale négative), buteurs,
-  revenants, trous d'air (saisons passées), enjeu de fin de saison, fatigue, trêve, derbys, séries,
-  surprises par journée + matchs pièges.
-- Tennis : Elo global + surface, face-à-face, fatigue, modèle jeu par jeu (sets, jeux, handicaps).
-- NBA : forces att/déf, dos-à-dos, blessés, écart/total en loi normale.
-- Cote juste minimale réglable (défaut 1,15) ; max 2 paris par match (assoupli si < 100).
-- Backtest 6 semaines (foot 466 matchs, tennis 1491, NBA 107) : bien calibré
-  (ex. foot 74,7 % annoncé / 77 % réel ; tennis 87 % / 87,6 %).
-- Correctif : saisons ESPN identifiées par année + slug (certaines ligues : « regular-season »).
-
-## Données ouvertes (2026-11-06, V1.1)
-- `serveur.py` (Python standard) : sert l'app + /api/fd (football-data.co.uk), /api/fd-fixtures, /api/tm
-  (résumé Transfermarkt construit une fois dans `cache/`, ~55 Mo de fichiers bruts). Lancer.bat l'utilise.
-- `js/extras.js` : liaison des noms par date + score ; xG, arbitres (Angleterre/Écosse), cotes moyennes,
-  revenants Transfermarkt confirmés par l'effectif ESPN (roster).
-- Cotes du jour ESPN (DraftKings) en secours si football-data n'a pas publié (marché sur 16/19 matchs testés).
-- Backtest : bookmakers poids 0,7 → Brier 1N2 0,580 → 0,567 ; xG poids 0,5 → léger gain. Réglés dans soccer.js (XGW, MKW).
-
-## Euroligue + EuroCup (2026-11-06, V1.2)
-- API officielle publique `api-live.euroleague.net/v1/schedules|results?seasonCode=E2026|U2026` (XML, 3 saisons).
-- Autorisation navigateur (CORS) instable côté Euroligue → passage par `serveur.py` (/api/euro), lecture directe en secours.
-- Heures données en heure d'Europe centrale. Pas de score par quart-temps → pas de paris mi-temps.
-- Backtest 6 semaines : Euroligue 66,6 % annoncé / 66,8 % réel (60-75 %), EuroCup légèrement prudente.
-
-## Test à l'aveugle (2026-11-06, V1.3)
-- Boutons « Avant-hier » / « Hier » : l'app se place au jour J à 6 h, n'utilise que les matchs joués avant
-  (cotes d'avant-match archivées football-data, pas d'effectifs ni de blessés actuels), puis note la sélection.
-- Résultats : 5/11 → 79/100 (79 % réel / 83 % annoncé) ; 6/11 → 86/99 (87 % / 84 %).
-- App déplacée sur le Bureau (OneDrive) : `Feuille du jour`. `serveur.py [port]` refuse un port déjà pris.
+## Fait (V1 à V1.3, 2026-11-06)
+- ESPN (sans clé) : foot Poisson + Dixon-Coles, corners/cartons, buteurs, revenants, contexte ; tennis Elo + surface ;
+  NBA forces att/déf. Backtest 6 semaines bien calibré. Cote juste mini réglable, 2 paris max par match.
+- serveur.py : app + /api/fd (football-data : xG, arbitres, cotes), /api/tm (Transfermarkt), /api/euro (Euroligue).
+- Test à l'aveugle (Avant-hier/Hier) : sélection refaite au matin du jour J puis notée.
 
 ## Analyse automatique + compositions (2026-11-06, V1.4)
 - Tâches Windows (installer-tache.ps1 / desinstaller-tache.ps1) : « analyse 00h10 » (quotidienne, réveil du PC,
@@ -126,6 +99,16 @@
   (gh api PUT en-ligne/alertes.json, auteur noreply, actif au prochain redémarrage du serveur local) ; un match
   en erreur ne bloque plus les autres ; app : sameMatch (numéro OU équipes + heure), carte d'alerte sur l'Accueil.
   Crons GitHub « */15 » très irréguliers (toutes les ~3-7 h) : la surveillance du PC reste la plus fiable.
+## Winamax, buteurs, compo, TV (2026-11-08, V2.1)
+- winamax.json (liste fournie par l'utilisateur, winamax-competitions.md) : règles pays -> regex par sport ; js/winamax.js
+  (compOk pour les analyses « marché », betOk : pas de groupe « Score », pas de « But dans chaque mi-temps ») ;
+  collecte_api.hors_winamax(m, sport) l'utilise aussi (quota). Compétitions écartées listées dans Réglages.
+- Onglet Buteurs (renderScorers) ; serialize garde les paris « Buteur ». Statut dans la compo (b.lineup).
+- Compo officielle : surveillance.check_soccer écrit compos.json (joueurs clés/buteurs absents ou remplaçants, rotation)
+  pour les 2 équipes, publié via gh api (PC) ; /api/compos. js/compo.js recalcule les paris du match (Poisson, delta
+  sur la valeur de la nuit, b.p0 gardé, b.adj), reclasse le top, historique v.adj. Matchs « api: » ignorés (400 ESPN).
+- TV : tv.py -> en-ligne/tv.json (France : footmercato.net/live, robots OK ; autres pays : TheSportsDB clé 123,
+  très incomplet, 429 si > ~15 req/min). Étapes dans analyse.yml (nuit) et compos.yml (--sans-etranger --garder).
 - À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 
 ## Sources étudiées et écartées (2026-11-06)

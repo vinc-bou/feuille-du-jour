@@ -534,3 +534,8 @@ main { padding: 24px 32px 60px; max-width: 1560px; width: 100%; }
 .compobox b { font-family: var(--cond); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); }
 .compobox ul { margin: 6px 0; padding-left: 18px; }
 .cmpv { margin-top: 4px; } .cmpv span { color: var(--muted); } .cmpv strong { color: var(--text); }
+.tvs { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.tvs .ic { width: 13px; height: 13px; }
+.tvline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.tvline b { color: var(--text); font-weight: 600; }
+.tvline .ic { width: 16px; height: 16px; color: var(--accent); }
