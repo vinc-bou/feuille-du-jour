@@ -122,6 +122,10 @@
   pourquoi, compte à rebours), chiffres d'hier, 6 cartes de paris, direct, grosse cote, portefeuille, « bientôt ».
   Onglet « Portefeuille » à part (renderWallet). data-openbet / data-gohist / data-play sur boutons. Pastille direct.
 - Sélection sur téléphone : filtres repliés derrière « Filtres et tri ». maquette.html / logos.html gardés pour mémoire.
+- Alertes compo (8/11) : celles du PC (serveur.py) n'arrivaient pas sur le site → surveillance.publish_online
+  (gh api PUT en-ligne/alertes.json, auteur noreply, actif au prochain redémarrage du serveur local) ; un match
+  en erreur ne bloque plus les autres ; app : sameMatch (numéro OU équipes + heure), carte d'alerte sur l'Accueil.
+  Crons GitHub « */15 » très irréguliers (toutes les ~3-7 h) : la surveillance du PC reste la plus fiable.
 - À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 
 ## Sources étudiées et écartées (2026-11-06)

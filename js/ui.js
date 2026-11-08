@@ -86,21 +86,39 @@
   }
 
   /* ---------- Alertes compositions ---------- */
-  const alertsFor = (r) => { const ids = new Set(r.analyses.map(a => String(a.match.id))); return state.alerts.filter(al => ids.has(String(al.match_id))); };
+  // même match : même numéro, ou mêmes équipes à la même heure (l'analyse du PC et celle en ligne peuvent différer)
+  const sameMatch = (al, b) => String(al.match_id) === String(b.ref.id)
+    || (Math.abs(al.kickoff * 1000 - b.ts) < 3 * 3600000 && String(al.match || '').split(' - ').every(p => p.trim() && t.norm(b.matchName).includes(t.norm(p.trim()))));
+  const alertsFor = (r) => state.alerts.filter(al => [...r.top, ...r.all].some(b => sameMatch(al, b)));
   function renderAlerts(r) {
     const list = alertsFor(r);
     if (!list.length) return '';
     return `<div class="alerts">${list.map(al => `<div class="al"><div class="h"><span class="when">${d.hm(al.kickoff * 1000)}</span> ${esc(al.match)}</div>
       <div>${esc(al.text)}</div>${al.bets && al.bets.length ? `<div class="b">Paris concernés : ${al.bets.map(esc).join(' · ')}</div>` : ''}</div>`).join('')}</div>`;
   }
-  const betAlert = b => state.alerts.some(al => String(al.match_id) === String(b.ref.id) && (al.bets || []).includes(b.label));
+  const betAlert = b => state.alerts.some(al => sameMatch(al, b) && (al.bets || []).includes(b.label));
+  const matchAlert = b => state.alerts.some(al => sameMatch(al, b));
+  // Accueil : carte d'alerte bien visible, avec un bouton par pari concerné
+  function homeAlerts(r) {
+    const list = alertsFor(r);
+    if (!list.length) return '';
+    return list.map(al => {
+      const concerned = r.top.filter(b => sameMatch(al, b) && (al.bets || []).includes(b.label));
+      const others = r.top.filter(b => sameMatch(al, b) && !concerned.includes(b));
+      return `<section class="card alcard fade"><div class="cardh"><span class="aldot">!</span>Alerte compo<span class="r">${d.hm(al.kickoff * 1000)} · ${esc(al.match)}</span></div>
+        <p>${esc(al.text)}</p>
+        ${concerned.length ? `<div class="alb">Paris de la sélection concernés : ${concerned.map(b => `<button class="pill on" data-openbet="${esc(b.id)}">${esc(b.label)} · ${t.pct(b.p)} ›</button>`).join('')}</div>` : (al.bets || []).length ? `<div class="alb">Paris visés par l’alerte : ${al.bets.map(esc).join(' · ')}</div>` : ''}
+        ${!concerned.length && others.length ? `<div class="alb" style="margin-top:8px">Sur ce match dans la sélection : ${others.map(b => `<button class="pill" data-openbet="${esc(b.id)}">${esc(b.label)} · ${t.pct(b.p)} ›</button>`).join('')}</div>` : ''}
+        <div class="alw">À vérifier avant de jouer : la fiabilité a été calculée avec l’équipe habituelle.</div></section>`;
+    }).join('');
+  }
   async function pollAlerts() {
     try {
       let res = await fetch('/api/alerts', { cache: 'no-store' }).catch(() => null);
       if (!res || !res.ok || !(res.headers.get('content-type') || '').includes('json')) res = await fetch('en-ligne/alertes.json', { cache: 'no-store' });
       if (!res.ok) return;
       const list = await res.json();
-      if (JSON.stringify(list) !== JSON.stringify(state.alerts)) { state.alerts = list; if (state.tab === 'top' && state.result) render(); }
+      if (JSON.stringify(list) !== JSON.stringify(state.alerts)) { state.alerts = list; if ((state.tab === 'top' || state.tab === 'home') && state.result) render(); }
     } catch (e) { /* serveur local absent */ }
   }
 
@@ -296,7 +314,7 @@
         <td class="rel"><span class="v num">${t.pct(b.p)}</span><div class="bar"><div style="width:${Math.round(b.p * 100)}%"></div></div></td>
         <td class="odd num">${t.odd(b.p)}</td>
         <td class="conf ${confCls(b.conf)}"><i></i>${confTxt(b.conf)}</td>
-        <td class="notes" data-meta="${esc(d.hm(b.ts) + ' · ' + b.comp)}">${f.value && b.val ? `<span class="valn">Winamax ≈ ${t.num(b.val.odd, 2)} · +${Math.round((b.val.ev - 1) * 100)} %</span>` : ''}${aIds.has(b.id) ? '<span class="appn">Joué par l’app</span>' : ''}${betAlert(b) ? '<span class="trap">Alerte compo</span>' : ''}${[...b.notes, ...b.a.tags.filter(x => !b.notes.includes(x) && x !== 'Match piège')].slice(0, 3).map(n => `<span class="${n === 'Match piège' ? 'trap' : ''}">${esc(n)}</span>`).join('')}</td>
+        <td class="notes" data-meta="${esc(d.hm(b.ts) + ' · ' + b.comp)}">${f.value && b.val ? `<span class="valn">Winamax ≈ ${t.num(b.val.odd, 2)} · +${Math.round((b.val.ev - 1) * 100)} %</span>` : ''}${aIds.has(b.id) ? '<span class="appn">Joué par l’app</span>' : ''}${betAlert(b) ? '<span class="altag">Alerte compo</span>' : matchAlert(b) ? '<span class="trap">Compo modifiée</span>' : ''}${[...b.notes, ...b.a.tags.filter(x => !b.notes.includes(x) && x !== 'Match piège')].slice(0, 3).map(n => `<span class="${n === 'Match piège' ? 'trap' : ''}">${esc(n)}</span>`).join('')}</td>
         ${r.replay ? `<td class="res res-${b.result}">${RES[b.result] || ''}<div style="color:var(--dim);font-size:12px">${esc(realScore(b.a))}</div></td>` : ''}
       </tr>`;
       if (open) html += `<tr class="detail"><td colspan="11">${detailHtml(b.a, b.id)}</td></tr>`;
@@ -774,7 +792,7 @@
   function betCard(b, i) {
     const x = b.a && b.a.match, on = state.played.has(b.id);
     return `<article class="card bc fade" style="animation-delay:${(0.15 + i * 0.04).toFixed(2)}s" data-openbet="${esc(b.id)}">
-      <div class="r1"><span class="rank">${b.rank}</span><span class="spb">${esc(SP[b.sport] || b.sport)}</span><span class="c">${esc(b.comp)}</span><span class="tm num">${timeHtml(b)}</span></div>
+      ${betAlert(b) ? '<div class="alchip">Alerte compo : à vérifier</div>' : ''}<div class="r1"><span class="rank">${b.rank}</span><span class="spb">${esc(SP[b.sport] || b.sport)}</span><span class="c">${esc(b.comp)}</span><span class="tm num">${timeHtml(b)}</span></div>
       <div class="mt2">${crestOf(x, 0)}<span class="nm">${esc(nameOf(x, 0))}</span><span class="x">–</span>${crestOf(x, 1)}<span class="nm">${esc(nameOf(x, 1))}</span></div>
       <div class="r3"><div class="pk">${esc(b.label)}</div>${miniRing(b.p)}</div>
       <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span><button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button></div>
@@ -823,7 +841,7 @@
         <div class="tag">Pari phare ${up.length < r.top.length ? 'à venir' : 'du jour'}</div>
         <div class="hteams"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
         <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(hero.comp)}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span></div>
-        <div class="hbet"><small>Le pari</small>${esc(hero.label)}</div>
+        <div class="hbet"><small>Le pari</small>${esc(hero.label)}</div>${matchAlert(hero) ? `<div class="alchip">Alerte compo sur ce match${betAlert(hero) ? ' : ce pari est concerné' : ''}</div>` : ''}
         <p class="why">${esc(shortWhy(App.why(hero)))}</p>
         <div class="hacts"><button class="btn go ${on ? 'on' : ''}" data-play="${esc(hero.id)}">${on ? '✓ Joué' : 'Je le joue'}</button><button class="btn ghost" data-openbet="${esc(hero.id)}">Voir l’analyse</button><span class="count">Début dans <b data-cd="${hero.ts}">${untilTxt(hero.ts)}</b></span></div>
       </div><div class="ringbox">${bigRing(hero.p)}<div class="odds"><div class="oddb"><div class="l">Cote mini</div><div class="v num">${t.odd(hero.p)}</div></div><div class="oddb"><div class="l">Classement</div><div class="v num">${hero.rank}<span style="font-size:13px;color:var(--muted)"> / ${r.top.length}</span></div></div></div></div></section>`;
@@ -863,7 +881,7 @@
     const soon = [...up].sort((a, b) => a.ts - b.ts).slice(0, 5);
     const soonHtml = soon.length ? `<section class="card soon fade" style="animation-delay:.2s"><div class="cardh">Ça commence bientôt</div>
       ${soon.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="h num">${d.hm(b.ts)}</span><span>${esc(b.matchName)}</span><em>${t.pct(b.p)}</em></div>`).join('')}</section>` : '';
-    return `<div class="home"><div class="hcol">${heroHtml}${kpis}${listHtml}</div><aside class="side">${liveHtml}${comboHtml}${walletCard}${soonHtml}</aside></div>`;
+    return `<div class="home"><div class="hcol">${homeAlerts(r)}${heroHtml}${kpis}${listHtml}</div><aside class="side">${liveHtml}${comboHtml}${walletCard}${soonHtml}</aside></div>`;
   }
   // animations de l'accueil : anneau qui se remplit, chiffres qui défilent
   function animateHome() {

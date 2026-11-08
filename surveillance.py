@@ -12,6 +12,7 @@ Une alerte n'est émise que si un pari de la sélection est réellement concern�
 - au moins 5 titulaires changés par rapport au match précédent, ET un pari compte sur cette équipe ;
 - tennis : forfait / match annulé (le pari sera en général annulé et remboursé).
 """
+import base64
 import json
 import os
 import subprocess
@@ -20,6 +21,41 @@ import time
 import urllib.request
 
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports'
+NOREPLY = {'name': 'feuille-du-jour', 'email': 'feuille-du-jour@users.noreply.github.com'}
+
+
+def publish_online(root, new_alerts):
+    """Sur le PC : recopie les alertes dans en-ligne/alertes.json du dépôt GitHub (via « gh api »),
+    pour qu'elles s'affichent aussi sur le site et le téléphone. Ne touche pas aux fichiers locaux."""
+    if os.environ.get('FEUILLE_CLOUD') or not new_alerts:
+        return
+    def job():
+        try:
+            run = lambda args, inp=None: subprocess.run(args, cwd=root, input=inp, capture_output=True, text=True, encoding='utf-8', timeout=60,
+                                                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            repo = run(['gh', 'repo', 'view', '--json', 'nameWithOwner', '-q', '.nameWithOwner']).stdout.strip()
+            if not repo:
+                return
+            path = f'repos/{repo}/contents/en-ligne/alertes.json'
+            for _ in range(3):  # réessaie si le fichier a changé entre-temps
+                r = run(['gh', 'api', path])
+                cur = json.loads(r.stdout) if r.returncode == 0 else None
+                old = json.loads(base64.b64decode(cur['content']).decode('utf-8')) if cur else []
+                keep = {x['id']: x for x in old if x.get('kickoff', 0) > time.time() - 2 * 86400}
+                if all(a['id'] in keep for a in new_alerts):
+                    return
+                for a in new_alerts:
+                    keep[a['id']] = a
+                body = {'message': 'Alerte compo (PC)', 'committer': NOREPLY, 'author': NOREPLY,
+                        'content': base64.b64encode(json.dumps(list(keep.values()), ensure_ascii=False).encode('utf-8')).decode('ascii')}
+                if cur:
+                    body['sha'] = cur['sha']
+                if run(['gh', 'api', '-X', 'PUT', path, '--input', '-'], json.dumps(body)).returncode == 0:
+                    return
+                time.sleep(5)
+        except Exception as e:
+            print('Publication des alertes :', e, flush=True)
+    threading.Thread(target=job, daemon=True).start()
 UA = {'User-Agent': 'feuille-du-jour/1.0 (usage personnel)'}
 
 
@@ -141,6 +177,7 @@ class Watcher(threading.Thread):
                 json.dump(lst, f, ensure_ascii=False)
         self.sent.add(al['id'])
         self._save_state()
+        publish_online(self.root, [al])
         hm = time.strftime('%H:%M', time.localtime(al['kickoff']))
         notify(f"Alerte compo · {al['match']} ({hm})", al['text'] + (f" Paris : {', '.join(al['bets'][:3])}" if al['bets'] else ''))
 
@@ -181,13 +218,19 @@ class Watcher(threading.Thread):
             if a['sport'] == 'soccer' and ko - 75 * 60 <= now:
                 if now - self.last_try.get(key, 0) >= 300:
                     self.last_try[key] = now
-                    if self.check_soccer(a, bets):
-                        self.done.add(key)
-                        self._save_state()
+                    try:
+                        if self.check_soccer(a, bets):
+                            self.done.add(key)
+                            self._save_state()
+                    except Exception as e:  # un match en erreur ne doit pas bloquer les autres
+                        print('Compo', x.get('id'), ':', e, flush=True)
             elif a['sport'] == 'tennis' and ko - 60 * 60 <= now:
                 if now - self.last_try.get(key, 0) >= 600:
                     self.last_try[key] = now
-                    self.check_tennis(a, bets)
+                    try:
+                        self.check_tennis(a, bets)
+                    except Exception as e:
+                        print('Tennis', x.get('id'), ':', e, flush=True)
 
     # ---------- Foot ----------
     def lineup(self, lg, event_id):

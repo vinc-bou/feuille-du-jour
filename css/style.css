@@ -515,3 +515,14 @@ main { padding: 24px 32px 60px; max-width: 1560px; width: 100%; }
 .top .brand { flex: 0 1 auto; max-width: 320px; }
 .searchbar { min-width: 150px; }
 @media (max-width: 1400px) { .top { gap: 12px; padding: 12px 22px; } .seg button { padding: 8px 8px; font-size: 12.5px; } .top .wordmark { font-size: 23px; } }
+/* alertes compo */
+.alcard { padding: 16px 18px; border-color: rgba(255,90,79,.45); background: linear-gradient(160deg, rgba(255,90,79,.10), var(--card) 55%); }
+.alcard .cardh { color: var(--live); }
+.alcard .cardh .r { color: var(--text); font-weight: 600; }
+.alcard p { margin: 8px 0 10px; font-size: 15px; }
+.aldot { width: 18px; height: 18px; border-radius: 50%; background: var(--live); color: #fff; display: grid; place-items: center; font: 700 12px var(--body); }
+.alb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.alb .pill { margin: 0; cursor: pointer; }
+.alw { margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+.alchip { display: inline-block; align-self: flex-start; background: rgba(255,90,79,.14); color: #ff8a80; border: 1px solid rgba(255,90,79,.4); border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 600; margin: 6px 0 0; }
+.notes span.altag { background: var(--live); color: #fff; border-radius: 4px; padding: 0 6px; font-weight: 600; }
