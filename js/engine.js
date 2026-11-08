@@ -19,7 +19,7 @@ App.engine = (() => {
       tennis: cfg.tennis.filter(c => on('tennis', c)),
       basket: cfg.basket.filter(c => on('basket', c)),
       maxPerMatch: saved.maxPerMatch || cfg.settings.maxPerMatch,
-      minOdd: saved.minOdd || cfg.settings.minOdd,
+      minOdd: Math.max(saved.minOdd || 0, cfg.settings.minOdd), // jamais sous 1,15
       topN: cfg.settings.topN,
       raw: saved,
     };
@@ -471,7 +471,8 @@ App.engine = (() => {
     const bad = new Set(analyses0.filter(a => App.marche.exclu(a)));
     const analyses = analyses0.filter(a => !bad.has(a));
     const topAll = j.top.map(b => ({ ...b, a: analyses0[b.ai] }));
-    const top = topAll.filter(b => !bad.has(b.a) && App.winamax.betOk(b));
+    const floor = App.config.settings.minOdd; // sélections enregistrées avec l'ancien seuil : on retire les cotes trop basses
+    const top = topAll.filter(b => !bad.has(b.a) && App.winamax.betOk(b) && 1 / b.p >= floor - 1e-9);
     top.forEach((b, i) => { b.rank = i + 1; });
     const all = j.others.map(b => ({ ...b, a: analyses0[b.ai] })).filter(b => !bad.has(b.a) && App.winamax.betOk(b));
     const okC = c => c.legs.every(l => l && !bad.has(l.a) && App.winamax.betOk(l));

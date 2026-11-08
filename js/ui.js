@@ -806,7 +806,7 @@
         <label style="width:auto">Paris maximum par match dans le top 100
           <select id="maxPer">${[1, 2, 3, 4, 5].map(n => `<option ${n === S.maxPerMatch ? 'selected' : ''}>${n}</option>`).join('')}</select></label><br>
         <label style="width:auto">Cote juste minimale (en dessous, le pari est écarté)
-          <select id="minOdd">${[1.01, 1.03, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.40, 1.50].map(n => `<option value="${n}" ${n === S.minOdd ? 'selected' : ''}>${t.num(n, 2)}</option>`).join('')}</select></label>
+          <select id="minOdd">${[1.15, 1.20, 1.25, 1.30, 1.40, 1.50].map(n => `<option value="${n}" ${n === S.minOdd ? 'selected' : ''}>${t.num(n, 2)}</option>`).join('')}</select></label>
         <div class="muted" style="margin-top:4px">Winamax propose des cotes dès 1,01 - 1,03 sur les grands favoris. Montez ce réglage pour voir moins de paris à toute petite cote dans le top 100.</div>
       </fieldset>
       <fieldset><legend>Winamax</legend>
