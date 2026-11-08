@@ -1,0 +1,30 @@
+# Cotes Winamax via des API de cotes (PulseScore, The Odds API). Jamais de lecture de winamax.fr.
+# Pour l'instant : test des clés gratuites (lancement à la main). Le relevé quotidien de 5 h 30 sera activé après le test.
+name: Cotes Winamax (API)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'test = vérifier les clés et les quotas'
+        type: choice
+        options: [test]
+        default: test
+
+permissions:
+  contents: read
+
+jobs:
+  cotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test des API de cotes
+        env:
+          PULSESCORE_KEY: ${{ secrets.PULSESCORE_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python cotes_api.py --test

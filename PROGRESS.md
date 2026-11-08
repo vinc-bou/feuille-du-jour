@@ -112,6 +112,10 @@
 - NE PAS lire winamax.fr automatiquement : leurs CGU interdisent robots et récupération de données (risque de
   fermeture du compte de l'utilisateur). Essai du 08/11 abandonné. Cotes Winamax = estimations (VALUE_F, SAFE_F)
   ou saisie manuelle par l'utilisateur. Constaté sur une page : « X gagne sans concéder de but » existe (groupe Score gardé).
+- Cotes Winamax par API (accord utilisateur 08/11) : PulseScore (source principale, 500 req/mois, /api/winamax/...,
+  en-tête X-Secret) + The Odds API (complément, winamax_fr, 500 crédits/mois = sport+marché+région). cotes_api.py --test
+  et workflow cotes.yml (lancement manuel). Attente des secrets PULSESCORE_KEY / ODDS_API_KEY ; ensuite : relevé
+  quotidien 5 h 30 Paris (crons UTC + contrôle heure Paris), fichier daté, relance 6 h si absent/incomplet.
 - À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 
 ## Sources étudiées et écartées (2026-11-06)
