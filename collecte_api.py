@@ -55,11 +55,32 @@ BANNED = ('russia', 'belarus')
 YOUTH = re.compile(r'\bu ?-?(1[5-9]|2[0-3])\b|youth|junior|juvenil|reserve|primavera|\bsub-?(1[5-9]|2[0-3])\b', re.I)
 
 
-def hors_winamax(m):
+def _norm(x):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', str(x or '')) if unicodedata.category(c) != 'Mn').lower().strip()
+
+
+try:  # compétitions proposées par Winamax (même fichier que l'app)
+    _WX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'winamax.json'), encoding='utf-8'))
+    WX = {sp: {k: re.compile(v, re.I) for k, v in d.items() if not k.startswith('_')}
+          for sp, d in _WX.items() if not sp.startswith('_') and sp != 'bets'}
+except Exception:
+    WX = {}
+WX_SPORT = {'soccer': 'soccer', 'basketball': 'basket', 'hockey': 'hockey', 'rugby': 'rugby', 'handball': 'handball', 'volleyball': 'volley'}
+
+
+def hors_winamax(m, sport='soccer'):
     lg = m['league']
     if (lg.get('country') or '').lower() in BANNED:
         return True
-    return bool(YOUTH.search(' '.join(str(x or '') for x in (lg.get('name'), m['h'].get('name'), m['a'].get('name')))))
+    if YOUTH.search(' '.join(str(x or '') for x in (lg.get('name'), m['h'].get('name'), m['a'].get('name')))):
+        return True
+    R = WX.get(WX_SPORT.get(sport, sport))
+    if R:
+        name, country = _norm(lg.get('name')), _norm(lg.get('country')).replace('-', ' ')
+        if not ((country in R and R[country].search(name)) or ('*' in R and R['*'].search(name))):
+            return True
+    return False
 
 
 SKIP = ('u17', 'u18', 'u19', 'u20', 'u21', 'u23', 'youth', 'women', 'reserve', 'friendlies', 'primavera', 'feminine', 'femenina', 'frauen')
@@ -312,7 +333,7 @@ def other(c, sport, day, prev):
             if k in n:
                 return i
         return 99
-    todo = sorted([m for m in games if m['status'] == 'NS' and not hors_winamax(m)], key=lambda m: (prio(m), m['ts']))
+    todo = sorted([m for m in games if m['status'] == 'NS' and not hors_winamax(m, sport)], key=lambda m: (prio(m), m['ts']))
     for m in todo:
         if prio(m) == 99 and sport in ('basketball', 'hockey'):
             break  # beaucoup de petits matchs sans intérêt : on garde le quota

@@ -27,6 +27,8 @@ App.engine = (() => {
 
   /* ---------- Analyse complète d'une journée ---------- */
   async function run(dayOffset, onStep) {
+    await App.winamax.ready;
+    let horsWx = [];
     const S = await settings();
     const W = d.window(dayOffset);
     const ymds = [d.ymd(W.date), nextYmd(W.date, 1)];
@@ -149,7 +151,8 @@ App.engine = (() => {
     if (MK) {
       onStep('Autres matchs : avis du marché');
       const extra = App.marche.build(MK, W, analyses);
-      analyses.push(...extra);
+      horsWx = [...new Set(extra.filter(a => App.marche.exclu(a)).map(a => a.comp))];
+      analyses.push(...extra.filter(a => !App.marche.exclu(a)));
       if (extra.length) extrasInfo = { ...(extrasInfo || {}), marche: extra.length };
     }
 
@@ -169,7 +172,7 @@ App.engine = (() => {
       analyses.forEach(a => { a.real = orig.get(a.match.id); });
     } else { app = appPicks(all); await saveHistory(W.key, top, combos, Date.now(), app); }
     analyses.sort((a, b) => a.match.ts - b.match.ts);
-    return { W, analyses, top, all, combos, app, surprises, warnings, extras: extrasInfo, replay, ranAt: Date.now() };
+    return { W, analyses, top, all, combos, app, surprises, warnings, extras: extrasInfo, replay, horsWinamax: horsWx, ranAt: Date.now() };
   }
 
   /* ---------- Classement ---------- */
@@ -188,7 +191,7 @@ App.engine = (() => {
   function rank(analyses, S) {
     const all = [];
     analyses.forEach(a => {
-      a.bets.forEach(b => {
+      a.bets.filter(b => App.winamax.betOk({ ...b, a })).forEach(b => {
         const trapBet = !!a.trap && favBet(a, b.settle);
         const notes = [...b.notes];
         if (trapBet) notes.unshift('Match piège');
@@ -459,7 +462,7 @@ App.engine = (() => {
     const app = (r.app || []).map(({ b, ...x }) => ({ ...x, bet: betOut(b, idx.get(b.a)) }));
     return { W: r.W, ranAt: r.ranAt, auto: !!r.auto, analyses, top, others, app, combos: { doubles: cmb(r.combos.doubles), triples: cmb(r.combos.triples),
       hard: (r.combos.hard || []).map(c => ({ ...c, legs: c.legs.map(l => betOut(l, idx.get(l.a))) })) },
-      surprises: r.surprises, warnings: r.warnings, extras: r.extras };
+      surprises: r.surprises, warnings: r.warnings, extras: r.extras, horsWinamax: r.horsWinamax || [] };
   }
   function deserialize(j) {
     const analyses0 = j.analyses.map(a => ({ ...a, bets: [] }));
@@ -467,13 +470,14 @@ App.engine = (() => {
     const bad = new Set(analyses0.filter(a => App.marche.exclu(a)));
     const analyses = analyses0.filter(a => !bad.has(a));
     const topAll = j.top.map(b => ({ ...b, a: analyses0[b.ai] }));
-    const top = topAll.filter(b => !bad.has(b.a));
+    const top = topAll.filter(b => !bad.has(b.a) && App.winamax.betOk(b));
     top.forEach((b, i) => { b.rank = i + 1; });
-    const all = j.others.map(b => ({ ...b, a: analyses0[b.ai] })).filter(b => !bad.has(b.a));
-    const okC = c => c.legs.every(l => l && !bad.has(l.a));
+    const all = j.others.map(b => ({ ...b, a: analyses0[b.ai] })).filter(b => !bad.has(b.a) && App.winamax.betOk(b));
+    const okC = c => c.legs.every(l => l && !bad.has(l.a) && App.winamax.betOk(l));
     const app = j.app ? j.app.map(({ bet, ...x }) => ({ ...x, b: { ...bet, a: analyses0[bet.ai] } })).filter(x => !bad.has(x.b.a)) : null;
     const cmb = list => list.map(c => ({ ...c, legs: c.legs.map(i => topAll[i]) })).filter(okC);
-    return { ...j, app, analyses, top, all, combos: { doubles: cmb(j.combos.doubles), triples: cmb(j.combos.triples),
+    const horsWinamax = [...new Set([...(j.horsWinamax || []), ...[...bad].map(a => a.comp)])];
+    return { ...j, horsWinamax, app, analyses, top, all, combos: { doubles: cmb(j.combos.doubles), triples: cmb(j.combos.triples),
       hard: (j.combos.hard || []).map(c => ({ ...c, legs: c.legs.map(l => ({ ...l, a: analyses0[l.ai] })) })).filter(okC) } };
   }
   async function saveRemote(r) {
@@ -484,6 +488,7 @@ App.engine = (() => {
   }
   // Dernière analyse : serveur local (PC) ou fichier publié (version en ligne, GitHub Pages)
   async function loadRemote() {
+    await App.winamax.ready;
     const found = [];
     for (const url of ['/api/last-analysis', 'en-ligne/dernier.json', 'https://vinc-bou.github.io/feuille-du-jour/en-ligne/dernier.json']) {
       try {

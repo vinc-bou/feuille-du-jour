@@ -151,6 +151,6 @@ App.marche = (() => {
 
   // pour les analyses déjà enregistrées (analyse « marché » d'un match jamais proposé par Winamax)
   const exclu = a => a.analysisType === 'marche' && a.match && a.match.h &&
-    horsWinamax({ league: { country: a.country, name: a.comp }, h: a.match.h, a: a.match.a });
+    (horsWinamax({ league: { country: a.country, name: a.comp }, h: a.match.h, a: a.match.a }) || !App.winamax.compOk(a));
   return { load, build, marketFor, settle, exclu, SPORT };
 })();
