@@ -83,7 +83,7 @@ App.config = {
 
   // Réglages par défaut (modifiables dans l'onglet Réglages)
   settings: {
-    maxPerMatch: 2,   // paris max par match dans le top 100
+    maxPerMatch: 1,   // un seul pari par match (choix utilisateur 08/11) ; le 2e avis est proposé dans l'analyse du match
     minOdd: 1.15,     // cote mini la plus basse acceptée (choix de l'utilisateur, 08/11) : en dessous, Winamax paie trop peu
     topN: 100,
   },

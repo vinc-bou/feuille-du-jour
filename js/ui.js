@@ -243,7 +243,7 @@
     const pool = [...new Set([...state.result.top, ...state.result.all])].filter(b => oddOk(b.p, f))
       .sort((a, b) => (b.score ?? b.p) - (a.score ?? a.p));
     const per = {}, out = [], seen = new Set();
-    [2, 4].forEach(lim => pool.forEach(b => {
+    [1].forEach(lim => pool.forEach(b => {
       if (out.length >= 100 || seen.has(b.id) || (per[b.ref.id] || 0) >= lim) return;
       per[b.ref.id] = (per[b.ref.id] || 0) + 1; seen.add(b.id); out.push(b);
     }));
@@ -263,7 +263,7 @@
       const seen = new Set(), per = {};
       base = [...state.result.top, ...state.result.all].filter(b => !seen.has(b.id) && seen.add(b.id))
         .map(b => { b.val = App.engine.valueOf(b); return b; }).filter(b => b.val && b.val.ev >= 1.02 && b.ts > Date.now() - 2 * 3600000 && oddOk(b.p, f))
-        .sort((x, y) => y.val.ev - x.val.ev).filter(b => (per[b.ref.id] = (per[b.ref.id] || 0) + 1) <= 2);
+        .sort((x, y) => y.val.ev - x.val.ev).filter(b => (per[b.ref.id] = (per[b.ref.id] || 0) + 1) <= 1);
       base.forEach((b, i) => { b.vr = i + 1; });
     }
     if (f.mine) { const seen = new Set(); base = [...base, ...state.result.all].filter(b => state.played.has(b.id) && !seen.has(b.id) && seen.add(b.id)); base.forEach(b => { if (b.vr === undefined) b.vr = b.rank || 999; }); }
@@ -305,6 +305,26 @@
 
   const findBet = id => state.result && ([...state.result.top, ...state.result.all].find(b => b.id === id) || null);
   const whyHtml = txt => txt ? `<p class="why"><b>Pourquoi ce pari</b>${esc(txt)}</p>` : '';
+  // Deuxième avis : un seul pari par match dans la sélection ; ici le meilleur 2e pari, et le combiné des deux
+  function secondHtml(a, fb) {
+    const r = state.result; if (!r) return '';
+    const first = fb && fb.a === a ? fb : r.top.find(b => b.a === a); if (!first) return '';
+    const floor = App.config.settings.minOdd;
+    const pool = [...new Set([...r.top, ...r.all])].filter(b => b.a === a && b.id !== first.id && b.group !== first.group && b.conf >= 0.6 && b.p >= 0.6 && App.winamax.betOk(b));
+    const cands = pool.map(b => ({ b, j: App.compo.joint(a, first, b) })).filter(x => x.j && !x.j.nested && 1 / x.j.p >= floor);
+    cands.sort((x, y) => y.j.p - x.j.p);
+    const c = cands[0];
+    if (!c) {
+      const alt = pool.filter(b => 1 / b.p >= floor).sort((x, y) => (y.score ?? y.p) - (x.score ?? x.p))[0];
+      return alt ? `<div class="second"><b>Deuxième avis sur ce match</b> : ${esc(alt.label)} · ${t.pct(alt.p)} · cote mini ${t.odd(alt.p)}${wxChip(alt)}
+        <div class="m">Les deux paris ne dépendent pas que du score : l’app ne calcule pas leur combiné. À jouer séparément.</div></div>` : '';
+    }
+    const b = c.b, jp = c.j.p, ind = first.p * b.p;
+    return `<div class="second"><b>Deuxième avis sur ce match</b> : ${esc(b.label)} · ${t.pct(b.p)} · cote mini ${t.odd(b.p)}${wxChip(b)}
+      <div class="m">Combiné avec « ${esc(first.label)} » (même match) : passe environ <strong>${t.pct(jp)}</strong> du temps · cote mini du combiné <strong>${t.odd(jp)}</strong>
+      ${Math.abs(jp - ind) > 0.02 ? ` · ${jp > ind ? 'les deux vont souvent ensemble' : 'les deux se contrarient un peu'} (${t.pct(ind)} s’ils étaient indépendants)` : ''}.
+      À ne jouer en combiné que si la cote proposée pour ce combiné est au moins ${t.odd(jp)}.</div></div>`;
+  }
   function detailHtml(a, focusId) {
     const fb = focusId ? findBet(focusId) : null;
     const others = state.result.all.filter(b => b.a === a && b.id !== focusId).slice(0, 8);
@@ -321,7 +341,7 @@
       ${fb && fb.adj ? `<div class="cmpv">Ce pari : <span>${t.pct(fb.adj.p0)}</span> la nuit → <strong>${t.pct(fb.p)}</strong> ${avec}${fb.adj.note ? ` · ${esc(fb.adj.note)}` : ''}</div>` : ''}
       <ul>${a.compo.why.map(w => `<li>${esc(w)}</li>`).join('') || `<li>${isActu ? 'Pas d’absent ni de rotation annoncés.' : 'Compositions habituelles : rien ne change.'}</li>`}</ul>
       <div style="color:var(--muted);font-size:12.5px">Buts attendus : ${t.num(a.lh, 1)} - ${t.num(a.la, 1)} la nuit → ${t.num(a.compo.lh, 1)} - ${t.num(a.compo.la, 1)} ${avec}. L’analyse de la nuit reste gardée pour comparer.${srcs}</div></div>` : '';
-    return `${tvLine(a)}${cmp}${fb ? whyHtml(App.why(fb)) : ''}<div class="cols">
+    return `${tvLine(a)}${cmp}${fb ? whyHtml(App.why(fb)) : ''}${secondHtml(a, fb)}<div class="cols">
       <div><h4>Analyse</h4><ul>${a.factors.map(f => `<li>${esc(f)}</li>`).join('') || '<li>Rien de particulier</li>'}</ul>${form ? `<h4 style="margin-top:12px">Forme (du plus récent au plus ancien)</h4>${form}` : ''}${st}</div>
       <div><h4>Autres paris sur ce match</h4><table class="mini">${others.map(b => `<tr><td>${esc(b.label)}</td><td class="n">${t.pct(b.p)}</td><td class="n">${t.odd(b.p)}</td></tr>`).join('')}</table>${sc}</div>
     </div>`;
@@ -871,9 +891,14 @@
       <fieldset><legend>Tennis</legend>${App.config.tennis.map(c => box('tennis', c)).join('')}</fieldset>
       <fieldset><legend>Basket</legend>${App.config.basket.map(c => box('basket', c)).join('')}
         <div class="muted" style="margin-top:6px">Euroligue et EuroCup : API officielle publique (scores finaux seulement, donc pas de paris à la mi-temps). La Betclic Élite n'est pas couverte.</div></fieldset>
+      <fieldset><legend>Partager l’app</legend>
+        <div class="share"><img src="icons/qr.svg" alt="QR code de l’adresse de L’Analyste" width="168" height="168">
+          <div><p>Votre ami scanne ce code avec l’appareil photo de son téléphone : l’app s’ouvre. Il peut ensuite l’ajouter à son écran d’accueil (menu du navigateur → « Ajouter à l’écran d’accueil »).</p>
+          <p class="muted">Adresse : <b>vinc-bou.github.io/feuille-du-jour</b><br>Il voit les mêmes analyses que vous. Ses paris « Joué », son portefeuille et ses réglages restent sur son téléphone : il ne voit pas les vôtres. Les alertes sur le téléphone (ntfy) ne sont pas partagées.</p>
+          <button class="pill" data-share>Envoyer le lien…</button></div></div>
+      </fieldset>
       <fieldset><legend>Sélection</legend>
-        <label style="width:auto">Paris maximum par match dans le top 100
-          <select id="maxPer">${[1, 2, 3, 4, 5].map(n => `<option ${n === S.maxPerMatch ? 'selected' : ''}>${n}</option>`).join('')}</select></label><br>
+        <div class="muted" style="margin-bottom:6px">Un seul pari par match dans la sélection ; le deuxième avis est proposé dans l’analyse du match.</div>
         <label style="width:auto">Cote juste minimale (en dessous, le pari est écarté)
           <select id="minOdd">${[1.15, 1.20, 1.25, 1.30, 1.40, 1.50].map(n => `<option value="${n}" ${n === S.minOdd ? 'selected' : ''}>${t.num(n, 2)}</option>`).join('')}</select></label>
         <div class="muted" style="margin-top:4px">Winamax propose des cotes dès 1,01 - 1,03 sur les grands favoris. Montez ce réglage pour voir moins de paris à toute petite cote dans le top 100.</div>
@@ -1184,6 +1209,11 @@
     if (e.target.closest('[data-ftoggle]')) { state.fopen = !state.fopen; render(); return; }
     const gh = e.target.closest('[data-gohist]');
     if (gh) { state.hv.per = gh.dataset.gohist; state.hv.pie = null; goTab('history'); return; }
+    if (e.target.closest('[data-share]')) {
+      const url = 'https://vinc-bou.github.io/feuille-du-jour/';
+      try { if (navigator.share) await navigator.share({ title: 'L’Analyste', text: 'L’Analyste : analyse des matchs du jour', url }); else { await navigator.clipboard.writeText(url); e.target.textContent = 'Lien copié ✓'; } } catch (err) { /* partage annulé */ }
+      return;
+    }
     const am = !e.target.closest('[data-openbet], button, a') && e.target.closest('[data-almatch]');
     if (am && am.dataset.almatch) {
       const id = am.dataset.almatch;

@@ -18,7 +18,7 @@ App.engine = (() => {
       soccer: cfg.soccer.filter(c => on('soccer', c)),
       tennis: cfg.tennis.filter(c => on('tennis', c)),
       basket: cfg.basket.filter(c => on('basket', c)),
-      maxPerMatch: saved.maxPerMatch || cfg.settings.maxPerMatch,
+      maxPerMatch: 1, // un seul pari par match (le 2e avis est dans l'analyse du match)
       minOdd: Math.max(saved.minOdd || 0, cfg.settings.minOdd), // jamais sous 1,15
       topN: cfg.settings.topN,
       raw: saved,
@@ -206,8 +206,8 @@ App.engine = (() => {
     });
     all.sort((x, y) => y.score - x.score);
     const per = {}, top = [], taken = new Set();
-    // 1er passage : limite de paris par match ; 2e passage (journée creuse) : limite assouplie pour atteindre 100
-    [S.maxPerMatch, S.maxPerMatch + 2].forEach(limit => {
+    // un pari par match au plus (journée creuse : la sélection compte moins de 100 paris)
+    [S.maxPerMatch].forEach(limit => {
       for (const b of all) {
         if (top.length >= S.topN) break;
         if (taken.has(b.id) || 1 / b.p < S.minOdd) continue;
@@ -472,7 +472,9 @@ App.engine = (() => {
     const analyses = analyses0.filter(a => !bad.has(a));
     const topAll = j.top.map(b => ({ ...b, a: analyses0[b.ai] }));
     const floor = App.config.settings.minOdd; // sélections enregistrées avec l'ancien seuil : on retire les cotes trop basses
-    const top = topAll.filter(b => !bad.has(b.a) && App.winamax.betOk(b) && 1 / b.p >= floor - 1e-9);
+    const seenM = new Set(); // sélections enregistrées avec 2 paris par match : on garde le meilleur
+    const top = topAll.filter(b => !bad.has(b.a) && App.winamax.betOk(b) && 1 / b.p >= floor - 1e-9)
+      .filter(b => { const k = b.ref && b.ref.id; if (seenM.has(k)) return false; seenM.add(k); return true; });
     let all = j.others.map(b => ({ ...b, a: analyses0[b.ai] })).filter(b => !bad.has(b.a) && App.winamax.betOk(b));
     // sélection faite avec un seuil plus bas : on la complète avec les meilleurs paris restants (un par match)
     if (top.length < topAll.length) {

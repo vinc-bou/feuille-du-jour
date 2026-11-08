@@ -79,9 +79,7 @@
   (tranches 1,03-1,10 / 1,11-1,20 / 1,21-1,49 / 1,50-1,95 / 1,96+)
   (part = nb de paris, légende = réussite) ; clic part/légende → state.hv.pie → détail des paris (pieDetail).
   Palette catégorielle validée (dataviz) sur fond #0f1113, 6 couleurs + « Autres » gris.
-
-## Nom + horloge (2026-11-08, V1.16)
-- Nom « L’Analyste » (titre, en-tête, notifications). Horloge LED 7 segments (SVG dessiné en JS, script inline index.html, jaune doré var(--accent)).
+- Nom « L’Analyste » + horloge LED 7 segments (SVG en JS, script inline index.html) (08/11, V1.16).
 
 ## Refonte « premium » V2 (2026-11-08, V2.0)
 - Logo « A qui monte » (A blanc #f2efe9, courbe vert pelouse) ; accent vert #2fbf71 partout (plus de doré : « fait IA »).
@@ -131,6 +129,8 @@
   titularisations, plafonds ±15 %, estimation non validée). Marge Winamax apprise : cotes_api.marge -> en-ligne/marge.json
   (médiane cote Winamax × proba, par type, 30 j, n ≥ 30) ; App.cotes.factor remplace SAFE_F 0,91 / VALUE_F 0,875 (mesuré
   08/11 : sûrs 0,877, valeur 0,886).
+- 08/11 : 1 pari par match (maxPerMatch forcé à 1 ; deserialize dédoublonne) ; 2e avis + combiné même match dans l'analyse
+  (App.compo.joint : grille des scores, corrélation) ; Réglages : partager l'app par QR code (icons/qr.svg, segno).
 - Cote mini la plus basse acceptée = 1,15 (choix utilisateur 08/11) : config minOdd, plancher dans engine (réglage
   ne descend plus dessous), deserialize complète une sélection faite avec l'ancien seuil, filtre aussi à l'affichage.
 - Banc d'essai foot 08/11 (copie Python du cœur de soccer.js, 4 165 matchs, 12 championnats, nov. 2025 -> nov. 2026,

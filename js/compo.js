@@ -130,5 +130,32 @@ App.compo = (() => {
     }
     return Object.values(all);
   }
-  return { apply, load, effect };
+  // Condition d'un pari sur le score final (i buts à domicile, j à l'extérieur) ; null si le pari ne dépend pas que du score
+  function pred(s) {
+    switch (s && s.k) {
+      case '1x2': return (i, j) => s.sel === '1' ? i > j : s.sel === '2' ? i < j : i === j;
+      case 'dc': return (i, j) => s.sel === '1X' ? i >= j : s.sel === 'X2' ? i <= j : i !== j;
+      case 'tot': return (i, j) => (i + j > s.line) === (s.side === 'o');
+      case 'team': return (i, j) => ((s.who === 'h' ? i : j) > s.line) === (s.side === 'o');
+      case 'btts': return (i, j) => (i > 0 && j > 0) === !!s.sel;
+      case 'nil': return (i, j) => s.who === 'h' ? i > j && j === 0 : j > i && i === 0;
+      case 'hcp': return (i, j) => (s.who === 'h' ? i - j : j - i) + s.line > 0;
+      case 'cs': return (i, j) => i === s.h && j === s.a;
+      default: return null;
+    }
+  }
+  /* Deux paris du même match joués ensemble : ils ne sont pas indépendants (ex. « Barça gagne » et « +1,5 buts »).
+     On calcule la probabilité qu'ils passent tous les deux avec la grille des scores du match, puis on l'applique
+     aux fiabilités de l'app (corrélation). Renvoie null si l'un des paris ne dépend pas que du score. */
+  function joint(a, b1, b2) {
+    const f1 = pred(b1.settle), f2 = pred(b2.settle);
+    if (!f1 || !f2 || !a.lh || !a.la) return null;
+    const lh = (a.compo && a.compo.lh) || a.lh, la = (a.compo && a.compo.la) || a.la;
+    const M = mat(lh, la);
+    const r1 = sum(M, f1), r2 = sum(M, f2), r12 = sum(M, (i, j) => f1(i, j) && f2(i, j));
+    if (!(r1 > 0 && r2 > 0)) return null;
+    const p = Math.min(b1.p, b2.p, b1.p * b2.p * (r12 / (r1 * r2)));
+    return { p, nested: r12 >= 0.985 * Math.min(r1, r2) };
+  }
+  return { apply, load, effect, joint };
 })();
