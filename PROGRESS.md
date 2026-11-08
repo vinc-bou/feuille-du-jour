@@ -110,6 +110,9 @@
   (part = nb de paris, légende = réussite) ; clic part/légende → state.hv.pie → détail des paris (pieDetail).
   Palette catégorielle validée (dataviz) sur fond #0f1113, 6 couleurs + « Autres » gris.
 
+## Nom + horloge (2026-11-08, V1.16)
+- Nom « L’Analyste » (titre, en-tête, notifications). Horloge HH:MM:ss dans l'en-tête (script inline, index.html).
+
 ## Sources étudiées et écartées (2026-11-06)
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
 - Archive tennis Sackmann (miroir) : arrêtée au 25/06/2026. TML-Database : 2026 incomplet. ClubElo : en panne.

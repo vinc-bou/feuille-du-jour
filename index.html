@@ -9,12 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=28">
+  <link rel="stylesheet" href="css/style.css?v=29">
 </head>
 <body>
   <header class="top">
     <div class="brand">
-      <div class="wordmark">L’Analyste</div>
+      <div class="wordmark">L’Analyste <span class="clock" id="clock" aria-label="Heure actuelle"></span></div>
       <div class="dateline" id="dateline"></div>
     </div>
     <div class="actions">
@@ -49,16 +49,24 @@
     Données : ESPN, football-data.co.uk, Transfermarkt (jeu de données ouvert). Pronostics calculés, aucun gain garanti. Jouer comporte des risques : 09 74 75 13 13 (Joueurs Info Service).
   </footer>
 
-  <script src="js/config.js?v=28"></script>
-  <script src="js/core.js?v=28"></script>
-  <script src="js/data.js?v=28"></script>
-  <script src="js/soccer.js?v=28"></script>
-  <script src="js/tennis.js?v=28"></script>
-  <script src="js/basket.js?v=28"></script>
-  <script src="js/extras.js?v=28"></script>
-  <script src="js/marche.js?v=28"></script>
-  <script src="js/pourquoi.js?v=28"></script>
-  <script src="js/engine.js?v=28"></script>
-  <script src="js/ui.js?v=28"></script>
+  <script src="js/config.js?v=29"></script>
+  <script src="js/core.js?v=29"></script>
+  <script src="js/data.js?v=29"></script>
+  <script src="js/soccer.js?v=29"></script>
+  <script src="js/tennis.js?v=29"></script>
+  <script src="js/basket.js?v=29"></script>
+  <script src="js/extras.js?v=29"></script>
+  <script src="js/marche.js?v=29"></script>
+  <script src="js/pourquoi.js?v=29"></script>
+  <script src="js/engine.js?v=29"></script>
+  <script src="js/ui.js?v=29"></script>
+  <script>
+    // Horloge de l'en-tête (heure de l'appareil)
+    (function () {
+      const el = document.getElementById('clock');
+      const tick = () => { const n = new Date(); el.innerHTML = n.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '<small>:' + String(n.getSeconds()).padStart(2, '0') + '</small>'; };
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
 </body>
 </html>
