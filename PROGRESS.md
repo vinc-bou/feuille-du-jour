@@ -114,8 +114,13 @@
   ou saisie manuelle par l'utilisateur. Constaté sur une page : « X gagne sans concéder de but » existe (groupe Score gardé).
 - Cotes Winamax par API (accord utilisateur 08/11) : PulseScore (source principale, 500 req/mois, /api/winamax/...,
   en-tête X-Secret) + The Odds API (complément, winamax_fr, 500 crédits/mois = sport+marché+région). cotes_api.py --test
-  et workflow cotes.yml (lancement manuel). Attente des secrets PULSESCORE_KEY / ODDS_API_KEY ; ensuite : relevé
-  quotidien 5 h 30 Paris (crons UTC + contrôle heure Paris), fichier daté, relance 6 h si absent/incomplet.
+  et workflow cotes.yml (lancement manuel). Secrets OK. Test 08/11 : PulseScore https://api.pulsescore.net/api/winamax/
+  {soccer,tennis,basketball,handball,volleyball}/events?limit=30&page=N (Winamax FR : noms en français ; foot 389 matchs
+  = 13 pages ; marchés canonicalMarket MATCH_RESULT, DOUBLE_CHANCE, OVER_UNDER, HOME/AWAY_OVER_UNDER, ASIAN_HANDICAP,
+  HOME/AWAY_WIN_TO_NIL, ANYTIME_GOALSCORER, mi-temps… ; icehockey/rugby = 404, nom à trouver ; 1 req/s). The Odds API :
+  winamax_fr OK (Ligue 1 15/15), 2 crédits par championnat pour h2h+totals. À FAIRE : relevé 5 h 30 Paris (crons UTC +
+  contrôle heure Paris), fichier daté, relance 6 h si absent/incomplet, compteur de quota ; app : vraie cote, retrait
+  des paris absents de Winamax, portefeuille et « paris qui rapportent » au vrai prix.
 - À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 
 ## Sources étudiées et écartées (2026-11-06)
