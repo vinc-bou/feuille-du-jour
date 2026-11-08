@@ -109,6 +109,9 @@
   sur la valeur de la nuit, b.p0 gardé, b.adj), reclasse le top, historique v.adj. Matchs « api: » ignorés (400 ESPN).
 - TV : tv.py -> en-ligne/tv.json (France : footmercato.net/live, robots OK ; autres pays : TheSportsDB clé 123,
   très incomplet, 429 si > ~15 req/min). Étapes dans analyse.yml (nuit) et compos.yml (--sans-etranger --garder).
+- NE PAS lire winamax.fr automatiquement : leurs CGU interdisent robots et récupération de données (risque de
+  fermeture du compte de l'utilisateur). Essai du 08/11 abandonné. Cotes Winamax = estimations (VALUE_F, SAFE_F)
+  ou saisie manuelle par l'utilisateur. Constaté sur une page : « X gagne sans concéder de but » existe (groupe Score gardé).
 - À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 
 ## Sources étudiées et écartées (2026-11-06)

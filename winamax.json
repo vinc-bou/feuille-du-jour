@@ -95,7 +95,7 @@
   },
   "bets": {
     "_info": "Paris que Winamax ne propose pas : retirés de l'app.",
-    "soccer_groups_out": ["Score"],
+    "soccer_groups_out": [],
     "labels_out": ["^But dans chaque mi-temps$"]
   }
 }
