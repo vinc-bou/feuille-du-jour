@@ -14,19 +14,26 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - name: Déployer le Worker
-        uses: cloudflare/wrangler-action@v3
+      - uses: actions/setup-node@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: worker
-          secrets: |
-            GH_TOKEN
-            ACCESS_TEAM
-            ACCESS_AUD
+          node-version: '22'
+      - name: Installer wrangler
+        run: npm install -g wrangler@4
+      - name: Déployer
+        working-directory: worker
+        run: wrangler deploy
+      - name: Secrets du Worker (jeton GitHub, réglages de connexion)
+        working-directory: worker
         env:
-          GH_TOKEN: ${{ secrets.WORKER_GH_TOKEN }}
+          GH_TOKEN_W: ${{ secrets.WORKER_GH_TOKEN }}
           ACCESS_TEAM: ${{ secrets.ACCESS_TEAM }}
           ACCESS_AUD: ${{ secrets.ACCESS_AUD }}
+        run: |
+          printf '%s' "$GH_TOKEN_W" | wrangler secret put GH_TOKEN
+          if [ -n "$ACCESS_TEAM" ]; then printf '%s' "$ACCESS_TEAM" | wrangler secret put ACCESS_TEAM; fi
+          if [ -n "$ACCESS_AUD" ]; then printf '%s' "$ACCESS_AUD" | wrangler secret put ACCESS_AUD; fi
