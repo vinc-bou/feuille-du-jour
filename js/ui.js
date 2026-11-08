@@ -445,6 +445,25 @@
       ${why ? whyHtml(why) : '<p class="why">Analyse détaillée non enregistrée pour ce pronostic (donné avant la mise à jour du 6 novembre).</p>'}
       ${factors.length ? `<h4>Analyse</h4><ul>${factors.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}`;
   }
+  // Tri des listes de l'historique (choix gardé pour la session)
+  const HSORT = [['auto', 'Par défaut'], ['time', 'Heure'], ['rel', 'Fiabilité'], ['oddUp', 'Cote ↑'], ['oddDown', 'Cote ↓'],
+    ['res', 'Résultat'], ['sport', 'Sport'], ['comp', 'Compétition'], ['rank', 'Classement']];
+  const RORD = { won: 0, lost: 1, void: 2, null: 3 };
+  function hsort(list, dflt) {
+    const k = state.hv.sort || 'auto';
+    const by = {
+      time: (a, b) => a.bet.ts - b.bet.ts,
+      rel: (a, b) => b.bet.p - a.bet.p,
+      oddUp: (a, b) => b.bet.p - a.bet.p,
+      oddDown: (a, b) => a.bet.p - b.bet.p,
+      res: (a, b) => RORD[a.result] - RORD[b.result] || a.bet.ts - b.bet.ts,
+      sport: (a, b) => (SP[a.bet.sport] || '').localeCompare(SP[b.bet.sport] || '') || a.bet.ts - b.bet.ts,
+      comp: (a, b) => String(a.bet.comp || '').localeCompare(String(b.bet.comp || '')) || a.bet.ts - b.bet.ts,
+      rank: (a, b) => (a.bet.rank || 999) - (b.bet.rank || 999),
+    }[k] || dflt;
+    return [...list].sort(by);
+  }
+  const hsortBar = () => `<div class="hsortbar"><span>Trier :</span>${HSORT.map(([k, l]) => `<button data-hsort="${k}" class="${(state.hv.sort || 'auto') === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   function histRow(v) {
     const b = v.bet;
     return `<tr class="hrow ${v.played ? 'is-played' : ''}" data-h="${esc(v._k)}"><td class="n" style="width:30px;color:var(--muted)">${v.extra ? '' : b.rank}</td><td>${v.played ? '<span class="mine">Joué</span> ' : ''}${esc(b.label)}${v.result === null && matchAlert(b) ? ` <span class="altag2">${betAlert(b) ? 'Alerte compo' : 'Compo modifiée'}</span>` : ''}</td><td style="color:var(--muted)">${esc(b.matchName)}</td><td class="n" style="color:var(--muted)">${d.hm(b.ts)}</td><td class="n">${t.pct(b.p)}</td><td class="n res-${v.result || 'pending'}" style="width:80px">${RESTXT(v)}</td></tr>`
@@ -545,9 +564,9 @@
     const sel = state.hv.pie && state.hv.pie.startsWith(id + '|') ? state.hv.pie.slice(id.length + 1) : null;
     const x = sel && groups.find(g => g.k === sel); if (!x) return '';
     const dn = x.l.filter(isDone), ord = { lost: 0, null: 1, void: 2, won: 3 };
-    const list = [...x.l].sort((a, b) => ord[a.result] - ord[b.result] || a.bet.ts - b.bet.ts);
+    const list = hsort(x.l, (a, b) => ord[a.result] - ord[b.result] || a.bet.ts - b.bet.ts);
     return `<div class="sect pdet"><h3><i style="background:${x.c}"></i>${esc(title)} : ${esc(x.k)} <span style="color:var(--muted);font-size:14px">${dn.length ? `${wonN(dn)}/${dn.length} gagnés · réussite ${t.pct(rateOf(dn))} pour ${t.pct(expOf(dn))} annoncés` : 'en attente'}</span><button class="btn2" data-pie="${esc(state.hv.pie)}" style="float:right">Fermer</button></h3>
-      <table class="mini">${list.slice(0, 80).map(histRow).join('')}</table>${list.length > 80 ? `<p class="warn">Les 80 premiers sur ${list.length}.</p>` : ''}</div>`;
+      ${hsortBar()}<table class="mini">${list.slice(0, 80).map(histRow).join('')}</table>${list.length > 80 ? `<p class="warn">Les 80 premiers sur ${list.length}.</p>` : ''}</div>`;
   }
 
   function calendarHtml(bets) {
@@ -726,11 +745,11 @@
     if (mine.length) {
       const md = mine.filter(isDone);
       html += `<div class="sect"><h3>Mes paris joués <span style="color:var(--muted);font-size:14px">${md.length ? `${wonN(md)}/${md.length} gagnés` : 'en attente'}</span></h3>
-        <table class="mini">${mine.sort((a, b) => b.bet.ts - a.bet.ts).slice(0, 60).map(histRow).join('')}</table></div>`;
+        ${hsortBar()}<table class="mini">${hsort(mine, (a, b) => b.bet.ts - a.bet.ts).slice(0, 60).map(histRow).join('')}</table></div>`;
     } else if (per === 'yday' || per === 'day') html += '<p class="warn">Astuce : cochez la case <strong>Joué</strong> devant les paris que vous jouez, ils seront suivis à part ici.</p>';
     // Détail : un jour → tous ses pronostics ; plusieurs jours → un résumé par jour
     if (from === to) {
-      html += `<div class="sect"><h3>Tous les pronostics</h3><table class="mini">${bets.sort((a, b) => a.bet.rank - b.bet.rank).map(histRow).join('')}</table></div>`;
+      html += `<div class="sect"><h3>Tous les pronostics</h3>${hsortBar()}<table class="mini">${hsort(bets, (a, b) => a.bet.rank - b.bet.rank).map(histRow).join('')}</table></div>`;
     } else {
       const days = Object.entries(groupBy(bets, v => v.day)).sort((a, b) => b[0].localeCompare(a[0]));
       html += `<div class="sect"><h3>Par jour</h3><table class="mini"><tr><td style="color:var(--muted)">Jour</td><td class="n" style="color:var(--muted)">Gagnés</td><td class="n" style="color:var(--muted)">Réel</td><td class="n" style="color:var(--muted)">Annoncé</td></tr>${days.map(([k, l]) => { const dn = l.filter(isDone); return `<tr class="hrow" data-hday="${k}"><td>${esc(longDate(keyDate(k)))}</td><td class="n">${dn.length ? `${wonN(dn)}/${dn.length}` : 'en attente'}</td><td class="n">${dn.length ? t.pct(rateOf(dn)) : ''}</td><td class="n">${dn.length ? t.pct(expOf(dn)) : ''}</td></tr>`; }).join('')}</table></div>`;
@@ -1130,6 +1149,8 @@
     const row = e.target.closest('tr.row');
     if (row) { state.open = state.open === row.dataset.id ? null : row.dataset.id; render(); return; }
     if (e.target.id === 'liveMine') { state.liveMine = e.target.checked; render(); return; }
+    const hs = e.target.closest('[data-hsort]');
+    if (hs) { state.hv.sort = hs.dataset.hsort; render(); return; }
     const hp = e.target.closest('[data-hper]');
     if (hp) { state.hv.per = hp.dataset.hper; state.hopen = null; state.hv.pie = null; render(); return; }
     const pk = e.target.closest('[data-pie]');

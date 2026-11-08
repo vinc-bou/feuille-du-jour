@@ -552,3 +552,9 @@ td.odd .wxc { display: block; margin: 3px 0 0; width: max-content; margin-left: 
 .clvbox h4 { margin: 0 0 8px; }
 .clvbox .clvn { font-weight: 600; margin-bottom: 8px; }
 .clvbox table.mini { width: 100%; }
+
+/* Tri de l'historique */
+.hsortbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; font-size: 12.5px; }
+.hsortbar span { color: var(--muted); margin-right: 2px; }
+.hsortbar button { background: transparent; border: 1px solid var(--line2); color: var(--muted); border-radius: 999px; padding: 3px 10px; font: inherit; cursor: pointer; }
+.hsortbar button.on { border-color: var(--accent); color: var(--accent); background: rgba(47, 191, 113, .1); }
