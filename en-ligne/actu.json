@@ -1,0 +1,229 @@
+{
+"day": "20261108",
+"made": 1794161508.7471318,
+"rec": [
+{
+"match_id": "401875549",
+"match": "FC Utrecht - NEC",
+"kickoff": 1794164400.0,
+"at": 1794161508.7471318,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Utrecht",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "NEC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401876404",
+"match": "Lens - Marseille",
+"kickoff": 1794167100.0,
+"at": 1794161508.7471318,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lens",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Marseille",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401875003",
+"match": "Fiorentina - Juventus",
+"kickoff": 1794167100.0,
+"at": 1794161508.7471318,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Fiorentina",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Juventus",
+"out": [
+{
+"pn": "Weston McKennie",
+"st": "Incertain",
+"share": 0.0805,
+"raison": "gêne musculaire (sorti à la mi-temps contre Naples)"
+}
+],
+"changes": null
+}
+},
+"players": {
+"Weston McKennie": "Incertain"
+},
+"notes": [
+"Spalletti n'a pas donné de conférence de presse d'avant-match ; la Juventus vient d'enchaîner deux victoires et vise la quatrième place."
+],
+"sources": [
+"https://www.fiorentinauno.com/news/549754736183/emergenza-senza-fine-in-casa-juventus-nuove-tegole-per-spalletti/",
+"https://www.juvefc.com/spalletti-skips-fiorentina-preview-as-juventus-seek-a-first-win-over-vanoli/"
+]
+},
+{
+"match_id": "401882816",
+"match": "Atlético - Barcelona",
+"kickoff": 1794168000.0,
+"at": 1794161508.7471318,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Atlético",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Barcelona",
+"out": [
+{
+"pn": "Rodri",
+"st": "Absent",
+"share": 0,
+"raison": "blessure aux ischio-jambiers"
+},
+{
+"pn": "Dani Olmo",
+"st": "Absent",
+"share": 0,
+"raison": "blessure aux adducteurs"
+},
+{
+"pn": "Xavi Espart",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à la cheville"
+},
+{
+"pn": "Roony Bardghji",
+"st": "Absent",
+"share": 0,
+"raison": "rupture du ligament croisé"
+},
+{
+"pn": "Jules Koundé",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure à la cheville"
+},
+{
+"pn": "Eric García",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure à la cuisse"
+},
+{
+"pn": "Andreas Christensen",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure à la cuisse"
+}
+],
+"changes": null
+}
+},
+"players": {
+"Rodri": "Absent",
+"Dani Olmo": "Absent",
+"Xavi Espart": "Absent",
+"Roony Bardghji": "Absent",
+"Jules Koundé": "Incertain",
+"Eric García": "Incertain",
+"Andreas Christensen": "Incertain"
+},
+"notes": [
+"Choc entre le leader Barcelone (30 points) et son dauphin l'Atlético, à la 12e journée."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/barcelona/injury-news/injuries-and-suspensions/rodri-olmo-kounde-garcia-espart-updates-barcelona-injury-suspension-list-vs-atletico_608460.html"
+]
+},
+{
+"match_id": "401885401",
+"match": "Estrela - Benfica",
+"kickoff": 1794169800.0,
+"at": 1794161508.7471318,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Estrela",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Benfica",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401885397",
+"match": "Rio Ave - Braga",
+"kickoff": 1794169800.0,
+"at": 1794161508.7471318,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Rio Ave",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Braga",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:soccer:1493232",
+"match": "Central Cordoba - Lanus",
+"kickoff": 1794177000.0,
+"at": 1794161508.7471318,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Central Cordoba",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lanus",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+}
+]
+}
