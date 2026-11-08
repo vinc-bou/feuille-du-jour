@@ -564,3 +564,9 @@ td.odd .wxc { display: block; margin: 3px 0 0; width: max-content; margin-left: 
 
 /* cote mini à côté de la confiance (téléphone seulement) */
 .oddm { display: none; }
+
+/* Historique : cote et alertes cliquables */
+td.hodd { white-space: nowrap; color: var(--muted); }
+td.hodd .wxc { margin-left: 4px; }
+[data-almatch]:not([data-almatch=""]) { cursor: pointer; }
+[data-almatch]:not([data-almatch=""]):hover { filter: brightness(1.12); }

@@ -134,11 +134,14 @@
   // même match : même numéro, ou mêmes équipes à la même heure (l'analyse du PC et celle en ligne peuvent différer)
   const sameMatch = (al, b) => String(al.match_id) === String((b.ref || {}).id)
     || (Math.abs(al.kickoff * 1000 - b.ts) < 3 * 3600000 && String(al.match || '').split(' - ').every(p => p.trim() && t.norm(b.matchName).includes(t.norm(p.trim()))));
+  const pseudoA = a => ({ ref: { id: a.match.id }, ts: a.match.ts, matchName: a.match.h ? `${a.match.h.short} - ${a.match.a.short}` : (a.match.players || []).map(p => p.name).join(' - ') });
+  // identifiant du match (onglet Matchs) visé par une alerte
+  const alMatch = (al, r) => { const a = r && r.analyses.find(x => sameMatch(al, pseudoA(x))); return a ? 'm' + a.match.id : ''; };
   const alertsFor = (r) => state.alerts.filter(al => [...r.top, ...r.all].some(b => sameMatch(al, b)));
   function renderAlerts(r) {
     const list = alertsFor(r);
     if (!list.length) return '';
-    return `<div class="alerts">${list.map(al => `<div class="al"><div class="h"><span class="when">${d.hm(al.kickoff * 1000)}</span> ${esc(al.match)}</div>
+    return `<div class="alerts">${list.map(al => `<div class="al" data-almatch="${alMatch(al, r)}" title="Voir le match"><div class="h"><span class="when">${d.hm(al.kickoff * 1000)}</span> ${esc(al.match)}</div>
       <div>${esc(al.text)}</div>${al.bets && al.bets.length ? `<div class="b">Paris concernés : ${al.bets.map(esc).join(' · ')}</div>` : ''}</div>`).join('')}</div>`;
   }
   const betAlert = b => state.alerts.some(al => sameMatch(al, b) && (al.bets || []).includes(b.label));
@@ -150,7 +153,7 @@
     return list.map(al => {
       const concerned = r.top.filter(b => sameMatch(al, b) && (al.bets || []).includes(b.label));
       const others = r.top.filter(b => sameMatch(al, b) && !concerned.includes(b));
-      return `<section class="card alcard fade"><div class="cardh"><span class="aldot">!</span>Alerte compo<span class="r">${d.hm(al.kickoff * 1000)} · ${esc(al.match)}</span></div>
+      return `<section class="card alcard fade" data-almatch="${alMatch(al, r)}" title="Voir le match"><div class="cardh"><span class="aldot">!</span>Alerte compo<span class="r">${d.hm(al.kickoff * 1000)} · ${esc(al.match)} › </span></div>
         <p>${esc(al.text)}</p>
         ${concerned.length ? `<div class="alb">Paris de la sélection concernés : ${concerned.map(b => `<button class="pill on" data-openbet="${esc(b.id)}">${esc(b.label)} · ${t.pct(b.p)} ›</button>`).join('')}</div>` : (al.bets || []).length ? `<div class="alb">Paris visés par l’alerte : ${al.bets.map(esc).join(' · ')}</div>` : ''}
         ${!concerned.length && others.length ? `<div class="alb" style="margin-top:8px">Sur ce match dans la sélection : ${others.map(b => `<button class="pill" data-openbet="${esc(b.id)}">${esc(b.label)} · ${t.pct(b.p)} ›</button>`).join('')}</div>` : ''}
@@ -464,10 +467,25 @@
     return [...list].sort(by);
   }
   const hsortBar = () => `<div class="hsortbar"><span>Trier :</span>${HSORT.map(([k, l]) => `<button data-hsort="${k}" class="${(state.hv.sort || 'auto') === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  // cote d'un pronostic passé : cote mini + vraie cote Winamax si elle a été relevée le matin
+  function histOdd(v) {
+    const b = v.bet, wx = v.wx || (v.app && v.app.wx), mini = Math.round(100 / b.p) / 100;
+    return `<span title="Cote mini">${t.odd(b.p)}</span>${wx ? ` <span class="wxc ${wx >= mini ? 'ok' : 'lo'}" title="Cote Winamax relevée le matin">W ${t.num(wx, 2)}</span>` : ''}`;
+  }
+  // Garde dans l'historique la vraie cote Winamax du matin (les cotes du jour sont remplacées le lendemain)
+  async function stampWx() {
+    if (!App.cotes.meta()) return;
+    const now = Date.now();
+    for (const [k, v] of await App.db.all('history')) {
+      if (v.type !== 'B' || v.wx || !v.bet || v.bet.ts < now - 3 * 3600000) continue;
+      const odd = App.cotes.odd(v.bet);
+      if (odd) { v.wx = odd; await App.db.put('history', k, v); }
+    }
+  }
   function histRow(v) {
     const b = v.bet;
-    return `<tr class="hrow ${v.played ? 'is-played' : ''}" data-h="${esc(v._k)}"><td class="n" style="width:30px;color:var(--muted)">${v.extra ? '' : b.rank}</td><td>${v.played ? '<span class="mine">Joué</span> ' : ''}${esc(b.label)}${v.result === null && matchAlert(b) ? ` <span class="altag2">${betAlert(b) ? 'Alerte compo' : 'Compo modifiée'}</span>` : ''}</td><td style="color:var(--muted)">${esc(b.matchName)}</td><td class="n" style="color:var(--muted)">${d.hm(b.ts)}</td><td class="n">${t.pct(b.p)}</td><td class="n res-${v.result || 'pending'}" style="width:80px">${RESTXT(v)}</td></tr>`
-      + (state.hopen === v._k ? `<tr class="hdetail"><td colspan="6">${histDetail(v)}</td></tr>` : '');
+    return `<tr class="hrow ${v.played ? 'is-played' : ''}" data-h="${esc(v._k)}"><td class="n" style="width:30px;color:var(--muted)">${v.extra ? '' : b.rank}</td><td>${v.played ? '<span class="mine">Joué</span> ' : ''}${esc(b.label)}${v.result === null && matchAlert(b) ? ` <span class="altag2">${betAlert(b) ? 'Alerte compo' : 'Compo modifiée'}</span>` : ''}</td><td style="color:var(--muted)">${esc(b.matchName)}</td><td class="n" style="color:var(--muted)">${d.hm(b.ts)}</td><td class="n hodd">${histOdd(v)}</td><td class="n">${t.pct(b.p)}</td><td class="n res-${v.result || 'pending'}" style="width:80px">${RESTXT(v)}</td></tr>`
+      + (state.hopen === v._k ? `<tr class="hdetail"><td colspan="7">${histDetail(v)}</td></tr>` : '');
   }
   /* ---------- Historique : bilan par période, calendrier, portefeuille simulé ---------- */
   const keyDate = k => new Date(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6));
@@ -804,7 +822,7 @@
         html += `<h3>Matchs · ${esc(d.dayLabel(r.W.start))}</h3>`;
         const pseudo = a => ({ ref: { id: a.match.id }, ts: a.match.ts, matchName: a.match.h ? `${a.match.h.short} - ${a.match.a.short}` : (a.match.players || []).map(p => p.name).join(' - ') });
         const als = state.alerts.filter(al => list.some(a => sameMatch(al, pseudo(a))));
-        if (als.length) html += als.map(al => `<section class="card alcard" style="margin:8px 0"><div class="cardh"><span class="aldot">!</span>Alerte compo<span class="r">${d.hm(al.kickoff * 1000)} · ${esc(al.match)}</span></div><p>${esc(al.text)}</p>${(al.bets || []).length ? `<div class="alb">Paris visés par l’alerte : ${al.bets.map(esc).join(' · ')}</div>` : ''}<div class="alw">À vérifier avant de jouer : la fiabilité a été calculée avec l’équipe habituelle.</div></section>`).join('');
+        if (als.length) html += als.map(al => `<section class="card alcard" style="margin:8px 0" data-almatch="${alMatch(al, r)}" title="Voir le match"><div class="cardh"><span class="aldot">!</span>Alerte compo<span class="r">${d.hm(al.kickoff * 1000)} · ${esc(al.match)}</span></div><p>${esc(al.text)}</p>${(al.bets || []).length ? `<div class="alb">Paris visés par l’alerte : ${al.bets.map(esc).join(' · ')}</div>` : ''}<div class="alw">À vérifier avant de jouer : la fiabilité a été calculée avec l’équipe habituelle.</div></section>`).join('');
         list.forEach(a => {
           const bets = r.top.filter(b => b.a === a);
           const id = 's' + a.match.id;
@@ -1166,6 +1184,13 @@
     if (e.target.closest('[data-ftoggle]')) { state.fopen = !state.fopen; render(); return; }
     const gh = e.target.closest('[data-gohist]');
     if (gh) { state.hv.per = gh.dataset.gohist; state.hv.pie = null; goTab('history'); return; }
+    const am = !e.target.closest('[data-openbet], button, a') && e.target.closest('[data-almatch]');
+    if (am && am.dataset.almatch) {
+      const id = am.dataset.almatch;
+      goTab('matches'); state.open = id; render();
+      const el = document.querySelector(`.mrow[data-m="${id}"]`); if (el) el.scrollIntoView({ block: 'start' });
+      return;
+    }
     const ob = e.target.closest('[data-openbet]');
     if (ob) { const id = ob.dataset.openbet; goTab('top'); state.open = id; await render(); const row = view.querySelector(`tr.row[data-id="${CSS.escape(id)}"]`); if (row) row.scrollIntoView({ block: 'center' }); return; }
     if (e.target.closest('[data-run]')) { run(); return; }
@@ -1230,7 +1255,8 @@
   pollAlerts();
   setInterval(pollAlerts, 120000);
   loadTv(); setInterval(loadTv, 1800000);
-  setInterval(async () => { if (await App.cotes.load() && state.result && !state.q.trim()) render(); }, 1800000); // cotes Winamax (relevé 5 h 30, nouvel essai 6 h)
+  App.cotes.ready.then(stampWx).catch(() => {});
+  setInterval(async () => { if (await App.cotes.load()) { await stampWx().catch(() => {}); if (state.result && !state.q.trim()) render(); } }, 1800000); // cotes Winamax (relevé 5 h 30, nouvel essai 6 h)
   setInterval(() => refreshCompos(false), 120000);
   setInterval(pollLive, 60000);
 

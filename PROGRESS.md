@@ -74,7 +74,7 @@
   tri par ev). appPicks « bonnes cotes » = même calcul (ev ≥ 1,03, cote 1,4-3,5). serialize garde aussi ces paris.
 - Constat 6/11 : 2 € × 100 paris (cotes 1,15-1,29) → 82 G / 12 P ; +9,9 € à la cote mini, −7,9 € à la cote Winamax.
 
-## Historique en « fromages » (2026-11-07, V1.15) + barre de tri des listes (hsort, 08/11)
+## Historique en « fromages » (V1.15) + tri (hsort), cote mini + Winamax (v.wx, stampWx), alertes -> match (08/11)
 - Période « Aujourd’hui » ajoutée. Barres remplacées par 4 donuts SVG (pieHtml) : sport, fiabilité, type, cote mini
   (tranches 1,03-1,10 / 1,11-1,20 / 1,21-1,49 / 1,50-1,95 / 1,96+)
   (part = nb de paris, légende = réussite) ; clic part/légende → state.hv.pie → détail des paris (pieDetail).
