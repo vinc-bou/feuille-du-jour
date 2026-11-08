@@ -70,7 +70,7 @@
     const ok = r.odd >= Math.round(100 / b.p) / 100;
     return ` <span class="wxc ${ok ? 'ok' : 'lo'}" title="Cote Winamax relevée ce matin (${esc(r.src)})${ok ? ' : au-dessus de la cote mini' : ' : sous la cote mini, le pari ne vaut pas le coup'}">Winamax ${t.num(r.odd, 2)}${ok ? '' : ' ▼'}</span>`;
   };
-  const adjTag = b => b.adj && Math.abs(b.p - b.adj.p0) >= 0.005 ? ` <s class="p0" title="Valeur de la nuit, avant la compo officielle">${t.pct(b.adj.p0)}</s>` : '';
+  const adjTag = b => b.adj && Math.abs(b.p - b.adj.p0) >= 0.005 ? ` <s class="p0" title="Valeur de la nuit, avant la compo officielle ou l’actualité">${t.pct(b.adj.p0)}</s>` : '';
 
   function teamsHtml(a) {
     const x = a.match;
@@ -312,10 +312,12 @@
     }
     const st = a.standings && (a.standings.h || a.standings.a) ? `<div style="margin-top:6px;color:var(--muted)">Classement : ${a.standings.h ? `${esc(a.match.h.short)} ${a.standings.h.rank}e (${a.standings.h.pts} pts)` : ''}${a.standings.h && a.standings.a ? ' · ' : ''}${a.standings.a ? `${esc(a.match.a.short)} ${a.standings.a.rank}e (${a.standings.a.pts} pts)` : ''}${a.ha && a.ha.h && a.ha.a ? `<br>À domicile : ${esc(a.match.h.short)} ${a.ha.h.rank}e · à l’extérieur : ${esc(a.match.a.short)} ${a.ha.a.rank}e` : ''}${a.poss && a.poss.h && a.poss.a ? `<br>Possession moyenne : ${esc(a.match.h.short)} ${a.poss.h} % · ${esc(a.match.a.short)} ${a.poss.a} %` : ''}</div>` : '';
     const sc = a.scorers && a.scorers.length ? `<h4 style="margin-top:12px">Buteurs</h4><table class="mini">${a.scorers.map(s => `<tr><td>${esc(s.name)} <span style="color:var(--dim)">${esc(s.team)}</span>${s.rev ? ' <span style="color:var(--accent)">revenant</span>' : ''}</td><td class="n">${s.g} but${s.g > 1 ? 's' : ''}</td><td class="n">${s.rank ? s.rank + 'e du championnat' : ''}</td></tr>`).join('')}</table>` : '';
-    const cmp = a.compo ? `<div class="compobox"><b>Analyse avec la composition officielle</b> <span style="color:var(--muted)">(${d.hm(a.compo.at)})</span>
-      ${fb && fb.adj ? `<div class="cmpv">Ce pari : <span>${t.pct(fb.adj.p0)}</span> la nuit → <strong>${t.pct(fb.p)}</strong> avec la compo${fb.adj.note ? ` · ${esc(fb.adj.note)}` : ''}</div>` : ''}
-      <ul>${a.compo.why.map(w => `<li>${esc(w)}</li>`).join('') || '<li>Compositions habituelles : rien ne change.</li>'}</ul>
-      <div style="color:var(--muted);font-size:12.5px">Buts attendus : ${t.num(a.lh, 1)} - ${t.num(a.la, 1)} la nuit → ${t.num(a.compo.lh, 1)} - ${t.num(a.compo.la, 1)} avec la compo. L’analyse de la nuit reste gardée pour comparer.</div></div>` : '';
+    const isActu = a.compo && a.compo.src === 'actu', avec = isActu ? 'avec l’actualité' : 'avec la compo';
+    const srcs = isActu && a.compo.sources.length ? ` · Sources : ${a.compo.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i + 1}</a>`).join(', ')}` : '';
+    const cmp = a.compo ? `<div class="compobox"><b>${isActu ? 'Analyse avec l’actualité (lue par l’IA, avant la compo officielle)' : 'Analyse avec la composition officielle'}</b> <span style="color:var(--muted)">(${d.hm(a.compo.at)})</span>
+      ${fb && fb.adj ? `<div class="cmpv">Ce pari : <span>${t.pct(fb.adj.p0)}</span> la nuit → <strong>${t.pct(fb.p)}</strong> ${avec}${fb.adj.note ? ` · ${esc(fb.adj.note)}` : ''}</div>` : ''}
+      <ul>${a.compo.why.map(w => `<li>${esc(w)}</li>`).join('') || `<li>${isActu ? 'Pas d’absent ni de rotation annoncés.' : 'Compositions habituelles : rien ne change.'}</li>`}</ul>
+      <div style="color:var(--muted);font-size:12.5px">Buts attendus : ${t.num(a.lh, 1)} - ${t.num(a.la, 1)} la nuit → ${t.num(a.compo.lh, 1)} - ${t.num(a.compo.la, 1)} ${avec}. L’analyse de la nuit reste gardée pour comparer.${srcs}</div></div>` : '';
     return `${tvLine(a)}${cmp}${fb ? whyHtml(App.why(fb)) : ''}<div class="cols">
       <div><h4>Analyse</h4><ul>${a.factors.map(f => `<li>${esc(f)}</li>`).join('') || '<li>Rien de particulier</li>'}</ul>${form ? `<h4 style="margin-top:12px">Forme (du plus récent au plus ancien)</h4>${form}` : ''}${st}</div>
       <div><h4>Autres paris sur ce match</h4><table class="mini">${others.map(b => `<tr><td>${esc(b.label)}</td><td class="n">${t.pct(b.p)}</td><td class="n">${t.odd(b.p)}</td></tr>`).join('')}</table>${sc}</div>

@@ -35,18 +35,22 @@ App.compo = (() => {
       if (!S) return;
       const out = S.out || [];
       // un buteur absent : sa part des buts disparaît en partie (son remplaçant marque aussi un peu) ; remplaçant : il peut entrer
-      const lost = out.reduce((acc, o) => acc + (o.share || 0) * (o.st === 'Absent' ? 1 : 0.7), 0);
+      // poids : absent 1, remplaçant 0,7 (il peut entrer), incertain 0,4 (actualité lue par l'IA, avant la compo)
+      const W = { Absent: 1, 'Remplaçant': 0.7, Incertain: 0.4 };
+      const lost = out.reduce((acc, o) => acc + (o.share || 0) * (W[o.st] ?? 0.7), 0);
+      const lab = o => `${o.pn} ${o.st === 'Absent' ? 'absent' : o.st === 'Incertain' ? 'incertain' : 'remplaçant'}${o.raison ? ` (${o.raison})` : ''}`;
       if (lost > 0.005) {
         f[s].att *= 1 - Math.min(0.3, lost * 0.6);
-        why.push(`${S.team} : ${out.map(o => `${o.pn} ${o.st === 'Absent' ? 'absent' : 'remplaçant'}`).join(', ')} (${pct(lost)} des buts de l’équipe)`);
-      }
+        why.push(`${S.team} : ${out.map(lab).join(', ')} (${pct(lost)} des buts de l’équipe)`);
+      } else if (out.length && rec.src === 'actu') why.push(`${S.team} : ${out.map(lab).join(', ')}`);
       const c = S.changes;
       if (c >= 3) {
         f[s].att *= 1 - 0.02 * (c - 2);
         f[s].def *= 1 + 0.015 * (c - 2);
-        why.push(`${S.team} change ${c} titulaires par rapport à son dernier match`);
+        why.push(rec.src === 'actu' ? `${S.team} : rotation annoncée` : `${S.team} change ${c} titulaires par rapport à son dernier match`);
       } else if (c !== null && c !== undefined && !why.some(w => w.startsWith(S.team))) why.push(`${S.team} : équipe habituelle (${c} changement${c > 1 ? 's' : ''})`);
     });
+    (rec.notes || []).forEach(n => why.push(n));
     return { f, why };
   }
   const same = (rec, a) => String(rec.match_id) === String(a.match.id)
@@ -61,7 +65,7 @@ App.compo = (() => {
       if (!rec) return;
       const { f, why } = effect(rec);
       const lh2 = a.lh * f.h.att * f.a.def, la2 = a.la * f.a.att * f.h.def;
-      a.compo = { at: rec.at * 1000, why, lh: lh2, la: la2, players: rec.players || {} };
+      a.compo = { at: rec.at * 1000, why, lh: lh2, la: la2, players: rec.players || {}, src: rec.src || 'compo', sources: rec.sources || [] };
       bets.filter(b => b.a === a).forEach(b => {
         if (b.p0 === undefined) b.p0 = b.p;
         let p = b.p0, note = '';
@@ -70,7 +74,8 @@ App.compo = (() => {
           const st = (rec.players || {})[s.pn];
           const side = (a.scorers || []).find(x => x.name === s.pn && x.team === a.match.a.short) ? 'a' : 'h';
           const ratio = side === 'h' ? lh2 / a.lh : la2 / a.la;
-          if (st === 'Absent') { p = 0; note = 'Absent : pari en général remboursé'; } else if (st === 'Remplaçant') { p = b.p0 * 0.35; note = 'Remplaçant'; } else p = 1 - Math.pow(1 - b.p0, ratio);
+          if (st === 'Absent') { p = 0; note = 'Absent : pari en général remboursé'; } else if (st === 'Remplaçant') { p = b.p0 * 0.35; note = 'Remplaçant'; }
+          else if (st === 'Incertain') { p = b.p0 * 0.6; note = 'Incertain (actualité)'; } else p = 1 - Math.pow(1 - b.p0, ratio);
           if (st) b.lineup = st;
         } else {
           const r0 = raw(s, a.lh, a.la), r1 = raw(s, lh2, la2);
@@ -80,7 +85,7 @@ App.compo = (() => {
         const before = b.p;
         b.p = p;
         if (b.score !== undefined) { if (b.score0 === undefined) b.score0 = b.score; b.score = b.score0 + (p - b.p0); }
-        b.adj = { at: rec.at * 1000, p0: b.p0, why, note };
+        b.adj = { at: rec.at * 1000, p0: b.p0, why, note, src: rec.src || 'compo' };
         if (Math.abs(before - p) > 1e-6) changed.push(b);
       });
     });
@@ -91,12 +96,17 @@ App.compo = (() => {
   }
   async function load() {
     const all = {};
+    // actualité lue par l'IA (8 h, 16 h) : remplacée par la compo officielle dès qu'elle est connue
+    try {
+      const res = await fetch('en-ligne/actu.json', { cache: 'no-store' });
+      if (res.ok) { const j = await res.json(); (j.rec || []).forEach(c => { all[c.match_id] = c; }); }
+    } catch (e) { /* pas d'actualité */ }
     for (const url of ['/api/compos', 'en-ligne/compos.json']) {
       try {
         const res = await fetch(url, { cache: 'no-store' });
         if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
           const j = await res.json();
-          if (Array.isArray(j)) j.forEach(c => { if (!all[c.match_id] || all[c.match_id].at < c.at) all[c.match_id] = c; });
+          if (Array.isArray(j)) j.forEach(c => { if (!all[c.match_id] || all[c.match_id].src === 'actu' || all[c.match_id].at < c.at) all[c.match_id] = c; });
         }
       } catch (e) { /* source suivante */ }
     }

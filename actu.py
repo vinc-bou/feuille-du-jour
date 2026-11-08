@@ -1,0 +1,137 @@
+"""Actualité des matchs lue par une IA (tâche Claude planifiée dans le cloud, 8 h et 16 h).
+
+1. python actu.py --liste            -> matchs de foot du jour à étudier (sélection et paris de l'app), avec les buteurs clés
+2. l'IA cherche sur le web : absents, incertains, rotation annoncée, contexte -> écrit un fichier brut (format ci-dessous)
+3. python actu.py --ecrire brut.json -> vérifie strictement le fichier, relie les joueurs aux buteurs de l'analyse
+                                       et écrit en-ligne/actu.json (même format que compos.json, lu par js/compo.js)
+
+Format brut attendu (liste JSON) :
+[{"match_id": "401876424",
+  "h": {"absents": [{"nom": "Esteban Lepaul", "statut": "absent", "raison": "blessure"}], "rotation": false},
+  "a": {"absents": [], "rotation": true},
+  "contexte": "phrase courte, factuelle", "sources": ["https://..."]}]
+statut : "absent" (forfait sûr) ou "incertain". rotation : true seulement si l'entraîneur ou la presse annonce
+un turnover important. Ne rien inventer : sans information fiable, listes vides et rotation false.
+"""
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(ROOT, os.environ.get('FEUILLE_RESULTATS', 'en-ligne'))
+OUT = os.path.join(RES, 'actu.json')
+MAX_MATCHES = 25
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', str(s or ''))
+    return re.sub(r'[^a-z0-9 ]+', ' ', ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower()).split()
+
+
+def same_player(a, b):
+    a, b = norm(a), norm(b)
+    return bool(a and b) and a[-1] == b[-1] and a[0][0] == b[0][0]
+
+
+def load(p, default):
+    try:
+        with open(p, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def targets(d):
+    now = time.time() * 1000
+    ids = {b['ai'] for b in d.get('top', [])} | {x['bet']['ai'] for x in d.get('app') or [] if 'ai' in x['bet']}
+    out = []
+    for i in sorted(ids, key=lambda i: d['analyses'][i]['match']['ts']):
+        a = d['analyses'][i]
+        x = a['match']
+        if a['sport'] != 'soccer' or not x.get('h') or x['ts'] < now + 20 * 60000:
+            continue
+        out.append({'match_id': str(x['id']), 'match': f"{x['h']['name']} - {x['a']['name']}", 'competition': a.get('comp'),
+                    'coup_envoi_paris': datetime.fromtimestamp(x['ts'] / 1000, ZoneInfo('Europe/Paris')).strftime('%d/%m %H:%M'),
+                    'buteurs_cles': [{'equipe': s['team'], 'nom': s['name'], 'part_des_buts': round(s.get('share') or 0, 2)}
+                                     for s in (a.get('scorers') or [])[:6]]})
+    return out[:MAX_MATCHES]
+
+
+def liste():
+    d = load(os.path.join(RES, 'dernier.json'), None)
+    if not d:
+        print('[]')
+        return
+    deja = {r['match_id'] for r in load(OUT, {}).get('rec', []) if load(OUT, {}).get('day') == d['W']['key']}
+    t = targets(d)
+    for m in t:
+        m['deja_etudie'] = m['match_id'] in deja
+    print(json.dumps(t, ensure_ascii=False, indent=1))
+
+
+def clean_str(s, n):
+    return re.sub(r'\s+', ' ', str(s or '')).strip()[:n]
+
+
+def ecrire(path):
+    d = load(os.path.join(RES, 'dernier.json'), None)
+    raw = load(path, None)
+    if not d or not isinstance(raw, list):
+        sys.exit('Fichier brut ou analyse absent / invalide.')
+    an = {str(a['match']['id']): a for a in d['analyses'] if a['sport'] == 'soccer' and a['match'].get('h')}
+    old = load(OUT, {})
+    rec = {r['match_id']: r for r in old.get('rec', [])} if old.get('day') == d['W']['key'] else {}
+    now = time.time()
+    n = 0
+    for m in raw[:MAX_MATCHES]:
+        if not isinstance(m, dict):
+            continue
+        mid = str(m.get('match_id', ''))
+        a = an.get(mid)
+        if not a:
+            print('match inconnu, ignoré :', mid)
+            continue
+        x = a['match']
+        r = {'match_id': mid, 'match': f"{x['h']['short']} - {x['a']['short']}", 'kickoff': x['ts'] / 1000, 'at': now,
+             'src': 'actu', 'sides': {}, 'players': {}, 'notes': [], 'sources': []}
+        for s in ('h', 'a'):
+            S = m.get(s) if isinstance(m.get(s), dict) else {}
+            team = x[s]['short']
+            scorers = [sc for sc in (a.get('scorers') or []) if sc.get('team') == team]
+            out = []
+            for p in (S.get('absents') or [])[:12]:
+                if not isinstance(p, dict):
+                    continue
+                st = {'absent': 'Absent', 'incertain': 'Incertain'}.get(str(p.get('statut', '')).lower())
+                nom = clean_str(p.get('nom'), 60)
+                if not st or not nom:
+                    continue
+                sc = next((sc for sc in scorers if same_player(sc['name'], nom)), None)
+                pn = sc['name'] if sc else nom
+                out.append({'pn': pn, 'st': st, 'share': round(sc.get('share') or 0, 4) if sc else 0,
+                            'raison': clean_str(p.get('raison'), 60)})
+                r['players'][pn] = st
+            r['sides'][s] = {'team': team, 'out': out, 'changes': 4 if S.get('rotation') is True else None}
+        ctx = clean_str(m.get('contexte'), 200)
+        if ctx:
+            r['notes'].append(ctx)
+        r['sources'] = [clean_str(u, 200) for u in (m.get('sources') or [])[:5] if str(u).startswith('https://')]
+        rec[mid] = r
+        n += 1
+    with open(OUT, 'w', encoding='utf-8') as f:
+        json.dump({'day': d['W']['key'], 'made': now, 'rec': list(rec.values())}, f, ensure_ascii=False, indent=0)
+    print(f'actu.json : {n} matchs écrits ({len(rec)} au total pour la journée).')
+
+
+if __name__ == '__main__':
+    if '--liste' in sys.argv:
+        liste()
+    elif '--ecrire' in sys.argv:
+        ecrire(sys.argv[sys.argv.index('--ecrire') + 1])
+    else:
+        print(__doc__)
