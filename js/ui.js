@@ -505,11 +505,13 @@
   // Historique en cartes : barre de couleur (gagné / perdu / en attente), pari, match, cotes en pastilles
   const RICON = { won: 'ti-check', lost: 'ti-x', void: 'ti-minus' };
   function histRow(v, showDay) {
+    state.hmap[v._k] = v;
     const b = v.bet, st = v.result || 'pending';
     const when = showDay ? `${esc(longDate(b.ts))} · ${d.hm(b.ts)}` : `${b.sport === 'tennis' ? '≈ ' : ''}${d.hm(b.ts)}`;
     return `<div class="hc hrow st-${st}${v.played ? ' is-played' : ''}${state.hopen === v._k ? ' open' : ''}" data-h="${esc(v._k)}"><i class="hs"></i>
-      <div class="hb"><div class="ht">${v.played ? '<span class="mine">Joué</span> ' : ''}${esc(b.label)}${v.result === null && matchAlert(b) ? ` <span class="altag2">${betAlert(b) ? 'Alerte compo' : 'Compo modifiée'}</span>` : ''}</div>
-        <div class="hm">${esc(b.matchName)} · ${esc(b.comp || '')} · ${when}</div><div class="hchips">${histOdd(v)}${!v.extra && b.rank ? `<span class="hch">n° ${b.rank}</span>` : ''}</div></div>
+      <div class="hb"><div class="ht">${esc(b.matchName)}</div>
+        <div class="hbet">${v.played ? '<span class="mine">Joué</span> ' : ''}${esc(b.label)}${v.result === null && matchAlert(b) ? ` <span class="altag2">${betAlert(b) ? 'Alerte compo' : 'Compo modifiée'}</span>` : ''}</div>
+        <div class="hm">${esc(b.comp || '')} · ${when}</div><div class="hchips">${histOdd(v)}${!v.extra && b.rank ? `<span class="hch">n° ${b.rank}</span>` : ''}</div></div>
       <div class="hr"><div class="hp num">${t.pct(b.p)}</div><div class="hres">${RICON[v.result] ? `<i class="hic ${RICON[v.result]}"></i>` : ''}${RESTXT(v)}</div></div></div>`
       + (state.hopen === v._k ? `<div class="hdetail hcard-detail">${histDetail(v)}</div>` : '');
   }
@@ -1104,7 +1106,52 @@
 
   /* ---------- Rendu ---------- */
   let renderTok = 0;
-  async function render() {
+  /* ---------- Fenêtre d'analyse (pop-up) : bas de l'écran sur téléphone, centrée sur ordinateur ---------- */
+  state.sheet = null; state.hmap = {};
+  const sheetEl = document.createElement('div');
+  sheetEl.id = 'sheet'; sheetEl.hidden = true;
+  document.body.appendChild(sheetEl);
+  const SPN = { soccer: 'Foot', basket: 'Basket', tennis: 'Tennis', hockey: 'Hockey', rugby: 'Rugby', handball: 'Handball', volley: 'Volley' };
+  function sheetHead(a, b, v) {
+    const x = a ? a.match : null, ts = (x && x.ts) || (b && b.ts);
+    const sub = [SPN[(a && a.sport) || (b && b.sport)] || '', (a && a.comp) || (b && b.comp) || '', ts ? `${esc(longDate(ts))} à ${d.hm(ts)}` : ''].filter(Boolean).join(' · ');
+    const teams = a ? teamsHtml(a) : `<span class="teams">${esc(b.matchName)}</span>`;
+    const tv = a ? tvShort(a) : '';
+    let brief = '';
+    if (b) {
+      const res = v ? `<span class="shres st-${v.result || 'pending'}">${RESTXT(v)}</span>` : '';
+      brief += `<div class="shbet"><div><div class="shl">Le pari</div><div class="shb">${esc(b.label)}</div></div><div class="shn"><b class="num">${t.pct(b.p)}</b><span>cote mini ${t.odd(b.p)}</span>${res}</div></div>`;
+      const w = v ? histOdd(v) : wxChip(b);
+      if (w) brief += `<div class="shchips">${w}</div>`;
+    }
+    if (a && a.sport === 'soccer' && a.p1 !== undefined) brief += `<div class="shline">${esc(x.h.short)} <b>${t.pct(a.p1)}</b> · nul <b>${t.pct(a.pX)}</b> · ${esc(x.a.short)} <b>${t.pct(a.p2)}</b>${a.lh ? ` · buts attendus <b>${t.num(a.lh, 1)} - ${t.num(a.la, 1)}</b>` : ''}</div>`;
+    else if (a && a.fav) brief += `<div class="shline">Favori : <b>${esc(a.fav.name)}</b> ${t.pct(a.fav.pWin)}</div>`;
+    if (a && a.compo) brief += `<div class="shline sha">${a.compo.src === 'actu' ? 'Actualité lue par l’IA' : 'Compo officielle'} : ${esc((a.compo.why[0] || 'rien de particulier').slice(0, 140))}${a.compo.why.length > 1 ? '…' : ''}</div>`;
+    return `<div class="shhead"><div class="shsub">${sub}${tv ? ` · <svg class="ic"><use href="#i-tv"/></svg> ${esc(tv)}` : ''}</div><div class="shteams">${teams}</div>${brief ? `<div class="shbrief"><div class="shl">En bref</div>${brief}</div>` : ''}</div>`;
+  }
+  function renderSheet() {
+    const S = state.sheet; if (!S) { sheetEl.hidden = true; document.body.classList.remove('sheet-open'); return; }
+    let head = '', body = '';
+    if (S.bet) { const b = findBet(S.bet); if (!b) return closeSheet(); head = sheetHead(b.a, b); body = detailHtml(b.a, b.id); }
+    else if (S.match) { const a = state.result && state.result.analyses.find(x => 'm' + x.match.id === S.match); if (!a) return closeSheet(); head = sheetHead(a, null); body = detailHtml(a, null); }
+    else if (S.hist) { const v = state.hmap[S.hist]; if (!v) return closeSheet(); const a = state.result && state.result.analyses.find(x => String(x.match.id) === String(v.bet.ref && v.bet.ref.id)); head = sheetHead(a || null, v.bet, v); body = histDetail(v); }
+    sheetEl.innerHTML = `<div class="shback" data-shclose></div><div class="shpanel" role="dialog" aria-modal="true" aria-label="Analyse du match"><div class="shgrab" data-shclose></div><button class="shx" data-shclose aria-label="Fermer">×</button><div class="shbody">${head}<div class="shfull"><div class="shl">Analyse complète</div>${body}</div></div></div>`;
+    sheetEl.hidden = false; document.body.classList.add('sheet-open');
+  }
+  function openSheet(spec) {
+    if (!state.sheet) history.pushState({ sheet: 1 }, '');
+    state.sheet = spec; renderSheet();
+    const bd = sheetEl.querySelector('.shbody'); if (bd) bd.scrollTop = 0;
+  }
+  function closeSheet(fromPop) {
+    if (!state.sheet) return;
+    state.sheet = null; renderSheet();
+    if (!fromPop && history.state && history.state.sheet) history.back();
+  }
+  window.addEventListener('popstate', () => { if (state.sheet) closeSheet(true); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sheet) closeSheet(); });
+  async function render() { await renderView(); if (state.sheet) renderSheet(); }
+  async function renderView() {
     const searching = !!state.q.trim();
     document.querySelectorAll('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]').forEach(b => b.classList.toggle('on', !searching && b.dataset.tab === state.tab));
     const more = $('#tabbar [data-more]'); if (more) more.classList.toggle('on', !searching && ['scorers', 'matches', 'history', 'wallet', 'settings'].includes(state.tab));
@@ -1190,7 +1237,8 @@
       const i = view.querySelector('input[data-f="q"]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
     }, 250);
   });
-  view.addEventListener('click', async e => {
+  sheetEl.addEventListener('click', e => { if (e.target.closest('[data-shclose]')) { e.stopImmediatePropagation(); closeSheet(); } });
+  const onViewClick = async e => {
     const pb = e.target.closest('[data-play], [data-playc]');
     if (pb) {
       const isC = !!pb.dataset.playc, id = isC ? pb.dataset.playc : pb.dataset.play;
@@ -1209,7 +1257,7 @@
       render(); return;
     }
     const row = e.target.closest('tr.row');
-    if (row) { state.open = state.open === row.dataset.id ? null : row.dataset.id; render(); return; }
+    if (row) { openSheet({ bet: row.dataset.id }); return; }
     if (e.target.id === 'liveMine') { state.liveMine = e.target.checked; render(); return; }
     const hs = e.target.closest('[data-hsort]');
     if (hs) { state.hv.sort = hs.dataset.hsort; render(); return; }
@@ -1224,7 +1272,7 @@
     const gt = e.target.closest('[data-gotab]');
     if (gt) { e.preventDefault(); goTab(gt.dataset.gotab); return; }
     const so = e.target.closest('[data-sopen]');
-    if (so) { state.open = state.open === so.dataset.sopen ? null : so.dataset.sopen; render(); return; }
+    if (so) { openSheet({ bet: so.dataset.sopen }); return; }
     if (e.target.closest('[data-ftoggle]')) { state.fopen = !state.fopen; render(); return; }
     const gh = e.target.closest('[data-gohist]');
     if (gh) { state.hv.per = gh.dataset.gohist; state.hv.pie = null; goTab('history'); return; }
@@ -1236,21 +1284,20 @@
     const am = !e.target.closest('[data-openbet], button, a') && e.target.closest('[data-almatch]');
     if (am && am.dataset.almatch) {
       const id = am.dataset.almatch;
-      goTab('matches'); state.open = id; render();
-      const el = document.querySelector(`.mrow[data-m="${id}"]`); if (el) el.scrollIntoView({ block: 'start' });
+      openSheet({ match: id });
       return;
     }
     const ob = e.target.closest('[data-openbet]');
-    if (ob) { const id = ob.dataset.openbet; goTab('top'); state.open = id; await render(); const row = view.querySelector(`tr.row[data-id="${CSS.escape(id)}"]`); if (row) row.scrollIntoView({ block: 'center' }); return; }
+    if (ob) { openSheet({ bet: ob.dataset.openbet }); return; } if (false) { const id = ''; goTab('top'); state.open = id; await render(); const row = view.querySelector(`tr.row[data-id="${CSS.escape(id)}"]`); if (row) row.scrollIntoView({ block: 'center' }); return; }
     if (e.target.closest('[data-run]')) { run(); return; }
     const gd = e.target.closest('[data-goday]');
     if (gd) { clearSearch(); document.querySelector(`#daySeg button[data-day="${gd.dataset.goday}"]`).click(); return; }
     const hit = e.target.closest('.hit');
     if (hit) { state.open = state.open === hit.dataset.s ? null : hit.dataset.s; render(); return; }
     const hr = !e.target.closest('a, button, input') && e.target.closest('.hrow');
-    if (hr) { state.hopen = state.hopen === hr.dataset.h ? null : hr.dataset.h; render(); return; }
+    if (hr) { if (hr.classList.contains('hc')) { openSheet({ hist: hr.dataset.h }); return; } state.hopen = state.hopen === hr.dataset.h ? null : hr.dataset.h; render(); return; }
     const mr = e.target.closest('.mrow');
-    if (mr) { state.open = state.open === mr.dataset.m ? null : mr.dataset.m; render(); return; }
+    if (mr) { openSheet({ match: mr.dataset.m }); return; }
     if (e.target.id === 'clearCache') {
       if (!confirm('Vider le cache ? La prochaine analyse retéléchargera tout l\'historique.')) return;
       await App.db.clear('cache'); e.target.textContent = 'Cache vidé';
@@ -1259,7 +1306,9 @@
       if (!confirm('Effacer tout l\'historique des pronostics ?')) return;
       await App.db.clear('history'); render();
     }
-  });
+  };
+  view.addEventListener('click', onViewClick);
+  sheetEl.addEventListener('click', onViewClick);
 
   /* ---------- Mode automatique (lancé à 00 h 10 par la tâche planifiée, navigateur invisible) ---------- */
   if (new URLSearchParams(location.search).get('auto')) {
