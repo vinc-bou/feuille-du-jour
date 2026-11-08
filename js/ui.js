@@ -919,6 +919,8 @@
       <fieldset><legend>Tennis</legend>${App.config.tennis.map(c => box('tennis', c)).join('')}</fieldset>
       <fieldset><legend>Basket</legend>${App.config.basket.map(c => box('basket', c)).join('')}
         <div class="muted" style="margin-top:6px">Euroligue et EuroCup : API officielle publique (scores finaux seulement, donc pas de paris à la mi-temps). La Betclic Élite n'est pas couverte.</div></fieldset>
+<fieldset style=""><legend>Mes données</legend><p class="muted" style="margin:0 0 8px">Votre historique, vos paris « Joué » et vos réglages sont enregistrés dans ce navigateur. Gardez-en une copie, ou transférez-les sur un autre appareil.</p>
+      <button class="btn2" data-bk="save">Sauvegarder mes données</button> <label class="btn2" style="cursor:pointer">Restaurer une sauvegarde<input type="file" accept=".json,application/json" data-bk="load" hidden></label> <span id="bkmsg" class="muted"></span></fieldset>
       <fieldset><legend>Partager l’app</legend>
         <div class="share"><img src="icons/qr.svg" alt="QR code de l’adresse de L’Analyste" width="168" height="168">
           <div><p>Votre ami scanne ce code avec l’appareil photo de son téléphone : l’app s’ouvre. Il peut ensuite l’ajouter à son écran d’accueil (menu du navigateur → « Ajouter à l’écran d’accueil »).</p>
@@ -1328,6 +1330,7 @@
       try { if (navigator.share) await navigator.share({ title: 'L’Analyste', text: 'L’Analyste : analyse des matchs du jour', url }); else { await navigator.clipboard.writeText(url); e.target.textContent = 'Lien copié ✓'; } } catch (err) { /* partage annulé */ }
       return;
     }
+    if (e.target.closest('[data-bk="save"]')) { await App.backup.download(); $('#bkmsg').textContent = 'Fichier téléchargé ✓'; return; }
     const shm = e.target.closest('[data-shmatch]');
     if (shm) { openSheet({ match: shm.dataset.shmatch }); return; }
     const ld = e.target.closest('[data-ldot]');
@@ -1405,6 +1408,13 @@
   setInterval(pollAlerts, 120000);
   loadTv(); setInterval(loadTv, 1800000);
   App.cotes.ready.then(stampWx).catch(() => {});
+  document.addEventListener('change', async e => {
+    const f = e.target.closest('[data-bk="load"]'); if (!f || !f.files[0]) return;
+    try { const n = await App.backup.fromFile(f.files[0]); $('#bkmsg').textContent = `${n} éléments restaurés ✓`; render(); }
+    catch (err) { $('#bkmsg').textContent = 'Fichier non reconnu'; }
+  });
+  // nouvelle adresse : récupère automatiquement les données de l'ancienne (une seule fois)
+  App.backup.bridge().then(n => { if (n) render(); }).catch(() => {});
   setInterval(async () => { if (await App.cotes.load()) { await stampWx().catch(() => {}); if (state.result && !state.q.trim()) render(); } }, 1800000); // cotes Winamax (relevé 5 h 30, nouvel essai 6 h)
   setInterval(() => refreshCompos(false), 120000);
   setInterval(pollLive, 60000);
