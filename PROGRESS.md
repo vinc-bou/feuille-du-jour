@@ -1,5 +1,4 @@
 # PROGRESS — L’Analyste (ex-« Feuille du jour » ; dossier, dépôt et tâches Windows gardent l’ancien nom)
-
 ## État : V1 fonctionnelle et testée (2026-11-06)
 
 ## Structure
