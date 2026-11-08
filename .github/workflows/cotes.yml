@@ -13,7 +13,7 @@ on:
       mode:
         description: 'releve = relevé du jour ; test = vérifier les clés ; echantillon = structure des paris'
         type: choice
-        options: [releve, test, echantillon, noms]
+        options: [releve, auto, test, echantillon, noms]
         default: releve
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           MODE="${{ inputs.mode }}"
-          if [ -z "$MODE" ]; then python cotes_api.py --releve
+          if [ -z "$MODE" ] || [ "$MODE" = "auto" ]; then python cotes_api.py --releve
           elif [ "$MODE" = "releve" ]; then python cotes_api.py --releve --force
           else python cotes_api.py --$MODE; fi
       - name: Publier

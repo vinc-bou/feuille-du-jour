@@ -1,0 +1,32 @@
+# Déploie le programme Cloudflare (site privé + déclenchements à l'heure). Lancement à la main ou quand worker/ change.
+name: Cloudflare (déploiement)
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['worker/**']
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Déployer le Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: |
+            GH_TOKEN
+            ACCESS_TEAM
+            ACCESS_AUD
+        env:
+          GH_TOKEN: ${{ secrets.WORKER_GH_TOKEN }}
+          ACCESS_TEAM: ${{ secrets.ACCESS_TEAM }}
+          ACCESS_AUD: ${{ secrets.ACCESS_AUD }}
