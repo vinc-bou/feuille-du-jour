@@ -1023,7 +1023,7 @@
         <p class="why">Les ${r.top.length} paris de la sélection sont en cours ou terminés. Les résultats arrivent au fil de la journée, et le bilan complet sera prêt demain matin.</p>
         <div class="hacts"><button class="btn go" data-gotab="live">En direct</button><button class="btn ghost" data-gohist="today">Bilan du jour</button></div></div></section>`;
     }
-    const cards = up.slice(1, 7);
+    const cards = up.slice(1, innerWidth >= 1700 ? 10 : 7);
     const listHtml = cards.length ? `<div class="sh"><h2>Les plus fiables à venir</h2><span class="sub">${up.length} paris pas encore commencés · ${r.analyses.length} matchs analysés</span><a data-gotab="top">Tout voir ›</a></div>
       <section class="bets">${cards.map(betCard).join('')}</section>` : '';
     // colonne de droite
@@ -1042,7 +1042,7 @@
           <div class="lpick"><span>${esc(b.label)} · <b>${t.pct(b.p)}</b></span>${st}</div></div>`;
       };
       liveHtml = `<section class="card lcard fade"><div class="cardh">${inPlay.length ? '<span class="pulse"></span>' : ''}En direct${slides.length > 1 ? `<span class="r ldots">${slides.map((_, i) => `<i data-ldot="${i}" class="${i === cur ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div>
-        <div class="lslides">${slides.map(slide).join('')}</div>
+        <div class="lslides">${slides.map(slide).join('')}</div>${slides.length > 1 ? '<div class="lprog"><i></i></div>' : ''}
         ${inPlay.length > 1 ? `<a class="lmore" data-gotab="live">Les ${inPlay.length} matchs en cours ›</a>` : ''}</section>`;
     } else {
       const nx = [...up].sort((a, b) => a.ts - b.ts)[0];
@@ -1061,7 +1061,18 @@
     const soon = [...up].sort((a, b) => a.ts - b.ts).slice(0, 5);
     const soonHtml = soon.length ? `<section class="card soon fade" style="animation-delay:.2s"><div class="cardh">Ça commence bientôt</div>
       ${soon.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="h num">${d.hm(b.ts)}</span><span>${esc(b.matchName)}</span><em>${t.pct(b.p)}</em></div>`).join('')}</section>` : '';
-    return `<div class="home"><div class="hcol">${homeAlerts(r)}${heroHtml}${kpis}${listHtml}</div><aside class="side">${liveHtml}${comboHtml}${walletCard}${soonHtml}</aside></div>`;
+    // 3e colonne (grands écrans) : mes paris du jour, buteurs du jour, actualité des matchs
+    const mine = r.top.filter(b => state.played.has(b.id)).sort((a, b) => a.ts - b.ts);
+    const mineHtml = `<section class="card x3 fade" style="animation-delay:.1s"><div class="cardh">Mes paris du jour</div>${mine.length ? mine.map(b => {
+      const l = state.live[b.id] || {}, st = l.result ? `<em class="res-${l.result}">${RES[l.result]}</em>` : l.st === 'in' ? `<em style="color:var(--live)">${esc(l.score || 'en cours')}</em>` : `<em>${d.hm(b.ts)}</em>`;
+      return `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc(b.matchName)}</b><small>${esc(b.label)} · ${t.pct(b.p)}</small></span>${st}</div>`; }).join('')
+      : '<p class="x3e">Cochez « Je le joue » sur un pari : il sera suivi ici en direct.</p>'}</section>`;
+    const seenS = new Set();
+    const sc = [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.ts > now && !seenS.has(b.id) && seenS.add(b.id)).sort((a, b) => b.p - a.p).slice(0, 5);
+    const scHtml = sc.length ? `<section class="card x3 fade" style="animation-delay:.16s"><div class="cardh">Buteurs du jour<a class="r" data-gotab="scorers">Tout voir ›</a></div>${sc.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc((b.settle && b.settle.pn) || b.label)}</b><small>${esc(b.matchName)} · ${d.hm(b.ts)}</small></span><em>${t.pct(b.p)}<small>cote ${t.odd(b.p)}</small></em></div>`).join('')}</section>` : '';
+    const news = r.analyses.filter(a => a.compo && a.match.ts > now - 2 * 3600000 && a.compo.why.length).sort((a, b) => a.match.ts - b.match.ts).slice(0, 6);
+    const newsHtml = news.length ? `<section class="card x3 fade" style="animation-delay:.22s"><div class="cardh">Actualité des matchs</div>${news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')}</section>` : '';
+    return `<div class="home"><div class="hcol">${homeAlerts(r)}${heroHtml}${kpis}${listHtml}</div><aside class="side">${liveHtml}${comboHtml}${walletCard}${soonHtml}</aside><aside class="side side3">${mineHtml}${scHtml}${newsHtml}</aside></div>`;
   }
   // animations de l'accueil : anneau qui se remplit, chiffres qui défilent
   function animateHome() {
@@ -1161,10 +1172,19 @@
   function showLive(i) {
     const sl = view.querySelectorAll('.lcard .lslide'); if (sl.length < 2) return;
     state.liveIdx = ((i % sl.length) + sl.length) % sl.length;
-    sl.forEach((x, k) => x.classList.toggle('on', k === state.liveIdx));
+    sl.forEach((x, k) => { x.classList.toggle('on', k === state.liveIdx); x.classList.toggle('out', x.classList.contains('was') && k !== state.liveIdx); });
+    sl.forEach((x, k) => x.classList.toggle('was', k === state.liveIdx));
     view.querySelectorAll('.lcard .ldots i').forEach((x, k) => x.classList.toggle('on', k === state.liveIdx));
+    const pr = view.querySelector('.lcard .lprog i'); if (pr) { pr.style.animation = 'none'; void pr.offsetWidth; pr.style.animation = ''; }
+    liveT = Date.now();
   }
-  setInterval(() => { if (state.tab === 'home' && !state.sheet && !document.hidden) showLive((state.liveIdx || 0) + 1); }, 6000);
+  // rotation douce : 7 s par match, en pause quand la souris est sur la carte
+  let liveT = Date.now();
+  setInterval(() => {
+    if (state.tab !== 'home' || state.sheet || document.hidden) { liveT = Date.now(); return; }
+    const c = view.querySelector('.lcard'); if (c && c.matches(':hover')) { liveT = Date.now(); return; }
+    if (Date.now() - liveT >= 7000) showLive((state.liveIdx || 0) + 1);
+  }, 250);
   async function renderView() {
     const searching = !!state.q.trim();
     document.querySelectorAll('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]').forEach(b => b.classList.toggle('on', !searching && b.dataset.tab === state.tab));
@@ -1295,6 +1315,8 @@
       try { if (navigator.share) await navigator.share({ title: 'L’Analyste', text: 'L’Analyste : analyse des matchs du jour', url }); else { await navigator.clipboard.writeText(url); e.target.textContent = 'Lien copié ✓'; } } catch (err) { /* partage annulé */ }
       return;
     }
+    const shm = e.target.closest('[data-shmatch]');
+    if (shm) { openSheet({ match: shm.dataset.shmatch }); return; }
     const ld = e.target.closest('[data-ldot]');
     if (ld) { showLive(+ld.dataset.ldot); return; }
     const am = !e.target.closest('[data-openbet], button, a') && e.target.closest('[data-almatch]');

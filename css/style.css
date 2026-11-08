@@ -663,3 +663,35 @@ body.sheet-open { overflow: hidden; }
 .lcard .ldots i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); cursor: pointer; }
 .lcard .ldots i.on { background: var(--accent); }
 .lcard a.lmore { display: block; cursor: pointer; }
+
+/* Carte « En direct » : transition douce + barre de progression */
+.lcard .lslide { transition: opacity .9s cubic-bezier(.22, .61, .36, 1), transform .9s cubic-bezier(.22, .61, .36, 1), visibility 0s linear .9s; transform: translateY(10px) scale(.985); }
+.lcard .lslide.on { transform: none; transition: opacity .9s cubic-bezier(.22, .61, .36, 1) .15s, transform .9s cubic-bezier(.22, .61, .36, 1) .15s, visibility 0s; }
+.lcard .lslide.out { transform: translateY(-10px) scale(.985); }
+.lcard .lprog { height: 2px; border-radius: 2px; background: var(--line2); margin-top: 12px; overflow: hidden; }
+.lcard .lprog i { display: block; height: 100%; width: 100%; background: var(--accent); opacity: .7; transform-origin: left; animation: lprog 7s linear both; }
+.lcard:hover .lprog i { animation-play-state: paused; }
+@keyframes lprog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lcard .ldots i { transition: background .4s, width .4s; }
+.lcard .ldots i.on { width: 16px; border-radius: 4px; }
+
+/* Troisième colonne (grands écrans) */
+.side3 { display: none; }
+.x3 { padding: 0 0 4px; }
+.x3 .cardh { padding: 14px 16px 6px; display: flex; justify-content: space-between; align-items: baseline; }
+.x3 .cardh .r { color: var(--accent); font-size: 12px; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.x3 .it { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 16px; border-top: 1px solid var(--line2); cursor: pointer; }
+.x3 .it:hover { background: var(--card2, rgba(255,255,255,.03)); }
+.x3 .it span { min-width: 0; display: flex; flex-direction: column; }
+.x3 .it b { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x3 .it small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.x3 .it em { font-style: normal; font-weight: 700; font-size: 13px; color: var(--accent); text-align: right; display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+.x3 .it em small { font-weight: 400; }
+.x3 .it em.ia { color: #e0a030; } .x3 .it em:not(.ia):not([class*=res]) { }
+.x3e { color: var(--muted); font-size: 13px; padding: 4px 16px 12px; margin: 0; }
+@media (min-width: 1700px) {
+  main { max-width: none; }
+  .home { grid-template-columns: minmax(0, 1fr) 340px 340px; }
+  .side3 { display: flex; }
+  .bets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
