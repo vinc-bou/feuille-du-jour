@@ -145,7 +145,397 @@ def echantillon(key):
         print('OTHER (noms) :', sorted(set(oth))[:80])
 
 
+# ===================== Relevé quotidien (5 h 30, heure de Paris) =====================
+import difflib
+import html as _html
+import re
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(ROOT, os.environ.get('FEUILLE_RESULTATS', 'en-ligne'))
+OUT = os.path.join(RES, 'cotes.json')
+QUOTA = os.path.join(RES, 'cotes-quota.json')
+PARIS = ZoneInfo('Europe/Paris')
+PS = 'https://api.pulsescore.net/api/winamax'
+OA = 'https://api.the-odds-api.com/v4'
+PS_MONTH, PS_RESERVE = 500, 12          # 500 requêtes par mois, on garde une petite réserve
+OA_RESERVE = 6
+# sport de l'app -> sport PulseScore
+PS_SPORT = {'soccer': 'soccer', 'basket': 'basketball', 'tennis': 'tennis', 'hockey': 'ice-hockey',
+            'rugby': 'rugby-union', 'handball': 'handball', 'volley': 'volleyball'}
+# ligue de l'app (ESPN) -> championnat The Odds API (complément pour les matchs que PulseScore n'a pas)
+OA_LG = {'fra.1': 'soccer_france_ligue_one', 'fra.2': 'soccer_france_ligue_two', 'eng.1': 'soccer_epl', 'eng.2': 'soccer_efl_champ',
+         'esp.1': 'soccer_spain_la_liga', 'ita.1': 'soccer_italy_serie_a', 'ger.1': 'soccer_germany_bundesliga',
+         'uefa.champions': 'soccer_uefa_champs_league', 'uefa.europa': 'soccer_uefa_europa_league',
+         'uefa.europa.conf': 'soccer_uefa_europa_conference_league', 'por.1': 'soccer_portugal_primeira_liga',
+         'ned.1': 'soccer_netherlands_eredivisie', 'bel.1': 'soccer_belgium_first_div', 'tur.1': 'soccer_turkey_super_league',
+         'sco.1': 'soccer_spl', 'eng.fa': 'soccer_fa_cup', 'nba': 'basketball_nba', 'nhl': 'icehockey_nhl'}
+# noms français -> noms usuels (PulseScore donne les noms de Winamax, en français)
+FR = {'naples': 'napoli', 'seville': 'sevilla', 'munich': 'munchen', 'athenes': 'athens', 'lisbonne': 'lisbon', 'rome': 'roma',
+      'genes': 'genoa', 'turin': 'torino', 'milan': 'milan', 'londres': 'london', 'barcelone': 'barcelona', 'bale': 'basel',
+      'cologne': 'koln', 'mayence': 'mainz', 'breme': 'bremen', 'moscou': 'moscow', 'varsovie': 'warsaw', 'prague': 'praha',
+      'belgrade': 'beograd', 'copenhague': 'copenhagen', 'salonique': 'thessaloniki', 'bruges': 'brugge', 'anvers': 'antwerp',
+      'gand': 'gent', 'fribourg': 'freiburg', 'saragosse': 'zaragoza', 'majorque': 'mallorca', 'gerone': 'girona',
+      'leverkusen': 'leverkusen', 'hambourg': 'hamburg', 'francfort': 'frankfurt', 'dortmund': 'dortmund', 'glasgow': 'glasgow',
+      'angleterre': 'england', 'ecosse': 'scotland', 'irlande': 'ireland', 'galles': 'wales', 'allemagne': 'germany',
+      'espagne': 'spain', 'italie': 'italy', 'australie': 'australia', 'nouvelle zelande': 'new zealand', 'afrique sud': 'south africa',
+      'argentine': 'argentina', 'japon': 'japan', 'suisse': 'switzerland', 'suede': 'sweden', 'finlande': 'finland',
+      'republique tcheque': 'czechia', 'tchequie': 'czechia', 'pays bas': 'netherlands', 'belgique': 'belgium', 'bresil': 'brazil',
+      'etats unis': 'usa', 'canada': 'canada', 'grece': 'greece', 'turquie': 'turkey', 'croatie': 'croatia', 'pologne': 'poland',
+      'danemark': 'denmark', 'norvege': 'norway', 'autriche': 'austria', 'hongrie': 'hungary', 'roumanie': 'romania',
+      'serbie': 'serbia', 'portugal': 'portugal', 'mexique': 'mexico', 'colombie': 'colombia', 'chili': 'chile', 'perou': 'peru'}
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', _html.unescape(str(s or '')))
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower()
+    s = re.sub(r'\((f|w)\)|\bwomen\b|\bfeminin\w*', ' w ', s)
+    s = re.sub(r'[^a-z0-9]+', ' ', s)
+    s = re.sub(r'\b(fc|cf|ac|as|sc|afc|ssc|club|de|du|la|le|les|sv|vfb|vfl|rc|us|ca|cd|ud|sd|fk|sk|bk|if|cp|the|of|and|et|d)\b', ' ', s)
+    s = ' '.join(s.split())
+    for k, v in FR.items():
+        s = re.sub(rf'\b{k}\b', v, s)
+    return s
+
+
+def sim(a, b):
+    a, b = norm(a), norm(b)
+    if not a or not b:
+        return 0
+    if a == b:
+        return 1
+    if min(len(a), len(b)) >= 4 and (a in b or b in a):
+        return 0.92
+    ta, tb = set(a.split()), set(b.split())
+    common = {x for x in ta & tb if len(x) >= 4}
+    r = difflib.SequenceMatcher(None, a, b).ratio()
+    return max(r, 0.88 if common else 0)
+
+
+def person_sim(a, b):
+    """Joueurs : « E. Ymer » ~ « Elias Ymer » (nom de famille + initiale)."""
+    a, b = norm(a).split(), norm(b).split()
+    if not a or not b:
+        return 0
+    if a[-1] != b[-1] and difflib.SequenceMatcher(None, a[-1], b[-1]).ratio() < 0.85:
+        return 0
+    return 1 if a[0][0] == b[0][0] else 0.7
+
+
+def fl(x):
+    return ('%g' % round(float(x), 2))
+
+
+def ps_keys(sport, ev):
+    """Paris PulseScore -> clés de l'app (voir js/cotes.js)."""
+    o = {}
+    mk = ev.get('markets') or []
+    names = {}  # nom court Winamax -> 1/X/2 (pour mi-temps / fin)
+    for m in mk:
+        if m.get('canonicalMarket') == 'MATCH_RESULT' and m.get('period') in ('FULL_TIME', 'REGULAR_TIME'):
+            for s in m.get('selections') or []:
+                names[norm(s.get('rawName'))] = {'HOME': '1', 'DRAW': 'X', 'AWAY': '2'}.get(s.get('canonicalOutcome'))
+    names[norm('Match nul')] = 'X'
+    foot = sport == 'soccer'
+    for m in mk:
+        cm, per = m.get('canonicalMarket'), m.get('period')
+        sels = [s for s in (m.get('selections') or []) if s.get('odds')]
+        three = any(s.get('canonicalOutcome') == 'DRAW' for s in sels)
+        for s in sels:
+            oc, odd, raw = s.get('canonicalOutcome'), float(s['odds']), s.get('rawName') or ''
+            line = s.get('line', m.get('line'))
+            k = None
+            side = {'OVER': 'o', 'UNDER': 'u'}.get(oc)
+            ha = {'HOME': 'h', 'AWAY': 'a'}.get(oc)
+            full = per in ('FULL_TIME', 'REGULAR_TIME')
+            if cm == 'MATCH_RESULT' and full:
+                if three and (per == 'FULL_TIME' or sport == 'hockey'):
+                    k = '1x2:' + {'HOME': '1', 'DRAW': 'X', 'AWAY': '2'}.get(oc, '?')
+                elif not three and ha:
+                    k = 'win:' + ha
+            elif cm == 'MATCH_RESULT' and per == 'FIRST_HALF' and ha and sport == 'basket':
+                k = 'h1win:' + ha
+            elif cm == 'MATCH_RESULT' and per == 'FIRST_SET' and ha:
+                k = 'set1:' + ha
+            elif cm == 'DOUBLE_CHANCE' and full:
+                k = 'dc:' + {'HOME_DRAW': '1X', 'DRAW_AWAY': 'X2', 'HOME_AWAY': '12'}.get(oc, '?')
+            elif cm == 'OVER_UNDER' and side and line is not None:
+                if full:
+                    k = f'tot:{side}:{fl(line)}'
+                elif foot and per in ('FIRST_HALF', 'SECOND_HALF'):
+                    k = f"htot:{1 if per == 'FIRST_HALF' else 2}:{side}:{fl(line)}"
+                elif sport == 'basket' and per == 'FIRST_HALF':
+                    k = f'h1tot:{side}:{fl(line)}'
+            elif cm == 'HALF_TIME_OVER_UNDER' and side and line is not None and foot:
+                k = f'htot:1:{side}:{fl(line)}'
+            elif cm in ('HOME_OVER_UNDER', 'AWAY_OVER_UNDER') and full and side and line is not None:
+                k = f"team:{'h' if cm.startswith('HOME') else 'a'}:{side}:{fl(line)}"
+            elif cm == 'BOTH_TEAMS_TO_SCORE' and per == 'FULL_TIME' and oc in ('YES', 'NO'):
+                k = 'btts:' + ('1' if oc == 'YES' else '0')
+            elif cm in ('HOME_WIN_TO_NIL', 'AWAY_WIN_TO_NIL') and oc == 'YES':
+                k = 'nil:' + ('h' if cm.startswith('HOME') else 'a')
+            elif cm == 'ASIAN_HANDICAP' and full and ha and line is not None:
+                L = float(line) if ha == 'h' else -float(line)
+                if abs(L * 2) % 2 == 1:  # lignes en ,5 seulement (identiques au handicap européen)
+                    k = f'hcp:{ha}:{fl(L)}'
+            elif cm == 'GAME_HANDICAP' and per == 'FULL_TIME' and ha and line is not None:
+                k = f"ghcp:{ha}:{fl(float(line) if ha == 'h' else -float(line))}"
+            elif cm == 'TOTAL_GAMES' and per == 'FULL_TIME' and side:
+                k = f'games:{side}:{fl(line)}'
+            elif cm == 'TOTAL_SETS' and side:
+                k = f'nsets:{side}:{fl(line)}'
+            elif cm == 'SET_BETTING':
+                k = 'setscore:' + raw.replace(' ', '')
+            elif cm == 'CORRECT_SCORE' and per == 'FULL_TIME' and foot:
+                k = 'cs:' + raw.replace(' ', '')
+            elif cm == 'HALF_TIME_RESULT' and per == 'FIRST_HALF':
+                k = 'ht1x2:' + {'HOME': '1', 'DRAW': 'X', 'AWAY': '2'}.get(oc, '?')
+            elif cm == 'HALF_TIME_FULL_TIME' and '/' in raw:
+                p = [names.get(norm(x)) for x in raw.split('/', 1)]
+                if all(p):
+                    k = 'htft:' + '/'.join(p)
+            elif cm == 'ANYTIME_GOALSCORER' and per == 'FULL_TIME' and raw.strip():
+                k = 'sc:' + norm(raw)
+            if k and '?' not in k:
+                o[k] = round(odd, 2)
+    return o
+
+
+def oa_keys(sport, ev, bk):
+    o = {}
+    for m in bk.get('markets', []):
+        for s in m.get('outcomes', []):
+            if m['key'] == 'h2h':
+                three = any(x['name'] == 'Draw' for x in m['outcomes'])
+                c = 'X' if s['name'] == 'Draw' else '1' if s['name'] == ev['home_team'] else '2'
+                k = f'1x2:{c}' if three else 'win:' + ('h' if c == '1' else 'a')
+            elif m['key'] == 'totals' and s.get('point') is not None:
+                k = f"tot:{'o' if s['name'] == 'Over' else 'u'}:{fl(s['point'])}"
+            else:
+                continue
+            o[k] = round(float(s['price']), 2)
+    return o
+
+
+def window():
+    """Journée de l'app : 6 h -> 6 h (heure de Paris). Avant 6 h, c'est la journée qui commence à 6 h."""
+    now = datetime.now(PARIS)
+    start = now.replace(hour=6, minute=0, second=0, microsecond=0)
+    if now.hour < 4:  # entre minuit et 4 h : on est encore dans la journée de la veille
+        start -= timedelta(days=1)
+    return start, start + timedelta(days=1)
+
+
+def load_json(p, default):
+    try:
+        with open(p, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def analysis_for(day):
+    d = load_json(os.path.join(RES, 'dernier.json'), {})
+    return d if d.get('W', {}).get('key') == day else None
+
+
+def sides(a):
+    x = a['match']
+    if x.get('players'):
+        return x['players'][0]['name'], x['players'][1]['name'], True
+    if x.get('h'):
+        return x['h'].get('name') or x['h'].get('short'), x['a'].get('name') or x['a'].get('short'), False
+    return None, None, False
+
+
+def associate(d, events):
+    """Relie chaque match de l'analyse (son id) à un événement des API (même sport, même heure, mêmes équipes)."""
+    ids = {}
+    if not d:
+        return ids
+    for a in d['analyses']:
+        h, aw, person = sides(a)
+        if not h:
+            continue
+        ts = a['match']['ts']
+        tol = 8 * 3600000 if a['sport'] == 'tennis' else 100 * 60000
+        best, score = None, 0
+        for i, e in enumerate(events):
+            if e['s'] != a['sport'] or abs(e['t'] - ts) > tol:
+                continue
+            f = person_sim if person else sim
+            sh, sa = f(h, e['h']), f(aw, e['a'])
+            sw = (f(h, e['a']) + f(aw, e['h'])) / 2  # domicile / extérieur inversés
+            if person and sw > (sh + sa) / 2:
+                continue
+            same_t = abs(e['t'] - ts) <= 5 * 60000
+            ok = (min(sh, sa) >= 0.6) or (max(sh, sa) >= 0.88 and min(sh, sa) >= (0.3 if same_t else 0.5))
+            s = sh + sa + (0.2 if same_t else 0) + (0.05 if e['src'] == 'ps' else 0)
+            if ok and s > score:
+                best, score = i, s
+        if best is not None:
+            ids[str(a['match']['id'])] = best
+    return ids
+
+
+def month_quota(now):
+    q = load_json(QUOTA, {})
+    m = now.strftime('%Y-%m')
+    if q.get('month') != m:
+        q = {'month': m, 'ps': 0, 'oa_left': None}
+    return q
+
+
+def days_left(now):
+    nxt = (now.replace(day=28) + timedelta(days=4)).replace(day=1)
+    return (nxt.date() - now.date()).days
+
+
+def releve(force=False):
+    now = datetime.now(PARIS)
+    start, end = window()
+    day = start.strftime('%Y%m%d')
+    old = load_json(OUT, {})
+    if old.get('day') == day and old.get('complete') and not force:
+        print(f'Relevé du {day} déjà complet : rien à faire.')
+        return
+    if not force and (now.hour < 5 or (now.hour == 5 and now.minute < 15)):
+        print(f"Il est {now:%H:%M} à Paris : trop tôt (relevé à partir de 5 h 15).")
+        return
+    d = analysis_for(day)
+    need = {}
+    if d:
+        for a in d['analyses']:
+            need[a['sport']] = max(need.get(a['sport'], 0), a['match']['ts'])
+    else:
+        print('Analyse de la nuit absente : relevé de tous les sports.')
+        need = {s: end.timestamp() * 1000 for s in PS_SPORT}
+    q = month_quota(now)
+    events, log, complete = [], [], True
+    done = set(old.get('done', [])) if old.get('day') == day and not force else set()
+    if done:  # 2e passage (6 h) : on garde les sports déjà relevés en entier
+        events = [e for e in old.get('ev', []) if e['src'] == 'oa' or e['s'] in done]
+    t0, t1 = start.timestamp() * 1000, end.timestamp() * 1000
+
+    # ---------- PulseScore (source principale) ----------
+    key = os.environ.get('PULSESCORE_KEY', '').strip()
+    allow = max(0, int((PS_MONTH - PS_RESERVE - q['ps']) / max(1, days_left(now))))
+    allow = min(allow, 20)
+    used = 0
+    if key:
+        H = {'X-Secret': key}
+        order = [s for s in ('tennis', 'hockey', 'rugby', 'handball', 'volley', 'basket', 'soccer') if s in need]
+        order = order[:-1] + ['soccer'] if 'soccer' in order else order
+        for sp in order:
+            if sp in done:
+                continue
+            page, last = 1, need[sp] + 3600000
+            while True:
+                if used >= allow:
+                    log.append(f'PulseScore : budget du jour atteint ({allow} requêtes), {sp} incomplet')
+                    complete = False
+                    break
+                st, h, body, _ = call(f'{PS}/{PS_SPORT[sp]}/events?limit=30&page={page}', H)
+                used += 1
+                time.sleep(1.2)
+                if st != 200:
+                    log.append(f'PulseScore {sp} page {page} : HTTP {st}')
+                    if st == 404:
+                        done.add(sp)
+                    else:
+                        complete = False
+                    break
+                j = json.loads(body)
+                ev = j.get('events') or []
+                for e in ev:
+                    t = datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000
+                    if t0 - 3600000 <= t < t1 and e.get('home') and e.get('away'):
+                        o = ps_keys(sp, e)
+                        if o:
+                            events.append({'s': sp, 'h': e['home'], 'a': e['away'], 't': int(t), 'lg': e.get('league'),
+                                           'c': e.get('country'), 'src': 'ps', 'o': o})
+                lt = max((datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000 for e in ev), default=t1)
+                if not j.get('hasNextPage') or lt > min(t1, last):
+                    done.add(sp)
+                    break
+                page += 1
+    else:
+        log.append('PulseScore : clé absente')
+        complete = False
+    q['ps'] += used
+    complete = complete and all(sp in done for sp in need if sp in PS_SPORT)
+    log.append(f'PulseScore : {used} requêtes, {sum(1 for e in events if e["src"] == "ps")} matchs')
+
+    # ---------- The Odds API (complément : championnats dont des matchs n'ont pas été trouvés) ----------
+    okey = os.environ.get('ODDS_API_KEY', '').strip()
+    ids = associate(d, events)
+    oa_used = 0
+    if okey and d:
+        miss = {}
+        for a in d['analyses']:
+            lg = OA_LG.get(a['match'].get('lg'))
+            if lg and str(a['match']['id']) not in ids and t0 <= a['match']['ts'] < t1:
+                miss[lg] = miss.get(lg, 0) + 1
+        left = q.get('oa_left')
+        budget = 16 if left is None else max(0, int((left - OA_RESERVE) / max(1, days_left(now))))
+        iso = lambda ms: datetime.fromtimestamp(ms / 1000, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        for lg, n in sorted(miss.items(), key=lambda x: -x[1]):
+            if oa_used + 2 > budget:
+                log.append(f'The Odds API : budget du jour atteint ({budget} crédits)')
+                break
+            u = (f'{OA}/sports/{lg}/odds?regions=fr&markets=h2h,totals&bookmakers=winamax_fr&oddsFormat=decimal'
+                 f'&commenceTimeFrom={iso(t0)}&commenceTimeTo={iso(t1)}&apiKey={urllib.parse.quote(okey)}')
+            st, h, body, _ = call(u)
+            hl = {k.lower(): v for k, v in h.items()}
+            if 'x-requests-last' in hl:
+                oa_used += int(float(hl['x-requests-last']))
+            if 'x-requests-remaining' in hl:
+                q['oa_left'] = int(float(hl['x-requests-remaining']))
+            if st != 200:
+                log.append(f'The Odds API {lg} : HTTP {st}')
+                continue
+            for e in json.loads(body):
+                bk = next((b for b in e.get('bookmakers', []) if b.get('key') == 'winamax_fr'), None)
+                if not bk:
+                    continue
+                sp = 'soccer' if lg.startswith('soccer') else 'basket' if lg.startswith('basketball') else 'hockey'
+                o = oa_keys(sp, e, bk)
+                if o:
+                    t = datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')).timestamp() * 1000
+                    events.append({'s': sp, 'h': e['home_team'], 'a': e['away_team'], 't': int(t), 'lg': lg, 'src': 'oa', 'o': o})
+        ids = associate(d, events)
+    log.append(f"The Odds API : {oa_used} crédits, reste {q.get('oa_left')}")
+    json.dump(q, open(QUOTA, 'w', encoding='utf-8'))
+    n_an = len(d['analyses']) if d else 0
+    out = {'day': day, 'made': time.time(), 'complete': complete, 'src': 'PulseScore (Winamax FR), The Odds API (winamax_fr)',
+           'done': sorted(done), 'log': log, 'ids': ids, 'ev': events}
+    with open(OUT, 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+    print('\n'.join(log))
+    print(f"Matchs de l'analyse reliés à une cote Winamax : {len(out['ids'])} / {n_an}")
+
+
+def reassocier():
+    """Sans aucune requête : relie à nouveau les cotes à la dernière analyse (si elle a changé)."""
+    c = load_json(OUT, {})
+    if not c.get('ev'):
+        return
+    d = analysis_for(c['day'])
+    ids = associate(d, c['ev'])
+    if ids != c.get('ids'):
+        c['ids'] = ids
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump(c, f, ensure_ascii=False, separators=(',', ':'))
+        print(f'Cotes reliées à nouveau : {len(ids)} matchs')
+
+
 if __name__ == '__main__':
+    if '--releve' in sys.argv:
+        releve(force='--force' in sys.argv)
+    if '--associer' in sys.argv:
+        reassocier()
     if '--echantillon' in sys.argv:
         echantillon(os.environ.get('PULSESCORE_KEY', '').strip())
     if '--test' in sys.argv:

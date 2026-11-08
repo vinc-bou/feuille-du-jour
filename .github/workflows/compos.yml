@@ -65,6 +65,11 @@ jobs:
         continue-on-error: true
         run: timeout 120 python tv.py --sans-etranger --garder
 
+      - name: Cotes Winamax (nouveau rapprochement, sans requête)
+        if: steps.besoin.outputs.go == '1'
+        continue-on-error: true
+        run: python cotes_api.py --associer
+
       - name: Enregistrement des alertes
         if: steps.besoin.outputs.go == '1'
         run: |

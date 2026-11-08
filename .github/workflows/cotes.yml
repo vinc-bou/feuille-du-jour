@@ -1,30 +1,51 @@
 # Cotes Winamax via des API de cotes (PulseScore, The Odds API). Jamais de lecture de winamax.fr.
-# Pour l'instant : test des clés gratuites (lancement à la main). Le relevé quotidien de 5 h 30 sera activé après le test.
+# Relevé quotidien vers 5 h 30 (heure de Paris), nouvel essai à 6 h s'il manque des matchs.
+# Les heures GitHub sont en UTC : on lance aux deux horaires (été / hiver) et le script vérifie l'heure de Paris.
 name: Cotes Winamax (API)
 
 on:
+  schedule:
+    - cron: '30 3 * * *'   # 5 h 30 en été (UTC+2)  /  4 h 30 en hiver : le script attend
+    - cron: '30 4 * * *'   # 5 h 30 en hiver (UTC+1) / 6 h 30 en été : nouvel essai si incomplet
+    - cron: '0 5 * * *'    # 6 h en hiver : nouvel essai si incomplet
   workflow_dispatch:
     inputs:
       mode:
-        description: 'test = vérifier les clés et les quotas'
+        description: 'releve = relevé du jour ; test = vérifier les clés ; echantillon = structure des paris'
         type: choice
-        options: [test, echantillon]
-        default: test
+        options: [releve, test, echantillon]
+        default: releve
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: cotes
+  cancel-in-progress: false
 
 jobs:
   cotes:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Test des API de cotes
+      - name: Relevé des cotes
         env:
           PULSESCORE_KEY: ${{ secrets.PULSESCORE_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python cotes_api.py --${{ inputs.mode }}
+        run: |
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ]; then python cotes_api.py --releve
+          elif [ "$MODE" = "releve" ]; then python cotes_api.py --releve --force
+          else python cotes_api.py --$MODE; fi
+      - name: Publier
+        run: |
+          git config user.name "feuille-du-jour"
+          git config user.email "feuille-du-jour@users.noreply.github.com"
+          git add en-ligne/cotes.json en-ligne/cotes-quota.json 2>/dev/null || exit 0
+          git commit -m "Cotes Winamax $(date +%H:%M)" || exit 0
+          git pull --rebase
+          git push
