@@ -4,7 +4,7 @@ name: Compositions
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '0 */2 * * *'  # secours : le Worker déclenche toutes les 30 min près des matchs
   workflow_dispatch: {}
 
 permissions:
