@@ -600,7 +600,25 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 1"
+},
+{
+"country": "Portugal",
+"ch": "Sport TV Multiscreen"
+}
+],
+"sources": [
+"https://www.abola.pt/noticias/onde-da-a-bola-hoje-pode-ver-em-direto-na-tv-2026110814305007705",
+"https://www.livesoccertv.com/teams/portugal/torreense/"
+],
+"comp": true
+}
 },
 {
 "match_id": "187382",

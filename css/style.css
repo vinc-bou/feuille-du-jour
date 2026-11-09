@@ -699,7 +699,7 @@ body.sheet-open { overflow: hidden; }
 
 /* Pari phare : les deux écussons en fond, face à face côté droit (derrière la fiabilité), là où il n'y a pas de texte */
 .hero .hbg { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.hero .hbg img { position: absolute; top: 50%; width: 440px; height: 440px; object-fit: contain; opacity: .11; filter: grayscale(.2); }
+.hero .hbg img { position: absolute; top: 50%; width: 340px; height: 340px; object-fit: contain; opacity: .11; filter: grayscale(.2) blur(1.6px); }
 .hero .hbg img.l { left: calc(50% - 250px); transform: translateY(-50%) rotate(-10deg); }
 .hero .hbg img.r { left: calc(73% - 220px); transform: translateY(-50%) rotate(10deg); }
 .hero > div:not(.hbg) { position: relative; z-index: 1; }
