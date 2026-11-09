@@ -1,6 +1,6 @@
 {
 "day": "20261109",
-"made": 1794254596.1417449,
+"made": 1794255292.9294856,
 "rec": [
 {
 "match_id": "186529",
@@ -697,7 +697,7 @@
 "match_id": "401909954",
 "match": "Detroit Pistons - Washington Wizards",
 "kickoff": 1794268800.0,
-"at": 1794254596.1417449,
+"at": 1794255292.9294856,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -705,12 +705,15 @@
 "sources": [],
 "tv": {
 "fr": [
+"beIN Sports",
 "NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
+"https://sports.justwatch.com/fr/basket/nba",
+"https://bleublancdunk.com/diffusions",
+"https://www.nba.com/fr/league-pass-purchase"
 ],
-"comp": true,
+"comp": false,
 "stream_ok": true,
 "match": true
 }
