@@ -1,178 +1,203 @@
 {
-"day": "20261108",
-"made": 1794168713.1223319,
+"day": "20261109",
+"made": 1794223525.0583482,
 "rec": [
 {
-"match_id": "401875549",
-"match": "FC Utrecht - NEC",
-"kickoff": 1794164400.0,
-"at": 1794161508.7471318,
+"match_id": "186529",
+"match": "Cameron Norrie - James Duckworth",
+"kickoff": 1794225600.0,
+"at": 1794223525.0583482,
 "src": "actu",
-"sides": {
-"h": {
-"team": "FC Utrecht",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "NEC",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": []
 },
 {
-"match_id": "401876404",
-"match": "Lens - Marseille",
-"kickoff": 1794167100.0,
-"at": 1794161508.7471318,
+"match_id": "186537",
+"match": "Borna Gojo - Tomas Machac",
+"kickoff": 1794229200.0,
+"at": 1794223525.0583482,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Lens",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Marseille",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": []
 },
 {
-"match_id": "401875003",
-"match": "Fiorentina - Juventus",
-"kickoff": 1794167100.0,
-"at": 1794161508.7471318,
+"match_id": "186536",
+"match": "Ugo Humbert - Adolfo Daniel Vallejo",
+"kickoff": 1794231000.0,
+"at": 1794223525.0583482,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Fiorentina",
-"out": [],
-"changes": null
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
 },
-"a": {
-"team": "Juventus",
-"out": [
 {
-"pn": "Weston McKennie",
-"st": "Incertain",
-"share": 0.0805,
-"raison": "gêne musculaire (sorti à la mi-temps contre Naples)"
-}
-],
-"changes": null
-}
+"match_id": "186744",
+"match": "Dalila Jakupovic - Laura Pigossi",
+"kickoff": 1794236400.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
 },
-"players": {
-"Weston McKennie": "Incertain"
+{
+"match_id": "186749",
+"match": "Varvara Lepchenko - Polona Hercog",
+"kickoff": 1794236400.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
 },
-"notes": [
-"Spalletti n'a pas donné de conférence de presse d'avant-match ; la Juventus vient d'enchaîner deux victoires et vise la quatrième place."
-],
+{
+"match_id": "186753",
+"match": "Luisina Giovannini - Tatjana Maria",
+"kickoff": 1794236400.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "186750",
+"match": "Veronika Erjavec - Elizabeth Mandlik",
+"kickoff": 1794241800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "186756",
+"match": "Antonella Esquivel Useche - Sofia Costoulas",
+"kickoff": 1794241800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "186758",
+"match": "Marina Bassols Ribera - Maria Herazo Gonzalez",
+"kickoff": 1794241800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:hockey:425874",
+"match": "TPS Turku - KalPa",
+"kickoff": 1794241800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
 "sources": [
-"https://www.fiorentinauno.com/news/549754736183/emergenza-senza-fine-in-casa-juventus-nuove-tegole-per-spalletti/",
-"https://www.juvefc.com/spalletti-skips-fiorentina-preview-as-juventus-seek-a-first-win-over-vanoli/"
-]
+"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
+"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/"
+],
+"other": [
+{
+"country": "Finland",
+"ch": "MTV Katsomo"
+}
+],
+"comp": true
+}
 },
 {
-"match_id": "401882816",
-"match": "Atlético - Barcelona",
-"kickoff": 1794168000.0,
-"at": 1794161508.7471318,
+"match_id": "api:volleyball:208319",
+"match": "Olsztyn - Lublin",
+"kickoff": 1794241800.0,
+"at": 1794223525.0583482,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Atlético",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Barcelona",
-"out": [
-{
-"pn": "Rodri",
-"st": "Absent",
-"share": 0,
-"raison": "blessure aux ischio-jambiers"
-},
-{
-"pn": "Dani Olmo",
-"st": "Absent",
-"share": 0,
-"raison": "blessure aux adducteurs"
-},
-{
-"pn": "Xavi Espart",
-"st": "Absent",
-"share": 0,
-"raison": "blessure à la cheville"
-},
-{
-"pn": "Roony Bardghji",
-"st": "Absent",
-"share": 0,
-"raison": "rupture du ligament croisé"
-},
-{
-"pn": "Jules Koundé",
-"st": "Incertain",
-"share": 0,
-"raison": "blessure à la cheville"
-},
-{
-"pn": "Eric García",
-"st": "Incertain",
-"share": 0,
-"raison": "blessure à la cuisse"
-},
-{
-"pn": "Andreas Christensen",
-"st": "Incertain",
-"share": 0,
-"raison": "blessure à la cuisse"
-}
-],
-"changes": null
-}
-},
-"players": {
-"Rodri": "Absent",
-"Dani Olmo": "Absent",
-"Xavi Espart": "Absent",
-"Roony Bardghji": "Absent",
-"Jules Koundé": "Incertain",
-"Eric García": "Incertain",
-"Andreas Christensen": "Incertain"
-},
-"notes": [
-"Choc entre le leader Barcelone (30 points) et son dauphin l'Atlético, à la 12e journée."
-],
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
 "sources": [
-"https://www.sportsmole.co.uk/football/barcelona/injury-news/injuries-and-suspensions/rodri-olmo-kounde-garcia-espart-updates-barcelona-injury-suspension-list-vs-atletico_608460.html"
-]
+"https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
+"https://www.thesportsdb.com/league/5619-polish-plusliga"
+],
+"other": [
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+}
+],
+"comp": true
+}
 },
 {
-"match_id": "401885401",
-"match": "Estrela - Benfica",
-"kickoff": 1794169800.0,
-"at": 1794161508.7471318,
+"match_id": "186530",
+"match": "Max Dahlin - Tomas Martin Etcheverry",
+"kickoff": 1794243600.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "186754",
+"match": "Julia Grabher - Tamara Zidansek",
+"kickoff": 1794247200.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "186755",
+"match": "Yuliana Lizarazo - Irene Burillo",
+"kickoff": 1794247200.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:soccer:1551374",
+"match": "Hvidovre - Aarhus Fremad",
+"kickoff": 1794247200.0,
+"at": 1794223525.0583482,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Estrela",
+"team": "Hvidovre",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "Benfica",
+"team": "Aarhus Fremad",
 "out": [],
 "changes": null
 }
@@ -182,19 +207,19 @@
 "sources": []
 },
 {
-"match_id": "401885397",
-"match": "Rio Ave - Braga",
-"kickoff": 1794169800.0,
-"at": 1794161508.7471318,
+"match_id": "api:soccer:1565299",
+"match": "FC Botosani - Oţelul",
+"kickoff": 1794247200.0,
+"at": 1794223525.0583482,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Rio Ave",
+"team": "FC Botosani",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "Braga",
+"team": "Oţelul",
 "out": [],
 "changes": null
 }
@@ -204,30 +229,271 @@
 "sources": []
 },
 {
-"match_id": "api:soccer:1493232",
-"match": "Central Cordoba - Lanus",
-"kickoff": 1794177000.0,
-"at": 1794168713.1223319,
+"match_id": "api:soccer:1573633",
+"match": "Atletico Madrid W - FC Levante Badalona W",
+"kickoff": 1794247200.0,
+"at": 1794223525.0583482,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Central Cordoba",
+"team": "Atletico Madrid W",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "Lanus",
+"team": "FC Levante Badalona W",
 "out": [],
 "changes": null
 }
 },
 "players": {},
-"notes": [
-"Match de la 16e journée de la zone A du Torneo Clausura, dimanche au Madre de Ciudades ; Central Córdoba cherche à stopper sa mauvaise série face à Lanús."
-],
+"notes": [],
+"sources": []
+},
+{
+"match_id": "186522",
+"match": "Toby Samuel - Leo Borg",
+"kickoff": 1794249000.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:basketball:509349",
+"match": "Jena - Hamburg",
+"kickoff": 1794250800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:basketball:509637",
+"match": "Virtus Bologna - Verona",
+"kickoff": 1794250800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
 "sources": [
-"https://www.diariopanorama.com/noticia/571790/central-cordoba-ya-tiene-arbitro-confirmado-para-recibir-lanus-liga-profesional"
-]
+"https://www.sportcal.com/news/sky-italia-secures-domestic-lega-basket-serie-a-rights-to-2028/",
+"https://sport.sky.it/basket/serie-a/2026/08/03/calendario-lega-basket-serie-a-2026-2027"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+}
+],
+"comp": true
+}
+},
+{
+"match_id": "401931098",
+"match": "Plymouth - Berkhamsted",
+"kickoff": 1794252600.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Plymouth",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Berkhamsted",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:soccer:1570013",
+"match": "Sabadell - Real Sociedad II",
+"kickoff": 1794252600.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sabadell",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Real Sociedad II",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "187381",
+"match": "Karolina Muchova - Aryna Sabalenka",
+"kickoff": 1794254400.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:soccer:1573636",
+"match": "Deportivo de - Valencia W",
+"kickoff": 1794254400.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Deportivo de",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Valencia W",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:soccer:1576529",
+"match": "Torreense - União de Leiria",
+"kickoff": 1794255300.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Torreense",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "União de Leiria",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "187382",
+"match": "Elina Svitolina - Mirra Andreeva",
+"kickoff": 1794259800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401909952",
+"match": "Atlanta Hawks - Los Angeles Lakers",
+"kickoff": 1794268800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401909953",
+"match": "Charlotte Hornets - Cleveland Cavaliers",
+"kickoff": 1794268800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401909954",
+"match": "Detroit Pistons - Washington Wizards",
+"kickoff": 1794268800.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401909955",
+"match": "Toronto Raptors - Memphis Grizzlies",
+"kickoff": 1794270600.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401909956",
+"match": "Dallas Mavericks - Indiana Pacers",
+"kickoff": 1794272400.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401909957",
+"match": "Houston Rockets - Denver Nuggets",
+"kickoff": 1794274200.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401909958",
+"match": "Phoenix Suns - San Antonio Spurs",
+"kickoff": 1794276000.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401909959",
+"match": "Golden State Warriors - New Orleans Pelicans",
+"kickoff": 1794279600.0,
+"at": 1794223525.0583482,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
 }
 ]
 }
