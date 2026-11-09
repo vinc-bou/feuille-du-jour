@@ -98,7 +98,7 @@
     const W = d.window(state.day);
     const r = state.result;
     const h = new Date().getHours();
-    $('#greet').textContent = h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir';
+    $('#greet').textContent = (h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir') + ($('#greet').dataset.pseudo ? ' ' + $('#greet').dataset.pseudo : '');
     $('#dateline').textContent = d.dayLabel(W.start) + (r && r.W.key === W.key ? ` · ${r.auto ? 'analyse automatique' : 'analysé'} à ${d.hm(r.ranAt)}` : '');
   }
 

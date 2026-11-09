@@ -12,13 +12,17 @@ App.club = (() => {
   const H = { 'Content-Type': 'application/json', 'X-Analyste': '1' };
   let profil = null;
   const logo = () => profil && profil.club && profil.club.logo ? `<img class="clogo" src="${esc(profil.club.logo)}" alt="">` : '';
-  // écusson du club de cœur en très grand, en fondu sur toute la page
+  // avatar du profil : écusson du club de cœur (ou initiale du pseudo) + pseudo, à côté de la salutation
   function bg() {
-    let el = document.getElementById('clubbg');
-    const url = profil && profil.club && profil.club.logo;
-    if (!url) { if (el) el.remove(); return; }
-    if (!el) { el = document.createElement('div'); el.id = 'clubbg'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
-    el.style.backgroundImage = `url("${url.replace(/"/g, '')}")`;
+    const g = document.getElementById('greet');
+    if (!g) return;
+    let av = document.getElementById('avatar');
+    if (!profil) { if (av) av.remove(); return; }
+    if (!av) { av = document.createElement('a'); av.id = 'avatar'; av.href = '#'; av.dataset.gotab = 'settings'; av.title = 'Mon compte'; g.parentNode.insertBefore(av, g); }
+    const url = profil.club && profil.club.logo;
+    av.innerHTML = url ? `<img src="${esc(url)}" alt="">` : `<span>${esc((profil.pseudo || '?').slice(0, 1).toUpperCase())}</span>`;
+    g.dataset.pseudo = profil.pseudo || '';
+    g.textContent = g.textContent.replace(/^(Bonne nuit|Bonjour|Bonsoir).*/, '$1') + (profil.pseudo ? ' ' + profil.pseudo : '');
   }
   const set = p => { profil = p || null; bg(); };
   const get = () => profil;

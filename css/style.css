@@ -733,7 +733,7 @@ body.sheet-open { overflow: hidden; }
 #myclub a { color: inherit; }
 .clubcards { display: flex; flex-direction: column; gap: 18px; }
 .clubcards .cardh .clogo { width: 20px; height: 20px; object-fit: contain; margin-right: 8px; vertical-align: -4px; }
-/* Écusson du club de cœur : très grand, en fondu, sur toute la page (au-dessus des blocs mais transparent aux clics) */
-#clubbg { position: fixed; inset: 0; z-index: 40; pointer-events: none; background: center / min(95vh, 95vw) no-repeat; opacity: .055; filter: grayscale(.15); animation: clubbg 1.2s ease both; }
-@keyframes clubbg { from { opacity: 0; } to { opacity: .055; } }
-@media (prefers-reduced-motion: reduce) { #clubbg { animation: none; } }
+/* Avatar du profil (écusson du club de cœur) */
+#avatar { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); margin-right: 10px; vertical-align: middle; overflow: hidden; flex: none; }
+#avatar img { width: 24px; height: 24px; object-fit: contain; }
+#avatar span { font-weight: 700; color: var(--accent); }
