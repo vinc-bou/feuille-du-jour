@@ -184,6 +184,14 @@ def ecrire(path):
             r['tv'] = {'fr': ch, 'sources': ts}
         elif tv.get('aucune_diffusion') is True and len(ts) >= 2:
             r['tv'] = {'fr': [], 'none': True, 'sources': ts}
+        # pas de chaîne en France : chaîne du pays du championnat, mêmes règles de vérification
+        te = m.get('tv_etranger') if isinstance(m.get('tv_etranger'), dict) else {}
+        tch = [clean_str(c, 40) for c in (te.get('chaines') or [])[:2] if clean_str(c, 40)]
+        tsr = [clean_str(u, 200) for u in (te.get('sources') or [])[:4] if str(u).startswith('https://')]
+        if tch and clean_str(te.get('pays'), 30) and (len(set(u.split('/')[2] for u in tsr)) >= 2 or te.get('source_officielle') is True and tsr):
+            r.setdefault('tv', {'fr': [], 'sources': []})
+            r['tv']['other'] = [{'country': clean_str(te.get('pays'), 30), 'ch': c} for c in tch]
+            r['tv']['sources'] = list(dict.fromkeys(r['tv'].get('sources', []) + tsr))
         if 'tv' not in r and rec.get(mid, {}).get('tv'):
             r['tv'] = rec[mid]['tv']
         rec[mid] = r
