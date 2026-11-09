@@ -171,7 +171,7 @@ class Handler(SimpleHTTPRequestHandler):
             if u.path == '/api/espn':
                 # Relais vers l'API publique ESPN (utilisé par l'analyse automatique : ESPN refuse les navigateurs invisibles)
                 target = q.get('u', [''])[0]
-                if not target.startswith('/apis/site/v2/sports/') or '..' in target:
+                if not target.startswith(('/apis/site/v2/sports/', '/apis/v2/sports/')) or '..' in target:
                     return self.send_body(b'interdit', 'text/plain', 403)
                 req = urllib.request.Request('https://site.api.espn.com' + target, headers={**UA, 'Accept-Encoding': 'identity'})
                 try:

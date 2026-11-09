@@ -17,6 +17,7 @@ App.compte = (() => {
     const me = App.backup.who();
     if (!me) { box.innerHTML = '<legend>Mon compte</legend><span class="muted">Version locale : pas de compte.</span>'; return; }
     let h = `<legend>Mon compte</legend><p style="margin:0 0 8px">Connecté : <b>${esc(me.id)}</b>${me.admin ? ' (administrateur)' : ''} — vos données sont synchronisées sur tous vos appareils.</p>`;
+    h += `<details${App.club.get() ? '' : ' open'}><summary>Ma fiche${App.club.get() ? ` (${esc(App.club.get().pseudo)})` : ' — à compléter'}</summary>${App.club.form(App.club.get())}</details>`;
     if (!me.admin) h += `<p class="muted" style="margin:0 0 8px">Vos paris « Joué » sont visibles par l’administrateur (statistiques du groupe).</p><details><summary>Changer mon mot de passe</summary><div class="acct-form">
       <input type="password" id="pw-old" placeholder="Mot de passe actuel" autocomplete="current-password">
       <input type="password" id="pw-new" placeholder="Nouveau (8 caractères au moins)" autocomplete="new-password">
@@ -24,7 +25,7 @@ App.compte = (() => {
     if (me.admin) {
       let list = [];
       try { list = await call('/api/comptes', 'GET'); } catch (e) { /* rien */ }
-      h += `<p class="muted" style="margin:10px 0 6px">Comptes (${list.length}) :</p>` + (list.length ? list.map(u => `<div class="acct-row"><b>${esc(u.id)}</b>
+      h += `<p class="muted" style="margin:10px 0 6px">Comptes (${list.length}) :</p>` + (list.length ? list.map(u => `<div class="acct-row"><b>${esc(u.id)}</b>${u.profil ? ` <span>${esc(u.profil.pseudo)} · ${esc(u.profil.age)} ans · ${esc(u.profil.region || '')}${u.profil.club ? ' · ' + esc(u.profil.club.name) : ''}${u.profil.mail ? ' · ' + esc(u.profil.mail) : ''}</span>` : ' <span class="muted">fiche non remplie</span>'}
         <span class="muted">dernière connexion : ${day(u.last)}</span>
         <button class="btn2" data-acct="reset" data-id="${esc(u.id)}">Nouveau mot de passe</button>
         <button class="btn2" data-acct="del" data-id="${esc(u.id)}">Supprimer</button></div>`).join('') : '<p class="muted">Aucun compte pour l’instant.</p>')
@@ -36,6 +37,7 @@ App.compte = (() => {
     }
     h += `<p style="margin:10px 0 0"><a class="btn2" href="/deconnexion">Se déconnecter</a> <span id="acct-msg" class="muted"></span></p>`;
     box.innerHTML = h;
+    App.club.loadTeams();
   }
   /* Statistiques par adhérent : gain calculé pour 1 unité misée par pari, avec la cote Winamax du matin quand on l'a */
   const RES = { won: ['Gagné', 'var(--good, #3ccf7a)'], lost: ['Perdu', 'var(--bad, #ff6b6b)'], void: ['Remboursé', 'inherit'] };

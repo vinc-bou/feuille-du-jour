@@ -149,3 +149,5 @@
   */30 compos si match proche + cotes 3h30/4h30/5h), worker.yml (secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
   WORKER_GH_TOKEN, ACCESS_TEAM, ACCESS_AUD). 09/11 : Worker déployé (https://analyste.igo-famille-relais.workers.dev), okOrigin restreint.
   Comptes : admin = ADMIN_ID (vinc) + APP_PASSWORD ; autres comptes en KV (u:id, PBKDF2), données synchro d:id (js/backup.js sync, js/compte.js Réglages ; admin voit les paris Joué de tous via /api/joues). 09/11 : dépôt privé, Pages coupé, compos cron 2 h, QR/partage nouvelle adresse. Reste : surveiller minutes Actions.
+- 09/11 : Combinés et Matchs en cartes (.hc ccard/mcard). Fiche adhérent (KV p:id ; pseudo, mail, âge ≥18, région, sport,
+  club ESPN) + bloc « Mon club » accueil (js/club.js ; prochain match, 5 résultats, classement, news ESPN via /api/espn).

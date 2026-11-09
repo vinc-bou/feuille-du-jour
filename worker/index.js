@@ -46,7 +46,7 @@ async function getUser(env, id) {
   return u;
 }
 async function putUser(env, id, u) { await env.DB.put('u:' + id, JSON.stringify(u)); users.set(id, { u, t: Date.now() }); }
-async function delUser(env, id) { await env.DB.delete('u:' + id); await env.DB.delete('d:' + id); users.delete(id); }
+async function delUser(env, id) { await env.DB.delete('u:' + id); await env.DB.delete('d:' + id); await env.DB.delete('p:' + id); users.delete(id); }
 
 async function session(req, env) {
   if (!env.APP_PASSWORD) return null;
@@ -100,7 +100,27 @@ async function login(req, env) {
 async function api(req, env, me, path) {
   if (req.method !== 'GET' && req.headers.get('X-Analyste') !== '1') return json({ err: 'refusé' }, 403);
   if (!env.DB) return json({ err: 'stockage absent' }, 503);
-  if (path === 'api/moi') return json({ id: me.id, admin: me.admin });
+  if (path === 'api/espn' && req.method === 'GET') { // relais des données publiques ESPN (certaines refusent le navigateur)
+    const u = new URL(req.url).searchParams.get('u') || '';
+    if (!/^\/apis\/[\w./?=&%-]+$/.test(u) || u.includes('..')) return json({ err: 'adresse' }, 400);
+    const r = await fetch('https://site.api.espn.com' + u, { headers: { 'User-Agent': 'L-Analyste/1.0' }, cf: { cacheTtl: 900, cacheEverything: true } });
+    return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=600', ...SEC } });
+  }
+  if (path === 'api/moi') return json({ id: me.id, admin: me.admin, profil: await env.DB.get('p:' + me.id, 'json') });
+  if (path === 'api/profil' && req.method === 'PUT') { // fiche de l'adhérent (pseudo, mail, âge, région, sport, club)
+    const b = await req.json().catch(() => ({}));
+    const str = (x, n) => String(x || '').replace(/[<>]/g, '').trim().slice(0, n);
+    const age = Math.round(+b.age);
+    if (!str(b.pseudo, 30)) return json({ err: 'Pseudo obligatoire.' }, 400);
+    if (b.mail && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(String(b.mail))) return json({ err: 'Adresse e-mail invalide.' }, 400);
+    if (!(age >= 18 && age <= 110)) return json({ err: 'L’app est réservée aux personnes majeures (18 ans et plus).' }, 400);
+    const c = b.club && typeof b.club === 'object' ? b.club : null;
+    const p = { pseudo: str(b.pseudo, 30), mail: str(b.mail, 120), age, region: str(b.region, 40), sport: str(b.sport, 20),
+      club: c && c.id ? { sp: str(c.sp, 20), lg: str(c.lg, 20), id: str(c.id, 12), name: str(c.name, 60), logo: /^https:\/\//.test(c.logo || '') ? str(c.logo, 200) : '' } : null,
+      at: Date.now() };
+    await env.DB.put('p:' + me.id, JSON.stringify(p));
+    return json(p);
+  }
   if (path === 'api/donnees') {
     if (req.method === 'GET') return json((await env.DB.get('d:' + me.id, 'json')) || { at: 0, data: null });
     if (req.method === 'PUT') {
@@ -145,7 +165,7 @@ async function api(req, env, me, path) {
       const out = [];
       for (const k of (await env.DB.list({ prefix: 'u:' })).keys) {
         const u = await env.DB.get(k.name, 'json');
-        if (u) out.push({ id: k.name.slice(2), created: u.created, last: u.last || null });
+        if (u) out.push({ id: k.name.slice(2), created: u.created, last: u.last || null, profil: await env.DB.get('p:' + k.name.slice(2), 'json') });
       }
       return json(out);
     }

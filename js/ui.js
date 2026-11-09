@@ -420,19 +420,14 @@
       <select data-cf="sort" class="sortsel">${Object.entries(csorts).map(([k, v]) => `<option value="${k}" ${k === cf.sort ? 'selected' : ''}>Trier : ${v[0]}</option>`).join('')}</select>
     </div>`;
     const playBox = c => `<label class="chk play"><input type="checkbox" data-playc="${esc(c.id)}" ${state.played.has(c.id) ? 'checked' : ''}> Je le joue</label>`;
-    const block = (title, list) => `<h3>${title}</h3>` + (list.length ? list.map(c => `
-      <div class="combo ${state.played.has(c.id) ? 'is-played' : ''}">
-        <div class="legs">${playBox(c)}${c.legs.map(l => `<div><span class="bet">${esc(l.label)}</span> <span class="m">${esc(l.matchName)} · ${d.hm(l.ts)} · ${t.pct(l.p)}</span></div>`).join('')}</div>
-        <div class="cf"><span class="rel"><span class="v num" style="font-family:var(--cond);font-weight:700;font-size:18px">${t.pct(c.p)}</span></span><div class="bar"><div style="width:${Math.round(c.p * 100)}%"></div></div></div>
-        <div class="odd num">${t.odd(c.p)}<div style="font-size:11px;color:var(--muted);font-family:var(--body);font-weight:400">cote mini</div>${c.result ? `<div class="res-${c.result}" style="font-family:var(--body);font-size:13px">${RES[c.result]}</div>` : ''}</div>
-      </div>`).join('') : '<div class="empty">Aucun combiné ne correspond (filtre de cote, ou pas assez de matchs différents).</div>');
+    // Carte d'un combiné (même style que l'historique) : paris à gauche, fiabilité et cote mini à droite
+    const card = (c, top, odd) => `<div class="hc ccard st-${c.result || 'pending'}${state.played.has(c.id) ? ' is-played' : ''}"><i class="hs"></i>
+      <div class="hb">${top ? `<div class="hm tgt">${top}</div>` : ''}${c.legs.map(l => `<div class="cleg"><div class="hbet">${esc(l.label)}</div><div class="hm">${esc(l.matchName)} · ${esc(SP[l.sport] || '')} · ${d.hm(l.ts)} · ${t.pct(l.p)}</div></div>`).join('')}
+        <div class="hchips">${playBox(c)}</div></div>
+      <div class="hr"><div class="hp num">${t.pct(c.p)}</div><div class="hm">cote mini <b class="num">${odd}</b></div>${c.result ? `<div class="hres">${RES[c.result]}</div>` : ''}</div></div>`;
+    const block = (title, list) => `<h3>${title}</h3>` + (list.length ? `<div class="hlist">${list.map(c => card(c, '', t.odd(c.p))).join('')}</div>` : '<div class="empty">Aucun combiné ne correspond (filtre de cote, ou pas assez de matchs différents).</div>');
     const H = state.result.combos.hard || [];
-    const hard = `<h3>Grosses cotes du jour</h3>` + (H.length ? `<div class="hard">${[5, 10, 15].map(T => H.filter(c => c.target === T).map(c => `
-      <div class="combo ${state.played.has(c.id) ? 'is-played' : ''}">
-        <div class="legs">${playBox(c)}<div class="tgt">Cote visée ${T} · ${c.style === 'courte' ? 'version courte' : 'version sûre'} · ${c.legs.length} pari${c.legs.length > 1 ? 's' : ''}</div>${c.legs.map(l => `<div><span class="bet">${esc(l.label)}</span> <span class="m">${esc(l.matchName)} · ${esc(SP[l.sport] || '')} · ${d.hm(l.ts)} · ${t.pct(l.p)} · cote mini ${t.odd(l.p)}</span></div>`).join('')}</div>
-        <div class="cf"><span class="rel"><span class="v num" style="font-family:var(--cond);font-weight:700;font-size:18px">${t.pct(c.p)}</span></span><div class="bar"><div style="width:${Math.max(2, Math.round(c.p * 100))}%"></div></div></div>
-        <div class="odd num">${t.num(1 / c.p, 2)}<div style="font-size:11px;color:var(--muted);font-family:var(--body);font-weight:400">cote mini</div>${c.result ? `<div class="res-${c.result}" style="font-family:var(--body);font-size:13px">${RES[c.result]}</div>` : ''}</div>
-      </div>`).join('')).join('')}</div>
+    const hard = `<h3>Grosses cotes du jour</h3>` + (H.length ? `<div class="hlist">${[5, 10, 15].map(T => H.filter(c => c.target === T).map(c => card(c, `Cote visée ${T} · ${c.style === 'courte' ? 'version courte' : 'version sûre'} · ${c.legs.length} pari${c.legs.length > 1 ? 's' : ''}`, t.num(1 / c.p, 2))).join('')).join('')}</div>
       <p class="warn">Version sûre : beaucoup de paris parmi les plus fiables du jour. Version courte : moins de matchs (cotes de 1,40 à 2,30), donc moins de marge prise par Winamax. Un seul pari par match, deux matchs au plus d’un même championnat. Une grosse cote reste un pari risqué : à jouer petit.</p>`
       : '<div class="empty">Pas assez de paris fiables aujourd’hui pour construire une grosse cote.</div>');
     return `<div class="combos">${bar}${hard}${block('Combinés à 2 paris', doubles)}${block('Combinés à 3 paris', triples)}
@@ -446,16 +441,19 @@
     r.analyses.forEach(a => { const k = SP[a.sport] + ' · ' + a.comp; (groups[k] = groups[k] || []).push(a); });
     let html = '';
     Object.entries(groups).sort().forEach(([g, list]) => {
-      html += `<div class="mgroup"><h3>${esc(g)}</h3>`;
+      html += `<div class="mgroup"><h3>${esc(g)}</h3><div class="hlist">`;
       list.forEach(a => {
         const id = 'm' + a.match.id;
         let probs;
         if (a.sport === 'soccer' && a.p1 !== undefined && a.pX !== undefined) probs = `1 <b>${t.pct(a.p1)}</b> · N <b>${t.pct(a.pX)}</b> · 2 <b>${t.pct(a.p2)}</b>`;
         else probs = `Favori : <b>${esc(a.fav.name)}</b> ${t.pct(a.fav.pWin)}`;
-        html += `<div class="mrow" data-m="${id}"><div class="num" style="color:var(--muted)">${d.hm(a.match.ts)}</div><div>${teamsHtml(a)}</div><div class="probs">${probs}</div><div class="notes">${a.tags.map(x => `<span class="${x === 'Match piège' ? 'trap' : ''}">${esc(x)}</span>`).join('')}</div></div>`;
-        if (state.open === id) html += `<div class="mdetail detail">${detailHtml(a, null)}</div>`;
+        html += `<div class="hc mcard${state.open === id ? ' open' : ''}" data-m="${id}"><i class="hs"></i>
+          <div class="hb"><div class="ht">${teamsHtml(a)}</div><div class="hm">${d.hm(a.match.ts)}${tvShort(a) ? ` · ${esc(tvShort(a))}` : ''}</div>
+            ${a.tags.length ? `<div class="hchips">${a.tags.map(x => `<span class="hch${x === 'Match piège' ? ' trap' : ''}">${esc(x)}</span>`).join('')}</div>` : ''}</div>
+          <div class="hr probs">${probs}</div></div>`;
+        if (state.open === id) html += `<div class="mdetail detail hcard-detail">${detailHtml(a, null)}</div>`;
       });
-      html += '</div>';
+      html += '</div></div>';
     });
     return html || '<div class="empty">Aucun match à venir dans les compétitions choisies.</div>';
   }
@@ -1088,7 +1086,8 @@ ${App.compte.html()}
     const scHtml = sc.length ? `<section class="card x3 fade" style="animation-delay:.16s"><div class="cardh">Buteurs du jour<a class="r" data-gotab="scorers">Tout voir ›</a></div>${sc.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc((b.settle && b.settle.pn) || b.label)}</b><small>${esc(b.matchName)} · ${d.hm(b.ts)}</small></span><em>${t.pct(b.p)}<small>cote ${t.odd(b.p)}</small></em></div>`).join('')}</section>` : '';
     const news = r.analyses.filter(a => a.compo && a.match.ts > now - 2 * 3600000 && a.compo.why.length).sort((a, b) => a.match.ts - b.match.ts).slice(0, 6);
     const newsHtml = news.length ? `<section class="card x3 fade" style="animation-delay:.22s"><div class="cardh">Actualité des matchs</div>${news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')}</section>` : '';
-    return `<div class="home"><div class="hcol">${homeAlerts(r)}${heroHtml}${kpis}${listHtml}</div><aside class="side">${liveHtml}${comboHtml}${walletCard}${soonHtml}</aside><aside class="side side3">${mineHtml}${scHtml}${newsHtml}</aside></div>`;
+    const wide = matchMedia('(min-width: 1700px)').matches; // 3e colonne visible : « Mon club » y va
+    return `<div class="home"><div class="hcol">${homeAlerts(r)}${heroHtml}${kpis}${listHtml}</div><aside class="side">${wide ? '' : App.club.html()}${liveHtml}${comboHtml}${walletCard}${soonHtml}</aside><aside class="side side3">${wide ? App.club.html() : ''}${mineHtml}${scHtml}${newsHtml}</aside></div>`;
   }
   // animations de l'accueil : anneau qui se remplit, chiffres qui défilent
   function animateHome() {
@@ -1185,6 +1184,7 @@ ${App.compte.html()}
   window.addEventListener('popstate', () => { if (state.sheet) closeSheet(true); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sheet) closeSheet(); });
   async function render() { await renderView(); if (state.sheet) renderSheet(); }
+  App.ui = { render: () => render() };
   function showLive(i) {
     const sl = view.querySelectorAll('.lcard .lslide'); if (sl.length < 2) return;
     state.liveIdx = ((i % sl.length) + sl.length) % sl.length;
@@ -1211,7 +1211,7 @@ ${App.compte.html()}
     const put = html => { if (tok === renderTok) view.innerHTML = html; };
     if (searching) { put(await renderSearch().catch(e => { console.error(e); return `<div class="empty">Erreur de recherche : ${esc(e.message)}</div>`; })); return; }
     if (state.tab === 'history') { put(await renderHistory()); return; }
-    if (state.tab === 'home') { const h = await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); } return; }
+    if (state.tab === 'home') { const h = await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); App.club.fill().catch(() => {}); } return; }
     if (state.tab === 'wallet') { put(await renderWallet()); return; }
     if (state.tab === 'settings') { view.innerHTML = await renderSettings(); App.compte.fill(); return; }
     if (!state.result) {
@@ -1415,7 +1415,7 @@ ${App.compte.html()}
     catch (err) { $('#bkmsg').textContent = 'Fichier non reconnu'; }
   });
   // données du compte : récupérées au démarrage puis envoyées à chaque modification
-  App.backup.sync().then(n => { if (n || state.tab === 'settings') render(); }).catch(() => {});
+  App.backup.sync().then(n => { if (n || state.tab === 'settings' || state.tab === 'home') render(); }).catch(() => {});
   setInterval(async () => { if (await App.cotes.load()) { await stampWx().catch(() => {}); if (state.result && !state.q.trim()) render(); } }, 1800000); // cotes Winamax (relevé 5 h 30, nouvel essai 6 h)
   setInterval(() => refreshCompos(false), 120000);
   setInterval(pollLive, 60000);

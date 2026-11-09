@@ -61,6 +61,8 @@ App.backup = (() => {
       const r = await fetch('/api/moi', { cache: 'no-store' });
       if (!r.ok) return 0;
       me = await r.json();
+      App.club.set(me.profil);
+      setTimeout(() => App.club.onboard(), 1500);
     } catch (e) { return 0; }
     let n = 0;
     try {
