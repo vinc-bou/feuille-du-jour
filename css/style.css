@@ -707,3 +707,4 @@ body.sheet-open { overflow: hidden; }
 .acct-form { display: grid; gap: 8px; margin: 8px 0; max-width: 340px; }
 .acct-form input { padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font: inherit; }
 .acct-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.acct-tab { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; } .acct-tab th, .acct-tab td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }

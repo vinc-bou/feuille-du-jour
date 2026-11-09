@@ -125,6 +125,21 @@ async function api(req, env, me, path) {
     await putUser(env, me.id, u);
     return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json', ...SEC, 'Set-Cookie': await cookieFor(env, me.id, u.v) } });
   }
+  if (path === 'api/joues' && me.admin && req.method === 'GET') { // paris « Joué » de chaque compte (statistiques)
+    const ids = [ADMIN(env), ...(await env.DB.list({ prefix: 'u:' })).keys.map(k => k.name.slice(2))];
+    const out = [];
+    for (const id of ids) {
+      const d = await env.DB.get('d:' + id, 'json');
+      const h = (d && d.data && d.data.history) || [];
+      const bets = h.filter(([, v]) => v && v.played).map(([, v]) => ({
+        day: v.day, type: v.type, result: v.result ?? null, at: v.playedAt || v.at,
+        label: v.type === 'C' ? (v.legs || []).map(l => `${l.matchName} : ${l.label}`).join(' + ') : `${v.bet && v.bet.matchName} : ${v.bet && v.bet.label}`,
+        comp: v.type === 'B' ? v.bet && v.bet.comp : '', odd: v.type === 'B' ? (v.wx || null) : null,
+        p: v.type === 'B' ? v.bet && v.bet.p : v.p }));
+      out.push({ id, sync: d ? d.at : null, bets });
+    }
+    return json(out);
+  }
   if (path === 'api/comptes' && me.admin) {
     if (req.method === 'GET') {
       const out = [];
