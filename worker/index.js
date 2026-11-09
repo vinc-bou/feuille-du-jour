@@ -35,6 +35,45 @@ async function accessOk(req, env) {
   return crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sig), new TextEncoder().encode(`${h}.${p}`));
 }
 
+/* ---------- Connexion par mot de passe (secret APP_PASSWORD) ----------
+   Après le bon mot de passe, un cookie signé (HMAC) est valable 180 jours. Changer le mot de passe déconnecte tout le monde. */
+const enc = new TextEncoder();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function hmac(env, msg) {
+  const k = await crypto.subtle.importKey('raw', enc.encode('analyste:' + env.APP_PASSWORD), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', k, enc.encode(msg)));
+}
+function same(a, b) { // comparaison à temps constant
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+async function cookieOk(req, env) {
+  if (!env.APP_PASSWORD) return false;
+  const m = (req.headers.get('Cookie') || '').match(/(?:^|;\s*)analyste=(\d+)\.([0-9a-f]{64})/);
+  if (!m || +m[1] < Date.now()) return false;
+  return same(m[2], await hmac(env, m[1]));
+}
+const LOGIN = err => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'Analyste</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1115;color:#e8e8e8;font:16px system-ui,sans-serif}
+form{background:#181b22;padding:28px;border-radius:14px;width:min(320px,86vw);display:grid;gap:14px}h1{margin:0;font-size:20px}
+input,button{font:inherit;padding:12px;border-radius:9px;border:1px solid #333;background:#0f1115;color:inherit}button{background:#2f6fed;border:0;font-weight:600}
+p{margin:0;color:#ff7a7a;font-size:14px}</style></head><body><form method="post" action="/connexion"><h1>L'Analyste</h1>
+<input type="password" name="mdp" placeholder="Mot de passe" autocomplete="current-password" autofocus required>
+${err ? '<p>Mot de passe incorrect.</p>' : ''}<button>Entrer</button></form></body></html>`;
+async function login(req, env) {
+  const f = await req.formData().catch(() => null);
+  const p = f && String(f.get('mdp') || '');
+  if (!env.APP_PASSWORD || !p || !same(await hmac(env, 'pw:' + p), await hmac(env, 'pw:' + env.APP_PASSWORD))) {
+    await new Promise(r => setTimeout(r, 1500)); // freine les essais en série
+    return new Response(LOGIN(true), { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...SEC } });
+  }
+  const exp = String(Date.now() + 180 * 86400e3);
+  return new Response(null, { status: 303, headers: { Location: '/', ...SEC,
+    'Set-Cookie': `analyste=${exp}.${await hmac(env, exp)}; Path=/; Max-Age=${180 * 86400}; HttpOnly; Secure; SameSite=Lax` } });
+}
+
 /* ---------- Lecture d'un fichier du dépôt privé ---------- */
 async function repoFile(path, env, ctx) {
   const cache = caches.default;
@@ -81,10 +120,11 @@ const SEC = { 'Strict-Transport-Security': 'max-age=31536000', 'X-Content-Type-O
 
 export default {
   async fetch(req, env, ctx) {
-    if (!(await accessOk(req, env).catch(() => false))) {
-      return new Response('Accès réservé. Connectez-vous avec une adresse autorisée.', { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', ...SEC } });
-    }
     const url = new URL(req.url);
+    if (url.pathname === '/connexion' && req.method === 'POST') return login(req, env);
+    if (!(await cookieOk(req, env).catch(() => false)) && !(await accessOk(req, env).catch(() => false))) {
+      return new Response(LOGIN(false), { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
+    }
     let path = decodeURIComponent(url.pathname).replace(/^\/+/, '');
     if (path === '') path = 'index.html';
     if (!ALLOWED.some(re => re.test(path))) return new Response('Introuvable', { status: 404, headers: SEC });
