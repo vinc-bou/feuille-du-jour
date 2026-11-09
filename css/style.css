@@ -796,3 +796,25 @@ select, input, .btn2 { background-color: #1a2433; border-color: var(--line); col
 /* Combinés et Matchs : cartes réparties en colonnes, sans s'étirer sur tout l'écran */
 .combos .hlist, .mgroup .hlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 12px; }
 @media (max-width: 520px) { .combos .hlist, .mgroup .hlist { grid-template-columns: 1fr; } }
+/* Fond noir (demandé), blocs ardoise conservés */
+html, body { background: #0b0c0e; }
+body { background: radial-gradient(1100px 620px at 78% -8%, rgba(52, 211, 153, .05), transparent 62%), #0b0c0e fixed; }
+.rail { background: #0d0f12; }
+.top { background: rgba(11, 12, 14, .88); }
+/* Colonne compétition : texte coupé proprement, sans déborder sur le match */
+.grid td.comp { max-width: 210px; }
+.grid .comp .cname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Chaîne TV en France */
+.tvchip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: #cfe3ff; background: rgba(96, 140, 255, .14); border: 1px solid rgba(96, 140, 255, .28); border-radius: 999px; padding: 2px 9px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tvchip .ic { width: 13px; height: 13px; flex: none; }
+.tvchip small { font-weight: 500; opacity: .75; }
+.tvchip.prob { color: var(--muted); background: rgba(255, 255, 255, .05); border-color: var(--line); }
+.tvchip.big { margin-top: 10px; font-size: 12.5px; padding: 4px 11px; }
+.grid td.comp .tvchip { margin-top: 3px; }
+.card .r3 { gap: 10px; }
+.card .r3 .tvchip { margin-left: auto; }
+/* Bouton rafraîchir */
+.refresh { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 10px; border-radius: 50%; border: 1px solid var(--line); background: #1a2433; color: var(--muted); cursor: pointer; vertical-align: middle; }
+.refresh:hover { color: var(--accent); border-color: var(--accent); }
+.refresh.spin svg { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

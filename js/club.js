@@ -324,5 +324,13 @@ App.club = (() => {
     else if (k === 'full') App.ui.openMatch(C.next.id);
     else if (k === 'match') sheetMatch(el.dataset.ev);
   });
+  // bouton « Rafraîchir » à côté du pseudo : envoie d'abord les données du compte, puis recharge l'app
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('#refresh');
+    if (!b) return;
+    b.classList.add('spin');
+    try { await App.backup.push(); } catch (err) { /* hors ligne */ }
+    location.reload();
+  });
   return { set, get, form, loadTeams, onboard, html, fill };
 })();

@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(ROOT, os.environ.get('FEUILLE_RESULTATS', 'en-ligne'))
 OUT = os.path.join(RES, 'actu.json')
-MAX_MATCHES = 25
+MAX_MATCHES = 40
 
 
 def norm(s):
@@ -50,6 +50,13 @@ def load(p, default):
         return default
 
 
+def nom_match(x):
+    if x.get('h'):
+        return f"{x['h'].get('name') or x['h'].get('short')} - {x['a'].get('name') or x['a'].get('short')}"
+    p = x.get('players') or []
+    return ' - '.join(str(q.get('name') or q.get('short') or '?') for q in p[:2])
+
+
 def targets(d):
     now = time.time() * 1000
     tvj = load(os.path.join(RES, 'tv.json'), {})
@@ -59,9 +66,15 @@ def targets(d):
     for i in sorted(ids, key=lambda i: d['analyses'][i]['match']['ts']):
         a = d['analyses'][i]
         x = a['match']
-        if a['sport'] != 'soccer' or not x.get('h') or x['ts'] < now + 20 * 60000:
+        if x['ts'] < now + 20 * 60000:
             continue
-        out.append({'match_id': str(x['id']), 'match': f"{x['h']['name']} - {x['a']['name']}", 'competition': a.get('comp'),
+        if a['sport'] != 'soccer' or not x.get('h'):
+            # tennis, basket… : seulement la chaîne TV en France (pas d'absents ni de buteurs)
+            out.append({'match_id': str(x['id']), 'match': nom_match(x), 'sport': a['sport'], 'competition': a.get('comp'),
+                        'coup_envoi_paris': datetime.fromtimestamp(x['ts'] / 1000, ZoneInfo('Europe/Paris')).strftime('%d/%m %H:%M'),
+                        'tv_actuelle_france': tvnow.get(str(x['id']), []), 'seulement_tv': True})
+            continue
+        out.append({'match_id': str(x['id']), 'match': f"{x['h']['name']} - {x['a']['name']}", 'sport': 'soccer', 'competition': a.get('comp'),
                     'coup_envoi_paris': datetime.fromtimestamp(x['ts'] / 1000, ZoneInfo('Europe/Paris')).strftime('%d/%m %H:%M'),
                     'tv_actuelle_france': tvnow.get(str(x['id']), []),
                     'buteurs_cles': [{'equipe': s['team'], 'nom': s['name'], 'part_des_buts': round(s.get('share') or 0, 2)}
@@ -121,7 +134,7 @@ def ecrire(path):
     raw = load(path, None)
     if not d or not isinstance(raw, list):
         sys.exit('Fichier brut ou analyse absent / invalide.')
-    an = {str(a['match']['id']): a for a in d['analyses'] if a['sport'] == 'soccer' and a['match'].get('h')}
+    an = {str(a['match']['id']): a for a in d['analyses']}
     old = load(OUT, {})
     rec = {r['match_id']: r for r in old.get('rec', [])} if old.get('day') == d['W']['key'] else {}
     now = time.time()
@@ -135,9 +148,10 @@ def ecrire(path):
             print('match inconnu, ignoré :', mid)
             continue
         x = a['match']
-        r = {'match_id': mid, 'match': f"{x['h']['short']} - {x['a']['short']}", 'kickoff': x['ts'] / 1000, 'at': now,
+        foot = a['sport'] == 'soccer' and bool(x.get('h'))
+        r = {'match_id': mid, 'match': f"{x['h']['short']} - {x['a']['short']}" if foot else nom_match(x), 'kickoff': x['ts'] / 1000, 'at': now,
              'src': 'actu', 'sides': {}, 'players': {}, 'notes': [], 'sources': []}
-        for s in ('h', 'a'):
+        for s in (('h', 'a') if foot else ()):
             S = m.get(s) if isinstance(m.get(s), dict) else {}
             team = x[s]['short']
             scorers = [sc for sc in (a.get('scorers') or []) if sc.get('team') == team]

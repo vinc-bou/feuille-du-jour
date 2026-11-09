@@ -64,6 +64,12 @@
     return { ...(base || {}), fr: ia.tv.fr, frp: null, verified: true, none: !!ia.tv.none, tvsrc: ia.tv.sources || [] };
   };
   const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
+  const tvChip = (a, big) => {
+    const v = tvOf(a); if (!v) return '';
+    const txt = v.fr && v.fr.length ? v.fr.join(', ') : v.none ? 'Pas de diffusion en France' : v.frp ? v.frp : '';
+    if (!txt) return '';
+    return `<span class="tvchip${big ? ' big' : ''}${v.frp && !(v.fr && v.fr.length) ? ' prob' : ''}" title="${v.verified ? 'Chaîne en France vérifiée sur plusieurs sources' : v.frp && !(v.fr && v.fr.length) ? 'Diffuseur habituel de cette compétition (probable)' : 'Chaîne en France'}"><svg class="ic"><use href="#i-tv"/></svg>${esc(txt)}${v.frp && !(v.fr && v.fr.length) ? ' <small>probable</small>' : ''}${v.verified ? ' <small>✓</small>' : ''}</span>`;
+  };
   const tvLine = a => {
     const v = tvOf(a); if (!v) return '';
     const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${esc(v.fr.join(', '))}${v.verified ? ` <span class="tvok" title="Vérifié sur ${v.tvsrc.length} sources">✓ vérifié</span>` : ''}`] : [v.verified && v.none ? '<b>France</b> pas de diffusion (vérifié)' : v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${esc(o.ch)}`)];
@@ -391,7 +397,7 @@
         <td class="pl"><input type="checkbox" data-play="${esc(b.id)}" ${state.played.has(b.id) ? 'checked' : ''} title="Je joue ce pari"></td>
         <td class="rk">${b.vr}</td>
         <td class="time num">${timeHtml(b)}</td>
-        <td class="comp"><span class="sp">${SP[b.sport]}</span>${esc(b.comp)}${tvShort(b.a) ? `<div class="tvs"><svg class="ic"><use href="#i-tv"/></svg>${esc(tvShort(b.a))}</div>` : ''}</td>
+        <td class="comp"><div class="cname" title="${esc(b.comp)}"><span class="sp">${SP[b.sport]}</span>${esc(b.comp)}</div>${tvChip(b.a)}</td>
         <td class="mt">${teamsHtml(b.a)}</td>
         <td class="bet">${esc(b.label)}</td>
         <td class="rel"><span class="v num">${t.pct(b.p)}</span>${adjTag(b)}<div class="bar"><div style="width:${Math.round(b.p * 100)}%"></div></div></td>
@@ -981,7 +987,7 @@ ${App.compte.html()}
     return `<article class="card bc fade" style="animation-delay:${(0.15 + i * 0.04).toFixed(2)}s" data-openbet="${esc(b.id)}">
       ${betAlert(b) ? '<div class="alchip">Alerte compo : à vérifier</div>' : ''}<div class="r1"><span class="rank">${b.rank}</span><span class="spb">${esc(SP[b.sport] || b.sport)}</span><span class="c">${esc(b.comp)}</span><span class="tm num">${timeHtml(b)}</span></div>
       <div class="mt2">${crestOf(x, 0)}<span class="nm">${esc(nameOf(x, 0))}</span><span class="x">–</span>${crestOf(x, 1)}<span class="nm">${esc(nameOf(x, 1))}</span></div>
-      <div class="r3"><div class="pk">${esc(b.label)}</div>${miniRing(b.p)}</div>${tvShort(b.a) ? `<div class="tvs"><svg class="ic"><use href="#i-tv"/></svg>${esc(tvShort(b.a))}</div>` : ''}
+      <div class="r3"><div class="pk">${esc(b.label)}</div>${tvChip(b.a)}${miniRing(b.p)}</div>
       <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${wxChip(b)}<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button></div>
     </article>`;
   }
@@ -1027,11 +1033,11 @@ ${App.compte.html()}
       heroHtml = `<section class="card hero fade">${heroBg(x)}<div>
         <div class="tag">Pari phare ${up.length < r.top.length ? 'à venir' : 'du jour'}</div>
         <div class="hteams" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
-        <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(hero.comp)}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span>${tvShort(hero.a) ? `<span><svg class="ic" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-tv"/></svg> <b>${esc(tvShort(hero.a))}</b></span>` : ''}</div>
+        <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(hero.comp)}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span></div>
         <div class="hbet"><small>Le pari</small>${esc(hero.label)}</div>${hero.adj ? `<div class="alchip" style="background:rgba(47,191,113,.12);color:var(--accent);border-color:rgba(47,191,113,.4)">Compo officielle prise en compte : ${t.pct(hero.adj.p0)} → ${t.pct(hero.p)}</div>` : ''}${matchAlert(hero) ? `<div class="alchip">Alerte compo sur ce match${betAlert(hero) ? ' : ce pari est concerné' : ''}</div>` : ''}
         <p class="why">${esc(shortWhy(App.why(hero)))}</p>
         <div class="hacts"><button class="btn go ${on ? 'on' : ''}" data-play="${esc(hero.id)}">${on ? '✓ Joué' : 'Je le joue'}</button><button class="btn ghost" data-openbet="${esc(hero.id)}">Voir l’analyse</button><span class="count">Début dans <b data-cd="${hero.ts}">${untilTxt(hero.ts)}</b></span></div>
-      </div><div class="ringbox">${bigRing(hero.p)}<div class="odds"><div class="oddb"><div class="l">Cote mini</div><div class="v num">${t.odd(hero.p)}</div></div>${(w => w ? `<div class="oddb"><div class="l">Winamax</div><div class="v num" style="color:var(${w.odd >= Math.round(100 / hero.p) / 100 ? '--win' : '--warn, #e0a030'})">${t.num(w.odd, 2)}</div></div>` : '')(App.cotes.info(hero))}<div class="oddb"><div class="l">Classement</div><div class="v num">${hero.rank}<span style="font-size:13px;color:var(--muted)"> / ${r.top.length}</span></div></div></div></div></section>`;
+      </div><div class="ringbox">${bigRing(hero.p)}<div class="odds"><div class="oddb"><div class="l">Cote mini</div><div class="v num">${t.odd(hero.p)}</div></div>${(w => w ? `<div class="oddb"><div class="l">Winamax</div><div class="v num" style="color:var(${w.odd >= Math.round(100 / hero.p) / 100 ? '--win' : '--warn, #e0a030'})">${t.num(w.odd, 2)}</div></div>` : '')(App.cotes.info(hero))}<div class="oddb"><div class="l">Classement</div><div class="v num">${hero.rank}<span style="font-size:13px;color:var(--muted)"> / ${r.top.length}</span></div></div></div>${tvChip(hero.a, true)}</div></section>`;
     } else {
       heroHtml = `<section class="card hero fade"><div><div class="tag">Sélection du jour</div><div class="hbet"><small>Tous les matchs ont commencé</small>Suivez-les en direct</div>
         <p class="why">Les ${r.top.length} paris de la sélection sont en cours ou terminés. Les résultats arrivent au fil de la journée, et le bilan complet sera prêt demain matin.</p>
