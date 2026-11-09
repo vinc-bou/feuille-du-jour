@@ -973,7 +973,34 @@ ${App.compte.html()}
   const logoUrl = (x, side) => !x ? '' : x.players ? ((x.players[side] || {}).flag || '') : ((side ? x.a : x.h) || {}).logo || '';
   function heroBg(x) {
     const l = logoUrl(x, 0), r = logoUrl(x, 1);
-    return l || r ? `<div class="hbg" aria-hidden="true">${l ? `<img class="l" src="${esc(l)}" alt="">` : ''}${r ? `<img class="r" src="${esc(r)}" alt="">` : ''}</div>` : '';
+    const n = side => x && !x.players ? ((side ? x.a : x.h) || {}).name || '' : '';
+    return l || r ? `<div class="hbg" aria-hidden="true">${l ? `<img class="l" src="${esc(l)}" data-n="${esc(n(0))}" alt="">` : ''}${r ? `<img class="r" src="${esc(r)}" data-n="${esc(n(1))}" alt="">` : ''}</div>` : '';
+  }
+  /* Écusson haute définition (512 px, TheSportsDB) pour le grand fond du pari phare : les logos de la source des matchs sont trop petits
+     et se pixélisent quand on les agrandit. Le nom doit correspondre exactement (sinon on garde le petit logo, légèrement adouci). */
+  const nk = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(fc|cf|cd|ud|sc|sd|ac|as|cp|club|de|the)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  async function badgeFor(name) {
+    const key = 'badge3:' + name;
+    try { const c = localStorage.getItem(key); if (c !== null) return c; } catch (e) { /* pas de stockage */ }
+    const base = name.replace(/ \(F\)$| W$/, '');
+    const tries = [base, ...(/ II$/.test(base) ? [base.replace(/ II$/, ' B')] : / B$/.test(base) ? [base.replace(/ B$/, ' II')] : [])];
+    let url = '', ok = true;
+    for (const q of tries) {
+      try {
+        const j = await (await fetch('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=' + encodeURIComponent(q))).json();
+        const t = (j.teams || []).find(t => t.strBadge && nk(t.strTeam) === nk(q));
+        if (t) { url = t.strBadge; break; }
+      } catch (e) { ok = false; }
+    }
+    if (ok) try { localStorage.setItem(key, url); } catch (e) { /* tant pis */ }
+    return url;
+  }
+  function upgradeBadges() {
+    document.querySelectorAll('.hbg img[data-n]:not([data-done])').forEach(im => {
+      im.dataset.done = '1';
+      const n = im.dataset.n; if (!n) return;
+      badgeFor(n).then(u => { if (u && im.isConnected) { const t = new Image(); t.onload = () => { im.src = u; im.classList.add('hq'); }; t.src = u; } }).catch(() => {});
+    });
   }
   function crestOf(x, side) {
     if (!x) return '<div class="crest txt">?</div>';
@@ -1199,7 +1226,7 @@ ${App.compte.html()}
   }
   window.addEventListener('popstate', () => { if (state.sheet) closeSheet(true); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sheet) closeSheet(); });
-  async function render() { await renderView(); if (state.sheet) renderSheet(); }
+  async function render() { await renderView(); if (state.sheet) renderSheet(); upgradeBadges(); }
   App.ui = { render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }),
     find: id => state.result && !state.result.replay ? state.result.analyses.find(x => String(x.match.id) === String(id)) : null,
     openMatch: id => openSheet({ match: 'm' + id }),

@@ -148,3 +148,4 @@
 - 09/11 : js/analyse.js = analyse approfondie d'un pari (4 parties : pari en clair, rapport de force, forme/contexte, risques+verdict)
   affichée dans la fenêtre d'analyse (secondHtml/ui.js:360). TV : en-ligne/tv-droits.json (droits par compétition, 45 j, via actu.py).
 - 09/11 : CGU (cgu.html, route publique /cgu du Worker), case obligatoire à la connexion, lien dans Réglages. À faire relire par un juriste.
+- 09/11 : écusson de fond HD via TheSportsDB (clé test 123, js/ui.js badgeFor, cache local) ; ▶ streaming (ui.js STREAM) ; prompt IA TV renforcé (match précis, streaming, 6 recherches).
