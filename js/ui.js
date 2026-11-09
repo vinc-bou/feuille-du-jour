@@ -74,7 +74,7 @@
   const tvChip = (a, big) => {
     const v = tvOf(a); if (!v) return '';
     const o = (v.other || [])[0];
-    const abroad = o ? `${o.ch} (${App.fr.pays(o.country)})` : '', abroadH = o ? `${chOne(o.ch)} (${esc(App.fr.pays(o.country))})` : '';
+    const abroad = o ? `${o.ch} (${App.fr.pays(o.country)})` : '', abroadH = o ? (v.other || []).slice(0, 3).map(x => chOne(x.ch)).join(', ') + ` (${esc(App.fr.pays(o.country))})` : '';
     const txt = v.fr && v.fr.length ? v.fr.join(', ') : v.frp ? v.frp : abroad ? abroad : v.none ? 'Pas de diffusion en France' : '';
     if (!txt) return '';
     if (!(v.fr && v.fr.length) && !v.frp && abroad) return `<span class="tvchip prob${big ? ' big' : ''}" title="Pas de chaîne connue en France : diffusé à l’étranger"><svg class="ic"><use href="#i-tv"/></svg>${abroadH}</span>`;

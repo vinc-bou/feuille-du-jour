@@ -105,6 +105,7 @@ def liste():
     dr = droits_load()
     for m in t:
         m['deja_etudie'] = m['match_id'] in deja
+        m['streaming_connu'] = droit_valide(dr, m.get('competition')) and time.time() - dr[m.get('competition')].get('stream_at', 0) < DROITS_TTL
         m['droits_tv_connus'] = droit_valide(dr, m.get('competition'))  # true : la chaîne de cette compétition est déjà en mémoire, ne pas la rechercher
     print(json.dumps(t, ensure_ascii=False, indent=1))
 
@@ -193,7 +194,7 @@ def ecrire(path):
         r['sources'] = [clean_str(u, 200) for u in (m.get('sources') or [])[:5] if str(u).startswith('https://')]
         # chaîne TV en France vérifiée : 2 sources concordantes, ou le diffuseur lui-même
         tv = m.get('tv_france') if isinstance(m.get('tv_france'), dict) else {}
-        ch = [clean_str(c, 40) for c in (tv.get('chaines') or [])[:3] if clean_str(c, 40)]
+        ch = [clean_str(c, 60) for c in (tv.get('chaines') or [])[:5] if clean_str(c, 60)]
         ts = [clean_str(u, 200) for u in (tv.get('sources') or [])[:4] if str(u).startswith('https://')]
         if ch and (len(set(u.split('/')[2] for u in ts)) >= 2 or tv.get('source_officielle') is True and ts):
             r['tv'] = {'fr': ch, 'sources': ts, 'comp': tv.get('par_competition') is True}
@@ -201,13 +202,30 @@ def ecrire(path):
             r['tv'] = {'fr': [], 'none': True, 'sources': ts}
         # pas de chaîne en France : chaîne du pays du championnat, mêmes règles de vérification
         te = m.get('tv_etranger') if isinstance(m.get('tv_etranger'), dict) else {}
-        tch = [clean_str(c, 40) for c in (te.get('chaines') or [])[:2] if clean_str(c, 40)]
+        tch = [clean_str(c, 60) for c in (te.get('chaines') or [])[:4] if clean_str(c, 60)]
         tsr = [clean_str(u, 200) for u in (te.get('sources') or [])[:4] if str(u).startswith('https://')]
         if tch and clean_str(te.get('pays'), 30) and (len(set(u.split('/')[2] for u in tsr)) >= 2 or te.get('source_officielle') is True and tsr):
             r.setdefault('tv', {'fr': [], 'sources': []})
             r['tv']['other'] = [{'country': clean_str(te.get('pays'), 30), 'ch': c} for c in tch]
             r['tv']['comp'] = bool(r['tv'].get('comp')) or te.get('par_competition') is True
             r['tv']['sources'] = list(dict.fromkeys(r['tv'].get('sources', []) + tsr))
+        # streaming officiel (YouTube/Twitch du club ou de la ligue, web-TV, flux du tournoi…) : mêmes règles de vérification
+        st = m.get('streaming') if isinstance(m.get('streaming'), dict) else {}
+        sch = [clean_str(c, 60) for c in (st.get('flux') or [])[:4] if clean_str(c, 60)]
+        sts = [clean_str(u, 200) for u in (st.get('sources') or [])[:4] if str(u).startswith('https://')]
+        if sch and (len(set(u.split('/')[2] for u in sts)) >= 2 or st.get('source_officielle') is True and sts):
+            r.setdefault('tv', {'fr': [], 'sources': []})
+            pays = clean_str(st.get('pays'), 30)
+            if not pays or pays.lower() == 'france':
+                r['tv']['fr'] = list(dict.fromkeys(r['tv'].get('fr', []) + sch))
+            else:
+                r['tv']['other'] = r['tv'].get('other', []) + [{'country': pays, 'ch': c} for c in sch]
+            r['tv']['comp'] = bool(r['tv'].get('comp')) or st.get('par_competition') is True
+            r['tv']['sources'] = list(dict.fromkeys(r['tv'].get('sources', []) + sts))
+            r['tv']['stream_ok'] = True
+        elif st.get('aucun') is True:  # cherché sans rien trouver d'officiel : inutile de recommencer avant 45 jours
+            r.setdefault('tv', {'fr': [], 'sources': []})['stream_ok'] = True
+            r['tv']['comp'] = bool(r['tv'].get('comp')) or st.get('par_competition') is True
         if 'tv' not in r and rec.get(mid, {}).get('tv'):
             r['tv'] = rec[mid]['tv']
         rec[mid] = r
@@ -228,9 +246,17 @@ def appliquer(d, rec, now):
     for comp, ids in by_comp.items():  # 1) apprendre
         for mid in ids:
             tv = (rec.get(mid) or {}).get('tv')
-            if tv and tv.get('comp') and (tv.get('fr') or tv.get('other') or tv.get('none')):
-                dr[comp] = {'fr': tv.get('fr', []), 'other': tv.get('other', []), 'none': bool(tv.get('none')),
-                            'sources': tv.get('sources', []), 'at': now}
+            if tv and tv.get('comp') and (tv.get('fr') or tv.get('other') or tv.get('none') or tv.get('stream_ok')):
+                old = dr.get(comp) if droit_valide(dr, comp) else {}
+                if (tv.get('fr') or tv.get('other') or tv.get('none')) or not old:
+                    # on fusionne avec ce qui est déjà en mémoire (le streaming s'ajoute à la chaîne, il ne la remplace pas)
+                    fr = list(dict.fromkeys((old.get('fr') or []) + tv.get('fr', [])))
+                    oth = list({(o['country'], o['ch']): o for o in (old.get('other') or []) + tv.get('other', [])}.values())
+                    dr[comp] = {'fr': fr, 'other': oth, 'none': bool(tv.get('none')) and not fr and not oth,
+                                'sources': list(dict.fromkeys((old.get('sources') or []) + tv.get('sources', [])))[:6],
+                                'at': old.get('at', now) if old else now, 'stream_at': old.get('stream_at', 0) if old else 0}
+                if tv.get('stream_ok'):
+                    dr.setdefault(comp, {'fr': [], 'other': [], 'none': False, 'sources': [], 'at': now})['stream_at'] = now
                 break
     k = 0
     for a in d['analyses']:  # 2) appliquer
@@ -239,7 +265,7 @@ def appliquer(d, rec, now):
         if not e or not droit_valide(dr, a.get('comp')):
             continue
         r = rec.get(mid)
-        if r and r.get('tv'):
+        if r and r.get('tv') and not r['tv'].get('comp'):
             continue
         x = a['match']
         if r is None:
