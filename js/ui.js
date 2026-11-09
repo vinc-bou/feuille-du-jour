@@ -1156,9 +1156,8 @@ ${App.compte.html()}
   const SPN = { soccer: 'Foot', basket: 'Basket', tennis: 'Tennis', hockey: 'Hockey', rugby: 'Rugby', handball: 'Handball', volley: 'Volley' };
   function sheetHead(a, b, v) {
     const x = a ? a.match : null, ts = (x && x.ts) || (b && b.ts);
-    const sub = [SPN[(a && a.sport) || (b && b.sport)] || '', (a && a.comp) || (b && b.comp) || '', ts ? `${esc(longDate(ts))} à ${d.hm(ts)}` : ''].filter(Boolean).join(' · ');
+    const sub = [SPN[(a && a.sport) || (b && b.sport)] || '', esc(App.fr.comp((a && a.comp) || (b && b.comp) || '')), ts ? `${esc(longDate(ts))} à ${d.hm(ts)}` : ''].filter(Boolean).join(' · ');
     const teams = a ? teamsHtml(a) : `<span class="teams">${esc(App.fr.label(b.matchName))}</span>`;
-    const tv = a ? tvShort(a) : '';
     let brief = '';
     if (b) {
       const res = v ? `<span class="shres st-${v.result || 'pending'}">${RESTXT(v)}</span>` : '';
@@ -1169,7 +1168,7 @@ ${App.compte.html()}
     if (a && a.sport === 'soccer' && a.p1 !== undefined) brief += `<div class="shline">${esc(x.h.short)} <b>${t.pct(a.p1)}</b> · nul <b>${t.pct(a.pX)}</b> · ${esc(x.a.short)} <b>${t.pct(a.p2)}</b>${a.lh ? ` · buts attendus <b>${t.num(a.lh, 1)} - ${t.num(a.la, 1)}</b>` : ''}</div>`;
     else if (a && a.fav) brief += `<div class="shline">Favori : <b>${esc(a.fav.name)}</b> ${t.pct(a.fav.pWin)}</div>`;
     if (a && a.compo) brief += `<div class="shline sha">${a.compo.src === 'actu' ? 'Actualité lue par l’IA' : 'Compo officielle'} : ${esc((a.compo.why[0] || 'rien de particulier').slice(0, 140))}${a.compo.why.length > 1 ? '…' : ''}</div>`;
-    return `<div class="shhead"><div class="shsub">${sub}${tv ? ` · <svg class="ic"><use href="#i-tv"/></svg> ${esc(tv)}` : ''}</div><div class="shteams">${teams}</div>${brief ? `<div class="shbrief"><div class="shl">En bref</div>${brief}</div>` : ''}</div>`;
+    return `<div class="shhead"><div class="shsub">${sub}</div><div class="shteams">${teams}${a ? tvChip(a, true) : b && b.ref ? tvChip({ match: { id: b.ref.id } }, true) : ''}</div>${brief ? `<div class="shbrief"><div class="shl">En bref</div>${brief}</div>` : ''}</div>`;
   }
   function renderSheet() {
     const S = state.sheet; if (!S) { sheetEl.hidden = true; document.body.classList.remove('sheet-open'); return; }
