@@ -1168,7 +1168,8 @@ ${App.compte.html()}
     if (S.bet) { const b = findBet(S.bet); if (!b) return closeSheet(); head = sheetHead(b.a, b); body = detailHtml(b.a, b.id); }
     else if (S.match) { const a = state.result && state.result.analyses.find(x => 'm' + x.match.id === S.match); if (!a) return closeSheet(); head = sheetHead(a, null); body = detailHtml(a, null); }
     else if (S.hist) { const v = state.hmap[S.hist]; if (!v) return closeSheet(); const a = state.result && state.result.analyses.find(x => String(x.match.id) === String(v.bet.ref && v.bet.ref.id)); head = sheetHead(a || null, v.bet, v); body = histDetail(v); }
-    sheetEl.innerHTML = `<div class="shback" data-shclose></div><div class="shpanel" role="dialog" aria-modal="true" aria-label="Analyse du match"><div class="shgrab" data-shclose></div><button class="shx" data-shclose aria-label="Fermer">×</button><div class="shbody">${head}<div class="shfull"><div class="shl">Analyse complète</div>${body}</div></div></div>`;
+    if (S.custom) { head = S.custom.head; body = S.custom.body; }
+    sheetEl.innerHTML = `<div class="shback" data-shclose></div><div class="shpanel" role="dialog" aria-modal="true" aria-label="Analyse du match"><div class="shgrab" data-shclose></div><button class="shx" data-shclose aria-label="Fermer">×</button><div class="shbody">${head}<div class="shfull">${S.custom ? '' : '<div class="shl">Analyse complète</div>'}${body}</div></div></div>`;
     sheetEl.hidden = false; document.body.classList.add('sheet-open');
   }
   function openSheet(spec) {
@@ -1184,7 +1185,9 @@ ${App.compte.html()}
   window.addEventListener('popstate', () => { if (state.sheet) closeSheet(true); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sheet) closeSheet(); });
   async function render() { await renderView(); if (state.sheet) renderSheet(); }
-  App.ui = { render: () => render() };
+  App.ui = { render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }),
+    find: id => state.result && !state.result.replay ? state.result.analyses.find(x => String(x.match.id) === String(id)) : null,
+    openMatch: id => openSheet({ match: 'm' + id }) };
   function showLive(i) {
     const sl = view.querySelectorAll('.lcard .lslide'); if (sl.length < 2) return;
     state.liveIdx = ((i % sl.length) + sl.length) % sl.length;

@@ -103,6 +103,11 @@ App.club = (() => {
     if (!profil || !profil.club) return `<section class="card x3 fade" id="myclub0"><div class="cardh">Mon club</div><p class="x3e">Choisissez votre club de cœur dans <a href="#" data-gotab="settings">Réglages › Mon compte</a> : son prochain match, ses résultats, son classement et son actualité s’afficheront ici.</p></section>`;
     return `<div id="myclub" class="clubcards"><section class="card x3 fade"><div class="cardh">${logo()}${esc(profil.club.name)}</div><p class="x3e">Chargement…</p></section></div>`;
   }
+  /* Données du club gardées pour les fenêtres (classement complet, résumé, analyse du prochain match) */
+  let C = null;
+  const nm = t => t?.shortDisplayName || t?.displayName || '';
+  const pct = x => Math.round(x * 100) + ' %';
+  const dShort = t => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   async function fill() {
     const box = document.getElementById('myclub');
     if (!box || !profil || !profil.club) return;
@@ -112,38 +117,154 @@ App.club = (() => {
       getJ(`${base}/teams/${id}/schedule`).catch(() => null), // matchs joués (les plus récents)
       getJ(`${base}/teams/${id}/schedule?fixture=true`).catch(() => null), // matchs à venir
       getJ(`https://site.api.espn.com/apis/v2/sports/${sp}/${lg}/standings`).catch(() => null),
-      getJ(`${base}/news?team=${id}&limit=4`).catch(() => null)]);
+      fetch('/api/actu?q=' + encodeURIComponent(profil.club.name)).then(r => r.ok ? r.json() : []).catch(() => [])]);
     const byDate = l => [...(l || [])].sort((x, y) => new Date(x.date) - new Date(y.date));
     const done = byDate(sched && sched.events).filter(e => e.competitions?.[0]?.status?.type?.completed).slice(-5).reverse();
     const next = byDate(fix && fix.events).find(e => !e.competitions?.[0]?.status?.type?.completed && new Date(e.date) > Date.now() - 3 * 3600e3);
+    const groups = stand ? (stand.children || [stand]).map(g => g.standings?.entries || []).filter(x => x.length) : [];
+    const entries = groups.find(g => g.some(x => String(x.team?.id) === String(id))) || [];
+    const st = (x, n) => { const s = (x.stats || []).find(s => s.name === n || s.type === n); return s ? +s.value : 0; };
+    const rows = entries.map(x => ({ id: String(x.team.id), name: nm(x.team), logo: x.team.logos?.[0]?.href || '', rank: st(x, 'rank'),
+      gp: st(x, 'gamesPlayed') || (st(x, 'wins') + st(x, 'losses')), w: st(x, 'wins'), d: st(x, 'ties'), l: st(x, 'losses'),
+      gf: st(x, 'pointsFor'), ga: st(x, 'pointsAgainst'), pts: sp === 'basketball' ? st(x, 'wins') : st(x, 'points') }))
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99) || b.pts - a.pts);
+    C = { sp, lg, id: String(id), base, done, next, rows };
     let h = '';
     if (next) {
       const c = next.competitions[0].competitors || [];
       const hm = c.find(x => x.homeAway === 'home'), aw = c.find(x => x.homeAway === 'away');
-      h += `<div class="csub">Prochain match</div><div class="it"><span><b>${esc(hm?.team?.shortDisplayName || hm?.team?.displayName)} – ${esc(aw?.team?.shortDisplayName || aw?.team?.displayName)}</b><small>${esc(fmtD(next.date))}</small></span></div>`;
+      const pr = predict(hm?.team?.id, aw?.team?.id);
+      if (pr) await track(next.id, pr, 'calc');
+      h += `<div class="csub">Prochain match</div><div class="it cl" data-club="next"><span><b>${esc(nm(hm?.team))} – ${esc(nm(aw?.team))}</b><small>${esc(fmtD(next.date))}</small></span><em>${pr ? (pr.pX != null ? `${pct(pr.p1)} · ${pct(pr.pX)} · ${pct(pr.p2)}` : pct(pr.p1)) : ''}<small>analyse ›</small></em></div>`;
     }
     if (done.length) {
       h += '<div class="csub">Derniers résultats</div>' + done.map(e => {
         const c = e.competitions[0].competitors || [], me = side(c, id), op = c.find(x => x !== me);
         const a = +score(me?.score), b = +score(op?.score), r = me?.winner ? 'V' : op?.winner ? 'D' : a === b ? 'N' : '';
-        return `<div class="it"><span><b>${me?.homeAway === 'home' ? 'vs' : 'à'} ${esc(op?.team?.shortDisplayName || op?.team?.displayName || '')}</b><small>${esc(new Date(e.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }))}</small></span><em class="cres cres-${r}">${esc(score(me?.score))}-${esc(score(op?.score))} ${r}</em></div>`;
+        return `<div class="it cl" data-club="match" data-ev="${esc(e.id)}"><span><b>${me?.homeAway === 'home' ? 'vs' : 'à'} ${esc(nm(op?.team))}</b><small>${esc(dShort(e.date))} · résumé ›</small></span><em class="cres cres-${r}">${esc(score(me?.score))}-${esc(score(op?.score))} ${r}</em></div>`;
       }).join('');
     }
-    const groups = stand ? (stand.children || [stand]).map(g => g.standings?.entries || []).filter(x => x.length) : [];
-    const entries = groups.find(g => g.some(x => String(x.team?.id) === String(id))) || [];
-    if (entries.length) {
-      const st = (x, n) => (x.stats || []).find(s => s.name === n || s.type === n);
-      const rows = entries.map(x => ({ id: String(x.team.id), name: x.team.shortDisplayName || x.team.displayName, rank: +(st(x, 'rank')?.value || 0), pts: st(x, 'points')?.displayValue ?? st(x, 'wins')?.displayValue ?? '' }))
-        .sort((a, b) => (a.rank || 99) - (b.rank || 99));
-      const i = rows.findIndex(r => r.id === String(id)), from = Math.max(0, Math.min(i - 2, rows.length - 5));
-      h += `<div class="csub">Classement${sp === 'basketball' ? ' (victoires)' : ''}</div>` + rows.slice(from, from + 5).map((r, k) => `<div class="it crow${r.id === String(id) ? ' me' : ''}"><span><b>${r.rank || from + k + 1}. ${esc(r.name)}</b></span><em>${esc(r.pts)}</em></div>`).join('');
+    if (rows.length) {
+      const i = rows.findIndex(r => r.id === C.id), from = Math.max(0, Math.min(i - 2, rows.length - 5));
+      h += `<div class="csub">Classement${sp === 'basketball' ? ' (victoires)' : ''}<a class="r" href="#" data-club="table">Tout voir ›</a></div>` + rows.slice(from, from + 5).map((r, k) => `<div class="it cl crow${r.id === C.id ? ' me' : ''}" data-club="table"><span><b>${r.rank || from + k + 1}. ${esc(r.name)}</b></span><em>${esc(r.pts)}</em></div>`).join('');
     }
-    const art = (news && news.articles) || [];
-    if (art.length) h += '<div class="csub">Actualité <span class="muted">(ESPN, en anglais)</span></div>' + art.slice(0, 3).map(a => `<div class="it"><span><b><a href="${esc(a.links?.web?.href || '#')}" target="_blank" rel="noopener">${esc(a.headline)}</a></b><small>${a.published ? esc(new Date(a.published).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })) : ''}</small></span></div>`).join('');
+    const art = Array.isArray(news) ? news : [];
+    if (art.length) h += '<div class="csub">Actualité</div>' + art.slice(0, 4).map(a => `<div class="it"><span><b><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a></b><small>${esc(a.source || '')}${a.date ? ' · ' + esc(dShort(a.date)) : ''}</small></span></div>`).join('');
     // un bloc par rubrique, comme les autres cartes de l'accueil
     const parts = h.split('<div class="csub">').filter(Boolean);
     box.innerHTML = parts.length ? parts.map((x, i) => `<section class="card x3 fade" style="animation-delay:${i * 0.06}s"><div class="cardh">${logo()}${i ? '' : esc(profil.club.name) + ' · '}${x}</section>`).join('')
       : `<section class="card x3"><div class="cardh">${logo()}${esc(profil.club.name)}</div><p class="x3e">Pas de données pour ce club pour le moment.</p></section>`;
   }
+
+  /* ---------- Analyse du prochain match (calcul simple à partir du classement) ----------
+     Foot : loi de Poisson (buts marqués / encaissés par match, rapportés à la moyenne du championnat, avantage du terrain).
+     Basket : pourcentage de victoires des deux équipes (méthode log5) + avantage du terrain.
+     Quand le match entre dans l'analyse du jour de l'app, ses chiffres s'ajoutent au suivi (source « analyse complète »). */
+  function predict(hid, aid) {
+    const H = C && C.rows.find(r => r.id === String(hid)), A = C && C.rows.find(r => r.id === String(aid));
+    if (!H || !A || !H.gp || !A.gp) return null;
+    if (C.sp === 'basketball') {
+      const a = H.w / H.gp, b = A.w / A.gp, p = (a - a * b) / (a + b - 2 * a * b || 1);
+      return { p1: Math.min(.97, Math.max(.03, p + .03)), pX: null, p2: null, H, A };
+    }
+    const T = C.rows.reduce((s, r) => s + r.gp, 0), mu = C.rows.reduce((s, r) => s + r.gf, 0) / (T || 1) || 1.35;
+    const k = (g, n) => (g / n / mu) * (n / (n + 5)) + 5 / (n + 5); // ramené vers la moyenne en début de saison
+    const lh = mu * k(H.gf, H.gp) * k(A.ga, A.gp) * 1.12, la = mu * k(A.gf, A.gp) * k(H.ga, H.gp) * 0.89;
+    const P = (l, n) => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return Math.exp(-l) * l ** n / f; };
+    let p1 = 0, pX = 0, p2 = 0, o25 = 0, bt = 0;
+    for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) {
+      const p = P(lh, i) * P(la, j);
+      if (i > j) p1 += p; else if (i === j) pX += p; else p2 += p;
+      if (i + j > 2) o25 += p;
+      if (i && j) bt += p;
+    }
+    return { p1, pX, p2, o25, bt, lh, la, H, A };
+  }
+  // suivi jour après jour (enregistré dans le compte, donc synchronisé) ; un point par jour et par source
+  async function track(ev, pr, src) {
+    const all = (await App.db.get('kv', 'club-suivi')) || {};
+    const t = all[ev] || [], day = new Date().toISOString().slice(0, 10);
+    const v = { day, src, p1: +pr.p1.toFixed(3), pX: pr.pX == null ? null : +pr.pX.toFixed(3), p2: pr.p2 == null ? null : +pr.p2.toFixed(3) };
+    const i = t.findIndex(x => x.day === day && x.src === src);
+    if (i >= 0 && t[i].p1 === v.p1 && t[i].pX === v.pX) return;
+    if (i >= 0) t[i] = v; else t.push(v);
+    all[ev] = t.slice(-40);
+    const old = new Date(Date.now() - 60 * 86400e3).toISOString().slice(0, 10);
+    for (const k of Object.keys(all)) if (k !== String(ev) && (all[k][all[k].length - 1] || {}).day < old) delete all[k];
+    await App.db.put('kv', 'club-suivi', all);
+  }
+  async function sheetNext() {
+    const e = C && C.next;
+    if (!e) return;
+    const c = e.competitions[0].competitors || [], hm = c.find(x => x.homeAway === 'home'), aw = c.find(x => x.homeAway === 'away');
+    const pr = predict(hm?.team?.id, aw?.team?.id);
+    const a = App.ui.find && App.ui.find(e.id); // le match est-il dans l'analyse du jour de l'app ?
+    if (a && a.p1 !== undefined) await track(e.id, { p1: a.p1, pX: a.pX ?? null, p2: a.p2 ?? null }, 'app');
+    const hist = ((await App.db.get('kv', 'club-suivi')) || {})[e.id] || [];
+    const form = C.done.map(x => { const cc = x.competitions[0].competitors, me = side(cc, C.id), op = cc.find(y => y !== me); return me?.winner ? 'V' : op?.winner ? 'D' : 'N'; }).reverse().join(' ');
+    const row = (r, s) => r ? `<tr><td>${s}</td><td><b>${esc(r.name)}</b></td><td>${r.rank}e</td><td>${r.pts}</td><td>${r.gp ? (r.gf / r.gp).toFixed(2).replace('.', ',') : '–'}</td><td>${r.gp ? (r.ga / r.gp).toFixed(2).replace('.', ',') : '–'}</td></tr>` : '';
+    const bk = C.sp === 'basketball';
+    let body = a ? `<p><button class="btn2" data-club="full">Voir l’analyse complète de l’app ›</button></p>` : '';
+    body += pr ? `<div class="cl-pred">${pr.pX != null
+        ? `<div><b>${pct(pr.p1)}</b><span>${esc(pr.H.name)}</span></div><div><b>${pct(pr.pX)}</b><span>Nul</span></div><div><b>${pct(pr.p2)}</b><span>${esc(pr.A.name)}</span></div>`
+        : `<div><b>${pct(pr.p1)}</b><span>${esc(pr.H.name)}</span></div><div><b>${pct(1 - pr.p1)}</b><span>${esc(pr.A.name)}</span></div>`}</div>`
+      + (pr.pX != null ? `<p class="muted">Buts attendus : ${pr.lh.toFixed(1).replace('.', ',')} – ${pr.la.toFixed(1).replace('.', ',')} · plus de 2,5 buts : ${pct(pr.o25)} · les deux équipes marquent : ${pct(pr.bt)}</p>` : '')
+      : '<p class="muted">Pas assez de données au classement pour calculer ce match.</p>';
+    body += `<h4>Les deux équipes</h4><table class="acct-tab"><tr><th></th><th>Équipe</th><th>Rang</th><th>${bk ? 'Victoires' : 'Points'}</th><th>${bk ? 'Pts marqués/m.' : 'Buts marqués/m.'}</th><th>${bk ? 'Pts encaissés/m.' : 'Buts encaissés/m.'}</th></tr>${row(pr && pr.H, 'Dom.')}${row(pr && pr.A, 'Ext.')}</table>`;
+    if (form) body += `<p>Forme de ${esc(profil.club.name)} (5 derniers, du plus ancien au plus récent) : <b>${form}</b></p>`;
+    body += '<h4>Évolution de l’analyse</h4>' + (hist.length
+      ? `<table class="acct-tab"><tr><th>Jour</th><th>${bk ? 'Victoire dom.' : '1'}</th>${bk ? '' : '<th>N</th><th>2</th>'}<th>Source</th></tr>${hist.map(v => `<tr><td>${esc(new Date(v.day).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }))}</td><td>${pct(v.p1)}</td>${v.pX == null ? '' : `<td>${pct(v.pX)}</td><td>${pct(v.p2)}</td>`}<td class="muted">${v.src === 'app' ? 'analyse complète' : 'calcul classement'}</td></tr>`).join('')}</table>`
+      : '<p class="muted">Le suivi commence aujourd’hui : revenez les jours suivants.</p>');
+    body += '<p class="muted">Calcul simple à partir du classement (buts marqués et encaissés, avantage du terrain), refait chaque jour. Quand le match entre dans l’analyse du jour de l’app (compos, forme, cotes…), ses chiffres s’ajoutent au suivi.</p>';
+    App.ui.sheet(`<div class="shtitle"><b>${esc(nm(hm?.team))} – ${esc(nm(aw?.team))}</b><span class="muted">${esc(fmtD(e.date))} · analyse du prochain match</span></div>`, body);
+  }
+  function sheetTable() {
+    if (!C || !C.rows.length) return;
+    const bk = C.sp === 'basketball';
+    const body = `<table class="acct-tab ctable"><tr><th>#</th><th>Équipe</th><th>J</th>${bk ? '<th>V</th><th>D</th><th>%</th>' : '<th>Pts</th><th>G</th><th>N</th><th>P</th><th>Diff.</th>'}</tr>`
+      + C.rows.map((r, i) => `<tr class="${r.id === C.id ? 'me' : ''}"><td>${r.rank || i + 1}</td><td>${r.logo ? `<img src="${esc(r.logo)}" alt="">` : ''}${esc(r.name)}</td><td>${r.gp}</td>${bk
+        ? `<td>${r.w}</td><td>${r.l}</td><td>${r.gp ? Math.round(r.w / r.gp * 100) : 0}</td>`
+        : `<td><b>${r.pts}</b></td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td>`}</tr>`).join('') + '</table>';
+    App.ui.sheet(`<div class="shtitle"><b>Classement</b><span class="muted">${esc(profil.club.name)} surligné</span></div>`, body);
+  }
+  const EVT = { goal: 'But', 'own-goal': 'But contre son camp', 'penalty---scored': 'But sur penalty', 'yellow-card': 'Carton jaune', 'red-card': 'Carton rouge', 'penalty---missed': 'Penalty manqué' };
+  const STATS = [['possessionPct', 'Possession', ' %'], ['totalShots', 'Tirs'], ['shotsOnTarget', 'Tirs cadrés'], ['wonCorners', 'Corners'], ['foulsCommitted', 'Fautes'], ['yellowCards', 'Cartons jaunes'], ['redCards', 'Cartons rouges'], ['offsides', 'Hors-jeu'], ['saves', 'Arrêts']];
+  async function sheetMatch(ev) {
+    const j = await getJ(`${C.base}/summary?event=${encodeURIComponent(ev)}`, 86400e3).catch(() => null);
+    if (!j) return;
+    const comp = j.header?.competitions?.[0]?.competitors || [];
+    const hm = comp.find(x => x.homeAway === 'home'), aw = comp.find(x => x.homeAway === 'away');
+    let body = `<div class="cl-score"><span>${esc(nm(hm?.team))}</span><b>${esc(score(hm?.score))} – ${esc(score(aw?.score))}</b><span>${esc(nm(aw?.team))}</span></div>`;
+    if (C.sp === 'soccer') {
+      const evs = (j.keyEvents || []).filter(k => EVT[k.type?.type] || /goal/.test(k.type?.type || ''));
+      body += '<h4>Faits du match</h4>' + (evs.length ? evs.map(k => {
+        const home = String(k.team?.id) === String(hm?.team?.id), who = k.participants?.[0]?.athlete?.displayName || '';
+        const ty = EVT[k.type.type] || 'But', ic = /jaune/.test(ty) ? '🟨' : /rouge/.test(ty) ? '🟥' : /manqué/.test(ty) ? '✗' : '⚽';
+        return `<div class="cl-ev ${home ? 'h' : 'a'}"><span class="num">${esc(k.clock?.displayValue || '')}</span><span>${ic} ${esc(who)} <small class="muted">${esc(ty)} · ${esc(nm(home ? hm?.team : aw?.team))}</small></span></div>`;
+      }).join('') : '<p class="muted">Aucun fait de match disponible.</p>');
+      const tH = (j.boxscore?.teams || []).find(t => String(t.team?.id) === String(hm?.team?.id)), tA = (j.boxscore?.teams || []).find(t => t !== tH);
+      const sv = (t, n) => (t?.statistics || []).find(s => s.name === n)?.displayValue;
+      const lines = STATS.filter(([n]) => sv(tH, n) != null).map(([n, l, u]) => `<tr><td>${esc(sv(tH, n))}${u || ''}</td><th>${l}</th><td>${esc(sv(tA, n))}${u || ''}</td></tr>`).join('');
+      if (lines) body += `<h4>Statistiques</h4><table class="acct-tab cl-stats"><tr><td><b>${esc(nm(hm?.team))}</b></td><th></th><td><b>${esc(nm(aw?.team))}</b></td></tr>${lines}</table>`;
+    } else {
+      const q = c => (c?.linescores || []).map(x => x.displayValue ?? x.value).join(' · ');
+      body += `<h4>Score par quart-temps</h4><p>${esc(nm(hm?.team))} : ${esc(q(hm))}<br>${esc(nm(aw?.team))} : ${esc(q(aw))}</p>`;
+      const ld = (j.leaders || []).map(t => `<p><b>${esc(nm(t.team))}</b> : ${(t.leaders || []).slice(0, 3).map(l => `${esc(l.leaders?.[0]?.athlete?.displayName || '')} ${esc(l.leaders?.[0]?.displayValue || '')}`).join(' · ')}</p>`).join('');
+      if (ld) body += `<h4>Meilleurs joueurs</h4>${ld}`;
+    }
+    const venue = j.gameInfo?.venue?.fullName;
+    if (venue) body += `<p class="muted">${esc(venue)}${j.gameInfo.attendance ? ` · ${(+j.gameInfo.attendance).toLocaleString('fr-FR')} spectateurs` : ''}</p>`;
+    App.ui.sheet(`<div class="shtitle"><b>${esc(nm(hm?.team))} ${esc(score(hm?.score))} – ${esc(score(aw?.score))} ${esc(nm(aw?.team))}</b><span class="muted">${esc(fmtD(j.header?.competitions?.[0]?.date || Date.now()))} · résumé</span></div>`, body);
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-club]');
+    if (!el || !C) return;
+    e.preventDefault();
+    const k = el.dataset.club;
+    if (k === 'table') sheetTable();
+    else if (k === 'next') sheetNext();
+    else if (k === 'full') App.ui.openMatch(C.next.id);
+    else if (k === 'match') sheetMatch(el.dataset.ev);
+  });
   return { set, get, form, loadTeams, onboard, html, fill };
 })();

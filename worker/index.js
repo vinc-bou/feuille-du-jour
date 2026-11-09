@@ -106,6 +106,20 @@ async function api(req, env, me, path) {
     const r = await fetch('https://site.api.espn.com' + u, { headers: { 'User-Agent': 'L-Analyste/1.0' }, cf: { cacheTtl: 900, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=600', ...SEC } });
   }
+  if (path === 'api/actu' && req.method === 'GET') { // actualité en français d'un club (flux public Google Actualités)
+    const q = (new URL(req.url).searchParams.get('q') || '').replace(/["<>]/g, '').trim().slice(0, 60);
+    if (!q) return json([]);
+    const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(`"${q}" when:14d`)}&hl=fr&gl=FR&ceid=FR:fr`,
+      { headers: { 'User-Agent': 'L-Analyste/1.0' }, cf: { cacheTtl: 1800, cacheEverything: true } });
+    if (!r.ok) return json([]);
+    const x = await r.text();
+    const tag = (s, t) => { const m = s.match(new RegExp(`<${t}[^>]*>([\s\S]*?)</${t}>`)); return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;|&gt;/g, '').trim() : ''; };
+    const items = (x.match(/<item>[\s\S]*?<\/item>/g) || []).slice(0, 8).map(it => {
+      const src = tag(it, 'source'), title = tag(it, 'title');
+      return { title: src && title.endsWith(' - ' + src) ? title.slice(0, -(src.length + 3)) : title, link: tag(it, 'link'), date: Date.parse(tag(it, 'pubDate')) || null, source: src };
+    }).filter(i => /^https:\/\//.test(i.link));
+    return new Response(JSON.stringify(items), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=900', ...SEC } });
+  }
   if (path === 'api/moi') return json({ id: me.id, admin: me.admin, profil: await env.DB.get('p:' + me.id, 'json') });
   if (path === 'api/profil' && req.method === 'PUT') { // fiche de l'adhérent (pseudo, mail, âge, région, sport, club)
     const b = await req.json().catch(() => ({}));
