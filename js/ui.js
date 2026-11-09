@@ -66,7 +66,9 @@
   // services de streaming (appli ou site) : repérés par leur nom et marqués d'un ▶ « streaming »
   const STREAM = /dazn|prime video|amazon|netflix|apple tv|ligue 1\+|disney\+|paramount\+|discovery\+|espn\+|\bplay\b|katsomo|viaplay|sky go|\bnow\b|league pass|youtube|twitch|stream|\bmax\b|connect|\bapp\b|courtside|\bgo\b/i;
   const isStream = c => STREAM.test(String(c));
-  const chOne = c => isStream(c) ? `<span class="stm" title="Diffusion en streaming (appli ou site)">▶</span> ${esc(c)}` : esc(c);
+  // flux officiels (YouTube/Twitch de la ligue ou du club, web-TV du club, streaming du tournoi) : étiquette « streaming » bien visible
+  const LIVE = /streaming|youtube|twitch|125live|web ?tv|club ?tv|tv du club|gratuit/i;
+  const chOne = c => LIVE.test(c) ? `<span class="stm" title="Flux officiel en ligne">▶</span> ${esc(c)}${/streaming/i.test(c) ? '' : ' <small class="stm2">streaming</small>'}` : isStream(c) ? `<span class="stm" title="Diffusion via un service en ligne (appli ou site)">▶</span> ${esc(c)}` : esc(c);
   const chList = l => l.map(chOne).join(', ');
   const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
   const tvChip = (a, big) => {
