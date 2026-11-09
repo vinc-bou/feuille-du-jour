@@ -32,6 +32,19 @@ OUT = os.path.join(RES, 'actu.json')
 MAX_MATCHES = 40
 
 
+DROITS = os.path.join(RES, 'tv-droits.json')
+DROITS_TTL = 45 * 86400  # les droits TV changent rarement : on les revérifie tous les 45 jours
+
+
+def droits_load():
+    return load(DROITS, {})
+
+
+def droit_valide(dr, comp):
+    e = dr.get(comp)
+    return bool(e) and time.time() - e.get('at', 0) < DROITS_TTL
+
+
 def norm(s):
     s = unicodedata.normalize('NFD', str(s or ''))
     return re.sub(r'[^a-z0-9 ]+', ' ', ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower()).split()
@@ -89,8 +102,10 @@ def liste():
         return
     deja = {r['match_id'] for r in load(OUT, {}).get('rec', []) if load(OUT, {}).get('day') == d['W']['key']}
     t = targets(d)
+    dr = droits_load()
     for m in t:
         m['deja_etudie'] = m['match_id'] in deja
+        m['droits_tv_connus'] = droit_valide(dr, m.get('competition'))  # true : la chaîne de cette compétition est déjà en mémoire, ne pas la rechercher
     print(json.dumps(t, ensure_ascii=False, indent=1))
 
 
@@ -197,13 +212,66 @@ def ecrire(path):
             r['tv'] = rec[mid]['tv']
         rec[mid] = r
         n += 1
+    appliquer(d, rec, now)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump({'day': d['W']['key'], 'made': now, 'rec': list(rec.values())}, f, ensure_ascii=False, indent=0)
     print(f'actu.json : {n} matchs écrits ({len(rec)} au total pour la journée).')
 
 
+def appliquer(d, rec, now):
+    """1) mémorise comme « droits de la compétition » toute chaîne vérifiée marquée par_competition ;
+       2) applique ces droits (encore valables) à TOUS les matchs de la compétition qui n'ont pas de chaîne."""
+    dr = droits_load()
+    by_comp = {}
+    for a in d['analyses']:
+        by_comp.setdefault(a.get('comp'), []).append(str(a['match']['id']))
+    for comp, ids in by_comp.items():  # 1) apprendre
+        for mid in ids:
+            tv = (rec.get(mid) or {}).get('tv')
+            if tv and tv.get('comp') and (tv.get('fr') or tv.get('other') or tv.get('none')):
+                dr[comp] = {'fr': tv.get('fr', []), 'other': tv.get('other', []), 'none': bool(tv.get('none')),
+                            'sources': tv.get('sources', []), 'at': now}
+                break
+    k = 0
+    for a in d['analyses']:  # 2) appliquer
+        mid = str(a['match']['id'])
+        e = dr.get(a.get('comp'))
+        if not e or not droit_valide(dr, a.get('comp')):
+            continue
+        r = rec.get(mid)
+        if r and r.get('tv'):
+            continue
+        x = a['match']
+        if r is None:
+            foot = a['sport'] == 'soccer' and bool(x.get('h'))
+            r = {'match_id': mid, 'match': f"{x['h']['short']} - {x['a']['short']}" if foot else nom_match(x), 'kickoff': x['ts'] / 1000,
+                 'at': now, 'src': 'actu', 'sides': {}, 'players': {}, 'notes': [], 'sources': []}
+            rec[mid] = r
+        r['tv'] = {'fr': e.get('fr', []), 'other': e.get('other', []), 'sources': e.get('sources', []), 'comp': True}
+        if e.get('none'):
+            r['tv']['none'] = True
+        k += 1
+    with open(DROITS, 'w', encoding='utf-8') as f:
+        json.dump(dr, f, ensure_ascii=False, indent=0)
+    print(f'droits TV : {len(dr)} compétitions en mémoire, {k} matchs complétés.')
+
+
+def appliquer_seul():
+    d = load(os.path.join(RES, 'dernier.json'), None)
+    if not d:
+        sys.exit('Analyse absente.')
+    old = load(OUT, {})
+    rec = {r['match_id']: r for r in old.get('rec', [])} if old.get('day') == d['W']['key'] else {}
+    now = time.time()
+    appliquer(d, rec, now)
+    with open(OUT, 'w', encoding='utf-8') as f:
+        json.dump({'day': d['W']['key'], 'made': old.get('made', now), 'rec': list(rec.values())}, f, ensure_ascii=False, indent=0)
+
+
 if __name__ == '__main__':
-    if '--liste' in sys.argv:
+    if '--appliquer' in sys.argv:
+        appliquer_seul()
+    elif '--liste' in sys.argv:
         liste()
     elif '--ecrire' in sys.argv:
         ecrire(sys.argv[sys.argv.index('--ecrire') + 1])

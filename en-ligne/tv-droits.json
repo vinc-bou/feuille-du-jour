@@ -1,0 +1,47 @@
+{
+"Finland · Liiga": {
+"fr": [],
+"other": [
+{
+"country": "Finland",
+"ch": "MTV Katsomo"
+}
+],
+"none": false,
+"sources": [
+"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
+"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/"
+],
+"at": 1794223613.393415
+},
+"Poland · PlusLiga": {
+"fr": [],
+"other": [
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+}
+],
+"none": false,
+"sources": [
+"https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
+"https://www.thesportsdb.com/league/5619-polish-plusliga"
+],
+"at": 1794223613.393415
+},
+"Italy · Lega A": {
+"fr": [],
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+}
+],
+"none": false,
+"sources": [
+"https://www.sportcal.com/news/sky-italia-secures-domestic-lega-basket-serie-a-rights-to-2028/",
+"https://sport.sky.it/basket/serie-a/2026/08/03/calendario-lega-basket-serie-a-2026-2027"
+],
+"at": 1794223613.393415
+}
+}
