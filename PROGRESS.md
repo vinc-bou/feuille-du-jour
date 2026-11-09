@@ -131,11 +131,8 @@
   (App.compo.joint : grille des scores, corrélation) ; Réglages : partager l'app par QR code (icons/qr.svg, segno).
 - Cote mini la plus basse acceptée = 1,15 (choix utilisateur 08/11) : config minOdd, plancher dans engine (réglage
   ne descend plus dessous), deserialize complète une sélection faite avec l'ancien seuil, filtre aussi à l'affichage.
-- Banc d'essai foot 08/11 (copie Python du cœur de soccer.js, 4 165 matchs, 12 championnats, nov. 2025 -> nov. 2026,
-  forces recalculées chaque semaine) : séries dom/ext propres à une équipe = surtout du hasard -> K2 5 -> 15 ; possession
-  moyenne (ESPN, lissée vers 50 %) ajoutée : buts dom ×exp(0,071 zH − 0,047 zA), ext ×exp(0,085 zA − 0,065 zH), z =
-  (poss−50)/10 (gain hors échantillon dans les 2 sens). « Transition contre possession » : pas d'effet propre (l'équipe
-  sans ballon gagne MOINS que prévu, 11 % vs 17 %). Affichage : classements dom/ext, possession, tag « Choc dom/ext ».
+- Banc d'essai foot 08/11 (4 165 matchs, 12 championnats) : K2 5 -> 15 ; possession ESPN lissée (buts dom ×exp(0,071 zH − 0,047 zA),
+  ext ×exp(0,085 zA − 0,065 zH), z = (poss−50)/10) ; pas d'effet « transition contre possession ». Classements dom/ext affichés.
   Non testé : effet une fois mélangé aux bookmakers (MKW 0,7).
 ## Sources étudiées et écartées (2026-11-06)
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
@@ -148,3 +145,5 @@
   js/compte.js (Réglages, admin voit paris Joué via /api/joues). Pages coupé, compos cron 2 h. Surveiller minutes Actions.
 - 09/11 : Combinés et Matchs en cartes (.hc ccard/mcard). Fiche adhérent (KV p:id ; pseudo, mail, âge ≥18, région, sport,
   club ESPN) + bloc « Mon club » accueil (js/club.js ; prochain match, 5 résultats, classement, news ESPN via /api/espn).
+- 09/11 : js/analyse.js = analyse approfondie d'un pari (4 parties : pari en clair, rapport de force, forme/contexte, risques+verdict)
+  affichée dans la fenêtre d'analyse (secondHtml/ui.js:360). TV : en-ligne/tv-droits.json (droits par compétition, 45 j, via actu.py).

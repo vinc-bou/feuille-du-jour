@@ -823,3 +823,9 @@ body { background: radial-gradient(1100px 620px at 78% -8%, rgba(52, 211, 153, .
 .it small + .tvchip { display: inline-flex; margin: 3px 0 0; }
 .hchips .tvchip { margin-left: 0; }
 .shteams { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; } .shteams .tvchip.big { margin: 0 0 0 auto; }
+
+/* Analyse approfondie */
+.deep { border-left: 3px solid var(--accent); background: rgba(52, 211, 153, .05); border-radius: 0 10px 10px 0; padding: 10px 16px 12px; margin: 10px 0; }
+.deep h4 { margin: 14px 0 4px; font-size: 13.5px; letter-spacing: .3px; color: var(--gold, #e2bd6b); text-transform: uppercase; }
+.deep p { margin: 4px 0; line-height: 1.55; }
+.deep ul { margin: 4px 0 4px 18px; padding: 0; } .deep li { margin: 3px 0; line-height: 1.5; }
