@@ -829,3 +829,4 @@ body { background: radial-gradient(1100px 620px at 78% -8%, rgba(52, 211, 153, .
 .deep h4 { margin: 14px 0 4px; font-size: 13.5px; letter-spacing: .3px; color: var(--gold, #e2bd6b); text-transform: uppercase; }
 .deep p { margin: 4px 0; line-height: 1.55; }
 .deep ul { margin: 4px 0 4px 18px; padding: 0; } .deep li { margin: 3px 0; line-height: 1.5; }
+.stm{color:#4ade80;font-size:.8em}

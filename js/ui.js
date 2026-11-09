@@ -63,19 +63,24 @@
     if (!ia) return base;
     return { ...(base || {}), fr: ia.tv.fr, frp: null, verified: true, none: !!ia.tv.none, tvsrc: ia.tv.sources || [], comp: !!ia.tv.comp, other: ia.tv.other && ia.tv.other.length ? ia.tv.other : (base || {}).other };
   };
+  // services de streaming (appli ou site) : repérés par leur nom et marqués d'un ▶ « streaming »
+  const STREAM = /dazn|prime video|amazon|netflix|apple tv|ligue 1\+|disney\+|paramount\+|discovery\+|espn\+|\bplay\b|katsomo|viaplay|sky go|\bnow\b|league pass|youtube|twitch|stream|\bmax\b|connect|\bapp\b|courtside|\bgo\b/i;
+  const isStream = c => STREAM.test(String(c));
+  const chOne = c => isStream(c) ? `<span class="stm" title="Diffusion en streaming (appli ou site)">▶</span> ${esc(c)}` : esc(c);
+  const chList = l => l.map(chOne).join(', ');
   const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
   const tvChip = (a, big) => {
     const v = tvOf(a); if (!v) return '';
     const o = (v.other || [])[0];
-    const abroad = o ? `${o.ch} (${App.fr.pays(o.country)})` : '';
+    const abroad = o ? `${o.ch} (${App.fr.pays(o.country)})` : '', abroadH = o ? `${chOne(o.ch)} (${esc(App.fr.pays(o.country))})` : '';
     const txt = v.fr && v.fr.length ? v.fr.join(', ') : v.frp ? v.frp : abroad ? abroad : v.none ? 'Pas de diffusion en France' : '';
     if (!txt) return '';
-    if (!(v.fr && v.fr.length) && !v.frp && abroad) return `<span class="tvchip prob${big ? ' big' : ''}" title="Pas de chaîne connue en France : diffusé à l’étranger"><svg class="ic"><use href="#i-tv"/></svg>${esc(abroad)}</span>`;
-    return `<span class="tvchip${big ? ' big' : ''}${v.frp && !(v.fr && v.fr.length) ? ' prob' : ''}" title="${v.verified && v.comp ? 'Chaîne qui détient les droits de cette compétition (vérifié)' : v.verified ? 'Chaîne en France vérifiée sur plusieurs sources' : v.frp && !(v.fr && v.fr.length) ? 'Diffuseur habituel de cette compétition (probable)' : 'Chaîne en France'}"><svg class="ic"><use href="#i-tv"/></svg>${esc(txt)}${v.frp && !(v.fr && v.fr.length) ? ' <small>probable</small>' : ''}${v.verified ? ' <small>✓</small>' : ''}</span>`;
+    if (!(v.fr && v.fr.length) && !v.frp && abroad) return `<span class="tvchip prob${big ? ' big' : ''}" title="Pas de chaîne connue en France : diffusé à l’étranger"><svg class="ic"><use href="#i-tv"/></svg>${abroadH}</span>`;
+    return `<span class="tvchip${big ? ' big' : ''}${v.frp && !(v.fr && v.fr.length) ? ' prob' : ''}" title="${v.verified && v.comp ? 'Chaîne qui détient les droits de cette compétition (vérifié)' : v.verified ? 'Chaîne en France vérifiée sur plusieurs sources' : v.frp && !(v.fr && v.fr.length) ? 'Diffuseur habituel de cette compétition (probable)' : 'Chaîne en France'}"><svg class="ic"><use href="#i-tv"/></svg>${v.fr && v.fr.length ? chList(v.fr) : esc(txt)}${v.frp && !(v.fr && v.fr.length) ? ' <small>probable</small>' : ''}${v.verified ? ' <small>✓</small>' : ''}</span>`;
   };
   const tvLine = a => {
     const v = tvOf(a); if (!v) return '';
-    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${esc(v.fr.join(', '))}${v.verified ? ` <span class="tvok" title="Vérifié sur ${v.tvsrc.length} sources">✓ vérifié</span>` : ''}`] : [v.verified && v.none ? '<b>France</b> pas de diffusion (vérifié)' : v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${esc(o.ch)}`)];
+    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${chList(v.fr)}${v.verified ? ` <span class="tvok" title="Vérifié sur ${v.tvsrc.length} sources">✓ vérifié</span>` : ''}`] : [v.verified && v.none ? '<b>France</b> pas de diffusion (vérifié)' : v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${chOne(o.ch)}`)];
     return `<div class="tvline"><svg class="ic"><use href="#i-tv"/></svg>${parts.join(' · ')}</div>`;
   };
   // Vraie cote Winamax (relevé de 5 h 30, js/cotes.js)
