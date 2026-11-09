@@ -35,7 +35,8 @@ App.compte = (() => {
         <button class="btn2" data-acct="new">Créer</button></div></details>
         <p style="margin:10px 0 0"><button class="btn2" data-acct="joues">Paris joués des adhérents</button></p><div id="joues"></div>`;
     }
-    h += `<p style="margin:10px 0 0"><a class="btn2" href="/deconnexion">Se déconnecter</a> <span id="acct-msg" class="muted"></span></p>`;
+    h += `<p style="margin:10px 0 0"><a class="btn2" href="/deconnexion">Se déconnecter</a> <a class="btn2" href="/cgu" target="_blank">Conditions d’utilisation</a> <span id="acct-msg" class="muted"></span></p>
+      <p class="muted" style="margin:8px 0 0">Jouer comporte des risques. Aide : Joueurs Info Service 09 74 75 13 13.</p>`;
     box.innerHTML = h;
     App.club.loadTeams();
   }

@@ -147,3 +147,4 @@
   club ESPN) + bloc « Mon club » accueil (js/club.js ; prochain match, 5 résultats, classement, news ESPN via /api/espn).
 - 09/11 : js/analyse.js = analyse approfondie d'un pari (4 parties : pari en clair, rapport de force, forme/contexte, risques+verdict)
   affichée dans la fenêtre d'analyse (secondHtml/ui.js:360). TV : en-ligne/tv-droits.json (droits par compétition, 45 j, via actu.py).
+- 09/11 : CGU (cgu.html, route publique /cgu du Worker), case obligatoire à la connexion, lien dans Réglages. À faire relire par un juriste.

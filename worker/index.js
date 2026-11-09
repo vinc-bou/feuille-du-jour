@@ -7,7 +7,7 @@
 const REPO = 'vinc-bou/feuille-du-jour';
 const GH = 'https://api.github.com';
 // seuls ces fichiers du dépôt sont servis (jamais les scripts, le cache, les résultats du PC…)
-const ALLOWED = [/^index\.html$/, /^manifest\.webmanifest$/, /^winamax\.json$/, /^js\/[\w.-]+\.js$/, /^css\/[\w.-]+\.css$/,
+const ALLOWED = [/^index\.html$/, /^cgu\.html$/, /^manifest\.webmanifest$/, /^winamax\.json$/, /^js\/[\w.-]+\.js$/, /^css\/[\w.-]+\.css$/,
   /^icons\/[\w.-]+\.(png|svg|ico)$/, /^en-ligne\/[\w.-]+\.json$/];
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
   json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json', png: 'image/png', svg: 'image/svg+xml', ico: 'image/x-icon' };
@@ -67,9 +67,11 @@ const LOGIN = err => `<!doctype html><html lang="fr"><head><meta charset="utf-8"
 <title>L'Analyste</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1115;color:#e8e8e8;font:16px system-ui,sans-serif}
 form{background:#181b22;padding:28px;border-radius:14px;width:min(320px,86vw);display:grid;gap:14px}h1{margin:0;font-size:20px}
 input,button{font:inherit;padding:12px;border-radius:9px;border:1px solid #333;background:#0f1115;color:inherit}button{background:#2f6fed;border:0;font-weight:600}
-p{margin:0;color:#ff7a7a;font-size:14px}</style></head><body><form method="post" action="/connexion"><h1>L'Analyste</h1>
+p{margin:0;color:#ff7a7a;font-size:14px}label{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#b8bdc7;line-height:1.4}
+input[type=checkbox]{padding:0;width:18px;height:18px;margin:0;flex:none}a{color:#7fb0ff}</style></head><body><form method="post" action="/connexion"><h1>L'Analyste</h1>
 <input name="id" placeholder="Identifiant" autocomplete="username" autocapitalize="none" autofocus required>
 <input type="password" name="mdp" placeholder="Mot de passe" autocomplete="current-password" required>
+<label><input type="checkbox" name="cgu" required><span>Je suis majeur(e), j'ai lu et j'accepte les <a href="/cgu" target="_blank">conditions générales d'utilisation</a>. Jouer comporte des risques (aide : 09 74 75 13 13).</span></label>
 ${err ? '<p>Identifiant ou mot de passe incorrect.</p>' : ''}<button>Entrer</button></form></body></html>`;
 const html = (body, status) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
@@ -247,6 +249,12 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/connexion' && req.method === 'POST') return login(req, env);
     if (url.pathname === '/deconnexion') return new Response(null, { status: 303, headers: { Location: '/', ...SEC, 'Set-Cookie': 'analyste=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax' } });
+    if (url.pathname === '/cgu') { // conditions générales : lisibles sans être connecté
+      const res = await repoFile('cgu.html', env, ctx);
+      const out = new Response(res.body, res);
+      Object.entries(SEC).forEach(([k, v]) => out.headers.set(k, v));
+      return out;
+    }
     const me = await session(req, env).catch(() => null);
     if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
     if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1)).catch(e => json({ err: String(e.message || e) }, 500));
