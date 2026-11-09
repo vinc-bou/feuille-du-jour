@@ -61,7 +61,7 @@
     // chaîne vérifiée par l'IA (2 sources concordantes ou le diffuseur lui-même) : prioritaire
     const ia = a && a.match && (state.compos || []).find(c => String(c.match_id) === String(a.match.id) && c.tv);
     if (!ia) return base;
-    return { ...(base || {}), fr: ia.tv.fr, frp: null, verified: true, none: !!ia.tv.none, tvsrc: ia.tv.sources || [], other: ia.tv.other && ia.tv.other.length ? ia.tv.other : (base || {}).other };
+    return { ...(base || {}), fr: ia.tv.fr, frp: null, verified: true, none: !!ia.tv.none, tvsrc: ia.tv.sources || [], comp: !!ia.tv.comp, other: ia.tv.other && ia.tv.other.length ? ia.tv.other : (base || {}).other };
   };
   const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
   const tvChip = (a, big) => {
@@ -71,7 +71,7 @@
     const txt = v.fr && v.fr.length ? v.fr.join(', ') : v.frp ? v.frp : abroad ? abroad : v.none ? 'Pas de diffusion en France' : '';
     if (!txt) return '';
     if (!(v.fr && v.fr.length) && !v.frp && abroad) return `<span class="tvchip prob${big ? ' big' : ''}" title="Pas de chaîne connue en France : diffusé à l’étranger"><svg class="ic"><use href="#i-tv"/></svg>${esc(abroad)}</span>`;
-    return `<span class="tvchip${big ? ' big' : ''}${v.frp && !(v.fr && v.fr.length) ? ' prob' : ''}" title="${v.verified ? 'Chaîne en France vérifiée sur plusieurs sources' : v.frp && !(v.fr && v.fr.length) ? 'Diffuseur habituel de cette compétition (probable)' : 'Chaîne en France'}"><svg class="ic"><use href="#i-tv"/></svg>${esc(txt)}${v.frp && !(v.fr && v.fr.length) ? ' <small>probable</small>' : ''}${v.verified ? ' <small>✓</small>' : ''}</span>`;
+    return `<span class="tvchip${big ? ' big' : ''}${v.frp && !(v.fr && v.fr.length) ? ' prob' : ''}" title="${v.verified && v.comp ? 'Chaîne qui détient les droits de cette compétition (vérifié)' : v.verified ? 'Chaîne en France vérifiée sur plusieurs sources' : v.frp && !(v.fr && v.fr.length) ? 'Diffuseur habituel de cette compétition (probable)' : 'Chaîne en France'}"><svg class="ic"><use href="#i-tv"/></svg>${esc(txt)}${v.frp && !(v.fr && v.fr.length) ? ' <small>probable</small>' : ''}${v.verified ? ' <small>✓</small>' : ''}</span>`;
   };
   const tvLine = a => {
     const v = tvOf(a); if (!v) return '';

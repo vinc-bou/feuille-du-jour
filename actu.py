@@ -181,7 +181,7 @@ def ecrire(path):
         ch = [clean_str(c, 40) for c in (tv.get('chaines') or [])[:3] if clean_str(c, 40)]
         ts = [clean_str(u, 200) for u in (tv.get('sources') or [])[:4] if str(u).startswith('https://')]
         if ch and (len(set(u.split('/')[2] for u in ts)) >= 2 or tv.get('source_officielle') is True and ts):
-            r['tv'] = {'fr': ch, 'sources': ts}
+            r['tv'] = {'fr': ch, 'sources': ts, 'comp': tv.get('par_competition') is True}
         elif tv.get('aucune_diffusion') is True and len(ts) >= 2:
             r['tv'] = {'fr': [], 'none': True, 'sources': ts}
         # pas de chaîne en France : chaîne du pays du championnat, mêmes règles de vérification
@@ -191,6 +191,7 @@ def ecrire(path):
         if tch and clean_str(te.get('pays'), 30) and (len(set(u.split('/')[2] for u in tsr)) >= 2 or te.get('source_officielle') is True and tsr):
             r.setdefault('tv', {'fr': [], 'sources': []})
             r['tv']['other'] = [{'country': clean_str(te.get('pays'), 30), 'ch': c} for c in tch]
+            r['tv']['comp'] = bool(r['tv'].get('comp')) or te.get('par_competition') is True
             r['tv']['sources'] = list(dict.fromkeys(r['tv'].get('sources', []) + tsr))
         if 'tv' not in r and rec.get(mid, {}).get('tv'):
             r['tv'] = rec[mid]['tv']
