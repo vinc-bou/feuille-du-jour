@@ -243,21 +243,21 @@ def appliquer(d, rec, now):
     by_comp = {}
     for a in d['analyses']:
         by_comp.setdefault(a.get('comp'), []).append(str(a['match']['id']))
-    for comp, ids in by_comp.items():  # 1) apprendre
-        for mid in ids:
-            tv = (rec.get(mid) or {}).get('tv')
-            if tv and tv.get('comp') and (tv.get('fr') or tv.get('other') or tv.get('none') or tv.get('stream_ok')):
-                old = dr.get(comp) if droit_valide(dr, comp) else {}
-                if (tv.get('fr') or tv.get('other') or tv.get('none')) or not old:
-                    # on fusionne avec ce qui est déjà en mémoire (le streaming s'ajoute à la chaîne, il ne la remplace pas)
-                    fr = list(dict.fromkeys((old.get('fr') or []) + tv.get('fr', [])))
-                    oth = list({(o['country'], o['ch']): o for o in (old.get('other') or []) + tv.get('other', [])}.values())
-                    dr[comp] = {'fr': fr, 'other': oth, 'none': bool(tv.get('none')) and not fr and not oth,
-                                'sources': list(dict.fromkeys((old.get('sources') or []) + tv.get('sources', [])))[:6],
-                                'at': old.get('at', now) if old else now, 'stream_at': old.get('stream_at', 0) if old else 0}
-                if tv.get('stream_ok'):
-                    dr.setdefault(comp, {'fr': [], 'other': [], 'none': False, 'sources': [], 'at': now})['stream_at'] = now
-                break
+    for comp, ids in by_comp.items():  # 1) apprendre (on regarde TOUS les matchs de la compétition, pas seulement le premier)
+        tvs = [(rec.get(mid) or {}).get('tv') for mid in ids]
+        tvs = [t for t in tvs if t and t.get('comp') and (t.get('fr') or t.get('other') or t.get('none') or t.get('stream_ok'))]
+        if not tvs:
+            continue
+        old = dr.get(comp) if droit_valide(dr, comp) else {}
+        fr = list(dict.fromkeys((old.get('fr') or []) + [c for t in tvs for c in t.get('fr', [])]))
+        oth = list({(o['country'], o['ch']): o for o in (old.get('other') or []) + [o for t in tvs for o in t.get('other', [])]}.values())
+        src = list(dict.fromkeys((old.get('sources') or []) + [u for t in tvs for u in t.get('sources', [])]))[:6]
+        none = any(t.get('none') for t in tvs) and not fr and not oth
+        if fr or oth or none or not old:
+            dr[comp] = {'fr': fr, 'other': oth, 'none': none, 'sources': src,
+                        'at': old.get('at', now) if old else now, 'stream_at': old.get('stream_at', 0) if old else 0}
+        if any(t.get('stream_ok') for t in tvs):
+            dr.setdefault(comp, {'fr': [], 'other': [], 'none': False, 'sources': [], 'at': now})['stream_at'] = now
     k = 0
     for a in d['analyses']:  # 2) appliquer
         mid = str(a['match']['id'])
