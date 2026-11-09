@@ -818,3 +818,7 @@ body { background: radial-gradient(1100px 620px at 78% -8%, rgba(52, 211, 153, .
 .refresh:hover { color: var(--accent); border-color: var(--accent); }
 .refresh.spin svg { animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+/* Pastille TV dans les listes compactes */
+.it .tvchip, .lcomp .tvchip, .hm .tvchip, .mini .tvchip, .hchips .tvchip { font-size: 10.5px; padding: 1px 7px; vertical-align: middle; margin-left: 4px; }
+.it small + .tvchip { display: inline-flex; margin: 3px 0 0; }
+.hchips .tvchip { margin-left: 0; }
