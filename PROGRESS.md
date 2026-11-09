@@ -137,17 +137,14 @@
   (poss−50)/10 (gain hors échantillon dans les 2 sens). « Transition contre possession » : pas d'effet propre (l'équipe
   sans ballon gagne MOINS que prévu, 11 % vs 17 %). Affichage : classements dom/ext, possession, tag « Choc dom/ext ».
   Non testé : effet une fois mélangé aux bookmakers (MKW 0,7).
-- À faire : cartes pour Combinés/Matchs, finitions éventuelles selon l'avis de l'utilisateur.
 ## Sources étudiées et écartées (2026-11-06)
 - API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
 - Archive tennis Sackmann (miroir) : arrêtée au 25/06/2026. TML-Database : 2026 incomplet. ClubElo : en panne.
 ## Limites connues / à faire
 - Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
   ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles.
-- FAIT (09/11) passage privé : js/backup.js (sauvegarde/restauration + pont iframe ancienne adresse -> *.workers.dev),
-  worker/ (Worker « analyste » : sert le dépôt privé via jeton GH lecture, Cloudflare Access vérifié par JWT, crons
-  */30 compos si match proche + cotes 3h30/4h30/5h), worker.yml (secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
-  WORKER_GH_TOKEN, ACCESS_TEAM, ACCESS_AUD). 09/11 : Worker déployé (https://analyste.igo-famille-relais.workers.dev), okOrigin restreint.
-  Comptes : admin = ADMIN_ID (vinc) + APP_PASSWORD ; autres comptes en KV (u:id, PBKDF2), données synchro d:id (js/backup.js sync, js/compte.js Réglages ; admin voit les paris Joué de tous via /api/joues). 09/11 : dépôt privé, Pages coupé, compos cron 2 h, QR/partage nouvelle adresse. Reste : surveiller minutes Actions.
+- FAIT (09/11) passage privé : Worker « analyste » (worker/, worker.yml) sert le dépôt privé, crons compos/cotes, KV
+  analyste-donnees. Comptes : admin vinc + APP_PASSWORD, autres en KV (u:id PBKDF2), données d:id (backup.js sync),
+  js/compte.js (Réglages, admin voit paris Joué via /api/joues). Pages coupé, compos cron 2 h. Surveiller minutes Actions.
 - 09/11 : Combinés et Matchs en cartes (.hc ccard/mcard). Fiche adhérent (KV p:id ; pseudo, mail, âge ≥18, région, sport,
   club ESPN) + bloc « Mon club » accueil (js/club.js ; prochain match, 5 résultats, classement, news ESPN via /api/espn).
