@@ -147,4 +147,5 @@
 - EN COURS (08/11) passage privé : js/backup.js (sauvegarde/restauration + pont iframe ancienne adresse -> *.workers.dev),
   worker/ (Worker « analyste » : sert le dépôt privé via jeton GH lecture, Cloudflare Access vérifié par JWT, crons
   */30 compos si match proche + cotes 3h30/4h30/5h), worker.yml (secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
-  WORKER_GH_TOKEN, ACCESS_TEAM, ACCESS_AUD). Reste : jetons, Access, test, restreindre okOrigin, dépôt privé, compos cron 2 h.
+  WORKER_GH_TOKEN, ACCESS_TEAM, ACCESS_AUD). 09/11 : Worker déployé (https://analyste.igo-famille-relais.workers.dev), okOrigin restreint.
+  Reste : Access (+ secrets ACCESS_*), test, dépôt privé, compos cron 2 h, Pages off.

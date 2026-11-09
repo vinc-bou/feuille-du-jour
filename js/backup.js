@@ -3,7 +3,7 @@
 App.backup = (() => {
   const STORES = ['history', 'kv'];
   const OLD = 'https://vinc-bou.github.io';
-  const okOrigin = o => /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(workers|pages)\.dev$/.test(o) || /^http:\/\/localhost(:\d+)?$/.test(o);
+  const okOrigin = o => o === 'https://analyste.igo-famille-relais.workers.dev' || /^http:\/\/localhost(:\d+)?$/.test(o);
   async function dump() {
     const out = { app: 'L-Analyste', v: 1, at: Date.now(), data: {} };
     for (const s of STORES) out.data[s] = await App.db.all(s);
