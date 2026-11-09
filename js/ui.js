@@ -1123,7 +1123,7 @@ ${App.compte.html()}
       .sort((a, b) => (a.ts <= now) - (b.ts <= now) || b.p - a.p);
     const intro = `<div class="sh" style="margin-bottom:6px"><h2>Buteurs du jour</h2><span class="sub">${list.length} joueur${list.length > 1 ? 's' : ''} analysé${list.length > 1 ? 's' : ''}</span></div>
       <p class="why"><b>À savoir</b>Un buteur marque rarement plus d’une fois sur deux, même le meilleur attaquant : ces paris ont des cotes plus hautes (souvent 1,8 à 3) mais sont bien plus risqués que la sélection. À jouer petit, et seulement si Winamax propose au moins la cote mini. Si le joueur ne joue pas, Winamax rembourse en général le pari ; s’il entre en cours de match, le pari compte.</p>`;
-    if (!list.length) return intro + `<div class="empty">Aucun pari buteur pour cette journée.${r.ranAt < Date.parse('2026-11-09') ? ' Les buteurs seront gardés à partir de la prochaine analyse (cette nuit).' : ''}</div>`;
+    if (!list.length) return intro + `<div class="empty">Aucun pari buteur pour cette journée : ${r.analyses.some(a => a.sport === 'soccer') ? 'les matchs de foot du jour sont dans des championnats où les buteurs ne sont pas suivis (féminines, divisions inférieures, coupes)' : 'pas de match de foot analysé'}. Les buteurs reviennent dès qu’un grand championnat joue (Ligue 1, Premier League, Liga, Serie A, Bundesliga…).</div>`;
     return intro + `<section class="bets">${list.slice(0, 60).map((b, i) => {
       const { side, team, opp } = scorerTeam(b), x = b.a.match, on = state.played.has(b.id), started = b.ts <= now;
       const st = b.lineup;
