@@ -1187,7 +1187,8 @@ ${App.compte.html()}
   async function render() { await renderView(); if (state.sheet) renderSheet(); }
   App.ui = { render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }),
     find: id => state.result && !state.result.replay ? state.result.analyses.find(x => String(x.match.id) === String(id)) : null,
-    openMatch: id => openSheet({ match: 'm' + id }) };
+    openMatch: id => openSheet({ match: 'm' + id }),
+    detail: a => detailHtml(a, null), teams: a => teamsHtml(a) };
   function showLive(i) {
     const sl = view.querySelectorAll('.lcard .lslide'); if (sl.length < 2) return;
     state.liveIdx = ((i % sl.length) + sl.length) % sl.length;

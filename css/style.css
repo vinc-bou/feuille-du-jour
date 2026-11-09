@@ -752,3 +752,13 @@ body.sheet-open { overflow: hidden; }
 .cl-ev.a { opacity: .85; }
 .cl-stats td, .cl-stats th { text-align: center; }
 .shtitle { display: grid; gap: 2px; } .shtitle b { font-size: 18px; }
+.crest { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; }
+.cl-pred .crest { display: block; width: 40px; height: 40px; margin: 0 auto 6px; }
+.cl-pred .crest.nul { display: grid; place-items: center; font-size: 22px; font-weight: 700; color: var(--muted); border-radius: 50%; border: 1px solid var(--line2); }
+.cl-score .crest { width: 44px; height: 44px; margin: 0 10px; }
+.cl-score span { display: flex; align-items: center; } .cl-score span:first-child { justify-content: flex-end; }
+.cl-compo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cl-team { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; } .cl-team .crest { width: 22px; height: 22px; }
+.cl-pl { display: grid; grid-template-columns: 26px 1fr; padding: 3px 0; border-bottom: 1px solid var(--line2); font-size: 13.5px; }
+.cl-pl .num { color: var(--muted); } .cl-subh { margin: 8px 0 2px; font-size: 12px; }
+@media (max-width: 600px) { .cl-compo { grid-template-columns: 1fr; } }
