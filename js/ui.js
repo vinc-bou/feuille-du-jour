@@ -922,9 +922,9 @@
 <fieldset style=""><legend>Mes données</legend><p class="muted" style="margin:0 0 8px">Votre historique, vos paris « Joué » et vos réglages sont enregistrés dans ce navigateur. Gardez-en une copie, ou transférez-les sur un autre appareil.</p>
       <button class="btn2" data-bk="save">Sauvegarder mes données</button> <label class="btn2" style="cursor:pointer">Restaurer une sauvegarde<input type="file" accept=".json,application/json" data-bk="load" hidden></label> <span id="bkmsg" class="muted"></span></fieldset>
       <fieldset><legend>Partager l’app</legend>
-        <div class="share"><img src="icons/qr.svg" alt="QR code de l’adresse de L’Analyste" width="168" height="168">
+        <div class="share"><img src="icons/qr.svg?v=2" alt="QR code de l’adresse de L’Analyste" width="168" height="168">
           <div><p>Votre ami scanne ce code avec l’appareil photo de son téléphone : l’app s’ouvre. Il peut ensuite l’ajouter à son écran d’accueil (menu du navigateur → « Ajouter à l’écran d’accueil »).</p>
-          <p class="muted">Adresse : <b>vinc-bou.github.io/feuille-du-jour</b><br>Il voit les mêmes analyses que vous. Ses paris « Joué », son portefeuille et ses réglages restent sur son téléphone : il ne voit pas les vôtres. Les alertes sur le téléphone (ntfy) ne sont pas partagées.</p>
+          <p class="muted">Adresse : <b>analyste.igo-famille-relais.workers.dev</b> (mot de passe à lui donner)<br>Il voit les mêmes analyses que vous. Ses paris « Joué », son portefeuille et ses réglages restent sur son téléphone : il ne voit pas les vôtres. Les alertes sur le téléphone (ntfy) ne sont pas partagées.</p>
           <button class="pill" data-share>Envoyer le lien…</button></div></div>
       </fieldset>
       <fieldset><legend>Sélection</legend>
@@ -1326,7 +1326,7 @@
     const gh = e.target.closest('[data-gohist]');
     if (gh) { state.hv.per = gh.dataset.gohist; state.hv.pie = null; goTab('history'); return; }
     if (e.target.closest('[data-share]')) {
-      const url = 'https://vinc-bou.github.io/feuille-du-jour/';
+      const url = 'https://analyste.igo-famille-relais.workers.dev/';
       try { if (navigator.share) await navigator.share({ title: 'L’Analyste', text: 'L’Analyste : analyse des matchs du jour', url }); else { await navigator.clipboard.writeText(url); e.target.textContent = 'Lien copié ✓'; } } catch (err) { /* partage annulé */ }
       return;
     }

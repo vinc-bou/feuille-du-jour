@@ -7,7 +7,6 @@ App.marche = (() => {
   const { t, m, d } = App;
   const SPORT = { soccer: 'soccer', basketball: 'basket', hockey: 'hockey', handball: 'handball', volleyball: 'volley', rugby: 'rugby' };
   const UNIT = { basketball: 'points', hockey: 'buts', handball: 'buts', rugby: 'points', volleyball: 'points' };
-  const PAGES = 'https://vinc-bou.github.io/feuille-du-jour/';
   const fl = l => t.num(Math.abs(l), 1);
 
   async function fetchFirst(urls) {
@@ -22,7 +21,7 @@ App.marche = (() => {
   const load = day => fetchFirst([`/api/marche?day=${day}`]);
   let scoresCache = null;
   async function scores() {
-    if (!scoresCache) scoresCache = (await fetchFirst(['/api/scores-api', 'en-ligne/scores-api.json', PAGES + 'en-ligne/scores-api.json'])) || {};
+    if (!scoresCache) scoresCache = (await fetchFirst(['/api/scores-api', 'en-ligne/scores-api.json'])) || {};
     return scoresCache;
   }
 

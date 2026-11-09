@@ -504,7 +504,7 @@ App.engine = (() => {
   async function loadRemote() {
     await Promise.all([App.winamax.ready, App.cotes.ready]);
     const found = [];
-    for (const url of ['/api/last-analysis', 'en-ligne/dernier.json', 'https://vinc-bou.github.io/feuille-du-jour/en-ligne/dernier.json']) {
+    for (const url of ['/api/last-analysis', 'en-ligne/dernier.json']) {
       try {
         const res = await fetch(url, { cache: 'no-store' });
         if (res.ok && (res.headers.get('content-type') || '').includes('json')) found.push(await res.json());
