@@ -12,7 +12,8 @@
 "https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
 "https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -27,7 +28,8 @@
 "https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
 "https://www.thesportsdb.com/league/5619-polish-plusliga"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "Italy · Lega A": {
 "fr": [],
@@ -42,7 +44,8 @@
 "https://www.sportcal.com/news/sky-italia-secures-domestic-lega-basket-serie-a-rights-to-2028/",
 "https://sport.sky.it/basket/serie-a/2026/08/03/calendario-lega-basket-serie-a-2026-2027"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "ATP · Bybit Stockholm Open": {
 "fr": [],
@@ -61,7 +64,8 @@
 "https://tennisconnected.com/atp-stockholm-open-and-wta-finals-2026-live-streaming-where-to-watch-tennis-online-and-on-tv-worldwide/",
 "https://vegastennis.com/2026-atp-stockholm-open-wta-finals-live-stream-online-tv-guide/"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "Denmark · 1. Division": {
 "fr": [],
@@ -76,7 +80,8 @@
 "https://www.svgeurope.org/blog/news-roundup/viaplay-group-extends-danish-3f-superliga-football-rights-to-2030/",
 "https://www.sportbusiness.com/news/nent-to-stream-all-danish-1st-division-matches-on-viaplay/"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "Romania · Liga I": {
 "fr": [],
@@ -95,7 +100,8 @@
 "https://infocons.ro/incepe-superliga-2026-2027-programul-complet-al-meciurilor-echipele-si-cele-mai-asteptate-derby-uri/",
 "https://newsweek.ro/sport/unde-se-vad-meciurile-de-fotbal-din-liga-1-de-anul-viitor-s-au-platit-peste-100-milioane-eur"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "Spain · Primera División Femenina": {
 "fr": [],
@@ -110,7 +116,8 @@
 "https://www.advanced-television.com/?p=290650",
 "https://futboltotal.futbol/league/primera-division-femenina/noticias/donde-ver-liga-f-jornada-7-horarios-tv"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "Germany · BBL": {
 "fr": [],
@@ -125,7 +132,8 @@
 "https://www.news.de/sport/860031248/niners-chemnitz-phoenix-hagen-bbl-livestream-basketball-bundesliga-am-27-09-2026-in-chemnitz-anfahrt-und-tickets/1/",
 "https://www.horizont.net/medien/nachrichten/basketball-bundesliga-und-pokal-laufen-in-der-neuen-saison-beim-sportsender-dyn-214818"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "FA Cup": {
 "fr": [],
@@ -144,7 +152,8 @@
 "https://www.skymedia.co.uk/opportunities/mens-fa-cup-on-tnt-sports-2026-2028/",
 "https://www.techradar.com/how-to-watch/football/fa-cup-2026-27-live-free"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "Spain · Segunda División": {
 "fr": [],
@@ -159,32 +168,40 @@
 "https://www.xatakamovil.com/multimedia/donde-ver-laliga-hypermotion-2026-2027-plataformas-canales-operadores-que-ofrecen-segunda-division-esta-temporada",
 "https://www.vodafone.es/c/conectate/plataformas-streaming/dazn/donde-ver-el-futbol"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 0
 },
 "WTA · FAGE WTA Finals Indian Wells": {
 "fr": [
-"beIN Sports"
+"beIN Sports",
+"beIN SPORTS CONNECT (streaming)"
 ],
 "other": [],
 "none": false,
 "sources": [
 "https://www.flashscore.fr/actualites/tennis-finals-indian-wells-wta-simples-finales-wta-2026-ou-regarder-le-masters-de-tennis-feminin-en-france/OhKXJzHc/",
-"https://www.cbnews.fr/node/102891"
+"https://www.cbnews.fr/node/102891",
+"https://www.universtennis.com/2026/11/09/wta-finals-groupes-dates-programme-joueuses-prize-money-diffusion-tv-tout-savoir/"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 1794253540.0080369
 },
 "NBA": {
 "fr": [
 "beIN Sports",
-"Prime Video"
+"Prime Video",
+"NBA League Pass (streaming)"
 ],
 "other": [],
 "none": false,
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891"
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html"
 ],
-"at": 1794250612.5209067
+"at": 1794250612.5209067,
+"stream_at": 1794253492.0350413
 },
 "Portugal · Segunda Liga": {
 "fr": [],
@@ -196,13 +213,19 @@
 {
 "country": "Portugal",
 "ch": "Sport TV Multiscreen"
+},
+{
+"country": "Portugal",
+"ch": "Sport TV Multiscreen (streaming)"
 }
 ],
 "none": false,
 "sources": [
 "https://www.abola.pt/noticias/onde-da-a-bola-hoje-pode-ver-em-direto-na-tv-2026110814305007705",
-"https://www.livesoccertv.com/teams/portugal/torreense/"
+"https://www.livesoccertv.com/teams/portugal/torreense/",
+"https://www.sporttv.pt/guia"
 ],
-"at": 1794250612.0974984
+"at": 1794250612.0974984,
+"stream_at": 1794253492.0350413
 }
 }
