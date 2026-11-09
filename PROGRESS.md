@@ -144,7 +144,7 @@
 ## Limites connues / à faire
 - Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
   ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles.
-- EN COURS (08/11) passage privé : js/backup.js (sauvegarde/restauration + pont iframe ancienne adresse -> *.workers.dev),
+- FAIT (09/11) passage privé : js/backup.js (sauvegarde/restauration + pont iframe ancienne adresse -> *.workers.dev),
   worker/ (Worker « analyste » : sert le dépôt privé via jeton GH lecture, Cloudflare Access vérifié par JWT, crons
   */30 compos si match proche + cotes 3h30/4h30/5h), worker.yml (secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
   WORKER_GH_TOKEN, ACCESS_TEAM, ACCESS_AUD). 09/11 : Worker déployé (https://analyste.igo-famille-relais.workers.dev), okOrigin restreint.
