@@ -72,7 +72,7 @@ input[type=checkbox]{padding:0;width:18px;height:18px;margin:0;flex:none}a{color
 <input name="id" placeholder="Identifiant" autocomplete="username" autocapitalize="none" autofocus required>
 <input type="password" name="mdp" placeholder="Mot de passe" autocomplete="current-password" required>
 <label><input type="checkbox" name="cgu" required><span>Je suis majeur(e), j'ai lu et j'accepte les <a href="/cgu" target="_blank">conditions générales d'utilisation</a>. Jouer comporte des risques (aide : 09 74 75 13 13).</span></label>
-${err ? '<p>Identifiant ou mot de passe incorrect.</p>' : ''}<button>Entrer</button></form></body></html>`;
+${err ? `<p>${typeof err === 'string' ? err : 'Identifiant ou mot de passe incorrect.'}</p>` : ''}<button>Entrer</button></form></body></html>`;
 const html = (body, status) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
 
@@ -80,6 +80,8 @@ async function login(req, env) {
   const f = await req.formData().catch(() => null);
   const id = String((f && f.get('id')) || '').trim().toLowerCase(), p = String((f && f.get('mdp')) || '');
   let v = null;
+  const cgu = !!(f && f.get('cgu')); // acceptation obligatoire, vérifiée ici et pas seulement dans le navigateur
+  if (!cgu) return html(LOGIN(false, 'Vous devez accepter les conditions générales d\'utilisation pour entrer.'), 403);
   if (env.APP_PASSWORD && okId(id) && p) {
     if (id === ADMIN(env)) {
       if (same(await hmac(env, 'pw:' + p), await hmac(env, 'pw:' + env.APP_PASSWORD))) v = 0;
@@ -87,7 +89,7 @@ async function login(req, env) {
       const u = await getUser(env, id);
       if (u && same(await pbkdf2(p, u.salt), u.hash)) {
         v = u.v;
-        if (!u.last || Date.now() - u.last > 6 * 3600e3) { u.last = Date.now(); await putUser(env, id, u); }
+        if (!u.cgu || !u.last || Date.now() - u.last > 6 * 3600e3) { u.last = Date.now(); u.cgu = { v: '2026-11-09', at: Date.now() }; await putUser(env, id, u); }
       }
     }
   }
