@@ -143,21 +143,23 @@ App.deep = (() => {
   }
 
   /* ---------- 4. Verdict ---------- */
-  function verdict(b, a) {
-    const out = [`Probabilité calculée : ${pc(b.p)} (${fois(b.p)}). Cote minimale pour que le pari soit rentable à long terme : ${t.odd(b.p)}.`];
-    const w = App.cotes && App.cotes.info ? App.cotes.info(b) : null;
+  function verdict(b, a, o) {
+    o = o || {};
+    const out = [`Probabilité calculée${o.past ? ' avant le match' : ''} : ${pc(b.p)} (${fois(b.p)}). Cote minimale pour que le pari soit rentable à long terme : ${t.odd(b.p)}.`];
+    const w = App.cotes && App.cotes.info ? App.cotes.info(b) : (o.wx ? { odd: o.wx } : null);
     if (w && w.odd) {
-      const ev = w.odd * b.p - 1;
-      out.push(`La cote Winamax relevée ce matin est de ${t.num(w.odd, 2)} : ${ev >= 0.03 ? `elle dépasse la cote minimale, le pari a une valeur positive estimée à ${Math.round(ev * 100)} %.` : ev >= -0.01 ? 'elle est à peu près au niveau de la cote minimale : pari correct, sans avantage net.' : 'elle est en dessous de la cote minimale : à ce prix, le pari ne vaut pas le coup.'}`);
-    } else out.push('Vérifiez la cote sur Winamax au moment de jouer : en dessous de la cote minimale, passez votre tour.');
+      const ev = w.odd * b.p - 1, V = o.past ? ['était', 'dépassait', 'était', 'était', 'ne valait pas'] : ['est', 'dépasse', 'est', 'est', 'ne vaut pas'];
+      out.push(`La cote Winamax relevée ${o.past ? 'le matin du match' : 'ce matin'} ${V[0]} de ${t.num(w.odd, 2)} : ${ev >= 0.03 ? `elle ${V[1]} la cote minimale, valeur positive estimée à ${Math.round(ev * 100)} %.` : ev >= -0.01 ? `elle ${V[2]} à peu près au niveau de la cote minimale : pari correct, sans avantage net.` : `elle ${V[3]} en dessous de la cote minimale : à ce prix, le pari ${V[4]} le coup.`}`);
+    } else if (!o.past) out.push('Vérifiez la cote sur Winamax au moment de jouer : en dessous de la cote minimale, passez votre tour.');
     const c = b.conf;
-    out.push(c >= 0.8 ? 'Données abondantes sur ce match : la confiance est haute.' : c >= 0.6 ? 'Données correctes mais incomplètes : confiance moyenne.' : 'Peu de données exploitables : confiance faible, à jouer petit ou à éviter.');
+    out.push(c >= 0.8 ? (o.past ? 'Données abondantes sur ce match : la confiance était haute.' : 'Données abondantes sur ce match : la confiance est haute.') : c >= 0.6 ? 'Données correctes mais incomplètes : confiance moyenne.' : 'Peu de données exploitables : confiance faible, à jouer petit ou à éviter.');
+    if (o.result) out.push({ won: 'Résultat : pari gagné.', lost: 'Résultat : pari perdu — ' + (b.p >= 0.7 ? 'un cas sur ' + Math.round(1 / (1 - b.p)) + ' environ, cela arrive même aux paris les plus sûrs.' : 'cela fait partie des cas prévus par la probabilité.'), void: 'Résultat : pari annulé (remboursé).' }[o.result] || '');
     return out;
   }
 
   const sec = (title, arr, cls) => arr && arr.length ? `<h4>${title}</h4>${arr.length > 2 || cls === 'ul' ? `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : arr.map(x => `<p>${esc(x)}</p>`).join('')}` : '';
 
-  function deep(b) {
+  function deep(b, o) {
     const a = b && b.a;
     if (!a) return '';
     try {
@@ -166,8 +168,8 @@ App.deep = (() => {
         ${sec('Le pari en clair', [plain(b, a)])}
         ${sec('Rapport de force', body.rapport)}
         ${sec('Forme et contexte', body.contexte, 'ul')}
-        ${sec('Ce qui peut faire perdre ce pari', body.risques, 'ul')}
-        ${sec('Verdict', verdict(b, a))}</div>`;
+        ${sec(o && o.past ? 'Ce qui pouvait faire perdre ce pari' : 'Ce qui peut faire perdre ce pari', o && o.past ? body.risques.filter(x => !/horaires|compositions avant|avant de jouer/.test(x)) : body.risques, 'ul')}
+        ${sec(o && o.past ? 'Bilan' : 'Verdict', verdict(b, a, o))}</div>`;
     } catch (e) { console.warn('Analyse approfondie', e); return ''; }
   }
   return deep;

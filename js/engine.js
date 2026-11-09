@@ -350,9 +350,17 @@ App.engine = (() => {
   }
 
   /* ---------- Historique ---------- */
+  // photo de l'analyse du match, gardée avec le pari pour pouvoir réafficher l'analyse approfondie dans l'historique
+  const snap = a => !a ? undefined : ({ sport: a.sport, surface: a.surface, bestOf: a.bestOf, conf: a.conf, analysisType: a.analysisType, lh: a.lh, la: a.la,
+    p1: a.p1, pX: a.pX, p2: a.p2, fav: a.fav, market: a.market, tags: a.tags, factors: (a.factors || []).slice(0, 14),
+    forms: a.forms ? { h: (a.forms.h || []).slice(0, 6).map(x => ({ r: x.r })), a: (a.forms.a || []).slice(0, 6).map(x => ({ r: x.r })) } : undefined,
+    standings: a.standings ? { h: a.standings.h && { rank: a.standings.h.rank }, a: a.standings.a && { rank: a.standings.a.rank } } : undefined,
+    compo: a.compo && a.compo.why ? { why: a.compo.why.slice(0, 3) } : undefined,
+    scorers: (a.scorers || []).slice(0, 8).map(x => ({ name: x.name, g: x.g, share: x.share })),
+    match: { h: a.match.h && { short: a.match.h.short, name: a.match.h.name }, a: a.match.a && { short: a.match.a.short, name: a.match.a.name }, players: a.match.players && a.match.players.map(p => ({ name: p.name })) } });
   const slim = b => ({ id: b.id, label: b.label, group: b.group, p: b.p, conf: b.conf, settle: b.settle, ref: b.ref,
     matchName: b.matchName, comp: b.comp, sport: b.sport, ts: b.ts, rank: b.rank, notes: b.notes,
-    why: b.why || (b.a ? App.why(b) : ''), factors: b.factors || (b.a ? (b.a.factors || []).slice(0, 10) : []) });
+    an: b.an || snap(b.a), why: b.why || (b.a ? App.why(b) : ''), factors: b.factors || (b.a ? (b.a.factors || []).slice(0, 10) : []) });
 
   async function saveHistory(dayKey, top, combos, at, app) {
     const H = combos.hard || [];

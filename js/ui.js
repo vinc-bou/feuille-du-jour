@@ -474,13 +474,15 @@
     const b = v.bet;
     const at = v.at || v.savedAt;
     // pronostics enregistrés avant cette version : on retrouve l'analyse si elle est encore chargée
-    const live = !b.why ? findBet(b.id) : null;
+    const live = !b.why || !b.an ? findBet(b.id) : null;
+    const dopt = { past: true, result: v.result, wx: v.wx };
+    const deepHtml = (b.an ? App.deep({ ...b, a: b.an }, dopt) : '') || (live ? App.deep(live, dopt) : '');
     const why = b.why || (live ? App.why(live) : '');
     const factors = (b.factors && b.factors.length) ? b.factors : live ? live.a.factors : [];
     return `<div style="color:var(--muted);margin-bottom:6px">Pronostic donné le ${esc(longDate(at))} à ${d.hm(at)} · match le ${esc(longDate(b.ts))} à ${d.hm(b.ts)} · ${esc(App.fr.comp(b.comp))} · fiabilité ${t.pct(b.p)} · cote mini ${t.odd(b.p)}</div>
       ${v.adj ? `<div class="compobox"><b>Avec la composition officielle</b> (${d.hm(v.adj.at)}) : <strong>${t.pct(v.adj.p)}</strong> au lieu de ${t.pct(v.adj.p0)} la nuit${v.adj.note ? ` · ${esc(v.adj.note)}` : ''}<ul>${(v.adj.why || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
-      ${why ? whyHtml(why) : '<p class="why">Analyse détaillée non enregistrée pour ce pronostic (donné avant la mise à jour du 6 novembre).</p>'}
-      ${factors.length ? `<h4>Analyse</h4><ul>${factors.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}`;
+      ${deepHtml || (why ? whyHtml(why) : '<p class="why">Analyse détaillée non enregistrée pour ce pronostic (donné avant la mise à jour du 6 novembre).</p>')}
+      ${!deepHtml && factors.length ? `<h4>Analyse</h4><ul>${factors.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}`;
   }
   // Tri des listes de l'historique (choix gardé pour la session)
   const HSORT = [['auto', 'Par défaut'], ['time', 'Heure'], ['rel', 'Fiabilité'], ['oddUp', 'Cote ↑'], ['oddDown', 'Cote ↓'],
