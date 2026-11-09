@@ -704,3 +704,6 @@ body.sheet-open { overflow: hidden; }
 .hero .hbg img.r { left: calc(73% - 220px); transform: translateY(-50%) rotate(10deg); }
 .hero > div:not(.hbg) { position: relative; z-index: 1; }
 @media (max-width: 860px) { .hero .hbg img { width: 260px; height: 260px; top: 62%; opacity: .09; } .hero .hbg img.l { left: calc(30% - 130px); } .hero .hbg img.r { left: calc(70% - 130px); } }
+.acct-form { display: grid; gap: 8px; margin: 8px 0; max-width: 340px; }
+.acct-form input { padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font: inherit; }
+.acct-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }

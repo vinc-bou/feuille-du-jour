@@ -33,6 +33,15 @@ jobs:
           echo "longueur jeton : ${#T} ; longueur Account ID : ${#A}"
       - name: Installer wrangler
         run: npm install -g wrangler@4
+      - name: Espace de stockage KV (comptes et données synchronisées)
+        working-directory: worker
+        run: |
+          kvid() { wrangler kv namespace list 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const a=JSON.parse(s.slice(s.indexOf("[")));const x=a.find(n=>n.title==="analyste-donnees");console.log(x?x.id:"")}catch(e){console.log("")}})'; }
+          ID=$(kvid)
+          if [ -z "$ID" ]; then wrangler kv namespace create analyste-donnees >/dev/null; ID=$(kvid); fi
+          [ -n "$ID" ] || { echo "Espace KV introuvable"; exit 1; }
+          { echo; echo '[[kv_namespaces]]'; echo 'binding = "DB"'; echo "id = \"$ID\""; } >> wrangler.toml
+          echo "espace KV : ok"
       - name: Déployer
         working-directory: worker
         run: wrangler deploy
@@ -40,11 +49,7 @@ jobs:
         working-directory: worker
         env:
           GH_TOKEN_W: ${{ secrets.WORKER_GH_TOKEN }}
-          ACCESS_TEAM: ${{ secrets.ACCESS_TEAM }}
-          ACCESS_AUD: ${{ secrets.ACCESS_AUD }}
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
         run: |
           if [ -n "$APP_PASSWORD" ]; then printf '%s' "$APP_PASSWORD" | wrangler secret put APP_PASSWORD; fi
           printf '%s' "$GH_TOKEN_W" | tr -d '[:space:]' | wrangler secret put GH_TOKEN
-          if [ -n "$ACCESS_TEAM" ]; then printf '%s' "$ACCESS_TEAM" | tr -d '[:space:]' | wrangler secret put ACCESS_TEAM; fi
-          if [ -n "$ACCESS_AUD" ]; then printf '%s' "$ACCESS_AUD" | tr -d '[:space:]' | wrangler secret put ACCESS_AUD; fi

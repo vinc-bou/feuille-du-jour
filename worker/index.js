@@ -1,6 +1,6 @@
 /* L'Analyste — programme Cloudflare (Worker).
-   1. Sert l'app à partir du dépôt GitHub privé, uniquement aux personnes autorisées (Cloudflare Access :
-      connexion par code reçu par e-mail). Le jeton GitHub (lecture seule) reste un secret du Worker.
+   1. Sert l'app à partir du dépôt GitHub privé, uniquement aux personnes qui ont un compte
+      (identifiant + mot de passe). Le jeton GitHub (lecture seule) reste un secret du Worker.
    2. Déclenche à l'heure les tâches GitHub : surveillance des compos (seulement près des matchs de la
       sélection) et relevé des cotes du matin — le planning de GitHub saute souvent des lancements. */
 
@@ -12,33 +12,16 @@ const ALLOWED = [/^index\.html$/, /^manifest\.webmanifest$/, /^winamax\.json$/, 
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
   json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json', png: 'image/png', svg: 'image/svg+xml', ico: 'image/x-icon' };
 
-/* ---------- Vérification de la connexion Cloudflare Access (jeton signé) ---------- */
-const b64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), c => c.charCodeAt(0));
-let certs = null, certsAt = 0;
-async function accessOk(req, env) {
-  if (!env.ACCESS_TEAM || !env.ACCESS_AUD) return false; // pas encore configuré : on refuse (fermé par défaut)
-  const jwt = req.headers.get('Cf-Access-Jwt-Assertion');
-  if (!jwt) return false;
-  const [h, p, sig] = jwt.split('.');
-  if (!sig) return false;
-  const head = JSON.parse(new TextDecoder().decode(b64u(h)));
-  const pay = JSON.parse(new TextDecoder().decode(b64u(p)));
-  const aud = Array.isArray(pay.aud) ? pay.aud : [pay.aud];
-  if (!aud.includes(env.ACCESS_AUD) || !(pay.exp * 1000 > Date.now()) || pay.iss !== `https://${env.ACCESS_TEAM}.cloudflareaccess.com`) return false;
-  if (!certs || Date.now() - certsAt > 3600e3) {
-    certs = (await (await fetch(`https://${env.ACCESS_TEAM}.cloudflareaccess.com/cdn-cgi/access/certs`)).json()).keys;
-    certsAt = Date.now();
-  }
-  const jwk = certs.find(k => k.kid === head.kid);
-  if (!jwk) return false;
-  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
-  return crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sig), new TextEncoder().encode(`${h}.${p}`));
-}
-
-/* ---------- Connexion par mot de passe (secret APP_PASSWORD) ----------
-   Après le bon mot de passe, un cookie signé (HMAC) est valable 180 jours. Changer le mot de passe déconnecte tout le monde. */
+/* ---------- Comptes individuels ----------
+   Administrateur : identifiant ADMIN_ID (« vinc » par défaut) + mot de passe = secret APP_PASSWORD.
+   Autres comptes : créés par l'administrateur dans les Réglages, rangés dans l'espace KV (clé u:<id>),
+   mot de passe haché (PBKDF2 SHA-256, 100 000 tours, sel aléatoire). Session : cookie signé (HMAC) de 180 jours,
+   annulé dès que le compte est supprimé ou que son mot de passe change (numéro de version v).
+   Données synchronisées : clé d:<id> de l'espace KV. */
 const enc = new TextEncoder();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const ADMIN = env => (env.ADMIN_ID || 'vinc').toLowerCase();
+const DAY = 86400e3, LIFE = 180;
 async function hmac(env, msg) {
   const k = await crypto.subtle.importKey('raw', enc.encode('analyste:' + env.APP_PASSWORD), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', k, enc.encode(msg)));
@@ -49,29 +32,121 @@ function same(a, b) { // comparaison à temps constant
   for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
 }
-async function cookieOk(req, env) {
-  if (!env.APP_PASSWORD) return false;
-  const m = (req.headers.get('Cookie') || '').match(/(?:^|;\s*)analyste=(\d+)\.([0-9a-f]{64})/);
-  if (!m || +m[1] < Date.now()) return false;
-  return same(m[2], await hmac(env, m[1]));
+async function pbkdf2(pw, salt) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 100000 }, k, 256));
 }
+const okId = id => /^[a-z0-9._-]{2,24}$/.test(id);
+const users = new Map(); // petit cache (60 s) pour ne pas lire l'espace KV à chaque fichier
+async function getUser(env, id) {
+  const c = users.get(id);
+  if (c && Date.now() - c.t < 60e3) return c.u;
+  const u = env.DB ? await env.DB.get('u:' + id, 'json') : null;
+  users.set(id, { u, t: Date.now() });
+  return u;
+}
+async function putUser(env, id, u) { await env.DB.put('u:' + id, JSON.stringify(u)); users.set(id, { u, t: Date.now() }); }
+async function delUser(env, id) { await env.DB.delete('u:' + id); await env.DB.delete('d:' + id); users.delete(id); }
+
+async function session(req, env) {
+  if (!env.APP_PASSWORD) return null;
+  const m = (req.headers.get('Cookie') || '').match(/(?:^|;\s*)analyste=([a-z0-9._-]+)\.(\d+)\.(\d+)\.([0-9a-f]{64})/);
+  if (!m || +m[3] < Date.now()) return null;
+  const [, id, v, exp, sig] = m;
+  if (!same(sig, await hmac(env, `${id}.${v}.${exp}`))) return null;
+  if (id === ADMIN(env)) return { id, admin: true };
+  const u = await getUser(env, id);
+  return u && String(u.v) === v ? { id, admin: false } : null;
+}
+async function cookieFor(env, id, v) {
+  const exp = String(Date.now() + LIFE * DAY);
+  return `analyste=${id}.${v}.${exp}.${await hmac(env, `${id}.${v}.${exp}`)}; Path=/; Max-Age=${LIFE * 86400}; HttpOnly; Secure; SameSite=Lax`;
+}
+
 const LOGIN = err => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>L'Analyste</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1115;color:#e8e8e8;font:16px system-ui,sans-serif}
 form{background:#181b22;padding:28px;border-radius:14px;width:min(320px,86vw);display:grid;gap:14px}h1{margin:0;font-size:20px}
 input,button{font:inherit;padding:12px;border-radius:9px;border:1px solid #333;background:#0f1115;color:inherit}button{background:#2f6fed;border:0;font-weight:600}
 p{margin:0;color:#ff7a7a;font-size:14px}</style></head><body><form method="post" action="/connexion"><h1>L'Analyste</h1>
-<input type="password" name="mdp" placeholder="Mot de passe" autocomplete="current-password" autofocus required>
-${err ? '<p>Mot de passe incorrect.</p>' : ''}<button>Entrer</button></form></body></html>`;
+<input name="id" placeholder="Identifiant" autocomplete="username" autocapitalize="none" autofocus required>
+<input type="password" name="mdp" placeholder="Mot de passe" autocomplete="current-password" required>
+${err ? '<p>Identifiant ou mot de passe incorrect.</p>' : ''}<button>Entrer</button></form></body></html>`;
+const html = (body, status) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
+
 async function login(req, env) {
   const f = await req.formData().catch(() => null);
-  const p = f && String(f.get('mdp') || '');
-  if (!env.APP_PASSWORD || !p || !same(await hmac(env, 'pw:' + p), await hmac(env, 'pw:' + env.APP_PASSWORD))) {
-    await new Promise(r => setTimeout(r, 1500)); // freine les essais en série
-    return new Response(LOGIN(true), { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...SEC } });
+  const id = String((f && f.get('id')) || '').trim().toLowerCase(), p = String((f && f.get('mdp')) || '');
+  let v = null;
+  if (env.APP_PASSWORD && okId(id) && p) {
+    if (id === ADMIN(env)) {
+      if (same(await hmac(env, 'pw:' + p), await hmac(env, 'pw:' + env.APP_PASSWORD))) v = 0;
+    } else {
+      const u = await getUser(env, id);
+      if (u && same(await pbkdf2(p, u.salt), u.hash)) {
+        v = u.v;
+        if (!u.last || Date.now() - u.last > 6 * 3600e3) { u.last = Date.now(); await putUser(env, id, u); }
+      }
+    }
   }
-  const exp = String(Date.now() + 180 * 86400e3);
-  return new Response(null, { status: 303, headers: { Location: '/', ...SEC,
-    'Set-Cookie': `analyste=${exp}.${await hmac(env, exp)}; Path=/; Max-Age=${180 * 86400}; HttpOnly; Secure; SameSite=Lax` } });
+  if (v === null) {
+    await new Promise(r => setTimeout(r, 1500)); // freine les essais en série
+    return html(LOGIN(true), 401);
+  }
+  return new Response(null, { status: 303, headers: { Location: '/', ...SEC, 'Set-Cookie': await cookieFor(env, id, v) } });
+}
+
+/* API de l'app (même origine ; l'en-tête X-Analyste empêche les requêtes forgées depuis un autre site) */
+async function api(req, env, me, path) {
+  if (req.method !== 'GET' && req.headers.get('X-Analyste') !== '1') return json({ err: 'refusé' }, 403);
+  if (!env.DB) return json({ err: 'stockage absent' }, 503);
+  if (path === 'api/moi') return json({ id: me.id, admin: me.admin });
+  if (path === 'api/donnees') {
+    if (req.method === 'GET') return json((await env.DB.get('d:' + me.id, 'json')) || { at: 0, data: null });
+    if (req.method === 'PUT') {
+      const t = await req.text();
+      if (t.length > 20e6) return json({ err: 'trop gros' }, 413);
+      const o = JSON.parse(t);
+      if (!o || o.app !== 'L-Analyste' || !o.data) return json({ err: 'format' }, 400);
+      const at = Date.now();
+      await env.DB.put('d:' + me.id, JSON.stringify({ at, data: o.data }));
+      return json({ at });
+    }
+  }
+  if (path === 'api/mdp' && req.method === 'POST') {
+    if (me.admin) return json({ err: "Le mot de passe administrateur se change dans le secret GitHub APP_PASSWORD." }, 400);
+    const b = await req.json().catch(() => ({}));
+    const u = await getUser(env, me.id);
+    if (!u || !(await same(await pbkdf2(String(b.ancien || ''), u.salt), u.hash))) return json({ err: 'Ancien mot de passe incorrect.' }, 400);
+    if (String(b.nouveau || '').length < 8) return json({ err: 'Nouveau mot de passe trop court (8 caractères au moins).' }, 400);
+    u.salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+    u.hash = await pbkdf2(String(b.nouveau), u.salt);
+    u.v = (u.v || 0) + 1;
+    await putUser(env, me.id, u);
+    return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json', ...SEC, 'Set-Cookie': await cookieFor(env, me.id, u.v) } });
+  }
+  if (path === 'api/comptes' && me.admin) {
+    if (req.method === 'GET') {
+      const out = [];
+      for (const k of (await env.DB.list({ prefix: 'u:' })).keys) {
+        const u = await env.DB.get(k.name, 'json');
+        if (u) out.push({ id: k.name.slice(2), created: u.created, last: u.last || null });
+      }
+      return json(out);
+    }
+    const b = await req.json().catch(() => ({}));
+    const id = String(b.id || '').trim().toLowerCase();
+    if (!okId(id) || id === ADMIN(env)) return json({ err: 'Identifiant invalide (2 à 24 caractères : lettres minuscules, chiffres, . _ -).' }, 400);
+    if (req.method === 'POST') { // créer le compte, ou remettre un mot de passe
+      if (String(b.mdp || '').length < 8) return json({ err: 'Mot de passe trop court (8 caractères au moins).' }, 400);
+      const old = await getUser(env, id);
+      const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+      await putUser(env, id, { salt, hash: await pbkdf2(String(b.mdp), salt), v: old ? (old.v || 0) + 1 : 1, created: old ? old.created : Date.now(), last: old ? old.last : null });
+      return json({ ok: true, nouveau: !old });
+    }
+    if (req.method === 'DELETE') { await delUser(env, id); return json({ ok: true }); }
+  }
+  return json({ err: 'introuvable' }, 404);
 }
 
 /* ---------- Lecture d'un fichier du dépôt privé ---------- */
@@ -122,9 +197,10 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === '/connexion' && req.method === 'POST') return login(req, env);
-    if (!(await cookieOk(req, env).catch(() => false)) && !(await accessOk(req, env).catch(() => false))) {
-      return new Response(LOGIN(false), { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
-    }
+    if (url.pathname === '/deconnexion') return new Response(null, { status: 303, headers: { Location: '/', ...SEC, 'Set-Cookie': 'analyste=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax' } });
+    const me = await session(req, env).catch(() => null);
+    if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
+    if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1)).catch(e => json({ err: String(e.message || e) }, 500));
     let path = decodeURIComponent(url.pathname).replace(/^\/+/, '');
     if (path === '') path = 'index.html';
     if (!ALLOWED.some(re => re.test(path))) return new Response('Introuvable', { status: 404, headers: SEC });
