@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(ROOT, os.environ.get('FEUILLE_RESULTATS', 'en-ligne'))
 OUT = os.path.join(RES, 'actu.json')
-MAX_MATCHES = 40
+MAX_MATCHES = 60
 
 
 DROITS = os.path.join(RES, 'tv-droits.json')
@@ -100,11 +100,18 @@ def liste():
     if not d:
         print('[]')
         return
-    deja = {r['match_id'] for r in load(OUT, {}).get('rec', []) if load(OUT, {}).get('day') == d['W']['key']}
+    old_out = load(OUT, {})
+    recs = {r['match_id']: r for r in old_out.get('rec', [])} if old_out.get('day') == d['W']['key'] else {}
+    deja = set(recs)
     t = targets(d)
     dr = droits_load()
     for m in t:
         m['deja_etudie'] = m['match_id'] in deja
+        rr = recs.get(m['match_id']) or {}
+        m['verifie_pour_ce_match'] = bool((rr.get('tv') or {}).get('match') or rr.get('introuvable'))  # false = À CHERCHER pour CE match précis
+        e = dr.get(m.get('competition'))
+        m['habituel_competition'] = ({'france': e.get('fr', []), 'etranger': [o['ch'] + ' (' + o['country'] + ')' for o in e.get('other', [])]}
+                                     if e and droit_valide(dr, m.get('competition')) else None)  # simple indice : à CONFIRMER pour le match
         m['streaming_connu'] = droit_valide(dr, m.get('competition')) and time.time() - dr[m.get('competition')].get('stream_at', 0) < DROITS_TTL
         m['droits_tv_connus'] = droit_valide(dr, m.get('competition'))  # true : la chaîne de cette compétition est déjà en mémoire, ne pas la rechercher
     print(json.dumps(t, ensure_ascii=False, indent=1))
@@ -226,8 +233,16 @@ def ecrire(path):
         elif st.get('aucun') is True:  # cherché sans rien trouver d'officiel : inutile de recommencer avant 45 jours
             r.setdefault('tv', {'fr': [], 'sources': []})['stream_ok'] = True
             r['tv']['comp'] = bool(r['tv'].get('comp')) or st.get('par_competition') is True
+        if r.get('tv') and (ch or tch or sch or (tv.get('aucune_diffusion') is True)):
+            r['tv']['match'] = True  # chaîne / flux cherché et vérifié pour CE match précis
+        intr = m.get('tv_introuvable') if isinstance(m.get('tv_introuvable'), dict) else {}
+        qs = [clean_str(q, 120) for q in (intr.get('recherches') or [])[:12] if clean_str(q, 120)]
+        if not r.get('tv', {}).get('match') and len(qs) >= 5:
+            r['introuvable'] = {'recherches': qs}  # vraiment rien après au moins 5 recherches différentes (listées)
         if 'tv' not in r and rec.get(mid, {}).get('tv'):
             r['tv'] = rec[mid]['tv']
+        if not r.get('introuvable') and rec.get(mid, {}).get('introuvable') and not r.get('tv', {}).get('match'):
+            r['introuvable'] = rec[mid]['introuvable']
         rec[mid] = r
         n += 1
     appliquer(d, rec, now)
@@ -265,7 +280,7 @@ def appliquer(d, rec, now):
         if not e or not droit_valide(dr, a.get('comp')):
             continue
         r = rec.get(mid)
-        if r and r.get('tv') and not r['tv'].get('comp'):
+        if r and r.get('tv') and (r['tv'].get('match') or not r['tv'].get('comp')):
             continue
         x = a['match']
         if r is None:
@@ -280,6 +295,21 @@ def appliquer(d, rec, now):
     with open(DROITS, 'w', encoding='utf-8') as f:
         json.dump(dr, f, ensure_ascii=False, indent=0)
     print(f'droits TV : {len(dr)} compétitions en mémoire, {k} matchs complétés.')
+
+
+def controle():
+    """Liste les matchs du jour dont la chaîne / le streaming n'a pas été cherché pour CE match (ni marqué introuvable après 5 recherches)."""
+    d = load(os.path.join(RES, 'dernier.json'), None)
+    if not d:
+        print('Aucune analyse.')
+        return
+    o = load(OUT, {})
+    recs = {r['match_id']: r for r in o.get('rec', [])} if o.get('day') == d['W']['key'] else {}
+    manque = [m for m in targets(d) if not ((recs.get(m['match_id']) or {}).get('tv', {}).get('match') or (recs.get(m['match_id']) or {}).get('introuvable'))]
+    for m in manque:
+        print(f"A FAIRE : {m['match_id']} | {m['match']} | {m['competition']} | {m['coup_envoi_paris']}")
+    print(f'{len(manque)} match(s) sans verification propre sur {len(targets(d))}.')
+    sys.exit(1 if manque else 0)
 
 
 def appliquer_seul():
@@ -297,6 +327,8 @@ def appliquer_seul():
 if __name__ == '__main__':
     if '--appliquer' in sys.argv:
         appliquer_seul()
+    elif '--controle' in sys.argv:
+        controle()
     elif '--liste' in sys.argv:
         liste()
     elif '--ecrire' in sys.argv:
