@@ -11,7 +11,16 @@ App.club = (() => {
     { sp: 'basketball', lg: 'nba', name: 'NBA (basket)' }];
   const H = { 'Content-Type': 'application/json', 'X-Analyste': '1' };
   let profil = null;
-  const set = p => { profil = p || null; };
+  const logo = () => profil && profil.club && profil.club.logo ? `<img class="clogo" src="${esc(profil.club.logo)}" alt="">` : '';
+  // écusson du club de cœur en très grand, en fondu sur toute la page
+  function bg() {
+    let el = document.getElementById('clubbg');
+    const url = profil && profil.club && profil.club.logo;
+    if (!url) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'clubbg'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+    el.style.backgroundImage = `url("${url.replace(/"/g, '')}")`;
+  }
+  const set = p => { profil = p || null; bg(); };
   const get = () => profil;
   const cache = new Map();
   const getJ = async (url, ttl = 1800e3) => {
@@ -60,7 +69,7 @@ App.club = (() => {
       const r = await fetch('/api/profil', { method: 'PUT', headers: H, body: JSON.stringify({ pseudo: v('pf-pseudo'), mail: v('pf-mail'), age: v('pf-age'), region: v('pf-region'), sport: v('pf-sport'), club }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.err || 'Erreur');
-      profil = j; msg('Fiche enregistrée ✓');
+      profil = j; bg(); msg('Fiche enregistrée ✓');
       const ob = document.getElementById('onboard'); if (ob) ob.remove();
       if (App.ui && App.ui.render) App.ui.render();
     } catch (e) { msg(e.message); }
@@ -87,8 +96,8 @@ App.club = (() => {
   const score = s => s == null ? '' : typeof s === 'object' ? (s.displayValue ?? s.value ?? '') : s;
   function html() {
     if (!App.backup.who()) return '';
-    if (!profil || !profil.club) return `<section class="card x3 fade" id="myclub"><div class="cardh">Mon club</div><p class="x3e">Choisissez votre club de cœur dans <a href="#" data-gotab="settings">Réglages › Mon compte</a> : son prochain match, ses résultats, son classement et son actualité s’afficheront ici.</p></section>`;
-    return `<section class="card x3 fade" id="myclub"><div class="cardh">${profil.club.logo ? `<img class="clogo" src="${esc(profil.club.logo)}" alt="">` : ''}${esc(profil.club.name)}</div><p class="x3e">Chargement…</p></section>`;
+    if (!profil || !profil.club) return `<section class="card x3 fade" id="myclub0"><div class="cardh">Mon club</div><p class="x3e">Choisissez votre club de cœur dans <a href="#" data-gotab="settings">Réglages › Mon compte</a> : son prochain match, ses résultats, son classement et son actualité s’afficheront ici.</p></section>`;
+    return `<div id="myclub" class="clubcards"><section class="card x3 fade"><div class="cardh">${logo()}${esc(profil.club.name)}</div><p class="x3e">Chargement…</p></section></div>`;
   }
   async function fill() {
     const box = document.getElementById('myclub');
@@ -127,8 +136,10 @@ App.club = (() => {
     }
     const art = (news && news.articles) || [];
     if (art.length) h += '<div class="csub">Actualité <span class="muted">(ESPN, en anglais)</span></div>' + art.slice(0, 3).map(a => `<div class="it"><span><b><a href="${esc(a.links?.web?.href || '#')}" target="_blank" rel="noopener">${esc(a.headline)}</a></b><small>${a.published ? esc(new Date(a.published).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })) : ''}</small></span></div>`).join('');
-    const p = box.querySelector('.x3e');
-    if (p) p.outerHTML = h || '<p class="x3e">Pas de données pour ce club pour le moment.</p>';
+    // un bloc par rubrique, comme les autres cartes de l'accueil
+    const parts = h.split('<div class="csub">').filter(Boolean);
+    box.innerHTML = parts.length ? parts.map((x, i) => `<section class="card x3 fade" style="animation-delay:${i * 0.06}s"><div class="cardh">${logo()}${i ? '' : esc(profil.club.name) + ' · '}${x}</section>`).join('')
+      : `<section class="card x3"><div class="cardh">${logo()}${esc(profil.club.name)}</div><p class="x3e">Pas de données pour ce club pour le moment.</p></section>`;
   }
   return { set, get, form, loadTeams, onboard, html, fill };
 })();
