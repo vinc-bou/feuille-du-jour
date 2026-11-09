@@ -1,6 +1,6 @@
 {
 "day": "20261109",
-"made": 1794253540.0080369,
+"made": 1794254596.1417449,
 "rec": [
 {
 "match_id": "186529",
@@ -542,7 +542,8 @@
 "sources": [
 "https://www.flashscore.fr/actualites/tennis-finals-indian-wells-wta-simples-finales-wta-2026-ou-regarder-le-masters-de-tennis-feminin-en-france/OhKXJzHc/",
 "https://www.cbnews.fr/node/102891",
-"https://www.universtennis.com/2026/11/09/wta-finals-groupes-dates-programme-joueuses-prize-money-diffusion-tv-tout-savoir/"
+"https://www.universtennis.com/2026/11/09/wta-finals-groupes-dates-programme-joueuses-prize-money-diffusion-tv-tout-savoir/",
+"https://www.echosdunet.net/tv/sport/tennis"
 ],
 "comp": true
 }
@@ -628,7 +629,7 @@
 "match_id": "187382",
 "match": "Elina Svitolina - Mirra Andreeva",
 "kickoff": 1794259800.0,
-"at": 1794253540.0080369,
+"at": 1794254596.1417449,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -639,20 +640,20 @@
 "beIN Sports",
 "beIN SPORTS CONNECT (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.flashscore.fr/actualites/tennis-finals-indian-wells-wta-simples-finales-wta-2026-ou-regarder-le-masters-de-tennis-feminin-en-france/OhKXJzHc/",
-"https://www.cbnews.fr/node/102891",
-"https://www.universtennis.com/2026/11/09/wta-finals-groupes-dates-programme-joueuses-prize-money-diffusion-tv-tout-savoir/"
+"https://www.echosdunet.net/tv/sport/tennis"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909952",
 "match": "Atlanta Hawks - Los Angeles Lakers",
 "kickoff": 1794268800.0,
-"at": 1794253492.0350413,
+"at": 1794254596.1417449,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -660,25 +661,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html"
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909953",
 "match": "Charlotte Hornets - Cleveland Cavaliers",
 "kickoff": 1794268800.0,
-"at": 1794223525.0583482,
+"at": 1794254596.1417449,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -686,25 +683,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html"
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909954",
 "match": "Detroit Pistons - Washington Wizards",
 "kickoff": 1794268800.0,
-"at": 1794223525.0583482,
+"at": 1794254596.1417449,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -712,25 +705,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html"
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909955",
 "match": "Toronto Raptors - Memphis Grizzlies",
 "kickoff": 1794270600.0,
-"at": 1794223525.0583482,
+"at": 1794254596.1417449,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -738,25 +727,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html"
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909956",
 "match": "Dallas Mavericks - Indiana Pacers",
 "kickoff": 1794272400.0,
-"at": 1794223525.0583482,
+"at": 1794254596.1417449,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -764,25 +749,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html"
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909957",
 "match": "Houston Rockets - Denver Nuggets",
 "kickoff": 1794274200.0,
-"at": 1794223525.0583482,
+"at": 1794254596.1417449,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -790,25 +771,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html"
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909958",
 "match": "Phoenix Suns - San Antonio Spurs",
 "kickoff": 1794276000.0,
-"at": 1794223525.0583482,
+"at": 1794254596.1417449,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -816,25 +793,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html"
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909959",
 "match": "Golden State Warriors - New Orleans Pelicans",
 "kickoff": 1794279600.0,
-"at": 1794223525.0583482,
+"at": 1794254596.1417449,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -842,18 +815,14 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html"
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
