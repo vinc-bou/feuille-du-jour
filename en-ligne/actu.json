@@ -1,6 +1,6 @@
 {
 "day": "20261110",
-"made": 1794295284.6566024,
+"made": 1794324152.886475,
 "rec": [
 {
 "match_id": "186526",
@@ -343,7 +343,7 @@
 "match_id": "401909960",
 "match": "New York Knicks - Milwaukee Bucks",
 "kickoff": 1794357000.0,
-"at": 1794295198.6628864,
+"at": 1794324152.886475,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -351,26 +351,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/fr/league-pass-purchase",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909961",
 "match": "Philadelphia 76ers - Boston Celtics",
 "kickoff": 1794358800.0,
-"at": 1794295198.6628864,
+"at": 1794324152.886475,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -378,26 +374,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/fr/league-pass-purchase",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909962",
 "match": "Phoenix Suns - LA Clippers",
 "kickoff": 1794362400.0,
-"at": 1794295198.6628864,
+"at": 1794324152.886475,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -405,26 +397,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/fr/league-pass-purchase",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909963",
 "match": "Utah Jazz - Miami Heat",
 "kickoff": 1794362400.0,
-"at": 1794295198.6628864,
+"at": 1794324152.886475,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -432,26 +420,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/fr/league-pass-purchase",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909964",
 "match": "Sacramento Kings - Orlando Magic",
 "kickoff": 1794366000.0,
-"at": 1794295198.6628864,
+"at": 1794324152.886475,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -459,26 +443,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/fr/league-pass-purchase",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909965",
 "match": "Portland Trail Blazers - Oklahoma City Thunder",
 "kickoff": 1794369600.0,
-"at": 1794295198.6628864,
+"at": 1794324152.886475,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -486,19 +466,15 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/fr/league-pass-purchase",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -651,6 +627,741 @@
 "comp": false,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "U2026_111",
+"match": "Balkan Botevgrad - Paok Thessaloniki",
+"kickoff": 1794330000.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/tv-listings-ec/"
+],
+"other": [
+{
+"country": "Croatia",
+"ch": "SportKlub"
+},
+{
+"country": "International",
+"ch": "EuroLeague TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_104",
+"match": "U-Bt Cluj-Napoca - Turk Telekom Ankara",
+"kickoff": 1794330000.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/tv-listings-ec/"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "International",
+"ch": "EuroLeague TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_108",
+"match": "Cosea Jl Bourg-En-Bresse - Buducnost Voli Podgorica",
+"kickoff": 1794335400.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/tv-listings-ec/"
+],
+"other": [
+{
+"country": "Montenegro",
+"ch": "TV Arena"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_100",
+"match": "Rostock Seawolves - Cedevita Olimpija Ljubljana",
+"kickoff": 1794337200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/tv-listings-ec/"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "Magenta Sport"
+},
+{
+"country": "International",
+"ch": "EuroLeague TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_106",
+"match": "Dolomiti Energia Trento - Tofas Bursa",
+"kickoff": 1794337200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/tv-listings-ec/"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport Mix"
+},
+{
+"country": "International",
+"ch": "EuroLeague TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_102",
+"match": "London Lions - Umana Reyer Venice",
+"kickoff": 1794339000.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/tv-listings-ec/"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+},
+{
+"country": "International",
+"ch": "EuroLeague TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:503555",
+"match": "London Lions - Venezia",
+"kickoff": 1794339000.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/tv-listings-ec/"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+},
+{
+"country": "International",
+"ch": "EuroLeague TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_112",
+"match": "Kids&us Manresa - Bosna Bh Telecom Sarajevo",
+"kickoff": 1794339000.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/tv-listings-ec/"
+],
+"other": [
+{
+"country": "Bosnia and Herzegovina",
+"ch": "TV Arena"
+},
+{
+"country": "International",
+"ch": "EuroLeague TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186745",
+"match": "Rebeka Masarova - Bianca Andreescu",
+"kickoff": 1794328200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
+"https://www.wtatennis.com/streaming"
+],
+"other": [
+{
+"country": "Colombia",
+"ch": "125Live WTA Unlocked (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186748",
+"match": "Andrea Lazaro Garcia - Katrina Scott",
+"kickoff": 1794328200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
+"https://www.wtatennis.com/streaming"
+],
+"other": [
+{
+"country": "Colombia",
+"ch": "125Live WTA Unlocked (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186757",
+"match": "Carolina Alves - Laura Samson",
+"kickoff": 1794333600.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
+"https://www.wtatennis.com/streaming"
+],
+"other": [
+{
+"country": "Colombia",
+"ch": "125Live WTA Unlocked (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186759",
+"match": "Valentina Mediorreal Arias - Maria Lourdes Carle",
+"kickoff": 1794333600.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
+"https://www.wtatennis.com/streaming"
+],
+"other": [
+{
+"country": "Colombia",
+"ch": "125Live WTA Unlocked (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:516927",
+"match": "Oklahoma City Blue - Rio Grande Valley Vipers",
+"kickoff": 1794330000.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://espnpressroom.com/press-release/espn-espnu-and-espnews-combine-to-carry-more-than-150-nba-g-league-games-for-the-2026-27-season/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:516928",
+"match": "Salt Lake City Stars - Rip City Remix",
+"kickoff": 1794331800.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://espnpressroom.com/press-release/espn-espnu-and-espnews-combine-to-carry-more-than-150-nba-g-league-games-for-the-2026-27-season/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:hockey:434825",
+"match": "Milwaukee Admirals - Iowa Wild",
+"kickoff": 1794328200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.flohockey.tv/articles/16052635-how-to-watch-2026-iowa-wild-vs-milwaukee-admirals-hockey"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FloHockey (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:523227",
+"match": "Hapoel Holon - Vechta",
+"kickoff": 1794331800.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
+"https://www.championsleague.basketball/en"
+],
+"other": [
+{
+"country": "International",
+"ch": "DAZN Courtside 1891 (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:503263",
+"match": "Spartak Subotica - Cholet",
+"kickoff": 1794337200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
+"https://www.championsleague.basketball/en"
+],
+"other": [
+{
+"country": "International",
+"ch": "DAZN Courtside 1891 (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:503277",
+"match": "Bilbao - Alba Berlin",
+"kickoff": 1794337200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
+"https://www.championsleague.basketball/en"
+],
+"other": [
+{
+"country": "International",
+"ch": "DAZN Courtside 1891 (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401928528",
+"match": "ML Lagunas - Real Jaen CF",
+"kickoff": 1794337200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {
+"h": {
+"team": "ML Lagunas",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Real Jaen CF",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sportaragon.com/futbol-aragon/horarios-donde-ver-partidos-copa-rey-hoy-martes-10-noviembre/20261110103718162784.html",
+"https://www.futbolenlatv.es/competicion/copa-del-rey"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Fan Play TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401928516",
+"match": "CD Pamplona - Eibar",
+"kickoff": 1794333600.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {
+"h": {
+"team": "CD Pamplona",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Eibar",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"CD Pamplona Eibar dónde ver TV Copa del Rey 10 noviembre 2026",
+"CD Pamplona Eibar Copa del Rey retransmisión directo streaming",
+"CD Pamplona Eibar Copa del Rey TV streaming oficial 10 noviembre",
+"Coupe du Roi 2026-27 première ronde 10 novembre diffusion TV RTVE Movistar",
+"Horarios y canales de TV primera ronda Copa del Rey martes 10 de noviembre"
+]
+}
+},
+{
+"match_id": "401928550",
+"match": "Trival Valde - Leganés",
+"kickoff": 1794337200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Trival Valde",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Leganés",
+"out": [
+{
+"pn": "Diawara",
+"st": "Absent",
+"share": 0,
+"raison": "avec sa sélection",
+"pos": null,
+"start": null
+},
+{
+"pn": "Gharbi",
+"st": "Absent",
+"share": 0,
+"raison": "avec sa sélection",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Diawara": "Absent",
+"Gharbi": "Absent"
+},
+"notes": [
+"Leganés joue à Butarque ; Pulido et Kechta reviennent de suspension."
+],
+"sources": [
+"https://www.cdleganes.com/cup-debut-against-trival-valderas"
+],
+"introuvable": {
+"recherches": [
+"Trival Valderas Leganés dónde ver TV Copa del Rey 10 noviembre 2026",
+"Trival Valderas Leganés Copa del Rey retransmisión directo streaming",
+"Trival Valderas Leganés Copa del Rey TV streaming oficial 10 noviembre",
+"Coupe du Roi 2026-27 première ronde 10 novembre diffusion TV RTVE Movistar",
+"Horarios y canales de TV primera ronda Copa del Rey martes 10 de noviembre"
+]
+}
+},
+{
+"match_id": "401928519",
+"match": "Amorebieta - UD Logroñés",
+"kickoff": 1794337200.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Amorebieta",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "UD Logroñés",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Amorebieta UD Logroñés dónde ver TV Copa del Rey 10 noviembre 2026",
+"Amorebieta UD Logroñés Copa del Rey retransmisión directo streaming",
+"Amorebieta UD Logroñés Copa del Rey TV streaming oficial 10 noviembre",
+"Coupe du Roi 2026-27 première ronde 10 novembre diffusion TV RTVE Movistar",
+"Horarios y canales de TV primera ronda Copa del Rey martes 10 de noviembre"
+]
+}
+},
+{
+"match_id": "186747",
+"match": "Leyre Romero Gormaz - Carole Monnet",
+"kickoff": 1794322800.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Colombia",
+"ch": "125Live WTA Unlocked (streaming)"
+}
+],
+"sources": [
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
+"https://www.wtatennis.com/streaming"
+],
+"comp": true
+}
+},
+{
+"match_id": "186751",
+"match": "Julia Riera - Alice Tubello",
+"kickoff": 1794322800.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Colombia",
+"ch": "125Live WTA Unlocked (streaming)"
+}
+],
+"sources": [
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
+"https://www.wtatennis.com/streaming"
+],
+"comp": true
+}
+},
+{
+"match_id": "186752",
+"match": "Julieta Pareja - Lucia Bronzetti",
+"kickoff": 1794322800.0,
+"at": 1794324152.886475,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Colombia",
+"ch": "125Live WTA Unlocked (streaming)"
+}
+],
+"sources": [
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
+"https://www.wtatennis.com/streaming"
+],
+"comp": true
 }
 }
 ]

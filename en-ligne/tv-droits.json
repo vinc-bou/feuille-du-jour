@@ -200,10 +200,11 @@
 "https://www.cbnews.fr/node/102891",
 "https://sports.justwatch.com/fr/basket/nba",
 "https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
+"https://www.nba.com/fr/league-pass-purchase"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794255292.9294856
+"stream_at": 1794324152.886475
 },
 "Portugal · Segunda Liga": {
 "fr": [],
@@ -237,6 +238,38 @@
 "https://www.lesducsdangers.fr/magnus-tv/"
 ],
 "at": 1794295284.6566024,
-"stream_at": 1794295284.6566024
+"stream_at": 1794324152.886475
+},
+"WTA · DIRECTV Open Presentado por Compesar": {
+"fr": [],
+"other": [
+{
+"country": "Colombia",
+"ch": "125Live WTA Unlocked (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
+"https://www.wtatennis.com/streaming"
+],
+"at": 1794324152.886475,
+"stream_at": 1794324152.886475
+},
+"Europe · Champions League": {
+"fr": [],
+"other": [
+{
+"country": "International",
+"ch": "DAZN Courtside 1891 (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
+"https://www.championsleague.basketball/en"
+],
+"at": 1794324152.886475,
+"stream_at": 1794324152.886475
 }
 }
