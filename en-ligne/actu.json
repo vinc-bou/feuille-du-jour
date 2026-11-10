@@ -1,12 +1,12 @@
 {
-"day": "20261109",
-"made": 1794255292.9294856,
+"day": "20261110",
+"made": 1794295247.9058788,
 "rec": [
 {
-"match_id": "186529",
-"match": "Cameron Norrie - James Duckworth",
-"kickoff": 1794225600.0,
-"at": 1794223905.3685706,
+"match_id": "186526",
+"match": "Aleksandr Shevchenko - Adrian Mannarino",
+"kickoff": 1794312000.0,
+"at": 1794295247.9058788,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -14,704 +14,24 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvmatchen.nu/sport/tennis/stockholm-open-2026-tv-spelschema/",
+"https://press.tv4.se/post/tv4-sander-klassiska-stockholm-open-i-tennis",
+"https://www.stockholmopen.se/sv-se/tournament/nyheter/tv4-2026"
+],
 "other": [
 {
 "country": "Sweden",
-"ch": "TV4"
+"ch": "TV4 Tennis"
 },
 {
 "country": "Sweden",
-"ch": "TV4 Play"
-}
-],
-"sources": [
-"https://tennisconnected.com/atp-stockholm-open-and-wta-finals-2026-live-streaming-where-to-watch-tennis-online-and-on-tv-worldwide/",
-"https://vegastennis.com/2026-atp-stockholm-open-wta-finals-live-stream-online-tv-guide/"
-],
-"comp": true
-}
-},
-{
-"match_id": "186537",
-"match": "Borna Gojo - Tomas Machac",
-"kickoff": 1794229200.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Sweden",
-"ch": "TV4"
+"ch": "TV12"
 },
 {
 "country": "Sweden",
-"ch": "TV4 Play"
+"ch": "TV4 Play (streaming)"
 }
-],
-"sources": [
-"https://tennisconnected.com/atp-stockholm-open-and-wta-finals-2026-live-streaming-where-to-watch-tennis-online-and-on-tv-worldwide/",
-"https://vegastennis.com/2026-atp-stockholm-open-wta-finals-live-stream-online-tv-guide/"
-],
-"comp": true
-}
-},
-{
-"match_id": "186536",
-"match": "Ugo Humbert - Adolfo Daniel Vallejo",
-"kickoff": 1794231000.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Sweden",
-"ch": "TV4"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Play"
-}
-],
-"sources": [
-"https://tennisconnected.com/atp-stockholm-open-and-wta-finals-2026-live-streaming-where-to-watch-tennis-online-and-on-tv-worldwide/",
-"https://vegastennis.com/2026-atp-stockholm-open-wta-finals-live-stream-online-tv-guide/"
-],
-"comp": true
-}
-},
-{
-"match_id": "186744",
-"match": "Dalila Jakupovic - Laura Pigossi",
-"kickoff": 1794236400.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": []
-},
-{
-"match_id": "186749",
-"match": "Varvara Lepchenko - Polona Hercog",
-"kickoff": 1794236400.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": []
-},
-{
-"match_id": "186753",
-"match": "Luisina Giovannini - Tatjana Maria",
-"kickoff": 1794236400.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": []
-},
-{
-"match_id": "186750",
-"match": "Veronika Erjavec - Elizabeth Mandlik",
-"kickoff": 1794241800.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": []
-},
-{
-"match_id": "186756",
-"match": "Antonella Esquivel Useche - Sofia Costoulas",
-"kickoff": 1794241800.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": []
-},
-{
-"match_id": "186758",
-"match": "Marina Bassols Ribera - Maria Herazo Gonzalez",
-"kickoff": 1794241800.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": []
-},
-{
-"match_id": "api:hockey:425874",
-"match": "TPS Turku - KalPa",
-"kickoff": 1794241800.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Finland",
-"ch": "MTV Katsomo"
-}
-],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/"
-],
-"comp": true
-}
-},
-{
-"match_id": "api:volleyball:208319",
-"match": "Olsztyn - Lublin",
-"kickoff": 1794241800.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Poland",
-"ch": "Polsat Sport"
-}
-],
-"sources": [
-"https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
-"https://www.thesportsdb.com/league/5619-polish-plusliga"
-],
-"comp": true
-}
-},
-{
-"match_id": "186530",
-"match": "Max Dahlin - Tomas Martin Etcheverry",
-"kickoff": 1794243600.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Sweden",
-"ch": "TV4"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Play"
-}
-],
-"sources": [
-"https://tennisconnected.com/atp-stockholm-open-and-wta-finals-2026-live-streaming-where-to-watch-tennis-online-and-on-tv-worldwide/",
-"https://vegastennis.com/2026-atp-stockholm-open-wta-finals-live-stream-online-tv-guide/"
-],
-"comp": true
-}
-},
-{
-"match_id": "186754",
-"match": "Julia Grabher - Tamara Zidansek",
-"kickoff": 1794247200.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": []
-},
-{
-"match_id": "186755",
-"match": "Yuliana Lizarazo - Irene Burillo",
-"kickoff": 1794247200.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": []
-},
-{
-"match_id": "api:soccer:1551374",
-"match": "Hvidovre - Aarhus Fremad",
-"kickoff": 1794247200.0,
-"at": 1794223905.3685706,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Hvidovre",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Aarhus Fremad",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Denmark",
-"ch": "Viaplay"
-}
-],
-"sources": [
-"https://www.svgeurope.org/blog/news-roundup/viaplay-group-extends-danish-3f-superliga-football-rights-to-2030/",
-"https://www.sportbusiness.com/news/nent-to-stream-all-danish-1st-division-matches-on-viaplay/"
-],
-"comp": true
-}
-},
-{
-"match_id": "api:soccer:1565299",
-"match": "FC Botosani - Oţelul",
-"kickoff": 1794247200.0,
-"at": 1794223905.3685706,
-"src": "actu",
-"sides": {
-"h": {
-"team": "FC Botosani",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Oţelul",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Romania",
-"ch": "Digi Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-}
-],
-"sources": [
-"https://infocons.ro/incepe-superliga-2026-2027-programul-complet-al-meciurilor-echipele-si-cele-mai-asteptate-derby-uri/",
-"https://newsweek.ro/sport/unde-se-vad-meciurile-de-fotbal-din-liga-1-de-anul-viitor-s-au-platit-peste-100-milioane-eur"
-],
-"comp": true
-}
-},
-{
-"match_id": "api:soccer:1573633",
-"match": "Atletico Madrid W - FC Levante Badalona W",
-"kickoff": 1794247200.0,
-"at": 1794223905.3685706,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Atletico Madrid W",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "FC Levante Badalona W",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Spain",
-"ch": "DAZN"
-}
-],
-"sources": [
-"https://www.advanced-television.com/?p=290650",
-"https://futboltotal.futbol/league/primera-division-femenina/noticias/donde-ver-liga-f-jornada-7-horarios-tv"
-],
-"comp": true
-}
-},
-{
-"match_id": "186522",
-"match": "Toby Samuel - Leo Borg",
-"kickoff": 1794249000.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Sweden",
-"ch": "TV4"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Play"
-}
-],
-"sources": [
-"https://tennisconnected.com/atp-stockholm-open-and-wta-finals-2026-live-streaming-where-to-watch-tennis-online-and-on-tv-worldwide/",
-"https://vegastennis.com/2026-atp-stockholm-open-wta-finals-live-stream-online-tv-guide/"
-],
-"comp": true
-}
-},
-{
-"match_id": "api:basketball:509349",
-"match": "Jena - Hamburg",
-"kickoff": 1794250800.0,
-"at": 1794223905.3685706,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Germany",
-"ch": "Dyn"
-}
-],
-"sources": [
-"https://www.news.de/sport/860031248/niners-chemnitz-phoenix-hagen-bbl-livestream-basketball-bundesliga-am-27-09-2026-in-chemnitz-anfahrt-und-tickets/1/",
-"https://www.horizont.net/medien/nachrichten/basketball-bundesliga-und-pokal-laufen-in-der-neuen-saison-beim-sportsender-dyn-214818"
-],
-"comp": true
-}
-},
-{
-"match_id": "api:basketball:509637",
-"match": "Virtus Bologna - Verona",
-"kickoff": 1794250800.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-}
-],
-"sources": [
-"https://www.sportcal.com/news/sky-italia-secures-domestic-lega-basket-serie-a-rights-to-2028/",
-"https://sport.sky.it/basket/serie-a/2026/08/03/calendario-lega-basket-serie-a-2026-2027"
-],
-"comp": true
-}
-},
-{
-"match_id": "401931098",
-"match": "Plymouth - Berkhamsted",
-"kickoff": 1794252600.0,
-"at": 1794223905.3685706,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Plymouth",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Berkhamsted",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "United Kingdom",
-"ch": "BBC"
-}
-],
-"sources": [
-"https://www.skymedia.co.uk/opportunities/mens-fa-cup-on-tnt-sports-2026-2028/",
-"https://www.techradar.com/how-to-watch/football/fa-cup-2026-27-live-free"
-],
-"comp": true
-}
-},
-{
-"match_id": "api:soccer:1570013",
-"match": "Sabadell - Real Sociedad II",
-"kickoff": 1794252600.0,
-"at": 1794223905.3685706,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Sabadell",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Real Sociedad II",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Spain",
-"ch": "DAZN"
-}
-],
-"sources": [
-"https://www.xatakamovil.com/multimedia/donde-ver-laliga-hypermotion-2026-2027-plataformas-canales-operadores-que-ofrecen-segunda-division-esta-temporada",
-"https://www.vodafone.es/c/conectate/plataformas-streaming/dazn/donde-ver-el-futbol"
-],
-"comp": true
-}
-},
-{
-"match_id": "187381",
-"match": "Karolina Muchova - Aryna Sabalenka",
-"kickoff": 1794254400.0,
-"at": 1794253540.0080369,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"beIN SPORTS CONNECT (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.flashscore.fr/actualites/tennis-finals-indian-wells-wta-simples-finales-wta-2026-ou-regarder-le-masters-de-tennis-feminin-en-france/OhKXJzHc/",
-"https://www.cbnews.fr/node/102891",
-"https://www.universtennis.com/2026/11/09/wta-finals-groupes-dates-programme-joueuses-prize-money-diffusion-tv-tout-savoir/",
-"https://www.echosdunet.net/tv/sport/tennis"
-],
-"comp": true
-}
-},
-{
-"match_id": "api:soccer:1573636",
-"match": "Deportivo de - Valencia W",
-"kickoff": 1794254400.0,
-"at": 1794223525.0583482,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Deportivo de",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Valencia W",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Spain",
-"ch": "DAZN"
-}
-],
-"sources": [
-"https://www.advanced-television.com/?p=290650",
-"https://futboltotal.futbol/league/primera-division-femenina/noticias/donde-ver-liga-f-jornada-7-horarios-tv"
-],
-"comp": true
-}
-},
-{
-"match_id": "api:soccer:1576529",
-"match": "Torreense - União de Leiria",
-"kickoff": 1794255300.0,
-"at": 1794253492.0350413,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Torreense",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "União de Leiria",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "Portugal",
-"ch": "Sport TV 1"
-},
-{
-"country": "Portugal",
-"ch": "Sport TV Multiscreen"
-}
-],
-"sources": [
-"https://www.abola.pt/noticias/onde-da-a-bola-hoje-pode-ver-em-direto-na-tv-2026110814305007705",
-"https://www.livesoccertv.com/teams/portugal/torreense/",
-"https://www.sporttv.pt/guia"
-],
-"comp": true
-}
-},
-{
-"match_id": "187382",
-"match": "Elina Svitolina - Mirra Andreeva",
-"kickoff": 1794259800.0,
-"at": 1794254596.1417449,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"beIN SPORTS CONNECT (streaming)"
-],
-"sources": [
-"https://www.flashscore.fr/actualites/tennis-finals-indian-wells-wta-simples-finales-wta-2026-ou-regarder-le-masters-de-tennis-feminin-en-france/OhKXJzHc/",
-"https://www.echosdunet.net/tv/sport/tennis"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909952",
-"match": "Atlanta Hawks - Los Angeles Lakers",
-"kickoff": 1794268800.0,
-"at": 1794254596.1417449,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909953",
-"match": "Charlotte Hornets - Cleveland Cavaliers",
-"kickoff": 1794268800.0,
-"at": 1794254596.1417449,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909954",
-"match": "Detroit Pistons - Washington Wizards",
-"kickoff": 1794268800.0,
-"at": 1794255292.9294856,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://sports.justwatch.com/fr/basket/nba",
-"https://bleublancdunk.com/diffusions",
-"https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": false,
 "stream_ok": true,
@@ -719,120 +39,10 @@
 }
 },
 {
-"match_id": "401909955",
-"match": "Toronto Raptors - Memphis Grizzlies",
-"kickoff": 1794270600.0,
-"at": 1794254596.1417449,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909956",
-"match": "Dallas Mavericks - Indiana Pacers",
-"kickoff": 1794272400.0,
-"at": 1794254596.1417449,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909957",
-"match": "Houston Rockets - Denver Nuggets",
-"kickoff": 1794274200.0,
-"at": 1794254596.1417449,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909958",
-"match": "Phoenix Suns - San Antonio Spurs",
-"kickoff": 1794276000.0,
-"at": 1794254596.1417449,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909959",
-"match": "Golden State Warriors - New Orleans Pelicans",
-"kickoff": 1794279600.0,
-"at": 1794254596.1417449,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "186535",
-"match": "Yannick Hanfmann - Alex Michelsen",
-"kickoff": 1794223800.0,
-"at": 1794223905.3685706,
+"match_id": "186541",
+"match": "Juan Manuel Cerundolo - Alex Michelsen",
+"kickoff": 1794312000.0,
+"at": 1794295247.9058788,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -840,21 +50,527 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvmatchen.nu/sport/tennis/stockholm-open-2026-tv-spelschema/",
+"https://press.tv4.se/post/tv4-sander-klassiska-stockholm-open-i-tennis",
+"https://www.stockholmopen.se/sv-se/tournament/nyheter/tv4-2026"
+],
 "other": [
 {
 "country": "Sweden",
-"ch": "TV4"
+"ch": "TV4 Tennis"
 },
 {
 "country": "Sweden",
-"ch": "TV4 Play"
+"ch": "TV12"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Play (streaming)"
 }
 ],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186533",
+"match": "Quentin Halys - Lorenzo Sonego",
+"kickoff": 1794317400.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
 "sources": [
-"https://tennisconnected.com/atp-stockholm-open-and-wta-finals-2026-live-streaming-where-to-watch-tennis-online-and-on-tv-worldwide/",
-"https://vegastennis.com/2026-atp-stockholm-open-wta-finals-live-stream-online-tv-guide/"
+"https://www.tvmatchen.nu/sport/tennis/stockholm-open-2026-tv-spelschema/",
+"https://press.tv4.se/post/tv4-sander-klassiska-stockholm-open-i-tennis",
+"https://www.stockholmopen.se/sv-se/tournament/nyheter/tv4-2026"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Tennis"
+},
+{
+"country": "Sweden",
+"ch": "TV12"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186539",
+"match": "Thiago Agustin Tirante - Tomas Martin Etcheverry",
+"kickoff": 1794317400.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvmatchen.nu/sport/tennis/stockholm-open-2026-tv-spelschema/",
+"https://press.tv4.se/post/tv4-sander-klassiska-stockholm-open-i-tennis",
+"https://www.stockholmopen.se/sv-se/tournament/nyheter/tv4-2026"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Tennis"
+},
+{
+"country": "Sweden",
+"ch": "TV12"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186527",
+"match": "Miomir Kecmanovic - Arthur Rinderknech",
+"kickoff": 1794322800.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvmatchen.nu/sport/tennis/stockholm-open-2026-tv-spelschema/",
+"https://press.tv4.se/post/tv4-sander-klassiska-stockholm-open-i-tennis",
+"https://www.stockholmopen.se/sv-se/tournament/nyheter/tv4-2026"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Tennis"
+},
+{
+"country": "Sweden",
+"ch": "TV12"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186525",
+"match": "Zizou Bergs - Holger Rune",
+"kickoff": 1794330000.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvmatchen.nu/sport/tennis/stockholm-open-2026-tv-spelschema/",
+"https://press.tv4.se/post/tv4-sander-klassiska-stockholm-open-i-tennis",
+"https://www.stockholmopen.se/sv-se/tournament/nyheter/tv4-2026"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Tennis"
+},
+{
+"country": "Sweden",
+"ch": "TV12"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186543",
+"match": "Toby Samuel - Lorenzo Musetti",
+"kickoff": 1794335400.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvmatchen.nu/sport/tennis/stockholm-open-2026-tv-spelschema/",
+"https://press.tv4.se/post/tv4-sander-klassiska-stockholm-open-i-tennis",
+"https://www.stockholmopen.se/sv-se/tournament/nyheter/tv4-2026"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Tennis"
+},
+{
+"country": "Sweden",
+"ch": "TV12"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "187372",
+"match": "Jessica Pegula - Marta Kostyuk",
+"kickoff": 1794340800.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"sources": [
+"https://sports.yahoo.com/articles/where-watch-wta-finals-indian-122504861.html",
+"https://dicodusport.fr/blog/wta-finals-2026-indian-wells-programme-et-resultats-mis-a-jour-en-direct/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "187375",
+"match": "Linda Noskova - Coco Gauff",
+"kickoff": 1794346200.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"sources": [
+"https://sports.yahoo.com/articles/where-watch-wta-finals-indian-122504861.html",
+"https://dicodusport.fr/blog/wta-finals-2026-indian-wells-programme-et-resultats-mis-a-jour-en-direct/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401928514",
+"match": "Anaitasuna - Alavés",
+"kickoff": 1794333600.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Anaitasuna",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Alavés",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Match unique de Coupe du Roi à Azkoitia, reporté du 28 octobre à cause de la tragédie ferroviaire d'Urda ; Alavés, en méforme en championnat, devrait faire tourner."
+],
+"sources": [
+"https://futeros.com/copa-del-rey-2026-horarios-y-donde-ver-en-tv-los-nueve-partidos-aplazados-que-se-juegan-esta-semana/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://futeros.com/copa-del-rey-2026-horarios-y-donde-ver-en-tv-los-nueve-partidos-aplazados-que-se-juegan-esta-semana/",
+"https://www.dazn.com/es-ES/news/futbol/anaitasuna-vs-deportivo-alaves-copa-rey-202627-cuando-se-juega-horario-canal-tv-espana/1ewpdbnqzd96x1mafnxhsmt2se"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401909960",
+"match": "New York Knicks - Milwaukee Bucks",
+"kickoff": 1794357000.0,
+"at": 1794295198.6628864,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401909961",
+"match": "Philadelphia 76ers - Boston Celtics",
+"kickoff": 1794358800.0,
+"at": 1794295198.6628864,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
+],
+"comp": true
+}
+},
+{
+"match_id": "401909962",
+"match": "Phoenix Suns - LA Clippers",
+"kickoff": 1794362400.0,
+"at": 1794295198.6628864,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
+],
+"comp": true
+}
+},
+{
+"match_id": "401909963",
+"match": "Utah Jazz - Miami Heat",
+"kickoff": 1794362400.0,
+"at": 1794295198.6628864,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
+],
+"comp": true
+}
+},
+{
+"match_id": "401909964",
+"match": "Sacramento Kings - Orlando Magic",
+"kickoff": 1794366000.0,
+"at": 1794295198.6628864,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
+],
+"comp": true
+}
+},
+{
+"match_id": "401909965",
+"match": "Portland Trail Blazers - Oklahoma City Thunder",
+"kickoff": 1794369600.0,
+"at": 1794295198.6628864,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
+],
+"comp": true
+}
+},
+{
+"match_id": "401928504",
+"match": "UE Tavernes - Valencia",
+"kickoff": 1794340800.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {
+"h": {
+"team": "UE Tavernes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Valencia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Match unique de Coupe du Roi disputé à Mestalla, reporté du 28 octobre à cause de la tragédie ferroviaire d'Urda."
+],
+"sources": [
+"https://www.elgoldigital.com/futbol/copa-del-rey/tavernes-valencia-copa-del-rey-aguirre-mestalla/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://futeros.com/copa-del-rey-2026-horarios-y-donde-ver-en-tv-los-nueve-partidos-aplazados-que-se-juegan-esta-semana/",
+"https://www.elgoldigital.com/futbol/copa-del-rey/tavernes-valencia-copa-del-rey-aguirre-mestalla/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:handball:194214",
+"match": "Esbjerg W - Ikast Handbold W",
+"kickoff": 1794337200.0,
+"at": 1794295247.9058788,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://sportschedule.tv/sport_event/herning-ikast-vs-esbjerg/",
+"https://sponsorship.org/two-circles-locks-in-tv-2-as-danish-kvindeliga-partner/"
+],
+"other": [
+{
+"country": "Denmark",
+"ch": "TV 2 Sport"
+},
+{
+"country": "Denmark",
+"ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
