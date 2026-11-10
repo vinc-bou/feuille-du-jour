@@ -1,12 +1,12 @@
 {
 "day": "20261110",
-"made": 1794295247.9058788,
+"made": 1794295284.6566024,
 "rec": [
 {
 "match_id": "186526",
 "match": "Aleksandr Shevchenko - Adrian Mannarino",
 "kickoff": 1794312000.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -42,7 +42,7 @@
 "match_id": "186541",
 "match": "Juan Manuel Cerundolo - Alex Michelsen",
 "kickoff": 1794312000.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -78,7 +78,7 @@
 "match_id": "186533",
 "match": "Quentin Halys - Lorenzo Sonego",
 "kickoff": 1794317400.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -114,7 +114,7 @@
 "match_id": "186539",
 "match": "Thiago Agustin Tirante - Tomas Martin Etcheverry",
 "kickoff": 1794317400.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -150,7 +150,7 @@
 "match_id": "186527",
 "match": "Miomir Kecmanovic - Arthur Rinderknech",
 "kickoff": 1794322800.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -186,7 +186,7 @@
 "match_id": "186525",
 "match": "Zizou Bergs - Holger Rune",
 "kickoff": 1794330000.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -222,7 +222,7 @@
 "match_id": "186543",
 "match": "Toby Samuel - Lorenzo Musetti",
 "kickoff": 1794335400.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -258,7 +258,7 @@
 "match_id": "187372",
 "match": "Jessica Pegula - Marta Kostyuk",
 "kickoff": 1794340800.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -280,7 +280,7 @@
 "match_id": "187375",
 "match": "Linda Noskova - Coco Gauff",
 "kickoff": 1794346200.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -302,7 +302,7 @@
 "match_id": "401928514",
 "match": "Anaitasuna - Alavés",
 "kickoff": 1794333600.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {
 "h": {
@@ -505,7 +505,7 @@
 "match_id": "401928504",
 "match": "UE Tavernes - Valencia",
 "kickoff": 1794340800.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {
 "h": {
@@ -546,7 +546,7 @@
 "match_id": "api:handball:194214",
 "match": "Esbjerg W - Ikast Handbold W",
 "kickoff": 1794337200.0,
-"at": 1794295247.9058788,
+"at": 1794295284.6566024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -566,6 +566,86 @@
 {
 "country": "Denmark",
 "ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:hockey:431227",
+"match": "Angers - Rouen",
+"kickoff": 1794339000.0,
+"at": 1794295284.6566024,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Magnus.TV (streaming)"
+],
+"sources": [
+"https://liguemagnus.com/2026/11/09/reports-mais-oui-la-treve-est-finie/",
+"https://rouenhockeyelite76.com/calendar/calendrier/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:hockey:431207",
+"match": "Chamonix Mont-Blanc - Grenoble",
+"kickoff": 1794337500.0,
+"at": 1794295284.6566024,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Magnus.TV (streaming)"
+],
+"sources": [
+"https://www.magnus.tv/",
+"https://www.lesducsdangers.fr/magnus-tv/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_105",
+"match": "Neptunas Klaipeda - Slask Wroclaw",
+"kickoff": 1794330000.0,
+"at": 1794295284.6566024,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.polsatsport.pl/wiadomosc/2026-11-09/eurocup-neptunas-slask-wroclaw-transmisja-tv-i-stream-online-gdzie-obejrzec/"
+],
+"other": [
+{
+"country": "Poland",
+"ch": "Polsat Sport 2"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport Extra 4"
+},
+{
+"country": "Poland",
+"ch": "Polsat Box Go (streaming)"
 }
 ],
 "comp": false,

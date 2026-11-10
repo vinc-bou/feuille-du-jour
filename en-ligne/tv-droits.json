@@ -225,5 +225,18 @@
 ],
 "at": 1794250612.0974984,
 "stream_at": 1794253492.0350413
+},
+"France · Ligue Magnus": {
+"fr": [
+"Magnus.TV (streaming)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.magnus.tv/",
+"https://www.lesducsdangers.fr/magnus-tv/"
+],
+"at": 1794295284.6566024,
+"stream_at": 1794295284.6566024
 }
 }
