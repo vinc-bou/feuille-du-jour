@@ -1,12 +1,12 @@
 {
 "day": "20261111",
-"made": 1794381412.5731423,
+"made": 1794381489.2073288,
 "rec": [
 {
 "match_id": "186540",
 "match": "Alejandro Tabilo - Lorenzo Sonego",
 "kickoff": 1794398400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -41,7 +41,7 @@
 "match_id": "186545",
 "match": "Cameron Norrie - Taylor Fritz",
 "kickoff": 1794403800.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -76,7 +76,7 @@
 "match_id": "186542",
 "match": "Ugo Humbert - Borna Gojo",
 "kickoff": 1794409200.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -111,7 +111,7 @@
 "match_id": "186538",
 "match": "Casper Ruud - Aleksandr Shevchenko",
 "kickoff": 1794416400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -146,7 +146,7 @@
 "match_id": "186544",
 "match": "Holger Rune - Miomir Kecmanovic",
 "kickoff": 1794421800.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -181,7 +181,7 @@
 "match_id": "187385",
 "match": "Karolina Muchova - Elina Svitolina",
 "kickoff": 1794427200.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -203,7 +203,7 @@
 "match_id": "187378",
 "match": "Mirra Andreeva - Aryna Sabalenka",
 "kickoff": 1794432600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -225,7 +225,7 @@
 "match_id": "401909967",
 "match": "New York Knicks - Cleveland Cavaliers",
 "kickoff": 1794441600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -253,7 +253,7 @@
 "match_id": "api:hockey:425875",
 "match": "IFK Helsinki - Jokerit",
 "kickoff": 1794414600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -284,7 +284,7 @@
 "match_id": "api:hockey:425876",
 "match": "Ilves - Pelicans",
 "kickoff": 1794414600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -315,7 +315,7 @@
 "match_id": "api:hockey:425877",
 "match": "Jukurit - Assat",
 "kickoff": 1794414600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -346,7 +346,7 @@
 "match_id": "api:hockey:425878",
 "match": "JYP - Karpat",
 "kickoff": 1794414600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -377,7 +377,7 @@
 "match_id": "api:hockey:425879",
 "match": "Kiekko-Espoo - Vaasan Sport",
 "kickoff": 1794414600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -408,7 +408,7 @@
 "match_id": "api:hockey:425880",
 "match": "Lukko - KalPa",
 "kickoff": 1794414600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -439,7 +439,7 @@
 "match_id": "186760",
 "match": "Jazmin Ortenzi - Andrea Lazaro Garcia",
 "kickoff": 1794409200.0,
-"at": 1794381349.5087364,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -447,24 +447,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
+],
 "other": [
 {
-"country": "Colombia",
+"country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186766",
 "match": "Carole Monnet - Polona Hercog",
 "kickoff": 1794409200.0,
-"at": 1794381349.5087364,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -472,24 +474,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
+],
 "other": [
 {
-"country": "Colombia",
+"country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186767",
 "match": "Alice Tubello - Tatjana Maria",
 "kickoff": 1794409200.0,
-"at": 1794381349.5087364,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -497,24 +501,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
+],
 "other": [
 {
-"country": "Colombia",
+"country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186762",
 "match": "Julia Grabher - Irene Burillo",
 "kickoff": 1794414600.0,
-"at": 1794381349.5087364,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -522,24 +528,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
+],
 "other": [
 {
-"country": "Colombia",
+"country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186761",
 "match": "Elizabeth Mandlik - Lucia Bronzetti",
 "kickoff": 1794414600.0,
-"at": 1794381349.5087364,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -547,24 +555,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
+],
 "other": [
 {
-"country": "Colombia",
+"country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186763",
 "match": "Sofia Costoulas - Laura Samson",
 "kickoff": 1794414600.0,
-"at": 1794381349.5087364,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -572,24 +582,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
+],
 "other": [
 {
-"country": "Colombia",
+"country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:volleyball:208312",
 "match": "Norwid Czestochowa - Barkom",
 "kickoff": 1794414600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -620,7 +632,7 @@
 "match_id": "api:basketball:503266",
 "match": "Slavia Prague ERA NBK - Igokea",
 "kickoff": 1794416400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -643,7 +655,7 @@
 "match_id": "api:basketball:503230",
 "match": "Rytas - Nanterre",
 "kickoff": 1794418200.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -666,7 +678,7 @@
 "match_id": "api:basketball:503235",
 "match": "Peristeri - Varese",
 "kickoff": 1794418200.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -689,7 +701,7 @@
 "match_id": "186764",
 "match": "Marina Bassols Ribera - Maria Lourdes Carle",
 "kickoff": 1794420000.0,
-"at": 1794381349.5087364,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -697,24 +709,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
+],
 "other": [
 {
-"country": "Colombia",
+"country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186765",
 "match": "Laura Pigossi - Bianca Andreescu",
 "kickoff": 1794420000.0,
-"at": 1794381349.5087364,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -722,17 +736,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
+],
 "other": [
 {
-"country": "Colombia",
+"country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -768,7 +784,7 @@
 "match_id": "api:volleyball:208318",
 "match": "Kedzierzyn-Kozle - Rzeszow",
 "kickoff": 1794425400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -799,7 +815,7 @@
 "match_id": "api:basketball:503243",
 "match": "Murcia - Bamberg",
 "kickoff": 1794425400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1074,7 +1090,7 @@
 "match_id": "E2026_101",
 "match": "Paris Basketball - Fenerbahce Tarfin Istanbul",
 "kickoff": 1794426300.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1099,7 +1115,7 @@
 "match_id": "api:volleyball:211275",
 "match": "Macerata W - Talmassons W",
 "kickoff": 1794423600.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1126,7 +1142,7 @@
 "match_id": "api:volleyball:211271",
 "match": "Consolini W - Scandicci W",
 "kickoff": 1794425400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1153,7 +1169,7 @@
 "match_id": "api:volleyball:211272",
 "match": "UYBA Busto Arsizio W - Vallefoglia W",
 "kickoff": 1794425400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1180,7 +1196,7 @@
 "match_id": "api:volleyball:211273",
 "match": "Vero Volley W - Brescia W",
 "kickoff": 1794425400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1207,7 +1223,7 @@
 "match_id": "api:volleyball:211274",
 "match": "Novara W - Conegliano W",
 "kickoff": 1794425400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1234,7 +1250,7 @@
 "match_id": "api:volleyball:211276",
 "match": "Firenze W - Chieri &apos;76 W",
 "kickoff": 1794425400.0,
-"at": 1794381412.5731423,
+"at": 1794381489.2073288,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1279,6 +1295,134 @@
 "https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "api:basketball:501235",
+"match": "South East Melbourne - Illawarra Hawks",
+"kickoff": 1794385800.0,
+"at": 1794381489.2073288,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.nbl.com.au/news/nbl-and-nine-unite-to-become-australias-home-of-free-to-air-hoops",
+"https://www.sportcal.com/news/nbl-scores-more-fta-coverage-with-new-nine-network-deal/"
+],
+"other": [
+{
+"country": "Australia",
+"ch": "ESPN"
+},
+{
+"country": "Australia",
+"ch": "Kayo Sports (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:hockey:434831",
+"match": "Grand Rapids Griffins - Rockford IceHogs",
+"kickoff": 1794412800.0,
+"at": 1794381489.2073288,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.flohockey.tv/articles/12841250-how-to-watch-2025-rockford-icehogs-vs-grand-rapids-griffins-hockey",
+"https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
+],
+"other": [
+{
+"country": "USA",
+"ch": "AHLTV on FloHockey (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:197905",
+"match": "Saint Amand W - Metz W",
+"kickoff": 1794421800.0,
+"at": 1794381489.2073288,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Moselle TV",
+"BFM Locales",
+"HandballTV (streaming)"
+],
+"sources": [
+"https://ligue-feminine-handball.fr/calendrier/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:197910",
+"match": "Besancon W - Plan de Cuques W",
+"kickoff": 1794423600.0,
+"at": 1794381489.2073288,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"BFM Locales",
+"HandballTV (streaming)"
+],
+"sources": [
+"https://ligue-feminine-handball.fr/calendrier/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:197908",
+"match": "Nice W - Paris 92 W",
+"kickoff": 1794423600.0,
+"at": 1794381489.2073288,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"BFM Locales",
+"HandballTV (streaming)"
+],
+"sources": [
+"https://ligue-feminine-handball.fr/calendrier/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
