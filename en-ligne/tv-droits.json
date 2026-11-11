@@ -19,7 +19,7 @@
 "https://etusuora.com/live-stream/jaakiekko/liiga"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -40,7 +40,7 @@
 "https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "Italy · Lega A": {
 "fr": [],
@@ -202,12 +202,17 @@
 "fr": [
 "beIN Sports",
 "Prime Video",
-"NBA League Pass (streaming)"
+"NBA League Pass (streaming)",
+"beIN Sports 1"
 ],
 "other": [
 {
 "country": "International",
 "ch": "NBA League Pass (streaming)"
+},
+{
+"country": "Canada",
+"ch": "TSN"
 }
 ],
 "none": false,
@@ -220,7 +225,7 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "Portugal · Segunda Liga": {
 "fr": [],
@@ -275,7 +280,7 @@
 "https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "Europe · Champions League": {
 "fr": [
@@ -295,7 +300,7 @@
 "https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "Italy · Serie A1 Women": {
 "fr": [],
@@ -320,7 +325,7 @@
 "https://www.oasport.it/2026/11/sport-in-tv-oggi-mercoledi-11-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "Euroligue": {
 "fr": [
@@ -342,7 +347,7 @@
 "https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "Australia · NBL": {
 "fr": [],
@@ -362,7 +367,7 @@
 "https://www.sportcal.com/news/nbl-scores-more-fta-coverage-with-new-nine-network-deal/"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "USA · AHL": {
 "fr": [],
@@ -378,7 +383,7 @@
 "https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "EuroCup": {
 "fr": [
@@ -391,7 +396,7 @@
 "https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
 ],
 "at": 1794381562.518032,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "Switzerland · National League": {
 "fr": [],
@@ -424,7 +429,7 @@
 "https://www.tvbolden.dk/sportsrettigheder/"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 },
 "Austria · ICE Hockey League": {
 "fr": [],
@@ -441,6 +446,6 @@
 "https://sporteurope.tv/olimpija-ljubljana/win2day-ice-hockey-league-olimpija-ljubljana-vs-hc-falkensteiner-pustertal-0"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1794381687.3069613
+"stream_at": 1794410246.9916532
 }
 }
