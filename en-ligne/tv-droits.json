@@ -5,15 +5,21 @@
 {
 "country": "Finland",
 "ch": "MTV Katsomo"
+},
+{
+"country": "Finland",
+"ch": "MTV Katsomo (streaming)"
 }
 ],
 "none": false,
 "sources": [
 "https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/"
+"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
+"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
+"https://etusuora.com/live-stream/jaakiekko/liiga"
 ],
 "at": 1794250612.5209067,
-"stream_at": 0
+"stream_at": 1794381412.5731423
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -21,15 +27,20 @@
 {
 "country": "Poland",
 "ch": "Polsat Sport"
+},
+{
+"country": "Poland",
+"ch": "Polsat Box Go (streaming)"
 }
 ],
 "none": false,
 "sources": [
 "https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
-"https://www.thesportsdb.com/league/5619-polish-plusliga"
+"https://www.thesportsdb.com/league/5619-polish-plusliga",
+"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
 ],
 "at": 1794250612.5209067,
-"stream_at": 0
+"stream_at": 1794381412.5731423
 },
 "Italy · Lega A": {
 "fr": [],
@@ -257,7 +268,9 @@
 "stream_at": 1794324152.886475
 },
 "Europe · Champions League": {
-"fr": [],
+"fr": [
+"DAZN Courtside 1891 (streaming)"
+],
 "other": [
 {
 "country": "International",
@@ -267,9 +280,42 @@
 "none": false,
 "sources": [
 "https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en"
+"https://www.championsleague.basketball/en",
+"https://www.tv-direct.fr/?p=10701",
+"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794324152.886475
+"stream_at": 1794381412.5731423
+},
+"Italy · Serie A1 Women": {
+"fr": [],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+}
+],
+"none": false,
+"sources": [
+"https://en.ilsole24ore.com/art/il-volley-femminile-allarga-schermo-rai-dazn-e-dirette-social-AJIiy8H",
+"https://www.oasport.it/2026/10/dove-vedere-in-tv-conegliano-cuneo-a1-volley-femminile-orario-programma-streaming-2/"
+],
+"at": 1794381412.5731423,
+"stream_at": 1794381412.5731423
+},
+"Euroligue": {
+"fr": [
+"beIN Sports",
+"EuroLeague TV (streaming)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
+],
+"at": 1794381412.5731423,
+"stream_at": 1794381412.5731423
 }
 }
