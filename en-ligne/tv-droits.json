@@ -19,7 +19,7 @@
 "https://etusuora.com/live-stream/jaakiekko/liiga"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794381489.2073288
+"stream_at": 1794381538.4611473
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -40,7 +40,7 @@
 "https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794381489.2073288
+"stream_at": 1794381538.4611473
 },
 "Italy · Lega A": {
 "fr": [],
@@ -270,7 +270,7 @@
 "https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794381489.2073288
+"stream_at": 1794381538.4611473
 },
 "Europe · Champions League": {
 "fr": [
@@ -290,7 +290,7 @@
 "https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794381489.2073288
+"stream_at": 1794381538.4611473
 },
 "Italy · Serie A1 Women": {
 "fr": [],
@@ -298,15 +298,24 @@
 {
 "country": "Italy",
 "ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "Rai Sport HD"
+},
+{
+"country": "Italy",
+"ch": "Rai Play (streaming)"
 }
 ],
 "none": false,
 "sources": [
 "https://en.ilsole24ore.com/art/il-volley-femminile-allarga-schermo-rai-dazn-e-dirette-social-AJIiy8H",
-"https://www.oasport.it/2026/10/dove-vedere-in-tv-conegliano-cuneo-a1-volley-femminile-orario-programma-streaming-2/"
+"https://www.oasport.it/2026/10/dove-vedere-in-tv-conegliano-cuneo-a1-volley-femminile-orario-programma-streaming-2/",
+"https://www.oasport.it/2026/11/sport-in-tv-oggi-mercoledi-11-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794381489.2073288
+"stream_at": 1794381538.4611473
 },
 "Euroligue": {
 "fr": [
@@ -321,7 +330,7 @@
 "https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794381489.2073288
+"stream_at": 1794381538.4611473
 },
 "Australia · NBL": {
 "fr": [],
@@ -341,7 +350,7 @@
 "https://www.sportcal.com/news/nbl-scores-more-fta-coverage-with-new-nine-network-deal/"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1794381489.2073288
+"stream_at": 1794381538.4611473
 },
 "USA · AHL": {
 "fr": [],
@@ -357,6 +366,6 @@
 "https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1794381489.2073288
+"stream_at": 1794381538.4611473
 }
 }
