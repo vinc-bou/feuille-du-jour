@@ -19,7 +19,7 @@
 "https://etusuora.com/live-stream/jaakiekko/liiga"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794381538.4611473
+"stream_at": 1794381637.5047617
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -40,7 +40,7 @@
 "https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794381538.4611473
+"stream_at": 1794381637.5047617
 },
 "Italy · Lega A": {
 "fr": [],
@@ -204,7 +204,12 @@
 "Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
 "none": false,
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
@@ -215,7 +220,7 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794324152.886475
+"stream_at": 1794381637.5047617
 },
 "Portugal · Segunda Liga": {
 "fr": [],
@@ -270,7 +275,7 @@
 "https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794381538.4611473
+"stream_at": 1794381637.5047617
 },
 "Europe · Champions League": {
 "fr": [
@@ -290,7 +295,7 @@
 "https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794381538.4611473
+"stream_at": 1794381637.5047617
 },
 "Italy · Serie A1 Women": {
 "fr": [],
@@ -315,22 +320,29 @@
 "https://www.oasport.it/2026/11/sport-in-tv-oggi-mercoledi-11-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794381538.4611473
+"stream_at": 1794381637.5047617
 },
 "Euroligue": {
 "fr": [
 "beIN Sports",
 "EuroLeague TV (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
 "none": false,
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
 "https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794381538.4611473
+"stream_at": 1794381637.5047617
 },
 "Australia · NBL": {
 "fr": [],
@@ -350,7 +362,7 @@
 "https://www.sportcal.com/news/nbl-scores-more-fta-coverage-with-new-nine-network-deal/"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1794381538.4611473
+"stream_at": 1794381637.5047617
 },
 "USA · AHL": {
 "fr": [],
@@ -366,6 +378,35 @@
 "https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1794381538.4611473
+"stream_at": 1794381637.5047617
+},
+"EuroCup": {
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
+],
+"at": 1794381562.518032,
+"stream_at": 1794381637.5047617
+},
+"Switzerland · National League": {
+"fr": [],
+"other": [
+{
+"country": "Switzerland",
+"ch": "MySports"
+}
+],
+"none": false,
+"sources": [
+"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
+"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html"
+],
+"at": 1794381592.8670678,
+"stream_at": 0
 }
 }

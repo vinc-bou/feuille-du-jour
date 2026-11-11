@@ -1,12 +1,12 @@
 {
 "day": "20261111",
-"made": 1794381538.4611473,
+"made": 1794381637.5047617,
 "rec": [
 {
 "match_id": "186540",
 "match": "Alejandro Tabilo - Lorenzo Sonego",
 "kickoff": 1794398400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -41,7 +41,7 @@
 "match_id": "186545",
 "match": "Cameron Norrie - Taylor Fritz",
 "kickoff": 1794403800.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -76,7 +76,7 @@
 "match_id": "186542",
 "match": "Ugo Humbert - Borna Gojo",
 "kickoff": 1794409200.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -111,7 +111,7 @@
 "match_id": "186538",
 "match": "Casper Ruud - Aleksandr Shevchenko",
 "kickoff": 1794416400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -146,7 +146,7 @@
 "match_id": "186544",
 "match": "Holger Rune - Miomir Kecmanovic",
 "kickoff": 1794421800.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -181,7 +181,7 @@
 "match_id": "187385",
 "match": "Karolina Muchova - Elina Svitolina",
 "kickoff": 1794427200.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -203,7 +203,7 @@
 "match_id": "187378",
 "match": "Mirra Andreeva - Aryna Sabalenka",
 "kickoff": 1794432600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -225,7 +225,7 @@
 "match_id": "401909967",
 "match": "New York Knicks - Cleveland Cavaliers",
 "kickoff": 1794441600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -233,27 +233,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)"
+"beIN Sports 1"
 ],
-"other": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.bleublancdunk.com/diffusions",
+"https://matchs.tv/chaine/bein-sports/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425875",
 "match": "IFK Helsinki - Jokerit",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -284,7 +278,7 @@
 "match_id": "api:hockey:425876",
 "match": "Ilves - Pelicans",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -315,7 +309,7 @@
 "match_id": "api:hockey:425877",
 "match": "Jukurit - Assat",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -346,7 +340,7 @@
 "match_id": "api:hockey:425878",
 "match": "JYP - Karpat",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -377,7 +371,7 @@
 "match_id": "api:hockey:425879",
 "match": "Kiekko-Espoo - Vaasan Sport",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -408,7 +402,7 @@
 "match_id": "api:hockey:425880",
 "match": "Lukko - KalPa",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -439,7 +433,7 @@
 "match_id": "186760",
 "match": "Jazmin Ortenzi - Andrea Lazaro Garcia",
 "kickoff": 1794409200.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -466,7 +460,7 @@
 "match_id": "186766",
 "match": "Carole Monnet - Polona Hercog",
 "kickoff": 1794409200.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -493,7 +487,7 @@
 "match_id": "186767",
 "match": "Alice Tubello - Tatjana Maria",
 "kickoff": 1794409200.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -520,7 +514,7 @@
 "match_id": "186762",
 "match": "Julia Grabher - Irene Burillo",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -547,7 +541,7 @@
 "match_id": "186761",
 "match": "Elizabeth Mandlik - Lucia Bronzetti",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -574,7 +568,7 @@
 "match_id": "186763",
 "match": "Sofia Costoulas - Laura Samson",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -601,7 +595,7 @@
 "match_id": "api:volleyball:208312",
 "match": "Norwid Czestochowa - Barkom",
 "kickoff": 1794414600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -632,7 +626,7 @@
 "match_id": "api:basketball:503266",
 "match": "Slavia Prague ERA NBK - Igokea",
 "kickoff": 1794416400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -655,7 +649,7 @@
 "match_id": "api:basketball:503230",
 "match": "Rytas - Nanterre",
 "kickoff": 1794418200.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -678,7 +672,7 @@
 "match_id": "api:basketball:503235",
 "match": "Peristeri - Varese",
 "kickoff": 1794418200.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -701,7 +695,7 @@
 "match_id": "186764",
 "match": "Marina Bassols Ribera - Maria Lourdes Carle",
 "kickoff": 1794420000.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -728,7 +722,7 @@
 "match_id": "186765",
 "match": "Laura Pigossi - Bianca Andreescu",
 "kickoff": 1794420000.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -784,7 +778,7 @@
 "match_id": "api:volleyball:208318",
 "match": "Kedzierzyn-Kozle - Rzeszow",
 "kickoff": 1794425400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -815,7 +809,7 @@
 "match_id": "api:basketball:503243",
 "match": "Murcia - Bamberg",
 "kickoff": 1794425400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -838,28 +832,27 @@
 "match_id": "401909966",
 "match": "Indiana Pacers - Washington Wizards",
 "kickoff": 1794441600.0,
-"at": 1794381349.5087364,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)"
-],
-"other": [],
+"fr": [],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.sport-flash.com/sports/basketball/uk/events/nba-2026-2027/indiana-pacers-washington-wizards",
+"https://www.tv-direct.fr/sport-direct/basket/"
 ],
-"comp": true
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -878,7 +871,12 @@
 "Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
 "https://www.cbnews.fr/node/102891",
@@ -906,7 +904,12 @@
 "Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
 "https://www.cbnews.fr/node/102891",
@@ -934,7 +937,12 @@
 "Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
 "https://www.cbnews.fr/node/102891",
@@ -962,7 +970,12 @@
 "Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
 "https://www.cbnews.fr/node/102891",
@@ -990,7 +1003,12 @@
 "Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
 "https://www.cbnews.fr/node/102891",
@@ -1018,7 +1036,12 @@
 "Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
 "https://www.cbnews.fr/node/102891",
@@ -1046,7 +1069,12 @@
 "Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
 "https://www.cbnews.fr/node/102891",
@@ -1074,7 +1102,12 @@
 "Prime Video",
 "NBA League Pass (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+}
+],
 "sources": [
 "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
 "https://www.cbnews.fr/node/102891",
@@ -1090,7 +1123,7 @@
 "match_id": "E2026_101",
 "match": "Paris Basketball - Fenerbahce Tarfin Istanbul",
 "kickoff": 1794426300.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1115,7 +1148,7 @@
 "match_id": "api:volleyball:211275",
 "match": "Macerata W - Talmassons W",
 "kickoff": 1794423600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1142,7 +1175,7 @@
 "match_id": "api:volleyball:211271",
 "match": "Consolini W - Scandicci W",
 "kickoff": 1794425400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1169,7 +1202,7 @@
 "match_id": "api:volleyball:211272",
 "match": "UYBA Busto Arsizio W - Vallefoglia W",
 "kickoff": 1794425400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1196,7 +1229,7 @@
 "match_id": "api:volleyball:211273",
 "match": "Vero Volley W - Brescia W",
 "kickoff": 1794425400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1223,7 +1256,7 @@
 "match_id": "api:volleyball:211274",
 "match": "Novara W - Conegliano W",
 "kickoff": 1794425400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1258,7 +1291,7 @@
 "match_id": "api:volleyball:211276",
 "match": "Firenze W - Chieri &apos;76 W",
 "kickoff": 1794425400.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1285,7 +1318,7 @@
 "match_id": "E2026_102",
 "match": "Partizan Mozzart Bet Belgrade - Kosner Baskonia Vitoria-Gasteiz",
 "kickoff": 1794426300.0,
-"at": 1794381412.5731423,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1293,23 +1326,29 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/"
 ],
-"comp": true
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:basketball:501235",
 "match": "South East Melbourne - Illawarra Hawks",
 "kickoff": 1794385800.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1340,7 +1379,7 @@
 "match_id": "api:hockey:434831",
 "match": "Grand Rapids Griffins - Rockford IceHogs",
 "kickoff": 1794412800.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1367,7 +1406,7 @@
 "match_id": "api:handball:197905",
 "match": "Saint Amand W - Metz W",
 "kickoff": 1794421800.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1391,7 +1430,7 @@
 "match_id": "api:handball:197910",
 "match": "Besancon W - Plan de Cuques W",
 "kickoff": 1794423600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1414,7 +1453,7 @@
 "match_id": "api:handball:197908",
 "match": "Nice W - Paris 92 W",
 "kickoff": 1794423600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1437,7 +1476,7 @@
 "match_id": "U2026_110",
 "match": "Roma Basketball - Ratiopharm Ulm",
 "kickoff": 1794423600.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1472,7 +1511,7 @@
 "match_id": "U2026_99",
 "match": "Baglietto Derthona Tortona - Hapoel Midtown Jerusalem",
 "kickoff": 1794421800.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1507,7 +1546,7 @@
 "match_id": "U2026_107",
 "match": "Niners Chemnitz - Napoli Basketball",
 "kickoff": 1794420000.0,
-"at": 1794381538.4611473,
+"at": 1794381637.5047617,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1532,6 +1571,271 @@
 "country": "Italy",
 "ch": "Sky Go (streaming)"
 }
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_109",
+"match": "Bahcesehir College Istanbul - Lietkabelis Panevezys",
+"kickoff": 1794412800.0,
+"at": 1794381637.5047617,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_101",
+"match": "Siauliai Basketball - La Laguna Tenerife",
+"kickoff": 1794414600.0,
+"at": 1794381637.5047617,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_98",
+"match": "Aris Thessaloniki - Riga Zelli",
+"kickoff": 1794420000.0,
+"at": 1794381637.5047617,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_97",
+"match": "Le Mans Sarthe Basket - Recoletas Salud San Pablo Burgos",
+"kickoff": 1794423600.0,
+"at": 1794381637.5047617,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:hockey:428878",
+"match": "Zug - Ambri-Piotta",
+"kickoff": 1794422700.0,
+"at": 1794381637.5047617,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
+"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html"
+],
+"other": [
+{
+"country": "Switzerland",
+"ch": "MySports"
+}
+],
+"comp": true,
+"match": true
+}
+},
+{
+"match_id": "api:hockey:428879",
+"match": "Lugano - Bern",
+"kickoff": 1794422700.0,
+"at": 1794381637.5047617,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
+"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html"
+],
+"other": [
+{
+"country": "Switzerland",
+"ch": "MySports"
+}
+],
+"comp": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1520976",
+"match": "Londrina - Nautico Recife",
+"kickoff": 1794434400.0,
+"at": 1794381637.5047617,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Londrina",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Nautico Recife",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Match de la dernière journée de Série B, joué à huis clos au stade de Londrina (sanction du STJD)."
+],
+"sources": [
+"https://www.terra.com.br/esportes/futebol/brasileiro-serie-b/londrina-x-nautico-onde-assistir-escalacoes-e-arbitragem,775909b9699e139c3e8dc26eb228137fmyfk8tcg.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://wmais.com.br/wsports/cbf-tabela-38-rodada-serie-b-2026-transmissoes-botafogo-sp/",
+"https://www.terra.com.br/esportes/futebol/brasileiro-serie-b/londrina-x-nautico-onde-assistir-escalacoes-e-arbitragem,775909b9699e139c3e8dc26eb228137fmyfk8tcg.html"
+],
+"other": [
+{
+"country": "Brazil",
+"ch": "ESPN"
+},
+{
+"country": "Brazil",
+"ch": "Disney+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1645407",
+"match": "Artis - FK Jablonec",
+"kickoff": 1794416400.0,
+"at": 1794381637.5047617,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Artis",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FK Jablonec",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footaz.net/match/artis-vs-fk-jablonec/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.footaz.net/match/artis-vs-fk-jablonec/",
+"https://tn.nova.cz/sport/clanek/626359-na-oneplay-sport-zacina-nova-sezona-mol-cupu-k-videni-bude-vice-nez-20-primych-prenosu"
+],
+"other": [
+{
+"country": "Czech Republic",
+"ch": "Oneplay Sport 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1581008",
+"match": "FC Fleury 91 W - Toulouse W",
+"kickoff": 1794412800.0,
+"at": 1794381637.5047617,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Fleury 91 W",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Toulouse W",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footmercato.net/programme-tv/france/feminine-division-1"
+],
+"tv": {
+"fr": [
+"YouTube (streaming)"
+],
+"sources": [
+"https://www.footmercato.net/programme-tv/france/feminine-division-1",
+"https://ffftv.fff.fr/62-arkema-premiere-ligue.html"
 ],
 "comp": false,
 "stream_ok": true,
