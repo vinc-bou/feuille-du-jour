@@ -80,6 +80,8 @@ function renderLab() {
   $('#lab-copy').textContent = done.length >= 30 ? 'Le journal contient assez de décisions pour commencer à comparer les tranches de cote. Continuez à séparer les sélections validées des sélections de surveillance.' : 'Le Procureur reste prudent tant que votre journal ne contient pas 30 résultats réglés.';
   const buckets=[[1.6,1.99],[2,2.49],[2.5,3.49],[3.5,99]];
   $('#odd-buckets').innerHTML=buckets.map(([a,b])=>{const x=done.filter(v=>v.odd>=a&&v.odd<=b), w=x.filter(v=>v.result==='gagné').length, h=Math.max(12,(x.length? w/x.length:0)*100);return `<div class="bucket" style="height:${h}%"><span>${x.length?Math.round(w/x.length*100)+' %':'—'}</span><small>${a.toFixed(1)}–${b===99?'∞':b.toFixed(2)}</small></div>`}).join('');
+  const matches=state.matches||[], priced=matches.filter(m=>Object.keys(m.markets||{}).length), bets=allBets(), validated=bets.filter(x=>x.status==='validé');
+  $('#lab-live').innerHTML=state.snapshot?[[matches.length,'MATCHS ESPN EXAMINÉS'],[priced.length,'MATCHS AVEC OFFRE WINAMAX'],[bets.length,'COTES AU-DESSUS DU SEUIL'],[validated.length,'SÉLECTIONS VALIDÉES']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join(''):'<p class="note">Actualisez le brief : l’audit indiquera les matchs lus, les offres Winamax trouvées et les sélections écartées.</p>';
 }
 function renderSettings(){ $('#min-odd').value=state.settings.minOdd;$('#bankroll').value=state.settings.bankroll;$('#stake-pct').value=state.settings.stakePct;$('#source-url').value=state.settings.source; }
 function renderAll(){renderBrief();renderLedger();renderLab();renderSettings();}
