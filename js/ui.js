@@ -374,7 +374,8 @@
   function movesHtml(r) {
     if (!r || r.replay) return '';
     const seen = new Set(), list = [];
-    [...(r.app || []).map(x => x.b), ...r.top].forEach(b => {
+    // tous les paris analysés (pas seulement la sélection) : c'est là que se cachent les cotes qui montent
+    [...(r.app || []).map(x => x.b), ...r.top, ...(r.all || []).filter(b => b.p >= 0.4 && b.conf >= 0.6 && b.ts > Date.now())].forEach(b => {
       if (!b || seen.has(b.id)) return; seen.add(b.id);
       const tr = App.cotes.track(b);
       if (tr.length < 2) return;
@@ -384,7 +385,11 @@
       list.push({ b, tr, ch, edge: p * o1 });
     });
     if (!list.length) return '';
-    list.sort((x, y) => Math.abs(y.ch) - Math.abs(x.ch));
+    // d'abord les paris dont l'avantage grandit (cote qui monte + probabilité × cote ≥ 1,05), puis les plus fortes variations ; un pari par match
+    list.sort((x, y) => ((y.ch > 0 && y.edge >= 1.05) - (x.ch > 0 && x.edge >= 1.05)) || Math.abs(y.ch) - Math.abs(x.ch));
+    const usedM = new Set();
+    const one = list.filter(x => { const m = x.b.ref && x.b.ref.id; if (usedM.has(m)) return false; usedM.add(m); return true; });
+    list.length = 0; list.push(...one);
     const row = x => {
       const up = x.ch > 0, tag = up && x.edge >= 1.05 ? '<span class="mv good">avantage qui grandit</span>'
         : up ? '<span class="mv">la cote monte</span>' : '<span class="mv bad">le marché y croit de plus en plus</span>';
