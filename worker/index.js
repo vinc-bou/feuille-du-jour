@@ -257,6 +257,12 @@ export default {
       Object.entries(SEC).forEach(([k, v]) => out.headers.set(k, v));
       return out;
     }
+    if (/^\/(manifest\.webmanifest|icons\/[\w.-]+\.(png|svg|ico))$/.test(url.pathname)) { // publics : le téléphone les lit sans être connecté (installation de l'app)
+      const res = await repoFile(url.pathname.slice(1), env, ctx);
+      const out = new Response(res.body, res);
+      Object.entries(SEC).forEach(([k, v]) => out.headers.set(k, v));
+      return out;
+    }
     const me = await session(req, env).catch(() => null);
     if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
     if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1)).catch(e => json({ err: String(e.message || e) }, 500));

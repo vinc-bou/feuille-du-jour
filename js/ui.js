@@ -939,9 +939,9 @@ ${App.compte.html()}
 <fieldset style=""><legend>Mes données</legend><p class="muted" style="margin:0 0 8px">Votre historique, vos paris « Joué » et vos réglages sont synchronisés avec votre compte. Vous pouvez aussi en garder une copie dans un fichier.</p>
       <button class="btn2" data-bk="save">Sauvegarder mes données</button> <label class="btn2" style="cursor:pointer">Restaurer une sauvegarde<input type="file" accept=".json,application/json" data-bk="load" hidden></label> <span id="bkmsg" class="muted"></span></fieldset>
       <fieldset><legend>Partager l’app</legend>
-        <div class="share"><img src="icons/qr.svg?v=2" alt="QR code de l’adresse de L’Analyste" width="168" height="168">
+        <div class="share"><img src="icons/qr.svg?v=3" alt="QR code de l’adresse de L’Analyste" width="168" height="168">
           <div><p>Votre ami scanne ce code avec l’appareil photo de son téléphone : l’app s’ouvre. Il peut ensuite l’ajouter à son écran d’accueil (menu du navigateur → « Ajouter à l’écran d’accueil »).</p>
-          <p class="muted">Adresse : <b>analyste.igo-famille-relais.workers.dev</b> (mot de passe à lui donner)<br>Il voit les mêmes analyses que vous. Ses paris « Joué », son portefeuille et ses réglages restent sur son téléphone : il ne voit pas les vôtres. Les alertes sur le téléphone (ntfy) ne sont pas partagées.</p>
+          <p class="muted">Adresse : <b>analyste.igo-famille-relais.workers.dev</b> (il se connecte avec l’identifiant et le mot de passe que vous lui créez dans Réglages &gt; Mon compte)<br>Il voit les mêmes analyses que vous. Ses paris « Joué », son portefeuille et ses réglages sont synchronisés sur son propre compte, sur tous ses appareils.</p>
           <button class="pill" data-share>Envoyer le lien…</button></div></div>
       </fieldset>
       <fieldset><legend>Sélection</legend>
