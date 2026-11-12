@@ -89,9 +89,10 @@ async function refresh() {
   setSource('Actualisation…'); $('#refresh').disabled=true;
   try {
     const ymd = new Date().toISOString().slice(0,10).replaceAll('-','');
-    const r=await fetch(`${DEFAULT_SOURCE}?dates=${ymd}&limit=1000`,{cache:'no-store'}); if(!r.ok)throw new Error(r.status);
-    const j=await r.json(), wxr=await fetch('/en-ligne/cotes.json',{cache:'no-store'}), wx=wxr.ok?await wxr.json():null, raw=[], matches=[];
-    (j.events || []).forEach(e => {
+    const scoreboards=[DEFAULT_SOURCE,'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.nations/scoreboard'];
+    const feeds=await Promise.all(scoreboards.map(async source=>{const r=await fetch(`${source}?dates=${ymd}&limit=1000`,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}));
+    const events=[...new Map(feeds.flatMap(j=>j.events||[]).map(e=>[e.id,e])).values()], wxr=await fetch('/en-ligne/cotes.json',{cache:'no-store'}), wx=wxr.ok?await wxr.json():null, raw=[], matches=[];
+    events.forEach(e => {
       const c=e.competitions?.[0], cs=c?.competitors || [], h=cs.find(x=>x.homeAway==='home'), a=cs.find(x=>x.homeAway==='away');
       if(!c || !h || !a || c.status?.type?.state !== 'pre') return;
       const home=teamSignal(h), away=teamSignal(a), p=independentProbabilities(home,away);
