@@ -1,12 +1,12 @@
 {
 "day": "20261112",
-"made": 1794468248.467931,
+"made": 1794468359.6421309,
 "rec": [
 {
 "match_id": "api:soccer:1528960",
 "match": "Italy - France",
 "kickoff": 1794512700.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "api:soccer:1528962",
 "match": "England - Croatia",
 "kickoff": 1794512700.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "api:soccer:1528961",
 "match": "Czechia - Spain",
 "kickoff": 1794512700.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -105,7 +105,7 @@
 "match_id": "api:soccer:1528958",
 "match": "Türkiye - Belgium",
 "kickoff": 1794502800.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -138,7 +138,7 @@
 "match_id": "api:soccer:1528959",
 "match": "Armenia - Cyprus",
 "kickoff": 1794502800.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -171,7 +171,7 @@
 "match_id": "api:soccer:1528963",
 "match": "Albania - Finland",
 "kickoff": 1794512700.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -204,7 +204,7 @@
 "match_id": "api:soccer:1528964",
 "match": "San Marino - Belarus",
 "kickoff": 1794512700.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -237,7 +237,7 @@
 "match_id": "api:soccer:1545613",
 "match": "Montenegro - Latvia",
 "kickoff": 1794512700.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -270,7 +270,7 @@
 "match_id": "api:soccer:1545875",
 "match": "Ivory Coast - Gambia",
 "kickoff": 1794510000.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -306,7 +306,7 @@
 "match_id": "api:soccer:1545881",
 "match": "Senegal - Sudan",
 "kickoff": 1794510000.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -342,7 +342,7 @@
 "match_id": "api:basketball:501236",
 "match": "Adelaide - Melbourne United",
 "kickoff": 1794472200.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -373,7 +373,7 @@
 "match_id": "api:basketball:501237",
 "match": "Perth - Tasmania JackJumpers",
 "kickoff": 1794479400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -404,7 +404,7 @@
 "match_id": "186549",
 "match": "Alejandro Tabilo - Alex Michelsen",
 "kickoff": 1794484800.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -439,7 +439,7 @@
 "match_id": "186548",
 "match": "Aleksandr Shevchenko - Thiago Agustin Tirante",
 "kickoff": 1794492000.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -474,7 +474,7 @@
 "match_id": "186770",
 "match": "Andrea Lazaro Garcia - Elizabeth Mandlik",
 "kickoff": 1794495600.0,
-"at": 1794468058.2990294,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -482,29 +482,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026/live"
+],
 "other": [
-{
-"country": "Colombia",
-"ch": "125Live WTA Unlocked (streaming)"
-},
 {
 "country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186771",
 "match": "Irene Burillo - Laura Samson",
 "kickoff": 1794495600.0,
-"at": 1794468058.2990294,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -512,29 +509,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026/live"
+],
 "other": [
-{
-"country": "Colombia",
-"ch": "125Live WTA Unlocked (streaming)"
-},
 {
 "country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186769",
 "match": "Polona Hercog - Alice Tubello",
 "kickoff": 1794501000.0,
-"at": 1794468058.2990294,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -542,29 +536,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026/live"
+],
 "other": [
-{
-"country": "Colombia",
-"ch": "125Live WTA Unlocked (streaming)"
-},
 {
 "country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186768",
 "match": "Marina Bassols Ribera - Bianca Andreescu",
 "kickoff": 1794501000.0,
-"at": 1794468058.2990294,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -572,29 +563,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026/live"
+],
 "other": [
-{
-"country": "Colombia",
-"ch": "125Live WTA Unlocked (streaming)"
-},
 {
 "country": "International",
 "ch": "125Live WTA Unlocked (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186551",
 "match": "Holger Rune - Taylor Fritz",
 "kickoff": 1794504600.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -629,7 +617,7 @@
 "match_id": "186550",
 "match": "Ugo Humbert - Lorenzo Musetti",
 "kickoff": 1794510000.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -664,7 +652,7 @@
 "match_id": "U2026_103",
 "match": "Skyliners Frankfurt - Maxima Roma",
 "kickoff": 1794510000.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -687,7 +675,7 @@
 "match_id": "api:hockey:428880",
 "match": "Biel - Zurich",
 "kickoff": 1794510000.0,
-"at": 1794468058.2990294,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -695,24 +683,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
+"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035"
+],
 "other": [
 {
 "country": "Switzerland",
 "ch": "MySports"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_103",
 "match": "Maccabi Rapyd Tel Aviv - Hapoel Ibi Tel Aviv",
 "kickoff": 1794510300.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -735,7 +724,7 @@
 "match_id": "E2026_107",
 "match": "Olympiacos Piraeus - Dubai Basketball",
 "kickoff": 1794510900.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -758,7 +747,7 @@
 "match_id": "E2026_105",
 "match": "Valencia Basket - Fc Bayern Munich",
 "kickoff": 1794511800.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -781,7 +770,7 @@
 "match_id": "E2026_104",
 "match": "Armani Olimpia Milan - Zalgiris Kaunas",
 "kickoff": 1794511800.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -804,7 +793,7 @@
 "match_id": "api:volleyball:211277",
 "match": "Bergamo W - Cuneo W",
 "kickoff": 1794513000.0,
-"at": 1794468058.2990294,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -812,33 +801,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.ilpost.it/2026/10/03/campionato-italiano-femminile-serie-a1-pallavolo-lvf-spike-media/",
+"https://www.oasport.it/2026/10/dove-vedere-in-tv-bergamo-milano-a1-volley-femminile-orario-programma-streaming/"
+],
 "other": [
 {
 "country": "Italy",
 "ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "Rai Sport HD"
-},
-{
-"country": "Italy",
-"ch": "Rai Play (streaming)"
 }
 ],
-"sources": [
-"https://en.ilsole24ore.com/art/il-volley-femminile-allarga-schermo-rai-dazn-e-dirette-social-AJIiy8H",
-"https://www.oasport.it/2026/10/dove-vedere-in-tv-conegliano-cuneo-a1-volley-femminile-orario-programma-streaming-2/",
-"https://www.oasport.it/2026/11/sport-in-tv-oggi-mercoledi-11-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "187371",
 "match": "Coco Gauff - Marta Kostyuk",
 "kickoff": 1794513600.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -860,7 +842,7 @@
 "match_id": "E2026_106",
 "match": "Real Madrid - Crvena Zvezda Meridianbet Belgrade",
 "kickoff": 1794513600.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -883,7 +865,7 @@
 "match_id": "187376",
 "match": "Linda Noskova - Jessica Pegula",
 "kickoff": 1794519000.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -905,7 +887,7 @@
 "match_id": "401909976",
 "match": "Philadelphia 76ers - Toronto Raptors",
 "kickoff": 1794528000.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -930,7 +912,7 @@
 "match_id": "401909977",
 "match": "Washington Wizards - Detroit Pistons",
 "kickoff": 1794528000.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -953,7 +935,7 @@
 "match_id": "401909978",
 "match": "Minnesota Timberwolves - Dallas Mavericks",
 "kickoff": 1794531600.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -976,7 +958,7 @@
 "match_id": "401909979",
 "match": "Phoenix Suns - Charlotte Hornets",
 "kickoff": 1794535200.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -999,7 +981,7 @@
 "match_id": "api:hockey:425303",
 "match": "IF Bjorkloven - Orebro",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1026,7 +1008,7 @@
 "match_id": "api:hockey:425304",
 "match": "Vaxjo - Timrå",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1053,7 +1035,7 @@
 "match_id": "api:hockey:425305",
 "match": "Linkoping - Rögle",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1080,7 +1062,7 @@
 "match_id": "api:hockey:425306",
 "match": "Brynas - Skellefteå",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1107,7 +1089,7 @@
 "match_id": "api:hockey:425307",
 "match": "HV 71 - Luleå",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1134,7 +1116,7 @@
 "match_id": "api:hockey:425308",
 "match": "Frölunda - Malmo",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1161,7 +1143,7 @@
 "match_id": "api:hockey:425309",
 "match": "Farjestad - Djurgarden",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1188,7 +1170,7 @@
 "match_id": "api:handball:204837",
 "match": "MT Melsungen - Bergischer",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1215,7 +1197,7 @@
 "match_id": "api:handball:204833",
 "match": "Flensburg-H. - Gummersbach",
 "kickoff": 1794508200.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1242,7 +1224,7 @@
 "match_id": "401928551",
 "match": "CDA Navalcarnero - Betis",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -1280,7 +1262,7 @@
 "match_id": "401928527",
 "match": "CD Tarancon - Levante",
 "kickoff": 1794506400.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -1317,7 +1299,7 @@
 "match_id": "401928506",
 "match": "CS Puerto - Albacete",
 "kickoff": 1794504600.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -1354,7 +1336,7 @@
 "match_id": "api:soccer:1644370",
 "match": "Calvo Sotelo - Albacete",
 "kickoff": 1794504600.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -1391,7 +1373,7 @@
 "match_id": "api:soccer:1545866",
 "match": "Cameroon - Namibia",
 "kickoff": 1794510000.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -1427,7 +1409,7 @@
 "match_id": "api:soccer:1545869",
 "match": "Congo DR - Sierra Leone",
 "kickoff": 1794499200.0,
-"at": 1794468248.467931,
+"at": 1794468359.6421309,
 "src": "actu",
 "sides": {
 "h": {
@@ -1456,6 +1438,322 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:hockey:433711",
+"match": "Iserlohn Roosters - Adler Mannheim",
+"kickoff": 1794508200.0,
+"at": 1794468359.6421309,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.dslweb.de/eishockey-live.php",
+"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1520977",
+"match": "Ponte Preta - Operario-PR",
+"kickoff": 1794520800.0,
+"at": 1794468359.6421309,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ponte Preta",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Operario-PR",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.lance.com.br/onde-assistir/ponte-preta-x-operario-pr-onde-assistir-horario-e-escalacoes.html",
+"https://www.futebolinterior.com.br/ponte-preta-e-operario-jogam-serie-b/"
+],
+"other": [
+{
+"country": "Brazil",
+"ch": "Disney+"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545873",
+"match": "Ghana - Somalia",
+"kickoff": 1794495600.0,
+"at": 1794468359.6421309,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ghana",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Somalia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://yen.com.gh/sports/football/315548-ghana-somalia-match-preview-team-news-kick-time-watch-afcon-2027-qualifier/",
+"https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/ghana-vs-somalia-how-to-watch-the-africa-cup-of-nations-qualifiers-match-live-2026-11-11",
+"https://www.livesoccertv.com/competitions/international/africa-cup-of-nations-qualification/"
+],
+"other": [
+{
+"country": "Ghana",
+"ch": "TV3 Ghana"
+},
+{
+"country": "Ghana",
+"ch": "GTV Ghana"
+},
+{
+"country": "Ghana",
+"ch": "GTV Sports+"
+},
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545871",
+"match": "Equatorial Guinea - Zimbabwe",
+"kickoff": 1794499200.0,
+"at": 1794468359.6421309,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Equatorial Guinea",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Zimbabwe",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.soccer24.co.zw/2026/11/04/first-tv-option-to-watch-back-to-back-zimbabwe-vs-equatorial-guinea-afcon-qualifiers-revealed/",
+"https://www.goal.com/en-us/news/live-stream-online-tv-where-to-watch-equatorial-guinea-v-zimbabwe/blt23430560655ef9d1",
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-equatorial-guinea-vs-zimbabwe-live-on-bein-sports-2026-11-11"
+],
+"other": [
+{
+"country": "Zimbabwe",
+"ch": "Azam Sports 3 HD"
+},
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545864",
+"match": "Benin - Central African",
+"kickoff": 1794510000.0,
+"at": 1794468359.6421309,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Benin",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Central African",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://foot-africa.com/en/news/benin-central-african-republic-date-time-tv-channels-and-match-stakes-1416182/",
+"https://africafoot.com/benin-centrafrique-heure-chaine-et-ou-regarder-le-match/",
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-benin-vs-central-african-republic-live-on-bein-sports-2026-11-11",
+"https://www.livesoccertv.com/competitions/international/africa-cup-of-nations-qualification/"
+],
+"other": [
+{
+"country": "Benin",
+"ch": "Benin TV"
+},
+{
+"country": "Benin",
+"ch": "Canal+ Sport Afrique"
+},
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545874",
+"match": "Guinea - Eritrea",
+"kickoff": 1794499200.0,
+"at": 1794468359.6421309,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Guinea",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Eritrea",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://foot-africa.com/actualites/guinee-rythree-date-heure-chaines-tv-et-enjeux-du-match-1416200/",
+"https://africafoot.com/guinee-erythree-heure-chaine-et-ou-regarder-le-match/"
+],
+"other": [
+{
+"country": "Guinea",
+"ch": "RTG"
+},
+{
+"country": "Guinea",
+"ch": "Canal+ Sport Afrique"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545876",
+"match": "Madagascar - Guinea-Bissau",
+"kickoff": 1794499200.0,
+"at": 1794468359.6421309,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Madagascar",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Guinea-Bissau",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://foot-africa.com/en/news/madagascar-guinea-bissau-date-time-tv-channel-and-stakes-1416074/",
+"https://midi-madagasikara.mg/eliminatoires-can-2027-les-matches-des-barea-diffuses-en-direct-sur-canal/"
+],
+"other": [
+{
+"country": "Madagascar",
+"ch": "TVM"
+},
+{
+"country": "Madagascar",
+"ch": "Canal+ Sport Afrique"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:volleyball:213621",
+"match": "Chaumont - Toulouse",
+"kickoff": 1794510000.0,
+"at": 1794468359.6421309,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"sources": [
+"https://jhm.fr/palestra-retrouve-les-cameras/",
+"https://wheresports.com/league/french-ligue-a-mens-volleyball/"
+],
+"comp": false,
 "match": true
 }
 }

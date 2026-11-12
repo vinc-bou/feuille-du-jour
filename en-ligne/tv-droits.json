@@ -84,7 +84,7 @@
 "https://vegastennis.com/2026-atp-stockholm-open-wta-finals-live-stream-online-tv-guide/"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794468248.467931
+"stream_at": 1794468359.6421309
 },
 "Denmark · 1. Division": {
 "fr": [],
@@ -234,7 +234,7 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794468248.467931
+"stream_at": 1794468359.6421309
 },
 "Portugal · Segunda Liga": {
 "fr": [],
@@ -286,10 +286,11 @@
 "sources": [
 "https://www.wtatennis.com/tournaments/1181/sopo-125/2026",
 "https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws"
+"https://www.wtatennis.com/tournaments/1181/cundinamarca-open-sopo-col/2026/draws",
+"https://www.wtatennis.com/tournaments/1181/sopo-125/2026/live"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794410246.9916532
+"stream_at": 1794468359.6421309
 },
 "Europe · Champions League": {
 "fr": [
@@ -331,10 +332,12 @@
 "sources": [
 "https://en.ilsole24ore.com/art/il-volley-femminile-allarga-schermo-rai-dazn-e-dirette-social-AJIiy8H",
 "https://www.oasport.it/2026/10/dove-vedere-in-tv-conegliano-cuneo-a1-volley-femminile-orario-programma-streaming-2/",
-"https://www.oasport.it/2026/11/sport-in-tv-oggi-mercoledi-11-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/"
+"https://www.oasport.it/2026/11/sport-in-tv-oggi-mercoledi-11-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/",
+"https://www.ilpost.it/2026/10/03/campionato-italiano-femminile-serie-a1-pallavolo-lvf-spike-media/",
+"https://www.oasport.it/2026/10/dove-vedere-in-tv-bergamo-milano-a1-volley-femminile-orario-programma-streaming/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794410246.9916532
+"stream_at": 1794468359.6421309
 },
 "Euroligue": {
 "fr": [
@@ -357,7 +360,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794468248.467931
+"stream_at": 1794468359.6421309
 },
 "Australia · NBL": {
 "fr": [],
@@ -379,7 +382,7 @@
 "https://www.comparetv.com.au/?p=181507"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1794468248.467931
+"stream_at": 1794468359.6421309
 },
 "USA · AHL": {
 "fr": [],
@@ -410,7 +413,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381562.518032,
-"stream_at": 1794468248.467931
+"stream_at": 1794468359.6421309
 },
 "Switzerland · National League": {
 "fr": [],
@@ -423,7 +426,8 @@
 "none": false,
 "sources": [
 "https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html"
+"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
+"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035"
 ],
 "at": 1794381592.8670678,
 "stream_at": 0
@@ -476,6 +480,26 @@
 "https://www.opel-hbl.de/de/hbl-gmbh/content/dhb-pokal-202627-achtelfinal-paarungen-ausgelost"
 ],
 "at": 1794468167.7959378,
-"stream_at": 1794468248.467931
+"stream_at": 1794468359.6421309
+},
+"Germany · DEL": {
+"fr": [],
+"other": [
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.dslweb.de/eishockey-live.php",
+"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433"
+],
+"at": 1794468277.6055691,
+"stream_at": 1794468359.6421309
 }
 }
