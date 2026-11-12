@@ -722,6 +722,23 @@
       <td class="n">${t.num(x.odd, 2)}</td><td class="n">${euro(x.stake)}</td><td class="n" style="width:130px">${st}</td></tr>`
       + (state.hopen === v._k ? `<tr class="hdetail"><td colspan="6">${histDetail(v)}${v.app.kind === 'valeur' && v.app.pm ? `<p class="why"><b>Pourquoi l’app le joue</b>Les bookmakers lui donnent ${t.pct(v.app.pm)} de chances, le calcul de l’app ${t.pct(b.p)} : la cote proposée paie plus que le risque réel.</p>` : ''}</td></tr>` : '');
   }
+  // « Et si l'app jouait tous ses pronostics ? » : 1 € sur chaque pari de la sélection, à la VRAIE cote Winamax (relevé du matin)
+  function allInHtml(allBets) {
+    const l = allBets.filter(v => !v.extra && v.bet && v.bet.wx && (v.result === 'won' || v.result === 'lost'));
+    const sans = allBets.filter(v => !v.extra && v.bet && !v.bet.wx && (v.result === 'won' || v.result === 'lost')).length;
+    const head = '<div class="sect"><h3>Et si l’app jouait tous ses pronostics ?</h3>';
+    if (!l.length) return head + `<div class="empty">Pas encore de pari terminé avec sa vraie cote Winamax. L’app enregistre désormais la cote réelle de chaque pronostic (relevé de 5 h 30) : le bilan apparaîtra ici dès les premiers résultats.</div></div>`;
+    const w = l.filter(v => v.result === 'won');
+    const gain = w.reduce((s, v) => s + v.bet.wx - 1, 0) - (l.length - w.length);
+    const cote = l.reduce((s, v) => s + v.bet.wx, 0) / l.length, seuil = 1 / cote;
+    const days = groupBy(l, v => v.day), nd = Object.keys(days).length;
+    const pos = Object.values(days).filter(x => x.reduce((s, v) => s + (v.result === 'won' ? v.bet.wx - 1 : -1), 0) > 0).length;
+    return head + `<div class="kpis">
+        <div class="kpi"><div class="l">Bilan (1 € par pari)</div><div class="v num ${gain >= 0 ? 'res-won' : 'res-lost'}">${gain >= 0 ? '+' : ''}${euro(gain)}</div><div class="l">${l.length} paris · rendement ${gain >= 0 ? '+' : ''}${t.num(gain / l.length * 100, 1)} %</div></div>
+        <div class="kpi"><div class="l">Réussite</div><div class="v num">${t.pct(w.length / l.length)}</div><div class="l">il en faut ${t.pct(seuil)} pour ne pas perdre</div></div>
+        <div class="kpi"><div class="l">Cote moyenne réelle</div><div class="v num">${t.num(cote, 2)}</div><div class="l">${pos} jour${pos > 1 ? 's' : ''} gagnant${pos > 1 ? 's' : ''} sur ${nd}</div></div>
+      </div><p class="warn">Calcul avec la vraie cote Winamax relevée le matin de chaque pari${sans ? ` ; ${sans} pari${sans > 1 ? 's' : ''} terminé${sans > 1 ? 's' : ''} sans cote connue ne ${sans > 1 ? 'sont' : 'est'} pas compté${sans > 1 ? 's' : ''}` : ''}. Simulation : ce n’est pas un conseil de jeu.</p></div>`;
+  }
   function walletHtml(allBets) {
     const s = appWallet(allBets), profit = s.bank - APP_START;
     if (!s.rows.length) return `<div class="sect"><h3>Portefeuille de l’app</h3><div class="empty">L’app n’a encore joué aucun pari. Elle choisit les siens à chaque analyse, à partir de la prochaine.</div></div>`;
@@ -780,7 +797,7 @@
     if (!allBets.length) return '<div class="empty"><strong>Pas encore d\'historique.</strong><br>Chaque analyse enregistre la sélection du jour. Le lendemain, l\'app vérifie automatiquement chaque pronostic : bilans, calendrier et portefeuille simulé se remplissent tout seuls.</div>';
     const per = state.hv.per;
     let html = `<div class="seg hseg">${PERIODS.map(([k, l]) => `<button data-hper="${k}" class="${per === k || (per === 'day' && k === 'cal') ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-    if (per === 'wallet') return html + walletHtml(allBets);
+    if (per === 'wallet') return html + walletHtml(allBets) + allInHtml(allBets);
     if (per === 'cal') return html + calendarHtml(allBets.filter(v => !v.extra));
     html += await clvHtml();
 
@@ -1147,7 +1164,7 @@ ${App.compte.html()}
   async function renderWallet() {
     const raw = await App.db.all('history');
     raw.forEach(([k, v]) => { v._k = k; });
-    return walletHtml(raw.map(([, v]) => v).filter(v => v.type === 'B'));
+    const bl = raw.map(([, v]) => v).filter(v => v.type === 'B'); return walletHtml(bl) + allInHtml(bl);
   }
   // pastille rouge « en direct » dans le menu
   function liveBadge() {
@@ -1435,6 +1452,7 @@ ${App.compte.html()}
       if (!r.app) r.app = App.engine.appPicks(r.all);
       const flag = `hist2|${r.W.key}|${r.ranAt}`;
       if (!(await App.db.get('kv', flag))) { await App.engine.saveHistory(r.W.key, r.top, r.combos, r.ranAt, r.app); await App.db.put('kv', flag, 1); }
+      await App.engine.fillOdds(r.W.key).catch(() => 0);
       dateline(); render(); await pollLive();
     }
     // Jours manqués (app pas ouverte ce jour-là) : on relit les analyses archivées des 7 derniers jours

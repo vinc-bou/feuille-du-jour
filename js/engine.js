@@ -360,6 +360,7 @@ App.engine = (() => {
     match: { h: a.match.h && { short: a.match.h.short, name: a.match.h.name }, a: a.match.a && { short: a.match.a.short, name: a.match.a.name }, players: a.match.players && a.match.players.map(p => ({ name: p.name })) } });
   const slim = b => ({ id: b.id, label: b.label, group: b.group, p: b.p, conf: b.conf, settle: b.settle, ref: b.ref,
     matchName: b.matchName, comp: b.comp, sport: b.sport, ts: b.ts, rank: b.rank, notes: b.notes,
+    wx: b.wx != null ? b.wx : (App.cotes.odd(b) || null), // vraie cote Winamax du relevé du matin (null si inconnue)
     an: b.an || snap(b.a), why: b.why || (b.a ? App.why(b) : ''), factors: b.factors || (b.a ? (b.a.factors || []).slice(0, 10) : []) });
 
   async function saveHistory(dayKey, top, combos, at, app) {
@@ -399,6 +400,17 @@ App.engine = (() => {
       if (prev && c.legs.some(l => l.ts <= now)) continue;
       await App.db.put('history', k, { type: 'C', day: dayKey, p: c.p, legs: c.legs.map(slim), kind: c.kind || '', target: c.target, result: prev ? prev.result : null, savedAt: now, at: at || now, played: !!(prev && prev.played) });
     }
+  }
+
+  // Complète la vraie cote Winamax des pronostics du jour enregistrés avant le relevé de 5 h 30
+  async function fillOdds(dayKey) {
+    let n = 0;
+    for (const [k, v] of await App.db.all('history')) {
+      if (!k.startsWith(dayKey + '|') || v.type !== 'B' || v.bet.wx) continue;
+      const o = App.cotes.odd(v.bet);
+      if (o) { v.bet.wx = o; await App.db.put('history', k, v); n++; }
+    }
+    return n;
   }
 
   // ESPN marque parfois « terminé » un match seulement suspendu (pluie, interruption) ou reporté
@@ -577,5 +589,5 @@ App.engine = (() => {
     return v.played;
   }
 
-  return { run, loadDay, catchUp, settleAll, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
+  return { run, loadDay, catchUp, fillOdds, settleAll, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
 })();
