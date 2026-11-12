@@ -23,6 +23,7 @@ function candidate(b) {
   if (conf < .60) issues.push('Confiance insuffisante');
   if (notes.some(n => /piège|trap/i.test(n))) issues.push('Match identifié comme piège');
   if (a.analysisType === 'marche') issues.push('Analyse marché sans historique détaillé');
+  if (Number.isFinite(Number(b.marketProb)) && Math.abs(p-Number(b.marketProb)) > .18) issues.push('Écart modèle / marché trop élevé : vérification nécessaire');
   const score = p * 100 + conf * 20 - issues.length * 24;
   return { ...b, odd, conf, p, issues, score, status: !issues.length && conf >= .67 ? 'validé' : !notes.some(n => /piège/i.test(n)) ? 'surveillance' : 'écarté' };
 }
@@ -34,7 +35,7 @@ function allBets() {
   const seen = new Set();
   return raw.map(candidate).filter(b => { const id = b.id || `${b.label}|${b.matchName}`; if (seen.has(id)) return false; seen.add(id); return true; });
 }
-function selections() { return allBets().filter(b => b.odd >= state.settings.minOdd && !state.dismissed.includes(b.id)).sort((a,b) => b.score-a.score).slice(0,3); }
+function selections() { const best=new Map(); allBets().filter(b=>b.odd>=state.settings.minOdd&&!state.dismissed.includes(b.id)).forEach(b=>{const prior=best.get(b.matchName);if(!prior||b.score>prior.score)best.set(b.matchName,b)});return [...best.values()].sort((a,b)=>b.score-a.score).slice(0,3); }
 function reason(b) {
   if (b.status === 'validé') return `Données et confiance cohérentes. Probabilité calculée ${pct(b.p)} ; aucune contradiction majeure détectée.`;
   if (b.issues.length) return b.issues.join(' · ') + '.';
@@ -107,7 +108,8 @@ async function refresh() {
         const odd=Number(price[side]); if(!odd || odd<state.settings.minOdd) return;
         const name=side==='draw'?'Match nul':`Victoire ${team.team.shortDisplayName}`;
         const games=Math.min(home.n,away.n), conf=Math.min(.88,.42+games*.07+(home.formN+away.formN)*.015);
-        raw.push({id:`espn:${e.id}:${side}`,matchName:`${h.team.shortDisplayName} — ${a.team.shortDisplayName}`,label:name,odd,p:prob,conf,sport:'football',ts:new Date(c.date).getTime(),notes:games<3?['Échantillon court']:[],a:{analysisType:'procureur',match:{id:e.id},factors:[`Modèle indépendant : ${h.team.shortDisplayName} ${recordText(home)} · ${a.team.shortDisplayName} ${recordText(away)}`,`Cote Winamax : ${we?.src==='ps'?'PulseScore Winamax FR':'The Odds API winamax_fr'}`]}});
+        const totalMarket=(price.home?1/price.home:0)+(price.draw?1/price.draw:0)+(price.away?1/price.away:0), marketProb=totalMarket?(1/odd)/totalMarket:null;
+        raw.push({id:`espn:${e.id}:${side}`,matchName:`${h.team.shortDisplayName} — ${a.team.shortDisplayName}`,label:name,odd,p:prob,marketProb,conf,sport:'football',ts:new Date(c.date).getTime(),notes:games<3?['Échantillon court']:[],a:{analysisType:'procureur',match:{id:e.id},factors:[`Modèle indépendant : ${h.team.shortDisplayName} ${recordText(home)} · ${a.team.shortDisplayName} ${recordText(away)}`,`Cote Winamax : ${we?.src==='ps'?'PulseScore Winamax FR':'The Odds API winamax_fr'}`]}});
       });
     });
     (wx?.ev||[]).forEach((we,index)=>{
@@ -132,7 +134,7 @@ function formLabel(f){return f?[...f].map(x=>x==='W'?'V':x==='D'?'N':'D').join('
 function showAnalysis(m){if(!m)return;const dialog=$('#match-dialog'), markets=Object.entries(m.markets).filter(([,o])=>Number(o)>=state.settings.minOdd).sort((a,b)=>a[1]-b[1]), independent=m.independent!==false, fav=m.p.home>=m.p.away?m.home:m.away, favP=Math.max(m.p.home,m.p.away), fair=favP?1/favP:0, gap=Math.abs(m.p.home-m.p.away), headline=independent?`${esc(fav)} est le favori du modèle (${pct(favP)}).`:'Catalogue Winamax complet : données de prix disponibles.', analysis=independent?`<p>Le modèle voit un écart ${gap>=.18?'net':gap>=.08?'modéré':'faible'} entre les équipes. Sa cote juste pour ${esc(fav)} est ${fmt(fair)}.</p><div class="fact-grid"><div><strong>${esc(m.home)}</strong><span>Bilan ${recordText(m.homeS)} · forme ${formLabel(m.homeS.form)}</span></div><div><strong>${esc(m.away)}</strong><span>Bilan ${recordText(m.awayS)} · forme ${formLabel(m.awayS.form)}</span></div><div><strong>Avantage terrain</strong><span>Le modèle accorde un avantage domicile fixe, jamais calibré sur la cote.</span></div><div><strong>Limite</strong><span>Compositions, blessures et météo ne sont pas encore intégrées à ce calcul.</span></div></div>`:'<p>Ce match est visible parce qu’il figure dans le relevé Winamax. Il n’est pas recommandé : aucun historique indépendant n’est encore associé à ce sport ou cette compétition.</p>';$('#match-detail').innerHTML=`<p class="eyebrow">${esc(m.competition)} · ${independent?'analyse PROCUREUR indépendante':'catalogue Winamax'}</p><h2>${esc(m.home)} — ${esc(m.away)}</h2><p class="note">${new Date(m.when).toLocaleString('fr-FR',{dateStyle:'full',timeStyle:'short'})}</p>${independent?`<div class="detail-probs"><div><small>${esc(m.home).toUpperCase()}</small><b>${pct(m.p.home)}</b><span>cote juste ${fmt(1/m.p.home)}</span></div><div><small>MATCH NUL</small><b>${pct(m.p.draw)}</b><span>cote juste ${fmt(1/m.p.draw)}</span></div><div><small>${esc(m.away).toUpperCase()}</small><b>${pct(m.p.away)}</b><span>cote juste ${fmt(1/m.p.away)}</span></div></div>`:''}<section class="analysis"><p class="eyebrow">Analyse du match</p><h3>${headline}</h3>${analysis}</section><section class="prices"><p class="eyebrow">Offre Winamax</p><p class="note">Prix affichés séparément : ils ne servent pas à construire les probabilités indépendantes.</p><div class="market-list">${markets.length?markets.map(([k,o])=>`<div class="market"><small>${esc(marketName(k,m.home,m.away))}</small><b>${fmt(o)}</b></div>`).join(''):'<p>Aucun marché Winamax à ce seuil dans le dernier relevé.</p>'}</div></section>`;dialog.showModal()}
 $('#refresh').onclick=refresh;
 $('#close-dialog').onclick=()=>$('#match-dialog').close();
-function searchMatch(){const q=$('#match-search').value.trim().toLocaleLowerCase('fr-FR');if(!q)return;const m=(state.matches||[]).find(x=>`${x.home} ${x.away}`.toLocaleLowerCase('fr-FR').includes(q));if(m)showAnalysis(m);else setSource('Match absent du dernier relevé Winamax')}
+function searchMatch(){const terms=normName($('#match-search').value).split(' ').filter(x=>x&&!['vs','v','contre'].includes(x));if(!terms.length)return;const m=(state.matches||[]).find(x=>{const name=normName(`${x.home} ${x.away}`);return terms.every(t=>name.includes(t))});if(m)showAnalysis(m);else setSource('Match absent du dernier relevé Winamax')}
 $('#search-button').onclick=searchMatch;$('#match-search').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();searchMatch()}};
 $('#settings-form').onsubmit=e=>{e.preventDefault();state.settings={minOdd:+$('#min-odd').value,bankroll:+$('#bankroll').value,stakePct:+$('#stake-pct').value,source:$('#source-url').value.trim()||DEFAULT_SOURCE};save();renderAll();};
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({settings:state.settings,ledger:state.ledger},null,2)],{type:'application/json'}));a.download='procureur-journal.json';a.click();URL.revokeObjectURL(a.href)};
