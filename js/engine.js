@@ -439,12 +439,13 @@ App.engine = (() => {
     for (const [k, v] of entries) {
       if (v.type === 'B') {
         if (v.bet.ts > now - 2.5 * 3600000) continue;
-        const r = await settleBet(v.bet, cache);
+        let r = null;
+        try { r = await settleBet(v.bet, cache); } catch (e) { console.warn('Vérification impossible', k, e); continue; } // une erreur ne bloque pas les autres paris
         if (r !== null) { v.result = r === 'void' ? 'void' : (r ? 'won' : 'lost'); await App.db.put('history', k, v); n++; }
       } else {
         if (v.legs.some(l => l.ts > now - 2.5 * 3600000)) continue;
         const rs = [];
-        for (const l of v.legs) rs.push(await settleBet(l, cache));
+        try { for (const l of v.legs) rs.push(await settleBet(l, cache)); } catch (e) { console.warn('Vérification impossible', k, e); continue; }
         if (rs.some(r => r === false)) v.result = 'lost';
         else if (rs.every(r => r === 'void')) v.result = 'void';
         else if (rs.every(r => r === true || r === 'void')) v.result = 'won';

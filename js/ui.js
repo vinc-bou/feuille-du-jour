@@ -715,7 +715,7 @@
   function appBetRow(x) {
     const v = x.v, b = v.bet;
     const st = v.result === 'won' ? `<span class="res-won">+${euro(x.gain)}</span>` : v.result === 'lost' ? `<span class="res-lost">${euro(x.gain)}</span>`
-      : v.result === 'void' ? '<span style="color:var(--muted)">annulé, remboursé</span>' : b.ts <= Date.now() ? '<span style="color:var(--accent)">en cours</span>' : '<span style="color:var(--muted)">à venir</span>';
+      : v.result === 'void' ? '<span style="color:var(--muted)">annulé, remboursé</span>' : b.ts <= Date.now() - 6 * 3600000 ? '<span style="color:var(--muted)" title="Le résultat n’a pas encore pu être vérifié">résultat à vérifier</span>' : b.ts <= Date.now() ? '<span style="color:var(--accent)">en cours</span>' : '<span style="color:var(--muted)">à venir</span>';
     return `<tr class="hrow" data-h="${esc(v._k)}"><td class="num" style="width:54px;color:var(--muted)">${b.sport === 'tennis' ? '≈ ' : ''}${d.hm(b.ts)}</td>
       <td>${esc(App.fr.label(b.label))}<div style="color:var(--muted);font-size:12.5px">${esc(App.fr.label(b.matchName))} · ${esc(SP[b.sport] || '')} · ${esc(App.fr.comp(b.comp))}</div></td>
       <td><span class="akind ${v.app.kind}">${v.app.kind === 'valeur' ? 'Bonne cote' : 'Sûr'}</span></td>
@@ -1440,7 +1440,7 @@ ${App.compte.html()}
     // Jours manqués (app pas ouverte ce jour-là) : on relit les analyses archivées des 7 derniers jours
     await App.engine.catchUp([1, 2, 3, 4, 5, 6, 7].map(i => d.window(-i).key)).then(n => { if (n) render(); }).catch(() => {});
     // Vérifie en arrière-plan les résultats des jours précédents (historique), y compris sur téléphone
-    App.engine.settleAll().catch(() => {});
+    App.engine.settleAll().then(n => { if (n) render(); }).catch(() => {});
   })();
   // Paris cochés « je joue » (gardés sur cet appareil, dans l'historique)
   App.db.all('history').then(list => { list.forEach(([k, v]) => { if (v.played) state.played.add(v.type === 'B' ? v.bet.id : k.split('|').slice(2).join('|')); }); if (state.played.size && state.result) render(); });
@@ -1465,7 +1465,8 @@ ${App.compte.html()}
     catch (err) { $('#bkmsg').textContent = 'Fichier non reconnu'; }
   });
   // données du compte : récupérées au démarrage puis envoyées à chaque modification
-  App.backup.sync().then(n => { if (n || state.tab === 'settings' || state.tab === 'home') render(); }).catch(() => {});
+  // après la synchro, on revérifie les paris encore « en cours » (les valeurs du serveur ont pu être plus anciennes), puis on rafraîchit
+  App.backup.sync().then(async n => { if (n) { const s = await App.engine.settleAll().catch(() => 0); if (s) render(); } if (n || state.tab === 'settings' || state.tab === 'home') render(); }).catch(() => {});
   setInterval(async () => { if (await App.cotes.load()) { await stampWx().catch(() => {}); if (state.result && !state.q.trim()) render(); } }, 1800000); // cotes Winamax (relevé 5 h 30, nouvel essai 6 h)
   setInterval(() => refreshCompos(false), 120000);
   setInterval(pollLive, 60000);

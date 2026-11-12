@@ -69,10 +69,14 @@ App.backup = (() => {
       const srv = await (await fetch('/api/donnees', { cache: 'no-store' })).json();
       const seen = (await App.db.get('kv', 'sync-at')) || 0;
       if (srv.data && srv.at > seen) {
+        let kept = 0;
         for (const s of STORES) for (const [k, v] of srv.data[s] || []) {
           if (s === 'kv' && LOCAL.has(k)) continue;
+          // un résultat déjà vérifié ici ne doit jamais être remplacé par une copie plus ancienne où le pari est encore « en cours »
+          if (s === 'history') { const loc = await App.db.get(s, k); if (loc && loc.result && !v.result) { kept++; continue; } }
           await raw.put(s, k, v); n++;
         }
+        if (kept) await raw.put('kv', 'sync-dirty', 1);
         await raw.put('kv', 'sync-at', srv.at);
       }
       // première synchro (rien sur le serveur) ou modifications locales en attente : on envoie
