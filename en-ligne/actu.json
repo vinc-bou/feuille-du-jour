@@ -1,12 +1,12 @@
 {
 "day": "20261112",
-"made": 1794468167.7959378,
+"made": 1794468248.467931,
 "rec": [
 {
 "match_id": "api:soccer:1528960",
 "match": "Italy - France",
 "kickoff": 1794512700.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "api:soccer:1528962",
 "match": "England - Croatia",
 "kickoff": 1794512700.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "api:soccer:1528961",
 "match": "Czechia - Spain",
 "kickoff": 1794512700.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -105,7 +105,7 @@
 "match_id": "api:soccer:1528958",
 "match": "Türkiye - Belgium",
 "kickoff": 1794502800.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -138,7 +138,7 @@
 "match_id": "api:soccer:1528959",
 "match": "Armenia - Cyprus",
 "kickoff": 1794502800.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -171,7 +171,7 @@
 "match_id": "api:soccer:1528963",
 "match": "Albania - Finland",
 "kickoff": 1794512700.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -204,7 +204,7 @@
 "match_id": "api:soccer:1528964",
 "match": "San Marino - Belarus",
 "kickoff": 1794512700.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -237,7 +237,7 @@
 "match_id": "api:soccer:1545613",
 "match": "Montenegro - Latvia",
 "kickoff": 1794512700.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -270,7 +270,7 @@
 "match_id": "api:soccer:1545875",
 "match": "Ivory Coast - Gambia",
 "kickoff": 1794510000.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -289,13 +289,16 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports 1"
+"beIN Sports 1",
+"beIN SPORTS CONNECT (streaming)"
 ],
 "sources": [
+"https://www.beinsports.com/fr-fr/football/qualifications-coupe-dafrique-des-nations/articles/qualifs-can-2027-affiches-dates-heures-d%C3%A9couvrez-le-programme-complet-des-3e-et-4e-journ%C3%A9es-2026-",
 "https://news.footeo.com/2026/11/12/can-2027-cote-divoire-senegal-cameroun-et-rd-congo-sur-quelle-chaine-tv-17488",
-"https://www.ouest-france.fr/sport/football/coupe-d-afrique-des-nations/cote-divoire-gambie-a-quelle-heure-et-sur-quelle-chaine-suivre-le-match-des-eliminatoires-de-la-can-2027-adcad62e-ddf2-11f1-86b6-"
+"https://www.afrik-foot.com/eliminatoires-can-2027-chaine-tv-diffuseur-france"
 ],
 "comp": false,
+"stream_ok": true,
 "match": true
 }
 },
@@ -303,7 +306,7 @@
 "match_id": "api:soccer:1545881",
 "match": "Senegal - Sudan",
 "kickoff": 1794510000.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {
 "h": {
@@ -322,13 +325,16 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports MAX 4"
+"beIN Sports MAX 5",
+"beIN SPORTS CONNECT (streaming)"
 ],
 "sources": [
+"https://www.beinsports.com/fr-fr/football/qualifications-coupe-dafrique-des-nations/articles/qualifs-can-2027-affiches-dates-heures-d%C3%A9couvrez-le-programme-complet-des-3e-et-4e-journ%C3%A9es-2026-",
 "https://news.footeo.com/2026/11/12/can-2027-cote-divoire-senegal-cameroun-et-rd-congo-sur-quelle-chaine-tv-17488",
-"https://www.ouest-france.fr/sport/football/equipe-senegal/senegal-soudan-sur-quelle-chaine-et-a-quelle-heure-voir-le-match-des-eliminatoires-de-la-can-en-direct-d40b6c7e-dddc-11f1-86b6-0a2fbb1d8ed9"
+"https://www.afrik-foot.com/eliminatoires-can-2027-chaine-tv-diffuseur-france"
 ],
 "comp": false,
+"stream_ok": true,
 "match": true
 }
 },
@@ -336,7 +342,7 @@
 "match_id": "api:basketball:501236",
 "match": "Adelaide - Melbourne United",
 "kickoff": 1794472200.0,
-"at": 1794468058.2990294,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -344,6 +350,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.nbl.com.au/news/how-to-watch-the-hungry-jacks-nbl27-season",
+"https://www.comparetv.com.au/?p=181507"
+],
 "other": [
 {
 "country": "Australia",
@@ -354,18 +364,16 @@
 "ch": "Kayo Sports (streaming)"
 }
 ],
-"sources": [
-"https://www.nbl.com.au/news/nbl-and-nine-unite-to-become-australias-home-of-free-to-air-hoops",
-"https://www.sportcal.com/news/nbl-scores-more-fta-coverage-with-new-nine-network-deal/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:basketball:501237",
 "match": "Perth - Tasmania JackJumpers",
 "kickoff": 1794479400.0,
-"at": 1794468058.2990294,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -373,6 +381,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.nbl.com.au/news/how-to-watch-the-hungry-jacks-nbl27-season",
+"https://www.comparetv.com.au/?p=181507"
+],
 "other": [
 {
 "country": "Australia",
@@ -383,18 +395,16 @@
 "ch": "Kayo Sports (streaming)"
 }
 ],
-"sources": [
-"https://www.nbl.com.au/news/nbl-and-nine-unite-to-become-australias-home-of-free-to-air-hoops",
-"https://www.sportcal.com/news/nbl-scores-more-fta-coverage-with-new-nine-network-deal/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186549",
 "match": "Alejandro Tabilo - Alex Michelsen",
 "kickoff": 1794484800.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -429,7 +439,7 @@
 "match_id": "186548",
 "match": "Aleksandr Shevchenko - Thiago Agustin Tirante",
 "kickoff": 1794492000.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -584,7 +594,7 @@
 "match_id": "186551",
 "match": "Holger Rune - Taylor Fritz",
 "kickoff": 1794504600.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -619,7 +629,7 @@
 "match_id": "186550",
 "match": "Ugo Humbert - Lorenzo Musetti",
 "kickoff": 1794510000.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -654,7 +664,7 @@
 "match_id": "U2026_103",
 "match": "Skyliners Frankfurt - Maxima Roma",
 "kickoff": 1794510000.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -702,7 +712,7 @@
 "match_id": "E2026_103",
 "match": "Maccabi Rapyd Tel Aviv - Hapoel Ibi Tel Aviv",
 "kickoff": 1794510300.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -725,7 +735,7 @@
 "match_id": "E2026_107",
 "match": "Olympiacos Piraeus - Dubai Basketball",
 "kickoff": 1794510900.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -748,7 +758,7 @@
 "match_id": "E2026_105",
 "match": "Valencia Basket - Fc Bayern Munich",
 "kickoff": 1794511800.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -771,7 +781,7 @@
 "match_id": "E2026_104",
 "match": "Armani Olimpia Milan - Zalgiris Kaunas",
 "kickoff": 1794511800.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -828,7 +838,7 @@
 "match_id": "187371",
 "match": "Coco Gauff - Marta Kostyuk",
 "kickoff": 1794513600.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -850,7 +860,7 @@
 "match_id": "E2026_106",
 "match": "Real Madrid - Crvena Zvezda Meridianbet Belgrade",
 "kickoff": 1794513600.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -873,7 +883,7 @@
 "match_id": "187376",
 "match": "Linda Noskova - Jessica Pegula",
 "kickoff": 1794519000.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -895,7 +905,7 @@
 "match_id": "401909976",
 "match": "Philadelphia 76ers - Toronto Raptors",
 "kickoff": 1794528000.0,
-"at": 1794468058.2990294,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -904,36 +914,23 @@
 "tv": {
 "fr": [
 "beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.bleublancdunk.com/diffusions",
+"https://www.tv-direct.fr/sport-direct/basket/",
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909977",
 "match": "Washington Wizards - Detroit Pistons",
 "kickoff": 1794528000.0,
-"at": 1794468058.2990294,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -941,37 +938,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/sport-direct/basket/",
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909978",
 "match": "Minnesota Timberwolves - Dallas Mavericks",
 "kickoff": 1794531600.0,
-"at": 1794468058.2990294,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -979,37 +961,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/sport-direct/basket/",
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401909979",
 "match": "Phoenix Suns - Charlotte Hornets",
 "kickoff": 1794535200.0,
-"at": 1794468058.2990294,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1017,37 +984,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/sport-direct/basket/",
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425303",
 "match": "IF Bjorkloven - Orebro",
 "kickoff": 1794506400.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1074,7 +1026,7 @@
 "match_id": "api:hockey:425304",
 "match": "Vaxjo - Timrå",
 "kickoff": 1794506400.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1101,7 +1053,7 @@
 "match_id": "api:hockey:425305",
 "match": "Linkoping - Rögle",
 "kickoff": 1794506400.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1128,7 +1080,7 @@
 "match_id": "api:hockey:425306",
 "match": "Brynas - Skellefteå",
 "kickoff": 1794506400.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1155,7 +1107,7 @@
 "match_id": "api:hockey:425307",
 "match": "HV 71 - Luleå",
 "kickoff": 1794506400.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1182,7 +1134,7 @@
 "match_id": "api:hockey:425308",
 "match": "Frölunda - Malmo",
 "kickoff": 1794506400.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1209,7 +1161,7 @@
 "match_id": "api:hockey:425309",
 "match": "Farjestad - Djurgarden",
 "kickoff": 1794506400.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1236,7 +1188,7 @@
 "match_id": "api:handball:204837",
 "match": "MT Melsungen - Bergischer",
 "kickoff": 1794506400.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1263,7 +1215,7 @@
 "match_id": "api:handball:204833",
 "match": "Flensburg-H. - Gummersbach",
 "kickoff": 1794508200.0,
-"at": 1794468167.7959378,
+"at": 1794468248.467931,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1282,6 +1234,227 @@
 }
 ],
 "comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401928551",
+"match": "CDA Navalcarnero - Betis",
+"kickoff": 1794506400.0,
+"at": 1794468248.467931,
+"src": "actu",
+"sides": {
+"h": {
+"team": "CDA Navalcarnero",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Betis",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.dazn.com/es-ES/news/futbol/navalcarnero-vs-real-betis-copa-rey-202627-cuando-se-juega-horario-canal-tv-espana/85a3e0ymo5101f3qu0dg4s4pr",
+"https://www.101tv.es/realbetis/horario-y-donde-ver-en-television-el-cda-navalcarnero-real-betis-de-copa-del-rey",
+"https://mundobetis.com/2026/11/09/navalcarnero-betis-horario-y-donde-ver-la-primera-ronda-ronda-de-copa-del-rey-en-tv/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401928527",
+"match": "CD Tarancon - Levante",
+"kickoff": 1794506400.0,
+"at": 1794468248.467931,
+"src": "actu",
+"sides": {
+"h": {
+"team": "CD Tarancon",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Levante",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://selectra.es/internet-telefono/deportes/futbol/copa-del-rey",
+"https://futeros.com/copa-del-rey-2026-horarios-y-donde-ver-en-tv-los-nueve-partidos-aplazados-que-se-juegan-esta-semana/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401928506",
+"match": "CS Puerto - Albacete",
+"kickoff": 1794504600.0,
+"at": 1794468248.467931,
+"src": "actu",
+"sides": {
+"h": {
+"team": "CS Puerto",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Albacete",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://futeros.com/copa-del-rey-2026-horarios-y-donde-ver-en-tv-los-nueve-partidos-aplazados-que-se-juegan-esta-semana/",
+"https://www.livesoccertv.com/schedules/2026-11-12/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "CMM TV"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1644370",
+"match": "Calvo Sotelo - Albacete",
+"kickoff": 1794504600.0,
+"at": 1794468248.467931,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Calvo Sotelo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Albacete",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://futeros.com/copa-del-rey-2026-horarios-y-donde-ver-en-tv-los-nueve-partidos-aplazados-que-se-juegan-esta-semana/",
+"https://www.livesoccertv.com/schedules/2026-11-12/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "CMM TV"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545866",
+"match": "Cameroon - Namibia",
+"kickoff": 1794510000.0,
+"at": 1794468248.467931,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Cameroon",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Namibia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports MAX 6",
+"beIN SPORTS CONNECT (streaming)"
+],
+"sources": [
+"https://www.beinsports.com/fr-fr/football/qualifications-coupe-dafrique-des-nations/articles/qualifs-can-2027-affiches-dates-heures-d%C3%A9couvrez-le-programme-complet-des-3e-et-4e-journ%C3%A9es-2026-",
+"https://news.footeo.com/2026/11/12/can-2027-cote-divoire-senegal-cameroun-et-rd-congo-sur-quelle-chaine-tv-17488",
+"https://www.afrik-foot.com/eliminatoires-can-2027-chaine-tv-diffuseur-france"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545869",
+"match": "Congo DR - Sierra Leone",
+"kickoff": 1794499200.0,
+"at": 1794468248.467931,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Congo DR",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sierra Leone",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports 1",
+"beIN SPORTS CONNECT (streaming)"
+],
+"sources": [
+"https://www.beinsports.com/fr-fr/football/qualifications-coupe-dafrique-des-nations/articles/qualifs-can-2027-affiches-dates-heures-d%C3%A9couvrez-le-programme-complet-des-3e-et-4e-journ%C3%A9es-2026-",
+"https://news.footeo.com/2026/11/12/can-2027-cote-divoire-senegal-cameroun-et-rd-congo-sur-quelle-chaine-tv-17488",
+"https://www.afrik-foot.com/eliminatoires-can-2027-chaine-tv-diffuseur-france"
+],
+"comp": false,
 "stream_ok": true,
 "match": true
 }
