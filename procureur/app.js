@@ -23,7 +23,8 @@ function candidate(b) {
   if (conf < .60) issues.push('Confiance insuffisante');
   if (notes.some(n => /piège|trap/i.test(n))) issues.push('Match identifié comme piège');
   if (a.analysisType === 'marche') issues.push('Analyse marché sans historique détaillé');
-  if (Number.isFinite(Number(b.marketProb)) && Math.abs(p-Number(b.marketProb)) > .18) issues.push('Écart modèle / marché trop élevé : vérification nécessaire');
+  if (odd >= 5) issues.push('Cote longue : jamais proposée sans validation historique');
+  if (Number.isFinite(Number(b.marketProb)) && Math.abs(p-Number(b.marketProb)) > .10) issues.push('Écart modèle / marché trop élevé : vérification nécessaire');
   const score = p * 100 + conf * 20 - issues.length * 24;
   return { ...b, odd, conf, p, issues, score, status: !issues.length && conf >= .67 ? 'validé' : !notes.some(n => /piège/i.test(n)) ? 'surveillance' : 'écarté' };
 }
@@ -35,7 +36,7 @@ function allBets() {
   const seen = new Set();
   return raw.map(candidate).filter(b => { const id = b.id || `${b.label}|${b.matchName}`; if (seen.has(id)) return false; seen.add(id); return true; });
 }
-function selections() { const best=new Map(); allBets().filter(b=>b.odd>=state.settings.minOdd&&!state.dismissed.includes(b.id)).forEach(b=>{const prior=best.get(b.matchName);if(!prior||b.score>prior.score)best.set(b.matchName,b)});return [...best.values()].sort((a,b)=>b.score-a.score).slice(0,3); }
+function selections() { const best=new Map(); allBets().filter(b=>b.status==='validé'&&b.odd>=state.settings.minOdd&&!state.dismissed.includes(b.id)).forEach(b=>{const prior=best.get(b.matchName);if(!prior||b.score>prior.score)best.set(b.matchName,b)});return [...best.values()].sort((a,b)=>b.score-a.score).slice(0,3); }
 function reason(b) {
   if (b.status === 'validé') return `Données et confiance cohérentes. Probabilité calculée ${pct(b.p)} ; aucune contradiction majeure détectée.`;
   if (b.issues.length) return b.issues.join(' · ') + '.';
