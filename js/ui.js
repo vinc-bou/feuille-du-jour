@@ -1437,6 +1437,8 @@ ${App.compte.html()}
       if (!(await App.db.get('kv', flag))) { await App.engine.saveHistory(r.W.key, r.top, r.combos, r.ranAt, r.app); await App.db.put('kv', flag, 1); }
       dateline(); render(); await pollLive();
     }
+    // Jours manqués (app pas ouverte ce jour-là) : on relit les analyses archivées des 7 derniers jours
+    await App.engine.catchUp([1, 2, 3, 4, 5, 6, 7].map(i => d.window(-i).key)).then(n => { if (n) render(); }).catch(() => {});
     // Vérifie en arrière-plan les résultats des jours précédents (historique), y compris sur téléphone
     App.engine.settleAll().catch(() => {});
   })();

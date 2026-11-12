@@ -524,6 +524,30 @@ App.engine = (() => {
     return deserialize(found[0]);
   }
 
+  // Analyse archivée d'une journée passée (en-ligne/AAAAMMJJ.json), pour rattraper un jour où l'app n'a pas été ouverte
+  async function loadDay(key) {
+    await Promise.all([App.winamax.ready, App.cotes.ready]);
+    try {
+      const res = await fetch(`en-ligne/${key}.json`, { cache: 'no-store' });
+      if (!res.ok || !(res.headers.get('content-type') || '').includes('json')) return null;
+      return deserialize(await res.json());
+    } catch (e) { return null; }
+  }
+  // Rattrapage : l'historique et le portefeuille ne s'enregistrent que si l'app est ouverte le jour même.
+  // Pour chaque jour des 7 derniers jours absent de l'historique, on relit l'analyse archivée et on l'enregistre.
+  async function catchUp(keys) {
+    const have = new Set((await App.db.all('history')).map(([k]) => k.split('|')[0]));
+    let n = 0;
+    for (const key of keys) {
+      if (have.has(key)) continue;
+      const r = await loadDay(key);
+      if (!r || !r.top || !r.top.length) continue;
+      await saveHistory(key, r.top, r.combos, r.ranAt, r.app || []);
+      n++;
+    }
+    return n;
+  }
+
   // Score en direct d'un match de la sélection (rafraîchi toutes les minutes au plus)
   async function live(b) {
     if (b.ref.src === 'api') return null;
@@ -552,5 +576,5 @@ App.engine = (() => {
     return v.played;
   }
 
-  return { run, settleAll, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
+  return { run, loadDay, catchUp, settleAll, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
 })();
