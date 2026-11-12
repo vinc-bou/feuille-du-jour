@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1010">
+  <title>PROCUREUR — Analyse personnelle</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./extra.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="brand"><span class="mark">P</span><span>PROCUREUR</span></div>
+    <p class="tag">Intelligence sportive<br>personnelle.</p>
+    <nav>
+      <button class="nav active" data-page="brief">Brief quotidien</button>
+      <button class="nav" data-page="ledger">Journal de vérité</button>
+      <button class="nav" data-page="lab">Laboratoire</button>
+      <button class="nav" data-page="settings">Réglages</button>
+    </nav>
+    <div class="side-bottom"><span class="pulse"></span><span id="source-state">Source en attente</span></div>
+  </aside>
+  <main>
+    <header>
+      <div><p class="eyebrow" id="today">—</p><h1 id="title">Brief quotidien</h1></div>
+      <div class="actions">
+        <input id="match-search" class="match-search" type="search" placeholder="Équipe ou match à analyser">
+        <button class="outline" id="search-button">Analyser</button>
+        <button class="outline" id="refresh">Actualiser</button>
+      </div>
+    </header>
+
+    <section id="brief" class="page active">
+      <div class="verdict" id="verdict"></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="section-head"><div><p class="eyebrow">Sélection du jour</p><h2>Ce qui a survécu au Procureur</h2></div><span class="note">Cote minimale <strong id="min-odd-label">1,60</strong></span></div>
+      <div class="cards" id="cards"></div>
+      <div class="proof"><div><p class="eyebrow">Principe</p><h2>Une sélection doit résister à ses contradictions.</h2></div><p>Le Procureur ne se contente pas de classer les probabilités. Il écarte les matchs à faible confiance, les pièges, les informations déjà absorbées par le marché et les décisions incompatibles avec votre journal.</p></div>
+    </section>
+
+    <section id="ledger" class="page">
+      <div class="section-head"><div><p class="eyebrow">Mémoire locale</p><h2>Journal de vérité</h2></div><button class="outline small" id="export">Exporter</button></div>
+      <div class="kpis" id="ledger-kpis"></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Sélection</th><th>Cote</th><th>Mise</th><th>Décision</th><th>Résultat</th><th></th></tr></thead><tbody id="ledger-rows"></tbody></table></div>
+    </section>
+
+    <section id="lab" class="page">
+      <div class="section-head"><div><p class="eyebrow">Contrôle</p><h2>Laboratoire de confiance</h2></div></div>
+      <div class="lab-grid">
+        <article class="panel"><p class="eyebrow">Règle du système</p><h3>Le modèle n’est jamais cru sur parole.</h3><ol><li>La sélection est figée avant le match.</li><li>Le résultat est enregistré dans votre journal.</li><li>Les statistiques restent locales.</li><li>Un marché en baisse est signalé, jamais maquillé.</li></ol></article>
+        <article class="panel"><p class="eyebrow">Statut</p><h3 id="lab-title">Pas encore assez de données</h3><p id="lab-copy">Enregistrez vos décisions et résultats pour que le Procureur mesure vos performances réelles par tranche de cote.</p></article>
+      </div>
+      <div class="panel wide"><p class="eyebrow">Répartition par cote</p><div id="odd-buckets" class="buckets"></div></div>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="section-head"><div><p class="eyebrow">Personnel</p><h2>Réglages</h2></div></div>
+      <form id="settings-form" class="settings panel">
+        <label>Cote minimale<input type="number" id="min-odd" min="1.01" max="20" step="0.01"></label>
+        <label>Capital de référence (€)<input type="number" id="bankroll" min="1" step="1"></label>
+        <label>Mise maximale (% du capital)<input type="number" id="stake-pct" min="0.1" max="10" step="0.1"></label>
+        <label>Source de données indépendante<input type="url" id="source-url" spellcheck="false" readonly></label>
+        <p class="form-note">PROCUREUR construit ses décisions avec son propre modèle à partir des scores, formes et cotes publiques ESPN. L’Analyste n’est ni lu, ni utilisé, ni pris comme référence.</p>
+        <button class="primary" type="submit">Enregistrer les règles</button>
+      </form>
+    </section>
+  </main>
+  <template id="card-template"><article class="bet-card"><div class="card-top"><span class="status"></span><span class="sport"></span><span class="time"></span></div><h3></h3><p class="bet-label"></p><div class="numbers"><div><small>COTE</small><b class="odd"></b></div><div><small>PROBA.</small><b class="prob"></b></div><div><small>MISE</small><b class="stake"></b></div></div><div class="case"><strong>Le Procureur</strong><p></p></div><div class="card-actions"><button class="primary save">Ajouter au journal</button><button class="outline inspect">Analyse complète</button></div></article></template>
+  <dialog id="match-dialog"><button id="close-dialog">×</button><div id="match-detail"></div></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>

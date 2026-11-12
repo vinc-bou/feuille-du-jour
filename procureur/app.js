@@ -1,0 +1,124 @@
+const DEFAULT_SOURCE = 'https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard';
+const key = 'procureur-v1';
+let state = JSON.parse(localStorage.getItem(key) || '{}');
+state.settings ||= { minOdd: 1.60, bankroll: 100, stakePct: 2, source: DEFAULT_SOURCE };
+state.ledger ||= [];
+state.dismissed ||= [];
+state.snapshot ||= null;
+
+const $ = s => document.querySelector(s);
+const fmt = n => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(Number(n));
+const pct = n => `${Math.round(Number(n) * 100)} %`;
+const save = () => localStorage.setItem(key, JSON.stringify(state));
+const date = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+$('#today').textContent = date;
+
+function setSource(text, on = false) { $('#source-state').textContent = text; document.querySelector('.pulse').classList.toggle('on', on); }
+function oddOf(b) { return Number(b.wx || b.odd || (b.p ? 1 / b.p : 0)); }
+function candidate(b) {
+  const odd = oddOf(b), notes = b.notes || [], a = b.a || {};
+  const conf = Number(b.conf || 0), p = Number(b.p || 0);
+  let issues = [];
+  if (odd < state.settings.minOdd) issues.push('Cote sous votre seuil');
+  if (conf < .60) issues.push('Confiance insuffisante');
+  if (notes.some(n => /piège|trap/i.test(n))) issues.push('Match identifié comme piège');
+  if (a.analysisType === 'marche') issues.push('Analyse marché sans historique détaillé');
+  const score = p * 100 + conf * 20 - issues.length * 24;
+  return { ...b, odd, conf, p, issues, score, status: !issues.length && conf >= .67 ? 'validé' : !notes.some(n => /piège/i.test(n)) ? 'surveillance' : 'écarté' };
+}
+function allBets() {
+  const snap = state.snapshot;
+  if (!snap) return [];
+  const analyses = snap.analyses || [];
+  const raw = [...(snap.top || []), ...(snap.others || [])].map(x => ({ ...x, a: x.a || analyses[x.ai] })).filter(x => x && x.label && x.p);
+  const seen = new Set();
+  return raw.map(candidate).filter(b => { const id = b.id || `${b.label}|${b.matchName}`; if (seen.has(id)) return false; seen.add(id); return true; });
+}
+function selections() { return allBets().filter(b => b.odd >= state.settings.minOdd && !state.dismissed.includes(b.id)).sort((a,b) => b.score-a.score).slice(0,3); }
+function reason(b) {
+  if (b.status === 'validé') return `Données et confiance cohérentes. Probabilité calculée ${pct(b.p)} ; aucune contradiction majeure détectée.`;
+  if (b.issues.length) return b.issues.join(' · ') + '.';
+  return `Signal disponible, mais confiance limitée à ${pct(b.conf)}. Mise prudente.`;
+}
+function renderBrief() {
+  const bets = selections(), total = allBets(), valid = bets.filter(b => b.status === 'validé').length;
+  $('#min-odd-label').textContent = fmt(state.settings.minOdd);
+  $('#verdict').innerHTML = `<div><p class="eyebrow">Verdict du Procureur</p><h2>${valid ? `${valid} sélection${valid > 1 ? 's' : ''} défendable${valid > 1 ? 's' : ''} aujourd’hui.` : bets.length ? 'Aucune sélection certifiée. Bulletin sous surveillance.' : 'Aucune donnée exploitable pour le moment.'}</h2><p>${state.snapshot ? 'Les choix ci-dessous viennent du moteur indépendant : aucun pronostic de L’Analyste n’est utilisé.' : 'Actualisez le moteur indépendant pour construire le bulletin.'}</p></div><span class="stamp">${state.snapshot ? 'Analyse active' : 'En attente'}</span>`;
+  $('#kpis').innerHTML = [[`${bets.length}`, 'SÉLECTIONS'], [`${valid}`, 'DÉFENDABLES'], [total.length ? `${total.filter(x=>x.issues.length).length}` : '—', 'OBJECTIONS'], [`${fmt(state.settings.bankroll)} €`, 'CAPITAL']].map(([v,l]) => `<div class="kpi"><small>${l}</small><b>${v}</b></div>`).join('');
+  const root = $('#cards'); root.innerHTML = '';
+  if (!bets.length) { root.innerHTML = '<article class="panel"><h3>Le bulletin attend une analyse indépendante.</h3><p>Utilisez Actualiser pour récupérer les matchs et cotes publiques du jour.</p></article>'; return; }
+  bets.forEach((b,i) => {
+    const node = $('#card-template').content.cloneNode(true), el = node.querySelector('.bet-card');
+    const stake = Math.min(state.settings.bankroll * state.settings.stakePct / 100, state.settings.bankroll * .03);
+    el.querySelector('.status').classList.add(b.status === 'validé' ? 'good' : 'watch');
+    el.querySelector('.sport').textContent = b.sport || b.a?.sport || 'SPORT';
+    el.querySelector('.time').textContent = b.ts ? new Date(b.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) : `#${i+1}`;
+    el.querySelector('h3').textContent = b.matchName || b.a?.match?.name || 'Match'; el.querySelector('.bet-label').textContent = b.label;
+    el.querySelector('.odd').textContent = fmt(b.odd); el.querySelector('.prob').textContent = pct(b.p); el.querySelector('.stake').textContent = `${fmt(stake)} €`;
+    el.querySelector('.case p').textContent = reason(b);
+    el.querySelector('.save').onclick = () => addLedger(b, stake);
+    el.querySelector('.inspect').onclick = () => showAnalysis((state.matches || []).find(x => x.id === b.a?.match?.id));
+    root.append(node);
+  });
+}
+function addLedger(b, stake) {
+  if (state.ledger.some(x => x.id === b.id && x.day === new Date().toISOString().slice(0,10))) return;
+  state.ledger.unshift({ id:b.id, day:new Date().toISOString().slice(0,10), match:b.matchName || 'Match', label:b.label, odd:b.odd, stake, status:b.status, result:'attente' }); save(); renderAll();
+}
+function renderLedger() {
+  const settled = state.ledger.filter(x=>x.result !== 'attente'), wins = settled.filter(x=>x.result === 'gagné');
+  const pnl = settled.reduce((s,x)=>s+(x.result==='gagné'?x.stake*(x.odd-1):x.result==='perdu'?-x.stake:0),0);
+  $('#ledger-kpis').innerHTML = [[state.ledger.length,'DÉCISIONS'],[settled.length ? pct(wins.length/settled.length):'—','RÉUSSITE'],[`${pnl>=0?'+':''}${fmt(pnl)} €`,'RÉSULTAT'],[settled.length?`${fmt(pnl/settled.reduce((s,x)=>s+x.stake,0)*100)} %`:'—','ROI']].map(([v,l])=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`).join('');
+  $('#ledger-rows').innerHTML = state.ledger.length ? state.ledger.map((x,i)=>`<tr><td>${new Date(x.day).toLocaleDateString('fr-FR')}</td><td><strong>${esc(x.match)}</strong><br><small>${esc(x.label)}</small></td><td>${fmt(x.odd)}</td><td>${fmt(x.stake)} €</td><td>${esc(x.status)}</td><td><select class="result" data-row="${i}"><option ${x.result==='attente'?'selected':''}>attente</option><option ${x.result==='gagné'?'selected':''}>gagné</option><option ${x.result==='perdu'?'selected':''}>perdu</option><option ${x.result==='annulé'?'selected':''}>annulé</option></select></td><td><button class="delete" data-delete="${i}" aria-label="Supprimer">×</button></td></tr>`).join('') : '<tr><td colspan="7">Aucune décision enregistrée.</td></tr>';
+  document.querySelectorAll('[data-row]').forEach(el=>el.onchange=e=>{state.ledger[+e.target.dataset.row].result=e.target.value;save();renderAll();});
+  document.querySelectorAll('[data-delete]').forEach(el=>el.onclick=e=>{state.ledger.splice(+e.target.dataset.delete,1);save();renderAll();});
+}
+function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderLab() {
+  const done=state.ledger.filter(x=>x.result==='gagné'||x.result==='perdu');
+  $('#lab-title').textContent = done.length >= 30 ? 'Échantillon exploitable' : `${done.length}/30 résultats pour un premier contrôle`;
+  $('#lab-copy').textContent = done.length >= 30 ? 'Le journal contient assez de décisions pour commencer à comparer les tranches de cote. Continuez à séparer les sélections validées des sélections de surveillance.' : 'Le Procureur reste prudent tant que votre journal ne contient pas 30 résultats réglés.';
+  const buckets=[[1.6,1.99],[2,2.49],[2.5,3.49],[3.5,99]];
+  $('#odd-buckets').innerHTML=buckets.map(([a,b])=>{const x=done.filter(v=>v.odd>=a&&v.odd<=b), w=x.filter(v=>v.result==='gagné').length, h=Math.max(12,(x.length? w/x.length:0)*100);return `<div class="bucket" style="height:${h}%"><span>${x.length?Math.round(w/x.length*100)+' %':'—'}</span><small>${a.toFixed(1)}–${b===99?'∞':b.toFixed(2)}</small></div>`}).join('');
+}
+function renderSettings(){ $('#min-odd').value=state.settings.minOdd;$('#bankroll').value=state.settings.bankroll;$('#stake-pct').value=state.settings.stakePct;$('#source-url').value=state.settings.source; }
+function renderAll(){renderBrief();renderLedger();renderLab();renderSettings();}
+async function refresh() {
+  setSource('Actualisation…'); $('#refresh').disabled=true;
+  try {
+    const ymd = new Date().toISOString().slice(0,10).replaceAll('-','');
+    const r=await fetch(`${DEFAULT_SOURCE}?dates=${ymd}&limit=1000`,{cache:'no-store'}); if(!r.ok)throw new Error(r.status);
+    const j=await r.json(), wxr=await fetch('/en-ligne/cotes.json',{cache:'no-store'}), wx=wxr.ok?await wxr.json():null, raw=[], matches=[];
+    (j.events || []).forEach(e => {
+      const c=e.competitions?.[0], cs=c?.competitors || [], h=cs.find(x=>x.homeAway==='home'), a=cs.find(x=>x.homeAway==='away');
+      if(!c || !h || !a || c.status?.type?.state !== 'pre') return;
+      const home=teamSignal(h), away=teamSignal(a), p=independentProbabilities(home,away);
+      const ix=wx?.ids?.[String(e.id)], wi=Array.isArray(ix)?ix[0]:ix, flip=Array.isArray(ix)&&ix[1], we=Number.isInteger(wi)?wx.ev?.[wi]:null;
+      const price={home:we?.o?.[`1x2:${flip?'2':'1'}`],draw:we?.o?.['1x2:X'],away:we?.o?.[`1x2:${flip?'1':'2'}`]};
+      matches.push({id:e.id,home:h.team.shortDisplayName,away:a.team.shortDisplayName,homeS:home,awayS:away,p,when:c.date,markets:we?.o || {},competition:we?.lg || e.league?.name || 'Football'});
+      [['home',h,p.home],['draw',null,p.draw],['away',a,p.away]].forEach(([side,team,prob]) => {
+        const odd=Number(price[side]); if(!odd || odd<state.settings.minOdd) return;
+        const name=side==='draw'?'Match nul':`Victoire ${team.team.shortDisplayName}`;
+        const games=Math.min(home.n,away.n), conf=Math.min(.88,.42+games*.07+(home.formN+away.formN)*.015);
+        raw.push({id:`espn:${e.id}:${side}`,matchName:`${h.team.shortDisplayName} — ${a.team.shortDisplayName}`,label:name,odd,p:prob,conf,sport:'football',ts:new Date(c.date).getTime(),notes:games<3?['Échantillon court']:[],a:{analysisType:'procureur',match:{id:e.id},factors:[`Modèle indépendant : ${h.team.shortDisplayName} ${recordText(home)} · ${a.team.shortDisplayName} ${recordText(away)}`,`Cote Winamax : ${we?.src==='ps'?'PulseScore Winamax FR':'The Odds API winamax_fr'}`]}});
+      });
+    });
+    state.snapshot={analyses:[],top:raw,others:[],source:'espn+winamax',at:Date.now()}; state.matches=matches; state.winamax=wx; state.dismissed=[]; save(); setSource(`Moteur indépendant · ${raw.length} cotes Winamax`,true);
+  }
+  catch(e){ setSource('Source indisponible'); }
+  finally{$('#refresh').disabled=false;renderAll();}
+}
+function americanToDecimal(v){const n=Number(v);if(!Number.isFinite(n)||!n)return null;return n>0?1+n/100:1+100/Math.abs(n)}
+function teamSignal(c){const rec=String(c.records?.[0]?.summary||'0-0-0').match(/(\d+)-(\d+)-(\d+)/),w=+(rec?.[1]||0),d=+(rec?.[2]||0),l=+(rec?.[3]||0),n=w+d+l;const f=String(c.form||'').toUpperCase().replace(/[^WDL]/g,'');const pts=[...f].reduce((s,x)=>s+(x==='W'?3:x==='D'?1:0),0);return{w,d,l,n,rate:n?(w*3+d)/n/3:.5,formN:f.length,formRate:f.length?pts/f.length/3:.5}}
+function independentProbabilities(h,a){const formH=h.formN?(h.formRate-.5)*.24:0,formA=a.formN?(a.formRate-.5)*.24:0;const strength=(h.rate-a.rate)+formH-formA+.12;const win=1/(1+Math.exp(-strength*3.1));const draw=.27*Math.max(.78,1-Math.abs(strength)*.26);const left=1-draw;return{home:win*left,draw,away:(1-win)*left}}
+function recordText(x){return x.n?`${x.w}-${x.d}-${x.l}`:'données minimales'}
+function marketName(k){return k.replace(/^1x2:1$/,'Victoire domicile').replace(/^1x2:X$/,'Match nul').replace(/^1x2:2$/,'Victoire extérieur').replace(/^dc:/,'Double chance · ').replace(/^tot:o:/,'Plus de ').replace(/^tot:u:/,'Moins de ').replace(/^btts:1$/,'Les deux équipes marquent').replace(/^btts:0$/,'Les deux équipes ne marquent pas toutes les deux').replace(/^sc:/,'Buteur · ').replace(/^team:/,'Buts équipe · ').replace(/^hcp:/,'Handicap · ').replace(/^cs:/,'Score exact · ')}
+function showAnalysis(m){if(!m)return;const dialog=$('#match-dialog'), markets=Object.entries(m.markets).filter(([,o])=>Number(o)>=state.settings.minOdd).sort((a,b)=>a[1]-b[1]);$('#match-detail').innerHTML=`<p class="eyebrow">${esc(m.competition)} · analyse indépendante</p><h2>${esc(m.home)} — ${esc(m.away)}</h2><p class="note">${new Date(m.when).toLocaleString('fr-FR',{dateStyle:'full',timeStyle:'short'})}</p><div class="detail-probs"><div><small>${esc(m.home).toUpperCase()}</small><b>${pct(m.p.home)}</b></div><div><small>NUL</small><b>${pct(m.p.draw)}</b></div><div><small>${esc(m.away).toUpperCase()}</small><b>${pct(m.p.away)}</b></div></div><div class="proof"><div><p class="eyebrow">Faits du modèle</p><h3>${esc(m.home)} : ${recordText(m.homeS)}<br>${esc(m.away)} : ${recordText(m.awayS)}</h3></div><p>Le calcul repose sur les bilans, la forme récente et l’avantage domicile. Les marchés ci-dessous sont les cotes Winamax relevées ; ils ne déterminent pas la probabilité du modèle.</p></div><p class="eyebrow">Marchés Winamax disponibles à partir de ${fmt(state.settings.minOdd)}</p><div class="market-list">${markets.length?markets.map(([k,o])=>`<div class="market"><small>${esc(marketName(k))}</small><b>${fmt(o)}</b></div>`).join(''):'<p>Aucun marché Winamax à ce seuil dans le dernier relevé.</p>'}</div>`;dialog.showModal()}
+$('#refresh').onclick=refresh;
+$('#close-dialog').onclick=()=>$('#match-dialog').close();
+function searchMatch(){const q=$('#match-search').value.trim().toLocaleLowerCase('fr-FR');if(!q)return;const m=(state.matches||[]).find(x=>`${x.home} ${x.away}`.toLocaleLowerCase('fr-FR').includes(q));if(m)showAnalysis(m);else setSource('Match absent du dernier relevé Winamax')}
+$('#search-button').onclick=searchMatch;$('#match-search').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();searchMatch()}};
+$('#settings-form').onsubmit=e=>{e.preventDefault();state.settings={minOdd:+$('#min-odd').value,bankroll:+$('#bankroll').value,stakePct:+$('#stake-pct').value,source:$('#source-url').value.trim()||DEFAULT_SOURCE};save();renderAll();};
+$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({settings:state.settings,ledger:state.ledger},null,2)],{type:'application/json'}));a.download='procureur-journal.json';a.click();URL.revokeObjectURL(a.href)};
+document.querySelectorAll('.nav').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.nav,.page').forEach(el=>el.classList.remove('active'));btn.classList.add('active');$('#'+btn.dataset.page).classList.add('active');$('#title').textContent=btn.textContent;});
+setSource(state.snapshot?'Analyse locale disponible':'Source en attente',!!state.snapshot);renderAll();

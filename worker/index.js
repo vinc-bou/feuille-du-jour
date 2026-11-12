@@ -8,7 +8,7 @@ const REPO = 'vinc-bou/feuille-du-jour';
 const GH = 'https://api.github.com';
 // seuls ces fichiers du dépôt sont servis (jamais les scripts, le cache, les résultats du PC…)
 const ALLOWED = [/^index\.html$/, /^cgu\.html$/, /^manifest\.webmanifest$/, /^winamax\.json$/, /^js\/[\w.-]+\.js$/, /^css\/[\w.-]+\.css$/,
-  /^icons\/[\w.-]+\.(png|svg|ico)$/, /^en-ligne\/[\w.-]+\.json$/];
+  /^icons\/[\w.-]+\.(png|svg|ico)$/, /^en-ligne\/[\w.-]+\.json$/, /^procureur\/[\w.-]+\.(html|js|css|json)$/];
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
   json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json', png: 'image/png', svg: 'image/svg+xml', ico: 'image/x-icon' };
 
@@ -268,6 +268,7 @@ export default {
     if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1)).catch(e => json({ err: String(e.message || e) }, 500));
     let path = decodeURIComponent(url.pathname).replace(/^\/+/, '');
     if (path === '') path = 'index.html';
+    if (path === 'procureur' || path === 'procureur/') path = 'procureur/index.html';
     if (!ALLOWED.some(re => re.test(path))) return new Response('Introuvable', { status: 404, headers: SEC });
     const res = await repoFile(path, env, ctx);
     const out = new Response(res.body, res);
