@@ -6,6 +6,7 @@
 
 const REPO = 'vinc-bou/feuille-du-jour';
 const GH = 'https://api.github.com';
+const CACHE_REV = '20261112-procureur-2';
 // seuls ces fichiers du dépôt sont servis (jamais les scripts, le cache, les résultats du PC…)
 const ALLOWED = [/^index\.html$/, /^cgu\.html$/, /^manifest\.webmanifest$/, /^winamax\.json$/, /^js\/[\w.-]+\.js$/, /^css\/[\w.-]+\.css$/,
   /^icons\/[\w.-]+\.(png|svg|ico)$/, /^en-ligne\/[\w.-]+\.json$/, /^procureur\/[\w.-]+\.(html|js|css|json)$/];
@@ -205,7 +206,8 @@ async function api(req, env, me, path) {
 /* ---------- Lecture d'un fichier du dépôt privé ---------- */
 async function repoFile(path, env, ctx) {
   const cache = caches.default;
-  const ck = new Request(`https://cache.local/${path}`);
+  // Une révision explicite évite de resservir un ancien JavaScript après un déploiement.
+  const ck = new Request(`https://cache.local/${CACHE_REV}/${path}`);
   const hit = await cache.match(ck);
   if (hit) return hit;
   const r = await fetch(`${GH}/repos/${REPO}/contents/${path}?ref=main`, {
