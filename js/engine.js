@@ -313,7 +313,7 @@ App.engine = (() => {
   // 2) « fiable » : les paris les plus sûrs à partir de 1,30 (cote estimée = cote mini × 0,91 : sur ces paris
   //    Winamax paie environ 1,18 quand la cote mini est 1,30, constaté le 7/11)
   // Jamais : analyse « marché » seule, match piège, confiance faible, match déjà commencé.
-  const APP = { value: 3, reliable: 3, minOdd: 1.30, maxOdd: 2.30 };
+  const APP = { value: 3, reliable: 3, minOdd: 1.30, maxOdd: 2.30, minEv: 1.05 };
   const SAFE_F = 0.91;
   // Cote Winamax ≈ cote juste du marché × 0,875 (relevés du 7/11 : Osasuna ou nul 1,85 → 1,64 ;
   // portefeuille 2,37 → 2,32 · 3,09 → 3,05 · 2,81 → 2,75 avec 0,89) : estimation volontairement prudente
@@ -336,16 +336,23 @@ App.engine = (() => {
     const odd = wx || (App.cotes.factor('value', b.settle.k) || VALUE_F) / pm, ev = b.p * odd;
     return ev > 1.25 ? null : { pm, odd, ev, real: !!wx };
   }
+  // Le portefeuille ne joue QUE les paris à avantage positif avec la VRAIE cote Winamax (relevé du matin) :
+  // probabilité × cote réelle ≥ 1,05. Sans cote réelle connue, ou sans avantage, il ne joue pas (des jours sans pari sont normaux).
+  // Tennis : l'app y est un peu optimiste (84 % annoncés, 79 % constatés sur 102 paris) → probabilité réduite de 5 %.
+  const pAdj = b => b.sport === 'tennis' ? b.p * 0.95 : b.p;
   function appPicks(all, now = Date.now()) {
     const ok = b => b.ts > now + 5 * 60000 && b.conf >= 0.6 && !(b.notes || []).includes('Match piège') && b.a && b.a.analysisType !== 'marche';
     const used = new Set(), out = [];
-    all.filter(ok).map(b => ({ b, v: valueOf(b) })).filter(x => x.v && x.v.ev >= 1.03 && x.v.odd >= 1.4 && x.v.odd <= 3.5)
-      .map(x => ({ ...x, pm: x.v.pm, odd: x.v.odd }))
-      .sort((x, y) => y.v.ev - x.v.ev)
-      .forEach(x => { if (out.length < APP.value && !used.has(x.b.ref.id)) { used.add(x.b.ref.id); out.push({ id: x.b.id, odd: +x.odd.toFixed(2), wx: x.v.real ? x.odd : null, kind: 'valeur', pm: x.pm, b: x.b }); } });
+    // 1) « bonne cote » (foot) : cote réelle seulement
+    all.filter(ok).map(b => ({ b, v: valueOf(b) })).filter(x => x.v && x.v.real && pAdj(x.b) * x.v.odd >= APP.minEv && x.v.odd >= 1.4 && x.v.odd <= 3.5)
+      .sort((x, y) => pAdj(y.b) * y.v.odd - pAdj(x.b) * x.v.odd)
+      .forEach(x => { if (out.length < APP.value && !used.has(x.b.ref.id)) { used.add(x.b.ref.id); out.push({ id: x.b.id, odd: +x.v.odd.toFixed(2), wx: x.v.odd, kind: 'valeur', pm: x.v.pm, ev: +(pAdj(x.b) * x.v.odd).toFixed(3), b: x.b }); } });
     const nV = out.length;
-    all.filter(b => ok(b) && 1 / b.p >= APP.minOdd && 1 / b.p <= APP.maxOdd).sort((x, y) => y.score - x.score)
-      .forEach(b => { if (out.length < nV + APP.reliable && !used.has(b.ref.id)) { used.add(b.ref.id); out.push({ id: b.id, odd: +(App.cotes.odd(b) || Math.max(1.01, (App.cotes.factor('safe', b.settle.k) || SAFE_F) / b.p)).toFixed(2), wx: App.cotes.odd(b), kind: 'fiable', b }); } });
+    // 2) « sûr » : probabilité d'au moins 70 % ET cote réelle qui paie plus que le risque
+    all.filter(b => ok(b) && pAdj(b) >= 0.7).map(b => ({ b, wx: App.cotes.odd(b) }))
+      .filter(x => x.wx && x.wx >= 1.03 && x.wx <= APP.maxOdd && pAdj(x.b) * x.wx >= APP.minEv)
+      .sort((x, y) => pAdj(y.b) * y.wx - pAdj(x.b) * x.wx)
+      .forEach(x => { if (out.length < nV + APP.reliable && !used.has(x.b.ref.id)) { used.add(x.b.ref.id); out.push({ id: x.b.id, odd: +x.wx.toFixed(2), wx: x.wx, kind: 'fiable', ev: +(pAdj(x.b) * x.wx).toFixed(3), b: x.b }); } });
     return out;
   }
 
@@ -393,6 +400,13 @@ App.engine = (() => {
       const v = prev || { type: 'B', day: dayKey, bet: slim(x.b), result: null, savedAt: now, at: at || now, extra: !topIds.has(x.id) };
       v.app = { odd: x.odd, kind: x.kind, pm: x.pm, wx: x.wx || (prev && prev.app && prev.app.wx) || null, at: at || now };
       await App.db.put('history', k, v);
+    }
+    // anciens choix de l'app (match pas encore commencé) qui ne passent plus le filtre : retirés du portefeuille
+    const appIds = new Set(app.map(x => `${dayKey}|B|${x.id}`));
+    for (const [k, v] of existing) {
+      if (!v.app || appIds.has(k) || v.type !== 'B' || v.bet.ts <= now || v.result !== null) continue;
+      delete v.app;
+      if (v.extra && !v.played) await App.db.del('history', k); else await App.db.put('history', k, v);
     }
     for (const c of [...combos.doubles, ...combos.triples, ...H]) {
       const k = `${dayKey}|C|${c.id}`;

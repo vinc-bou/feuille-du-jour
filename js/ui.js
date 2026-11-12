@@ -747,7 +747,7 @@
     const byDay = groupBy(s.rows, x => x.day);
     const today = d.window(0).key;
     let html = `<div class="sect"><h3>Portefeuille de l’app</h3>
-      <p class="recap">L’app a reçu ${euro(APP_START)} le ${esc(longDate(keyDate(first)))} et parie toute seule. Chaque jour, elle choisit au plus 6 paris : jusqu’à 3 « bonnes cotes » (foot, quand son calcul croit nettement plus au pari que les bookmakers) et jusqu’à 3 paris « sûrs » à partir de 1,30. Elle mise 3 % de son solde du matin sur chacun. Elle ne joue jamais un match déjà commencé, un match piège ou un match analysé seulement par les cotes.</p>
+      <p class="recap">L’app a reçu ${euro(APP_START)} le ${esc(longDate(keyDate(first)))} et parie toute seule. Depuis le 12 novembre, elle ne joue que les paris où elle a un <b>avantage réel</b> : sa probabilité multipliée par la <b>vraie cote Winamax</b> du matin doit dépasser 1,05 (au plus 3 « bonnes cotes » et 3 « sûrs » par jour). Sans avantage, elle ne joue pas : des jours sans pari sont normaux. Elle mise 3 % de son solde du matin sur chacun. Elle ne joue jamais un match déjà commencé, un match piège ou un match analysé seulement par les cotes.</p>
       <div class="kpis">
         <div class="kpi"><div class="l">Solde</div><div class="v num ${profit >= 0 ? 'res-won' : 'res-lost'}">${euro(s.bank)}</div><div class="l">départ ${euro(APP_START)}</div></div>
         <div class="kpi"><div class="l">Gain / perte</div><div class="v num ${profit >= 0 ? 'res-won' : 'res-lost'}">${profit >= 0 ? '+' : ''}${euro(profit)}</div><div class="l">${profit >= 0 ? '+' : ''}${t.num(profit / APP_START * 100, 1)} % du capital de départ</div>${s.staked ? `<div class="l" title="Gain divisé par le total des mises des paris terminés (${euro(s.staked)})">soit ${profit >= 0 ? '+' : ''}${t.num(profit / s.staked * 100, 1)} % des ${euro(s.staked)} misés</div>` : ''}</div>
@@ -1449,8 +1449,9 @@ ${App.compte.html()}
       state.result = r;
       await refreshCompos(true);
       // analyse publiée avant le portefeuille de l'app : elle choisit ses paris maintenant (matchs à venir seulement)
-      if (!r.app) r.app = App.engine.appPicks(r.all);
-      const flag = `hist2|${r.W.key}|${r.ranAt}`;
+      // analyse faite avant le relevé des cotes (5 h 30) : aucun choix possible à ce moment-là, on choisit maintenant
+      if (!r.app || !r.app.length) r.app = App.engine.appPicks(r.all);
+      const flag = `hist3|${r.W.key}|${r.ranAt}|${r.app.map(x => x.id).join(',')}`;
       if (!(await App.db.get('kv', flag))) { await App.engine.saveHistory(r.W.key, r.top, r.combos, r.ranAt, r.app); await App.db.put('kv', flag, 1); }
       await App.engine.fillOdds(r.W.key).catch(() => 0);
       dateline(); render(); await pollLive();
