@@ -1,12 +1,12 @@
 {
 "day": "20261112",
-"made": 1794468359.6421309,
+"made": 1794468385.7461703,
 "rec": [
 {
 "match_id": "api:soccer:1528960",
 "match": "Italy - France",
 "kickoff": 1794512700.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "api:soccer:1528962",
 "match": "England - Croatia",
 "kickoff": 1794512700.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "api:soccer:1528961",
 "match": "Czechia - Spain",
 "kickoff": 1794512700.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -105,7 +105,7 @@
 "match_id": "api:soccer:1528958",
 "match": "Türkiye - Belgium",
 "kickoff": 1794502800.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -138,7 +138,7 @@
 "match_id": "api:soccer:1528959",
 "match": "Armenia - Cyprus",
 "kickoff": 1794502800.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -171,7 +171,7 @@
 "match_id": "api:soccer:1528963",
 "match": "Albania - Finland",
 "kickoff": 1794512700.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -204,7 +204,7 @@
 "match_id": "api:soccer:1528964",
 "match": "San Marino - Belarus",
 "kickoff": 1794512700.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -237,7 +237,7 @@
 "match_id": "api:soccer:1545613",
 "match": "Montenegro - Latvia",
 "kickoff": 1794512700.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -270,7 +270,7 @@
 "match_id": "api:soccer:1545875",
 "match": "Ivory Coast - Gambia",
 "kickoff": 1794510000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -306,7 +306,7 @@
 "match_id": "api:soccer:1545881",
 "match": "Senegal - Sudan",
 "kickoff": 1794510000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -342,7 +342,7 @@
 "match_id": "api:basketball:501236",
 "match": "Adelaide - Melbourne United",
 "kickoff": 1794472200.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -373,7 +373,7 @@
 "match_id": "api:basketball:501237",
 "match": "Perth - Tasmania JackJumpers",
 "kickoff": 1794479400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -404,7 +404,7 @@
 "match_id": "186549",
 "match": "Alejandro Tabilo - Alex Michelsen",
 "kickoff": 1794484800.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -439,7 +439,7 @@
 "match_id": "186548",
 "match": "Aleksandr Shevchenko - Thiago Agustin Tirante",
 "kickoff": 1794492000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -474,7 +474,7 @@
 "match_id": "186770",
 "match": "Andrea Lazaro Garcia - Elizabeth Mandlik",
 "kickoff": 1794495600.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -501,7 +501,7 @@
 "match_id": "186771",
 "match": "Irene Burillo - Laura Samson",
 "kickoff": 1794495600.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -528,7 +528,7 @@
 "match_id": "186769",
 "match": "Polona Hercog - Alice Tubello",
 "kickoff": 1794501000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -555,7 +555,7 @@
 "match_id": "186768",
 "match": "Marina Bassols Ribera - Bianca Andreescu",
 "kickoff": 1794501000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -582,7 +582,7 @@
 "match_id": "186551",
 "match": "Holger Rune - Taylor Fritz",
 "kickoff": 1794504600.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -617,7 +617,7 @@
 "match_id": "186550",
 "match": "Ugo Humbert - Lorenzo Musetti",
 "kickoff": 1794510000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -652,7 +652,7 @@
 "match_id": "U2026_103",
 "match": "Skyliners Frankfurt - Maxima Roma",
 "kickoff": 1794510000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -675,7 +675,7 @@
 "match_id": "api:hockey:428880",
 "match": "Biel - Zurich",
 "kickoff": 1794510000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -701,7 +701,7 @@
 "match_id": "E2026_103",
 "match": "Maccabi Rapyd Tel Aviv - Hapoel Ibi Tel Aviv",
 "kickoff": 1794510300.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -724,7 +724,7 @@
 "match_id": "E2026_107",
 "match": "Olympiacos Piraeus - Dubai Basketball",
 "kickoff": 1794510900.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -747,7 +747,7 @@
 "match_id": "E2026_105",
 "match": "Valencia Basket - Fc Bayern Munich",
 "kickoff": 1794511800.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -770,7 +770,7 @@
 "match_id": "E2026_104",
 "match": "Armani Olimpia Milan - Zalgiris Kaunas",
 "kickoff": 1794511800.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -793,7 +793,7 @@
 "match_id": "api:volleyball:211277",
 "match": "Bergamo W - Cuneo W",
 "kickoff": 1794513000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -820,7 +820,7 @@
 "match_id": "187371",
 "match": "Coco Gauff - Marta Kostyuk",
 "kickoff": 1794513600.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -842,7 +842,7 @@
 "match_id": "E2026_106",
 "match": "Real Madrid - Crvena Zvezda Meridianbet Belgrade",
 "kickoff": 1794513600.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -865,7 +865,7 @@
 "match_id": "187376",
 "match": "Linda Noskova - Jessica Pegula",
 "kickoff": 1794519000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -887,7 +887,7 @@
 "match_id": "401909976",
 "match": "Philadelphia 76ers - Toronto Raptors",
 "kickoff": 1794528000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -912,7 +912,7 @@
 "match_id": "401909977",
 "match": "Washington Wizards - Detroit Pistons",
 "kickoff": 1794528000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -935,7 +935,7 @@
 "match_id": "401909978",
 "match": "Minnesota Timberwolves - Dallas Mavericks",
 "kickoff": 1794531600.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -958,7 +958,7 @@
 "match_id": "401909979",
 "match": "Phoenix Suns - Charlotte Hornets",
 "kickoff": 1794535200.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -981,7 +981,7 @@
 "match_id": "api:hockey:425303",
 "match": "IF Bjorkloven - Orebro",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1008,7 +1008,7 @@
 "match_id": "api:hockey:425304",
 "match": "Vaxjo - Timrå",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1035,7 +1035,7 @@
 "match_id": "api:hockey:425305",
 "match": "Linkoping - Rögle",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1062,7 +1062,7 @@
 "match_id": "api:hockey:425306",
 "match": "Brynas - Skellefteå",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1089,7 +1089,7 @@
 "match_id": "api:hockey:425307",
 "match": "HV 71 - Luleå",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1116,7 +1116,7 @@
 "match_id": "api:hockey:425308",
 "match": "Frölunda - Malmo",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1143,7 +1143,7 @@
 "match_id": "api:hockey:425309",
 "match": "Farjestad - Djurgarden",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1170,7 +1170,7 @@
 "match_id": "api:handball:204837",
 "match": "MT Melsungen - Bergischer",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1197,7 +1197,7 @@
 "match_id": "api:handball:204833",
 "match": "Flensburg-H. - Gummersbach",
 "kickoff": 1794508200.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1224,7 +1224,7 @@
 "match_id": "401928551",
 "match": "CDA Navalcarnero - Betis",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1262,7 +1262,7 @@
 "match_id": "401928527",
 "match": "CD Tarancon - Levante",
 "kickoff": 1794506400.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1299,7 +1299,7 @@
 "match_id": "401928506",
 "match": "CS Puerto - Albacete",
 "kickoff": 1794504600.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1336,7 +1336,7 @@
 "match_id": "api:soccer:1644370",
 "match": "Calvo Sotelo - Albacete",
 "kickoff": 1794504600.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1373,7 +1373,7 @@
 "match_id": "api:soccer:1545866",
 "match": "Cameroon - Namibia",
 "kickoff": 1794510000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1409,7 +1409,7 @@
 "match_id": "api:soccer:1545869",
 "match": "Congo DR - Sierra Leone",
 "kickoff": 1794499200.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1445,7 +1445,7 @@
 "match_id": "api:hockey:433711",
 "match": "Iserlohn Roosters - Adler Mannheim",
 "kickoff": 1794508200.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1476,7 +1476,7 @@
 "match_id": "api:soccer:1520977",
 "match": "Ponte Preta - Operario-PR",
 "kickoff": 1794520800.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1514,7 +1514,7 @@
 "match_id": "api:soccer:1545873",
 "match": "Ghana - Somalia",
 "kickoff": 1794495600.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1566,7 +1566,7 @@
 "match_id": "api:soccer:1545871",
 "match": "Equatorial Guinea - Zimbabwe",
 "kickoff": 1794499200.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1609,7 +1609,7 @@
 "match_id": "api:soccer:1545864",
 "match": "Benin - Central African",
 "kickoff": 1794510000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1657,7 +1657,7 @@
 "match_id": "api:soccer:1545874",
 "match": "Guinea - Eritrea",
 "kickoff": 1794499200.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1698,7 +1698,7 @@
 "match_id": "api:soccer:1545876",
 "match": "Madagascar - Guinea-Bissau",
 "kickoff": 1794499200.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {
 "h": {
@@ -1739,7 +1739,7 @@
 "match_id": "api:volleyball:213621",
 "match": "Chaumont - Toulouse",
 "kickoff": 1794510000.0,
-"at": 1794468359.6421309,
+"at": 1794468385.7461703,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1755,6 +1755,37 @@
 ],
 "comp": false,
 "match": true
+}
+},
+{
+"match_id": "401932846",
+"match": "Chambéry - Grenoble",
+"kickoff": 1794506400.0,
+"at": 1794468385.7461703,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Chambéry",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Grenoble",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Chambéry Grenoble Coupe de France 12 novembre 2026 diffusion streaming Eurosport France 3 Auvergne-Rhône-Alpes",
+"Chambéry Savoie Football Grenoble Foot 38 Coupe de France 7e tour où regarder match télévisé streaming",
+"Chambéry Grenoble coupe de France jeudi 19h diffusé en direct sur",
+"GF38 Chambéry Savoie Football match retransmis live Youtube Twitch club Coupe de France Grenoble",
+"Coupe de France 7e tour jeudi 12 novembre 2026 Chambéry GF38 diffusion Ici France 3 Alpes beIN Sports Coupe de France ap"
+]
 }
 }
 ]
