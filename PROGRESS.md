@@ -4,11 +4,9 @@
 ## Structure
 - `index.html` + `css/style.css` : interface (Sélection, Combinés, Matchs, Historique, Réglages).
 - `js/config.js` : compétitions, coefficients de championnat, derbys, surfaces tennis, réglages.
-- `js/core.js` : stockage IndexedDB, maths (Poisson, binomiale négative, loi normale), dates.
 - `js/data.js` : téléchargement ESPN + cache (clé préfixée `v2|`, à changer si le format évolue).
 - `js/soccer.js`, `js/tennis.js`, `js/basket.js` : modèles et vérification des résultats.
 - `js/engine.js` : orchestration, top 100, combinés, historique.
-- `Lancer.bat` : ouverture via un petit serveur local (python) si besoin.
 
 ## Fait (V1 à V1.3, 2026-11-06)
 - ESPN (sans clé) : foot Poisson + Dixon-Coles, corners/cartons, buteurs ; tennis Elo ; NBA att/déf (backtest 6 sem.).
