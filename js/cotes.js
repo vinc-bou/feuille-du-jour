@@ -72,6 +72,29 @@ App.cotes = (() => {
     return nFam >= 3 && Object.keys(o).some(z => z.startsWith(fam)) && x.e.src === 'ps' ? false : null;
   }
   const odd = b => { const r = info(b); return r ? r.odd : null; };
+  /* ---------- Évolution de la cote dans la journée : 0 h 30 → 5 h 30 → 17 h → 1 h avant le match ---------- */
+  let S = null, K = null;
+  fetch('en-ligne/cotes-suivi.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { S = j; }).catch(() => {});
+  fetch('en-ligne/clv.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { K = j && j.rec; }).catch(() => {});
+  function oddIn(c, b) {
+    if (!c || !c.ids) return null;
+    const v = c.ids[String((b.ref && b.ref.id) || '')];
+    if (v === undefined) return null;
+    const [i, sw] = Array.isArray(v) ? v : [v, 0];
+    const e = c.ev && c.ev[i], k = e && keyOf(b.settle, b.sport, !!sw);
+    return k && e.o[k] ? e.o[k] : null;
+  }
+  // liste [{ lab, t, odd }] dans l'ordre du temps (seulement les relevés où ce pari a une cote)
+  function track(b) {
+    const out = [];
+    const y = S && S.day, t0 = y ? new Date(+y.slice(0, 4), +y.slice(4, 6) - 1, +y.slice(6, 8), 6).getTime() : 0;
+    if (S && b.ts >= t0 && b.ts < t0 + 86400000) S.snaps.forEach(x => { const o = oddIn(x, b); if (o) out.push({ lab: x.lab, t: x.t * 1000, odd: o }); });
+    const m = odd(b);
+    if (m && C) out.push({ lab: '5 h 30', t: C.made * 1000, odd: m });
+    const c = K && K.find(r => r.id === b.id && Math.abs(r.ts - b.ts) < 3600000);
+    if (c && c.co) out.push({ lab: '1 h avant', t: b.ts - 3600000, odd: c.co });
+    return out.sort((x, y2) => x.t - y2.t);
+  }
   const meta = () => C ? { day: C.day, made: C.made, n: Object.keys(C.ids || {}).length, src: C.src } : null;
-  return { ready, load, info, odd, meta, factor };
+  return { ready, load, info, odd, meta, factor, track };
 })();

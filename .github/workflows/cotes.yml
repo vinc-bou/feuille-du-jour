@@ -8,12 +8,14 @@ on:
     - cron: '30 3 * * *'   # 5 h 30 en été (UTC+2)  /  4 h 30 en hiver : le script attend
     - cron: '30 4 * * *'   # 5 h 30 en hiver (UTC+1) / 6 h 30 en été : nouvel essai si incomplet
     - cron: '0 5 * * *'    # 6 h en hiver : nouvel essai si incomplet
+    - cron: '30 23 * * *'  # 0 h 30 en hiver : suivi des cotes (évolution dans la journée)
+    - cron: '0 16 * * *'   # 17 h en hiver : suivi des cotes
   workflow_dispatch:
     inputs:
       mode:
         description: 'releve = relevé du jour ; test = vérifier les clés ; echantillon = structure des paris'
         type: choice
-        options: [releve, auto, test, echantillon, noms]
+        options: [releve, auto, suivi, test, echantillon, noms]
         default: releve
 
 permissions:
@@ -38,14 +40,14 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           MODE="${{ inputs.mode }}"
-          if [ -z "$MODE" ] || [ "$MODE" = "auto" ]; then python cotes_api.py --releve
+          if [ -z "$MODE" ] || [ "$MODE" = "auto" ]; then python cotes_api.py --auto
           elif [ "$MODE" = "releve" ]; then python cotes_api.py --releve --force
           else python cotes_api.py --$MODE; fi
       - name: Publier
         run: |
           git config user.name "feuille-du-jour"
           git config user.email "feuille-du-jour@users.noreply.github.com"
-          git add en-ligne/cotes.json en-ligne/cotes-quota.json en-ligne/marge.json 2>/dev/null || exit 0
+          git add en-ligne/cotes.json en-ligne/cotes-quota.json en-ligne/marge.json en-ligne/cotes-suivi.json 2>/dev/null || exit 0
           git commit -m "Cotes Winamax $(date +%H:%M)" || exit 0
           git pull --rebase
           git push

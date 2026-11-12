@@ -370,6 +370,32 @@
     </div>`;
   }
 
+  /* ---------- Cotes en mouvement : la vraie cote Winamax relevée à 0 h 30, 5 h 30, 17 h et 1 h avant le match ---------- */
+  function movesHtml(r) {
+    if (!r || r.replay) return '';
+    const seen = new Set(), list = [];
+    [...(r.app || []).map(x => x.b), ...r.top].forEach(b => {
+      if (!b || seen.has(b.id)) return; seen.add(b.id);
+      const tr = App.cotes.track(b);
+      if (tr.length < 2) return;
+      const o0 = tr[0].odd, o1 = tr[tr.length - 1].odd, ch = o1 / o0 - 1;
+      if (Math.abs(ch) < 0.04) return;
+      const p = b.sport === 'tennis' ? b.p * 0.95 : b.p;
+      list.push({ b, tr, ch, edge: p * o1 });
+    });
+    if (!list.length) return '';
+    list.sort((x, y) => Math.abs(y.ch) - Math.abs(x.ch));
+    const row = x => {
+      const up = x.ch > 0, tag = up && x.edge >= 1.05 ? '<span class="mv good">avantage qui grandit</span>'
+        : up ? '<span class="mv">la cote monte</span>' : '<span class="mv bad">le marché y croit de plus en plus</span>';
+      return `<tr class="hrow" data-openbet="${esc(x.b.id)}"><td class="num" style="width:54px;color:var(--muted)">${d.hm(x.b.ts)}</td>
+        <td>${esc(App.fr.label(x.b.label))}<div style="color:var(--muted);font-size:12.5px">${esc(App.fr.label(x.b.matchName))} · ${esc(SP[x.b.sport] || '')} · ${t.pct(x.b.p)}</div></td>
+        <td class="n" style="white-space:nowrap">${x.tr.map(z => `<span title="${esc(z.lab)}">${t.num(z.odd, 2)}</span>`).join(' → ')} <b class="${up ? 'res-won' : 'res-lost'}">${up ? '▲' : '▼'} ${t.num(Math.abs(x.ch) * 100, 0)} %</b><div style="color:var(--muted);font-size:11.5px">${x.tr.map(z => esc(z.lab)).join(' → ')}</div></td>
+        <td>${tag}</td></tr>`;
+    };
+    return `<div class="sect"><h3>Cotes en mouvement</h3><p class="muted" style="margin:0 0 8px">Vraie cote Winamax relevée à 0 h 30, 5 h 30, 17 h et environ 1 h avant le match (quota gratuit : certains relevés peuvent manquer). Une cote qui monte alors que l’app reste confiante = avantage qui grandit ; une cote qui baisse = le marché a appris quelque chose (blessure, compo…).</p>
+      <table class="mini">${list.slice(0, 12).map(row).join('')}</table></div>`;
+  }
   function renderTop() {
     const r = state.result;
     const f = state.filters;
@@ -379,6 +405,7 @@
     let html = r.replay ? replaySummary(r) : renderAlerts(r);
     const nLive = r.replay ? 0 : liveBets(r).length;
     if (nLive) html += `<p class="warn" style="color:var(--text)"><a href="#" data-gotab="live" style="color:var(--accent)">${nLive} match${nLive > 1 ? 's' : ''} de la sélection en cours ou terminé${nLive > 1 ? 's' : ''} : voir l’onglet En direct</a></p>`;
+    html += movesHtml(r);
     html += renderSurprises(r);
     if (r.warnings.length) html += `<p class="warn">${r.warnings.map(esc).join(' · ')}</p>`;
     if (r.extras && !r.extras.ok) html += `<p class="warn">Données ouvertes inactives (xG, arbitres, transferts) : ouvrez l'app avec Lancer.bat pour en profiter.</p>`;

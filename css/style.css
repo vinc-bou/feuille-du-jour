@@ -832,3 +832,4 @@ body { background: radial-gradient(1100px 620px at 78% -8%, rgba(52, 211, 153, .
 .stm{color:#4ade80;font-size:.8em}
 .hero .hbg img.hq { width: 440px; height: 440px; filter: grayscale(.2); opacity: .12; }
 .stm2{background:#14532d;color:#86efac;border-radius:6px;padding:0 5px;font-size:.7em;text-transform:uppercase;letter-spacing:.04em}
+.mv{font-size:12px;border-radius:6px;padding:1px 6px;background:rgba(255,255,255,.06);white-space:nowrap}.mv.good{background:#14532d;color:#86efac}.mv.bad{background:#3b1d1d;color:#fca5a5}

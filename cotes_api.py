@@ -670,10 +670,10 @@ def cloture():
         bets[b['id']] = b
     for x in d.get('app') or []:
         bets.setdefault(x['bet']['id'], x['bet'])
-    soon = [b for b in bets.values() if ms <= b['ts'] <= ms + 35 * 60000 and (day, b['id']) not in done
+    soon = [b for b in bets.values() if ms + 20 * 60000 <= b['ts'] <= ms + 75 * 60000 and (day, b['id']) not in done
             and str(b['ref']['id']) in morning.get('ids', {}) and morning_odd(morning, b)]
     if not soon:
-        print('Aucun pari suivi ne commence dans les 35 minutes.')
+        print('Aucun pari suivi ne commence dans l’heure.')
         return
     q = month_quota(now)
     today_close = q.get('close', {}).get(day, 0)
@@ -732,6 +732,108 @@ def cloture():
     print(f'Cote de clôture : {used} requête(s), {n} paris enregistrés (total {len(clv["rec"])}).')
 
 
+# ===================== Suivi des cotes dans la journée (0 h 30 et 17 h) =====================
+# Quota gratuit PulseScore (500 requêtes / mois) : au plus 3 requêtes par relevé, et seulement s'il reste de quoi
+# faire les relevés du matin jusqu'à la fin du mois. Avec 5 h 30 (cotes.json) et 1 h avant le match (clv.json),
+# l'app voit l'évolution de la cote : 0 h 30 → 5 h 30 → 17 h → 1 h avant.
+SUIVI = os.path.join(RES, 'cotes-suivi.json')
+SNAP_MAX = 3
+
+
+def prune(ids, events):
+    """Ne garde que les matchs reliés à l'analyse (fichier léger)."""
+    keep, out, nid = {}, [], {}
+    for mid, v in ids.items():
+        i, sw = v if isinstance(v, list) else [v, 0]
+        if i not in keep:
+            keep[i] = len(out)
+            out.append(events[i])
+        nid[mid] = [keep[i], sw] if sw else keep[i]
+    return nid, out
+
+
+def suivi():
+    now = datetime.now(PARIS)
+    if now.hour < 4:  # 0 h 30 : cotes de la journée qui commence à 6 h (analyse pas encore faite)
+        start = now.replace(hour=6, minute=0, second=0, microsecond=0)
+        lab = '0 h 30'
+    else:
+        start = window()[0]
+        lab = f'{now.hour} h'
+    end = start + timedelta(days=1)
+    day = start.strftime('%Y%m%d')
+    S = load_json(SUIVI, {})
+    if S.get('day') != day:
+        S = {'day': day, 'snaps': []}
+    if any(x['lab'] == lab for x in S['snaps']):
+        print(f'Relevé {lab} déjà fait.')
+        return
+    q = month_quota(now)
+    spare = PS_MONTH - PS_RESERVE - q['ps'] - MORNING_NEED * max(0, days_left(now) - 1)
+    key = os.environ.get('PULSESCORE_KEY', '').strip()
+    allow = min(SNAP_MAX, spare)
+    if not key or allow < 1:
+        print(f'Suivi {lab} sauté (quota gratuit : reste {spare}).')
+        return
+    d = analysis_for(day)
+    ms = time.time() * 1000
+    if d:  # sports des paris suivis (sélection + portefeuille) qui restent à jouer
+        cnt = {}
+        for b in d.get('top', []) + [x['bet'] for x in d.get('app') or []]:
+            if b['ts'] > ms + 30 * 60000:
+                cnt[b['sport']] = cnt.get(b['sport'], 0) + 1
+        order = [sp for sp, _ in sorted(cnt.items(), key=lambda x: -x[1]) if sp in PS_SPORT]
+    else:
+        order = ['soccer', 'basket', 'tennis']
+    t0, t1 = max(start.timestamp() * 1000 - 3600000, ms), end.timestamp() * 1000
+    events, used = [], 0
+    for sp in order:
+        for page in (1, 2):
+            if used >= allow:
+                break
+            st, h, body, _ = call(f'{PS}/{PS_SPORT[sp]}/events?limit=30&page={page}', {'X-Secret': key})
+            used += 1
+            time.sleep(1.2)
+            if st != 200:
+                break
+            j = json.loads(body)
+            for e in j.get('events') or []:
+                t = datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000
+                if t0 <= t < t1 and e.get('home') and e.get('away') and not e.get('live'):
+                    o = ps_keys(sp, e)
+                    if o:
+                        events.append({'s': sp, 'h': e['home'], 'a': e['away'], 't': int(t), 'lg': e.get('league'), 'c': e.get('country'), 'src': 'ps', 'o': o})
+            if not j.get('hasNextPage'):
+                break
+    q['ps'] += used
+    json.dump(q, open(QUOTA, 'w', encoding='utf-8'))
+    snap = {'lab': lab, 't': time.time()}
+    if d:
+        snap['ids'], snap['ev'] = prune(associate(d, events), events)
+    else:
+        snap['ids'], snap['ev'] = {}, events  # reliés plus tard (--associer), une fois l'analyse faite
+    S['snaps'].append(snap)
+    with open(SUIVI, 'w', encoding='utf-8') as f:
+        json.dump(S, f, ensure_ascii=False, separators=(',', ':'))
+    print(f'Suivi {lab} : {used} requête(s), {len(snap["ev"])} matchs, {len(snap["ids"])} reliés à l’analyse.')
+
+
+def suivi_associer():
+    S = load_json(SUIVI, {})
+    d = analysis_for(S.get('day', ''))
+    if not d or not S.get('snaps'):
+        return
+    ch = False
+    for snap in S['snaps']:
+        if not snap.get('ids') and snap.get('ev'):
+            snap['ids'], snap['ev'] = prune(associate(d, snap['ev']), snap['ev'])
+            ch = True
+    if ch:
+        with open(SUIVI, 'w', encoding='utf-8') as f:
+            json.dump(S, f, ensure_ascii=False, separators=(',', ':'))
+        print('Suivi des cotes relié à l’analyse.')
+
+
 def noms(key):
     """1 requête : noms Winamax des paris « plus / moins » du foot (pour vérifier la correspondance)."""
     st, h, body, _ = call(f'{PS}/soccer/events?limit=30&page=3', {'X-Secret': key})
@@ -757,6 +859,15 @@ if __name__ == '__main__':
         cloture()
     if '--associer' in sys.argv:
         reassocier()
+        suivi_associer()
+    if '--suivi' in sys.argv:
+        suivi()
+    if '--auto' in sys.argv:  # appel planifié : 0 h 30 et l'après-midi = suivi ; le matin = relevé complet
+        hh = datetime.now(PARIS).hour
+        if hh < 4 or 12 <= hh <= 22:
+            suivi()
+        else:
+            releve()
     if '--noms' in sys.argv:
         noms(os.environ.get('PULSESCORE_KEY', '').strip())
     if '--echantillon' in sys.argv:
