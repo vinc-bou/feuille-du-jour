@@ -6,7 +6,7 @@
 
 const REPO = 'vinc-bou/feuille-du-jour';
 const GH = 'https://api.github.com';
-const CACHE_REV = '20261112-procureur-4';
+const CACHE_REV = '20261113-procureur-5';
 // seuls ces fichiers du dépôt sont servis (jamais les scripts, le cache, les résultats du PC…)
 const ALLOWED = [/^index\.html$/, /^cgu\.html$/, /^manifest\.webmanifest$/, /^winamax\.json$/, /^js\/[\w.-]+\.js$/, /^css\/[\w.-]+\.css$/,
   /^icons\/[\w.-]+\.(png|svg|ico)$/, /^en-ligne\/[\w.-]+\.json$/, /^procureur\/[\w.-]+\.(html|js|css|json)$/];
