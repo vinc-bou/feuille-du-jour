@@ -1,6 +1,6 @@
 {
 "day": "20261113",
-"made": 1794554199.0146167,
+"made": 1794585600.9038382,
 "rec": [
 {
 "match_id": "api:hockey:431230",
@@ -393,7 +393,7 @@
 "match_id": "api:hockey:425881",
 "match": "SaiPa - Ilves",
 "kickoff": 1794587400.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -401,30 +401,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
+"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
+"https://etusuora.com/live-stream/jaakiekko/liiga"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
+"ch": "MTV3 / MTV Sub (Liiga)"
 },
 {
 "country": "Finland",
-"ch": "MTV Katsomo (streaming)"
+"ch": "MTV Katsomo+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425882",
 "match": "TPS Turku - Jokerit",
 "kickoff": 1794587400.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -432,30 +433,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
+"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
+"https://etusuora.com/live-stream/jaakiekko/liiga"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
+"ch": "MTV3 / MTV Sub (Liiga)"
 },
 {
 "country": "Finland",
-"ch": "MTV Katsomo (streaming)"
+"ch": "MTV Katsomo+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425883",
 "match": "Hameenlinna - Jukurit",
 "kickoff": 1794587400.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -463,30 +465,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
+"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
+"https://etusuora.com/live-stream/jaakiekko/liiga"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
+"ch": "MTV3 / MTV Sub (Liiga)"
 },
 {
 "country": "Finland",
-"ch": "MTV Katsomo (streaming)"
+"ch": "MTV Katsomo+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425885",
 "match": "KalPa - Kiekko-Espoo",
 "kickoff": 1794587400.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -494,30 +497,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
+"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
+"https://etusuora.com/live-stream/jaakiekko/liiga"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
+"ch": "MTV3 / MTV Sub (Liiga)"
 },
 {
 "country": "Finland",
-"ch": "MTV Katsomo (streaming)"
+"ch": "MTV Katsomo+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425886",
 "match": "KooKoo - JYP",
 "kickoff": 1794587400.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -525,30 +529,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
+"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
+"https://etusuora.com/live-stream/jaakiekko/liiga"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
+"ch": "MTV3 / MTV Sub (Liiga)"
 },
 {
 "country": "Finland",
-"ch": "MTV Katsomo (streaming)"
+"ch": "MTV Katsomo+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425887",
 "match": "Tappara - IFK Helsinki",
 "kickoff": 1794587400.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -556,30 +561,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
+"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
+"https://etusuora.com/live-stream/jaakiekko/liiga"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
+"ch": "MTV3 / MTV Sub (Liiga)"
 },
 {
 "country": "Finland",
-"ch": "MTV Katsomo (streaming)"
+"ch": "MTV Katsomo+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_109",
 "match": "Anadolu Efes Istanbul - Virtus Bologna",
 "kickoff": 1794591000.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -587,31 +593,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425884",
 "match": "Pelicans - Assat",
 "kickoff": 1794591000.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -619,23 +616,24 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
+"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
+"https://etusuora.com/live-stream/jaakiekko/liiga"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
+"ch": "MTV3 / MTV Sub (Liiga)"
 },
 {
 "country": "Finland",
-"ch": "MTV Katsomo (streaming)"
+"ch": "MTV Katsomo+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1029,7 +1027,7 @@
 "match_id": "E2026_110",
 "match": "Panathinaikos Aktor Athens - Fc Barcelona",
 "kickoff": 1794597300.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1037,31 +1035,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_108",
 "match": "Ldlc Asvel Villeurbanne - Besiktas Istanbul",
 "kickoff": 1794598200.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1072,53 +1061,71 @@
 "beIN Sports",
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-}
-],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1570019",
 "match": "Leganes - Burgos",
 "kickoff": 1794598200.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Leganes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Burgos",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/4047578/leganes-vs-burgos/",
+"https://www.dazn.com/en-ES/home/4t5rx84rrbxf3j18n3am3pvdg"
+],
 "other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "Movistar+"
+},
+{
+"country": "Spain",
+"ch": "LALIGA TV Hypermotion"
+},
 {
 "country": "Spain",
 "ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.xatakamovil.com/multimedia/donde-ver-laliga-hypermotion-2026-2027-plataformas-canales-operadores-que-ofrecen-segunda-division-esta-temporada",
-"https://www.vodafone.es/c/conectate/plataformas-streaming/dazn/donde-ver-el-futbol"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:431229",
 "match": "Bordeaux - Angers",
 "kickoff": 1794598200.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1128,19 +1135,20 @@
 "fr": [
 "Magnus.TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.magnus.tv/",
-"https://www.lesducsdangers.fr/magnus-tv/"
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://www.francetvpro.fr/contenu-de-presse/78711779"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:431231",
 "match": "Cergy-Pontoise - Amiens",
 "kickoff": 1794598200.0,
-"at": 1794554162.6630802,
+"at": 1794585600.9038382,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1150,12 +1158,13 @@
 "fr": [
 "Magnus.TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.magnus.tv/",
-"https://www.lesducsdangers.fr/magnus-tv/"
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://www.francetvpro.fr/contenu-de-presse/78711779"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1550,6 +1559,29 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
+}
+},
+{
+"match_id": "api:basketball:518220",
+"match": "Pau-Orthez - Strasbourg",
+"kickoff": 1794596400.0,
+"at": 1794585600.9038382,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN"
+],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/basket-dazn-novembre-2026-betclic-elite-champions-league-liga-endesa",
+"https://dazngroup.com/?p=5052"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]

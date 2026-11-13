@@ -9,6 +9,14 @@
 {
 "country": "Finland",
 "ch": "MTV Katsomo (streaming)"
+},
+{
+"country": "Finland",
+"ch": "MTV3 / MTV Sub (Liiga)"
+},
+{
+"country": "Finland",
+"ch": "MTV Katsomo+ (streaming)"
 }
 ],
 "none": false,
@@ -19,7 +27,7 @@
 "https://etusuora.com/live-stream/jaakiekko/liiga"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794410246.9916532
+"stream_at": 1794585600.9038382
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -265,10 +273,12 @@
 "none": false,
 "sources": [
 "https://www.magnus.tv/",
-"https://www.lesducsdangers.fr/magnus-tv/"
+"https://www.lesducsdangers.fr/magnus-tv/",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://www.francetvpro.fr/contenu-de-presse/78711779"
 ],
 "at": 1794295284.6566024,
-"stream_at": 1794324152.886475
+"stream_at": 1794585600.9038382
 },
 "WTA · DIRECTV Open Presentado por Compesar": {
 "fr": [],
@@ -360,7 +370,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794468385.7461703
+"stream_at": 1794585600.9038382
 },
 "Australia · NBL": {
 "fr": [],
