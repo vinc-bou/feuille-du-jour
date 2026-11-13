@@ -37,6 +37,7 @@ function allBets() {
   return raw.map(candidate).filter(b => { const id = b.id || `${b.label}|${b.matchName}`; if (seen.has(id)) return false; seen.add(id); return true; });
 }
 function selections() { const best=new Map(); allBets().filter(b=>b.status==='validé'&&b.odd>=state.settings.minOdd&&!state.dismissed.includes(b.id)).forEach(b=>{const prior=best.get(b.matchName);if(!prior||b.score>prior.score)best.set(b.matchName,b)});return [...best.values()].sort((a,b)=>b.score-a.score).slice(0,3); }
+function valueBets() { return allBets().map(b=>({...b,edge:b.p*b.odd-1,fair:1/b.p})).filter(b=>b.status==='validé'&&b.edge>=.05&&b.edge<=.25&&b.odd<5).sort((a,b)=>b.edge-a.edge); }
 function reason(b) {
   if (b.status === 'validé') return `Données et confiance cohérentes. Probabilité calculée ${pct(b.p)} ; aucune contradiction majeure détectée.`;
   if (b.issues.length) return b.issues.join(' · ') + '.';
@@ -65,8 +66,9 @@ function renderBrief() {
 }
 function addLedger(b, stake) {
   if (state.ledger.some(x => x.id === b.id && x.day === new Date().toISOString().slice(0,10))) return;
-  state.ledger.unshift({ id:b.id, day:new Date().toISOString().slice(0,10), match:b.matchName || 'Match', label:b.label, odd:b.odd, stake, status:b.status, result:'attente' }); save(); renderAll();
+  state.ledger.unshift({ id:b.id, day:new Date().toISOString().slice(0,10), match:b.matchName || 'Match', label:b.label, odd:b.odd, stake, status:b.status, result:'attente', p:b.p, marketProb:b.marketProb||null, edge:b.p*b.odd-1, snapshotAt:Date.now(), model:'procureur-v1' }); save(); renderAll();
 }
+function renderValue() { const values=valueBets(), root=$('#value-list'); root.innerHTML=values.length?values.map(b=>`<article class="panel value-card"><p class="eyebrow">VALUE ESTIMÉE ${pct(b.edge)}</p><h3>${esc(b.matchName)}</h3><p>${esc(b.label)}</p><div><strong>Cote Winamax relevée : ${fmt(b.odd)}</strong><span>Repère théorique : ${fmt(b.fair)} · Probabilité modèle : ${pct(b.p)}</span></div><p class="note">À vérifier au moment de jouer : la cote réelle peut avoir changé.</p></article>`).join(''):'<article class="panel"><h3>Aucune value validée.</h3><p>C’est un résultat normal : le Procureur refuse les écarts excessifs et les cotes longues non testées.</p></article>'; }
 function renderLedger() {
   const settled = state.ledger.filter(x=>x.result !== 'attente'), wins = settled.filter(x=>x.result === 'gagné');
   const pnl = settled.reduce((s,x)=>s+(x.result==='gagné'?x.stake*(x.odd-1):x.result==='perdu'?-x.stake:0),0);
@@ -79,14 +81,15 @@ function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function renderLab() {
   const done=state.ledger.filter(x=>x.result==='gagné'||x.result==='perdu');
   $('#lab-title').textContent = done.length >= 30 ? 'Échantillon exploitable' : `${done.length}/30 résultats pour un premier contrôle`;
-  $('#lab-copy').textContent = done.length >= 30 ? 'Le journal contient assez de décisions pour commencer à comparer les tranches de cote. Continuez à séparer les sélections validées des sélections de surveillance.' : 'Le Procureur reste prudent tant que votre journal ne contient pas 30 résultats réglés.';
+  const tracked=done.filter(x=>Number.isFinite(Number(x.p))), observed=tracked.filter(x=>x.result==='gagné').length, expected=tracked.reduce((s,x)=>s+Number(x.p),0);
+  $('#lab-copy').textContent = done.length >= 30 ? `Historique réglé : ${observed} gagnés pour ${fmt(expected)} attendus par le modèle. Comparez ce chiffre au ROI, sans conclure sur un seul mois.` : `Le Procureur reste prudent : ${tracked.length} décisions avec probabilité figée, ${observed} gagnées pour ${fmt(expected)} attendus. Il faut 30 résultats réglés.`;
   const buckets=[[1.6,1.99],[2,2.49],[2.5,3.49],[3.5,99]];
   $('#odd-buckets').innerHTML=buckets.map(([a,b])=>{const x=done.filter(v=>v.odd>=a&&v.odd<=b), w=x.filter(v=>v.result==='gagné').length, h=Math.max(12,(x.length? w/x.length:0)*100);return `<div class="bucket" style="height:${h}%"><span>${x.length?Math.round(w/x.length*100)+' %':'—'}</span><small>${a.toFixed(1)}–${b===99?'∞':b.toFixed(2)}</small></div>`}).join('');
   const matches=state.matches||[], priced=matches.filter(m=>Object.keys(m.markets||{}).length), bets=allBets(), validated=bets.filter(x=>x.status==='validé');
   $('#lab-live').innerHTML=state.snapshot?[[matches.length,'MATCHS ESPN EXAMINÉS'],[priced.length,'MATCHS AVEC OFFRE WINAMAX'],[bets.length,'COTES AU-DESSUS DU SEUIL'],[validated.length,'SÉLECTIONS VALIDÉES']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join(''):'<p class="note">Actualisez le brief : l’audit indiquera les matchs lus, les offres Winamax trouvées et les sélections écartées.</p>';
 }
 function renderSettings(){ $('#min-odd').value=state.settings.minOdd;$('#bankroll').value=state.settings.bankroll;$('#stake-pct').value=state.settings.stakePct;$('#source-url').value=state.settings.source; }
-function renderAll(){renderBrief();renderLedger();renderLab();renderSettings();}
+function renderAll(){renderBrief();renderValue();renderLedger();renderLab();renderSettings();}
 async function refresh() {
   setSource('Actualisation…'); $('#refresh').disabled=true;
   try {
