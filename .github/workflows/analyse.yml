@@ -46,14 +46,10 @@ jobs:
           jour=$(date +%Y%m%d)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "go=1" >> "$GITHUB_OUTPUT"
-          elif [ "$h" -ge 7 ] && [ "$h" -le 22 ]; then
-            echo "Il est $h h à Paris : hors de la plage de nuit (0 h - 7 h), on passe."
-          elif [ "$h" -eq 23 ]; then
-            echo "Il est 23 h à Paris (heure d'été/hiver) : trop tôt, on passe."
           elif [ -f "en-ligne/$jour.json" ]; then
             echo "Analyse du $jour déjà publiée, rien à faire."
           else
-            echo "Il est $h h à Paris et l'analyse du $jour n'est pas faite : on lance."
+            echo "Il est $h h à Paris et l'analyse du $jour n'est pas faite : on lance le rattrapage."
             echo "go=1" >> "$GITHUB_OUTPUT"
           fi
 
