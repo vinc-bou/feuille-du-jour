@@ -95,7 +95,7 @@ async function refresh() {
   try {
     const ymd = new Date().toISOString().slice(0,10).replaceAll('-','');
     const scoreboards=[DEFAULT_SOURCE,'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.nations/scoreboard'];
-    const feeds=await Promise.all(scoreboards.map(async source=>{const r=await fetch(`${source}?dates=${ymd}&limit=1000`,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}));
+    const feeds=await Promise.all(scoreboards.map(async source=>{const u=new URL(source);const path=`${u.pathname}?dates=${ymd}&limit=1000`;const r=await fetch(`/api/espn?u=${encodeURIComponent(path)}`,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}));
     const events=[...new Map(feeds.flatMap(j=>j.events||[]).map(e=>[e.id,e])).values()], wxr=await fetch('/en-ligne/cotes.json',{cache:'no-store'}), wx=wxr.ok?await wxr.json():null, raw=[], matches=[], linkedWinamax=new Set();
     events.forEach(e => {
       const c=e.competitions?.[0], cs=c?.competitors || [], h=cs.find(x=>x.homeAway==='home'), a=cs.find(x=>x.homeAway==='away');
