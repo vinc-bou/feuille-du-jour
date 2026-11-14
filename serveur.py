@@ -175,10 +175,12 @@ class Handler(SimpleHTTPRequestHandler):
                     return self.send_body(b'interdit', 'text/plain', 403)
                 req = urllib.request.Request('https://site.api.espn.com' + target, headers={**UA, 'Accept-Encoding': 'identity'})
                 try:
-                    with urllib.request.urlopen(req, timeout=60) as r:
+                    with urllib.request.urlopen(req, timeout=20) as r:
                         return self.send_body(r.read(), 'application/json; charset=utf-8')
                 except urllib.error.HTTPError as e:
                     return self.send_body(b'{}', 'application/json', e.code)
+                except Exception:  # ESPN ne répond pas : on répond vite pour que l'analyse continue
+                    return self.send_body(b'{}', 'application/json', 504)
             if u.path == '/api/marche':
                 day = q.get('day', [''])[0]
                 p = os.path.join(CACHE, 'api', f'{day}.json')

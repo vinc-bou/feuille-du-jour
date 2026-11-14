@@ -30,7 +30,9 @@ App.data = (() => {
     return limit(async () => {
       for (let i = 0; i < 3; i++) {
         try {
-          const r = await fetch(url);
+          // une source qui ne répond plus ne doit pas bloquer toute l'analyse : 25 s au plus par essai
+          const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 25000);
+          let r; try { r = await fetch(url, { signal: ac.signal }); } finally { clearTimeout(tm); }
           if (r.status === 400 || r.status === 404) return null;
           if (!r.ok) throw new Error(r.status);
           return await r.json();
