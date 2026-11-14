@@ -1467,9 +1467,14 @@ ${App.compte.html()}
     const off = new Date().getHours() < 6 ? 1 : 0; // à 00 h 10, la journée de paris qui commence est celle de 6 h
     document.title = 'FDJ-EN-COURS';
     App.data.useProxy = true;
-    App.engine.settleAll().catch(() => {})
-      .then(() => App.engine.run(off, () => {}))
-      .then(async r => { r.auto = true; const ok = await App.engine.saveRemote(r); document.title = ok ? 'FDJ-OK' : 'FDJ-ERREUR'; })
+    const T0 = Date.now(), lg = m => console.log(`[auto ${((Date.now() - T0) / 1000).toFixed(0)}s] ${m}`);
+    // auto.py repart d'une base vide à chaque lancement (le profil gardait des milliers de paris d'anciennes analyses et se bloquait)
+    lg('départ');
+    const wd = setTimeout(async () => { document.title = 'FDJ-ERREUR'; try { await fetch('/api/auto-error', { method: 'POST', body: 'Analyse trop longue (plus de 12 minutes) : arrêtée.' }); } catch (x) {} }, 12 * 60000);
+    Promise.resolve()
+      .then(() => { lg('analyse'); return App.engine.run(off, m => lg(m)); })
+      .then(r => { clearTimeout(wd); return r; })
+      .then(async r => { lg('enregistrement'); r.auto = true; const ok = await App.engine.saveRemote(r); lg('enregistré : ' + ok); document.title = ok ? 'FDJ-OK' : 'FDJ-ERREUR'; })
       .catch(async e => { document.title = 'FDJ-ERREUR'; try { await fetch('/api/auto-error', { method: 'POST', body: String(e && e.stack || e) }); } catch (x) {} });
     return;
   }

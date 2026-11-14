@@ -106,6 +106,10 @@ def main():
         log('Aucun navigateur Edge/Chrome trouvé.')
         return
     profile = os.path.join(ROOT, 'profil-auto')
+    # base du navigateur invisible remise à zéro à chaque analyse : l'historique accumulé dans ce profil (jamais lu par personne)
+    # finissait par bloquer l'analyse (journée du 14/11 : 3 tentatives sans résultat, alors qu'un profil neuf met 35 s)
+    for sub in ('IndexedDB', 'Local Storage', 'Session Storage', 'Service Worker'):
+        shutil.rmtree(os.path.join(profile, 'Default', sub), ignore_errors=True)
     p_dernier = os.path.join(RES, 'dernier.json')
     before = os.path.getmtime(p_dernier) if os.path.exists(p_dernier) else 0
     start = time.time()
