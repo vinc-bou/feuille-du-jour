@@ -112,6 +112,15 @@ def main():
     # finissait par bloquer l'analyse (journée du 14/11 : 3 tentatives sans résultat, alors qu'un profil neuf met 35 s)
     for sub in ('IndexedDB', 'Local Storage', 'Session Storage', 'Service Worker'):
         shutil.rmtree(os.path.join(profile, 'Default', sub), ignore_errors=True)
+    # Verrous laissés par le navigateur du lancement précédent (le profil est restauré d'une nuit à l'autre sur GitHub : Chrome
+    # répond « profil utilisé par un autre ordinateur » et ne charge jamais la page : cause des échecs du 14 au 16/11)
+    for lock in ('SingletonLock', 'SingletonCookie', 'SingletonSocket', 'lockfile'):
+        lp = os.path.join(profile, lock)
+        try:
+            if os.path.lexists(lp):
+                os.remove(lp)
+        except OSError:
+            pass
     p_dernier = os.path.join(RES, 'dernier.json')
     before = os.path.getmtime(p_dernier) if os.path.exists(p_dernier) else 0
     start = time.time()
