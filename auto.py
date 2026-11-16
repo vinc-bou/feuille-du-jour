@@ -58,8 +58,10 @@ def ensure_server():
             except OSError:
                 continue
     else:
-        subprocess.Popen([exe, os.path.join(ROOT, 'serveur.py')], cwd=ROOT, start_new_session=True,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        os.makedirs(RES, exist_ok=True)
+        slog = open(os.path.join(RES, 'serveur-auto.log'), 'w', encoding='utf-8', errors='replace')  # téléchargements et erreurs du serveur (diagnostic)
+        subprocess.Popen([exe, '-u', os.path.join(ROOT, 'serveur.py')], cwd=ROOT, start_new_session=True,
+                         stdout=slog, stderr=slog)
     for _ in range(40):
         time.sleep(0.5)
         if ping():
@@ -118,9 +120,13 @@ def main():
             f'--user-data-dir={profile}', f'{URL}/?auto=1']
     if not WINDOWS:
         args.insert(1, '--no-sandbox')  # nécessaire sur les serveurs Linux de GitHub
-    proc = subprocess.Popen(args, creationflags=NO_WINDOW, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # journal du navigateur (messages « [auto …s] étape » de l'app) : indispensable pour comprendre un blocage
+    clog = open(os.path.join(RES, 'chrome-auto.log'), 'w', encoding='utf-8', errors='replace')
+    args.insert(1, '--enable-logging=stderr')
+    proc = subprocess.Popen(args, creationflags=NO_WINDOW, stdout=clog, stderr=clog)
     ok = False
-    while time.time() - start < 25 * 60:  # la toute première fois, l'historique complet est téléchargé
+    limit = (10 if os.environ.get('FEUILLE_CLOUD') else 25) * 60  # en ligne : un passage normal dure 1 à 2 minutes, inutile de brûler des minutes GitHub
+    while time.time() - start < limit:  # la toute première fois, l'historique complet est téléchargé
         time.sleep(5)
         if os.path.exists(p_dernier) and os.path.getmtime(p_dernier) > before:
             ok = True

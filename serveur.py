@@ -45,8 +45,16 @@ def download(url, path, ttl):
     if os.path.exists(path) and (ttl is None or time.time() - os.path.getmtime(path) < ttl):
         return path
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = r.read()
+    t0 = time.time()
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = r.read()
+    except Exception as e:
+        print(f'[téléchargement] ÉCHEC {url} après {time.time() - t0:.0f} s : {e}', flush=True)
+        if os.path.exists(path):  # une copie plus ancienne vaut mieux que rien
+            return path
+        raise
+    print(f'[téléchargement] {url} : {len(data) // 1024} Ko en {time.time() - t0:.1f} s', flush=True)
     with open(path + '.tmp', 'wb') as f:
         f.write(data)
     os.replace(path + '.tmp', path)
