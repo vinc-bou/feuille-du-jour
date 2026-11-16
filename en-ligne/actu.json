@@ -1,12 +1,12 @@
 {
 "day": "20261116",
-"made": 1794818895.244915,
+"made": 1794819015.8834817,
 "rec": [
 {
 "match_id": "187511",
 "match": "Frances Tiafoe - Carlos Alcaraz",
 "kickoff": 1794834000.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -15,13 +15,12 @@
 "tv": {
 "fr": [
 "Eurosport 1",
-"Eurosport 2",
-"Tennis TV (streaming)"
+"Eurosport 2"
 ],
 "sources": [
 "https://www.tv-direct.fr/actualites/atp-finals-2026-chaine-tv-calendrier-diffusion/",
 "https://instantennis.fr/ou-regarder-masters-atp/",
-"https://www.oasport.it/2026/11/calendario-atp-finals-2026-orari-tv-programma-streaming-si-gioca-a-torino/",
+"https://www.oasport.it/2026/11/sport-in-tv-oggi-lunedi-16-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/",
 "https://selectra.net/pay-tv/guida/come-vedere/atp-finals-2025",
 "https://www.lavenir.net/sports/tennis/2026/11/13/groupes-format-prize-money-diffusion-tv-le-mode-demploi-des-atp-finals-qui-debutent-ce-dimanche-en-italie-YWWLK3EG7ZE4PE3XOIESVY7GC4/"
 ],
@@ -29,11 +28,23 @@
 "other": [
 {
 "country": "Italy",
-"ch": "Sky Sport"
+"ch": "Sky Sport Uno"
 },
 {
 "country": "Italy",
-"ch": "Mediaset (en clair)"
+"ch": "Sky Sport Tennis"
+},
+{
+"country": "Italy",
+"ch": "Tennis TV (streaming)"
+},
+{
+"country": "Italy",
+"ch": "Sky Go (streaming)"
+},
+{
+"country": "Italy",
+"ch": "NOW (streaming)"
 }
 ],
 "stream_ok": true,
@@ -44,7 +55,7 @@
 "match_id": "187512",
 "match": "Flavio Cobolli - Daniil Medvedev",
 "kickoff": 1794857400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -53,13 +64,13 @@
 "tv": {
 "fr": [
 "Eurosport 1",
-"Eurosport 2",
-"Tennis TV (streaming)"
+"Eurosport 2"
 ],
 "sources": [
 "https://www.tv-direct.fr/actualites/atp-finals-2026-chaine-tv-calendrier-diffusion/",
 "https://instantennis.fr/ou-regarder-masters-atp/",
-"https://www.oasport.it/2026/11/calendario-atp-finals-2026-orari-tv-programma-streaming-si-gioca-a-torino/",
+"https://www.oasport.it/2026/11/sport-in-tv-oggi-lunedi-16-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/",
+"https://www.corrieredellosport.it/news/tv-sport/2026/11/06-152420948/atp_finals_il_programma_tv_sulle_reti_mediaset/",
 "https://selectra.net/pay-tv/guida/come-vedere/atp-finals-2025",
 "https://www.lavenir.net/sports/tennis/2026/11/13/groupes-format-prize-money-diffusion-tv-le-mode-demploi-des-atp-finals-qui-debutent-ce-dimanche-en-italie-YWWLK3EG7ZE4PE3XOIESVY7GC4/"
 ],
@@ -67,11 +78,27 @@
 "other": [
 {
 "country": "Italy",
-"ch": "Sky Sport"
+"ch": "Italia 1"
 },
 {
 "country": "Italy",
-"ch": "Mediaset (en clair)"
+"ch": "Sky Sport Uno"
+},
+{
+"country": "Italy",
+"ch": "Tennis TV (streaming)"
+},
+{
+"country": "Italy",
+"ch": "Sky Go (streaming)"
+},
+{
+"country": "Italy",
+"ch": "NOW (streaming)"
+},
+{
+"country": "Italy",
+"ch": "Mediaset Infinity (streaming)"
 }
 ],
 "stream_ok": true,
@@ -82,7 +109,7 @@
 "match_id": "api:soccer:1528990",
 "match": "Germany - Netherlands",
 "kickoff": 1794858300.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -127,7 +154,7 @@
 "match_id": "api:soccer:1528986",
 "match": "Kazakhstan - Slovakia",
 "kickoff": 1794841200.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -160,7 +187,7 @@
 "match_id": "api:soccer:1528987",
 "match": "Faroe Islands - Moldova",
 "kickoff": 1794841200.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -193,7 +220,7 @@
 "match_id": "api:soccer:1528988",
 "match": "Estonia - Bulgaria",
 "kickoff": 1794848400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -226,7 +253,7 @@
 "match_id": "api:soccer:1528989",
 "match": "Lithuania - Liechtenstein",
 "kickoff": 1794848400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -259,7 +286,7 @@
 "match_id": "api:soccer:1545617",
 "match": "Iceland - Luxembourg",
 "kickoff": 1794848400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -292,7 +319,7 @@
 "match_id": "api:soccer:1528991",
 "match": "Greece - Serbia",
 "kickoff": 1794858300.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -325,7 +352,7 @@
 "match_id": "api:soccer:1545618",
 "match": "Gibraltar - Malta",
 "kickoff": 1794858300.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -358,7 +385,7 @@
 "match_id": "api:soccer:1545652",
 "match": "Switzerland - Scotland",
 "kickoff": 1794858300.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -391,7 +418,7 @@
 "match_id": "api:soccer:1545662",
 "match": "FYR Macedonia - Slovenia",
 "kickoff": 1794858300.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {
 "h": {
@@ -424,32 +451,48 @@
 "match_id": "api:soccer:1570014",
 "match": "Albacete - Celta de Vigo II",
 "kickoff": 1794857400.0,
-"at": 1794818798.7810872,
+"at": 1794819015.8834817,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Albacete",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Celta de Vigo II",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://futboltotal.futbol/partido/albacete-vs-celta-de-vigo-ii-hypermotion-1570014",
+"https://selectra.es/internet-telefono/noticias/dazn-5-partidos-por-jornada-que-te-pierdes"
+],
 "other": [
 {
 "country": "Spain",
 "ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "LALIGA TV Hypermotion"
 }
 ],
-"sources": [
-"https://www.xatakamovil.com/multimedia/donde-ver-laliga-hypermotion-2026-2027-plataformas-canales-operadores-que-ofrecen-segunda-division-esta-temporada",
-"https://www.vodafone.es/c/conectate/plataformas-streaming/dazn/donde-ver-el-futbol"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401909994",
 "match": "Boston Celtics - Orlando Magic",
 "kickoff": 1794873600.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -473,7 +516,7 @@
 "match_id": "401909995",
 "match": "Cleveland Cavaliers - Chicago Bulls",
 "kickoff": 1794873600.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -497,7 +540,7 @@
 "match_id": "401909996",
 "match": "Washington Wizards - Memphis Grizzlies",
 "kickoff": 1794873600.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -521,7 +564,7 @@
 "match_id": "401909997",
 "match": "Brooklyn Nets - Philadelphia 76ers",
 "kickoff": 1794875400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -545,7 +588,7 @@
 "match_id": "401909998",
 "match": "Miami Heat - Houston Rockets",
 "kickoff": 1794875400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -569,7 +612,7 @@
 "match_id": "401909999",
 "match": "Minnesota Timberwolves - Portland Trail Blazers",
 "kickoff": 1794877200.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -593,7 +636,7 @@
 "match_id": "401910000",
 "match": "New Orleans Pelicans - Golden State Warriors",
 "kickoff": 1794877200.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -617,7 +660,7 @@
 "match_id": "401910001",
 "match": "Denver Nuggets - Phoenix Suns",
 "kickoff": 1794880800.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -641,7 +684,7 @@
 "match_id": "186789",
 "match": "Anastasia Zolotareva - Katrina Scott",
 "kickoff": 1794837600.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -664,7 +707,7 @@
 "match_id": "186792",
 "match": "Diletta Cherubini - Rebeka Masarova",
 "kickoff": 1794837600.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -687,7 +730,7 @@
 "match_id": "186797",
 "match": "Martina Trevisan - Guiomar Maristany Zuleta De Reales",
 "kickoff": 1794843000.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -710,7 +753,7 @@
 "match_id": "186796",
 "match": "Nuria Brancaccio - Sofia Costoulas",
 "kickoff": 1794843000.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -733,7 +776,7 @@
 "match_id": "186784",
 "match": "Carole Monnet - Victoria Jimenez Kasintseva",
 "kickoff": 1794848400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -756,7 +799,7 @@
 "match_id": "186793",
 "match": "Ipek Oz - Leyre Romero Gormaz",
 "kickoff": 1794848400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -779,7 +822,7 @@
 "match_id": "186783",
 "match": "Anastasia Tikhonova - Valeriya Strakhova",
 "kickoff": 1794862800.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -802,7 +845,7 @@
 "match_id": "186788",
 "match": "Ariana Geerlings - Luisina Giovannini",
 "kickoff": 1794866400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -825,7 +868,7 @@
 "match_id": "api:basketball:516964",
 "match": "Laketown Squadron - Oklahoma City Blue",
 "kickoff": 1794848400.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -851,7 +894,7 @@
 "match_id": "api:basketball:516966",
 "match": "Capital City Go-Go - Raptors 905",
 "kickoff": 1794855600.0,
-"at": 1794818895.244915,
+"at": 1794819015.8834817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -866,6 +909,459 @@
 {
 "country": "United States",
 "ch": "ESPN+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545900",
+"match": "Namibia - Cameroon",
+"kickoff": 1794834000.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Namibia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Cameroon",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports 2"
+],
+"sources": [
+"https://www.footmercato.net/programme-tv/",
+"https://www.afrik-foot.com/eliminatoires-can-2027-chaine-tv-diffuseur-france",
+"https://www.livesoccertv.com/schedules/2026-11-16/",
+"https://sporticos.com/en-gb/match/cameroon-vs-namibia"
+],
+"comp": false,
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS en Español"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545906",
+"match": "Sudan - Senegal",
+"kickoff": 1794834000.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sudan",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Senegal",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports 1"
+],
+"sources": [
+"https://www.footmercato.net/programme-tv/",
+"https://www.afrik-foot.com/eliminatoires-can-2027-chaine-tv-diffuseur-france",
+"https://www.livesoccertv.com/schedules/2026-11-16/",
+"https://sporticos.com/en-gb/match/sudan-vs-senegal"
+],
+"comp": false,
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545909",
+"match": "Zimbabwe - Equatorial Guinea",
+"kickoff": 1794834000.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Zimbabwe",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Equatorial Guinea",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/schedules/2026-11-16/",
+"https://sporticos.com/en-gb/match/equatorial-guinea-vs-zimbabwe"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS XTRA"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545888",
+"match": "Central African - Benin",
+"kickoff": 1794844800.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Central African",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Benin",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/schedules/2026-11-16/",
+"https://sporticos.com/en-gb/match/benin-vs-central-african-republic",
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-central-african-republic-vs-benin-live-on-bein-sports-2026-11-15"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS XTRA"
+},
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545890",
+"match": "Eritrea - Guinea",
+"kickoff": 1794844800.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Eritrea",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Guinea",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/schedules/2026-11-16/",
+"https://sporticos.com/en-gb/match/guinea-vs-eritrea"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS en Español"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1593174",
+"match": "Stuttgart W - Bayer Leverkusen W",
+"kickoff": 1794848400.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Stuttgart W",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bayer Leverkusen W",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sport1.de/news/fussball/frauen-bundesliga/2026/11/frauen-bundesliga-live-im-free-tv-und-livestream-montagsspiel-bei-sport1",
+"https://www.ruhrnachrichten.de/service/frauen-bundesliga-zehnter-spieltag-saison-2026-2027-vereine-uebertragung-tv-w1271789-2002294185/",
+"https://www.livesoccertv.com/schedules/2026-11-16/"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "SPORT1"
+},
+{
+"country": "Germany",
+"ch": "SPORT1 (streaming gratuit)"
+},
+{
+"country": "Germany",
+"ch": "DAZN"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1549556",
+"match": "UTC Cajamarca - Club Deportivo",
+"kickoff": 1794852000.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "UTC Cajamarca",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Club Deportivo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.futbolperuano.com/partidos-por-tv/liga-1-peru-c42",
+"https://www.livesoccertv.com/schedules/2026-11-16/",
+"https://www.infobae.com/peru/deportes/2026/11/04/asi-se-jugara-la-ultima-fecha-del-torneo-clausura-2026-de-la-liga-1-2026-partidos-horarios-y-canales-tv/"
+],
+"other": [
+{
+"country": "Peru",
+"ch": "L1 MAX"
+},
+{
+"country": "Peru",
+"ch": "Liga 1 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1549558",
+"match": "Cusco - ADT",
+"kickoff": 1794860100.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Cusco",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "ADT",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.futbolperuano.com/partidos-por-tv/liga-1-peru-c42",
+"https://www.livesoccertv.com/schedules/2026-11-16/",
+"https://www.infobae.com/peru/deportes/2026/11/04/asi-se-jugara-la-ultima-fecha-del-torneo-clausura-2026-de-la-liga-1-2026-partidos-horarios-y-canales-tv/"
+],
+"other": [
+{
+"country": "Peru",
+"ch": "L1 MAX"
+},
+{
+"country": "Peru",
+"ch": "Liga 1 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1549560",
+"match": "UCV Moquegua - Atletico Grau",
+"kickoff": 1794860100.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "UCV Moquegua",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Atletico Grau",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.futbolperuano.com/partidos-por-tv/liga-1-peru-c42",
+"https://www.livesoccertv.com/schedules/2026-11-16/",
+"https://www.infobae.com/peru/deportes/2026/11/04/asi-se-jugara-la-ultima-fecha-del-torneo-clausura-2026-de-la-liga-1-2026-partidos-horarios-y-canales-tv/"
+],
+"other": [
+{
+"country": "Peru",
+"ch": "L1 MAX"
+},
+{
+"country": "Peru",
+"ch": "Liga 1 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:volleyball:210271",
+"match": "Padova - Pordenone",
+"kickoff": 1794857400.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.oasport.it/2026/11/sport-in-tv-oggi-lunedi-16-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/",
+"https://www.sportface.it/sport-tv/sport-in-tv-oggi-lunedi-16-novembre/2832066"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "RaiPlay Sport 1 (streaming)"
+},
+{
+"country": "Italy",
+"ch": "VBTV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545904",
+"match": "Somalia - Ghana",
+"kickoff": 1794841200.0,
+"at": 1794819015.8834817,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Somalia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Ghana",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://yen.com.gh/sports/football/315764-somalia-ghana-match-preview-kick-time-team-news-watch-afcon-2027-qualifier/",
+"https://www.ghanamma.com/2026/11/16/somalia-vs-ghana-match-preview-kick-off-time-team-news-and-where-to-watch-afcon-2027-qualifier/",
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-somalia-vs-ghana-live-on-bein-sports-2026-11-15"
+],
+"other": [
+{
+"country": "Ghana",
+"ch": "GTV Sports+"
+},
+{
+"country": "Ghana",
+"ch": "TV3 Ghana"
+},
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT (streaming)"
 }
 ],
 "comp": false,
