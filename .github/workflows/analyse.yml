@@ -74,6 +74,14 @@ jobs:
           APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
         run: python collecte_api.py
 
+      - name: Navigateur disponible ? (diagnostic rapide)
+        if: steps.heure.outputs.go == '1'
+        continue-on-error: true
+        run: |
+          which google-chrome chromium chromium-browser || true
+          google-chrome --version || true
+          timeout 40 google-chrome --headless=new --no-sandbox --disable-gpu --user-data-dir=/tmp/essai --dump-dom "data:text/html,<p id=x>ok</p>" 2>&1 | tail -5 || echo "navigateur : échec ($?)"
+
       - name: Analyse (navigateur invisible)
         if: steps.heure.outputs.go == '1'
         env:
@@ -84,7 +92,8 @@ jobs:
         if: always() && steps.heure.outputs.go == '1'
         run: |
           echo "--- étapes de l'analyse et erreurs ---"
-          grep -a -E "\[auto |ERROR:CONSOLE|Uncaught|TypeError|Failed to load" en-ligne/chrome-auto.log 2>/dev/null | tail -40 | cut -c1-240 || true
+          ls -la en-ligne/chrome-auto.log 2>&1 || true
+          tail -25 en-ligne/chrome-auto.log 2>/dev/null | cut -c1-240 || true
           echo "--- serveur : téléchargements ---"
           tail -25 en-ligne/serveur-auto.log 2>/dev/null | cut -c1-240 || true
           rm -f en-ligne/chrome-auto.log en-ligne/serveur-auto.log
