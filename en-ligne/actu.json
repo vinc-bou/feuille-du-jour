@@ -1,12 +1,12 @@
 {
-"day": "20261116",
-"made": 1794819015.8834817,
+"day": "20261117",
+"made": 1794899862.474207,
 "rec": [
 {
-"match_id": "187511",
-"match": "Frances Tiafoe - Carlos Alcaraz",
-"kickoff": 1794834000.0,
-"at": 1794819015.8834817,
+"match_id": "187508",
+"match": "Rafael Jodar - Arthur Fils",
+"kickoff": 1794920400.0,
+"at": 1794899862.474207,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -14,48 +14,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport 1",
-"Eurosport 2"
+"Eurosport 1"
 ],
 "sources": [
-"https://www.tv-direct.fr/actualites/atp-finals-2026-chaine-tv-calendrier-diffusion/",
-"https://instantennis.fr/ou-regarder-masters-atp/",
-"https://www.oasport.it/2026/11/sport-in-tv-oggi-lunedi-16-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/",
-"https://selectra.net/pay-tv/guida/come-vedere/atp-finals-2025",
-"https://www.lavenir.net/sports/tennis/2026/11/13/groupes-format-prize-money-diffusion-tv-le-mode-demploi-des-atp-finals-qui-debutent-ce-dimanche-en-italie-YWWLK3EG7ZE4PE3XOIESVY7GC4/"
+"https://matchs.tv/jour/17-novembre/",
+"https://www.tv-direct.fr/?p=11722",
+"https://www.flashscore.fr/actualites/tennis-finals-turin-atp-simples-atp-finals-tableau-programme-et-tout-ce-qu-il-faut-savoir-sur-le-tournoi-de-fin-de-saison/fL4PSfbL/"
 ],
 "comp": false,
-"other": [
-{
-"country": "Italy",
-"ch": "Sky Sport Uno"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Tennis"
-},
-{
-"country": "Italy",
-"ch": "Tennis TV (streaming)"
-},
-{
-"country": "Italy",
-"ch": "Sky Go (streaming)"
-},
-{
-"country": "Italy",
-"ch": "NOW (streaming)"
-}
-],
-"stream_ok": true,
 "match": true
 }
 },
 {
-"match_id": "187512",
-"match": "Flavio Cobolli - Daniil Medvedev",
-"kickoff": 1794857400.0,
-"at": 1794819015.8834817,
+"match_id": "187503",
+"match": "Ben Shelton - Alexander Zverev",
+"kickoff": 1794943800.0,
+"at": 1794899862.474207,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -63,120 +37,135 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport 1",
-"Eurosport 2"
+"Eurosport 1"
 ],
 "sources": [
-"https://www.tv-direct.fr/actualites/atp-finals-2026-chaine-tv-calendrier-diffusion/",
-"https://instantennis.fr/ou-regarder-masters-atp/",
-"https://www.oasport.it/2026/11/sport-in-tv-oggi-lunedi-16-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/",
-"https://www.corrieredellosport.it/news/tv-sport/2026/11/06-152420948/atp_finals_il_programma_tv_sulle_reti_mediaset/",
-"https://selectra.net/pay-tv/guida/come-vedere/atp-finals-2025",
-"https://www.lavenir.net/sports/tennis/2026/11/13/groupes-format-prize-money-diffusion-tv-le-mode-demploi-des-atp-finals-qui-debutent-ce-dimanche-en-italie-YWWLK3EG7ZE4PE3XOIESVY7GC4/"
+"https://matchs.tv/jour/17-novembre/",
+"https://www.tv-direct.fr/?p=11722",
+"https://www.flashscore.fr/actualites/tennis-finals-turin-atp-simples-atp-finals-tableau-programme-et-tout-ce-qu-il-faut-savoir-sur-le-tournoi-de-fin-de-saison/fL4PSfbL/"
 ],
 "comp": false,
-"other": [
-{
-"country": "Italy",
-"ch": "Italia 1"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Uno"
-},
-{
-"country": "Italy",
-"ch": "Tennis TV (streaming)"
-},
-{
-"country": "Italy",
-"ch": "Sky Go (streaming)"
-},
-{
-"country": "Italy",
-"ch": "NOW (streaming)"
-},
-{
-"country": "Italy",
-"ch": "Mediaset Infinity (streaming)"
-}
-],
-"stream_ok": true,
 "match": true
 }
 },
 {
-"match_id": "api:soccer:1528990",
-"match": "Germany - Netherlands",
-"kickoff": 1794858300.0,
-"at": 1794819015.8834817,
+"match_id": "api:soccer:1528992",
+"match": "Wales - Portugal",
+"kickoff": 1794944700.0,
+"at": 1794899862.474207,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Germany",
+"team": "Wales",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "Netherlands",
-"out": [],
+"team": "Portugal",
+"out": [
+{
+"pn": "Rafael Leao",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Nuno Mendes",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Nuno Tavares",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
 "changes": null
 }
 },
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"La Chaîne L'Équipe"
+"players": {
+"Rafael Leao": "Absent",
+"Nuno Mendes": "Absent",
+"Nuno Tavares": "Absent"
+},
+"notes": [
+"Dernière journée du groupe A4 : le Portugal, déjà qualifié pour les quarts de finale, se déplace à Cardiff chez un pays de Galles qui joue sa place."
 ],
 "sources": [
-"https://www.footmercato.net/programme-tv/",
+"https://www.aljazeera.com/sports/2026/11/13/portugal-denmark-ronaldo-uefa-nations-league-predictions-teams",
+"https://www.beinsports.com/en-au/football/uefa-nations-league/articles-video/-outstanding-wilson-back-in-wales-nations-league-squad-2026-11-04"
+],
+"tv": {
+"fr": [
+"L'Equipe Live Foot",
+"L'Equipe (multiplex, canal 21)"
+],
+"sources": [
+"https://news.footeo.com/2026/11/17/ligue-des-nations-sur-quelle-chaine-tv-regarder-le-multiplex-avec-pays-de-galles-portugal-et-danemark-norvege-17918",
 "https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/",
-"https://www.joyn.de/bts/themen/sport/nations-league2026-live-die-uebertragung-deutschland-vs-niederlande-im-kostenlosen-livestream-und-im-free-tv-214683"
+"https://www.ziggo.nl/entertainment/sport/voetbal/nations-league/wales-portugal-17-11-2026"
 ],
 "comp": false,
 "other": [
 {
-"country": "Germany",
-"ch": "Das Erste"
-},
-{
-"country": "Germany",
-"ch": "Joyn (streaming gratuit)"
+"country": "Netherlands",
+"ch": "Ziggo Sport 3"
 }
 ],
-"stream_ok": true,
 "match": true
 }
 },
 {
-"match_id": "api:soccer:1528986",
-"match": "Kazakhstan - Slovakia",
-"kickoff": 1794841200.0,
-"at": 1794819015.8834817,
+"match_id": "api:soccer:1528993",
+"match": "Denmark - Norway",
+"kickoff": 1794944700.0,
+"at": 1794899862.474207,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Kazakhstan",
-"out": [],
+"team": "Denmark",
+"out": [
+{
+"pn": "Patrick Dorgu",
+"st": "Incertain",
+"share": 0,
+"raison": "absent contre le Portugal le 14 novembre",
+"pos": null,
+"start": null
+}
+],
 "changes": null
 },
 "a": {
-"team": "Slovakia",
+"team": "Norway",
 "out": [],
 "changes": null
 }
 },
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"L'Équipe Live Foot"
+"players": {
+"Patrick Dorgu": "Incertain"
+},
+"notes": [
+"Dernier match du groupe A4 de Ligue des nations entre voisins scandinaves ; le Danemark visait la qualification en quarts de finale."
 ],
 "sources": [
-"https://www.footmercato.net/programme-tv/",
+"https://www.aljazeera.com/sports/2026/11/13/portugal-denmark-ronaldo-uefa-nations-league-predictions-teams"
+],
+"tv": {
+"fr": [
+"L'Equipe Live Foot",
+"L'Equipe (multiplex, canal 21)"
+],
+"sources": [
+"https://news.footeo.com/2026/11/17/ligue-des-nations-sur-quelle-chaine-tv-regarder-le-multiplex-avec-pays-de-galles-portugal-et-danemark-norvege-17918",
 "https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/"
 ],
 "comp": false,
@@ -184,315 +173,123 @@
 }
 },
 {
-"match_id": "api:soccer:1528987",
-"match": "Faroe Islands - Moldova",
-"kickoff": 1794841200.0,
-"at": 1794819015.8834817,
+"match_id": "E2026_111",
+"match": "Dubai Basketball - Anadolu Efes Istanbul",
+"kickoff": 1794931200.0,
+"at": 1794899771.639253,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Faroe Islands",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Moldova",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"L'Équipe Live Foot"
-],
-"sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1528988",
-"match": "Estonia - Bulgaria",
-"kickoff": 1794848400.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Estonia",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Bulgaria",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"L'Équipe Live Foot"
-],
-"sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1528989",
-"match": "Lithuania - Liechtenstein",
-"kickoff": 1794848400.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Lithuania",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Liechtenstein",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"L'Équipe Live Foot"
-],
-"sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1545617",
-"match": "Iceland - Luxembourg",
-"kickoff": 1794848400.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Iceland",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Luxembourg",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"L'Équipe Live Foot"
-],
-"sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1528991",
-"match": "Greece - Serbia",
-"kickoff": 1794858300.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Greece",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Serbia",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"L'Équipe Live Foot"
-],
-"sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1545618",
-"match": "Gibraltar - Malta",
-"kickoff": 1794858300.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Gibraltar",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Malta",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"L'Équipe Live Foot"
-],
-"sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1545652",
-"match": "Switzerland - Scotland",
-"kickoff": 1794858300.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Switzerland",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Scotland",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"L'Équipe Live Foot"
-],
-"sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1545662",
-"match": "FYR Macedonia - Slovenia",
-"kickoff": 1794858300.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "FYR Macedonia",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Slovenia",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"L'Équipe Live Foot"
-],
-"sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://fr.uefa.com/uefanationsleague/news/02a9-219aeb65d04e-6710fa236608-1000--ou-regarder-la-ligue-des-nations-diffuseurs-tv-et-streaming/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1570014",
-"match": "Albacete - Celta de Vigo II",
-"kickoff": 1794857400.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Albacete",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Celta de Vigo II",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://futboltotal.futbol/partido/albacete-vs-celta-de-vigo-ii-hypermotion-1570014",
-"https://selectra.es/internet-telefono/noticias/dazn-5-partidos-por-jornada-que-te-pierdes"
+"beIN Sports",
+"EuroLeague TV (streaming)"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "DAZN"
+"ch": "Movistar Plus+"
+}
+],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
+}
 },
+{
+"match_id": "api:hockey:434868",
+"match": "Hartford Wolf Pack - Charlotte Checkers",
+"kickoff": 1794931200.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "USA",
+"ch": "AHLTV on FloHockey (streaming)"
+}
+],
+"sources": [
+"https://www.flohockey.tv/articles/12841250-how-to-watch-2025-rockford-icehogs-vs-grand-rapids-griffins-hockey",
+"https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
+],
+"comp": true
+}
+},
+{
+"match_id": "U2026_117",
+"match": "Turk Telekom Ankara - La Laguna Tenerife",
+"kickoff": 1794933000.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
+}
+},
+{
+"match_id": "E2026_113",
+"match": "Maccabi Rapyd Tel Aviv - Olympiacos Piraeus",
+"kickoff": 1794934800.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"EuroLeague TV (streaming)"
+],
+"other": [
 {
 "country": "Spain",
-"ch": "LALIGA TV Hypermotion"
+"ch": "Movistar Plus+"
 }
 ],
-"comp": false,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
 }
 },
 {
-"match_id": "401909994",
-"match": "Boston Celtics - Orlando Magic",
-"kickoff": 1794873600.0,
-"at": 1794819015.8834817,
+"match_id": "U2026_127",
+"match": "Balkan Botevgrad - Ratiopharm Ulm",
+"kickoff": 1794934800.0,
+"at": 1794899771.639253,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -500,23 +297,23 @@
 "sources": [],
 "tv": {
 "fr": [
-"NBA League Pass (streaming)"
+"EuroLeague TV (streaming)"
 ],
+"other": [],
 "sources": [
-"https://www.tv-direct.fr/sport-direct/basket/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://nba.com/news/how-to-watch-games-2026-27-season"
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "401909995",
-"match": "Cleveland Cavaliers - Chicago Bulls",
-"kickoff": 1794873600.0,
-"at": 1794819015.8834817,
+"match_id": "api:basketball:503275",
+"match": "Bnei Herzliya - Bonn",
+"kickoff": 1794936600.0,
+"at": 1794899771.639253,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -524,23 +321,28 @@
 "sources": [],
 "tv": {
 "fr": [
-"NBA League Pass (streaming)"
+"DAZN Courtside 1891 (streaming)"
+],
+"other": [
+{
+"country": "International",
+"ch": "DAZN Courtside 1891 (streaming)"
+}
 ],
 "sources": [
-"https://www.tv-direct.fr/sport-direct/basket/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://nba.com/news/how-to-watch-games-2026-27-season"
+"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
+"https://www.championsleague.basketball/en",
+"https://www.tv-direct.fr/?p=10701",
+"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "401909996",
-"match": "Washington Wizards - Memphis Grizzlies",
-"kickoff": 1794873600.0,
-"at": 1794819015.8834817,
+"match_id": "E2026_112",
+"match": "Zalgiris Kaunas - Fc Bayern Munich",
+"kickoff": 1794938400.0,
+"at": 1794899771.639253,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -548,23 +350,31 @@
 "sources": [],
 "tv": {
 "fr": [
-"NBA League Pass (streaming)"
+"beIN Sports",
+"EuroLeague TV (streaming)"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
 ],
 "sources": [
-"https://www.tv-direct.fr/sport-direct/basket/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://nba.com/news/how-to-watch-games-2026-27-season"
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "401909997",
-"match": "Brooklyn Nets - Philadelphia 76ers",
-"kickoff": 1794875400.0,
-"at": 1794819015.8834817,
+"match_id": "E2026_117",
+"match": "Fenerbahce Tarfin Istanbul - Ldlc Asvel Villeurbanne",
+"kickoff": 1794938400.0,
+"at": 1794899862.474207,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -572,12 +382,14 @@
 "sources": [],
 "tv": {
 "fr": [
-"NBA League Pass (streaming)"
+"beIN Sports 3",
+"beIN Sports MAX",
+"EuroLeague TV (streaming)"
 ],
 "sources": [
-"https://www.tv-direct.fr/sport-direct/basket/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://nba.com/news/how-to-watch-games-2026-27-season"
+"https://matchs.tv/jour/17-novembre/",
+"https://www.fanzo.com/fr/programme-tv/basketball/asvel/5711",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated"
 ],
 "comp": false,
 "stream_ok": true,
@@ -585,10 +397,10 @@
 }
 },
 {
-"match_id": "401909998",
-"match": "Miami Heat - Houston Rockets",
-"kickoff": 1794875400.0,
-"at": 1794819015.8834817,
+"match_id": "api:basketball:503293",
+"match": "Juventus - Reggiana",
+"kickoff": 1794938400.0,
+"at": 1794899771.639253,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -596,279 +408,28 @@
 "sources": [],
 "tv": {
 "fr": [
-"NBA League Pass (streaming)"
+"DAZN Courtside 1891 (streaming)"
+],
+"other": [
+{
+"country": "International",
+"ch": "DAZN Courtside 1891 (streaming)"
+}
 ],
 "sources": [
-"https://www.tv-direct.fr/sport-direct/basket/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://nba.com/news/how-to-watch-games-2026-27-season"
+"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
+"https://www.championsleague.basketball/en",
+"https://www.tv-direct.fr/?p=10701",
+"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "401909999",
-"match": "Minnesota Timberwolves - Portland Trail Blazers",
-"kickoff": 1794877200.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.tv-direct.fr/sport-direct/basket/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://nba.com/news/how-to-watch-games-2026-27-season"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401910000",
-"match": "New Orleans Pelicans - Golden State Warriors",
-"kickoff": 1794877200.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.tv-direct.fr/sport-direct/basket/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://nba.com/news/how-to-watch-games-2026-27-season"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401910001",
-"match": "Denver Nuggets - Phoenix Suns",
-"kickoff": 1794880800.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.tv-direct.fr/sport-direct/basket/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://nba.com/news/how-to-watch-games-2026-27-season"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "186789",
-"match": "Anastasia Zolotareva - Katrina Scott",
-"kickoff": 1794837600.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"125Live (streaming)"
-],
-"sources": [
-"https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026",
-"https://wtafiles.wtatennis.com/pdf/draws/2026/2076/OP.pdf"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "186792",
-"match": "Diletta Cherubini - Rebeka Masarova",
-"kickoff": 1794837600.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"125Live (streaming)"
-],
-"sources": [
-"https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026",
-"https://wtafiles.wtatennis.com/pdf/draws/2026/2076/OP.pdf"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "186797",
-"match": "Martina Trevisan - Guiomar Maristany Zuleta De Reales",
-"kickoff": 1794843000.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"125Live (streaming)"
-],
-"sources": [
-"https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026",
-"https://wtafiles.wtatennis.com/pdf/draws/2026/2076/OP.pdf"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "186796",
-"match": "Nuria Brancaccio - Sofia Costoulas",
-"kickoff": 1794843000.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"125Live (streaming)"
-],
-"sources": [
-"https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026",
-"https://wtafiles.wtatennis.com/pdf/draws/2026/2076/OP.pdf"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "186784",
-"match": "Carole Monnet - Victoria Jimenez Kasintseva",
-"kickoff": 1794848400.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"125Live (streaming)"
-],
-"sources": [
-"https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026",
-"https://wtafiles.wtatennis.com/pdf/draws/2026/2076/OP.pdf"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "186793",
-"match": "Ipek Oz - Leyre Romero Gormaz",
-"kickoff": 1794848400.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"125Live (streaming)"
-],
-"sources": [
-"https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026",
-"https://wtafiles.wtatennis.com/pdf/draws/2026/2076/OP.pdf"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "186783",
-"match": "Anastasia Tikhonova - Valeriya Strakhova",
-"kickoff": 1794862800.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"125Live (streaming)"
-],
-"sources": [
-"https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026",
-"https://wtafiles.wtatennis.com/pdf/draws/2026/2076/OP.pdf"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "186788",
-"match": "Ariana Geerlings - Luisina Giovannini",
-"kickoff": 1794866400.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"125Live (streaming)"
-],
-"sources": [
-"https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026",
-"https://wtafiles.wtatennis.com/pdf/draws/2026/2076/OP.pdf"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "api:basketball:516964",
-"match": "Laketown Squadron - Oklahoma City Blue",
-"kickoff": 1794848400.0,
-"at": 1794819015.8834817,
+"match_id": "api:hockey:434869",
+"match": "Bakersfield Condors - Colorado Eagles",
+"kickoff": 1794940200.0,
+"at": 1794899771.639253,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -876,64 +437,167 @@
 "sources": [],
 "tv": {
 "fr": [],
-"sources": [
-"https://espnpressroom.com/press-release/espn-espnu-and-espnews-combine-to-carry-more-than-150-nba-g-league-games-for-the-2026-27-season/"
-],
 "other": [
 {
-"country": "United States",
-"ch": "ESPN+ (streaming)"
+"country": "USA",
+"ch": "AHLTV on FloHockey (streaming)"
 }
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"sources": [
+"https://www.flohockey.tv/articles/12841250-how-to-watch-2025-rockford-icehogs-vs-grand-rapids-griffins-hockey",
+"https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
+],
+"comp": true
 }
 },
 {
-"match_id": "api:basketball:516966",
-"match": "Capital City Go-Go - Raptors 905",
-"kickoff": 1794855600.0,
-"at": 1794819015.8834817,
+"match_id": "U2026_128",
+"match": "Roma Basketball - Bahcesehir College Istanbul",
+"kickoff": 1794942000.0,
+"at": 1794899771.639253,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"other": [],
 "sources": [
-"https://espnpressroom.com/press-release/espn-espnu-and-espnews-combine-to-carry-more-than-150-nba-g-league-games-for-the-2026-27-season/"
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
+}
+},
+{
+"match_id": "U2026_114",
+"match": "Rostock Seawolves - Hapoel Midtown Jerusalem",
+"kickoff": 1794942000.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:basketball:523228",
+"match": "Antwerp Giants - Salon Vilpas",
+"kickoff": 1794942000.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN Courtside 1891 (streaming)"
 ],
 "other": [
 {
-"country": "United States",
-"ch": "ESPN+ (streaming)"
+"country": "International",
+"ch": "DAZN Courtside 1891 (streaming)"
 }
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"sources": [
+"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
+"https://www.championsleague.basketball/en",
+"https://www.tv-direct.fr/?p=10701",
+"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
+],
+"comp": true
 }
 },
 {
-"match_id": "api:soccer:1545900",
-"match": "Namibia - Cameroon",
-"kickoff": 1794834000.0,
-"at": 1794819015.8834817,
+"match_id": "E2026_115",
+"match": "Armani Olimpia Milan - Crvena Zvezda Meridianbet Belgrade",
+"kickoff": 1794943800.0,
+"at": 1794899771.639253,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Namibia",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Cameroon",
-"out": [],
-"changes": null
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"EuroLeague TV (streaming)"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
 }
 },
+{
+"match_id": "E2026_114",
+"match": "Kosner Baskonia Vitoria-Gasteiz - Hapoel Ibi Tel Aviv",
+"kickoff": 1794943800.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"EuroLeague TV (streaming)"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
+}
+},
+{
+"match_id": "E2026_116",
+"match": "Fc Barcelona - Paris Basketball",
+"kickoff": 1794943800.0,
+"at": 1794899862.474207,
+"src": "actu",
+"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
@@ -942,380 +606,361 @@
 "beIN Sports 2"
 ],
 "sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://www.afrik-foot.com/eliminatoires-can-2027-chaine-tv-diffuseur-france",
-"https://www.livesoccertv.com/schedules/2026-11-16/",
-"https://sporticos.com/en-gb/match/cameroon-vs-namibia"
-],
-"comp": false,
-"other": [
-{
-"country": "United States",
-"ch": "beIN SPORTS en Español"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1545906",
-"match": "Sudan - Senegal",
-"kickoff": 1794834000.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Sudan",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Senegal",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports 1"
-],
-"sources": [
-"https://www.footmercato.net/programme-tv/",
-"https://www.afrik-foot.com/eliminatoires-can-2027-chaine-tv-diffuseur-france",
-"https://www.livesoccertv.com/schedules/2026-11-16/",
-"https://sporticos.com/en-gb/match/sudan-vs-senegal"
-],
-"comp": false,
-"other": [
-{
-"country": "United States",
-"ch": "beIN SPORTS"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1545909",
-"match": "Zimbabwe - Equatorial Guinea",
-"kickoff": 1794834000.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Zimbabwe",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Equatorial Guinea",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-16/",
-"https://sporticos.com/en-gb/match/equatorial-guinea-vs-zimbabwe"
-],
-"other": [
-{
-"country": "United States",
-"ch": "beIN SPORTS XTRA"
-}
+"https://matchs.tv/jour/17-novembre/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/"
 ],
 "comp": false,
 "match": true
 }
 },
 {
-"match_id": "api:soccer:1545888",
-"match": "Central African - Benin",
-"kickoff": 1794844800.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Central African",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Benin",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-16/",
-"https://sporticos.com/en-gb/match/benin-vs-central-african-republic",
-"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-central-african-republic-vs-benin-live-on-bein-sports-2026-11-15"
-],
-"other": [
-{
-"country": "United States",
-"ch": "beIN SPORTS XTRA"
-},
-{
-"country": "United States",
-"ch": "beIN SPORTS CONNECT (streaming)"
-}
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1545890",
-"match": "Eritrea - Guinea",
-"kickoff": 1794844800.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Eritrea",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Guinea",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-16/",
-"https://sporticos.com/en-gb/match/guinea-vs-eritrea"
-],
-"other": [
-{
-"country": "United States",
-"ch": "beIN SPORTS en Español"
-}
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1593174",
-"match": "Stuttgart W - Bayer Leverkusen W",
-"kickoff": 1794848400.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Stuttgart W",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Bayer Leverkusen W",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.sport1.de/news/fussball/frauen-bundesliga/2026/11/frauen-bundesliga-live-im-free-tv-und-livestream-montagsspiel-bei-sport1",
-"https://www.ruhrnachrichten.de/service/frauen-bundesliga-zehnter-spieltag-saison-2026-2027-vereine-uebertragung-tv-w1271789-2002294185/",
-"https://www.livesoccertv.com/schedules/2026-11-16/"
-],
-"other": [
-{
-"country": "Germany",
-"ch": "SPORT1"
-},
-{
-"country": "Germany",
-"ch": "SPORT1 (streaming gratuit)"
-},
-{
-"country": "Germany",
-"ch": "DAZN"
-}
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1549556",
-"match": "UTC Cajamarca - Club Deportivo",
-"kickoff": 1794852000.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "UTC Cajamarca",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Club Deportivo",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.futbolperuano.com/partidos-por-tv/liga-1-peru-c42",
-"https://www.livesoccertv.com/schedules/2026-11-16/",
-"https://www.infobae.com/peru/deportes/2026/11/04/asi-se-jugara-la-ultima-fecha-del-torneo-clausura-2026-de-la-liga-1-2026-partidos-horarios-y-canales-tv/"
-],
-"other": [
-{
-"country": "Peru",
-"ch": "L1 MAX"
-},
-{
-"country": "Peru",
-"ch": "Liga 1 Play (streaming)"
-}
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1549558",
-"match": "Cusco - ADT",
-"kickoff": 1794860100.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Cusco",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "ADT",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.futbolperuano.com/partidos-por-tv/liga-1-peru-c42",
-"https://www.livesoccertv.com/schedules/2026-11-16/",
-"https://www.infobae.com/peru/deportes/2026/11/04/asi-se-jugara-la-ultima-fecha-del-torneo-clausura-2026-de-la-liga-1-2026-partidos-horarios-y-canales-tv/"
-],
-"other": [
-{
-"country": "Peru",
-"ch": "L1 MAX"
-},
-{
-"country": "Peru",
-"ch": "Liga 1 Play (streaming)"
-}
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "api:soccer:1549560",
-"match": "UCV Moquegua - Atletico Grau",
-"kickoff": 1794860100.0,
-"at": 1794819015.8834817,
-"src": "actu",
-"sides": {
-"h": {
-"team": "UCV Moquegua",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Atletico Grau",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.futbolperuano.com/partidos-por-tv/liga-1-peru-c42",
-"https://www.livesoccertv.com/schedules/2026-11-16/",
-"https://www.infobae.com/peru/deportes/2026/11/04/asi-se-jugara-la-ultima-fecha-del-torneo-clausura-2026-de-la-liga-1-2026-partidos-horarios-y-canales-tv/"
-],
-"other": [
-{
-"country": "Peru",
-"ch": "L1 MAX"
-},
-{
-"country": "Peru",
-"ch": "Liga 1 Play (streaming)"
-}
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "api:volleyball:210271",
-"match": "Padova - Pordenone",
-"kickoff": 1794857400.0,
-"at": 1794819015.8834817,
+"match_id": "U2026_120",
+"match": "London Lions - Siauliai Basketball",
+"kickoff": 1794943800.0,
+"at": 1794899771.639253,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"EuroLeague TV (streaming)"
+],
+"other": [],
 "sources": [
-"https://www.oasport.it/2026/11/sport-in-tv-oggi-lunedi-16-novembre-orari-e-programma-completo-come-vedere-gli-eventi-in-streaming-2/amp/",
-"https://www.sportface.it/sport-tv/sport-in-tv-oggi-lunedi-16-novembre/2832066"
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:hockey:431235",
+"match": "Angers - Chamonix Mont-Blanc",
+"kickoff": 1794943800.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Magnus.TV (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.magnus.tv/",
+"https://www.lesducsdangers.fr/magnus-tv/",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://www.francetvpro.fr/contenu-de-presse/78711779"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:basketball:503295",
+"match": "Joventut Badalona - FC Porto",
+"kickoff": 1794943800.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN Courtside 1891 (streaming)"
 ],
 "other": [
 {
-"country": "Italy",
-"ch": "RaiPlay Sport 1 (streaming)"
+"country": "International",
+"ch": "DAZN Courtside 1891 (streaming)"
+}
+],
+"sources": [
+"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
+"https://www.championsleague.basketball/en",
+"https://www.tv-direct.fr/?p=10701",
+"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
+],
+"comp": true
+}
 },
 {
-"country": "Italy",
-"ch": "VBTV (streaming)"
+"match_id": "E2026_118",
+"match": "Partizan Mozzart Bet Belgrade - Valencia Basket",
+"kickoff": 1794944700.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"EuroLeague TV (streaming)"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
 }
+],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
+}
+},
+{
+"match_id": "E2026_119",
+"match": "Virtus Bologna - Panathinaikos Aktor Athens",
+"kickoff": 1794945600.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"EuroLeague TV (streaming)"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910002",
+"match": "Toronto Raptors - New York Knicks",
+"kickoff": 1794961800.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)",
+"beIN Sports 1"
+],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+},
+{
+"country": "Canada",
+"ch": "TSN"
+}
+],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
+"https://www.nba.com/fr/league-pass-purchase"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910003",
+"match": "Minnesota Timberwolves - Portland Trail Blazers",
+"kickoff": 1794963600.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)",
+"beIN Sports 1"
+],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+},
+{
+"country": "Canada",
+"ch": "TSN"
+}
+],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
+"https://www.nba.com/fr/league-pass-purchase"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910004",
+"match": "San Antonio Spurs - Detroit Pistons",
+"kickoff": 1794963600.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)",
+"beIN Sports 1"
+],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+},
+{
+"country": "Canada",
+"ch": "TSN"
+}
+],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
+"https://www.nba.com/fr/league-pass-purchase"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910006",
+"match": "LA Clippers - Utah Jazz",
+"kickoff": 1794972600.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)",
+"beIN Sports 1"
+],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+},
+{
+"country": "Canada",
+"ch": "TSN"
+}
+],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
+"https://www.nba.com/fr/league-pass-purchase"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910005",
+"match": "Los Angeles Lakers - Charlotte Hornets",
+"kickoff": 1794974400.0,
+"at": 1794899771.639253,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)",
+"beIN Sports 1"
+],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+},
+{
+"country": "Canada",
+"ch": "TSN"
+}
+],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
+"https://www.nba.com/fr/league-pass-purchase"
+],
+"comp": true
+}
+},
+{
+"match_id": "186787",
+"match": "Darja Semenistaja - Irene Burillo",
+"kickoff": 1794924000.0,
+"at": 1794899862.474207,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"WTA Unlocked (streaming WTA 125)"
+],
+"sources": [
+"https://www.wtatennis.com/streaming/125",
+"https://www.wtatennis.com/tournaments/2076/colina-125/2026"
 ],
 "comp": false,
 "stream_ok": true,
@@ -1323,46 +968,91 @@
 }
 },
 {
-"match_id": "api:soccer:1545904",
-"match": "Somalia - Ghana",
-"kickoff": 1794841200.0,
-"at": 1794819015.8834817,
+"match_id": "186791",
+"match": "Varvara Lepchenko - Nadia Podoroska",
+"kickoff": 1794924000.0,
+"at": 1794899862.474207,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Somalia",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Ghana",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://yen.com.gh/sports/football/315764-somalia-ghana-match-preview-kick-time-team-news-watch-afcon-2027-qualifier/",
-"https://www.ghanamma.com/2026/11/16/somalia-vs-ghana-match-preview-kick-off-time-team-news-and-where-to-watch-afcon-2027-qualifier/",
-"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-somalia-vs-ghana-live-on-bein-sports-2026-11-15"
+"fr": [
+"WTA Unlocked (streaming WTA 125)"
 ],
-"other": [
-{
-"country": "Ghana",
-"ch": "GTV Sports+"
-},
-{
-"country": "Ghana",
-"ch": "TV3 Ghana"
-},
-{
-"country": "United States",
-"ch": "beIN SPORTS CONNECT (streaming)"
+"sources": [
+"https://www.wtatennis.com/streaming/125",
+"https://www.wtatennis.com/tournaments/2076/colina-125/2026"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
+},
+{
+"match_id": "186790",
+"match": "Miriam Bulgaru - Polona Hercog",
+"kickoff": 1794929400.0,
+"at": 1794899862.474207,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"WTA Unlocked (streaming WTA 125)"
+],
+"sources": [
+"https://www.wtatennis.com/streaming/125",
+"https://www.wtatennis.com/tournaments/2076/colina-125/2026"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186785",
+"match": "Alicia Herrero Linana - Lucia Bronzetti",
+"kickoff": 1794929400.0,
+"at": 1794899862.474207,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"WTA Unlocked (streaming WTA 125)"
+],
+"sources": [
+"https://www.wtatennis.com/streaming/125",
+"https://www.wtatennis.com/tournaments/2076/colina-125/2026"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186782",
+"match": "Veronika Erjavec - Maria Lourdes Carle",
+"kickoff": 1794934800.0,
+"at": 1794899862.474207,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"WTA Unlocked (streaming WTA 125)"
+],
+"sources": [
+"https://www.wtatennis.com/streaming/125",
+"https://www.wtatennis.com/tournaments/2076/colina-125/2026"
 ],
 "comp": false,
 "stream_ok": true,
