@@ -1,12 +1,12 @@
 {
 "day": "20261117",
-"made": 1794900068.9373035,
+"made": 1794900106.4963715,
 "rec": [
 {
 "match_id": "187508",
 "match": "Rafael Jodar - Arthur Fils",
 "kickoff": 1794920400.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -29,7 +29,7 @@
 "match_id": "187503",
 "match": "Ben Shelton - Alexander Zverev",
 "kickoff": 1794943800.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -52,7 +52,7 @@
 "match_id": "api:soccer:1528992",
 "match": "Wales - Portugal",
 "kickoff": 1794944700.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {
 "h": {
@@ -127,7 +127,7 @@
 "match_id": "api:soccer:1528993",
 "match": "Denmark - Norway",
 "kickoff": 1794944700.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {
 "h": {
@@ -208,7 +208,7 @@
 "match_id": "api:hockey:434868",
 "match": "Hartford Wolf Pack - Charlotte Checkers",
 "kickoff": 1794931200.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -315,7 +315,7 @@
 "match_id": "api:basketball:503275",
 "match": "Bnei Herzliya - Bonn",
 "kickoff": 1794936600.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -378,7 +378,7 @@
 "match_id": "E2026_117",
 "match": "Fenerbahce Tarfin Istanbul - Ldlc Asvel Villeurbanne",
 "kickoff": 1794938400.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -404,7 +404,7 @@
 "match_id": "api:basketball:503293",
 "match": "Juventus - Reggiana",
 "kickoff": 1794938400.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -427,7 +427,7 @@
 "match_id": "api:hockey:434869",
 "match": "Bakersfield Condors - Colorado Eagles",
 "kickoff": 1794940200.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -502,7 +502,7 @@
 "match_id": "api:basketball:523228",
 "match": "Antwerp Giants - Salon Vilpas",
 "kickoff": 1794942000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -589,7 +589,7 @@
 "match_id": "E2026_116",
 "match": "Fc Barcelona - Paris Basketball",
 "kickoff": 1794943800.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -635,7 +635,7 @@
 "match_id": "api:hockey:431235",
 "match": "Angers - Chamonix Mont-Blanc",
 "kickoff": 1794943800.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -658,7 +658,7 @@
 "match_id": "api:basketball:503295",
 "match": "Joventut Badalona - FC Porto",
 "kickoff": 1794943800.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -935,7 +935,7 @@
 "match_id": "186787",
 "match": "Darja Semenistaja - Irene Burillo",
 "kickoff": 1794924000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -958,7 +958,7 @@
 "match_id": "186791",
 "match": "Varvara Lepchenko - Nadia Podoroska",
 "kickoff": 1794924000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -981,7 +981,7 @@
 "match_id": "186790",
 "match": "Miriam Bulgaru - Polona Hercog",
 "kickoff": 1794929400.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1004,7 +1004,7 @@
 "match_id": "186785",
 "match": "Alicia Herrero Linana - Lucia Bronzetti",
 "kickoff": 1794929400.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1027,7 +1027,7 @@
 "match_id": "186782",
 "match": "Veronika Erjavec - Maria Lourdes Carle",
 "kickoff": 1794934800.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1050,7 +1050,7 @@
 "match_id": "api:basketball:506423",
 "match": "Hyeres-Toulon - Nantes",
 "kickoff": 1794942000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1073,7 +1073,7 @@
 "match_id": "api:basketball:506425",
 "match": "Rouen - Fos-sur-Mer",
 "kickoff": 1794942000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1096,7 +1096,7 @@
 "match_id": "api:basketball:506426",
 "match": "Orleans - Aix Maurienne",
 "kickoff": 1794942000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1119,7 +1119,7 @@
 "match_id": "api:basketball:506427",
 "match": "Poitiers - Quimper",
 "kickoff": 1794942000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1142,7 +1142,7 @@
 "match_id": "api:basketball:506428",
 "match": "Evreux - Denain-Voltaire",
 "kickoff": 1794942000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1165,7 +1165,7 @@
 "match_id": "api:basketball:506429",
 "match": "Ada Blois - ASA",
 "kickoff": 1794942000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1188,7 +1188,7 @@
 "match_id": "api:basketball:506432",
 "match": "Chalons-Reims - La Rochelle",
 "kickoff": 1794942000.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1211,7 +1211,7 @@
 "match_id": "api:basketball:506431",
 "match": "Antibes - Le Havre",
 "kickoff": 1794943800.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1234,7 +1234,7 @@
 "match_id": "api:handball:199127",
 "match": "Nexe - Elverum",
 "kickoff": 1794937500.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1265,7 +1265,7 @@
 "match_id": "api:handball:199153",
 "match": "Tatabanya - Valur",
 "kickoff": 1794937500.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1296,7 +1296,7 @@
 "match_id": "api:handball:199157",
 "match": "St. Raphael - Hammarby",
 "kickoff": 1794937500.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1322,7 +1322,7 @@
 "match_id": "api:handball:199196",
 "match": "Izvidac - Kadetten Schaffhausen",
 "kickoff": 1794937500.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1353,7 +1353,7 @@
 "match_id": "api:handball:199197",
 "match": "Holstebro - Torrelavega",
 "kickoff": 1794937500.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1388,7 +1388,7 @@
 "match_id": "api:basketball:516969",
 "match": "Motor City Cruise - Grand Rapids Gold",
 "kickoff": 1794931200.0,
-"at": 1794900068.9373035,
+"at": 1794900106.4963715,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1818,6 +1818,825 @@
 "https://ehfel.eurohandball.com/men/2026-27/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "api:soccer:1545897",
+"match": "Libya - Tunisia",
+"kickoff": 1794931200.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Libya",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Tunisia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Match retour du groupe H à Tripoli, la Libye ayant battu la Tunisie 2-0 à Sfax à l'aller."
+],
+"sources": [
+"https://www.afrik-foot.com/match-tunisie-libye-ou-regarder-ce-derby-dans-les-qualifications-a-la-can-2027"
+],
+"tv": {
+"fr": [
+"beIN Sports 2",
+"beIN SPORTS CONNECT (streaming)"
+],
+"sources": [
+"https://matchs.tv/jour/17-novembre/",
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-17-11-2026-546061.html",
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/",
+"https://www.livesoccertv.com/match/libya-vs-tunisia/2ez",
+"https://www.afrik-foot.com/match-tunisie-libye-ou-regarder-ce-derby-dans-les-qualifications-a-la-can-2027"
+],
+"comp": false,
+"other": [
+{
+"country": "Tunisia",
+"ch": "Watania 1"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545903",
+"match": "Sierra Leone - Congo DR",
+"kickoff": 1794931200.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sierra Leone",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Congo DR",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports MAX 5"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-17-11-2026-546061.html",
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/",
+"https://matchs.tv/jour/17-novembre/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545908",
+"match": "Togo - Algeria",
+"kickoff": 1794931200.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Togo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Algeria",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Match retour à Lomé entre le Togo et l'Algérie, comptant pour la 4e journée des qualifications à la CAN 2027."
+],
+"sources": [
+"https://www.afrik-foot.com/mali-rwanda-chaine-tv-et-heure-pour-regarder-en-direct-le-match-de-qualification-a-la-can-2027"
+],
+"tv": {
+"fr": [
+"beIN Sports 1",
+"beIN SPORTS CONNECT (streaming)"
+],
+"sources": [
+"https://matchs.tv/jour/17-novembre/",
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-17-11-2026-546061.html",
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/",
+"https://www.livesoccertv.com/match/algeria-vs-togo/10s",
+"https://africasoccer.com/?p=657507"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545886",
+"match": "Botswana - Uganda",
+"kickoff": 1794942000.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Botswana",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Uganda",
+"out": [
+{
+"pn": "Denis Onyango",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Khalid Aucho",
+"st": "Absent",
+"share": 0,
+"raison": "absent du groupe (raison non précisée)",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Denis Onyango": "Absent",
+"Khalid Aucho": "Absent"
+},
+"notes": [
+"L'Ouganda, déjà qualifié comme co-hôte, affronte un Botswana encore sans victoire (trois nuls)."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-botswana-vs-uganda-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-botswana-vs-uganda-live-on-bein-sports-2026-11-16",
+"https://www.livesoccertv.com/match/botswana-vs-uganda/187"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545889",
+"match": "Congo - Comoros",
+"kickoff": 1794942000.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Congo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Comoros",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports MAX 4"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-17-11-2026-546061.html",
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/",
+"https://matchs.tv/jour/17-novembre/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545896",
+"match": "Liberia - Cape Verde Islands",
+"kickoff": 1794942000.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Liberia",
+"out": [
+{
+"pn": "Oscar Dorley",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Cape Verde Islands",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Oscar Dorley": "Absent"
+},
+"notes": [
+"Le Liberia, sans point, reçoit le Cap-Vert vainqueur 4-2 à l'aller."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-liberia-vs-cape-verde-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-liberia-vs-cape-verde-live-on-bein-sports-2026-11-16",
+"https://www.livesoccertv.com/match/cape-verde-islands-vs-liberia/i9"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545899",
+"match": "Mauritania - Burkina Faso",
+"kickoff": 1794942000.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Mauritania",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Burkina Faso",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Le Burkina Faso, vainqueur 1-0 à l'aller, peut valider sa qualification à Nouakchott."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-mauritania-vs-burkina-faso-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-mauritania-vs-burkina-faso-live-on-bein-sports-2026-11-16",
+"https://www.livesoccertv.com/match/burkina-faso-vs-mauritania/kf"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545902",
+"match": "Rwanda - Mali",
+"kickoff": 1794942000.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Rwanda",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Mali",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports MAX 5"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-17-11-2026-546061.html",
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/",
+"https://matchs.tv/jour/17-novembre/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545887",
+"match": "Burundi - Zambia",
+"kickoff": 1794920400.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Burundi",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Zambia",
+"out": [
+{
+"pn": "Patson Daka",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Lameck Banda",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Gamphani Lungu",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Patson Daka": "Absent",
+"Lameck Banda": "Absent",
+"Gamphani Lungu": "Absent"
+},
+"notes": [
+"Burundi, 4e du groupe I avec 2 points et toujours sans victoire, reçoit la Zambie (2e, 4 points) après le nul 1-1 du match aller."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-burundi-vs-zambia-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-burundi-vs-zambia-live-on-bein-sports-2026-11-16"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545891",
+"match": "Ethiopia - Mozambique",
+"kickoff": 1794920400.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ethiopia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Mozambique",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"L'Ethiopie, vainqueuse 1-0 au Mozambique le 13 novembre, reçoit à Bahir Dar un Mozambique 2e du groupe J avec 4 points."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-ethiopia-vs-mozambique-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-ethiopia-vs-mozambique-live-on-bein-sports-2026-11-16"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545895",
+"match": "Lesotho - Gabon",
+"kickoff": 1794920400.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lesotho",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Gabon",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Le Lesotho, sans point, joue à Polokwane contre le Gabon (2e, 6 points) qui l'a battu 2-0 le 13 novembre."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-lesotho-vs-gabon-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-lesotho-vs-gabon-live-on-bein-sports-2026-11-16"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545898",
+"match": "Malawi - Egypt",
+"kickoff": 1794920400.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Malawi",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Egypt",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"L'Egypte (7 points, nouveau sélectionneur Ali Maher), vainqueuse 5-0 au Caire le 13 novembre, visite un Malawi 3e du groupe B avec 3 points."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-malawi-vs-egypt-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [
+"beIN Sports 1"
+],
+"sources": [
+"https://matchs.tv/jour/17-novembre/",
+"https://www.programmefoot.com/aujourdhui",
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-17-11-2026-546061.html",
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-malawi-vs-egypt-live-on-bein-sports-2026-11-16"
+],
+"comp": false,
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545905",
+"match": "South Sudan - Angola",
+"kickoff": 1794920400.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "South Sudan",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Angola",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Le Soudan du Sud, sans point, reçoit à Juba l'Angola (7 points, invaincu), qui l'a battu 2-0 le 14 novembre."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/c%C3%B3mo-y-d%C3%B3nde-ver-sud%C3%A1n-del-sur-vs-angola-en-vivo-por-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/c%C3%B3mo-y-d%C3%B3nde-ver-sud%C3%A1n-del-sur-vs-angola-en-vivo-por-bein-sports-2026-11-16"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545907",
+"match": "Tanzania - Nigeria",
+"kickoff": 1794920400.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Tanzania",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Nigeria",
+"out": [
+{
+"pn": "Victor Osimhen",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Ademola Lookman",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Victor Osimhen": "Absent",
+"Ademola Lookman": "Absent"
+},
+"notes": [
+"Le Nigeria (6 points), vainqueur 3-1 à Uyo le 13 novembre, joue à Zanzibar contre la Tanzanie, dernière du groupe L avec 1 point et déjà qualifiée comme co-organisatrice."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-tanzania-vs-nigeria-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [
+"beIN Sports 4"
+],
+"sources": [
+"https://matchs.tv/jour/17-novembre/",
+"https://www.programmefoot.com/aujourdhui",
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-17-11-2026-546061.html",
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-tanzania-vs-nigeria-live-on-bein-sports-2026-11-16"
+],
+"comp": false,
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS"
+},
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545892",
+"match": "Gambia - Ivory Coast",
+"kickoff": 1794931200.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Gambia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Ivory Coast",
+"out": [
+{
+"pn": "Emmanuel Agbadou",
+"st": "Absent",
+"share": 0,
+"raison": "forfait",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Emmanuel Agbadou": "Absent"
+},
+"notes": [
+"La Côte d'Ivoire (9 points, vainqueuse 2-1 à Bouaké à l'aller) peut se qualifier dès ce mardi à Bakau."
+],
+"sources": [
+"https://www.afrik-foot.com/gambie-cote-divoire-chaine-tv-et-streaming-pour-regarder-en-direct-le-match-des-eliminatoires-de-la-can-2027",
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-gambia-vs-ivory-coast-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [
+"beIN Sports 4"
+],
+"sources": [
+"https://matchs.tv/jour/17-novembre/",
+"https://www.programmefoot.com/competition/afrique/eliminatoires-coupe-dafrique-des-nations/gambie-vs-cote-divoire",
+"https://www.afrik-foot.com/gambie-cote-divoire-chaine-tv-et-streaming-pour-regarder-en-direct-le-match-des-eliminatoires-de-la-can-2027",
+"https://www.livesoccertv.com/channels/nci/",
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-gambia-vs-ivory-coast-live-on-bein-sports-2026-11-16"
+],
+"comp": false,
+"other": [
+{
+"country": "Ivory Coast",
+"ch": "NCI"
+},
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545893",
+"match": "Guinea-Bissau - Madagascar",
+"kickoff": 1794931200.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Guinea-Bissau",
+"out": [
+{
+"pn": "Franculino Djú",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Madagascar",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Franculino Djú": "Absent"
+},
+"notes": [
+"La Guinée-Bissau, leader du groupe L avec 7 points, reçoit Madagascar (2 points, sans victoire) après le nul 1-1 du 12 novembre."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-guinea-bissau-vs-madagascar-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-guinea-bissau-vs-madagascar-live-on-bein-sports-2026-11-16"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1545894",
+"match": "Kenya - South Africa",
+"kickoff": 1794931200.0,
+"at": 1794900106.4963715,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kenya",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "South Africa",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Le Kenya, déjà qualifié comme co-hôte et de retour de son capitaine Olunga, reçoit à Nairobi l'Afrique du Sud (7 points) après le nul 2-2 du 13 novembre."
+],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-kenya-vs-south-africa-live-on-bein-sports-2026-11-16"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beinsports.com/en-us/soccer/africa-cup-of-nations-qualification/articles/how-and-where-to-watch-kenya-vs-south-africa-live-on-bein-sports-2026-11-16"
+],
+"other": [
+{
+"country": "United States",
+"ch": "beIN SPORTS CONNECT"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
