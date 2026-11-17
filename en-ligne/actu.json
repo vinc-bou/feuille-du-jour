@@ -1,12 +1,12 @@
 {
 "day": "20261117",
-"made": 1794900106.4963715,
+"made": 1794900352.8015628,
 "rec": [
 {
 "match_id": "187508",
 "match": "Rafael Jodar - Arthur Fils",
 "kickoff": 1794920400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -29,7 +29,7 @@
 "match_id": "187503",
 "match": "Ben Shelton - Alexander Zverev",
 "kickoff": 1794943800.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -52,7 +52,7 @@
 "match_id": "api:soccer:1528992",
 "match": "Wales - Portugal",
 "kickoff": 1794944700.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -127,7 +127,7 @@
 "match_id": "api:soccer:1528993",
 "match": "Denmark - Norway",
 "kickoff": 1794944700.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -176,7 +176,7 @@
 "match_id": "E2026_111",
 "match": "Dubai Basketball - Anadolu Efes Istanbul",
 "kickoff": 1794931200.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -184,31 +184,37 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.aspor.com.tr/basketbol/2026/11/17/anadolu-efes-maci-saat-kacta-hangi-kanalda-dubai-basketball-maci-izle",
+"https://www.fotomac.com.tr/euroleague/2026/11/17/dubai-basketball-anadolu-efes-maci-saat-kacta-hangi-kanalda",
+"https://www.sporekrani.com/",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://sportschedule.tv/sport_event/dubai-vs-anadolu-efes-pilsen/",
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
+"country": "Turkey",
+"ch": "S Sport 2"
+},
+{
+"country": "Turkey",
+"ch": "S Sport Plus"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:434868",
 "match": "Hartford Wolf Pack - Charlotte Checkers",
 "kickoff": 1794931200.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -235,7 +241,7 @@
 "match_id": "U2026_117",
 "match": "Turk Telekom Ankara - La Laguna Tenerife",
 "kickoff": 1794933000.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -245,21 +251,29 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_113",
 "match": "Maccabi Rapyd Tel Aviv - Olympiacos Piraeus",
 "kickoff": 1794934800.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -267,31 +281,31 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.livegames.co.il/broadcastspage.aspx",
+"https://sportschedule.tv/sport_event/maccabi-tel-aviv-vs-olympiacos-piraeus",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
+"country": "Israel",
+"ch": "Sport 5"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_127",
 "match": "Balkan Botevgrad - Ratiopharm Ulm",
 "kickoff": 1794934800.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -301,21 +315,29 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://easycredit-bbl.de/de/n/news/2026/november/die-bayern-am-dienstag-in-kaunas-bei-maodo-lo-und-carsen-edwards-schluesselspiele-fuer-ulm-bonn-und-wuerzburg",
+"https://sportschedule.tv/sport_event/ratiopharm-ulm-vs-balkan-botevgrad/",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sporekrani.com/"
 ],
-"comp": true
+"other": [
+{
+"country": "Germany",
+"ch": "MagentaSport"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:basketball:503275",
 "match": "Bnei Herzliya - Bonn",
 "kickoff": 1794936600.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -346,7 +368,7 @@
 "match_id": "E2026_112",
 "match": "Zalgiris Kaunas - Fc Bayern Munich",
 "kickoff": 1794938400.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -354,31 +376,31 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.tv3.lt/gaires/eurolygos-transliacijos",
+"https://sportschedule.tv/sport_event/zalgiris-kaunas-vs-bayern-munchen/",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
+"country": "Lithuania",
+"ch": "Go3 (GoŽalgiris)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_117",
 "match": "Fenerbahce Tarfin Istanbul - Ldlc Asvel Villeurbanne",
 "kickoff": 1794938400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -404,7 +426,7 @@
 "match_id": "api:basketball:503293",
 "match": "Juventus - Reggiana",
 "kickoff": 1794938400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -427,7 +449,7 @@
 "match_id": "api:hockey:434869",
 "match": "Bakersfield Condors - Colorado Eagles",
 "kickoff": 1794940200.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -454,7 +476,7 @@
 "match_id": "U2026_128",
 "match": "Roma Basketball - Bahcesehir College Istanbul",
 "kickoff": 1794942000.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -464,21 +486,28 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://sport.sky.it/basket/eurolega-serie-a-basket-eurocup-partite-tv-streaming-sky-now",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_114",
 "match": "Rostock Seawolves - Hapoel Midtown Jerusalem",
 "kickoff": 1794942000.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -488,21 +517,29 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://easycredit-bbl.de/de/n/news/2026/november/die-bayern-am-dienstag-in-kaunas-bei-maodo-lo-und-carsen-edwards-schluesselspiele-fuer-ulm-bonn-und-wuerzburg",
+"https://sportschedule.tv/sport_event/rostock-seawolves-vs-hapoel-jerusalem/",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sporekrani.com/"
 ],
-"comp": true
+"other": [
+{
+"country": "Germany",
+"ch": "MagentaSport"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:basketball:523228",
 "match": "Antwerp Giants - Salon Vilpas",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -525,7 +562,7 @@
 "match_id": "E2026_115",
 "match": "Armani Olimpia Milan - Crvena Zvezda Meridianbet Belgrade",
 "kickoff": 1794943800.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -533,31 +570,33 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.oasport.it/2026/11/olimpia-milano-stella-rossa-belgrado-oggi-eurolega-basket-orario-tv-programma-streaming/",
+"https://sport2u.tv/basket-olimpia-milano-stella-rossa-belgrado-oggi-eurolega-2026-2027-orario-presentazione-e-guida-tv-su-sky-sport-basket-e-streaming",
+"https://www.eurosport.it/basket/eurolega/2026-2027/12a-giornata-olimpia-milano-stella-rossa-e-virtus-bologna-panathinaikos-atene-quando-si-giocano-e-dove-vederle-in-diretta-tv-e-live-streaming_sto2335",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://sportschedule.tv/sport_event/olimpia-milano-vs-crvena-zvezda/",
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
+"country": "Italy",
+"ch": "Sky Sport Basket"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_114",
 "match": "Kosner Baskonia Vitoria-Gasteiz - Hapoel Ibi Tel Aviv",
 "kickoff": 1794943800.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -565,31 +604,32 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.futbolenlatv.es/deporte/baloncesto",
+"https://www.baloncestohoy.es/",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://sportschedule.tv/sport_event/baskonia-vs-hapoel-tel-aviv",
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "Movistar Plus+"
+"ch": "M+ Baloncesto 2"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_116",
 "match": "Fc Barcelona - Paris Basketball",
 "kickoff": 1794943800.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -611,7 +651,7 @@
 "match_id": "U2026_120",
 "match": "London Lions - Siauliai Basketball",
 "kickoff": 1794943800.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -621,21 +661,22 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://sportschedule.tv/sport_event/london-lions-vs-siauliai/",
+"https://www.sporekrani.com/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:431235",
 "match": "Angers - Chamonix Mont-Blanc",
 "kickoff": 1794943800.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -658,7 +699,7 @@
 "match_id": "api:basketball:503295",
 "match": "Joventut Badalona - FC Porto",
 "kickoff": 1794943800.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -681,7 +722,7 @@
 "match_id": "E2026_118",
 "match": "Partizan Mozzart Bet Belgrade - Valencia Basket",
 "kickoff": 1794944700.0,
-"at": 1794899771.639253,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -689,24 +730,24 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.novosti.rs/sport/kosarka/1671763/prenos-partizan-valensija-evroliga-12-kolo",
+"https://www.telegraf.rs/sport/evroliga-kosarka/veciti/4434017-uzivo-prenos-partizan-valensija-evroliga-kosarka",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
+"country": "Serbia",
+"ch": "Arena Sport Premium 2"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -728,6 +769,34 @@
 {
 "country": "Spain",
 "ch": "Movistar Plus+"
+},
+{
+"country": "Turkey",
+"ch": "S Sport 2"
+},
+{
+"country": "Turkey",
+"ch": "S Sport Plus"
+},
+{
+"country": "Israel",
+"ch": "Sport 5"
+},
+{
+"country": "Lithuania",
+"ch": "Go3 (GoŽalgiris)"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+},
+{
+"country": "Spain",
+"ch": "M+ Baloncesto 2"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 2"
 }
 ],
 "sources": [
@@ -935,7 +1004,7 @@
 "match_id": "186787",
 "match": "Darja Semenistaja - Irene Burillo",
 "kickoff": 1794924000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -958,7 +1027,7 @@
 "match_id": "186791",
 "match": "Varvara Lepchenko - Nadia Podoroska",
 "kickoff": 1794924000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -981,7 +1050,7 @@
 "match_id": "186790",
 "match": "Miriam Bulgaru - Polona Hercog",
 "kickoff": 1794929400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1004,7 +1073,7 @@
 "match_id": "186785",
 "match": "Alicia Herrero Linana - Lucia Bronzetti",
 "kickoff": 1794929400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1027,7 +1096,7 @@
 "match_id": "186782",
 "match": "Veronika Erjavec - Maria Lourdes Carle",
 "kickoff": 1794934800.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1050,7 +1119,7 @@
 "match_id": "api:basketball:506423",
 "match": "Hyeres-Toulon - Nantes",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1073,7 +1142,7 @@
 "match_id": "api:basketball:506425",
 "match": "Rouen - Fos-sur-Mer",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1096,7 +1165,7 @@
 "match_id": "api:basketball:506426",
 "match": "Orleans - Aix Maurienne",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1119,7 +1188,7 @@
 "match_id": "api:basketball:506427",
 "match": "Poitiers - Quimper",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1142,7 +1211,7 @@
 "match_id": "api:basketball:506428",
 "match": "Evreux - Denain-Voltaire",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1165,7 +1234,7 @@
 "match_id": "api:basketball:506429",
 "match": "Ada Blois - ASA",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1188,7 +1257,7 @@
 "match_id": "api:basketball:506432",
 "match": "Chalons-Reims - La Rochelle",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1211,7 +1280,7 @@
 "match_id": "api:basketball:506431",
 "match": "Antibes - Le Havre",
 "kickoff": 1794943800.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1234,7 +1303,7 @@
 "match_id": "api:handball:199127",
 "match": "Nexe - Elverum",
 "kickoff": 1794937500.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1265,7 +1334,7 @@
 "match_id": "api:handball:199153",
 "match": "Tatabanya - Valur",
 "kickoff": 1794937500.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1296,7 +1365,7 @@
 "match_id": "api:handball:199157",
 "match": "St. Raphael - Hammarby",
 "kickoff": 1794937500.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1322,7 +1391,7 @@
 "match_id": "api:handball:199196",
 "match": "Izvidac - Kadetten Schaffhausen",
 "kickoff": 1794937500.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1353,7 +1422,7 @@
 "match_id": "api:handball:199197",
 "match": "Holstebro - Torrelavega",
 "kickoff": 1794937500.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1388,7 +1457,7 @@
 "match_id": "api:basketball:516969",
 "match": "Motor City Cruise - Grand Rapids Gold",
 "kickoff": 1794931200.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1824,7 +1893,7 @@
 "match_id": "api:soccer:1545897",
 "match": "Libya - Tunisia",
 "kickoff": 1794931200.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -1873,7 +1942,7 @@
 "match_id": "api:soccer:1545903",
 "match": "Sierra Leone - Congo DR",
 "kickoff": 1794931200.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -1908,7 +1977,7 @@
 "match_id": "api:soccer:1545908",
 "match": "Togo - Algeria",
 "kickoff": 1794931200.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -1951,7 +2020,7 @@
 "match_id": "api:soccer:1545886",
 "match": "Botswana - Uganda",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2013,7 +2082,7 @@
 "match_id": "api:soccer:1545889",
 "match": "Congo - Comoros",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2048,7 +2117,7 @@
 "match_id": "api:soccer:1545896",
 "match": "Liberia - Cape Verde Islands",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2101,7 +2170,7 @@
 "match_id": "api:soccer:1545899",
 "match": "Mauritania - Burkina Faso",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2143,7 +2212,7 @@
 "match_id": "api:soccer:1545902",
 "match": "Rwanda - Mali",
 "kickoff": 1794942000.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2178,7 +2247,7 @@
 "match_id": "api:soccer:1545887",
 "match": "Burundi - Zambia",
 "kickoff": 1794920400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2248,7 +2317,7 @@
 "match_id": "api:soccer:1545891",
 "match": "Ethiopia - Mozambique",
 "kickoff": 1794920400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2289,7 +2358,7 @@
 "match_id": "api:soccer:1545895",
 "match": "Lesotho - Gabon",
 "kickoff": 1794920400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2330,7 +2399,7 @@
 "match_id": "api:soccer:1545898",
 "match": "Malawi - Egypt",
 "kickoff": 1794920400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2376,7 +2445,7 @@
 "match_id": "api:soccer:1545905",
 "match": "South Sudan - Angola",
 "kickoff": 1794920400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2417,7 +2486,7 @@
 "match_id": "api:soccer:1545907",
 "match": "Tanzania - Nigeria",
 "kickoff": 1794920400.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2487,7 +2556,7 @@
 "match_id": "api:soccer:1545892",
 "match": "Gambia - Ivory Coast",
 "kickoff": 1794931200.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2550,7 +2619,7 @@
 "match_id": "api:soccer:1545893",
 "match": "Guinea-Bissau - Madagascar",
 "kickoff": 1794931200.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {
@@ -2602,7 +2671,7 @@
 "match_id": "api:soccer:1545894",
 "match": "Kenya - South Africa",
 "kickoff": 1794931200.0,
-"at": 1794900106.4963715,
+"at": 1794900352.8015628,
 "src": "actu",
 "sides": {
 "h": {

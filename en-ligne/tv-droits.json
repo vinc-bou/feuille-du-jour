@@ -280,7 +280,7 @@
 "https://www.francetvpro.fr/contenu-de-presse/79250784"
 ],
 "at": 1794295284.6566024,
-"stream_at": 1794900106.4963715
+"stream_at": 1794900352.8015628
 },
 "WTA · DIRECTV Open Presentado por Compesar": {
 "fr": [],
@@ -329,7 +329,7 @@
 "https://www.advanced-television.com/?p=292774"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794900106.4963715
+"stream_at": 1794900352.8015628
 },
 "Italy · Serie A1 Women": {
 "fr": [],
@@ -367,6 +367,34 @@
 {
 "country": "Spain",
 "ch": "Movistar Plus+"
+},
+{
+"country": "Turkey",
+"ch": "S Sport 2"
+},
+{
+"country": "Turkey",
+"ch": "S Sport Plus"
+},
+{
+"country": "Israel",
+"ch": "Sport 5"
+},
+{
+"country": "Lithuania",
+"ch": "Go3 (GoŽalgiris)"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+},
+{
+"country": "Spain",
+"ch": "M+ Baloncesto 2"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 2"
 }
 ],
 "none": false,
@@ -379,7 +407,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794585600.9038382
+"stream_at": 1794900352.8015628
 },
 "Australia · NBL": {
 "fr": [],
@@ -423,16 +451,31 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [],
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
+],
 "none": false,
 "sources": [
 "https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
 "https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
 ],
 "at": 1794381562.518032,
-"stream_at": 1794468385.7461703
+"stream_at": 1794900352.8015628
 },
 "Switzerland · National League": {
 "fr": [],
@@ -540,7 +583,7 @@
 "https://www.cabletv.com/news/nba-g-league-games-free"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1794900106.4963715
+"stream_at": 1794900352.8015628
 },
 "Europe · EHF European League": {
 "fr": [],
@@ -576,7 +619,7 @@
 "https://ehfel.eurohandball.com/men/2026-27/"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1794900106.4963715
+"stream_at": 1794900352.8015628
 },
 "France · Pro B": {
 "fr": [
@@ -589,6 +632,6 @@
 "https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1794900106.4963715
+"stream_at": 1794900352.8015628
 }
 }
