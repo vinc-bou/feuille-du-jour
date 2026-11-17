@@ -1,6 +1,6 @@
 {
 "day": "20261117",
-"made": 1794900352.8015628,
+"made": 1794928817.3266978,
 "rec": [
 {
 "match_id": "187508",
@@ -1488,7 +1488,7 @@
 "match_id": "api:handball:199121",
 "match": "Savehof - Presov",
 "kickoff": 1794944700.0,
-"at": 1794900068.9373035,
+"at": 1794928817.3266978,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1496,44 +1496,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvmatchen.nu/match/ik-savehof-tatran-presov-1949685",
+"https://handbollskanalen.se/el-herrar/savehof-hammarby-tillbaka-i-european-league-se-matcherna-gratis-pa-pluto-tv/"
+],
 "other": [
 {
-"country": "Croatia",
-"ch": "Arenasport"
-},
-{
-"country": "Worldwide",
-"ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
+"country": "Sweden",
+"ch": "Pluto TV (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199139",
 "match": "La Rioja - Wybrzeze Gdansk",
 "kickoff": 1794944700.0,
-"at": 1794900068.9373035,
+"at": 1794928817.3266978,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1541,44 +1523,30 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.polsatsport.pl/wiadomosc/2026-11-17/liga-europejska-dicorpebal-logrono-la-rioja-pge-wybrzeze-gdansk-transmisja-tv-i-stream-online/",
+"https://www.teleman.pl/tv/Pilka-Reczna-Mezczyzn-Liga-Europejska-2693917"
+],
 "other": [
 {
-"country": "Croatia",
-"ch": "Arenasport"
+"country": "Poland",
+"ch": "Polsat Sport 2"
 },
 {
-"country": "Worldwide",
-"ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
+"country": "Poland",
+"ch": "Polsat Box Go (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199160",
 "match": "Benfica - Karvina",
 "kickoff": 1794944700.0,
-"at": 1794900068.9373035,
+"at": 1794928817.3266978,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1586,44 +1554,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.abola.pt/noticias/onde-da-a-bola-hoje-pode-ver-em-direto-na-tv-2026111615373611112",
+"https://portal.fpa.pt/2026/11/ehf-european-league-sl-benfica-recebe-lider-invicto-da-chequia-em-duelo-importante-para-as-contas-europeias/"
+],
 "other": [
 {
-"country": "Croatia",
-"ch": "Arenasport"
-},
-{
-"country": "Worldwide",
-"ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
+"country": "Portugal",
+"ch": "Benfica TV"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199163",
 "match": "Slovan - Mors",
 "kickoff": 1794944700.0,
-"at": 1794900068.9373035,
+"at": 1794928817.3266978,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1631,82 +1580,46 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvsporten.dk/program/slovan-mors-1949718",
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
+],
 "other": [
-{
-"country": "Croatia",
-"ch": "Arenasport"
-},
-{
-"country": "Worldwide",
-"ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
 {
 "country": "Denmark",
 "ch": "Viaplay"
 },
 {
 "country": "Denmark",
-"ch": "PlutoTV"
+"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199167",
 "match": "Chambery Savoie - CSM Bucuresti",
 "kickoff": 1794944700.0,
-"at": 1794900068.9373035,
+"at": 1794928817.3266978,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
-"other": [
-{
-"country": "Croatia",
-"ch": "Arenasport"
-},
-{
-"country": "Worldwide",
-"ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
-}
+"fr": [
+"EHFTV (streaming)"
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://www.ehftv.com/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2704,6 +2617,488 @@
 }
 ],
 "comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1528994",
+"match": "Ukraine - Georgia",
+"kickoff": 1794944700.0,
+"at": 1794928817.3266978,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ukraine",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Georgia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Ukraine, 3e du groupe, doit éviter la défaite pour rester en Ligue B ; la Géorgie est dernière."
+],
+"sources": [
+"https://unn.ua/en/news/will-remain-in-division-b-or-be-relegated-to-division-c-preview-of-ukraine-georgias-decisive-nations-league-match"
+],
+"tv": {
+"fr": [
+"L'Équipe (multiplex)"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-nations/ldn-programme-tv-et-resultats-des-matchs-du-mardi-17-novembre",
+"https://news.footeo.com/2026/11/17/ligue-des-nations-sur-quelle-chaine-tv-regarder-le-multiplex-avec-pays-de-galles-portugal-et-danemark-norvege-17918",
+"https://mediasat.info/en/2026/11/16/megogo-to-air-ukraines-nations-league-game-against-georgia-and-u21-friendly-with-usa/",
+"https://news.liga.net/en/society/news/ukraine-vs-georgia-when-and-where-to-watch-the-nations-league-match"
+],
+"comp": false,
+"other": [
+{
+"country": "Ukraine",
+"ch": "MEGOGO Sport"
+},
+{
+"country": "Ukraine",
+"ch": "MEGOGO (streaming)"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1528995",
+"match": "Hungary - Northern Ireland",
+"kickoff": 1794944700.0,
+"at": 1794928817.3266978,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hungary",
+"out": [
+{
+"pn": "Willi Orbán",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": null,
+"start": null
+},
+{
+"pn": "Dominik Szoboszlai",
+"st": "Incertain",
+"share": 0,
+"raison": "gêne au genou",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Northern Ireland",
+"out": [
+{
+"pn": "Jamie Donley",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Willi Orbán": "Absent",
+"Dominik Szoboszlai": "Incertain",
+"Jamie Donley": "Absent"
+},
+"notes": [
+"Match décisif pour la promotion : l'Irlande du Nord mène avec 11 points, la Hongrie suit avec 10."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/hungary/nations-league-predictions/preview/hungary-vs-n-ireland-prediction-team-news-lineups_609115.html",
+"https://sports.yahoo.com/articles/hungary-vs-northern-ireland-match-083900664.html"
+],
+"tv": {
+"fr": [
+"L'Équipe (multiplex)"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-nations/ldn-programme-tv-et-resultats-des-matchs-du-mardi-17-novembre",
+"https://news.footeo.com/2026/11/17/ligue-des-nations-sur-quelle-chaine-tv-regarder-le-multiplex-avec-pays-de-galles-portugal-et-danemark-norvege-17918",
+"https://www.irishnews.com/sport/soccer/what-time-and-channel-is-hungary-v-northern-ireland-on-tv-and-live-stream-info-for-nations-league-match-ZDL6ZTASWJCUTAGB7Q3DCJ5KGA/",
+"https://www.footaz.net/match/hungary-vs-northern-ireland/",
+"https://khelnow.com/football/hungary-vs-northern-ireland-preview-uefa-nations-league-202611"
+],
+"comp": false,
+"other": [
+{
+"country": "United Kingdom",
+"ch": "BBC One Northern Ireland"
+},
+{
+"country": "United Kingdom",
+"ch": "BBC Three"
+},
+{
+"country": "United Kingdom",
+"ch": "BBC iPlayer (streaming)"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1528996",
+"match": "Israel - Austria",
+"kickoff": 1794944700.0,
+"at": 1794928817.3266978,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Israel",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Austria",
+"out": [
+{
+"pn": "Alexander Prass",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Xaver Schlager",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Yusuf Demir",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": 4
+}
+},
+"players": {
+"Alexander Prass": "Incertain",
+"Xaver Schlager": "Incertain",
+"Yusuf Demir": "Incertain"
+},
+"notes": [
+"L'Autriche est déjà assurée de la première place et de la montée en Ligue A ; Israël, dernier, doit gagner."
+],
+"sources": [
+"https://tips.gg/article/israel-vs-austria-predicted-lineups-team-news-2026/",
+"https://dailysports.net/predictions/austria-secure-promotion-israel-vs-austria-prediction/"
+],
+"tv": {
+"fr": [
+"L'Équipe (multiplex)"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-nations/ldn-programme-tv-et-resultats-des-matchs-du-mardi-17-novembre",
+"https://news.footeo.com/2026/11/17/ligue-des-nations-sur-quelle-chaine-tv-regarder-le-multiplex-avec-pays-de-galles-portugal-et-danemark-norvege-17918",
+"https://tv.orf.at/stories/261117_nations_league100.html",
+"https://www.tele.at/tv-programm/sendungen/44783/uefa-nations-league-spieltag-6-gruppe-b3-israel-osterreich-das-spiel"
+],
+"comp": false,
+"other": [
+{
+"country": "Austria",
+"ch": "ORF 1"
+},
+{
+"country": "Austria",
+"ch": "ORF ON (streaming)"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1528997",
+"match": "Rep. Of Ireland - Kosovo",
+"kickoff": 1794944700.0,
+"at": 1794928817.3266978,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Rep. Of Ireland",
+"out": [
+{
+"pn": "Nathan Collins",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Kosovo",
+"out": [
+{
+"pn": "Veldin Hodža",
+"st": "Absent",
+"share": 0,
+"raison": "suspension (expulsion)",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Nathan Collins": "Absent",
+"Veldin Hodža": "Absent"
+},
+"notes": [
+"L'Irlande doit gagner pour finir 2e du groupe, le Kosovo a un point d'avance."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/republic-of-ireland/uefa-nations-league/preview/rep-ireland-vs-kosovo-prediction-team-news-lineups_609146.html",
+"https://www.rte.ie/sport/soccer/2026/1116/1599409-ireland-progress-v-results-kosovo-clash-and-u21-hopes/"
+],
+"tv": {
+"fr": [
+"L'Équipe (multiplex)"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-nations/ldn-programme-tv-et-resultats-des-matchs-du-mardi-17-novembre",
+"https://news.footeo.com/2026/11/17/ligue-des-nations-sur-quelle-chaine-tv-regarder-le-multiplex-avec-pays-de-galles-portugal-et-danemark-norvege-17918",
+"https://www.rte.ie/sport/soccer/2026/1116/1599361-republic-of-ireland-v-kosovo-all-you-need-to-know/",
+"https://www.footaz.net/match/rep-of-ireland-vs-kosovo/",
+"https://www.irishnews.com/sport/soccer/what-time-and-channel-is-the-republic-of-ireland-v-kosovo-on-tv-and-live-stream-info-for-nations-league-match-CE65XC2LLZEIROU3NPAZYCGGLA/"
+],
+"comp": false,
+"other": [
+{
+"country": "Ireland",
+"ch": "RTÉ2"
+},
+{
+"country": "Ireland",
+"ch": "RTÉ Player (streaming)"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1528998",
+"match": "Poland - Sweden",
+"kickoff": 1794944700.0,
+"at": 1794928817.3266978,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Poland",
+"out": [
+{
+"pn": "Matty Cash",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Jakub Kiwior",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Jakub Kamiński",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Piotr Zieliński",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Sweden",
+"out": [
+{
+"pn": "Emil Holm",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Gustaf Lagerbielke",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Isak Hien",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Matty Cash": "Absent",
+"Jakub Kiwior": "Absent",
+"Jakub Kamiński": "Absent",
+"Piotr Zieliński": "Incertain",
+"Emil Holm": "Absent",
+"Gustaf Lagerbielke": "Incertain",
+"Isak Hien": "Incertain"
+},
+"notes": [
+"La Suède a déjà gagné le groupe et est promue ; la Pologne doit éviter la relégation."
+],
+"sources": [
+"https://ua.news/en/world/zakhisnik-matti-kesh-propustit-match-polshchi-zi-shvetsiieiu-cherez-travmu-interia-sport",
+"https://khelnow.com/football/poland-vs-sweden-preview-uefa-nations-league-202611"
+],
+"tv": {
+"fr": [
+"L'Équipe (multiplex)"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-nations/ldn-programme-tv-et-resultats-des-matchs-du-mardi-17-novembre",
+"https://news.footeo.com/2026/11/17/ligue-des-nations-sur-quelle-chaine-tv-regarder-le-multiplex-avec-pays-de-galles-portugal-et-danemark-norvege-17918",
+"https://www.tvp.info/96519742/polska-szwecja-transmisja-meczu-ligi-narodow-na-zywo-17112026-gdzie-ogladac",
+"https://sportowefakty.wp.pl/pilka-nozna/1284451/liga-narodow-uefa-polska-szwecja-gdzie-ogladac-mecz-o-ktorej"
+],
+"comp": false,
+"other": [
+{
+"country": "Poland",
+"ch": "TVP 1"
+},
+{
+"country": "Poland",
+"ch": "TVP Sport"
+},
+{
+"country": "Poland",
+"ch": "TVP Sport (streaming)"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1528999",
+"match": "Bosnia & Herzegovina - Romania",
+"kickoff": 1794944700.0,
+"at": 1794928817.3266978,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bosnia & Herzegovina",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Romania",
+"out": [
+{
+"pn": "Tudor Băluță",
+"st": "Incertain",
+"share": 0,
+"raison": "suspension",
+"pos": null,
+"start": null
+},
+{
+"pn": "Louis Munteanu",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Tudor Băluță": "Incertain",
+"Louis Munteanu": "Incertain"
+},
+"notes": [
+"La Bosnie est assurée de la 2e place ; la Roumanie doit gagner pour éviter la relégation."
+],
+"sources": [
+"https://dailysports.net/predictions/romania-risk-relegation-from-league-b-bosnia-and-herzegovina-vs-romania-prediction/",
+"https://www.squawka.com/en/news/previews/bosnia-and-herzegovina-vs-romania-predictions-tonight-17-11-2026/"
+],
+"tv": {
+"fr": [
+"L'Équipe (multiplex)"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-nations/ldn-programme-tv-et-resultats-des-matchs-du-mardi-17-novembre",
+"https://news.footeo.com/2026/11/17/ligue-des-nations-sur-quelle-chaine-tv-regarder-le-multiplex-avec-pays-de-galles-portugal-et-danemark-norvege-17918",
+"https://prosport.ro/fotbal-extern/liga-natiunilor/cine-transmite-la-tv-bosnia-romania-2-20571220",
+"https://golazo.ro/romania-bosnia-cine-transmite-echipa-nationala-liga-natiunilor-192290",
+"https://www.romaniatv.net/live-antena-1-bosnia-romania-liga-natiunilor_9923698.html"
+],
+"comp": false,
+"other": [
+{
+"country": "Romania",
+"ch": "Antena 1"
+},
+{
+"country": "Romania",
+"ch": "Antena Play (streaming)"
+}
+],
 "stream_ok": true,
 "match": true
 }
