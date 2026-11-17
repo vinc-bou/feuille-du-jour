@@ -1,12 +1,12 @@
 {
 "day": "20261117",
-"made": 1794899862.474207,
+"made": 1794900068.9373035,
 "rec": [
 {
 "match_id": "187508",
 "match": "Rafael Jodar - Arthur Fils",
 "kickoff": 1794920400.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -29,7 +29,7 @@
 "match_id": "187503",
 "match": "Ben Shelton - Alexander Zverev",
 "kickoff": 1794943800.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -52,7 +52,7 @@
 "match_id": "api:soccer:1528992",
 "match": "Wales - Portugal",
 "kickoff": 1794944700.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {
 "h": {
@@ -127,7 +127,7 @@
 "match_id": "api:soccer:1528993",
 "match": "Denmark - Norway",
 "kickoff": 1794944700.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {
 "h": {
@@ -208,7 +208,7 @@
 "match_id": "api:hockey:434868",
 "match": "Hartford Wolf Pack - Charlotte Checkers",
 "kickoff": 1794931200.0,
-"at": 1794899771.639253,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -216,17 +216,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.hartfordwolfpack.com/schedule",
+"https://www.flohockey.tv/articles/16052534-how-to-watch-2027-hartford-wolf-pack-vs-charlotte-checkers-hockey"
+],
 "other": [
 {
-"country": "USA",
-"ch": "AHLTV on FloHockey (streaming)"
+"country": "United States",
+"ch": "AHLTV (FloHockey)"
 }
 ],
-"sources": [
-"https://www.flohockey.tv/articles/12841250-how-to-watch-2025-rockford-icehogs-vs-grand-rapids-griffins-hockey",
-"https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -313,7 +315,7 @@
 "match_id": "api:basketball:503275",
 "match": "Bnei Herzliya - Bonn",
 "kickoff": 1794936600.0,
-"at": 1794899771.639253,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -321,21 +323,23 @@
 "sources": [],
 "tv": {
 "fr": [
-"DAZN Courtside 1891 (streaming)"
+"Courtside 1891 (DAZN)"
+],
+"sources": [
+"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
+"https://www.advanced-television.com/?p=292774",
+"https://www.tv-direct.fr/?p=10701",
+"https://www.echosdunet.net/tv/actualites/basket-dazn-novembre-2026-betclic-elite-champions-league-liga-endesa"
 ],
 "other": [
 {
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
+"country": "Germany",
+"ch": "MagentaSport"
 }
 ],
-"sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
-"https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -374,7 +378,7 @@
 "match_id": "E2026_117",
 "match": "Fenerbahce Tarfin Istanbul - Ldlc Asvel Villeurbanne",
 "kickoff": 1794938400.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -400,7 +404,7 @@
 "match_id": "api:basketball:503293",
 "match": "Juventus - Reggiana",
 "kickoff": 1794938400.0,
-"at": 1794899771.639253,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -408,28 +412,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"DAZN Courtside 1891 (streaming)"
-],
-"other": [
-{
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
-}
+"Courtside 1891 (DAZN)"
 ],
 "sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
 "https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
+"https://www.echosdunet.net/tv/actualites/basket-dazn-novembre-2026-betclic-elite-champions-league-liga-endesa"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:434869",
 "match": "Bakersfield Condors - Colorado Eagles",
 "kickoff": 1794940200.0,
-"at": 1794899771.639253,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -437,17 +435,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.coloradoeagles.com/follow",
+"https://www.bakersfieldcondors.com/schedule"
+],
 "other": [
 {
-"country": "USA",
-"ch": "AHLTV on FloHockey (streaming)"
+"country": "United States",
+"ch": "AHLTV (FloHockey)"
 }
 ],
-"sources": [
-"https://www.flohockey.tv/articles/12841250-how-to-watch-2025-rockford-icehogs-vs-grand-rapids-griffins-hockey",
-"https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -502,7 +502,7 @@
 "match_id": "api:basketball:523228",
 "match": "Antwerp Giants - Salon Vilpas",
 "kickoff": 1794942000.0,
-"at": 1794899771.639253,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -510,21 +510,15 @@
 "sources": [],
 "tv": {
 "fr": [
-"DAZN Courtside 1891 (streaming)"
-],
-"other": [
-{
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
-}
+"Courtside 1891 (DAZN)"
 ],
 "sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
 "https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
+"https://www.echosdunet.net/tv/actualites/basket-dazn-novembre-2026-betclic-elite-champions-league-liga-endesa"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -595,7 +589,7 @@
 "match_id": "E2026_116",
 "match": "Fc Barcelona - Paris Basketball",
 "kickoff": 1794943800.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -641,7 +635,7 @@
 "match_id": "api:hockey:431235",
 "match": "Angers - Chamonix Mont-Blanc",
 "kickoff": 1794943800.0,
-"at": 1794899771.639253,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -651,21 +645,20 @@
 "fr": [
 "Magnus.TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.magnus.tv/",
-"https://www.lesducsdangers.fr/magnus-tv/",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://www.francetvpro.fr/contenu-de-presse/78711779"
+"https://www.hockeyfrance.com/wp-content/uploads/2025/09/Dossier-Presse-SLM-2025.26-VF.pdf",
+"https://www.francetvpro.fr/contenu-de-presse/79250784"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:basketball:503295",
 "match": "Joventut Badalona - FC Porto",
 "kickoff": 1794943800.0,
-"at": 1794899771.639253,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -673,21 +666,15 @@
 "sources": [],
 "tv": {
 "fr": [
-"DAZN Courtside 1891 (streaming)"
-],
-"other": [
-{
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
-}
+"Courtside 1891 (DAZN)"
 ],
 "sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
 "https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
+"https://www.echosdunet.net/tv/actualites/basket-dazn-novembre-2026-betclic-elite-champions-league-liga-endesa"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -948,7 +935,7 @@
 "match_id": "186787",
 "match": "Darja Semenistaja - Irene Burillo",
 "kickoff": 1794924000.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -971,7 +958,7 @@
 "match_id": "186791",
 "match": "Varvara Lepchenko - Nadia Podoroska",
 "kickoff": 1794924000.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -994,7 +981,7 @@
 "match_id": "186790",
 "match": "Miriam Bulgaru - Polona Hercog",
 "kickoff": 1794929400.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1017,7 +1004,7 @@
 "match_id": "186785",
 "match": "Alicia Herrero Linana - Lucia Bronzetti",
 "kickoff": 1794929400.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1040,7 +1027,7 @@
 "match_id": "186782",
 "match": "Veronika Erjavec - Maria Lourdes Carle",
 "kickoff": 1794934800.0,
-"at": 1794899862.474207,
+"at": 1794900068.9373035,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1057,6 +1044,780 @@
 "comp": false,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "api:basketball:506423",
+"match": "Hyeres-Toulon - Nantes",
+"kickoff": 1794942000.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNB TV (streaming)"
+],
+"sources": [
+"https://www.lnb.tv/fr-int/page/elite2",
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:506425",
+"match": "Rouen - Fos-sur-Mer",
+"kickoff": 1794942000.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNB TV (streaming)"
+],
+"sources": [
+"https://www.lnb.tv/fr-int/page/elite2",
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:506426",
+"match": "Orleans - Aix Maurienne",
+"kickoff": 1794942000.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNB TV (streaming)"
+],
+"sources": [
+"https://www.lnb.tv/fr-int/page/elite2",
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:506427",
+"match": "Poitiers - Quimper",
+"kickoff": 1794942000.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNB TV (streaming)"
+],
+"sources": [
+"https://www.lnb.tv/fr-int/page/elite2",
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:506428",
+"match": "Evreux - Denain-Voltaire",
+"kickoff": 1794942000.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNB TV (streaming)"
+],
+"sources": [
+"https://www.lnb.tv/fr-int/page/elite2",
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:506429",
+"match": "Ada Blois - ASA",
+"kickoff": 1794942000.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNB TV (streaming)"
+],
+"sources": [
+"https://www.lnb.tv/fr-int/page/elite2",
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:506432",
+"match": "Chalons-Reims - La Rochelle",
+"kickoff": 1794942000.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNB TV (streaming)"
+],
+"sources": [
+"https://www.lnb.tv/fr-int/page/elite2",
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:506431",
+"match": "Antibes - Le Havre",
+"kickoff": 1794943800.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNB TV (streaming)"
+],
+"sources": [
+"https://www.lnb.tv/fr-int/page/elite2",
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:199127",
+"match": "Nexe - Elverum",
+"kickoff": 1794937500.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:199153",
+"match": "Tatabanya - Valur",
+"kickoff": 1794937500.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"other": [
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:199157",
+"match": "St. Raphael - Hammarby",
+"kickoff": 1794937500.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV",
+"EHFTV",
+"HandballTV (streaming)",
+"EHFTV (streaming)"
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://www.eurohandball.com/en/news/en/ehf-marketing-and-french-handball-federation-join-forces-to-bring-european-club-handball-to-fans-across-france/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:199196",
+"match": "Izvidac - Kadetten Schaffhausen",
+"kickoff": 1794937500.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"other": [
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:199197",
+"match": "Holstebro - Torrelavega",
+"kickoff": 1794937500.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"other": [
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:basketball:516969",
+"match": "Motor City Cruise - Grand Rapids Gold",
+"kickoff": 1794931200.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://thedesk.net/2026/11/nba-g-league-free-streaming-games/",
+"https://www.cabletv.com/news/nba-g-league-games-free"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NBA App (streaming)"
+},
+{
+"country": "United States",
+"ch": "NBA.com (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:199121",
+"match": "Savehof - Presov",
+"kickoff": 1794944700.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:handball:199139",
+"match": "La Rioja - Wybrzeze Gdansk",
+"kickoff": 1794944700.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:handball:199160",
+"match": "Benfica - Karvina",
+"kickoff": 1794944700.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:handball:199163",
+"match": "Slovan - Mors",
+"kickoff": 1794944700.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:handball:199167",
+"match": "Chambery Savoie - CSM Bucuresti",
+"kickoff": 1794944700.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:handball:199168",
+"match": "Eurofarm Pelister - Gummersbach",
+"kickoff": 1794944700.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:handball:199180",
+"match": "CD Bidasoa Irun - Limoges",
+"kickoff": 1794944700.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:handball:199184",
+"match": "Bergischer - Sesvete",
+"kickoff": 1794944700.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:handball:199189",
+"match": "FH Hafnarfjordur - Maritimo",
+"kickoff": 1794944700.0,
+"at": 1794900068.9373035,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"comp": true
 }
 }
 ]

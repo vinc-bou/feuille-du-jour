@@ -275,10 +275,12 @@
 "https://www.magnus.tv/",
 "https://www.lesducsdangers.fr/magnus-tv/",
 "https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://www.francetvpro.fr/contenu-de-presse/78711779"
+"https://www.francetvpro.fr/contenu-de-presse/78711779",
+"https://www.hockeyfrance.com/wp-content/uploads/2025/09/Dossier-Presse-SLM-2025.26-VF.pdf",
+"https://www.francetvpro.fr/contenu-de-presse/79250784"
 ],
 "at": 1794295284.6566024,
-"stream_at": 1794585600.9038382
+"stream_at": 1794900068.9373035
 },
 "WTA · DIRECTV Open Presentado por Compesar": {
 "fr": [],
@@ -304,12 +306,17 @@
 },
 "Europe · Champions League": {
 "fr": [
-"DAZN Courtside 1891 (streaming)"
+"DAZN Courtside 1891 (streaming)",
+"Courtside 1891 (DAZN)"
 ],
 "other": [
 {
 "country": "International",
 "ch": "DAZN Courtside 1891 (streaming)"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
 }
 ],
 "none": false,
@@ -317,10 +324,12 @@
 "https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
 "https://www.championsleague.basketball/en",
 "https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl"
+"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl",
+"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
+"https://www.advanced-television.com/?p=292774"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794410246.9916532
+"stream_at": 1794900068.9373035
 },
 "Italy · Serie A1 Women": {
 "fr": [],
@@ -512,5 +521,74 @@
 ],
 "at": 1794468277.6055691,
 "stream_at": 1794468385.7461703
+},
+"USA · NBA - G League": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "NBA App (streaming)"
+},
+{
+"country": "United States",
+"ch": "NBA.com (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://thedesk.net/2026/11/nba-g-league-free-streaming-games/",
+"https://www.cabletv.com/news/nba-g-league-games-free"
+],
+"at": 1794900068.9373035,
+"stream_at": 1794900068.9373035
+},
+"Europe · EHF European League": {
+"fr": [],
+"other": [
+{
+"country": "Croatia",
+"ch": "Arenasport"
+},
+{
+"country": "Worldwide",
+"ch": "EHFTV (streaming)"
+},
+{
+"country": "Hungary",
+"ch": "AMC"
+},
+{
+"country": "Bosnia and Herzegovina",
+"ch": "Arenasport"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "PlutoTV"
+}
+],
+"none": false,
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://ehfel.eurohandball.com/men/2026-27/"
+],
+"at": 1794900068.9373035,
+"stream_at": 1794900068.9373035
+},
+"France · Pro B": {
+"fr": [
+"LNB TV (streaming)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.lnb.tv/fr-int/page/elite2",
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+],
+"at": 1794900068.9373035,
+"stream_at": 1794900068.9373035
 }
 }
