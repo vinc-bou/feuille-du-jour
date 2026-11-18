@@ -17,6 +17,10 @@
 {
 "country": "Finland",
 "ch": "MTV Katsomo+ (streaming)"
+},
+{
+"country": "Finland",
+"ch": "MTV Katsomo+ Urheilu (streaming)"
 }
 ],
 "none": false,
@@ -24,10 +28,11 @@
 "https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
 "https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
 "https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga"
+"https://etusuora.com/live-stream/jaakiekko/liiga",
+"https://atleetti.fi/liiga/"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794585600.9038382
+"stream_at": 1794986404.1356277
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -329,7 +334,7 @@
 "https://www.advanced-television.com/?p=292774"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794928817.3266978
+"stream_at": 1794986404.1356277
 },
 "Italy · Serie A1 Women": {
 "fr": [],
@@ -507,10 +512,12 @@
 "sources": [
 "https://digitalt.tv/tv-2-koeber-rettigheder-til-kvindeligaen/",
 "https://play.tv2.dk/info/kvindehandbold",
-"https://www.tvbolden.dk/sportsrettigheder/"
+"https://www.tvbolden.dk/sportsrettigheder/",
+"https://sport.tv2.dk/haandbold/danmark-dame-haandbold-ligaen/kvinder/turnering/kampprogram",
+"https://www.tvbolden.dk/handbold-kvindeligaen/"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1794410246.9916532
+"stream_at": 1794986404.1356277
 },
 "Austria · ICE Hockey League": {
 "fr": [],
@@ -633,5 +640,24 @@
 ],
 "at": 1794900068.9373035,
 "stream_at": 1794928817.3266978
+},
+"Europe · Eurocup": {
+"fr": [
+"DAZN Courtside 1891 (streaming)"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
+],
+"none": false,
+"sources": [
+"https://www.blog.it/sport-in-tv-oggi-mercoledi-18-novembre-orari-programmazione-e-diretta-streaming/",
+"https://sport.sky.it/basket/eurolega-serie-a-basket-eurocup-partite-tv-streaming-sky-now",
+"https://www.dazn.com/en-US/news/basketball/basketball-champions-league-schedule-fixtures-how-to-watch-tv-channel-streaming-fixtures-dates-venues-courtside-1981/adgrwccp8kt61oehracq7uqs4"
+],
+"at": 1794986372.7706137,
+"stream_at": 1794986404.1356277
 }
 }
