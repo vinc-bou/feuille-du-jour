@@ -32,7 +32,7 @@
 "https://atleetti.fi/liiga/"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794986404.1356277
+"stream_at": 1794986570.619811
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -334,7 +334,7 @@
 "https://www.advanced-television.com/?p=292774"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794986404.1356277
+"stream_at": 1794986570.619811
 },
 "Italy · Serie A1 Women": {
 "fr": [],
@@ -517,7 +517,7 @@
 "https://www.tvbolden.dk/handbold-kvindeligaen/"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1794986404.1356277
+"stream_at": 1794986570.619811
 },
 "Austria · ICE Hockey League": {
 "fr": [],
@@ -531,10 +531,11 @@
 "sources": [
 "https://www.kac.at/news/2026/09/streaming-angebote-fuer-2026-27/",
 "https://ecvsv.at/365-kaerntner-derby-adler-wollen-vor-heimischer-kulisse-gegen-den-kac-anschreiben",
-"https://sporteurope.tv/olimpija-ljubljana/win2day-ice-hockey-league-olimpija-ljubljana-vs-hc-falkensteiner-pustertal-0"
+"https://sporteurope.tv/olimpija-ljubljana/win2day-ice-hockey-league-olimpija-ljubljana-vs-hc-falkensteiner-pustertal-0",
+"https://aktionen.sporteurope.tv/ice-hockey-league/"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1794410246.9916532
+"stream_at": 1794986570.619811
 },
 "Germany · DHB Pokal": {
 "fr": [],
@@ -587,10 +588,12 @@
 "none": false,
 "sources": [
 "https://thedesk.net/2026/11/nba-g-league-free-streaming-games/",
-"https://www.cabletv.com/news/nba-g-league-games-free"
+"https://www.cabletv.com/news/nba-g-league-games-free",
+"https://capitalcity.gleague.nba.com/news/go-go-announce-2026-27-opening-night-roster",
+"https://www.espn.com/nba/story/_/id/50462110/where-nba-g-league-2026-27-season"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1794928817.3266978
+"stream_at": 1794986570.619811
 },
 "Europe · EHF European League": {
 "fr": [],
@@ -658,6 +661,21 @@
 "https://www.dazn.com/en-US/news/basketball/basketball-champions-league-schedule-fixtures-how-to-watch-tv-channel-streaming-fixtures-dates-venues-courtside-1981/adgrwccp8kt61oehracq7uqs4"
 ],
 "at": 1794986372.7706137,
-"stream_at": 1794986404.1356277
+"stream_at": 1794986570.619811
+},
+"WTA · LP Open by IND": {
+"fr": [],
+"other": [
+{
+"country": "Chile",
+"ch": "125Live (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.wtatennis.com/streaming"
+],
+"at": 1794986507.290238,
+"stream_at": 1794986570.619811
 }
 }

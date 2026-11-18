@@ -1,12 +1,12 @@
 {
 "day": "20261118",
-"made": 1794986404.1356277,
+"made": 1794986570.619811,
 "rec": [
 {
 "match_id": "api:soccer:1645811",
 "match": "Dubočica - Radnicki NIS",
 "kickoff": 1795014000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {
 "h": {
@@ -45,7 +45,7 @@
 "match_id": "api:soccer:1492451",
 "match": "Coritiba - Santos",
 "kickoff": 1795041000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {
 "h": {
@@ -93,7 +93,7 @@
 "match_id": "api:soccer:1549554",
 "match": "Alianza Atletico - FBC Melgar",
 "kickoff": 1795032000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {
 "h": {
@@ -132,7 +132,7 @@
 "match_id": "401928505",
 "match": "Alcoyano - Mallorca",
 "kickoff": 1795028400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {
 "h": {
@@ -175,7 +175,7 @@
 "match_id": "401928532",
 "match": "Badajoz - Tenerife",
 "kickoff": 1795028400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {
 "h": {
@@ -214,7 +214,7 @@
 "match_id": "401928497",
 "match": "Utebo - CD Sabadell",
 "kickoff": 1795024800.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {
 "h": {
@@ -258,7 +258,7 @@
 "match_id": "api:hockey:447228",
 "match": "Vienna Capitals - HK Olimpija",
 "kickoff": 1795025700.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -315,7 +315,7 @@
 "match_id": "api:hockey:434872",
 "match": "Belleville Senators - Laval Rocket",
 "kickoff": 1795015800.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -341,7 +341,7 @@
 "match_id": "api:basketball:516974",
 "match": "Greensboro Swarm - Capital City Go-Go",
 "kickoff": 1795017600.0,
-"at": 1794986252.5787542,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -349,28 +349,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://capitalcity.gleague.nba.com/news/go-go-announce-2026-27-opening-night-roster",
+"https://www.espn.com/nba/story/_/id/50462110/where-nba-g-league-2026-27-season"
+],
 "other": [
 {
 "country": "United States",
 "ch": "NBA App (streaming)"
-},
-{
-"country": "United States",
-"ch": "NBA.com (streaming)"
 }
 ],
-"sources": [
-"https://thedesk.net/2026/11/nba-g-league-free-streaming-games/",
-"https://www.cabletv.com/news/nba-g-league-games-free"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_115",
 "match": "Baglietto Derthona Tortona - Riga Zelli",
 "kickoff": 1795019400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -401,7 +399,7 @@
 "match_id": "api:volleyball:208372",
 "match": "Gdansk - Zawiercie",
 "kickoff": 1795019400.0,
-"at": 1794986252.5787542,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -409,29 +407,33 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.polsatsport.pl/wiadomosc/2026-11-18/tauron-liga-energa-trefl-gdansk-aluron-cmc-warta-zawiercie-transmisja-tv-i-stream-online/"
+],
 "other": [
 {
 "country": "Poland",
-"ch": "Polsat Sport"
+"ch": "Polsat Sport 1"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport Extra 2"
 },
 {
 "country": "Poland",
 "ch": "Polsat Box Go (streaming)"
 }
 ],
-"sources": [
-"https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
-"https://www.thesportsdb.com/league/5619-polish-plusliga",
-"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425894",
 "match": "JYP - Vaasan Sport",
 "kickoff": 1795019400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -458,7 +460,7 @@
 "match_id": "api:hockey:425895",
 "match": "KalPa - Lukko",
 "kickoff": 1795019400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -485,7 +487,7 @@
 "match_id": "api:hockey:425896",
 "match": "TPS Turku - Karpat",
 "kickoff": 1795019400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -512,7 +514,7 @@
 "match_id": "api:hockey:425897",
 "match": "Kiekko-Espoo - Ilves",
 "kickoff": 1795019400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -539,7 +541,7 @@
 "match_id": "api:hockey:425898",
 "match": "Jukurit - Jokerit",
 "kickoff": 1795019400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -566,7 +568,7 @@
 "match_id": "api:hockey:425900",
 "match": "Assat - Pelicans",
 "kickoff": 1795019400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -593,7 +595,7 @@
 "match_id": "E2026_120",
 "match": "Besiktas Istanbul - Real Madrid",
 "kickoff": 1795021200.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -624,7 +626,7 @@
 "match_id": "U2026_118",
 "match": "U-Bt Cluj-Napoca - Maxima Roma",
 "kickoff": 1795021200.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -636,7 +638,7 @@
 ],
 "sources": [
 "https://sport.sky.it/basket/eurolega-serie-a-basket-eurocup-partite-tv-streaming-sky-now",
-"https://www.virgilio.it/sport/sport-oggi-in-tv-la-programmazione-di-mercoledi-18-novembre-eurolega-di-basket-e-le-atp-finals-a-torino-980596",
+"https://cpop.it/notizie/sport-in-tv-oggi-mercoledi-18-novembre-2026-orari-e-canali-di-calcio-basket-e-volley",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
 "https://www.blogdebasket.com/en/2026/09/03/bein-sports-will-broadcast-the-euroleague-in-france-starting-in-2026"
 ],
@@ -655,7 +657,7 @@
 "match_id": "api:basketball:503288",
 "match": "AEK Athens - Szombathely",
 "kickoff": 1795021200.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -677,7 +679,7 @@
 "match_id": "api:basketball:503303",
 "match": "Galatasaray - Legia",
 "kickoff": 1795021200.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -699,7 +701,7 @@
 "match_id": "U2026_113",
 "match": "Cedevita Olimpija Ljubljana - Recoletas Salud San Pablo Burgos",
 "kickoff": 1795023000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -730,7 +732,7 @@
 "match_id": "api:hockey:447227",
 "match": "Ferencvaros - Villach",
 "kickoff": 1795023000.0,
-"at": 1794986252.5787542,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -738,25 +740,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://aktionen.sporteurope.tv/ice-hockey-league/"
+],
 "other": [
 {
 "country": "Austria",
 "ch": "Sporteurope.TV (streaming)"
 }
 ],
-"sources": [
-"https://www.kac.at/news/2026/09/streaming-angebote-fuer-2026-27/",
-"https://ecvsv.at/365-kaerntner-derby-adler-wollen-vor-heimischer-kulisse-gegen-den-kac-anschreiben",
-"https://sporteurope.tv/olimpija-ljubljana/win2day-ice-hockey-league-olimpija-ljubljana-vs-hc-falkensteiner-pustertal-0"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:194217",
 "match": "HOJ W - Esbjerg W",
 "kickoff": 1795023000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -783,7 +785,7 @@
 "match_id": "api:handball:194219",
 "match": "NFH W - Horsens W",
 "kickoff": 1795023000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -810,7 +812,7 @@
 "match_id": "api:handball:194220",
 "match": "Odense W - EH Aalborg W",
 "kickoff": 1795023000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -837,7 +839,7 @@
 "match_id": "api:handball:194222",
 "match": "Skanderborg W - Ikast Handbold W",
 "kickoff": 1795023000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -864,7 +866,7 @@
 "match_id": "api:handball:194223",
 "match": "Viborg W - Sonderjyske W",
 "kickoff": 1795023000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -891,7 +893,7 @@
 "match_id": "api:handball:205354",
 "match": "Aalborg - Fuchse Berlin",
 "kickoff": 1795023900.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -921,7 +923,7 @@
 "match_id": "U2026_116",
 "match": "Aris Thessaloniki - Le Mans Sarthe Basket",
 "kickoff": 1795024800.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -952,7 +954,7 @@
 "match_id": "U2026_121",
 "match": "Buducnost Voli Podgorica - Slask Wroclaw",
 "kickoff": 1795024800.0,
-"at": 1794986252.5787542,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -962,36 +964,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.blogdebasket.com/en/2026/09/03/bein-sports-will-broadcast-the-euroleague-in-france-starting-in-2026"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_123",
 "match": "Niners Chemnitz - Tofas Bursa",
 "kickoff": 1795024800.0,
-"at": 1794986252.5787542,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1001,36 +987,27 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
+"sources": [
+"https://presseportal.de/pm/147981/6392638",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.blogdebasket.com/en/2026/09/03/bein-sports-will-broadcast-the-euroleague-in-france-starting-in-2026"
+],
 "other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
 {
 "country": "Germany",
 "ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:194221",
 "match": "Ringkobing W - Silkeborg-Voel W",
 "kickoff": 1795024800.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1057,7 +1034,7 @@
 "match_id": "U2026_122",
 "match": "Cosea Jl Bourg-En-Bresse - Napoli Basketball",
 "kickoff": 1795026600.0,
-"at": 1794986252.5787542,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1067,36 +1044,28 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
+"sources": [
+"https://sport.sky.it/basket/eurolega-serie-a-basket-eurocup-partite-tv-streaming-sky-now",
+"https://cpop.it/notizie/sport-in-tv-oggi-mercoledi-18-novembre-2026-orari-e-canali-di-calcio-basket-e-volley",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.blogdebasket.com/en/2026/09/03/bein-sports-will-broadcast-the-euroleague-in-france-starting-in-2026"
+],
 "other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
 {
 "country": "Italy",
 "ch": "Sky Sport"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_125",
 "match": "Bosna Bh Telecom Sarajevo - Lietkabelis Panevezys",
 "kickoff": 1795026600.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1127,7 +1096,7 @@
 "match_id": "U2026_119",
 "match": "Skyliners Frankfurt - Umana Reyer Venice",
 "kickoff": 1795026600.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1158,7 +1127,7 @@
 "match_id": "api:hockey:428893",
 "match": "Zug - Ajoie",
 "kickoff": 1795027500.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1184,7 +1153,7 @@
 "match_id": "U2026_124",
 "match": "Dolomiti Energia Trento - Neptunas Klaipeda",
 "kickoff": 1795028400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1196,7 +1165,7 @@
 ],
 "sources": [
 "https://www.blog.it/sport-in-tv-oggi-mercoledi-18-novembre-orari-programmazione-e-diretta-streaming/",
-"https://sport.sky.it/basket/eurolega-serie-a-basket-eurocup-partite-tv-streaming-sky-now",
+"https://cpop.it/notizie/sport-in-tv-oggi-mercoledi-18-novembre-2026-orari-e-canali-di-calcio-basket-e-volley",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
 "https://www.blogdebasket.com/en/2026/09/03/bein-sports-will-broadcast-the-euroleague-in-france-starting-in-2026"
 ],
@@ -1215,7 +1184,7 @@
 "match_id": "api:basketball:503309",
 "match": "Cibona - Strasbourg",
 "kickoff": 1795028400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1237,7 +1206,7 @@
 "match_id": "U2026_126",
 "match": "Kids&us Manresa - Paok Thessaloniki",
 "kickoff": 1795030200.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1268,7 +1237,7 @@
 "match_id": "api:volleyball:208339",
 "match": "Stilon Gorzow - Lublin",
 "kickoff": 1795030200.0,
-"at": 1794986252.5787542,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1276,29 +1245,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.teleman.pl/tv/Siatkowka-Mezczyzn-TAURON-Liga-2696516",
+"https://www.mecze24.pl/siatkowka/luk-lublin-cuprum-stilon-gorzow",
+"https://sport1.pl/plusliga-terminarz-2026-2027-mecze-wyniki-tabela-kiedy-gdzie-ogladac"
+],
 "other": [
 {
 "country": "Poland",
-"ch": "Polsat Sport"
+"ch": "Polsat Sport 1"
 },
 {
 "country": "Poland",
 "ch": "Polsat Box Go (streaming)"
 }
 ],
-"sources": [
-"https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
-"https://www.thesportsdb.com/league/5619-polish-plusliga",
-"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:basketball:503252",
 "match": "Unicaja - Pardubice",
 "kickoff": 1795030200.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1320,43 +1291,38 @@
 "match_id": "api:handball:205355",
 "match": "Wisla Plock - Veszprem",
 "kickoff": 1795031100.0,
-"at": 1794986252.5787542,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN Courtside 1891 (streaming)",
-"Courtside 1891 (DAZN)"
+"fr": [],
+"sources": [
+"https://www.polsatsport.pl/wiadomosc/2026-11-17/liga-mistrzow-orlen-wisla-plock-one-veszprem-hc-transmisja-tv-i-stream-online/",
+"https://www.teleman.pl/tv/Pilka-Reczna-Mezczyzn-Liga-Mistrzow-2693970"
 ],
 "other": [
 {
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
+"country": "Poland",
+"ch": "Polsat Sport 2"
 },
 {
-"country": "Germany",
-"ch": "MagentaSport"
+"country": "Poland",
+"ch": "Polsat Box Go (streaming)"
 }
 ],
-"sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
-"https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl",
-"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
-"https://www.advanced-television.com/?p=292774"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401910007",
 "match": "Cleveland Cavaliers - Memphis Grizzlies",
 "kickoff": 1795046400.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1377,7 +1343,7 @@
 "match_id": "401910008",
 "match": "Indiana Pacers - Houston Rockets",
 "kickoff": 1795046400.0,
-"at": 1794986252.5787542,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1385,30 +1351,23 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"NBA League Pass (streaming)"
+],
+"sources": [
+"https://www.foxsports.com/nba/houston-rockets-vs-indiana-pacers-nov-18-2026-game-boxscore-106744",
+"https://www.espn.com/nba/game/_/gameId/401910008/rockets-pacers",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.tv-direct.fr/sport-direct/basket/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
+"country": "United States",
+"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1795,7 +1754,7 @@
 "match_id": "187509",
 "match": "Daniil Medvedev - Carlos Alcaraz",
 "kickoff": 1795006800.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1820,7 +1779,7 @@
 "match_id": "187514",
 "match": "Frances Tiafoe - Flavio Cobolli",
 "kickoff": 1795030200.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1845,7 +1804,7 @@
 "match_id": "api:soccer:1645824",
 "match": "Zemun - Radnicki 1923",
 "kickoff": 1795023000.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {
 "h": {
@@ -1884,7 +1843,7 @@
 "match_id": "api:basketball:503573",
 "match": "Frankfurt - Venezia",
 "kickoff": 1795026600.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1914,7 +1873,7 @@
 "match_id": "api:basketball:512378",
 "match": "Nevezis - Rytas",
 "kickoff": 1795020600.0,
-"at": 1794986404.1356277,
+"at": 1794986570.619811,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1938,6 +1897,287 @@
 "comp": false,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "api:handball:197911",
+"match": "Paris 92 W - Dijon W",
+"kickoff": 1795026600.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV (streaming)"
+],
+"sources": [
+"https://ligue-feminine-handball.fr/en-live/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:197914",
+"match": "Nice W - Chambray Touraine W",
+"kickoff": 1795028400.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV (streaming)"
+],
+"sources": [
+"https://ligue-feminine-handball.fr/en-live/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:197916",
+"match": "Brest Bretagne W - Saint Amand W",
+"kickoff": 1795028400.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV (streaming)"
+],
+"sources": [
+"https://ligue-feminine-handball.fr/en-live/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401928518",
+"match": "Portugalete - Real Unión",
+"kickoff": 1795024800.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Portugalete",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Real Unión",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://selectra.es/internet-telefono/deportes/futbol/copa-del-rey"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://selectra.es/internet-telefono/deportes/futbol/copa-del-rey",
+"https://www.movistar.es/tv/agenda-deportiva/calendario-partidos-copa-del-rey"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "LaLiga TV por Movistar Plus+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401928500",
+"match": "Reus FCR - Barakaldo",
+"kickoff": 1795030200.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Reus FCR",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Barakaldo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://selectra.es/internet-telefono/deportes/futbol/copa-del-rey"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://selectra.es/internet-telefono/deportes/futbol/copa-del-rey",
+"https://www.movistar.es/tv/agenda-deportiva/calendario-partidos-copa-del-rey"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "LaLiga TV por Movistar Plus+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "186805",
+"match": "Sofia Costoulas - Guiomar Maristany Zuleta De Reales",
+"kickoff": 1795012200.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming"
+],
+"other": [
+{
+"country": "Chile",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186803",
+"match": "Polona Hercog - Rebeka Masarova",
+"kickoff": 1795017600.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming"
+],
+"other": [
+{
+"country": "Chile",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186807",
+"match": "Nadia Podoroska - Leyre Romero Gormaz",
+"kickoff": 1795023000.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming"
+],
+"other": [
+{
+"country": "Chile",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186802",
+"match": "Laura Samson - Ariana Geerlings",
+"kickoff": 1795041000.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming"
+],
+"other": [
+{
+"country": "Chile",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401928524",
+"match": "Minera - FC Cartagena",
+"kickoff": 1795030200.0,
+"at": 1794986570.619811,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Minera",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Cartagena",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://selectra.es/internet-telefono/deportes/futbol/copa-del-rey"
+],
+"introuvable": {
+"recherches": [
+"Copa del Rey primera ronda 18 noviembre 2026 partidos TV horario canales Movistar RTVE Teledeporte",
+"Deportiva Minera Cartagena Copa del Rey dónde ver televisión canal 18 noviembre",
+"Minera Cartagena Copa del Rey 18 noviembre 2026 emisión directo FC Cartagena TV streaming dónde ver",
+"futbolenlatv.es Copa del Rey 18/11/2026 (page)",
+"livesoccertv.com schedules 2026-11-18 (page)"
+]
 }
 }
 ]
