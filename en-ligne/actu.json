@@ -1,6 +1,6 @@
 {
 "day": "20261118",
-"made": 1794986570.619811,
+"made": 1795014994.9960792,
 "rec": [
 {
 "match_id": "api:soccer:1645811",
@@ -1374,7 +1374,7 @@
 "match_id": "401910009",
 "match": "Miami Heat - Milwaukee Bucks",
 "kickoff": 1795046400.0,
-"at": 1794986252.5787542,
+"at": 1795014994.9960792,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1382,37 +1382,24 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-}
+"beIN Sports 1",
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.agendatv-basket.com/competition/programme-tv-nba",
+"https://programmetv.ouest-france.fr/sport/basket-ball/basket-ball-nba-m210217127/basket-ball-nba-c374347433/",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401910010",
 "match": "Orlando Magic - Philadelphia 76ers",
 "kickoff": 1795046400.0,
-"at": 1794986252.5787542,
+"at": 1795014994.9960792,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1420,37 +1407,33 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"NBA League Pass (streaming)"
+],
+"sources": [
+"https://www.nba.com/magic/game/0022600261-sixers-vs-magic-orlando-fl-11-18-2026",
+"https://www.livesportsontv.com/league/nba",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
 },
 {
-"country": "Canada",
-"ch": "TSN"
+"country": "United States",
+"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401910011",
 "match": "Brooklyn Nets - Chicago Bulls",
 "kickoff": 1795048200.0,
-"at": 1794986252.5787542,
+"at": 1795014994.9960792,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1458,37 +1441,33 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"NBA League Pass (streaming)"
+],
+"sources": [
+"https://www.bleachernation.com/how-to-watch/2026/11/17/nets-vs-bulls-free-live-stream-tv-channel-how-to-watch-2/",
+"https://www.livesportsontv.com/league/nba",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
+"country": "United States",
+"ch": "YES"
 },
 {
-"country": "Canada",
-"ch": "TSN"
+"country": "United States",
+"ch": "CHSN"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401910012",
 "match": "Toronto Raptors - Washington Wizards",
 "kickoff": 1795048200.0,
-"at": 1794986252.5787542,
+"at": 1795014994.9960792,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1496,30 +1475,27 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"NBA League Pass (streaming)"
+],
+"sources": [
+"https://www.livesportsontv.com/league/nba",
+"https://www.sportstoday.ca/league/nba",
+"https://tv-sports.fr/basket/toronto-raptors-washington-wizards-nba-e4552068/",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
+"country": "Canada",
+"ch": "TSN+"
 },
 {
 "country": "Canada",
-"ch": "TSN"
+"ch": "RDS"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1547,6 +1523,22 @@
 {
 "country": "Canada",
 "ch": "TSN"
+},
+{
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
+},
+{
+"country": "United States",
+"ch": "DAZN"
+},
+{
+"country": "United States",
+"ch": "YES"
+},
+{
+"country": "United States",
+"ch": "CHSN"
 }
 ],
 "sources": [
@@ -1585,6 +1577,22 @@
 {
 "country": "Canada",
 "ch": "TSN"
+},
+{
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
+},
+{
+"country": "United States",
+"ch": "DAZN"
+},
+{
+"country": "United States",
+"ch": "YES"
+},
+{
+"country": "United States",
+"ch": "CHSN"
 }
 ],
 "sources": [
@@ -1623,6 +1631,22 @@
 {
 "country": "Canada",
 "ch": "TSN"
+},
+{
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
+},
+{
+"country": "United States",
+"ch": "DAZN"
+},
+{
+"country": "United States",
+"ch": "YES"
+},
+{
+"country": "United States",
+"ch": "CHSN"
 }
 ],
 "sources": [
@@ -1661,6 +1685,22 @@
 {
 "country": "Canada",
 "ch": "TSN"
+},
+{
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
+},
+{
+"country": "United States",
+"ch": "DAZN"
+},
+{
+"country": "United States",
+"ch": "YES"
+},
+{
+"country": "United States",
+"ch": "CHSN"
 }
 ],
 "sources": [
@@ -1699,6 +1739,22 @@
 {
 "country": "Canada",
 "ch": "TSN"
+},
+{
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
+},
+{
+"country": "United States",
+"ch": "DAZN"
+},
+{
+"country": "United States",
+"ch": "YES"
+},
+{
+"country": "United States",
+"ch": "CHSN"
 }
 ],
 "sources": [
@@ -1737,6 +1793,22 @@
 {
 "country": "Canada",
 "ch": "TSN"
+},
+{
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
+},
+{
+"country": "United States",
+"ch": "DAZN"
+},
+{
+"country": "United States",
+"ch": "YES"
+},
+{
+"country": "United States",
+"ch": "CHSN"
 }
 ],
 "sources": [

@@ -32,7 +32,7 @@
 "https://atleetti.fi/liiga/"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794986570.619811
+"stream_at": 1795014994.9960792
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -235,6 +235,22 @@
 {
 "country": "Canada",
 "ch": "TSN"
+},
+{
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
+},
+{
+"country": "United States",
+"ch": "DAZN"
+},
+{
+"country": "United States",
+"ch": "YES"
+},
+{
+"country": "United States",
+"ch": "CHSN"
 }
 ],
 "none": false,
@@ -247,7 +263,7 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794468385.7461703
+"stream_at": 1795014994.9960792
 },
 "Portugal · Segunda Liga": {
 "fr": [],
@@ -334,7 +350,7 @@
 "https://www.advanced-television.com/?p=292774"
 ],
 "at": 1794324152.886475,
-"stream_at": 1794986570.619811
+"stream_at": 1795014994.9960792
 },
 "Italy · Serie A1 Women": {
 "fr": [],
@@ -517,7 +533,7 @@
 "https://www.tvbolden.dk/handbold-kvindeligaen/"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1794986570.619811
+"stream_at": 1795014994.9960792
 },
 "Austria · ICE Hockey League": {
 "fr": [],
@@ -535,7 +551,7 @@
 "https://aktionen.sporteurope.tv/ice-hockey-league/"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1794986570.619811
+"stream_at": 1795014994.9960792
 },
 "Germany · DHB Pokal": {
 "fr": [],
@@ -593,7 +609,7 @@
 "https://www.espn.com/nba/story/_/id/50462110/where-nba-g-league-2026-27-season"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1794986570.619811
+"stream_at": 1795014994.9960792
 },
 "Europe · EHF European League": {
 "fr": [],
@@ -661,7 +677,7 @@
 "https://www.dazn.com/en-US/news/basketball/basketball-champions-league-schedule-fixtures-how-to-watch-tv-channel-streaming-fixtures-dates-venues-courtside-1981/adgrwccp8kt61oehracq7uqs4"
 ],
 "at": 1794986372.7706137,
-"stream_at": 1794986570.619811
+"stream_at": 1795014994.9960792
 },
 "WTA · LP Open by IND": {
 "fr": [],
@@ -676,6 +692,6 @@
 "https://www.wtatennis.com/streaming"
 ],
 "at": 1794986507.290238,
-"stream_at": 1794986570.619811
+"stream_at": 1795014994.9960792
 }
 }
