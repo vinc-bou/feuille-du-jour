@@ -251,6 +251,10 @@
 {
 "country": "United States",
 "ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "NBA TV"
 }
 ],
 "none": false,
@@ -263,7 +267,7 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795014994.9960792
+"stream_at": 1795072813.413823
 },
 "Portugal · Segunda Liga": {
 "fr": [],
@@ -428,7 +432,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1794928817.3266978
+"stream_at": 1795072813.413823
 },
 "Australia · NBL": {
 "fr": [],
@@ -584,10 +588,12 @@
 "none": false,
 "sources": [
 "https://www.dslweb.de/eishockey-live.php",
-"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433"
+"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433",
+"https://www.magentasport.de/eishockey/del",
+"https://www.straubing-tigers.de/tigers-vor-auswaertsspiel-in-krefeld-und-heimduell-mit-dem-deutschen-meister/"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1794468385.7461703
+"stream_at": 1795072813.413823
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -689,9 +695,71 @@
 ],
 "none": false,
 "sources": [
-"https://www.wtatennis.com/streaming"
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2076/colina/2026/live"
 ],
 "at": 1794986507.290238,
-"stream_at": 1795014994.9960792
+"stream_at": 1795072813.413823
+},
+"ATP · Nitto ATP Finals": {
+"fr": [
+"Eurosport 1",
+"HBO Max - option Eurosport (streaming)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.tv-direct.fr/actualites/atp-finals-2026-chaine-tv-calendrier-diffusion/",
+"https://wesportfr.com/atp-finals-2026-horaires-chaine-tv-programme-arthur-fils/",
+"https://www.echosdunet.net/tv/actualites/arthur-fils-rafael-jodar-masters-turin-17-novembre-2026-eurosport"
+],
+"at": 1795072637.392107,
+"stream_at": 1795072813.413823
+},
+"Sweden · SHL": {
+"fr": [],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Sport Live 3"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Play (streaming)"
+},
+{
+"country": "Sweden",
+"ch": "TV12"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Sport Live 1"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Sportkanalen"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Hockey"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Sport Live 2"
+},
+{
+"country": "Sweden",
+"ch": "TV4 Sport Live 4"
+}
+],
+"none": false,
+"sources": [
+"https://www.tvsporten.nu/liga/shl",
+"https://www.tvmatchen.nu/ishockey/shl",
+"https://www.tv4.se/shl",
+"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/"
+],
+"at": 1795072680.6141064,
+"stream_at": 1795072813.413823
 }
 }
