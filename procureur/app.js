@@ -3,6 +3,8 @@ const key = 'procureur-v1';
 let state = JSON.parse(localStorage.getItem(key) || '{}');
 state.settings ||= { minOdd: 1.60, bankroll: 100, stakePct: 2, source: DEFAULT_SOURCE };
 state.ledger ||= [];
+// Registre automatique : une sélection doit être figée avant le match pour être mesurable.
+state.archive ||= [];
 state.dismissed ||= [];
 state.snapshot ||= null;
 
@@ -68,18 +70,34 @@ function addLedger(b, stake) {
   if (state.ledger.some(x => x.id === b.id && x.day === new Date().toISOString().slice(0,10))) return;
   state.ledger.unshift({ id:b.id, day:new Date().toISOString().slice(0,10), match:b.matchName || 'Match', label:b.label, odd:b.odd, stake, status:b.status, result:'attente', p:b.p, marketProb:b.marketProb||null, edge:b.p*b.odd-1, snapshotAt:Date.now(), model:'procureur-v1' }); save(); renderAll();
 }
+function archiveSelections() {
+  const day = new Date().toISOString().slice(0, 10), frozenAt = Date.now();
+  const stake = Math.min(state.settings.bankroll * state.settings.stakePct / 100, state.settings.bankroll * .03);
+  selections().forEach(b => {
+    const archiveId = `${day}|${b.id}`;
+    if (state.archive.some(x => x.archiveId === archiveId)) return;
+    state.archive.unshift({ archiveId, id:b.id, day, frozenAt, match:b.matchName || 'Match', label:b.label, odd:b.odd, stake,
+      status:b.status, result:'attente', p:b.p, marketProb:b.marketProb || null, edge:b.p*b.odd-1,
+      model:'procureur-v1', origin:'sélection automatique figée' });
+  });
+}
 function renderValue() { const values=valueBets(), root=$('#value-list'); root.innerHTML=values.length?values.map(b=>`<article class="panel value-card"><p class="eyebrow">VALUE ESTIMÉE ${pct(b.edge)}</p><h3>${esc(b.matchName)}</h3><p>${esc(b.label)}</p><div><strong>Cote Winamax relevée : ${fmt(b.odd)}</strong><span>Repère théorique : ${fmt(b.fair)} · Probabilité modèle : ${pct(b.p)}</span></div><p class="note">À vérifier au moment de jouer : la cote réelle peut avoir changé.</p></article>`).join(''):'<article class="panel"><h3>Aucune value validée.</h3><p>C’est un résultat normal : le Procureur refuse les écarts excessifs et les cotes longues non testées.</p></article>'; }
 function renderLedger() {
-  const settled = state.ledger.filter(x=>x.result !== 'attente'), wins = settled.filter(x=>x.result === 'gagné');
+  const rows = [...state.archive, ...state.ledger].sort((a,b)=>(b.frozenAt||b.snapshotAt||0)-(a.frozenAt||a.snapshotAt||0));
+  const settled = rows.filter(x=>x.result !== 'attente'), wins = settled.filter(x=>x.result === 'gagné');
   const pnl = settled.reduce((s,x)=>s+(x.result==='gagné'?x.stake*(x.odd-1):x.result==='perdu'?-x.stake:0),0);
-  $('#ledger-kpis').innerHTML = [[state.ledger.length,'DÉCISIONS'],[settled.length ? pct(wins.length/settled.length):'—','RÉUSSITE'],[`${pnl>=0?'+':''}${fmt(pnl)} €`,'RÉSULTAT'],[settled.length?`${fmt(pnl/settled.reduce((s,x)=>s+x.stake,0)*100)} %`:'—','ROI']].map(([v,l])=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`).join('');
-  $('#ledger-rows').innerHTML = state.ledger.length ? state.ledger.map((x,i)=>`<tr><td>${new Date(x.day).toLocaleDateString('fr-FR')}</td><td><strong>${esc(x.match)}</strong><br><small>${esc(x.label)}</small></td><td>${fmt(x.odd)}</td><td>${fmt(x.stake)} €</td><td>${esc(x.status)}</td><td><select class="result" data-row="${i}"><option ${x.result==='attente'?'selected':''}>attente</option><option ${x.result==='gagné'?'selected':''}>gagné</option><option ${x.result==='perdu'?'selected':''}>perdu</option><option ${x.result==='annulé'?'selected':''}>annulé</option></select></td><td><button class="delete" data-delete="${i}" aria-label="Supprimer">×</button></td></tr>`).join('') : '<tr><td colspan="7">Aucune décision enregistrée.</td></tr>';
-  document.querySelectorAll('[data-row]').forEach(el=>el.onchange=e=>{state.ledger[+e.target.dataset.row].result=e.target.value;save();renderAll();});
-  document.querySelectorAll('[data-delete]').forEach(el=>el.onclick=e=>{state.ledger.splice(+e.target.dataset.delete,1);save();renderAll();});
+  $('#ledger-kpis').innerHTML = [[rows.length,'DÉCISIONS FIGÉES'],[settled.length ? pct(wins.length/settled.length):'—','RÉUSSITE'],[`${pnl>=0?'+':''}${fmt(pnl)} €`,'RÉSULTAT'],[settled.length?`${fmt(pnl/settled.reduce((s,x)=>s+x.stake,0)*100)} %`:'—','ROI']].map(([v,l])=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`).join('');
+  $('#ledger-rows').innerHTML = rows.length ? rows.map(x => {
+    const frozen = x.frozenAt ? `figé ${new Date(x.frozenAt).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})}` : 'ajout manuel';
+    const action = x.archiveId ? '<small>figé</small>' : `<button class="delete" data-delete-id="${esc(x.id)}" aria-label="Supprimer">×</button>`;
+    return `<tr><td>${new Date(x.day).toLocaleDateString('fr-FR')}<br><small>${frozen}</small></td><td><strong>${esc(x.match)}</strong><br><small>${esc(x.label)} · modèle ${pct(x.p)}</small></td><td>${fmt(x.odd)}</td><td>${fmt(x.stake)} €</td><td>${esc(x.origin||x.status)}</td><td><select class="result" data-id="${esc(x.archiveId||x.id)}"><option ${x.result==='attente'?'selected':''}>attente</option><option ${x.result==='gagné'?'selected':''}>gagné</option><option ${x.result==='perdu'?'selected':''}>perdu</option><option ${x.result==='annulé'?'selected':''}>annulé</option></select></td><td>${action}</td></tr>`;
+  }).join('') : '<tr><td colspan="7">Aucune décision figée : actualisez le Procureur pour enregistrer le premier bulletin.</td></tr>';
+  document.querySelectorAll('[data-id]').forEach(el=>el.onchange=e=>{const id=e.target.dataset.id,x=state.archive.find(v=>v.archiveId===id)||state.ledger.find(v=>v.id===id);if(x){x.result=e.target.value;save();renderAll();}});
+  document.querySelectorAll('[data-delete-id]').forEach(el=>el.onclick=e=>{const i=state.ledger.findIndex(v=>v.id===e.target.dataset.deleteId);if(i>=0){state.ledger.splice(i,1);save();renderAll();}});
 }
 function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderLab() {
-  const done=state.ledger.filter(x=>x.result==='gagné'||x.result==='perdu');
+  const done=[...state.archive,...state.ledger].filter(x=>x.result==='gagné'||x.result==='perdu');
   $('#lab-title').textContent = done.length >= 30 ? 'Échantillon exploitable' : `${done.length}/30 résultats pour un premier contrôle`;
   const tracked=done.filter(x=>Number.isFinite(Number(x.p))), observed=tracked.filter(x=>x.result==='gagné').length, expected=tracked.reduce((s,x)=>s+Number(x.p),0);
   $('#lab-copy').textContent = done.length >= 30 ? `Historique réglé : ${observed} gagnés pour ${fmt(expected)} attendus par le modèle. Comparez ce chiffre au ROI, sans conclure sur un seul mois.` : `Le Procureur reste prudent : ${tracked.length} décisions avec probabilité figée, ${observed} gagnées pour ${fmt(expected)} attendus. Il faut 30 résultats réglés.`;
@@ -122,7 +140,7 @@ async function refresh() {
       const total=(h?1/h:0)+(d?1/d:0)+(a?1/a:0);
       matches.push({id:`winamax:${index}`,home:we.h,away:we.a,homeS:{n:0,form:''},awayS:{n:0,form:''},p:total?{home:(1/h)/total,draw:(1/d)/total,away:(1/a)/total}:{home:0,draw:0,away:0},when:new Date(Number(we.t)).toISOString(),markets:we.o||{},competition:we.lg||'Winamax',independent:false});
     });
-    state.snapshot={analyses:[],top:raw,others:[],source:'espn+winamax',at:Date.now()}; state.matches=matches; state.winamax=wx; state.dismissed=[]; save(); setSource(`Moteur indépendant · ${raw.length} cotes Winamax`,true);
+    state.snapshot={analyses:[],top:raw,others:[],source:'espn+winamax',at:Date.now()}; state.matches=matches; state.winamax=wx; state.dismissed=[]; archiveSelections(); save(); setSource(`Moteur indépendant · ${raw.length} cotes Winamax · ${state.archive.length} décisions figées`,true);
   }
   catch(e){ setSource('Source indisponible'); }
   finally{$('#refresh').disabled=false;renderAll();}
@@ -141,6 +159,6 @@ $('#close-dialog').onclick=()=>$('#match-dialog').close();
 function searchMatch(){const terms=normName($('#match-search').value).split(' ').filter(x=>x&&!['vs','v','contre'].includes(x));if(!terms.length)return;const m=(state.matches||[]).find(x=>{const name=normName(`${x.home} ${x.away}`);return terms.every(t=>name.includes(t))});if(m)showAnalysis(m);else setSource('Match absent du dernier relevé Winamax')}
 $('#search-button').onclick=searchMatch;$('#match-search').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();searchMatch()}};
 $('#settings-form').onsubmit=e=>{e.preventDefault();state.settings={minOdd:+$('#min-odd').value,bankroll:+$('#bankroll').value,stakePct:+$('#stake-pct').value,source:$('#source-url').value.trim()||DEFAULT_SOURCE};save();renderAll();};
-$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({settings:state.settings,ledger:state.ledger},null,2)],{type:'application/json'}));a.download='procureur-journal.json';a.click();URL.revokeObjectURL(a.href)};
+$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({settings:state.settings,archive:state.archive,ledger:state.ledger},null,2)],{type:'application/json'}));a.download='procureur-journal.json';a.click();URL.revokeObjectURL(a.href)};
 document.querySelectorAll('.nav').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.nav,.page').forEach(el=>el.classList.remove('active'));btn.classList.add('active');$('#'+btn.dataset.page).classList.add('active');$('#title').textContent=btn.textContent;});
 setSource(state.snapshot?'Analyse locale disponible':'Source en attente',!!state.snapshot);renderAll();

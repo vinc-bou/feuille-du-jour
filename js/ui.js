@@ -1494,7 +1494,7 @@ ${App.compte.html()}
       dateline(); render(); await pollLive();
     }
     // Jours manqués (app pas ouverte ce jour-là) : on relit les analyses archivées des 7 derniers jours
-    await App.engine.catchUp([1, 2, 3, 4, 5, 6, 7].map(i => d.window(-i).key)).then(n => { if (n) render(); }).catch(() => {});
+    await App.engine.catchUp([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(i => d.window(-i).key)).then(n => { if (n) render(); }).catch(() => {});
     // Vérifie en arrière-plan les résultats des jours précédents (historique), y compris sur téléphone
     App.engine.settleAll().then(n => { if (n) render(); }).catch(() => {});
   })();

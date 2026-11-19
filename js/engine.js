@@ -561,16 +561,24 @@ App.engine = (() => {
     } catch (e) { return null; }
   }
   // Rattrapage : l'historique et le portefeuille ne s'enregistrent que si l'app est ouverte le jour même.
-  // Pour chaque jour des 7 derniers jours absent de l'historique, on relit l'analyse archivée et on l'enregistre.
+  // Même si le jour existe déjà dans l'historique, le portefeuille peut manquer : on relit alors
+  // l'archive et on réinjecte ses propres choix sans écraser un résultat déjà réglé.
   async function catchUp(keys) {
-    const have = new Set((await App.db.all('history')).map(([k]) => k.split('|')[0]));
+    const have = new Map();
+    for (const [k, v] of await App.db.all('history')) {
+      const day = k.split('|')[0];
+      if (!have.has(day)) have.set(day, []);
+      have.get(day).push(v);
+    }
     let n = 0;
     for (const key of keys) {
-      if (have.has(key)) continue;
+      const existing = have.get(key) || [];
       const r = await loadDay(key);
       if (!r || !r.top || !r.top.length) continue;
-      await saveHistory(key, r.top, r.combos, r.ranAt, r.app || []);
-      n++;
+      // Les vieilles archives sans portefeuille restent transparentes : on n'invente aucun pari.
+      const app = r.app || [];
+      const appIds = new Set(existing.filter(v => v.app).map(v => v.bet && v.bet.id));
+      if (!existing.length || app.some(x => !appIds.has(x.id))) { await saveHistory(key, r.top, r.combos, r.ranAt, app); n++; }
     }
     return n;
   }
