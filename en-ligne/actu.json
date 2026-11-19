@@ -1,12 +1,12 @@
 {
 "day": "20261119",
-"made": 1795072813.413823,
+"made": 1795072995.6952446,
 "rec": [
 {
 "match_id": "api:soccer:1492458",
 "match": "Vasco DA Gama - Internacional",
 "kickoff": 1795127400.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {
 "h": {
@@ -136,7 +136,7 @@
 "match_id": "api:soccer:1492459",
 "match": "Vitoria - RB Bragantino",
 "kickoff": 1795127400.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {
 "h": {
@@ -280,7 +280,7 @@
 "match_id": "api:soccer:1650501",
 "match": "Penarol - Cerro Largo",
 "kickoff": 1795116600.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {
 "h": {
@@ -342,7 +342,7 @@
 "match_id": "api:basketball:501245",
 "match": "Illawarra Hawks - Adelaide",
 "kickoff": 1795077000.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -373,7 +373,7 @@
 "match_id": "186809",
 "match": "Carole Monnet - Lucia Bronzetti",
 "kickoff": 1795098600.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -399,7 +399,7 @@
 "match_id": "186808",
 "match": "Veronika Erjavec - Valeriya Strakhova",
 "kickoff": 1795104000.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -425,12 +425,21 @@
 "match_id": "api:basketball:516978",
 "match": "Osceola Magic - Austin Toros Spurs",
 "kickoff": 1795104000.0,
-"at": 1795072506.9247959,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Osceola Magic Austin Spurs G League November 19 2026 how to watch live stream NBA App",
+"NBA G League 2026-27 how to watch games NBA App NBA.com",
+"NBA G League how to watch 2026-27 season nba.com news",
+"Osceola Magic week ahead broadcast ESPN+ FanDuel",
+"NBA G League free streaming games thedesk 2026"
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -456,7 +465,7 @@
 "match_id": "api:volleyball:208336",
 "match": "Norwid Czestochowa - Projekt Warszawa",
 "kickoff": 1795105800.0,
-"at": 1795072506.9247959,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -464,34 +473,48 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.polsatsport.pl/wiadomosc/2026-11-18/tauron-liga-neonet-norwid-czestochowa-pge-projekt-warszawa-transmisja-tv-oraz-stream-online/",
+"https://www.mecze24.pl/transmisje/norwid-czestochowa-projekt-warszawa-gdzie-ogladac-19-11-2026"
+],
 "other": [
 {
 "country": "Poland",
-"ch": "Polsat Sport"
+"ch": "Polsat Sport 1"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport Extra 2"
 },
 {
 "country": "Poland",
 "ch": "Polsat Box Go (streaming)"
 }
 ],
-"sources": [
-"https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
-"https://www.thesportsdb.com/league/5619-polish-plusliga",
-"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:basketball:516979",
 "match": "Memphis Hustle - Texas Legends",
 "kickoff": 1795105800.0,
-"at": 1795072506.9247959,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Memphis Hustle Texas Legends November 19 2026 how to watch G League stream",
+"NBA G League 2026-27 how to watch games NBA App NBA.com",
+"NBA G League ESPN 2026-27 150 games schedule",
+"NBA G League free streaming games 2026 NBA app",
+"thestreamable how to watch NBA G League season"
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -517,7 +540,7 @@
 "match_id": "api:hockey:425901",
 "match": "Tappara - Vaasan Sport",
 "kickoff": 1795105800.0,
-"at": 1795072506.9247959,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -525,48 +548,40 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://sportschedule.tv/sport_event/tappara-vs-vaasan-sport",
+"https://liiga.fi/fi/ottelut"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
-},
-{
-"country": "Finland",
 "ch": "MTV Katsomo (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV3 / MTV Sub (Liiga)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+ (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+ Urheilu (streaming)"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga",
-"https://atleetti.fi/liiga/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:volleyball:218687",
 "match": "Fino Kaposvar SE - HAOK Mladost",
 "kickoff": 1795107600.0,
-"at": 1795072506.9247959,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Fino Kaposvár HAOK Mladost where to watch CEV Champions League Volley 19 November 2026",
+"Fino Kaposvár Mladost CEV Champions League live stream qualification round",
+"Fino Kaposvár Mladost röplabda Bajnokok Ligája közvetítés Network4",
+"Mladost Kaposvar odbojka prijenos Liga prvaka HT",
+"championsleague.cev.eu broadcasters 2026/27 Hungary Croatia"
+]
+},
 "tv": {
 "fr": [
 "DAZN Courtside 1891 (streaming)",
@@ -597,7 +612,7 @@
 "match_id": "E2026_122",
 "match": "Maccabi Rapyd Tel Aviv - Dubai Basketball",
 "kickoff": 1795108500.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -620,7 +635,7 @@
 "match_id": "api:handball:205357",
 "match": "GOG - SC Magdeburg",
 "kickoff": 1795110300.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -647,43 +662,38 @@
 "match_id": "api:handball:205359",
 "match": "Kielce - Barcelona",
 "kickoff": 1795110300.0,
-"at": 1795072506.9247959,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN Courtside 1891 (streaming)",
-"Courtside 1891 (DAZN)"
+"fr": [],
+"sources": [
+"https://www.polsatsport.pl/wiadomosc/2026-11-18/liga-mistrzow-industria-kielce-fc-barcelona-transmisja-tv-i-stream-online/",
+"https://satkurier.pl/news/254100/wisla-plock-veszprm-i-industria-kielce-bara-w-lm-ehf.html"
 ],
 "other": [
 {
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
+"country": "Poland",
+"ch": "Polsat Sport 3"
 },
 {
-"country": "Germany",
-"ch": "MagentaSport"
+"country": "Poland",
+"ch": "Polsat Box Go (streaming)"
 }
 ],
-"sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
-"https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl",
-"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
-"https://www.advanced-television.com/?p=292774"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_121",
 "match": "Zalgiris Kaunas - Panathinaikos Aktor Athens",
 "kickoff": 1795111200.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -706,32 +716,45 @@
 "match_id": "api:soccer:1551379",
 "match": "FC Fredericia - Hillerød",
 "kickoff": 1795111200.0,
-"at": 1795072506.9247959,
+"at": 1795072995.6952446,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Fredericia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hillerød",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvsporten.dk/program/fc-fredericia-hillerd-1901316",
+"https://www.tvmatchen.nu/match/fc-fredericia-hillerod-1901316"
+],
 "other": [
 {
 "country": "Denmark",
-"ch": "Viaplay"
+"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://www.svgeurope.org/blog/news-roundup/viaplay-group-extends-danish-3f-superliga-football-rights-to-2030/",
-"https://www.sportbusiness.com/news/nent-to-stream-all-danish-1st-division-matches-on-viaplay/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186806",
 "match": "Irene Burillo - Anastasia Zolotareva",
 "kickoff": 1795113000.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -757,7 +780,7 @@
 "match_id": "api:hockey:433725",
 "match": "Krefeld Pinguine - Straubing Tigers",
 "kickoff": 1795113000.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -788,7 +811,7 @@
 "match_id": "E2026_124",
 "match": "Fc Bayern Munich - Kosner Baskonia Vitoria-Gasteiz",
 "kickoff": 1795114800.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -811,7 +834,7 @@
 "match_id": "api:hockey:428894",
 "match": "Lausanne - Zurich",
 "kickoff": 1795114800.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -842,7 +865,7 @@
 "match_id": "E2026_123",
 "match": "Armani Olimpia Milan - Fenerbahce Tarfin Istanbul",
 "kickoff": 1795116600.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -865,7 +888,7 @@
 "match_id": "api:volleyball:208337",
 "match": "Kedzierzyn-Kozle - Barkom",
 "kickoff": 1795116600.0,
-"at": 1795072506.9247959,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -873,29 +896,34 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.polsatsport.pl/wiadomosc/2026-11-18/tauron-liga-zaksa-kedzierzyn-kozle-jastrzebie-barkom-transmisja-tv-oraz-stream-online/",
+"https://www.mecze24.pl/siatkowka/zaksa-kedzierzyn-kozle-jastrzebie-barkom"
+],
 "other": [
 {
 "country": "Poland",
-"ch": "Polsat Sport"
+"ch": "Polsat Sport 1"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport Extra 2"
 },
 {
 "country": "Poland",
 "ch": "Polsat Box Go (streaming)"
 }
 ],
-"sources": [
-"https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
-"https://www.thesportsdb.com/league/5619-polish-plusliga",
-"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_126",
 "match": "Paris Basketball - Hapoel Ibi Tel Aviv",
 "kickoff": 1795117500.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -919,43 +947,33 @@
 "match_id": "api:handball:205356",
 "match": "Sporting - Din. Bucuresti",
 "kickoff": 1795117500.0,
-"at": 1795072506.9247959,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN Courtside 1891 (streaming)",
-"Courtside 1891 (DAZN)"
+"fr": [],
+"sources": [
+"https://portal.fpa.pt/2026/11/ehf-champions-league-sporting-da-primeiro-passo-no-main-round-em-duelo-portugues/",
+"https://www.zerozero.pt/jogo/2026-11-19-sporting-cs-dinamo-bucuresti/12821828"
 ],
 "other": [
 {
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
+"country": "Portugal",
+"ch": "Sporting TV"
 }
 ],
-"sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
-"https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl",
-"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
-"https://www.advanced-television.com/?p=292774"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "api:handball:205358",
 "match": "MT Melsungen - PSG",
 "kickoff": 1795117500.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -978,7 +996,7 @@
 "match_id": "E2026_125",
 "match": "Valencia Basket - Virtus Bologna",
 "kickoff": 1795118400.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1001,7 +1019,7 @@
 "match_id": "186804",
 "match": "Andrea Lazaro Garcia - Fernanda Labrana",
 "kickoff": 1795125600.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1027,7 +1045,7 @@
 "match_id": "401910019",
 "match": "Memphis Grizzlies - Golden State Warriors",
 "kickoff": 1795136400.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1050,7 +1068,7 @@
 "match_id": "401910020",
 "match": "Milwaukee Bucks - Portland Trail Blazers",
 "kickoff": 1795136400.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1073,7 +1091,7 @@
 "match_id": "401910021",
 "match": "Minnesota Timberwolves - New York Knicks",
 "kickoff": 1795136400.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1103,7 +1121,7 @@
 "match_id": "401910022",
 "match": "San Antonio Spurs - LA Clippers",
 "kickoff": 1795136400.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1126,7 +1144,7 @@
 "match_id": "187507",
 "match": "Rafael Jodar - Ben Shelton",
 "kickoff": 1795093200.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1151,7 +1169,7 @@
 "match_id": "187504",
 "match": "Arthur Fils - Alexander Zverev",
 "kickoff": 1795116600.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1176,7 +1194,7 @@
 "match_id": "api:hockey:425317",
 "match": "Brynas - Luleå",
 "kickoff": 1795111200.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1208,7 +1226,7 @@
 "match_id": "api:hockey:425318",
 "match": "Djurgarden - Skellefteå",
 "kickoff": 1795111200.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1240,7 +1258,7 @@
 "match_id": "api:hockey:425319",
 "match": "Farjestad - Frölunda",
 "kickoff": 1795111200.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1272,7 +1290,7 @@
 "match_id": "api:hockey:425320",
 "match": "Linkoping - HV 71",
 "kickoff": 1795111200.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1304,7 +1322,7 @@
 "match_id": "api:hockey:425321",
 "match": "Malmo - Rögle",
 "kickoff": 1795111200.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1336,7 +1354,7 @@
 "match_id": "api:hockey:425322",
 "match": "Timrå - Orebro",
 "kickoff": 1795111200.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1368,7 +1386,7 @@
 "match_id": "api:hockey:425323",
 "match": "Vaxjo - IF Bjorkloven",
 "kickoff": 1795111200.0,
-"at": 1795072813.413823,
+"at": 1795072995.6952446,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1394,6 +1412,156 @@
 "comp": true,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "api:handball:197698",
+"match": "Dunkerque - Cesson Rennes-Metropole",
+"kickoff": 1795114800.0,
+"at": 1795072995.6952446,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV (streaming)"
+],
+"sources": [
+"https://quatretroistrois.fr/caen-nimes-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-de-starligue/",
+"https://www.lnh.fr/daikin-starligue/news/2026-08-11/daikin-starligue-decouvrez-premieres-affiches-diffusees-bein-sports"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:197697",
+"match": "Caen - Nimes",
+"kickoff": 1795116600.0,
+"at": 1795072995.6952446,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV (streaming)"
+],
+"sources": [
+"https://quatretroistrois.fr/caen-nimes-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-de-starligue/",
+"https://www.lnh.fr/daikin-starligue/news/2026-08-11/daikin-starligue-decouvrez-premieres-affiches-diffusees-bein-sports"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1650500",
+"match": "Boston River - Deportivo Maldonado",
+"kickoff": 1795116600.0,
+"at": 1795072995.6952446,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Boston River",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Deportivo Maldonado",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Dernière journée du Clausura : Deportivo Maldonado (63 pts) doit gagner et espérer un faux pas de Peñarol pour la Tabla Anual ; Boston River n'a plus d'enjeu direct."
+],
+"sources": [
+"https://www.montevideo.com.uy/Deportes/Clausura-tres-partidos-abren-este-jueves-la-ultima-fecha-con-la-tabla-Anual-en-pugna-uc982720"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://libero.pe/futbol-internacional/2026/11/18/partidos-de-hoy-jueves-19-de-noviembre-programacion-horarios-donde-ver-futbol-gratis-441306",
+"https://www.livesoccertv.com/match/boston-river-vs-deportivo-maldonado/4kguzm"
+],
+"other": [
+{
+"country": "Uruguay",
+"ch": "Disney+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1643062",
+"match": "Al-Wasl FC - Hatta SC",
+"kickoff": 1795092300.0,
+"at": 1795072995.6952446,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Al-Wasl FC",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hatta SC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Al-Wasl Hatta UAE Pro League where to watch live stream TV channel",
+"Al-Wasl Hatta where to watch live TV channel 19 November 2026",
+"Al-Wasl Hatta ADNOC Pro League Abu Dhabi Sports STARZPLAY broadcast 2026-27",
+"UAE Pro League 2026-27 broadcast partners TrillerTV Abu Dhabi Sports",
+"uaeproleague.ae 2026-27 broadcast partners where to watch"
+]
+}
+},
+{
+"match_id": "api:soccer:1643063",
+"match": "Al Ain - Al-Dhafra",
+"kickoff": 1795101900.0,
+"at": 1795072995.6952446,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Al Ain",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al-Dhafra",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Al Ain Al-Dhafra UAE Pro League where to watch live stream TV channel",
+"Al Ain Al-Dhafra where to watch live TV channel 19 November 2026",
+"Al Ain Al-Dhafra ADNOC Pro League Abu Dhabi Sports STARZPLAY broadcast 2026-27",
+"UAE Pro League 2026-27 broadcast partners TrillerTV Abu Dhabi Sports",
+"uaeproleague.ae 2026-27 broadcast partners where to watch"
+]
 }
 }
 ]
