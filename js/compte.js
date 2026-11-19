@@ -16,12 +16,14 @@ App.compte = (() => {
     if (!box) return;
     const me = App.backup.who();
     if (!me) { box.innerHTML = '<legend>Mon compte</legend><span class="muted">Version locale : pas de compte.</span>'; return; }
-    let h = `<legend>Mon compte</legend><p style="margin:0 0 8px">Connecté : <b>${esc(me.id)}</b>${me.admin ? ' (administrateur)' : ''} — vos données sont synchronisées sur tous vos appareils.</p>`;
+    let h = `<legend>Mon compte</legend><p style="margin:0 0 8px">Connecté : <b>${esc(me.id)}</b>${me.admin ? ' (administrateur)' : ''} — vos données sont synchronisées sur tous vos appareils.</p>
+      <div class="acct-row" style="margin:0 0 10px"><span><b>Identifiant de connexion</b><br><code>${esc(me.id)}</code></span><span class="muted">Mot de passe protégé — il ne peut pas être relu ni affiché.</span></div>`;
     h += `<details${App.club.get() ? '' : ' open'}><summary>Ma fiche${App.club.get() ? ` (${esc(App.club.get().pseudo)})` : ' — à compléter'}</summary>${App.club.form(App.club.get())}</details>`;
-    if (!me.admin) h += `<p class="muted" style="margin:0 0 8px">Vos paris « Joué » sont visibles par l’administrateur (statistiques du groupe).</p><details><summary>Changer mon mot de passe</summary><div class="acct-form">
+    if (!me.admin) h += `<p class="muted" style="margin:0 0 8px">Vos paris « Joué » sont visibles par l’administrateur (statistiques du groupe).</p>`;
+    h += `<details><summary>Définir un nouveau mot de passe</summary><p class="muted">L’ancien mot de passe n’est jamais affiché. Saisissez-le pour en choisir un nouveau.</p><div class="acct-form">
       <input type="password" id="pw-old" placeholder="Mot de passe actuel" autocomplete="current-password">
       <input type="password" id="pw-new" placeholder="Nouveau (8 caractères au moins)" autocomplete="new-password">
-      <button class="btn2" data-acct="pw">Changer</button></div></details>`;
+      <button class="btn2" data-acct="pw">Enregistrer le nouveau mot de passe</button></div></details>`;
     if (me.admin) {
       let list = [];
       try { list = await call('/api/comptes', 'GET'); } catch (e) { /* rien */ }
