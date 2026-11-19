@@ -6,7 +6,7 @@
 
 const REPO = 'vinc-bou/feuille-du-jour';
 const GH = 'https://api.github.com';
-const CACHE_REV = '20261119-profil-identifiant-1';
+const CACHE_REV = '20261119-admin-password-1';
 // seuls ces fichiers du dépôt sont servis (jamais les scripts, le cache, les résultats du PC…)
 const ALLOWED = [/^index\.html$/, /^cgu\.html$/, /^manifest\.webmanifest$/, /^winamax\.json$/, /^js\/[\w.-]+\.js$/, /^css\/[\w.-]+\.css$/,
   /^icons\/[\w.-]+\.(png|svg|ico)$/, /^en-ligne\/[\w.-]+\.json$/, /^procureur\/[\w.-]+\.(html|js|css|json)$/];
@@ -14,7 +14,8 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=
   json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json', png: 'image/png', svg: 'image/svg+xml', ico: 'image/x-icon' };
 
 /* ---------- Comptes individuels ----------
-   Administrateur : identifiant ADMIN_ID (« vinc » par défaut) + mot de passe = secret APP_PASSWORD.
+   Administrateur : identifiant ADMIN_ID (« vinc » par défaut) + mot de passe initial = secret APP_PASSWORD.
+   Après un changement depuis le profil, son mot de passe est haché dans KV comme les autres comptes.
    Autres comptes : créés par l'administrateur dans les Réglages, rangés dans l'espace KV (clé u:<id>),
    mot de passe haché (PBKDF2 SHA-256, 100 000 tours, sel aléatoire). Session : cookie signé (HMAC) de 180 jours,
    annulé dès que le compte est supprimé ou que son mot de passe change (numéro de version v).
@@ -48,6 +49,7 @@ async function getUser(env, id) {
 }
 async function putUser(env, id, u) { await env.DB.put('u:' + id, JSON.stringify(u)); users.set(id, { u, t: Date.now() }); }
 async function delUser(env, id) { await env.DB.delete('u:' + id); await env.DB.delete('d:' + id); await env.DB.delete('p:' + id); users.delete(id); }
+async function adminUser(env) { return env.DB ? await env.DB.get('u:__admin__', 'json') : null; }
 
 async function session(req, env) {
   if (!env.APP_PASSWORD) return null;
@@ -55,7 +57,10 @@ async function session(req, env) {
   if (!m || +m[3] < Date.now()) return null;
   const [, id, v, exp, sig] = m;
   if (!same(sig, await hmac(env, `${id}.${v}.${exp}`))) return null;
-  if (id === ADMIN(env)) return { id, admin: true };
+  if (id === ADMIN(env)) {
+    const u = await adminUser(env);
+    return (!u || String(u.v) === v) ? { id, admin: true } : null;
+  }
   const u = await getUser(env, id);
   return u && String(u.v) === v ? { id, admin: false } : null;
 }
@@ -85,7 +90,8 @@ async function login(req, env) {
   if (!cgu) return html(LOGIN(false, 'Vous devez accepter les conditions générales d\'utilisation pour entrer.'), 403);
   if (env.APP_PASSWORD && okId(id) && p) {
     if (id === ADMIN(env)) {
-      if (same(await hmac(env, 'pw:' + p), await hmac(env, 'pw:' + env.APP_PASSWORD))) v = 0;
+      const u = await adminUser(env);
+      if (u ? same(await pbkdf2(p, u.salt), u.hash) : same(await hmac(env, 'pw:' + p), await hmac(env, 'pw:' + env.APP_PASSWORD))) v = u ? u.v : 0;
     } else {
       const u = await getUser(env, id);
       if (u && same(await pbkdf2(p, u.salt), u.hash)) {
@@ -153,11 +159,18 @@ async function api(req, env, me, path) {
     }
   }
   if (path === 'api/mdp' && req.method === 'POST') {
-    if (me.admin) return json({ err: "Le mot de passe administrateur se change dans le secret GitHub APP_PASSWORD." }, 400);
     const b = await req.json().catch(() => ({}));
+    if (String(b.nouveau || '').length < 8) return json({ err: 'Nouveau mot de passe trop court (8 caractères au moins).' }, 400);
+    if (me.admin) {
+      const old = await adminUser(env), ancien = String(b.ancien || '');
+      const correct = old ? await same(await pbkdf2(ancien, old.salt), old.hash) : same(await hmac(env, 'pw:' + ancien), await hmac(env, 'pw:' + env.APP_PASSWORD));
+      if (!correct) return json({ err: 'Ancien mot de passe incorrect.' }, 400);
+      const salt = hex(crypto.getRandomValues(new Uint8Array(16)), 16), v = (old ? old.v : 0) + 1;
+      await env.DB.put('u:__admin__', JSON.stringify({ salt, hash: await pbkdf2(String(b.nouveau), salt), v }));
+      return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json', ...SEC, 'Set-Cookie': await cookieFor(env, me.id, v) } });
+    }
     const u = await getUser(env, me.id);
     if (!u || !(await same(await pbkdf2(String(b.ancien || ''), u.salt), u.hash))) return json({ err: 'Ancien mot de passe incorrect.' }, 400);
-    if (String(b.nouveau || '').length < 8) return json({ err: 'Nouveau mot de passe trop court (8 caractères au moins).' }, 400);
     u.salt = hex(crypto.getRandomValues(new Uint8Array(16)));
     u.hash = await pbkdf2(String(b.nouveau), u.salt);
     u.v = (u.v || 0) + 1;
