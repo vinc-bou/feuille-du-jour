@@ -123,8 +123,9 @@ App.valeur = (() => {
     else if (!v.odd) lv = 'Cote à vérifier';
     else if (red) lv = 'À vérifier'; // avantage ≥ 25 % : presque toujours une erreur de cote ou d'appariement -> aucune mise conseillée
     else if (!v.value) lv = 'Non recommandé';
-    else if (signals >= 5 && !risques) lv = 'Confiance';
-    else if (signals >= 3 && risques <= 1) lv = 'Sélection';
+    // il faut des faits PROPRES au match (appuis), pas seulement un bon prix : Confiance ≥ 3 appuis, Sélection ≥ 1
+    else if (signals >= 5 && appui >= 3 && !risques) lv = 'Confiance';
+    else if (signals >= 3 && appui >= 1 && risques <= 1) lv = 'Sélection';
     else if (v.odd >= 3 && signals >= 2) lv = 'Grosse cote';
     else lv = 'Value pure';
     // mise : Kelly 1/4 × fiabilité, plafonnée par niveau, × niveau du tournoi au tennis
