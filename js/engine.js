@@ -102,6 +102,8 @@ App.engine = (() => {
           (byLg[fx.lg] = byLg[fx.lg] || []).push(a);
         } catch (e) { console.warn('Analyse foot', fx, e); }
       });
+      // Météo au coup d'envoi (Open-Meteo) : un fait du match, sans effet sur les probabilités
+      if (!replay && App.meteo) { if (onStep) onStep('Météo des stades…'); try { await App.meteo.attach(analyses.filter(a => a.sport === 'soccer')); } catch (e) { console.warn('Météo', e); } }
       // Surprise de la journée : nombre attendu de favoris battus et matchs pièges
       Object.entries(byLg).forEach(([lg, list]) => {
         const L = leagues[lg];
@@ -360,7 +362,7 @@ App.engine = (() => {
   /* ---------- Historique ---------- */
   // photo de l'analyse du match, gardée avec le pari pour pouvoir réafficher l'analyse approfondie dans l'historique
   const snap = a => !a ? undefined : ({ sport: a.sport, surface: a.surface, bestOf: a.bestOf, conf: a.conf, analysisType: a.analysisType, lh: a.lh, la: a.la,
-    p1: a.p1, pX: a.pX, p2: a.p2, fav: a.fav, market: a.market, tags: a.tags, factors: (a.factors || []).slice(0, 14), dossier: a.dossier || undefined,
+    p1: a.p1, pX: a.pX, p2: a.p2, fav: a.fav, market: a.market, tags: a.tags, factors: (a.factors || []).slice(0, 14), dossier: a.dossier || undefined, meteo: a.meteo || undefined,
     forms: a.forms ? { h: (a.forms.h || []).slice(0, 6).map(x => ({ r: x.r })), a: (a.forms.a || []).slice(0, 6).map(x => ({ r: x.r })) } : undefined,
     standings: a.standings ? { h: a.standings.h && { rank: a.standings.h.rank }, a: a.standings.a && { rank: a.standings.a.rank } } : undefined,
     compo: a.compo && a.compo.why ? { why: a.compo.why.slice(0, 3) } : undefined,

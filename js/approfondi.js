@@ -244,7 +244,14 @@ App.deep = (() => {
     if (e6) contexte.push(`Match à six points : les deux équipes se disputent la même place${e6.aller ? ` ; match aller ${e6.aller}, et dans ce championnat une égalité se départage d’abord aux confrontations directes` : e6.tb === 'gd' ? ' ; en cas d’égalité, c’est la différence de buts qui départage' : ''}.`);
     ['h', 'a'].forEach(k => { const e = EN(k); if (e && e.par && e.par.length) contexte.push(`Même journée, rivaux directs de ${N[k]} : ${e.par.join(', ')}.`); });
     if (side && EN(side) && EN(side).nothing) risques.push(`${N[side]} n’a plus rien à jouer au classement : la motivation peut manquer, surtout en fin de match.`);
-    else if (opp && EN(opp) && EN(opp).nothing && EN(side) && EN(side).lines.length) appui.push(`${N[opp]} n’a plus rien à jouer, alors que ${N[side]} joue gros (${EN(side).lines[0]}).`);
+    // météo au coup d'envoi (Open-Meteo, js/meteo.js)
+    const W = a.meteo;
+    if (W) {
+      contexte.push(`Météo à ${W.city} au coup d’envoi : ${W.txt}${W.cold ? ' (grand froid)' : W.hot ? ' (forte chaleur : rythme qui baisse en 2e période)' : ''}.`);
+      if (W.rough && ['tot', 'htot', 'h1tot', 'team'].includes(s.k) && s.line != null)
+        (s.side === 'o' ? risques : appui).push(`Temps difficile prévu (${W.txt}) : ballon dur à maîtriser, souvent moins d’occasions franches et donc moins de buts.`);
+    }
+    if (opp && !(side && EN(side) && EN(side).nothing) && EN(opp) && EN(opp).nothing && EN(side) && EN(side).lines.length) appui.push(`${N[opp]} n’a plus rien à jouer, alors que ${N[side]} joue gros (${EN(side).lines[0]}).`);
     const vh = D.h.v, va = D.a.v;
     if (vh) rapport.push(venueTxt(H, true, vh) + '.');
     if (va) rapport.push(venueTxt(A, false, va) + '.');

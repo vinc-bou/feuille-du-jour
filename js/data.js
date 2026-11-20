@@ -126,6 +126,8 @@ App.data = (() => {
       h, a, goals, cards, detailsOk,
       hasStats: h.cor !== undefined && !isNaN(h.cor),
       venue: c.venue && c.venue.fullName,
+      city: c.venue && c.venue.address && c.venue.address.city, country: c.venue && c.venue.address && c.venue.address.country,
+      indoor: !!(c.venue && c.venue.indoor),
     };
   }
 
