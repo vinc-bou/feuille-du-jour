@@ -30,7 +30,7 @@ App.deep = (() => {
     const T = n => t.num(n, 1);
     switch (b.sport === 'tennis' ? 't:' + s.k : s.k) {
       case 't:ghcp': { const w = who(s.who, 1), o = opp(s.who, 1), need = Math.floor(L) + 1;
-        return sign === '+' ? `${w} gagne ce pari s'il gagne le match, ou s'il le perd de peu : tant que ${o} ne le devance pas d'au moins ${need} jeux sur l'ensemble du match (par exemple 6-2 6-2 fait 8 jeux d'écart).`
+        return sign === '+' ? `Pari gagné si ${w} remporte le match, ou le perd de peu : tant que ${o} ne fait pas au moins ${need} jeux de plus sur l'ensemble du match (par exemple 6-2 6-2 fait 8 jeux d'écart).`
           : `${w} doit gagner le match avec plus de ${T(L)} jeux d'avance au total.`; }
       case 't:games': return `Le pari porte sur le nombre total de jeux du match : il faut ${s.side === 'o' ? 'plus' : 'moins'} de ${T(L)} jeux.`;
       case 't:win': return `${who(s.who, 1)} doit gagner le match.`;
@@ -60,8 +60,69 @@ App.deep = (() => {
     }
   }
 
-  /* ---------- 2 et 3. Tennis ---------- */
+  /* ---------- 2 et 3. Tennis, avec le dossier chiffré (forme, surface, ce tournoi, profil de jeux, fatigue, face-à-face) ---------- */
+  function tennisDossier(b, a, D) {
+    const P = a.match.players.map(p => p.name), s = b.settle || {}, fav = a.fav;
+    const rapport = [], appui = [], contexte = [], risques = [];
+    const ddt = ts => { const x = new Date(ts); return `${String(x.getDate()).padStart(2, '0')}/${String(x.getMonth() + 1).padStart(2, '0')}/${x.getFullYear()}`; };
+    const plr = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+    rapport.push(`${fav.name} favori du calcul : ${pc(fav.pWin)} (${fois(fav.pWin)}), sur ${D.surfName}, en ${a.bestOf} sets gagnants.`);
+    const rkTxt = D.p.map((x, i) => x.rank ? `${P[i]} ${x.rank}e` : '').filter(Boolean);
+    if (rkTxt.length) rapport.push(`Classement : ${rkTxt.join(', ')}.`);
+    D.p.forEach((x, i) => {
+      const parts = [];
+      if (x.l10.n >= 5) parts.push(`${x.l10.w} victoires sur ses ${x.l10.n} derniers matchs (${x.l10.seq})`);
+      if (x.surf.n >= 3) parts.push(`${x.surf.w}-${x.surf.n - x.surf.w} sur ${D.surfName} depuis 12 mois`);
+      if (x.here.n) parts.push(`${x.here.w}-${x.here.n - x.here.w} à ${D.tour}${x.here.years > 1 ? ` (sur ${x.here.years} éditions)` : ''}`);
+      if (parts.length) rapport.push(`${P[i]} : ${parts.join(' ; ')}.`);
+    });
+    // profil de jeux sur la surface (sert aux paris jeux / sets)
+    D.p.forEach((x, i) => { if (x.surf.n >= 4) contexte.push(`${P[i]} sur ${D.surfName} : ${t.num(x.surf.g, 1)} jeux par match en moyenne, ${x.surf.s3} match${x.surf.s3 > 1 ? 's' : ''} en 3 sets sur ${x.surf.n}, ${plr(x.surf.tb, 'tie-break')} joué${x.surf.tb > 1 ? 's' : ''}${x.surf.str ? `, ${x.surf.str} victoire${x.surf.str > 1 ? 's' : ''} en 2 sets secs` : ''}.`); });
+    // fatigue
+    D.p.forEach((x, i) => { if (x.sets3d >= 5 || x.m7 >= 4) contexte.push(`${P[i]} : ${plr(x.sets3d, 'set')} joué${x.sets3d > 1 ? 's' : ''} ces 3 derniers jours, ${plr(x.m7, 'match')} en 7 jours.`); });
+    const r0 = D.p[0].rest, r1 = D.p[1].rest;
+    if (r0 != null && r1 != null && Math.abs(r0 - r1) >= 2) contexte.push(`Repos : ${P[0]} ${t.num(r0, 0)} jours, ${P[1]} ${t.num(r1, 0)} jours depuis leur dernier match.`);
+    // face-à-face
+    const hh = D.h2h || [];
+    if (hh.length) {
+      const w0 = hh.filter(x => x.win).length;
+      contexte.push(`Face-à-face (${hh.length} derniers) : ${P[0]} ${w0} - ${hh.length - w0} ${P[1]} ; ${hh.slice(0, 3).map(x => `${ddt(x.ts)} ${x.win ? P[0] : P[1]} ${x.sc ? `(${x.sc}${x.surf ? ', ' + x.surf : ''})` : ''}`).join(' ; ')}.`);
+    }
+    // appuis / risques selon le pari
+    const who = s.who === 1 || s.who === 'a' ? 1 : 0, o = 1 - who, me = D.p[who], op = D.p[o];
+    if (['win', 'set1', 'straight', 'oneSet', 'ghcp'].includes(s.k)) {
+      const wantWin = s.k !== 'oneSet' && !(s.k === 'ghcp' && s.line > 0);
+      if (wantWin) {
+        if (me.l10.n >= 5 && me.l10.w >= 7) appui.push(`${P[who]} est en forme : ${me.l10.w} victoires sur ses ${me.l10.n} derniers matchs.`);
+        if (me.surf.n >= 4 && me.surf.w / me.surf.n >= 0.65) appui.push(`${P[who]} gagne ${Math.round(me.surf.w / me.surf.n * 100)} % de ses matchs sur ${D.surfName} (${me.surf.w}-${me.surf.n - me.surf.w}).`);
+        if (op.l10.n >= 5 && op.l10.w <= 4) appui.push(`${P[o]} n’a gagné que ${op.l10.w} de ses ${op.l10.n} derniers matchs.`);
+        if (op.l10.n >= 5 && op.l10.w >= 7) risques.push(`${P[o]} est en forme : ${op.l10.w} victoires sur ${op.l10.n}${op.l10.lo.length ? `, battu seulement par ${op.l10.lo.join(', ')}` : ''}.`);
+        if (op.surf.n >= 4 && op.surf.w / op.surf.n >= 0.6) risques.push(`${P[o]} est solide sur ${D.surfName} : ${op.surf.w}-${op.surf.n - op.surf.w} depuis 12 mois.`);
+        if (s.k === 'straight' && me.surf.n >= 4 && me.surf.s3 >= Math.ceil(me.surf.n / 2)) risques.push(`${P[who]} va souvent en 3 sets sur ${D.surfName} (${me.surf.s3} fois sur ${me.surf.n}).`);
+      } else {
+        if (me.surf.n >= 4 && me.surf.s3 >= Math.ceil(me.surf.n / 3)) appui.push(`${P[who]} pousse souvent au 3e set sur ${D.surfName} (${me.surf.s3} matchs en 3 sets sur ${me.surf.n}).`);
+        if (me.surf.tb >= 3) appui.push(`${P[who]} a joué ${me.surf.tb} tie-breaks sur ${D.surfName} depuis 12 mois : signe d’un service qui tient.`);
+        if (op.surf.n >= 4 && op.surf.str >= Math.ceil(op.surf.n / 2)) risques.push(`${P[o]} gagne souvent en 2 sets secs sur ${D.surfName} (${op.surf.str} fois sur ${op.surf.n}).`);
+      }
+      const hw = hh.filter(x => who === 0 ? x.win : !x.win).length;
+      if (hh.length >= 2) (hw >= hh.length / 2 ? appui : risques).push(`Face-à-face : ${P[who]} ${hw} - ${hh.length - hw}${hh[0] ? `, dernier gagné par ${hh[0].win === (who === 0) ? P[who] : P[o]} (${ddt(hh[0].ts)})` : ''}.`);
+      if (me.here.n >= 3) (me.here.w / me.here.n >= 0.6 ? appui : risques).push(`${P[who]} à ${D.tour} : ${me.here.w}-${me.here.n - me.here.w}.`);
+      if (me.sets3d >= 6 && op.sets3d <= 3) risques.push(`${P[who]} a joué ${me.sets3d} sets ces 3 derniers jours, ${P[o]} seulement ${op.sets3d}.`);
+    } else if (s.k === 'games' && s.line != null) {
+      const L = s.line, over = s.side === 'o';
+      D.p.forEach((x, i) => { if (x.surf.n >= 4) ((over ? x.surf.g > L : x.surf.g < L) ? appui : risques).push(`${P[i]} : ${t.num(x.surf.g, 1)} jeux par match en moyenne sur ${D.surfName} (limite ${n1(L)}).`); });
+      const hg = hh.filter(x => x.g).map(x => x.g);
+      if (hg.length >= 2) { const k = hg.filter(g => g > L).length; ((over ? k >= hg.length / 2 : k < hg.length / 2) ? appui : risques).push(`Face-à-face : ${k} match${k > 1 ? 's' : ''} sur ${hg.length} au-dessus de ${n1(L)} jeux (${hg.join(', ')}).`); }
+      if (!over) risques.push('Règle Winamax : en cas d’abandon, un « moins de » jeux n’est jamais gagné, seulement remboursé.');
+    } else if (s.k === 'nsets') {
+      const three = s.side === 'o';
+      D.p.forEach((x, i) => { if (x.surf.n >= 4) { const r = x.surf.s3 / x.surf.n; ((three ? r >= 0.4 : r < 0.4) ? appui : risques).push(`${P[i]} : ${x.surf.s3} match${x.surf.s3 > 1 ? 's' : ''} en 3 sets sur ${x.surf.n} sur ${D.surfName}.`); } });
+    }
+    return { rapport, appui, contexte, risques };
+  }
+
   function tennis(b, a) {
+    if (a.dossier) return tennisDossier(b, a, a.dossier);
     const P = a.match.players.map(p => p.name), fav = a.fav, pw = fav.pWin;
     const other = P[1 - fav.side];
     const force = find(a, /Indice de force sur ([^:]+) : (\d+) contre (\d+)/), rank = find(a, /classement : (\d+) contre (\d+)/);
@@ -92,8 +153,41 @@ App.deep = (() => {
     return { rapport, contexte, risques };
   }
 
-  /* ---------- 2 et 3. Basket et autres sports collectifs ---------- */
+  /* ---------- 2 et 3. Basket, avec le dossier chiffré ---------- */
+  function basketDossier(b, a, D) {
+    const H = App.fr.team(a.match.h.short || a.match.h.name).trim(), A = App.fr.team(a.match.a.short || a.match.a.name).trim(), N = { h: H, a: A };
+    const s = b.settle || {}, rapport = [], appui = [], contexte = [], risques = [];
+    const ddt = ts => { const x = new Date(ts); return `${String(x.getDate()).padStart(2, '0')}/${String(x.getMonth() + 1).padStart(2, '0')}`; };
+    rapport.push(`${App.fr.team(a.fav.name)} favori : ${pc(a.fav.pWin)} (${fois(a.fav.pWin)}) ; score attendu ${H} ${D.exp.ph} - ${D.exp.pa} ${A}.`);
+    [['h', true], ['a', false]].forEach(([k, home]) => { const v = D[k].v; if (v) rapport.push(`${home ? 'À domicile' : 'À l’extérieur'}, ${N[k]} : ${v.w} V - ${v.n - v.w} D sur ses ${v.n} derniers matchs (${v.pf} points marqués, ${v.pa} encaissés par match).`); });
+    [['h'], ['a']].forEach(([k]) => { const r = D[k].r; if (r) contexte.push(`${N[k]} sur ses ${r.n} derniers matchs : ${r.seq} (${r.pf}-${r.pa} de moyenne).`); });
+    ['h', 'a'].forEach(k => { const x = D[k]; if (x.b2b) contexte.push(`${N[k]} a joué hier soir (2 matchs en 2 soirs).`); if (x.out.length) contexte.push(`${N[k]} : absents annoncés ${x.out.join(', ').replace(/\.+$/, '')}.`); });
+    if (D.h.rest != null && D.a.rest != null && Math.abs(D.h.rest - D.a.rest) >= 2) contexte.push(`Repos : ${H} ${D.h.rest} jours, ${A} ${D.a.rest} jours.`);
+    const hh = D.h2h || [];
+    if (hh.length) contexte.push(`Confrontations (${hh.length} dernières) : ${hh.map(x => `${ddt(x.ts)} ${x.same ? `${H} ${x.ph}-${x.pa} ${A}` : `${A} ${x.pa}-${x.ph} ${H}`}`).join(' ; ')}.`);
+    const side = ['win', 'hcp', 'team', 'h1win'].includes(s.k) ? (s.who === 'h' || s.who === 0 ? 'h' : 'a') : s.k === '1x2' ? (s.sel === '1' ? 'h' : s.sel === '2' ? 'a' : null) : null;
+    if (side && s.k !== 'team') {
+      const me = D[side], o = side === 'h' ? 'a' : 'h', op = D[o], home = side === 'h';
+      if (me.v && me.v.w / me.v.n >= 0.65) appui.push(`${N[side]} a gagné ${me.v.w} de ses ${me.v.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'}.`);
+      if (op.v && op.v.w / op.v.n <= 0.35) appui.push(`${N[o]} n’a gagné que ${op.v.w} de ses ${op.v.n} derniers matchs ${home ? 'à l’extérieur' : 'à domicile'}.`);
+      if (s.k === 'hcp' && s.line != null && me.v) { const L = s.line, k = me.v.mg.filter(m => m + L > 0).length; ((k >= me.v.n * 0.6) ? appui : risques).push(`${N[side]} ${home ? 'à domicile' : 'à l’extérieur'} : le handicap ${L > 0 ? '+' : ''}${n1(L)} serait passé ${k} fois sur ses ${me.v.n} derniers matchs (écarts ${me.v.mg.map(m => (m > 0 ? '+' : '') + m).join(', ')}).`); }
+      if (op.v && op.v.w / op.v.n >= 0.6) risques.push(`${N[o]} gagne ${op.v.w} de ses ${op.v.n} derniers matchs ${home ? 'à l’extérieur' : 'à domicile'}.`);
+      if (me.b2b && !op.b2b) risques.push(`${N[side]} enchaîne 2 matchs en 2 soirs, pas ${N[o]}.`);
+      if (me.out.length >= 2) risques.push(`${N[side]} privé de ${me.out.join(', ')}.`);
+      const lw = hh.find(x => side === 'h' ? x.ph < x.pa : x.pa < x.ph);
+      if (lw && hh.indexOf(lw) <= 1) risques.push(`${N[o]} a battu ${N[side]} lors de leur dernière confrontation (${ddt(lw.ts)}).`);
+    } else if ((s.k === 'tot' || s.k === 'team') && s.line != null) {
+      const L = s.line, over = s.side === 'o';
+      const oS = side === 'h' ? 'a' : 'h';
+      const lists = s.k === 'team' ? [[side, D[side].v && D[side].v.gfl, `${N[side]} a marqué`], [oS, D[oS].v && D[oS].v.gal, `${N[oS]} a encaissé`]] : [['h', D.h.v && D.h.v.tt, `Matchs de ${H} à domicile`], ['a', D.a.v && D.a.v.tt, `Matchs de ${A} à l’extérieur`]];
+      lists.forEach(([, l, lab]) => { if (!l || !l.length) return; const k = l.filter(x => x > L).length; ((over ? k >= l.length / 2 : k < l.length / 2) ? appui : risques).push(`${lab} : plus de ${n1(L)} points ${k} fois sur ${l.length} (${l.join(', ')}).`); });
+      if (s.k === 'tot' && hh.length >= 2) { const k = hh.filter(x => x.ph + x.pa > L).length; ((over ? k >= hh.length / 2 : k < hh.length / 2) ? appui : risques).push(`Confrontations : total au-dessus de ${n1(L)} ${k} fois sur ${hh.length} (${hh.map(x => x.ph + x.pa).join(', ')}).`); }
+    }
+    return { rapport, appui, contexte, risques };
+  }
+
   function basket(b, a) {
+    if (a.dossier && a.sport === 'basket') return basketDossier(b, a, a.dossier);
     const H = a.match.h ? App.fr.team(a.match.h.short || a.match.h.name) : '', A = a.match.a ? App.fr.team(a.match.a.short || a.match.a.name) : '';
     const fav = a.fav;
     const rapport = [], contexte = [], risques = [];
@@ -305,7 +399,9 @@ App.deep = (() => {
       const body = a.sport === 'soccer' ? soccer(b, a) : a.sport === 'tennis' ? tennis(b, a) : basket(b, a);
       const dossier = !!body.appui; // analyse construite sur le dossier chiffré du match
       let risques = o && o.past ? body.risques.filter(x => !/horaires|compositions avant|avant de jouer/.test(x)) : body.risques;
-      if (dossier && !risques.length) risques = ['Dans les chiffres de ce match (terrain, forme, confrontations, repos, buteurs), aucun signal ne va contre ce pari. Reste l’imprévu : composition, expulsion.'];
+      if (dossier && !risques.length) risques = [a.sport === 'tennis' ? 'Dans les chiffres de ce match (forme, surface, ce tournoi, face-à-face, fatigue), aucun signal ne va contre ce pari. Reste l’imprévu : blessure, abandon.'
+        : a.sport === 'basket' ? 'Dans les chiffres de ce match (terrain, forme, repos, confrontations, absents), aucun signal ne va contre ce pari. Reste l’imprévu : un absent de dernière minute.'
+        : 'Dans les chiffres de ce match (terrain, forme, confrontations, repos, buteurs), aucun signal ne va contre ce pari. Reste l’imprévu : composition, expulsion.'];
       return `<div class="deep"><div class="shl">Analyse approfondie</div>
         ${sec('Le pari en clair', [plain(b, a)])}
         ${sec('Rapport de force', body.rapport, dossier ? 'ul' : '')}

@@ -46,7 +46,10 @@ App.tennis = (() => {
       N[A.key]++; N[B.key]++; NS[s][A.key]++; NS[s][B.key]++;
       [[A, B], [B, A]].forEach(([me, op]) => {
         (rec[me.key] = rec[me.key] || []).push({ ts: x.ts, win: me.winner, opp: op.name, oppKey: op.key, surf: s,
-          sets: me.sets.length + 0, games: me.sets.reduce((a, b) => a + (b || 0), 0) + op.sets.reduce((a, b) => a + (b || 0), 0), tour: x.tour });
+          sets: me.sets.length + 0, games: me.sets.reduce((a, b) => a + (b || 0), 0) + op.sets.reduce((a, b) => a + (b || 0), 0), tour: x.tour,
+          // jeux gagnés par ce joueur, tie-breaks joués, score (pour le dossier du match)
+          gw: me.sets.reduce((a, b) => a + (b || 0), 0), tb: me.sets.filter((g, i) => (g === 7 && op.sets[i] === 6) || (g === 6 && op.sets[i] === 7)).length,
+          sc: me.sets.map((g, i) => `${g}-${op.sets[i]}`).join(' ') });
       });
     });
     return { R, N, RS, NS, rec, ranks };
@@ -210,7 +213,28 @@ App.tennis = (() => {
     if (conf < 0.4) factors.push('Peu de matchs connus pour au moins un des joueurs : pronostic déclassé');
 
     const favIdx = pWinA >= 0.5 ? 0 : 1;
+    // Dossier chiffré (grille PronoVision / YOUENN) : forme, surface, ce tournoi, profil de jeux, fatigue, confrontations
+    let dossier = null;
+    try {
+      const tn = t.norm(fx.tour), yr = 365 * d.DAY;
+      const pd = (p, rec) => {
+        const past = rec.filter(x => x.ts < fx.ts - 2 * 3600000), l10 = past.slice(-10), onS = past.filter(x => x.surf === surf && fx.ts - x.ts < yr);
+        const here = past.filter(x => t.norm(x.tour) === tn), last = past[past.length - 1];
+        const wl = l => ({ n: l.length, w: l.filter(x => x.win).length });
+        return { rank: E.ranks[p.key] ? E.ranks[p.key].rank : null,
+          l10: { ...wl(l10), seq: l10.slice().reverse().map(x => x.win ? 'V' : 'D').join(''), lo: l10.slice().reverse().filter(x => !x.win).slice(0, 3).map(x => x.opp) },
+          surf: { ...wl(onS), g: onS.length ? Math.round(onS.reduce((a, x) => a + x.games, 0) / onS.length * 10) / 10 : null,
+            s3: onS.filter(x => x.sets >= 3).length, tb: onS.reduce((a, x) => a + (x.tb || 0), 0), str: onS.filter(x => x.win && x.sets === 2).length },
+          here: { ...wl(here), years: [...new Set(here.map(x => new Date(x.ts).getFullYear()))].length },
+          rest: last ? Math.round((fx.ts - last.ts) / d.DAY * 10) / 10 : null,
+          sets3d: past.filter(x => fx.ts - x.ts < 3 * d.DAY).reduce((a, x) => a + x.sets, 0),
+          m7: past.filter(x => fx.ts - x.ts < 7 * d.DAY).length };
+      };
+      dossier = { p: [pd(A, recA), pd(B, recB)], surfName: SURF[surf], tour: fx.tour,
+        h2h: h2h.slice(-6).reverse().map(x => ({ ts: x.ts, win: x.win, surf: SURF[x.surf] || x.surf, sc: x.sc || '', tour: x.tour, g: x.games })) };
+    } catch (e) { console.warn('Dossier tennis', e); }
     return {
+      dossier,
       match: fx, sport: 'tennis', comp: `${fx.lg.toUpperCase()} · ${fx.tour}`, compId: `${fx.lg}|${fx.tour}`, country: '',
       conf, bets, factors, tags, surface: SURF[surf], bestOf,
       fav: { side: favIdx, name: fx.players[favIdx].name, pWin: Math.max(pWinA, 1 - pWinA), fragility: Math.min(pWinA, 1 - pWinA), isFav: true },

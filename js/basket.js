@@ -124,7 +124,25 @@ App.basket = (() => {
     });
     }
     const favSide = pH >= 0.5 ? 'h' : 'a';
+    // Dossier chiffré : terrain (domicile / extérieur), forme, repos, confrontations, absents
+    let dossier = null;
+    try {
+      const past = B.done.filter(x => x.ts < fx.ts - 2 * 3600000);
+      const side = (team, home) => {
+        const mine = past.filter(x => x.h.id === team.id || x.a.id === team.id).sort((a, b) => b.ts - a.ts)
+          .map(x => { const me = x.h.id === team.id ? x.h : x.a, op = x.h.id === team.id ? x.a : x.h; return { gf: me.pts, ga: op.pts, home: x.h.id === team.id, ts: x.ts, opp: op.short || op.name }; });
+        const agg = l => l.length ? { n: l.length, w: l.filter(z => z.gf > z.ga).length, pf: Math.round(l.reduce((a, z) => a + z.gf, 0) / l.length), pa: Math.round(l.reduce((a, z) => a + z.ga, 0) / l.length),
+          mg: l.map(z => z.gf - z.ga), tt: l.map(z => z.gf + z.ga), gfl: l.map(z => z.gf), gal: l.map(z => z.ga), seq: l.map(z => z.gf > z.ga ? 'V' : 'D').join('') } : null;
+        const last = mine[0];
+        return { v: agg(mine.filter(z => z.home === home).slice(0, 8)), r: agg(mine.slice(0, 10)), rest: last ? Math.round((fx.ts - last.ts) / d.DAY) : null,
+          b2b: !!(last && fx.ts - last.ts < 30 * 3600000), out: (injuries[team.id] || []).filter(i => /out/i.test(i.status || '')).map(i => i.name).slice(0, 5) };
+      };
+      const h2h = past.filter(x => (x.h.id === fx.h.id && x.a.id === fx.a.id) || (x.h.id === fx.a.id && x.a.id === fx.h.id)).sort((a, b) => b.ts - a.ts).slice(0, 5)
+        .map(x => { const same = x.h.id === fx.h.id; return { ts: x.ts, same, ph: same ? x.h.pts : x.a.pts, pa: same ? x.a.pts : x.h.pts }; });
+      dossier = { h: side(fx.h, true), a: side(fx.a, false), h2h, exp: { ph: Math.round(ph), pa: Math.round(pa) } };
+    } catch (e) { console.warn('Dossier basket', e); }
     return {
+      dossier,
       match: fx, sport: 'basket', comp: lgName, compId: fx.lg, country: '',
       conf, bets, factors, tags, forms,
       fav: { side: favSide, name: (favSide === 'h' ? fx.h : fx.a).short, pWin: Math.max(pH, 1 - pH), fragility: Math.min(pH, 1 - pH), isFav: true },

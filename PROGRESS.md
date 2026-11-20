@@ -152,4 +152,5 @@
 - 20/11 PHASE 2 (début, foot) : soccer.buildDossier -> a.dossier (8 derniers matchs à domicile / à l'extérieur, 6 derniers toutes comp.,
   6 confrontations avec scores et buteurs, repos, classement + écarts, buteurs : forme, penaltys, buts contre l'adversaire) ;
   approfondi.js soccerDossier : « Ce qui soutient ce pari » / « Ce qui peut faire perdre » = faits chiffrés du match
-  (règle : pas de fait = pas de phrase), verdict avec cote mini É6 et « ça aurait pu être une Confiance, mais… ». Tennis/basket : à faire.
+  (règle : pas de fait = pas de phrase), verdict avec cote mini É6 et « ça aurait pu être une Confiance, mais… ». Idem tennis
+  (tennis.js dossier : forme, surface 12 mois, ce tournoi, jeux/3 sets/tie-breaks par surface, fatigue, face-à-face) et basket.
