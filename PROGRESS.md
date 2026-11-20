@@ -124,8 +124,7 @@
 - Banc d'essai foot 08/11 (4 165 matchs, 12 championnats) : K2 5 -> 15 ; possession ESPN lissée (buts dom ×exp(0,071 zH − 0,047 zA),
   ext ×exp(0,085 zA − 0,065 zH), z = (poss−50)/10) ; pas d'effet « transition contre possession ». Classements dom/ext affichés.
   Non testé : effet une fois mélangé aux bookmakers (MKW 0,7).
-## Sources étudiées et écartées (2026-11-06)
-- API-Football blessés/entraîneurs : proposé, non intégré. Sackmann arrêté 25/06/2026, TML incomplet, ClubElo en panne.
+## Sources écartées (06/11) : API-Football blessés/entraîneurs : proposé, non intégré. Sackmann arrêté 25/06/2026, TML incomplet, ClubElo en panne.
 ## Limites connues / à faire
 - Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
   ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles.
