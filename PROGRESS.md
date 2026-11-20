@@ -138,9 +138,7 @@
 - 09/11 : CGU (cgu.html, route publique /cgu du Worker), case obligatoire à la connexion, lien dans Réglages. À faire relire par un juriste.
 - 09/11 : écusson de fond HD via TheSportsDB (clé test 123, js/ui.js badgeFor, cache local) ; ▶ streaming (ui.js STREAM) ; prompt IA TV renforcé (match précis, streaming, 6 recherches).
 - 12/11 : rattrapage des jours où l'app n'a pas été ouverte (engine.catchUp, archives en-ligne/AAAAMMJJ.json, 7 jours) ; QR code corrigé ; CGU ; streaming officiel. Vraie cote Winamax gardée par pronostic (bet.wx, engine.fillOdds) + bloc « Et si l'app jouait tout » (ui allInHtml). Suivi cotes 0h30/17h (cotes_api.py --suivi, en-ligne/cotes-suivi.json, 3 req max, quota gratuit) + clôture 1h avant + section « Cotes en mouvement » (ui movesHtml, cotes.track).
-- 20/11 CERVEAU validé (11 étages) : C:\Users\Vinc\ExportTelegram\CERVEAU_ANALYSTE.md + REGLES_WINAMAX.md (règlement officiel).
-  Règle utilisateur : ne JAMAIS brider les value bets (risque = badge). 8 canaux : PronoVision, ZE, BSM, Dorado, SMART BET,
-  PRONOS IA, Prono World, YOUENN.
+- 20/11 CERVEAU validé (11 étages) : C:\Users\Vinc\ExportTelegram\CERVEAU_ANALYSTE.md + REGLES_WINAMAX.md (règlement officiel). 8 canaux, ne jamais brider les value bets.
 - 20/11 PHASE 1 : js/valeur.js (règle Winamax par pari, fiabilité, cote juste/mini, avantage × 0,6, badges 🟠 15 % / 🔴 25 %) ;
   tous les value bets affichés ; historique garde vb ; journal CLV (bruit < 300, conclusion 1 000). Worker POST /canal + TELEPHONE_CANAUX.md.
 - 20/11 PHASE 2 : dossiers chiffrés foot/tennis/basket (approfondi.js : appuis / risques = faits du match) ; niveaux Confiance /
@@ -148,3 +146,5 @@
   (cotes_api.py ; marge.json handicap se recale en 30 j) ; enjeu calculé (soccer ZONES/enjeuOf : lignes, acquis/impossible,
   match à six points + départage, rivaux le même jour) ; météo Open-Meteo (js/meteo.js) ; actu IA élargie (actu.py ctx :
   nouvel entraîneur, priorité, anciens, enjeu_texte, émotion ; routine cloud mise à jour). PHASE 2 TERMINÉE.
+- 20/11 PHASE 3 : js/construits.js (fiche du match foot) : MyMatch sur la grille des scores (« prends à partir de X », marge × 1,5),
+  paliers base/cœur/extension, fenêtres de temps, garantie 2 buts d'écart (case par match, calcul minute par minute).

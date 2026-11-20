@@ -858,3 +858,10 @@ body { background: radial-gradient(1100px 620px at 78% -8%, rgba(52, 211, 153, .
 /* tout pari cliquable ouvre sa fiche */
 .hero.clickable, [data-openbet], [data-combo], [data-sopen] { cursor: pointer; }
 .cleg[data-openbet]:hover .hbet, .leg[data-openbet]:hover { color: var(--accent); }
+
+/* Marchés construits (phase 3) */
+.construits{margin:14px 0;padding:12px 14px;border:1px solid var(--line,#2a3340);border-radius:10px}
+.construits h4{margin:12px 0 6px}.construits h4:first-child{margin-top:0}
+.construits .tier{display:inline-block;min-width:68px;font-size:11px;color:var(--muted)}
+.construits .pos{color:#2fbf71}.construits .g2{display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin:4px 0}
+.construits .g2l{margin:6px 0 0 18px}

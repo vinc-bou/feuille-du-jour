@@ -383,7 +383,7 @@
       ${fb && fb.adj ? `<div class="cmpv">Ce pari : <span>${t.pct(fb.adj.p0)}</span> la nuit → <strong>${t.pct(fb.p)}</strong> ${avec}${fb.adj.note ? ` · ${esc(fb.adj.note)}` : ''}</div>` : ''}
       <ul>${a.compo.why.map(w => `<li>${esc(w)}</li>`).join('') || `<li>${isActu ? 'Pas d’absent ni de rotation annoncés.' : 'Compositions habituelles : rien ne change.'}</li>`}</ul>
       <div style="color:var(--muted);font-size:12.5px">Buts attendus : ${t.num(a.lh, 1)} - ${t.num(a.la, 1)} la nuit → ${t.num(a.compo.lh, 1)} - ${t.num(a.compo.la, 1)} ${avec}. L’analyse de la nuit reste gardée pour comparer.${srcs}</div></div>` : '';
-    return `${tvLine(a)}${cmp}${fb ? ((App.deep && App.deep(fb)) || whyHtml(App.why(fb))) : ''}${secondHtml(a, fb)}<div class="cols">
+    return `${tvLine(a)}${cmp}${fb ? ((App.deep && App.deep(fb)) || whyHtml(App.why(fb))) : ''}${secondHtml(a, fb)}${App.construits && a.sport === 'soccer' ? App.construits.html(a, [...new Set([...state.result.top, ...state.result.all])]) : ''}<div class="cols">
       <div><h4>Analyse</h4><ul>${a.factors.map(f => `<li>${esc(f)}</li>`).join('') || '<li>Rien de particulier</li>'}</ul>${form ? `<h4 style="margin-top:12px">Forme (du plus récent au plus ancien)</h4>${form}` : ''}${st}</div>
       <div><h4>Autres paris sur ce match</h4><table class="mini">${others.map(b => `<tr><td>${esc(App.fr.label(b.label))}</td><td class="n">${t.pct(b.p)}</td><td class="n">${t.odd(b.p)}</td></tr>`).join('')}</table>${sc}</div>
     </div>`;

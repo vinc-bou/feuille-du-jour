@@ -674,7 +674,7 @@ App.soccer = (() => {
     return {
       dossier: dos,
       match: fx, sport: 'soccer', comp: lgCfg.name, compId: fx.lg, country: lgCfg.country,
-      lh, la, p1, pX, p2, conf, bets, market: marketInfo, keyPlayers, factors, tags: [...new Set(tags)], scorers: scorerInfo,
+      lh, la, fh: fhS, p1, pX, p2, conf, bets, market: marketInfo, keyPlayers, factors, tags: [...new Set(tags)], scorers: scorerInfo,
       forms, standings: { h: TH && TH.row, a: TA && TA.row },
       ha: { h: TH && TH.home ? { rank: TH.home.rank, of: TH.home.of, pts: TH.home.pts, gp: TH.home.gp } : null,
         a: TA && TA.away ? { rank: TA.away.rank, of: TA.away.of, pts: TA.away.pts, gp: TA.away.gp } : null },
@@ -713,5 +713,5 @@ App.soccer = (() => {
     return null;
   }
 
-  return { buildLeague, buildGlobal, analyzeMatch, settle, XGW: 0.5, MKW: 0.7 }; // poids xG et bookmakers choisis par backtest (6 semaines, 12 championnats)
+  return { buildLeague, buildGlobal, analyzeMatch, settle, scoreMatrix, XGW: 0.5, MKW: 0.7 }; // poids xG et bookmakers choisis par backtest (6 semaines, 12 championnats)
 })();
