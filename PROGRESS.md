@@ -140,11 +140,11 @@
 - 12/11 : rattrapage des jours où l'app n'a pas été ouverte (engine.catchUp, archives en-ligne/AAAAMMJJ.json, 7 jours) ; QR code corrigé ; CGU ; streaming officiel. Vraie cote Winamax gardée par pronostic (bet.wx, engine.fillOdds) + bloc « Et si l'app jouait tout » (ui allInHtml). Suivi cotes 0h30/17h (cotes_api.py --suivi, en-ligne/cotes-suivi.json, 3 req max, quota gratuit) + clôture 1h avant + section « Cotes en mouvement » (ui movesHtml, cotes.track).
 - 20/11 CERVEAU validé (11 étages) : C:\Users\Vinc\ExportTelegram\CERVEAU_ANALYSTE.md + REGLES_WINAMAX.md (règlement officiel). 8 canaux, ne jamais brider les value bets.
 - 20/11 PHASE 1 : js/valeur.js (règle Winamax, fiabilité, cote juste/mini, ×0,6, badges) ; tous les value bets ; journal CLV ; Worker /canal.
-- 20/11 PHASE 2 : dossiers chiffrés foot/tennis/basket (approfondi.js : appuis / risques = faits du match) ; niveaux Confiance /
-  Sélection / Grosse cote / Value pure + mise conseillée (valeur.niveau, palier tournoi tennis) ; signe handicaps extérieur corrigé
+- 20/11 PHASE 2 : dossiers chiffrés foot/tennis/basket ; niveaux + mise (valeur.niveau) ; signe handicaps ext. corrigé ; enjeu calculé
   (cotes_api.py ; marge.json handicap se recale en 30 j) ; enjeu calculé (soccer ZONES/enjeuOf : lignes, acquis/impossible,
   match à six points + départage, rivaux le même jour) ; météo Open-Meteo (js/meteo.js) ; actu IA élargie (actu.py ctx :
   nouvel entraîneur, priorité, anciens, enjeu_texte, émotion ; routine cloud mise à jour). PHASE 2 TERMINÉE.
 - 20/11 PHASE 3 : js/construits.js : MyMatch (grille des scores, « prends à partir de X »), paliers, fenêtres de temps, garantie 2 buts (case).
 - 20/11 PHASE 4 : js/joueurs.js (chargé à l'ouverture de la fiche) : foot = effectif ESPN saison -> buteur/décisif/tir cadré/2 tirs ;
   NBA = journal 10 matchs -> minutes projetées, lignes pts/reb/pas/PRA/3pts (65 % calcul + 35 % réussite réelle), forfaits.
+- 20/11 PHASES 5-6 : conditions court tennis ; valeur.timing (⏱/⏸) ; Worker verdict() É11 : prono canal -> dernier.json -> Suivre/Non/À X -> KV + ntfy (secret NTFY_TOPIC). Reste : alertes de situation en direct.

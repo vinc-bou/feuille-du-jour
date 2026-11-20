@@ -106,7 +106,9 @@
     // cerveau É7/É8 : niveau et mise conseillée, seulement pour les value bets
     const nv = v.value ? App.valeur.niveau(b, v) : null;
     const lvl = nv && LV[nv.lv] ? ` <span class="lvl ${LV[nv.lv]}" title="${esc(`${nv.signals} signaux pour, ${nv.risques} contre${nv.why ? ' — ' + nv.why : ''}`)}">${esc(nv.lv)}${nv.stake ? ` · ${t.num(nv.stake * 100, 1)} %` : ''}</span>` : '';
-    return ` <span class="wxc ${ok ? 'ok' : 'lo'}${est ? ' est' : ''}" title="${tip}">Winamax ${est ? '≈ ' : ''}${t.num(v.odd, 2)}${ok ? '' : ' ▼'}${v.edge > 0 ? ` · +${t.num(v.edge * 100, 1)} %` : ''}</span>${lvl}${badges}`;
+    const tm = v.value && App.valeur.timing ? App.valeur.timing(b, v) : null; // É9 : moment de prise
+    const tmc = tm ? ` <span class="tmg ${tm.t}" title="${esc(tm.why)}">${tm.t === 'now' ? '⏱ ' : tm.t === 'wait' ? '⏸ ' : ''}${esc(tm.txt)}</span>` : '';
+    return ` <span class="wxc ${ok ? 'ok' : 'lo'}${est ? ' est' : ''}" title="${tip}">Winamax ${est ? '≈ ' : ''}${t.num(v.odd, 2)}${ok ? '' : ' ▼'}${v.edge > 0 ? ` · +${t.num(v.edge * 100, 1)} %` : ''}</span>${lvl}${tmc}${badges}`;
   };
   const LV = { Confiance: 'l1', Sélection: 'l2', 'Grosse cote': 'l3', 'Value pure': 'l4', 'À vérifier': 'l5' };
   const LVR = { Confiance: 0, Sélection: 1, 'Grosse cote': 2, 'Value pure': 3, 'À vérifier': 4 };

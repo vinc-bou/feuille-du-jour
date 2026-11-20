@@ -153,5 +153,23 @@ App.valeur = (() => {
     if (v.odd && v.status !== 'estime') v.value = v.edge > 0 && v.odd >= v.minOdd;
     return { v, again: !(s && s.min) };
   }
-  return { evaluate, explain, rule, reliability, ofHistory, niveau, tennisTier, CORR, ORANGE, RED };
+  /* É9 : moment de prise. Suivi des cotes Winamax du jour (relevés 0 h 30 / 5 h 30 / 17 h / 1 h avant).
+     - pari qui dépend de la compo (buteur, joueur) et coup d'envoi dans plus de 75 min : attendre la compo ;
+     - cote qui baisse depuis le premier relevé (le marché va dans notre sens) : prendre maintenant ;
+     - forte baisse juste après une actualité (absent) : attendre, sur-réaction possible ;
+     - cote qui monte : pas pressé. Un mouvement est une information, jamais un pari en soi. */
+  function timing(b, v, now = Date.now()) {
+    if (!b || !(b.ts > now)) return null;
+    const k = b.settle && b.settle.k, mins = (b.ts - now) / 60000;
+    if (['scorer', 'player'].includes(k) && mins > 75 && !b.lineup) return { t: 'wait', txt: 'Attendre la compo', why: 'pari qui dépend de la composition officielle (connue ~1 h avant)' };
+    let tr = []; try { tr = App.cotes.track(b) || []; } catch (e) { tr = []; }
+    if (tr.length < 2) return null;
+    const first = tr[0].odd, last = tr[tr.length - 1].odd, ch = last / first - 1;
+    const news = b.a && b.a.compo && b.a.compo.src === 'actu' && (b.a.compo.why || []).length;
+    if (ch <= -0.08 && news) return { t: 'wait', txt: 'Attendre', why: `cote passée de ${first.toFixed(2)} à ${last.toFixed(2)} après une actualité : sur-réaction possible` };
+    if (ch <= -0.03) return { t: 'now', txt: 'Prendre maintenant', why: `la cote baisse (${first.toFixed(2)} → ${last.toFixed(2)}) : le marché va dans le sens du pari` };
+    if (ch >= 0.03) return { t: 'calm', txt: 'Pas pressé', why: `la cote monte (${first.toFixed(2)} → ${last.toFixed(2)})` };
+    return null;
+  }
+  return { evaluate, explain, rule, reliability, ofHistory, niveau, tennisTier, timing, CORR, ORANGE, RED };
 })();

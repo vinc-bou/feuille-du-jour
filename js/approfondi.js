@@ -61,6 +61,16 @@ App.deep = (() => {
   }
 
   /* ---------- 2 et 3. Tennis, avec le dossier chiffré (forme, surface, ce tournoi, profil de jeux, fatigue, face-à-face) ---------- */
+  const COURTS = [
+    [/atp finals|nitto|turin|torino/i, { txt: 'en salle, surface dure rapide (Finals de Turin)', short: 'salle', fast: true }],
+    [/wta finals|riyadh|riyad/i, { txt: 'en salle, surface dure (Finals WTA)', short: 'salle', fast: true }],
+    [/paris|rolex paris|vienna|vienne|basel|bâle|stockholm|metz|moselle|antwerp|anvers|rotterdam|marseille|montpellier|sofia|dallas|belgrade|linz|ostrava|davis cup|billie jean king/i, { txt: 'en salle (pas de vent ni de soleil), surface plutôt rapide', short: 'salle', fast: true }],
+    [/madrid|mutua/i, { txt: 'en altitude (environ 650 m) : balle plus vive, service plus efficace que sur terre ordinaire', short: 'altitude', fast: true }],
+    [/gstaad/i, { txt: 'en altitude (environ 1 050 m) : balle plus vive', short: 'altitude', fast: true }],
+    [/kitzb/i, { txt: 'en altitude (environ 760 m) : balle plus vive', short: 'altitude', fast: true }],
+    [/bogot|quito/i, { txt: 'en très haute altitude : balle très vive, échanges courts', short: 'altitude', fast: true }]
+  ];
+  const courtCond = name => { const r = COURTS.find(([re]) => re.test(name)); return r ? r[1] : null; };
   function tennisDossier(b, a, D) {
     const P = a.match.players.map(p => p.name), s = b.settle || {}, fav = a.fav;
     const rapport = [], appui = [], contexte = [], risques = [];
@@ -117,6 +127,13 @@ App.deep = (() => {
     } else if (s.k === 'nsets') {
       const three = s.side === 'o';
       D.p.forEach((x, i) => { if (x.surf.n >= 4) { const r = x.surf.s3 / x.surf.n; ((three ? r >= 0.4 : r < 0.4) ? appui : risques).push(`${P[i]} : ${x.surf.s3} match${x.surf.s3 > 1 ? 's' : ''} en 3 sets sur ${x.surf.n} sur ${D.surfName}.`); } });
+    }
+    // conditions du court (cerveau É3/É5, YOUENN) : salle, altitude -> service plus dominant, plus de jeux tenus et de tie-breaks
+    const cond = courtCond(`${D.tour || ''} ${(a.match && a.match.tour) || ''}`);
+    if (cond) {
+      contexte.push(`Conditions : ${cond.txt}.`);
+      if (cond.fast && s.k === 'games' && s.line != null) (s.side === 'o' ? appui : risques).push(`Conditions rapides (${cond.short}) : le service domine, plus de jeux tenus et de tie-breaks, donc plus de jeux en général.`);
+      if (cond.fast && s.k === 'ghcp' && s.line > 0) appui.push(`Conditions rapides (${cond.short}) : les breaks sont rares, un handicap de jeux positif est plus facile à tenir.`);
     }
     return { rapport, appui, contexte, risques };
   }

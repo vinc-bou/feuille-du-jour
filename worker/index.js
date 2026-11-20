@@ -268,7 +268,7 @@ async function matchSoon(env) {
    notification et l'envoie ici). Pas de cookie possible : jeton secret CANAL_TOKEN (en-tête X-Canal-Token).
    Rangé dans l'espace KV (clé c:<date inversée>) 180 jours ; lecture réservée à l'administrateur (/api/canaux).
    Phase 1 = simple journal ; l'extraction du prono et la contre-analyse viendront plus tard. */
-async function canal(req, env) {
+async function canal(req, env, ctx) {
   const tok = req.headers.get('X-Canal-Token') || '';
   if (!env.CANAL_TOKEN || !env.DB || !same(tok, env.CANAL_TOKEN)) return json({ err: 'refusé' }, 403);
   // JSON {canal, texte} ou texte brut (le plus sûr depuis MacroDroid : guillemets et retours à la ligne ne cassent rien),
@@ -282,7 +282,95 @@ async function canal(req, env) {
   if (!txt) return json({ err: 'texte vide' }, 400);
   const at = Date.now(), key = 'c:' + String(9e15 - at).padStart(16, '0') + ':' + hex(crypto.getRandomValues(new Uint8Array(3)));
   await env.DB.put(key, JSON.stringify({ at, canal: name, texte: txt }), { expirationTtl: 180 * 86400 });
+  if (ctx) ctx.waitUntil(verdict(env, key, { at, canal: name, texte: txt }).catch(() => null));
   return json({ ok: true });
+}
+
+/* Cerveau É11 complet : contre-analyse d'un prono de canal avec l'analyse du jour (en-ligne/dernier.json).
+   Pour chaque ligne du message : match reconnu (noms des équipes / joueurs), type de pari (victoire, nul, double chance,
+   plus/moins, les deux marquent, handicap, buteur), cote annoncée. Verdict : Suivre (cote ≥ cote minimum de l'app),
+   Ne pas suivre (en dessous, ou l'app est contre), Prendre seulement à X ou plus (pas de cote), Attendre (buteur avant
+   la compo), Non reconnu. Résultat rangé avec le message (journal canal par canal) et envoyé sur le téléphone (ntfy). */
+const nrm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9.,+\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const STOPW = new Set(['fc', 'cf', 'sc', 'ac', 'as', 'club', 'de', 'la', 'le', 'les', 'real', 'city', 'united', 'sporting', 'athletic', 'stade', 'olympique', 'racing', 'union', 'team', 'basket', 'the']);
+const words = s => { const all = nrm(s).split(' ').filter(w => /[a-z]/.test(w) && !STOPW.has(w)); const long = all.filter(w => w.length >= 4); return long.length ? long : all.filter(w => w.length >= 3); };
+const ERRK = { '1x2': 0.05, dc: 0.04, win: 0.05, tot: 0.06, team: 0.07, btts: 0.06, hcp: 0.06, scorer: 0.12, games: 0.07, set1: 0.06 };
+const odx = x => x.toFixed(2).replace('.', ',');
+async function verdict(env, key, rec) {
+  const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/dernier.json?ref=main`, {
+    headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'L-Analyste-worker' } });
+  if (!r.ok) return;
+  const d = await r.json(), now = Date.now();
+  const bets = [...(d.top || []), ...(d.others || [])].filter(b => b && b.settle && b.ts > now - 3 * 3600e3);
+  // noms par analyse
+  const names = (d.analyses || []).map((a, i) => {
+    const m = a.match || {};
+    const sides = m.players ? m.players.map(p => p.name) : [m.h && (m.h.name + ' ' + m.h.short + ' ' + (m.h.abbr || '')), m.a && (m.a.name + ' ' + m.a.short + ' ' + (m.a.abbr || ''))];
+    return { i, a, sides: sides.map(s => words(s)) };
+  });
+  const lines = String(rec.texte).split(/\n+/).map(l => l.trim()).filter(Boolean).slice(0, 12);
+  const legs = [];
+  let ctxMatch = null; // un message peut nommer le match une fois puis lister les paris
+  const hasBets = new Set(bets.map(b => b.ai));
+  for (const line of lines) {
+    const t = nrm(line);
+    // matchs nommés : le plus de noms, puis analysé aujourd'hui, puis le plus proche dans le temps
+    const found = names.map(n => { const hit = n.sides.map(ws => ws.some(w => new RegExp(`\\b${w}\\b`).test(t))); return { ...n, hit, sc: hit.filter(Boolean).length }; })
+      .filter(n => n.sc).sort((x, y) => y.sc - x.sc || hasBets.has(y.i) - hasBets.has(x.i) || Math.abs((x.a.match || {}).ts - now) - Math.abs((y.a.match || {}).ts - now));
+    const oddM = line.match(/(?:@|cote\s*:?\s*|\bx\s?)(\d{1,2}[.,]\d{1,2})/i) || line.match(/(\d{1,2}[.,]\d{2})\s*$/);
+    const odd = oddM ? parseFloat(oddM[1].replace(',', '.')) : null;
+    const num = (t.match(/(\d+[.,]5)/) || [])[1]; const L = num ? parseFloat(num.replace(',', '.')) : null;
+    const intent = /buteur|marque|score|equipes|btts|ldem|nul|draw|double chance|victoire|gagne|vainqueur|win|plus de|moins de|over|under|handicap|\d[.,]5/.test(t);
+    if (found.length && !intent && !odd) { ctxMatch = found[0]; continue; } // ligne-titre : « Bayern - Cologne »
+    if (found.length) ctxMatch = found[0]; else if (!ctxMatch) continue;
+    const tries = found.length ? found.slice(0, 4) : [ctxMatch];
+    const over = /(\+\s*\d|plus de|over|\bo\s?\d)/.test(t), under = /(moins de|under|\bu\s?\d|(^|\s)-\s*\d)/.test(t);
+    const lab = b => nrm(b.label);
+    let b = null, M = tries[0];
+    for (const TM of tries) {
+    M = TM;
+    const mine = bets.filter(x => x.ai === M.i);
+    if (!mine.length) continue;
+    const sideOf = () => { const h = M.hit.findIndex(Boolean); return M.hit.filter(Boolean).length === 1 ? h : -1; };
+    let cand = [];
+    const sideName = k => (M.sides[k] || []);
+    if (/buteur|marque|to score|anytime/.test(t) && !/equipes marquent/.test(t)) cand = mine.filter(b => b.settle.k === 'scorer' && words(b.settle.pn).some(w => t.includes(w)));
+    else if (/(deux|2) equipes marquent|btts|ldem|both teams/.test(t)) cand = mine.filter(b => b.settle.k === 'btts' && b.settle.sel === !/\bnon\b|\bno\b/.test(t));
+    else if (/ ou nul|nul ou |double chance|\b1x\b|\bx2\b/.test(t)) {
+      const k = sideOf(); cand = mine.filter(b => b.settle.k === 'dc' && (k < 0 || sideName(k).some(w => lab(b).includes(w))));
+    } else if (L != null && (over || under) && !/handicap|hcp/.test(t)) {
+      const k = sideOf(), side = over && !under ? 'o' : 'u';
+      // une seule équipe nommée (« Pau -2,5 buts ») : d'abord les buts de cette équipe, sinon le total du match
+      if (k >= 0) cand = mine.filter(b => b.settle.k === 'team' && b.settle.line === L && b.settle.side === side && sideName(k).some(w => lab(b).includes(w)));
+      if (!cand.length) cand = mine.filter(b => ['tot', 'games'].includes(b.settle.k) && b.settle.line === L && b.settle.side === side);
+      if (!cand.length && k >= 0) cand = mine.filter(b => b.settle.k === 'team' && b.settle.line === L && b.settle.side === side && sideName(k).some(w => lab(b).includes(w)));
+      if (!cand.length && k >= 0) cand = mine.filter(b => ['hcp', 'ghcp'].includes(b.settle.k) && Math.abs(b.settle.line) === L && sideName(k).some(w => lab(b).includes(w)));
+    } else if (/\bnul\b|\bdraw\b/.test(t) && !/victoire|gagne/.test(t)) cand = mine.filter(b => b.settle.k === '1x2' && b.settle.sel === 'X');
+    else {
+      const k = sideOf();
+      if (k >= 0) cand = mine.filter(b => ['1x2', 'win'].includes(b.settle.k) && b.settle.sel !== 'X' && sideName(k).some(w => lab(b).includes(w)));
+    }
+    b = cand.sort((x, y) => y.p - x.p)[0] || null;
+    if (b) break;
+    }
+    if (!b && !tries.some(TM => hasBets.has(TM.i))) { legs.push({ line, v: 'nr', why: 'match déjà commencé ou non analysé par l’app' }); continue; }
+    if (!b) { legs.push({ line, v: 'nr', match: M.a.match && (M.a.match.h ? `${M.a.match.h.short} - ${M.a.match.a.short}` : ''), why: 'pari non reconnu ou non calculé' }); continue; }
+    const fair = 1 / b.p, mo = fair * (1 + (ERRK[b.settle.k] || 0.07) * 1.4);
+    const leg = { line, label: b.label, match: b.matchName, p: b.p, fair, min: mo, odd };
+    if (b.settle.k === 'scorer' && b.ts - now > 90 * 60e3 && !odd) { leg.v = 'attendre'; leg.why = 'attendre la compo officielle'; }
+    else if (!odd) { leg.v = 'mini'; leg.why = `seulement à ${odx(mo)} ou plus`; }
+    else if (odd >= mo) { leg.v = 'suivre'; leg.edge = (b.p * odd - 1) * 0.6; leg.why = `cote ${odx(odd)} ≥ ${odx(mo)}`; }
+    else { leg.v = 'non'; leg.why = b.p * odd - 1 > 0 ? `avantage trop mince : il faudrait ${odx(mo)}` : `l’app ne voit pas de valeur (juste ${odx(fair)})`; }
+    legs.push(leg);
+  }
+  if (!legs.length && /(@|cote|\d[.,]\d{2})/i.test(rec.texte)) legs.push({ line: String(rec.texte).split('\n')[0].slice(0, 80), v: 'nr', why: 'match introuvable dans l’analyse du jour' });
+  if (!legs.length) return;
+  const ICON = { suivre: '✅ Suivre', non: '❌ Ne pas suivre', mini: '⏳ Prendre à', attendre: '⏸ Attendre', nr: '❔ Non reconnu' };
+  const msg = legs.map(l => l.v === 'nr' ? `❔ ${l.line.slice(0, 80)} : ${l.why}` : `${ICON[l.v]}${l.v === 'mini' ? '' : ' :'} ${l.label} (${l.match}) — l’app ${Math.round(l.p * 100)} %, ${l.why}${l.edge ? `, avantage ${Math.round(l.edge * 100)} %` : ''}`).join('\n');
+  const main = legs.some(l => l.v === 'suivre') ? 'Suivre' : legs.some(l => l.v === 'non') ? 'Ne pas suivre' : legs.some(l => l.v === 'mini' || l.v === 'attendre') ? 'À surveiller' : 'Non reconnu';
+  await env.DB.put(key, JSON.stringify({ ...rec, verdict: main, legs }), { expirationTtl: 180 * 86400 });
+  if (env.NTFY_TOPIC) await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ topic: env.NTFY_TOPIC, title: `${rec.canal || 'Canal'} → ${main}`, message: msg.slice(0, 3500), tags: [main === 'Suivre' ? 'white_check_mark' : main === 'Ne pas suivre' ? 'x' : 'hourglass'] }) });
 }
 
 const SEC = { 'Strict-Transport-Security': 'max-age=31536000', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin',
@@ -305,7 +393,7 @@ export default {
       Object.entries(SEC).forEach(([k, v]) => out.headers.set(k, v));
       return out;
     }
-    if (url.pathname === '/canal' && req.method === 'POST') return canal(req, env); // téléphone (MacroDroid) -> pronos des canaux
+    if (url.pathname === '/canal' && req.method === 'POST') return canal(req, env, ctx); // téléphone (MacroDroid) -> pronos des canaux
     const me = await session(req, env).catch(() => null);
     if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
     if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1)).catch(e => json({ err: String(e.message || e) }, 500));
