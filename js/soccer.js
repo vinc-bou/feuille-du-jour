@@ -259,6 +259,48 @@ App.soccer = (() => {
   }
   const sumM = (M, fn) => { let s = 0; for (let i = 0; i < M.length; i++) for (let j = 0; j < M.length; j++) if (fn(i, j)) s += M[i][j]; return s; };
 
+  /* ---------- Dossier chiffré du match (cerveau É2/É3, grille PronoVision) ----------
+     Chaque chiffre est pris dans les conditions de CE match : l'équipe qui reçoit à domicile, celle qui se déplace à
+     l'extérieur, les confrontations directes (dont celles jouées dans le même stade), le repos, le classement avec les
+     écarts, les buteurs (forme, penaltys, buts contre cet adversaire). Sert à l'analyse approfondie (js/approfondi.js). */
+  function buildDossier(fx, all, now, global, LH, LA, TH, TA) {
+    const cut = now - 2 * 3600000;
+    const done = all.filter(x => x.st === 'post' && x.ts < cut);
+    const view = (x, id) => { const me = x.h.id === id ? x.h : x.a, op = x.h.id === id ? x.a : x.h;
+      return { gf: me.g, ga: op.g, home: x.h.id === id, opp: op.short || op.name, ts: x.ts }; };
+    const agg = list => {
+      const n = list.length; if (!n) return null;
+      const c = f => list.filter(f).length, sum = f => list.reduce((s, z) => s + f(z), 0);
+      return { n, w: c(z => z.gf > z.ga), d: c(z => z.gf === z.ga), l: c(z => z.gf < z.ga), gf: sum(z => z.gf), ga: sum(z => z.ga),
+        cs: c(z => z.ga === 0), fts: c(z => z.gf === 0), btts: c(z => z.gf > 0 && z.ga > 0), w2: c(z => z.gf - z.ga >= 2), l2: c(z => z.ga - z.gf >= 2),
+        tt: list.map(z => z.gf + z.ga), gfl: list.map(z => z.gf), gal: list.map(z => z.ga), seq: list.map(z => z.gf > z.ga ? 'V' : z.gf === z.ga ? 'N' : 'D').join(''),
+        lo: list.filter(z => z.gf < z.ga).slice(0, 3).map(z => `${z.opp} ${z.gf}-${z.ga}`) };
+    };
+    const side = (team, home, T, L, opp) => {
+      const mine = done.filter(x => x.h.id === team.id || x.a.id === team.id).sort((a, b) => b.ts - a.ts).map(x => view(x, team.id));
+      const lp = (global.lastPlayed[team.id] || []).filter(x => x < cut);
+      const rest = lp.length ? Math.round((now - lp[lp.length - 1]) / 86400000) : null;
+      let st = null;
+      if (T && T.row && L && L.table) {
+        const tb = L.table, i = tb.findIndex(r => r.id === team.id), r = tb[i];
+        if (r) st = { rank: r.rank, of: tb.length, pts: r.pts, gp: r.gp, gf: r.gf, ga: r.ga, up: i > 0 ? tb[i - 1].pts - r.pts : null,
+          down: i < tb.length - 1 ? r.pts - tb[i + 1].pts : null, lead: i > 0 ? tb[0].pts - r.pts : null };
+      }
+      const TG = L && L.teamGoals ? L.teamGoals[team.id] || 0 : 0;
+      const sc = L && L.scorers && L.scorers[team.id] ? L.scorers[team.id].filter(s => s.g > 0).sort((a, b) => b.g - a.g).slice(0, 4)
+        .map(s => ({ pn: s.pn, g: s.g, pen: s.pen || 0, hot: s.hot || 0, since: s.since, share: TG ? Math.round(s.g / TG * 100) : null,
+          vs: global.vsOld[s.pid + '|' + opp.id] || 0 })) : [];
+      return { v: agg(mine.filter(z => z.home === home).slice(0, 8)), r: agg(mine.slice(0, 6)), rest, st, sc };
+    };
+    const h2h = done.filter(x => (x.h.id === fx.h.id && x.a.id === fx.a.id) || (x.h.id === fx.a.id && x.a.id === fx.h.id))
+      .sort((a, b) => b.ts - a.ts).slice(0, 6).map(x => {
+        const same = x.h.id === fx.h.id, sc = {};
+        (x.goals || []).forEach(g => { if (!g.og && g.pn) sc[g.pn] = (sc[g.pn] || 0) + 1; });
+        return { ts: x.ts, same, gh: same ? x.h.g : x.a.g, ga: same ? x.a.g : x.h.g, sc };
+      });
+    return { h: side(fx.h, true, TH, LH, fx.a), a: side(fx.a, false, TA, LA, fx.h), h2h };
+  }
+
   /* ---------- Analyse d'un match ---------- */
   function analyzeMatch(fx, ctx) {
     const { leagues, global, all, lgCfg } = ctx;
@@ -560,7 +602,10 @@ App.soccer = (() => {
     if (tags.some(x => x.startsWith('Trou d\'air') && x.includes(sides[favSide].short))) fragility += 0.05;
     if (derby) fragility += 0.03;
 
+    let dos = null;
+    try { dos = buildDossier(fx, all, now, global, LH, LA, TH, TA); } catch (e) { console.warn('Dossier du match', e); }
     return {
+      dossier: dos,
       match: fx, sport: 'soccer', comp: lgCfg.name, compId: fx.lg, country: lgCfg.country,
       lh, la, p1, pX, p2, conf, bets, market: marketInfo, keyPlayers, factors, tags: [...new Set(tags)], scorers: scorerInfo,
       forms, standings: { h: TH && TH.row, a: TA && TA.row },

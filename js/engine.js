@@ -360,7 +360,7 @@ App.engine = (() => {
   /* ---------- Historique ---------- */
   // photo de l'analyse du match, gardée avec le pari pour pouvoir réafficher l'analyse approfondie dans l'historique
   const snap = a => !a ? undefined : ({ sport: a.sport, surface: a.surface, bestOf: a.bestOf, conf: a.conf, analysisType: a.analysisType, lh: a.lh, la: a.la,
-    p1: a.p1, pX: a.pX, p2: a.p2, fav: a.fav, market: a.market, tags: a.tags, factors: (a.factors || []).slice(0, 14),
+    p1: a.p1, pX: a.pX, p2: a.p2, fav: a.fav, market: a.market, tags: a.tags, factors: (a.factors || []).slice(0, 14), dossier: a.dossier || undefined,
     forms: a.forms ? { h: (a.forms.h || []).slice(0, 6).map(x => ({ r: x.r })), a: (a.forms.a || []).slice(0, 6).map(x => ({ r: x.r })) } : undefined,
     standings: a.standings ? { h: a.standings.h && { rank: a.standings.h.rank }, a: a.standings.a && { rank: a.standings.a.rank } } : undefined,
     compo: a.compo && a.compo.why ? { why: a.compo.why.slice(0, 3) } : undefined,

@@ -157,3 +157,7 @@
   bruit < 300, conclusion à 1 000, tous les types. Procureur : filtres 5-25 %/cote < 5/top 3 -> badges.
   Worker : POST /canal (jeton CANAL_TOKEN, texte brut ou JSON) -> KV c:… 180 j ; GET /api/canaux (admin).
   Téléphone : TELEPHONE_CANAUX.md (MacroDroid). Jeton local jeton-canal.txt (ignoré par git). Pas encore déployé.
+- 20/11 PHASE 2 (début, foot) : soccer.buildDossier -> a.dossier (8 derniers matchs à domicile / à l'extérieur, 6 derniers toutes comp.,
+  6 confrontations avec scores et buteurs, repos, classement + écarts, buteurs : forme, penaltys, buts contre l'adversaire) ;
+  approfondi.js soccerDossier : « Ce qui soutient ce pari » / « Ce qui peut faire perdre » = faits chiffrés du match
+  (règle : pas de fait = pas de phrase), verdict avec cote mini É6 et « ça aurait pu être une Confiance, mais… ». Tennis/basket : à faire.

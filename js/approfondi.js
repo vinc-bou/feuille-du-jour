@@ -115,8 +115,137 @@ App.deep = (() => {
     return { rapport, contexte, risques };
   }
 
-  /* ---------- 2 et 3. Football ---------- */
+  /* ---------- 2 et 3. Football, avec le dossier chiffré (grille PronoVision) ----------
+     Règle : aucune phrase sans un chiffre ou un fait de CE match. Pas de fait = pas de phrase. */
+  const pl = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+  const dd = ts => { const x = new Date(ts); return `${String(x.getDate()).padStart(2, '0')}/${String(x.getMonth() + 1).padStart(2, '0')}/${x.getFullYear()}`; };
+  const rk = r => `${r}${r === 1 ? 'er' : 'e'}`;
+  // côté du pari : 'h', 'a' ou null (nul, total, les deux marquent…)
+  function sideOf(b, a) {
+    const s = b.settle || {};
+    if (['team', 'nil', 'hcp', 'win', 'h1win'].includes(s.k)) return s.who === 'h' || s.who === 0 ? 'h' : 'a';
+    if (s.k === '1x2' || s.k === 'ht1x2') return s.sel === '1' ? 'h' : s.sel === '2' ? 'a' : null;
+    if (s.k === 'dc') return s.sel === '1X' ? 'h' : s.sel === 'X2' ? 'a' : null;
+    if (s.k === 'scorer' && a.dossier) { for (const k of ['h', 'a']) if ((a.dossier[k].sc || []).some(x => x.pn === s.pn)) return k; }
+    return null;
+  }
+  const venueTxt = (name, home, v) => v ? `${home ? 'À domicile' : 'À l’extérieur'}, ${name} : ${v.w} V, ${v.d} N, ${v.l} D sur ses ${v.n} derniers matchs (${v.gf} buts marqués, ${v.ga} encaissés${v.cs ? `, ${pl(v.cs, 'match')} sans encaisser` : ''}${v.fts ? `, ${v.fts} sans marquer` : ''})` : '';
+  function soccerDossier(b, a, D) {
+    const H = App.fr.team(a.match.h.short).trim(), A = App.fr.team(a.match.a.short).trim(), N = { h: H, a: A }, s = b.settle || {};
+    const rapport = [], appui = [], contexte = [], risques = [];
+    const side = sideOf(b, a), opp = side === 'h' ? 'a' : side === 'a' ? 'h' : null;
+    if (a.p1 !== undefined) rapport.push(`Chances : ${H} ${pc(a.p1)}, nul ${pc(a.pX)}, ${A} ${pc(a.p2)} ; buts attendus ${n1(a.lh)} - ${n1(a.la)}.`);
+    if (a.market) rapport.push(`Les bookmakers : ${H} ${pc(a.market.p1)}, nul ${pc(a.market.pX)}, ${A} ${pc(a.market.p2)}${Math.abs(a.market.p1 - a.p1) > 0.05 ? ' — écart sensible avec le calcul, pris en compte dans le chiffre final' : ' — même lecture que le calcul'}.`);
+    const st = k => D[k].st;
+    if (st('h') && st('a')) {
+      const t1 = (k, x) => `${N[k]} ${rk(x.rank)} (${x.pts} pts en ${x.gp} matchs, ${x.gf} buts marqués, ${x.ga} encaissés${x.rank === 1 && x.down != null ? `, ${pl(x.down, 'point')} d’avance sur le 2e` : x.up === 0 ? `, à égalité de points avec le ${rk(x.rank - 1)}` : x.up != null && x.up <= 3 ? `, à ${pl(x.up, 'point')} du ${rk(x.rank - 1)}` : ''}${x.of - x.rank <= 3 && x.down != null ? (x.down === 0 ? `, à égalité de points avec le ${rk(x.rank + 1)}` : `, ${pl(x.down, 'point')} au-dessus du ${rk(x.rank + 1)}`) : ''})`;
+      rapport.push(`Classement : ${t1('h', st('h'))} ; ${t1('a', st('a'))}.`);
+    }
+    const vh = D.h.v, va = D.a.v;
+    if (vh) rapport.push(venueTxt(H, true, vh) + '.');
+    if (va) rapport.push(venueTxt(A, false, va) + '.');
+    // forme toutes compétitions
+    const rf = k => D[k].r ? `${N[k]} ${D[k].r.seq} (${D[k].r.gf}-${D[k].r.ga})` : '';
+    if (D.h.r || D.a.r) contexte.push(`Forme sur les 6 derniers matchs, toutes compétitions, du plus récent au plus ancien : ${[rf('h'), rf('a')].filter(Boolean).join(' ; ')}.`);
+    // confrontations directes
+    const hh = D.h2h || [];
+    if (hh.length) {
+      const wH = hh.filter(x => x.gh > x.ga).length, wA = hh.filter(x => x.ga > x.gh).length, sm = hh.filter(x => x.same);
+      const last = hh[0];
+      contexte.push(`Confrontations directes (${hh.length} dernières) : ${H} ${wH} V, ${A} ${wA} V, ${hh.length - wH - wA} nul${hh.length - wH - wA > 1 ? 's' : ''} ; dernière le ${dd(last.ts)} : ${last.same ? `${H} ${last.gh}-${last.ga} ${A}` : `${A} ${last.ga}-${last.gh} ${H}`}${sm.length ? ` ; chez ${H} : ${sm.map(x => `${x.gh}-${x.ga}`).join(', ')}` : ''}.`);
+      const scT = {}; hh.forEach(x => Object.entries(x.sc).forEach(([p, n]) => { scT[p] = (scT[p] || 0) + n; }));
+      const best = Object.entries(scT).sort((x, y) => y[1] - x[1]).filter(x => x[1] >= 2).slice(0, 2);
+      if (best.length) contexte.push(`Buteurs de ces confrontations : ${best.map(([p, n]) => `${p} ${pl(n, 'but')}`).join(', ')}.`);
+    }
+    // repos
+    const rh = D.h.rest, ra = D.a.rest;
+    if (rh != null && ra != null && (Math.abs(rh - ra) >= 2 || Math.min(rh, ra) <= 3 || Math.max(rh, ra) >= 12))
+      contexte.push(`Repos : ${H} ${pl(rh, 'jour')}, ${A} ${pl(ra, 'jour')}${Math.max(rh, ra) >= 12 ? ' (retour de trêve)' : ''}.`);
+    // buteurs des équipes
+    ['h', 'a'].forEach(k => { const x = (D[k].sc || [])[0]; if (!x || (s.k === 'scorer' && x.pn !== s.pn && side === k)) return;
+      contexte.push(`${x.pn} (${N[k]}) : ${pl(x.g, 'but')} cette saison${x.share ? `, ${x.share} % des buts de son équipe` : ''}${x.hot ? `, ${x.hot} sur les 4 derniers matchs` : x.since != null && x.since >= 3 ? `, plus marqué depuis ${x.since} matchs` : ''}${x.pen ? `, ${pl(x.pen, 'penalty')} marqué${x.pen > 1 ? 's' : ''}` : ''}${x.vs ? `, ${pl(x.vs, 'but')} en carrière contre ${N[k === 'h' ? 'a' : 'h']}` : ''}.`); });
+    if (a.compo && a.compo.why && a.compo.why.length) a.compo.why.slice(0, 3).forEach(w => contexte.push('Compositions / absents : ' + fr(w) + '.'));
+    F(a).filter(f => has(f, ['ancien club', 'derby'])).slice(0, 2).forEach(f => contexte.push(fr(f).replace(/\s+,/g, ',') + '.'));
+
+    /* Ce qui soutient / ce qui contredit, selon le type de pari (chaque phrase = un fait de ce match) */
+    const V = k => D[k].v, R = k => D[k].r;
+    if (side) {
+      const me = side, o = opp, vm = V(me), vo = V(o), rm = R(me), ro = R(o), home = me === 'h';
+      const loseOk = s.k === 'dc' || (s.k === 'hcp' && s.line > 0); // pari qui survit à un nul (ou une petite défaite)
+      if (s.k === 'scorer') {
+        const x = (D[me].sc || []).find(y => y.pn === s.pn);
+        if (x) {
+          if (x.hot >= 2) appui.push(`${x.pn} a marqué lors de ${x.hot} des 4 derniers matchs de ${N[me]}.`);
+          if (x.pen) appui.push(`Il tire les penaltys (${pl(x.pen, 'penalty')} marqué${x.pen > 1 ? 's' : ''} cette saison).`);
+          if (x.vs >= 2) appui.push(`${pl(x.vs, 'but')} en carrière contre ${N[o]}.`);
+          if (x.share >= 35) appui.push(`Il pèse ${x.share} % des buts de son équipe.`);
+          if (x.since != null && x.since >= 3) risques.push(`${x.pn} n'a plus marqué depuis ${x.since} matchs.`);
+          if (!x.pen) risques.push(`Il n’a marqué aucun penalty cette saison : pas de but « facile » à attendre.`);
+        }
+        if (vo && vo.cs >= Math.ceil(vo.n / 3)) risques.push(`${N[o]} n’a pas encaissé de but dans ${vo.cs} de ses ${vo.n} derniers matchs ${home ? 'à l’extérieur' : 'à domicile'}.`);
+      } else if (s.k === 'nil') {
+        // l'équipe du pari ne doit pas encaisser
+        if (vm && vm.cs >= 3) appui.push(`${N[me]} n'a pas encaissé de but dans ${vm.cs} de ses ${vm.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'}.`);
+        if (vo && vo.fts >= 3) appui.push(`${N[o]} est resté muet dans ${vo.fts} de ses ${vo.n} derniers matchs ${home ? 'à l’extérieur' : 'à domicile'}.`);
+        if (vo && vo.fts === 0) risques.push(`${N[o]} a marqué dans chacun de ses ${vo.n} derniers matchs ${home ? 'à l’extérieur' : 'à domicile'}.`);
+        if (vm && vm.cs <= 1) risques.push(`${N[me]} n’a gardé sa cage inviolée que ${vm.cs} fois sur ses ${vm.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'}.`);
+      } else if (s.k === 'team' && s.line != null) {
+        // nombre de buts de l'équipe du pari : ses buts marqués à ce terrain, et ce que l'adversaire encaisse au sien
+        const L = s.line, over = s.side === 'o', wm = home ? 'à domicile' : 'à l’extérieur', wo = home ? 'à l’extérieur' : 'à domicile';
+        if (vm && vm.gfl) { const k2 = vm.gfl.filter(x => x > L).length; ((over ? k2 >= vm.n / 2 : k2 < vm.n / 2) ? appui : risques).push(`${N[me]} a marqué plus de ${n1(L)} buts dans ${k2 < vm.n / 2 ? 'seulement ' : ''}${k2} de ses ${vm.n} derniers matchs ${wm} (${vm.gf} buts en tout, ${n1(vm.gf / vm.n)} par match).`); }
+        if (vo && vo.gal) { const k3 = vo.gal.filter(x => x > L).length; ((over ? k3 >= vo.n / 2 : k3 < vo.n / 2) ? appui : risques).push(`${N[o]} a encaissé plus de ${n1(L)} buts dans ${k3 < vo.n / 2 ? 'seulement ' : ''}${k3} de ses ${vo.n} derniers matchs ${wo} (${vo.ga} encaissés, ${vo.cs} sans encaisser).`); }
+        if (hh.length >= 3) { const k4 = hh.filter(x => (me === 'h' ? x.gh : x.ga) > L).length; ((over ? k4 >= hh.length / 2 : k4 < hh.length / 2) ? appui : risques).push(`Dans les ${hh.length} dernières confrontations, ${N[me]} a dépassé ${n1(L)} buts ${k4} fois (${hh.map(x => me === 'h' ? x.gh : x.ga).join(', ')} buts).`); }
+      } else {
+        // résultat / double chance / handicap / vainqueur
+        if (vm && vm.w >= Math.ceil(vm.n * 0.6)) appui.push(`${N[me]} a gagné ${vm.w} de ses ${vm.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'}.`);
+        if (vm && loseOk && vm.l <= 1) appui.push(`${N[me]} n'a perdu que ${vm.l} de ses ${vm.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'}.`);
+        if (vo && vo.l >= Math.ceil(vo.n * 0.5)) appui.push(`${N[o]} a perdu ${vo.l} de ses ${vo.n} derniers matchs ${home ? 'à l’extérieur' : 'à domicile'}.`);
+        if (rm && rm.w >= 4) appui.push(`${N[me]} reste sur ${rm.w} victoires en ${rm.n} matchs (${rm.seq}).`);
+        if (hh.length >= 3) { const wm = hh.filter(x => me === 'h' ? x.gh > x.ga : x.ga > x.gh).length; if (wm >= Math.ceil(hh.length * 0.6)) appui.push(`${N[me]} a gagné ${wm} des ${hh.length} dernières confrontations.`); }
+        if (s.k === 'hcp' && s.line < 0 && vm) { const need = Math.floor(-s.line) + 1; if (vm.w2 >= Math.ceil(vm.n / 2)) appui.push(`${N[me]} a gagné ${vm.w2} de ses ${vm.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'} par ${need} buts d’écart ou plus.`); else risques.push(`${N[me]} n’a gagné que ${vm.w2} de ses ${vm.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'} par ${need} buts d’écart ou plus.`); }
+        // contre-signaux
+        if (vm && vm.l >= 2) risques.push(`${N[me]} a perdu ${vm.l} de ses ${vm.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'}${vm.lo.length ? ` (${vm.lo.join(', ')})` : ''}.`);
+        if (vo && vo.w + vo.d >= Math.ceil(vo.n * 0.6)) risques.push(`${N[o]} n’a perdu que ${vo.l} de ses ${vo.n} derniers matchs ${home ? 'à l’extérieur' : 'à domicile'}.`);
+        if (ro && ro.w >= 4) risques.push(`${N[o]} est en forme : ${ro.w} victoires sur ses ${ro.n} derniers matchs (${ro.seq}).`);
+        if (rm && rm.l >= 2 && rm.seq.slice(0, 3).includes('D')) risques.push(`${N[me]} a perdu ${rm.l} de ses ${rm.n} derniers matchs (${rm.seq}).`);
+        const lastLoss = hh.find(x => me === 'h' ? x.gh < x.ga : x.ga < x.gh);
+        if (lastLoss && hh.indexOf(lastLoss) <= 2) risques.push(`${N[o]} a battu ${N[me]} le ${dd(lastLoss.ts)} (${lastLoss.same ? `${lastLoss.gh}-${lastLoss.ga}` : `${lastLoss.ga}-${lastLoss.gh}`}).`);
+        if (s.k === 'hcp' && s.line > 0 && vo) { const k = Math.floor(s.line) + 1; if (vo.w2 >= 2) risques.push(`${N[o]} a gagné ${vo.w2} de ses ${vo.n} derniers matchs ${home ? 'à l’extérieur' : 'à domicile'} par 2 buts d’écart ou plus : ce pari tombe à ${k} buts d’écart.`); }
+      }
+      const rme = D[me].rest, rop = D[o].rest;
+      if (rme != null && rop != null && rme <= 3 && rop >= rme + 2) risques.push(`${N[me]} a moins de repos : ${pl(rme, 'jour')} contre ${rop} pour ${N[o]}.`);
+      const top = (D[me].sc || [])[0];
+      if (s.k !== 'scorer' && top && top.share >= 40) risques.push(`${N[me]} dépend de ${top.pn} (${top.share} % des buts) : à vérifier dans la composition.`);
+    } else if (['tot', 'htot'].includes(s.k) && s.line != null) {
+      // total de buts : on compte les matchs au-dessus / au-dessous de la ligne dans les conditions du match
+      const L = s.line, k = s.k === 'htot' ? null : L, over = s.side === 'o';
+      const cnt = (v) => v ? v.tt.filter(x => x > L).length : null;
+      if (k != null) {
+        const ch = cnt(vh), ca = cnt(va), hhO = hh.filter(x => x.gh + x.ga > L).length;
+        const line = (n, v, name, home) => n == null ? '' : `${name} : ${n} de ses ${v.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'} avec plus de ${n1(L)} buts`;
+        const facts = [line(ch, vh, H, true), line(ca, va, A, false)].filter(Boolean);
+        const nTot = (vh ? vh.n : 0) + (va ? va.n : 0), share = nTot ? ((ch || 0) + (ca || 0)) / nTot : 0.5;
+        if (facts.length) ((over ? share >= 0.5 : share < 0.5) ? appui : risques).push(facts.join(' ; ') + '.');
+        if (hh.length >= 3) (over === (hhO >= hh.length / 2) ? appui : risques).push(`${hhO} des ${hh.length} dernières confrontations ${hhO > 1 ? 'ont' : 'a'} dépassé ${n1(L)} buts (${hh.map(x => `${x.gh}-${x.ga}`).join(', ')}).`);
+      }
+      if (over) { [['h', vh, true], ['a', va, false]].forEach(([kk, v, home]) => { if (v && v.fts >= 3) risques.push(`${N[kk]} est resté muet dans ${v.fts} de ses ${v.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'}.`); }); }
+      else { [['h', vh, true], ['a', va, false]].forEach(([kk, v, home]) => { if (v && v.fts === 0 && v.n >= 5) risques.push(`${N[kk]} a marqué dans chacun de ses ${v.n} derniers matchs ${home ? 'à domicile' : 'à l’extérieur'}.`); }); }
+    } else if (s.k === 'btts') {
+      const yes = !!s.sel;
+      [['h', vh, true], ['a', va, false]].forEach(([kk, v, home]) => {
+        if (!v) return;
+        const where = home ? 'à domicile' : 'à l’extérieur';
+        if (yes) { if (v.btts >= Math.ceil(v.n * 0.6)) appui.push(`Les deux équipes ont marqué dans ${v.btts} des ${v.n} derniers matchs de ${N[kk]} ${where}.`); if (v.fts >= 2) risques.push(`${N[kk]} est resté muet dans ${v.fts} de ses ${v.n} derniers matchs ${where}.`); if (v.cs >= 3) risques.push(`${N[kk]} n’a pas encaissé dans ${v.cs} de ses ${v.n} derniers matchs ${where}.`); }
+        else { if (v.cs + v.fts >= Math.ceil(v.n * 0.5)) appui.push(`${N[kk]} ${where} : ${v.cs} matchs sans encaisser et ${v.fts} sans marquer sur ${v.n}.`); if (v.btts >= Math.ceil(v.n * 0.6)) risques.push(`Les deux équipes ont marqué dans ${v.btts} des ${v.n} derniers matchs de ${N[kk]} ${where}.`); }
+      });
+      if (hh.length >= 3) { const bt = hh.filter(x => x.gh > 0 && x.ga > 0).length; (yes === (bt >= hh.length / 2) ? appui : risques).push(`Les deux équipes ont marqué dans ${bt} des ${hh.length} dernières confrontations.`); }
+    }
+    if ((b.notes || []).includes('Match piège')) risques.push('Match signalé « piège » : sur les saisons passées, ce type de favori a perdu plus souvent que son classement ne l’indique.');
+    return { rapport, appui, contexte, risques };
+  }
+
   function soccer(b, a) {
+    if (a.dossier && a.analysisType !== 'marche') return soccerDossier(b, a, a.dossier);
     const H = App.fr.team(a.match.h.short), A = App.fr.team(a.match.a.short);
     const rapport = [], contexte = [], risques = [], s = b.settle || {};
     if (a.p1 !== undefined) rapport.push(`Chances de victoire : ${H} ${pc(a.p1)}, nul ${pc(a.pX)}, ${A} ${pc(a.p2)}.`);
@@ -143,14 +272,24 @@ App.deep = (() => {
   }
 
   /* ---------- 4. Verdict ---------- */
-  function verdict(b, a, o) {
+  function verdict(b, a, o, body) {
     o = o || {};
-    const out = [`Probabilité calculée${o.past ? ' avant le match' : ''} : ${pc(b.p)} (${fois(b.p)}). Cote minimale pour que le pari soit rentable à long terme : ${t.odd(b.p)}.`];
-    const w = App.cotes && App.cotes.info ? App.cotes.info(b) : (o.wx ? { odd: o.wx } : null);
-    if (w && w.odd) {
-      const ev = w.odd * b.p - 1, V = o.past ? ['était', 'dépassait', 'était', 'était', 'ne valait pas'] : ['est', 'dépasse', 'est', 'est', 'ne vaut pas'];
-      out.push(`La cote Winamax relevée ${o.past ? 'le matin du match' : 'ce matin'} ${V[0]} de ${t.num(w.odd, 2)} : ${ev >= 0.03 ? `elle ${V[1]} la cote minimale, valeur positive estimée à ${Math.round(ev * 100)} %.` : ev >= -0.01 ? `elle ${V[2]} à peu près au niveau de la cote minimale : pari correct, sans avantage net.` : `elle ${V[3]} en dessous de la cote minimale : à ce prix, le pari ${V[4]} le coup.`}`);
-    } else if (!o.past) out.push('Vérifiez la cote sur Winamax au moment de jouer : en dessous de la cote minimale, passez votre tour.');
+    const out = [`Probabilité calculée${o.past ? ' avant le match' : ''} : ${pc(b.p)} (${fois(b.p)}).`];
+    // prix : cerveau É6 (cote minimum avec marge d'erreur, avantage corrigé × 0,6)
+    const v = App.valeur ? (o.past ? App.valeur.evaluate(b, b.ts - 6 * 3600000, { odd: o.wx || null }) : App.valeur.evaluate(b)) : null;
+    const mini = v ? v.minOdd : 1 / b.p;
+    if (v && v.odd && v.status !== 'absent') {
+      const was = o.past ? 'était' : 'est';
+      out.push(`Cote Winamax ${o.past ? 'relevée le matin du match' : 'relevée ce matin'} : ${t.num(v.odd, 2)}${v.status === 'estime' ? ' (estimée)' : ''}, pour une cote minimum de ${t.num(mini, 2)} : ${v.value ? `elle ${was} au-dessus, avantage réel estimé à +${t.num(v.edge * 100, 1)} %.` : `elle ${was} en dessous : à ce prix, le pari ne ${o.past ? 'valait' : 'vaut'} pas le coup.`}`);
+    } else if (v && v.status === 'absent') out.push('Ce pari n’est pas proposé par Winamax sur ce match.');
+    else if (!o.past) out.push(`Pas de cote Winamax relevée : à jouer seulement à ${t.num(mini, 2)} ou plus.`);
+    // niveau, façon PronoVision : « ça aurait pu être une Confiance, mais… »
+    if (body) {
+      const nA = body.appui.length, nR = body.risques.length;
+      if (nA >= 3 && !nR && (!v || !v.odd || v.value)) out.push(`Tous les voyants sont au vert : ${nA} chiffres de ce match vont dans le sens du pari, aucun contre.`);
+      else if (nA >= 3 && nR) out.push(`Ça aurait pu être une Confiance, mais ${body.risques[0].charAt(0).toLowerCase() + body.risques[0].slice(1)}`);
+      else if (nA <= 1 && nR >= 2) out.push(`Peu d’appuis (${nA}) et ${nR} signaux contraires : pari fragile, à jouer petit ou à laisser passer.`);
+    }
     const c = b.conf;
     out.push(c >= 0.8 ? (o.past ? 'Données abondantes sur ce match : la confiance était haute.' : 'Données abondantes sur ce match : la confiance est haute.') : c >= 0.6 ? 'Données correctes mais incomplètes : confiance moyenne.' : 'Peu de données exploitables : confiance faible, à jouer petit ou à éviter.');
     if (o.result) out.push({ won: 'Résultat : pari gagné.', lost: 'Résultat : pari perdu — ' + (b.p >= 0.7 ? 'un cas sur ' + Math.round(1 / (1 - b.p)) + ' environ, cela arrive même aux paris les plus sûrs.' : 'cela fait partie des cas prévus par la probabilité.'), void: 'Résultat : pari annulé (remboursé).' }[o.result] || '');
@@ -164,12 +303,16 @@ App.deep = (() => {
     if (!a) return '';
     try {
       const body = a.sport === 'soccer' ? soccer(b, a) : a.sport === 'tennis' ? tennis(b, a) : basket(b, a);
+      const dossier = !!body.appui; // analyse construite sur le dossier chiffré du match
+      let risques = o && o.past ? body.risques.filter(x => !/horaires|compositions avant|avant de jouer/.test(x)) : body.risques;
+      if (dossier && !risques.length) risques = ['Dans les chiffres de ce match (terrain, forme, confrontations, repos, buteurs), aucun signal ne va contre ce pari. Reste l’imprévu : composition, expulsion.'];
       return `<div class="deep"><div class="shl">Analyse approfondie</div>
         ${sec('Le pari en clair', [plain(b, a)])}
-        ${sec('Rapport de force', body.rapport)}
+        ${sec('Rapport de force', body.rapport, dossier ? 'ul' : '')}
+        ${dossier ? sec('Ce qui soutient ce pari', body.appui.length ? body.appui : ['Aucun chiffre de ce match ne soutient nettement ce pari : il repose surtout sur le calcul global.'], 'ul') : ''}
         ${sec('Forme et contexte', body.contexte, 'ul')}
-        ${sec(o && o.past ? 'Ce qui pouvait faire perdre ce pari' : 'Ce qui peut faire perdre ce pari', o && o.past ? body.risques.filter(x => !/horaires|compositions avant|avant de jouer/.test(x)) : body.risques, 'ul')}
-        ${sec(o && o.past ? 'Bilan' : 'Verdict', verdict(b, a, o))}</div>`;
+        ${sec(o && o.past ? 'Ce qui pouvait faire perdre ce pari' : 'Ce qui peut faire perdre ce pari', risques, 'ul')}
+        ${sec(o && o.past ? 'Bilan' : 'Verdict', verdict(b, a, o, dossier ? body : null))}</div>`;
     } catch (e) { console.warn('Analyse approfondie', e); return ''; }
   }
   return deep;
