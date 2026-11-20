@@ -59,16 +59,18 @@ App.valeur = (() => {
   }
 
   /* Évaluation complète d'un pari. status : 'ok' (vraie cote) | 'estime' | 'absent' (pas proposé par Winamax) */
-  function evaluate(b, now = Date.now()) {
+  // past = { odd } : évaluation d'un pari de l'historique avec la cote Winamax relevée ce jour-là (null = pas relevée)
+  function evaluate(b, now = Date.now(), past = null) {
     if (!b || !b.settle || !(b.p > 0)) return null;
     const p = pAdj(b), fair = 1 / p, rel = reliability(b, now);
     const k = b.settle.k;
     const margin = (ERR[k] || 0.06) * (1 + (100 - rel.r) / 100) + (b.sport === 'tennis' ? 0.01 : 0);
     const minOdd = fair * (1 + margin);
-    const info = App.cotes.info(b), meta = App.cotes.meta(), badges = [];
+    const info = past ? (past.odd ? { odd: past.odd } : null) : App.cotes.info(b), meta = past ? null : App.cotes.meta(), badges = [];
     let odd = null, status;
     if (info === false) status = 'absent';
     else if (info) { odd = info.odd; status = 'ok'; }
+    else if (past) status = 'sans'; // historique : on ne réinvente pas une cote qui n'a pas été relevée
     else {
       const pm = marketP(b);
       if (pm) { odd = (App.cotes.factor('value', k) || 0.875) / pm; status = 'estime'; }
@@ -91,9 +93,26 @@ App.valeur = (() => {
     if (!v) return '';
     const parts = [`Cote juste ${fmt(v.fair)} · à prendre à partir de ${fmt(v.minOdd)} (marge d’erreur ${Math.round(v.margin * 100)} %, fiabilité ${v.rel}/100 : ${v.relWhy.join(', ')})`];
     if (v.odd) parts.push(`Winamax ${fmt(v.odd)}${v.status === 'estime' ? ' (estimée)' : ''} : il faut ${Math.round(v.need * 100)} % de réussite pour être gagnant, l’app estime ${Math.round(v.p * 100)} %`);
-    if (v.edge !== undefined) parts.push(`Avantage ${v.raw >= 0 ? '+' : ''}${(v.raw * 100).toFixed(1)} % affiché, ${v.edge >= 0 ? '+' : ''}${(v.edge * 100).toFixed(1)} % réel estimé (× 0,6)`);
+    const pc = x => (x >= 0 ? '+' : '') + (x * 100).toFixed(1).replace('.', ',');
+    if (v.edge !== undefined) parts.push(`Avantage ${pc(v.raw)} % affiché, ${pc(v.edge)} % réel estimé (× 0,6)`);
     if (v.rule) parts.push(`Règle Winamax : ${v.rule}`);
     return parts.join('\n');
   }
-  return { evaluate, explain, rule, reliability, CORR, ORANGE, RED };
+  /* Historique : évaluation gardée au moment de l'analyse (bet.vb, depuis le 20/11) ou, pour les paris plus anciens,
+     recalculée avec la cote Winamax relevée le matin (v.wx). Renvoie { v, again } ; again = recalculée après coup. */
+  function ofHistory(h) {
+    const b = h && h.bet; if (!b) return null;
+    const wx = h.wx || (h.app && h.app.wx) || null, at = h.at || h.savedAt || (b.ts - 6 * 3600000);
+    const v = evaluate(b, at, { odd: wx });
+    if (!v) return null;
+    const s = b.vb;
+    if (s && s.min) { // valeurs figées au moment de l'analyse : elles priment
+      Object.assign(v, { fair: s.fair || v.fair, minOdd: s.min, rel: s.rel ?? v.rel });
+      if (s.odd && !wx) { v.odd = s.odd; v.raw = s.raw; v.edge = s.edge; v.need = 1 / s.odd; v.status = s.st; v.value = s.edge > 0 && s.odd >= s.min; }
+      if (s.bd) v.badges = s.bd.map(t => ({ c: /Erreur/.test(t) ? 'red' : /vérifier/.test(t) ? 'orange' : /Pas sur/.test(t) ? 'grey' : 'info', t }));
+    }
+    if (v.odd && v.status !== 'estime') v.value = v.edge > 0 && v.odd >= v.minOdd;
+    return { v, again: !(s && s.min) };
+  }
+  return { evaluate, explain, rule, reliability, ofHistory, CORR, ORANGE, RED };
 })();

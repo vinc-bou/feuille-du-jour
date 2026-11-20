@@ -522,6 +522,7 @@
     const why = b.why || (live ? App.why(live) : '');
     const factors = (b.factors && b.factors.length) ? b.factors : live ? live.a.factors : [];
     return `<div style="color:var(--muted);margin-bottom:6px">Pronostic donné le ${esc(longDate(at))} à ${d.hm(at)} · match le ${esc(longDate(b.ts))} à ${d.hm(b.ts)} · ${esc(App.fr.comp(b.comp))} · fiabilité ${t.pct(b.p)} · cote mini ${t.odd(b.p)}</div>
+      ${v.type === 'B' ? brainBox(v) : ''}
       ${v.adj ? `<div class="compobox"><b>Avec la composition officielle</b> (${d.hm(v.adj.at)}) : <strong>${t.pct(v.adj.p)}</strong> au lieu de ${t.pct(v.adj.p0)} la nuit${v.adj.note ? ` · ${esc(v.adj.note)}` : ''}<ul>${(v.adj.why || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       ${deepHtml || (why ? whyHtml(why) : '<p class="why">Analyse détaillée non enregistrée pour ce pronostic (donné avant la mise à jour du 6 novembre).</p>')}
       ${!deepHtml && factors.length ? `<h4>Analyse</h4><ul>${factors.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}`;
@@ -546,9 +547,27 @@
   }
   const hsortBar = () => `<div class="hsortbar"><span>Trier :</span>${HSORT.map(([k, l]) => `<button data-hsort="${k}" class="${(state.hv.sort || 'auto') === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   // cote d'un pronostic passé : cote mini + vraie cote Winamax si elle a été relevée le matin
+  // + cerveau (É6) : la pastille W est jugée contre la cote MINIMUM du cerveau, avec l'avantage réel estimé et les badges
   function histOdd(v) {
-    const b = v.bet, wx = v.wx || (v.app && v.app.wx), mini = Math.round(100 / b.p) / 100;
-    return `<span class="hch" title="Cote mini">cote mini ${t.odd(b.p)}</span>${wx ? `<span class="hch ${wx >= mini ? 'ok' : 'lo'}" title="Cote Winamax relevée le matin">W ${t.num(wx, 2)}${wx >= mini ? '' : ' ▼'}</span>` : ''}`;
+    const b = v.bet, e = App.valeur.ofHistory(v), x = e && e.v;
+    const odd = x && x.odd, tip = esc(App.valeur.explain(x) + (e && e.again ? '\n(recalculé : pari enregistré avant le nouveau cerveau)' : ''));
+    const bd = x ? x.badges.filter(y => y.c === 'orange' || y.c === 'red').map(y => `<span class="hch b-${y.c}" title="${tip}">${y.c === 'red' ? '🔴' : '🟠'} ${esc(y.t)}</span>`).join('') : '';
+    return `<span class="hch" title="Cote mini">cote mini ${t.odd(b.p)}</span>${odd ? `<span class="hch ${x.value ? 'ok' : 'lo'}" title="${tip}">W ${t.num(odd, 2)}${x.value ? ` · +${t.num(x.edge * 100, 1)} %` : ' ▼'}</span>` : ''}${bd}`;
+  }
+  // bloc « Le cerveau » dans la fiche d'un pari passé
+  function brainBox(v) {
+    const e = App.valeur.ofHistory(v); if (!e) return '';
+    const x = e.v, n = (y, k = 2) => t.num(y, k);
+    const verdict = !x.odd ? (x.status === 'absent' ? 'Pas proposé par Winamax.' : `Pas de cote Winamax relevée : il fallait au moins ${n(x.minOdd)}.`)
+      : x.value ? `<b style="color:var(--win)">Value bet</b> : Winamax ${n(x.odd)} au-dessus de la cote minimum ${n(x.minOdd)}.`
+      : `<b style="color:#e0a030">Pas de valeur</b> : Winamax ${n(x.odd)} sous la cote minimum ${n(x.minOdd)}.`;
+    const res = v.result === 'won' ? 'gagné' : v.result === 'lost' ? 'perdu' : v.result === 'void' ? 'remboursé' : 'en attente';
+    return `<div class="compobox brainbox"><b>Le cerveau</b>${e.again ? ' <small style="color:var(--muted)">(recalculé après coup)</small>' : ''}
+      <div>${verdict} Résultat : ${res}.</div>
+      <ul><li>Cote juste ${n(x.fair)} · cote minimum ${n(x.minOdd)} (marge d’erreur ${Math.round(x.margin * 100)} %, fiabilité ${x.rel}/100)</li>
+      ${x.odd ? `<li>Avantage ${x.raw >= 0 ? '+' : ''}${n(x.raw * 100, 1)} % affiché → ${x.edge >= 0 ? '+' : ''}${n(x.edge * 100, 1)} % réel estimé (× 0,6) · il fallait ${Math.round(x.need * 100)} % de réussite</li>` : ''}
+      ${x.badges.some(y => !/^Prendre/.test(y.t)) ? `<li>Badges : ${x.badges.filter(y => !/^Prendre/.test(y.t)).map(y => esc(y.t)).join(' · ')}</li>` : ''}
+      ${x.rule ? `<li>Règle Winamax : ${esc(x.rule)}</li>` : ''}</ul></div>`;
   }
   // Garde dans l'historique la vraie cote Winamax du matin (les cotes du jour sont remplacées le lendemain)
   async function stampWx() {
