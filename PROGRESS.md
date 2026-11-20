@@ -146,5 +146,6 @@
   (cotes_api.py ; marge.json handicap se recale en 30 j) ; enjeu calculé (soccer ZONES/enjeuOf : lignes, acquis/impossible,
   match à six points + départage, rivaux le même jour) ; météo Open-Meteo (js/meteo.js) ; actu IA élargie (actu.py ctx :
   nouvel entraîneur, priorité, anciens, enjeu_texte, émotion ; routine cloud mise à jour). PHASE 2 TERMINÉE.
-- 20/11 PHASE 3 : js/construits.js (fiche du match foot) : MyMatch sur la grille des scores (« prends à partir de X », marge × 1,5),
-  paliers base/cœur/extension, fenêtres de temps, garantie 2 buts d'écart (case par match, calcul minute par minute).
+- 20/11 PHASE 3 : js/construits.js : MyMatch (grille des scores, « prends à partir de X »), paliers, fenêtres de temps, garantie 2 buts (case).
+- 20/11 PHASE 4 : js/joueurs.js (chargé à l'ouverture de la fiche) : foot = effectif ESPN saison -> buteur/décisif/tir cadré/2 tirs ;
+  NBA = journal 10 matchs -> minutes projetées, lignes pts/reb/pas/PRA/3pts (65 % calcul + 35 % réussite réelle), forfaits.
