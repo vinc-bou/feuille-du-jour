@@ -4,7 +4,28 @@
         surestime toujours le vrai, constaté chez BSM/Dorado), badges. JAMAIS de filtre : un risque = un badge. */
 App.valeur = (() => {
   // avantage réel ≈ 60 % de l'avantage affiché (bot BSM de Dorado : CLV +2,19 % pour des edges affichés de 2 à 5 %)
-  const CORR = 0.6;
+  let CORR = 0.6;
+  /* É10 / phase 7 : calibrage automatique de ce facteur sur le journal « cote du matin / cote finale » (en-ligne/clv.json).
+     Avantage affiché le matin = p × cote du matin − 1 ; avantage réel estimé = cote du matin / cote finale sans marge − 1
+     (cote finale sans marge = cote finale / taux de retour Winamax appris). Facteur mesuré = réel / affiché, sur les
+     paris où l'app voyait de la valeur. < 300 paris : 0,6 gardé (bruit) ; 300 à 1 000 : mélange progressif ; ≥ 1 000 : mesuré. */
+  const CAL = { n: 0, est: null, used: 0.6, etat: 'défaut' };
+  function calibrate(rec) {
+    try {
+      const rows = (rec || []).filter(r => r && r.p > 0 && r.mo > 1 && r.co > 1 && r.p * r.mo - 1 > 0 && r.p * r.mo - 1 < RED); // erreurs probables exclues
+      CAL.n = rows.length;
+      if (!rows.length) return CAL;
+      const tr = k => (App.cotes && App.cotes.factor && App.cotes.factor('value', k)) || 0.92;
+      const kOf = r => { try { return JSON.parse(String(r.id).split('|').slice(2).join('|')).k; } catch (e) { return '*'; } };
+      let shown = 0, real = 0;
+      rows.forEach(r => { shown += r.p * r.mo - 1; real += r.mo * tr(kOf(r)) / r.co - 1; });
+      CAL.est = Math.max(0.1, Math.min(1, real / shown));
+      const w = CAL.n < 300 ? 0 : Math.min(1, (CAL.n - 300) / 700);
+      CORR = CAL.used = Math.round((0.6 + (CAL.est - 0.6) * w) * 1000) / 1000;
+      CAL.etat = CAL.n < 300 ? 'bruit' : CAL.n < 1000 ? 'mélange' : 'mesuré';
+    } catch (e) { /* calibrage indisponible : 0,6 */ }
+    return CAL;
+  }
   const ORANGE = 0.15, RED = 0.25; // alertes BSM 15-18 % = souvent des erreurs ; ≥ 25 % = erreur presque sûre
   // marge d'erreur de base par type de pari (plus le marché est fin ou incertain, plus elle est large)
   const ERR = { '1x2': .03, dc: .03, win: .03, tot: .035, team: .04, btts: .04, hcp: .04, set1: .04, nil: .05, ht1x2: .05,
@@ -171,5 +192,5 @@ App.valeur = (() => {
     if (ch >= 0.03) return { t: 'calm', txt: 'Pas pressé', why: `la cote monte (${first.toFixed(2)} → ${last.toFixed(2)})` };
     return null;
   }
-  return { evaluate, explain, rule, reliability, ofHistory, niveau, tennisTier, timing, CORR, ORANGE, RED };
+  return { evaluate, explain, rule, reliability, ofHistory, niveau, tennisTier, timing, calibrate, CAL, get CORR() { return CORR; }, ORANGE, RED };
 })();

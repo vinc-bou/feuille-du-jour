@@ -75,7 +75,7 @@ App.cotes = (() => {
   /* ---------- Évolution de la cote dans la journée : 0 h 30 → 5 h 30 → 17 h → 1 h avant le match ---------- */
   let S = null, K = null;
   fetch('en-ligne/cotes-suivi.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { S = j; }).catch(() => {});
-  fetch('en-ligne/clv.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { K = j && j.rec; }).catch(() => {});
+  fetch('en-ligne/clv.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { K = j && j.rec; if (App.valeur && App.valeur.calibrate) App.valeur.calibrate(K); }).catch(() => {});
   function oddIn(c, b) {
     if (!c || !c.ids) return null;
     const v = c.ids[String((b.ref && b.ref.id) || '')];

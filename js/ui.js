@@ -864,6 +864,39 @@
       ${line('Tous les paris suivis', rec)}${line('Paris joués par l’app', rec.filter(r => r.app))}${Object.entries(byG).sort((a, b) => b[1].length - a[1].length).map(([g, l]) => line(esc(g), l)).join('')}</table>`);
   }
 
+  /* Laboratoire (cerveau É10, phase 7) : chaque stratégie ou hypothèse est jugée sur la CLV (cote du matin contre cote
+     finale), règles gelées. Statut : < 300 paris = bruit, 300-1 000 = tendance, ≥ 1 000 = conclusion. + calibrage du ×0,6. */
+  async function labHtml() {
+    let rec = [];
+    try { const r = await fetch('en-ligne/clv.json', { cache: 'no-store' }); if (r.ok) rec = (await r.json()).rec || []; } catch (e) { /* pas de relevé */ }
+    rec = rec.filter(r => r && r.mo > 1 && r.co > 1);
+    const C = App.valeur.calibrate ? App.valeur.calibrate(rec) : null;
+    const st = r => { try { return JSON.parse(String(r.id).split('|').slice(2).join('|')); } catch (e) { return {}; } };
+    const H = [
+      ['Favoris (chance ≥ 60 %)', r => r.p >= 0.6],
+      ['Entre-deux (40-60 %)', r => r.p >= 0.4 && r.p < 0.6],
+      ['Outsiders (chance < 40 %)', r => r.p < 0.4],
+      ['Cote < 1,50', r => r.mo < 1.5], ['Cote 1,50-2,50', r => r.mo >= 1.5 && r.mo < 2.5], ['Cote 2,50-4', r => r.mo >= 2.5 && r.mo < 4], ['Cote ≥ 4', r => r.mo >= 4],
+      ['Hypothèse Dorado : outsider à domicile (foot)', r => r.sp === 'soccer' && st(r).k === '1x2' && st(r).sel === '1' && r.p < 0.45],
+      ['Hypothèse PronoVision/YOUENN : outsiders au tennis', r => r.sp === 'tennis' && st(r).k === 'win' && r.p < 0.5],
+      ['Hypothèse Dorado : « moins de » buts / points', r => ['tot', 'team'].includes(st(r).k) && st(r).side === 'u'],
+      ['Paris de valeur le matin (avantage affiché > 0)', r => r.p * r.mo - 1 > 0]
+    ];
+    const SP = {}; rec.forEach(r => { (SP[r.sp] = SP[r.sp] || []).push(r); });
+    const row = (lab, l) => {
+      if (!l.length) return `<tr><td>${esc(lab)}</td><td class="n">0</td><td class="n muted">—</td><td class="muted">pas encore de pari</td></tr>`;
+      const avg = l.reduce((s, r) => s + (r.mo / r.co - 1), 0) / l.length, c = avg > 0.005 ? 'var(--win)' : avg < -0.005 ? 'var(--loss)' : 'var(--muted)';
+      const sta = l.length < 300 ? 'bruit' : l.length < 1000 ? 'tendance' : (avg > 0.01 ? 'conclusion : bat le marché' : avg < -0.01 ? 'conclusion : perd contre le marché' : 'conclusion : neutre');
+      return `<tr><td>${esc(lab)}</td><td class="n">${l.length}</td><td class="n" style="color:${c};font-weight:600">${avg >= 0 ? '+' : ''}${t.num(avg * 100, 1)} %</td><td class="${l.length < 300 ? 'muted' : ''}">${sta}</td></tr>`;
+    };
+    const cal = C ? `<div class="clvn">Correction de l’avantage affiché : <b>× ${t.num(C.used, 2)}</b> — ${C.etat === 'bruit' || !C.n ? `valeur de départ (bot BSM de Dorado), le journal n’a que ${C.n} pari${C.n > 1 ? 's' : ''} de valeur mesurable (300 nécessaires)` : `mesurée sur ${C.n} paris de valeur (estimation brute × ${t.num(C.est, 2)}) ; ${C.etat === 'mélange' ? 'mélangée avec 0,6 tant qu’on n’a pas 1 000 paris' : 'appliquée telle quelle'}`}.</div>` : '';
+    return `<section class="card clvbox"><h4>Laboratoire des stratégies</h4>${cal}
+      <table class="mini"><tr><th>Stratégie / hypothèse</th><th class="n">Paris</th><th class="n">Écart moyen</th><th>Statut</th></tr>
+      ${H.map(([lab, f]) => row(lab, rec.filter(f))).join('')}
+      ${Object.entries(SP).sort((a, b) => b[1].length - a[1].length).map(([sp, l]) => row('Sport : ' + ({ soccer: 'football', basket: 'basket', tennis: 'tennis', hockey: 'hockey', volley: 'volley', handball: 'handball', rugby: 'rugby' }[sp] || sp), l)).join('')}</table>
+      <p class="why">Chaque ligne compare la cote du matin à la cote juste avant le match, pour tous les paris suivis (joués ou non) : une cote qui baisse (écart positif) veut dire que le marché a donné raison à l’app. Les règles sont gelées : on ne change pas une stratégie avant qu’elle ait atteint 1 000 paris. Le facteur de correction se recalcule tout seul à chaque ouverture.</p></section>`;
+  }
+
   async function renderHistory() {
     const raw = await App.db.all('history');
     raw.forEach(([k, v]) => { v._k = k; });
@@ -875,6 +908,7 @@
     if (per === 'wallet') return html + walletHtml(allBets) + allInHtml(allBets);
     if (per === 'cal') return html + calendarHtml(allBets.filter(v => !v.extra));
     html += await clvHtml();
+    html += await labHtml();
 
     const [from, to, label] = periodRange(per);
     const inP = v => v.day >= from && v.day <= to;

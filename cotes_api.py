@@ -672,7 +672,16 @@ def cloture():
         bets[b['id']] = b
     for x in d.get('app') or []:
         bets.setdefault(x['bet']['id'], x['bet'])
-    soon = [b for b in bets.values() if ms + 20 * 60000 <= b['ts'] <= ms + 75 * 60000 and (day, b['id']) not in done
+    # labo (cerveau É10) : aussi tous les value bets du matin, outsiders compris (même coût : relevé par sport, pas par pari)
+    for b in d.get('others') or []:
+        try:
+            if b and b.get('settle') and str(b['ref']['id']) in morning.get('ids', {}):
+                mo = morning_odd(morning, b)
+                if mo and b['p'] * mo > 1:
+                    bets.setdefault(b['id'], b)
+        except (KeyError, IndexError, TypeError):
+            continue
+    soon =[b for b in bets.values() if ms + 20 * 60000 <= b['ts'] <= ms + 75 * 60000 and (day, b['id']) not in done
             and str(b['ref']['id']) in morning.get('ids', {}) and morning_odd(morning, b)]
     if not soon:
         print('Aucun pari suivi ne commence dans l’heure.')
