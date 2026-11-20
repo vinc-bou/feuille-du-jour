@@ -263,6 +263,72 @@ App.soccer = (() => {
      Chaque chiffre est pris dans les conditions de CE match : l'équipe qui reçoit à domicile, celle qui se déplace à
      l'extérieur, les confrontations directes (dont celles jouées dans le même stade), le repos, le classement avec les
      écarts, les buteurs (forme, penaltys, buts contre cet adversaire). Sert à l'analyse approfondie (js/approfondi.js). */
+  /* ---------- Enjeu calculé (cerveau É2) ----------
+     Lignes du classement par championnat : places C1 (ou montée), places d'Europe, barrage, relégation ; tb = départage
+     (gd = différence de buts, h2h = confrontations directes). Ligues à play-offs (Belgique, Écosse, MLS…) : non calculées. */
+  const ZONES = {
+    'eng.1': { lines: [[1, 'le titre'], [4, 'la Ligue des champions'], [6, 'l’Europe']], rel: 3, tb: 'gd' },
+    'esp.1': { lines: [[1, 'le titre'], [4, 'la Ligue des champions'], [6, 'l’Europe']], rel: 3, tb: 'h2h' },
+    'ita.1': { lines: [[1, 'le titre'], [4, 'la Ligue des champions'], [6, 'l’Europe']], rel: 3, tb: 'h2h' },
+    'ger.1': { lines: [[1, 'le titre'], [4, 'la Ligue des champions'], [6, 'l’Europe']], rel: 2, bar: 16, tb: 'gd' },
+    'fra.1': { lines: [[1, 'le titre'], [3, 'la Ligue des champions'], [5, 'l’Europe']], rel: 2, bar: 16, tb: 'gd' },
+    'por.1': { lines: [[1, 'le titre'], [2, 'la Ligue des champions'], [4, 'l’Europe']], rel: 2, bar: 16, tb: 'h2h' },
+    'ned.1': { lines: [[1, 'le titre'], [2, 'la Ligue des champions'], [3, 'l’Europe']], rel: 2, bar: 16, tb: 'gd' },
+    'tur.1': { lines: [[1, 'le titre'], [2, 'la Ligue des champions'], [4, 'l’Europe']], rel: 3, tb: 'h2h' },
+    'fra.2': { lines: [[1, 'le titre'], [2, 'la montée directe'], [5, 'les barrages de montée']], rel: 2, bar: 16, tb: 'gd' },
+    'eng.2': { lines: [[1, 'le titre'], [2, 'la montée directe'], [6, 'les play-offs de montée']], rel: 3, tb: 'gd' },
+    'esp.2': { lines: [[2, 'la montée directe'], [6, 'les play-offs de montée']], rel: 4, tb: 'h2h' },
+    'ita.2': { lines: [[2, 'la montée directe'], [8, 'les play-offs de montée']], rel: 3, tb: 'h2h' },
+    'ger.2': { lines: [[2, 'la montée directe'], [3, 'le barrage de montée']], rel: 2, bar: 16, tb: 'gd' },
+    'bra.1': { lines: [[1, 'le titre'], [6, 'la Copa Libertadores']], rel: 4, tb: 'gd' },
+    'ksa.1': { lines: [[1, 'le titre']], rel: 3, tb: 'h2h' }
+  };
+  const nm = (r) => (App.fr && App.fr.team ? App.fr.team(r.short || r.name) : (r.short || r.name)).trim();
+  function enjeuOf(team, L, all, fx, now) {
+    const Z = L && L.cfg && ZONES[L.cfg.id];
+    if (!Z || !L.table || L.table.length < 10) return null;
+    const tb = L.table, n = tb.length, total = 2 * (n - 1);
+    const i = tb.findIndex(r => r.id === team.id); if (i < 0) return null;
+    const me = tb[i], R = Math.max(0, total - me.gp), max = r => r.pts + 3 * Math.max(0, total - r.gp);
+    const T = r => { const t = L.teams[r.id]; return nm({ short: t && t.short, name: r.name }); };
+    const out = [], rivals = [];
+    // lignes du haut : place k = ligne entre l'index k-1 (dedans) et k (dehors)
+    const lines = Z.lines.map(([k, what]) => ({ k, what, up: true, inT: k === 1 ? 'en tête' : `dans les places pour ${what}`, outT: `pour ${what}` }));
+    lines.push({ k: n - Z.rel, what: 'le maintien', up: false, inT: 'au-dessus de la zone de relégation', outT: 'en zone de relégation, pour le maintien' });
+    if (Z.bar) lines.push({ k: Z.bar - 1, what: 'éviter le barrage', up: false, inT: 'au-dessus de la place de barrage', outT: 'pour éviter le barrage' });
+    const done = [], reach = me.gp / total < 0.4 ? 3 : 3 * Math.min(R, 3);
+    lines.forEach(l => {
+      const inside = i < l.k, cutIn = tb[l.k - 1], cutOut = tb[l.k];
+      if (!cutIn || !cutOut) return;
+      if (inside) {
+        const chaser = cutOut; // le premier dehors
+        if (me.pts > max(chaser)) { done.push(l.up ? `${l.what} : acquis mathématiquement` : l.what === 'le maintien' ? 'maintien assuré mathématiquement' : 'barrage évité mathématiquement'); return; }
+        const gap = me.pts - chaser.pts;
+        if (gap <= reach) { out.push({ gap, txt: `${l.inT}, ${gap === 0 ? 'à égalité de points avec' : `${gap} pt${gap > 1 ? 's' : ''} devant`} ${T(chaser)} (${chaser.rank === 1 ? '1er' : chaser.rank + 'e'})` }); rivals.push(chaser.id); }
+      } else {
+        const target = cutIn; // le dernier dedans
+        if (max(me) < target.pts) { done.push(l.up ? `${l.what} : plus possible mathématiquement` : 'relégation quasi actée (plus rattrapable)'); return; }
+        const gap = target.pts - me.pts;
+        if (gap <= reach) { out.push({ gap, txt: `${l.outT}, ${gap === 0 ? 'à égalité de points avec' : `à ${gap} pt${gap > 1 ? 's' : ''} de`} ${T(target)} (${target.rank === 1 ? '1er' : target.rank + 'e'})` }); rivals.push(target.id); }
+      }
+    });
+    // ne garder que les faits « acquis / impossible » utiles (le plus haut objectif encore ouvert)
+    const late = me.gp / total >= 0.75;
+    const nothing = late && !out.length;
+    const res = { rank: me.rank, R, lines: out.sort((x, y) => x.gap - y.gap).slice(0, 2).map(x => x.txt), facts: late ? done.filter(x => !/plus possible/.test(x) || out.length === 0).slice(0, 2) : [], nothing, tb: Z.tb };
+    // match à six points : l'adversaire du jour est le rival direct d'une ligne
+    const oppId = fx.h.id === team.id ? fx.a.id : fx.h.id;
+    res.six = rivals.includes(oppId);
+    if (res.six && Z.tb === 'h2h') {
+      const first = all.find(x => x.st === 'post' && x.lg === L.cfg.id && x.season === L.season && x.ts < now && ((x.h.id === team.id && x.a.id === oppId) || (x.a.id === team.id && x.h.id === oppId)));
+      if (first) res.aller = `${nm(first.h)} ${first.h.g}-${first.a.g} ${nm(first.a)}`;
+    }
+    // matchs en parallèle : rivaux directs qui jouent le même jour
+    res.par = rivals.filter(id => id !== oppId).map(id => all.find(x => x.st !== 'post' && x.lg === L.cfg.id && x.id !== fx.id && Math.abs(x.ts - fx.ts) < 14 * 3600000 && (x.h.id === id || x.a.id === id)))
+      .filter(Boolean).slice(0, 2).map(x => `${nm(x.h)} - ${nm(x.a)}${Math.abs(x.ts - fx.ts) < 15 * 60000 ? ' (même heure)' : ''}`);
+    return res;
+  }
+
   function buildDossier(fx, all, now, global, LH, LA, TH, TA) {
     const cut = now - 2 * 3600000;
     const done = all.filter(x => x.st === 'post' && x.ts < cut);
@@ -290,7 +356,8 @@ App.soccer = (() => {
       const sc = L && L.scorers && L.scorers[team.id] ? L.scorers[team.id].filter(s => s.g > 0).sort((a, b) => b.g - a.g).slice(0, 4)
         .map(s => ({ pn: s.pn, g: s.g, pen: s.pen || 0, hot: s.hot || 0, since: s.since, share: TG ? Math.round(s.g / TG * 100) : null,
           vs: global.vsOld[s.pid + '|' + opp.id] || 0 })) : [];
-      return { v: agg(mine.filter(z => z.home === home).slice(0, 8)), r: agg(mine.slice(0, 6)), rest, st, sc };
+      let en = null; try { en = T && T.row ? enjeuOf(team, L, all, fx, now) : null; } catch (e) { en = null; }
+      return { v: agg(mine.filter(z => z.home === home).slice(0, 8)), r: agg(mine.slice(0, 6)), rest, st, sc, en };
     };
     const h2h = done.filter(x => (x.h.id === fx.h.id && x.a.id === fx.a.id) || (x.h.id === fx.a.id && x.a.id === fx.h.id))
       .sort((a, b) => b.ts - a.ts).slice(0, 6).map(x => {

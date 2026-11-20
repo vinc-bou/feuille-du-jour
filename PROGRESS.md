@@ -141,15 +141,9 @@
 - 20/11 CERVEAU validé (11 étages) : C:\Users\Vinc\ExportTelegram\CERVEAU_ANALYSTE.md + REGLES_WINAMAX.md (règlement officiel).
   Règle utilisateur : ne JAMAIS brider les value bets (risque = badge). 8 canaux : PronoVision, ZE, BSM, Dorado, SMART BET,
   PRONOS IA, Prono World, YOUENN.
-- 20/11 PHASE 1 (socle de vérité) : js/valeur.js (É1 règle Winamax par pari, É6 fiabilité 0-100, cote juste, cote mini =
-  juste × (1 + marge d'erreur), avantage × 0,6, badges 🟠 ≥ 15 % / 🔴 ≥ 25 %, cote estimée/ancienne, « à partir de X ») ;
-  engine.valueOf passe par valeur.js (plus de pari écarté ; garde-fous déplacés dans appPicks) ; section « Paris qui
-  rapportent » = tous les value bets, sans limite par match ; historique garde vb (évaluation du cerveau) ; journal CLV :
-  bruit < 300, conclusion à 1 000, tous les types. Procureur : filtres 5-25 %/cote < 5/top 3 -> badges.
-  Worker : POST /canal (jeton CANAL_TOKEN, texte brut ou JSON) -> KV c:… 180 j ; GET /api/canaux (admin).
-  Téléphone : TELEPHONE_CANAUX.md (MacroDroid). Jeton local jeton-canal.txt (ignoré par git). Pas encore déployé.
-- 20/11 PHASE 2 (début, foot) : soccer.buildDossier -> a.dossier (8 derniers matchs à domicile / à l'extérieur, 6 derniers toutes comp.,
-  6 confrontations avec scores et buteurs, repos, classement + écarts, buteurs : forme, penaltys, buts contre l'adversaire) ;
-  approfondi.js soccerDossier : « Ce qui soutient ce pari » / « Ce qui peut faire perdre » = faits chiffrés du match
-  (règle : pas de fait = pas de phrase), verdict avec cote mini É6 et « ça aurait pu être une Confiance, mais… ». Idem tennis
-  (tennis.js dossier : forme, surface 12 mois, ce tournoi, jeux/3 sets/tie-breaks par surface, fatigue, face-à-face) et basket.
+- 20/11 PHASE 1 : js/valeur.js (règle Winamax par pari, fiabilité, cote juste/mini, avantage × 0,6, badges 🟠 15 % / 🔴 25 %) ;
+  tous les value bets affichés ; historique garde vb ; journal CLV (bruit < 300, conclusion 1 000). Worker POST /canal + TELEPHONE_CANAUX.md.
+- 20/11 PHASE 2 : dossiers chiffrés foot/tennis/basket (approfondi.js : appuis / risques = faits du match) ; niveaux Confiance /
+  Sélection / Grosse cote / Value pure + mise conseillée (valeur.niveau, palier tournoi tennis) ; signe handicaps extérieur corrigé
+  (cotes_api.py ; marge.json handicap se recale en 30 j) ; enjeu calculé (soccer ZONES/enjeuOf : lignes, acquis/impossible,
+  match à six points + départage, rivaux le même jour).

@@ -235,6 +235,16 @@ App.deep = (() => {
       const t1 = (k, x) => `${N[k]} ${rk(x.rank)} (${x.pts} pts en ${x.gp} matchs, ${x.gf} buts marqués, ${x.ga} encaissés${x.rank === 1 && x.down != null ? `, ${pl(x.down, 'point')} d’avance sur le 2e` : x.up === 0 ? `, à égalité de points avec le ${rk(x.rank - 1)}` : x.up != null && x.up <= 3 ? `, à ${pl(x.up, 'point')} du ${rk(x.rank - 1)}` : ''}${x.of - x.rank <= 3 && x.down != null ? (x.down === 0 ? `, à égalité de points avec le ${rk(x.rank + 1)}` : `, ${pl(x.down, 'point')} au-dessus du ${rk(x.rank + 1)}`) : ''})`;
       rapport.push(`Classement : ${t1('h', st('h'))} ; ${t1('a', st('a'))}.`);
     }
+    // enjeu calculé : lignes du classement, acquis / impossible, match à six points, rivaux qui jouent le même jour
+    const EN = k => D[k] && D[k].en;
+    ['h', 'a'].forEach(k => { const e = EN(k); if (!e) return;
+      const parts = [...(e.nothing ? ['plus rien à jouer au classement'] : []), ...e.facts, ...e.lines];
+      if (parts.length) contexte.push(`Enjeu pour ${N[k]} (${pl(e.R, 'match')} restant${e.R > 1 ? 's' : ''}) : ${parts.join(' ; ')}.`); });
+    const e6 = ['h', 'a'].map(EN).find(e => e && e.six);
+    if (e6) contexte.push(`Match à six points : les deux équipes se disputent la même place${e6.aller ? ` ; match aller ${e6.aller}, et dans ce championnat une égalité se départage d’abord aux confrontations directes` : e6.tb === 'gd' ? ' ; en cas d’égalité, c’est la différence de buts qui départage' : ''}.`);
+    ['h', 'a'].forEach(k => { const e = EN(k); if (e && e.par && e.par.length) contexte.push(`Même journée, rivaux directs de ${N[k]} : ${e.par.join(', ')}.`); });
+    if (side && EN(side) && EN(side).nothing) risques.push(`${N[side]} n’a plus rien à jouer au classement : la motivation peut manquer, surtout en fin de match.`);
+    else if (opp && EN(opp) && EN(opp).nothing && EN(side) && EN(side).lines.length) appui.push(`${N[opp]} n’a plus rien à jouer, alors que ${N[side]} joue gros (${EN(side).lines[0]}).`);
     const vh = D.h.v, va = D.a.v;
     if (vh) rapport.push(venueTxt(H, true, vh) + '.');
     if (va) rapport.push(venueTxt(A, false, va) + '.');
