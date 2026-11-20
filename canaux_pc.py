@@ -1,0 +1,146 @@
+"""Écoute des canaux Telegram depuis le PC (cerveau É11) — en attendant MacroDroid sur le téléphone.
+
+Connecté à TON compte Telegram par l'interface officielle (Telethon), en LECTURE SEULE : le programme n'envoie jamais rien
+sur Telegram. À chaque nouveau message d'un des 8 canaux, il transmet le texte au Worker (POST /canal), qui le contre-analyse
+avec l'analyse du jour et envoie le verdict sur le téléphone (ntfy). Un même message reçu aussi par le téléphone n'est
+traité qu'une fois (anti-doublon côté Worker).
+
+Mise en route (une seule fois) :
+  1. my.telegram.org -> « API development tools » -> crée une application -> note api_id et api_hash.
+  2. Crée le fichier telegram.txt à côté de ce script (jamais publié) :
+        api_id=1234567
+        api_hash=0123456789abcdef0123456789abcdef
+  3. Double-clique « Connexion Telegram.bat » : tape ton numéro (+33…) puis le code reçu dans Telegram.
+     La session est gardée dans canaux_pc.session (jamais publiée).
+Ensuite : « Canaux PC.bat » (fenêtre réduite) ou démarrage automatique avec Windows (voir TELEPHONE_CANAUX.md).
+
+Options : --connexion (première connexion, fenêtre visible)  --liste (affiche les canaux reconnus et quitte)
+"""
+import asyncio
+import os
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORKER = 'https://analyste.igo-famille-relais.workers.dev/canal'
+LOG = os.path.join(HERE, 'resultats', 'canaux-pc.log')
+
+# Nom envoyé à l'Analyste -> mots qui reconnaissent le canal dans le titre Telegram
+CANAUX = {
+    'PronoVision': ['pronovision'],
+    'ZE NOTORIOUS': ['ze notorious', 'notorious'],
+    'BSM - Hotline': ['bsm'],
+    'Team SHARP Dorado': ['dorado'],
+    'SMART BET': ['smart bet', 'smartbet'],
+    'PRONOS IA': ['pronos ia', 'prono ia'],
+    'Prono World': ['prono world', 'pronoworld'],
+    'YOUENN YA PRONOS': ['youenn'],
+}
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', str(s or '')).encode('ascii', 'ignore').decode().lower()
+    return ' '.join(''.join(c if c.isalnum() else ' ' for c in s).split())
+
+
+def canal_of(title):
+    t = norm(title)
+    for name, keys in CANAUX.items():
+        if any(k in t for k in keys):
+            return name
+    return None
+
+
+def log(msg):
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    line = time.strftime('%d/%m %H:%M:%S ') + msg
+    print(line)
+    with open(LOG, 'a', encoding='utf-8') as f:
+        f.write(line + '\n')
+
+
+def read_conf():
+    p = os.path.join(HERE, 'telegram.txt')
+    if not os.path.exists(p):
+        sys.exit('Fichier telegram.txt absent : voir la mise en route en haut de canaux_pc.py.')
+    conf = {}
+    for line in open(p, encoding='utf-8'):
+        if '=' in line:
+            k, v = line.split('=', 1)
+            conf[k.strip().lower()] = v.strip()
+    if not conf.get('api_id', '').isdigit() or not conf.get('api_hash'):
+        sys.exit('telegram.txt doit contenir api_id=… (chiffres) et api_hash=…')
+    return int(conf['api_id']), conf['api_hash']
+
+
+def token():
+    p = os.path.join(HERE, 'jeton-canal.txt')
+    if not os.path.exists(p):
+        sys.exit('jeton-canal.txt absent (jeton du Worker).')
+    return open(p, encoding='utf-8').read().strip()
+
+
+def send(name, text, tok):
+    """Texte brut vers le Worker (le plus robuste) ; 3 essais."""
+    url = WORKER + '?' + urllib.parse.urlencode({'canal': name})
+    for i in range(3):
+        try:
+            req = urllib.request.Request(url, data=text.encode('utf-8'), method='POST',
+                                         headers={'Content-Type': 'text/plain; charset=utf-8', 'X-Canal-Token': tok,
+                                                  'User-Agent': 'analyste-canaux-pc'})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.status
+        except Exception as e:  # réseau coupé, Worker indisponible : on réessaie
+            err = e
+            time.sleep(5 * (i + 1))
+    log(f'échec d’envoi ({name}) : {err}')
+    return None
+
+
+async def main():
+    from telethon import TelegramClient, events
+    api_id, api_hash = read_conf()
+    tok = token()
+    client = TelegramClient(os.path.join(HERE, 'canaux_pc'), api_id, api_hash)
+    if '--connexion' in sys.argv:
+        await client.start()  # demande le numéro puis le code (dans cette fenêtre)
+    else:
+        await client.connect()
+        if not await client.is_user_authorized():
+            sys.exit('Pas encore connecté : lance d’abord « Connexion Telegram.bat ».')
+    # canaux suivis parmi les discussions du compte
+    ids = {}
+    async for d in client.iter_dialogs():
+        name = canal_of(d.name)
+        if name and (d.is_channel or d.is_group):
+            ids[d.id] = name
+    found = sorted(set(ids.values()))
+    log(f'Canaux reconnus ({len(found)}/8) : {", ".join(found) or "aucun"}')
+    missing = [n for n in CANAUX if n not in found]
+    if missing:
+        log('Non trouvés (titre différent ou pas abonné) : ' + ', '.join(missing))
+    if '--liste' in sys.argv:
+        await client.disconnect()
+        return
+
+    @client.on(events.NewMessage(chats=list(ids.keys())))
+    async def on_msg(ev):
+        text = (ev.raw_text or '').strip()
+        if len(text) < 4:  # image seule, autocollant : rien à analyser
+            return
+        name = ids.get(ev.chat_id) or canal_of(getattr(ev.chat, 'title', ''))
+        st = await asyncio.to_thread(send, name, text[:4000], tok)
+        log(f'{name} : message transmis ({st}) — {text[:70].replace(chr(10), " ")}')
+
+    log('Écoute en cours (lecture seule). Ferme cette fenêtre pour arrêter.')
+    await client.run_until_disconnected()
+
+
+if __name__ == '__main__':
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        pass

@@ -280,6 +280,13 @@ async function canal(req, env, ctx) {
   const txt = String((b && (b.texte || b.text)) || (!b ? raw : '') || '').trim().slice(0, 4000);
   const name = String((b && (b.canal || b.title)) || q.get('canal') || req.headers.get('X-Canal-Nom') || '').trim().slice(0, 120);
   if (!txt) return json({ err: 'texte vide' }, 400);
+  // anti-doublon : le même message peut arriver du PC (canaux_pc.py) et du téléphone (MacroDroid, texte parfois tronqué)
+  const fp = nrm(txt).slice(0, 120);
+  if (fp.length >= 8) {
+    const dk = 'd:' + hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(fp)))).slice(0, 32);
+    if (await env.DB.get(dk)) return json({ ok: true, doublon: true });
+    await env.DB.put(dk, '1', { expirationTtl: 1800 });
+  }
   const at = Date.now(), key = 'c:' + String(9e15 - at).padStart(16, '0') + ':' + hex(crypto.getRandomValues(new Uint8Array(3)));
   await env.DB.put(key, JSON.stringify({ at, canal: name, texte: txt }), { expirationTtl: 180 * 86400 });
   if (ctx) ctx.waitUntil(verdict(env, key, { at, canal: name, texte: txt }).catch(() => null));

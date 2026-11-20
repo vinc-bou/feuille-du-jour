@@ -8,3 +8,6 @@ __pycache__/
 .claude/
 abonnement-ntfy.txt
 jeton-canal.txt
+telegram.txt
+canaux_pc.session
+canaux_pc.session-journal
