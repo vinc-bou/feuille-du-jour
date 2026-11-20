@@ -147,4 +147,4 @@
 - 20/11 PHASE 3 : js/construits.js : MyMatch (grille des scores, « prends à partir de X »), paliers, fenêtres de temps, garantie 2 buts (case). Direct : js/direct.js + direct.py (direct.json) + Worker liveCheck cron */5 -> ntfy « prends en live à X ».
 - 20/11 PHASE 4 : js/joueurs.js (fiche) : foot buteur/décisif/tirs (effectif ESPN) ; NBA minutes + lignes (65 % calcul + 35 % réussite).
 - 20/11 PHASES 5-6 : conditions court tennis ; valeur.timing (⏱/⏸) ; Worker verdict() É11 : prono canal -> dernier.json -> Suivre/Non/À X -> KV + ntfy (secret NTFY_TOPIC).
-- 20/11 PHASE 7 : valeur.calibrate (×0,6 recalculé sur clv.json : <300 gardé, 300-1000 mélange, ≥1000 mesuré) ; labo ui.labHtml (Historique) ; clôture suit tous les value bets. Canaux PC : canaux_pc.py (Telethon, lecture seule) + anti-doublon Worker.
+- 20/11 PHASE 7 : valeur.calibrate (×0,6 recalculé sur clv.json : <300 gardé, 300-1000 mélange, ≥1000 mesuré) ; labo ui.labHtml (Historique) ; clôture suit tous les value bets. Canaux PC : canaux_pc.py (Telethon, lecture seule, NFKD pour titres stylisés) + anti-doublon Worker ; connecté et testé 20/11, 8/8 canaux.
