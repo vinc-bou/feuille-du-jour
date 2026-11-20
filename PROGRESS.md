@@ -142,7 +142,7 @@
   js/compte.js (Réglages, admin voit paris Joué via /api/joues). Pages coupé, compos cron 2 h. Surveiller minutes Actions.
 - 09/11 : Combinés et Matchs en cartes (.hc ccard/mcard). Fiche adhérent (KV p:id ; pseudo, mail, âge ≥18, région, sport,
   club ESPN) + bloc « Mon club » accueil (js/club.js ; prochain match, 5 résultats, classement, news ESPN via /api/espn).
-- 09/11 : js/analyse.js = analyse approfondie d'un pari (4 parties : pari en clair, rapport de force, forme/contexte, risques+verdict)
+- 09/11 : js/approfondi.js (ex-analyse.js, renommé le 20/11 : bloqué par les bloqueurs de pub sous ce nom) = analyse approfondie d'un pari (4 parties : pari en clair, rapport de force, forme/contexte, risques+verdict)
   affichée dans la fenêtre d'analyse (secondHtml/ui.js:360). TV : en-ligne/tv-droits.json (droits par compétition, 45 j, via actu.py).
 - 09/11 : CGU (cgu.html, route publique /cgu du Worker), case obligatoire à la connexion, lien dans Réglages. À faire relire par un juriste.
 - 09/11 : écusson de fond HD via TheSportsDB (clé test 123, js/ui.js badgeFor, cache local) ; ▶ streaming (ui.js STREAM) ; prompt IA TV renforcé (match précis, streaming, 6 recherches).
