@@ -83,7 +83,7 @@ App.compo = (() => {
       if (!rec) return;
       const { f, why } = effect(rec);
       const lh2 = a.lh * f.h.att * f.a.def, la2 = a.la * f.a.att * f.h.def;
-      a.compo = { at: rec.at * 1000, why, lh: lh2, la: la2, players: rec.players || {}, src: rec.src || 'compo', sources: rec.sources || [] };
+      a.compo = { at: rec.at * 1000, why, lh: lh2, la: la2, players: rec.players || {}, src: rec.src || 'compo', sources: rec.sources || [], ctx: rec.ctx || null };
       bets.filter(b => b.a === a).forEach(b => {
         if (b.p0 === undefined) b.p0 = b.p;
         let p = b.p0, note = '';

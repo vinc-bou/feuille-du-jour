@@ -244,6 +244,17 @@ App.deep = (() => {
     if (e6) contexte.push(`Match à six points : les deux équipes se disputent la même place${e6.aller ? ` ; match aller ${e6.aller}, et dans ce championnat une égalité se départage d’abord aux confrontations directes` : e6.tb === 'gd' ? ' ; en cas d’égalité, c’est la différence de buts qui départage' : ''}.`);
     ['h', 'a'].forEach(k => { const e = EN(k); if (e && e.par && e.par.length) contexte.push(`Même journée, rivaux directs de ${N[k]} : ${e.par.join(', ')}.`); });
     if (side && EN(side) && EN(side).nothing) risques.push(`${N[side]} n’a plus rien à jouer au classement : la motivation peut manquer, surtout en fin de match.`);
+    // contexte élargi lu par l'IA (actu.py) : nouvel entraîneur, priorité ailleurs, anciens du club, enjeu non calculé, émotion
+    const CX = a.compo && a.compo.ctx;
+    if (CX) {
+      ['h', 'a'].forEach(k => { const c = CX[k]; if (!c) return;
+        if (c.coach) contexte.push(`${N[k]} : nouvel entraîneur, ${c.coach.nom}${c.coach.depuis ? ` (depuis le ${c.coach.depuis.split('-').reverse().join('/')})` : ''}${c.coach.matchs != null ? `, ${pl(c.coach.matchs, 'match')} dirigé${c.coach.matchs > 1 ? 's' : ''}` : ''} — l’effet « nouvel entraîneur » rend la forme passée moins parlante.`);
+        if (c.prio) (k === side ? risques : contexte).push(`${N[k]} : ${fr(c.prio)}.`);
+        if (c.anciens) contexte.push(`Anciens de l’adversaire chez ${N[k]} : ${c.anciens.map(p => p.info ? `${p.nom} (${p.info})` : p.nom).join(', ')}.`);
+      });
+      if (CX.enjeu && !EN('h') && !EN('a')) contexte.push(`Enjeu (non calculé, d’après l’actualité) : ${fr(CX.enjeu)}.`);
+      if (CX.emotion) contexte.push(`Contexte : ${fr(CX.emotion)}.`);
+    }
     // météo au coup d'envoi (Open-Meteo, js/meteo.js)
     const W = a.meteo;
     if (W) {

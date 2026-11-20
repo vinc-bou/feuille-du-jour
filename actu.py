@@ -14,6 +14,12 @@ Format brut attendu (liste JSON) :
 tv_france : chaîne(s) qui diffusent le match EN FRANCE ; gardée seulement si 2 sites différents concordent ou si la
 source est le diffuseur lui-même (source_officielle true). Si deux sources disent qu'il n'y a pas de diffusion :
 {"aucune_diffusion": true, "sources": [...]}. Sinon, ne pas mettre tv_france.
+Champs facultatifs (foot, cerveau É2), seulement si une page lue le dit :
+  par camp "h"/"a" : "entraineur_nouveau": {"nom": "...", "depuis": "2026-11-02", "matchs": 2} (arrivé il y a moins de 6 semaines),
+  "priorite": "joue la Ligue des champions mardi, l'entraîneur a parlé de faire tourner",
+  "ancien_club": [{"nom": "Prénom Nom", "info": "a joué 3 saisons chez l'adversaire"}] ;
+  pour le match : "enjeu_texte" (enjeu quand le championnat n'est pas calculé par l'app : coupe, play-offs, Europe),
+  "emotion" (derby, hommage, retour d'un ancien, crise au club, supporters interdits).
 statut : "absent" (forfait sûr) ou "incertain". rotation : true seulement si l'entraîneur ou la presse annonce
 un turnover important. Ne rien inventer : sans information fiable, listes vides et rotation false.
 """
@@ -195,9 +201,27 @@ def ecrire(path):
                             'raison': clean_str(p.get('raison'), 60), 'pos': pos, 'start': start})
                 r['players'][pn] = st
             r['sides'][s] = {'team': team, 'out': out, 'changes': 4 if S.get('rotation') is True else None}
+            # contexte élargi (cerveau É2) : nouvel entraîneur, priorité ailleurs, anciens du club adverse
+            cx = {}
+            en = S.get('entraineur_nouveau') if isinstance(S.get('entraineur_nouveau'), dict) else None
+            if en and clean_str(en.get('nom'), 60):
+                cx['coach'] = {'nom': clean_str(en.get('nom'), 60), 'depuis': clean_str(en.get('depuis'), 20), 'matchs': en.get('matchs') if isinstance(en.get('matchs'), int) else None}
+            pr = clean_str(S.get('priorite'), 160)
+            if pr:
+                cx['prio'] = pr
+            anc = [{'nom': clean_str(p.get('nom'), 60), 'info': clean_str(p.get('info'), 100)} for p in (S.get('ancien_club') or [])[:3]
+                   if isinstance(p, dict) and clean_str(p.get('nom'), 60)]
+            if anc:
+                cx['anciens'] = anc
+            if cx:
+                r.setdefault('ctx', {})[s] = cx
         ctx = clean_str(m.get('contexte'), 200)
         if ctx:
             r['notes'].append(ctx)
+        for k_in, k_out in (('enjeu_texte', 'enjeu'), ('emotion', 'emotion')):
+            v = clean_str(m.get(k_in), 200) if foot else ''
+            if v:
+                r.setdefault('ctx', {})[k_out] = v
         r['sources'] = [clean_str(u, 200) for u in (m.get('sources') or [])[:5] if str(u).startswith('https://')]
         # chaîne TV en France vérifiée : 2 sources concordantes, ou le diffuseur lui-même
         tv = m.get('tv_france') if isinstance(m.get('tv_france'), dict) else {}
