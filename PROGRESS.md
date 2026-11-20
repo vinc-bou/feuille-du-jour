@@ -1,7 +1,6 @@
 # PROGRESS — L’Analyste (ex-« Feuille du jour » ; dossier, dépôt et tâches Windows gardent l’ancien nom)
 ## Structure : index.html + css/style.css (interface) ; js/config.js (compétitions, coefs, derbys) ; js/data.js (ESPN + cache
-## clé `v2|`) ; js/soccer.js, tennis.js, basket.js (modèles) ; js/engine.js (orchestration, top 100, combinés, historique).
-## Fait (V1 à V1.3, 2026-11-06)
+## clé `v2|`) ; js/soccer.js, tennis.js, basket.js (modèles) ; js/engine.js (orchestration, top 100, combinés, historique). Fait V1-V1.3 (06/11) :
 - ESPN (sans clé) : foot Poisson + Dixon-Coles, corners/cartons, buteurs ; tennis Elo ; NBA att/déf (backtest 6 sem.).
 - serveur.py : app + /api/fd (football-data : xG, arbitres, cotes), /api/tm (Transfermarkt), /api/euro (Euroligue).
 - Test à l'aveugle (Avant-hier/Hier) : sélection refaite au matin du jour J puis notée.
