@@ -21,6 +21,10 @@
 {
 "country": "Finland",
 "ch": "MTV Katsomo+ Urheilu (streaming)"
+},
+{
+"country": "Finland",
+"ch": "MTV Katsomo+"
 }
 ],
 "none": false,
@@ -29,10 +33,11 @@
 "https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
 "https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
 "https://etusuora.com/live-stream/jaakiekko/liiga",
-"https://atleetti.fi/liiga/"
+"https://atleetti.fi/liiga/",
+"https://www.sttinfo.fi/tiedote/72224908/suomi-kiekon-superkausi-alkaa-19-poimi-talteen-mtvn-ohjelmisto?lang=fi"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795014994.9960792
+"stream_at": 1795159415.2386382
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -157,15 +162,21 @@
 {
 "country": "Germany",
 "ch": "Dyn"
+},
+{
+"country": "Germany",
+"ch": "Dyn (streaming)"
 }
 ],
 "none": false,
 "sources": [
 "https://www.news.de/sport/860031248/niners-chemnitz-phoenix-hagen-bbl-livestream-basketball-bundesliga-am-27-09-2026-in-chemnitz-anfahrt-und-tickets/1/",
-"https://www.horizont.net/medien/nachrichten/basketball-bundesliga-und-pokal-laufen-in-der-neuen-saison-beim-sportsender-dyn-214818"
+"https://www.horizont.net/medien/nachrichten/basketball-bundesliga-und-pokal-laufen-in-der-neuen-saison-beim-sportsender-dyn-214818",
+"https://easycredit-bbl.de/de/",
+"https://www.news.de/sport/860031236/telekom-baskets-bonn-syntainics-mbc-bbl-livestream-basketball-bundesliga-am-27-09-2026-in-bonn-anfahrt-und-tickets/1/"
 ],
 "at": 1794250612.5209067,
-"stream_at": 0
+"stream_at": 1795159415.2386382
 },
 "FA Cup": {
 "fr": [],
@@ -444,6 +455,14 @@
 {
 "country": "Australia",
 "ch": "Kayo Sports (streaming)"
+},
+{
+"country": "Australia",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "Australia",
+"ch": "Fetch (streaming)"
 }
 ],
 "none": false,
@@ -451,10 +470,12 @@
 "https://www.nbl.com.au/news/nbl-and-nine-unite-to-become-australias-home-of-free-to-air-hoops",
 "https://www.sportcal.com/news/nbl-scores-more-fta-coverage-with-new-nine-network-deal/",
 "https://www.nbl.com.au/news/how-to-watch-the-hungry-jacks-nbl27-season",
-"https://www.comparetv.com.au/?p=181507"
+"https://www.comparetv.com.au/?p=181507",
+"https://nbl.com.au/news/how-to-watch-the-hungry-jacks-nbl27-season",
+"https://www.austadiums.com/sport/event/34549"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1794468385.7461703
+"stream_at": 1795159415.2386382
 },
 "USA · AHL": {
 "fr": [],
@@ -508,6 +529,10 @@
 {
 "country": "Switzerland",
 "ch": "MySports"
+},
+{
+"country": "Switzerland",
+"ch": "MySports (streaming)"
 }
 ],
 "none": false,
@@ -515,10 +540,12 @@
 "https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
 "https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
 "https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv"
+"https://www.nationalleague.ch/en/tv",
+"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
+"https://www.mysports.ch/de/matches"
 ],
 "at": 1794381592.8670678,
-"stream_at": 0
+"stream_at": 1795159415.2386382
 },
 "Denmark · Bambusa Kvindeligaen Women": {
 "fr": [],
@@ -545,6 +572,10 @@
 {
 "country": "Austria",
 "ch": "Sporteurope.TV (streaming)"
+},
+{
+"country": "Italy",
+"ch": "Sporteurope.TV (streaming)"
 }
 ],
 "none": false,
@@ -552,10 +583,12 @@
 "https://www.kac.at/news/2026/09/streaming-angebote-fuer-2026-27/",
 "https://ecvsv.at/365-kaerntner-derby-adler-wollen-vor-heimischer-kulisse-gegen-den-kac-anschreiben",
 "https://sporteurope.tv/olimpija-ljubljana/win2day-ice-hockey-league-olimpija-ljubljana-vs-hc-falkensteiner-pustertal-0",
-"https://aktionen.sporteurope.tv/ice-hockey-league/"
+"https://aktionen.sporteurope.tv/ice-hockey-league/",
+"https://icehockeyman.com/tag/sporteurope/",
+"https://ecrbs.redbulls.com/en/news/250901-Streaming-auf-SporteuropeTV"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1795014994.9960792
+"stream_at": 1795159415.2386382
 },
 "Germany · DHB Pokal": {
 "fr": [],
@@ -590,10 +623,11 @@
 "https://www.dslweb.de/eishockey-live.php",
 "https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433",
 "https://www.magentasport.de/eishockey/del",
-"https://www.straubing-tigers.de/tigers-vor-auswaertsspiel-in-krefeld-und-heimduell-mit-dem-deutschen-meister/"
+"https://www.straubing-tigers.de/tigers-vor-auswaertsspiel-in-krefeld-und-heimduell-mit-dem-deutschen-meister/",
+"https://www.magentasport.de/"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1795073024.6527877
+"stream_at": 1795159415.2386382
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -661,10 +695,12 @@
 "none": false,
 "sources": [
 "https://www.lnb.tv/fr-int/page/elite2",
-"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/"
+"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/",
+"https://www.lnb.tv/",
+"https://www.echosdunet.net/tv/sport/basket"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1794928817.3266978
+"stream_at": 1795159415.2386382
 },
 "Europe · Eurocup": {
 "fr": [
@@ -691,30 +727,52 @@
 {
 "country": "Chile",
 "ch": "125Live (streaming)"
+},
+{
+"country": "International",
+"ch": "125Live (streaming)"
 }
 ],
 "none": false,
 "sources": [
 "https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/2076/colina/2026/live"
+"https://www.wtatennis.com/tournaments/2076/colina/2026/live",
+"https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026"
 ],
 "at": 1794986507.290238,
-"stream_at": 1795073024.6527877
+"stream_at": 1795159415.2386382
 },
 "ATP · Nitto ATP Finals": {
 "fr": [
 "Eurosport 1",
-"HBO Max - option Eurosport (streaming)"
+"HBO Max - option Eurosport (streaming)",
+"Eurosport 1 ou Eurosport 2"
 ],
-"other": [],
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport Tennis"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport Uno"
+},
+{
+"country": "International",
+"ch": "Tennis TV (streaming)"
+}
+],
 "none": false,
 "sources": [
 "https://www.tv-direct.fr/actualites/atp-finals-2026-chaine-tv-calendrier-diffusion/",
 "https://wesportfr.com/atp-finals-2026-horaires-chaine-tv-programme-arthur-fils/",
-"https://www.echosdunet.net/tv/actualites/arthur-fils-rafael-jodar-masters-turin-17-novembre-2026-eurosport"
+"https://www.echosdunet.net/tv/actualites/arthur-fils-rafael-jodar-masters-turin-17-novembre-2026-eurosport",
+"https://www.flashscore.fr/actualites/tennis-finals-turin-atp-simples-atp-finals-tableau-programme-et-tout-ce-qu-il-faut-savoir-sur-le-tournoi-de-fin-de-saison/fL4PSfbL/",
+"https://www.diretta.it/news/tennis-finals-turin-atp-singolare-atp-finals-2026-dove-vederle-in-tv-e-streaming/6mGTpaqQ/",
+"https://www.oasport.it/2026/11/calendario-atp-finals-2026-orari-tv-programma-streaming-si-gioca-a-torino/"
 ],
 "at": 1795072637.392107,
-"stream_at": 1795073024.6527877
+"stream_at": 1795159415.2386382
 },
 "Sweden · SHL": {
 "fr": [],
@@ -761,5 +819,53 @@
 ],
 "at": 1795072680.6141064,
 "stream_at": 1795073024.6527877
+},
+"Japan · J1 League": {
+"fr": [],
+"other": [
+{
+"country": "Japan",
+"ch": "DAZN (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.jleague.jp/tv/section/j1/15/",
+"https://www.jleague.jp/match/section/j1/15/"
+],
+"at": 1795159403.5519247,
+"stream_at": 1795159415.2386382
+},
+"Saudi-Arabia · Pro League": {
+"fr": [
+"DAZN"
+],
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah"
+}
+],
+"none": false,
+"sources": [
+"https://www.livesoccertv.com/match/al-ahli-vs-al-nassr/aba4l",
+"https://www.goal.com/fr/news/apres-le-retrait-de-canal-la-saudi-pro-league-a-un-nouveau-diffuseur-europeen/blt9d9abdbfbd608ec6",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
+],
+"at": 1795159403.5519247,
+"stream_at": 0
+},
+"France · LNB": {
+"fr": [
+"DAZN (streaming)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.echosdunet.net/tv/actualites/basket-dazn-novembre-2026-betclic-elite-champions-league-liga-endesa",
+"https://www.universfreebox.com/article/568235/dazn-va-diffuser-le-championnat-de-france-de-basket-jusquen-2029"
+],
+"at": 1795159403.5519247,
+"stream_at": 1795159415.2386382
 }
 }
