@@ -472,8 +472,9 @@
     </div>`;
     const playBox = c => `<label class="chk play"><input type="checkbox" data-playc="${esc(c.id)}" ${state.played.has(c.id) ? 'checked' : ''}> Je le joue</label>`;
     // Carte d'un combiné (même style que l'historique) : paris à gauche, fiabilité et cote mini à droite
-    const card = (c, top, odd) => `<div class="hc ccard st-${c.result || 'pending'}${state.played.has(c.id) ? ' is-played' : ''}"><i class="hs"></i>
-      <div class="hb">${top ? `<div class="hm tgt">${top}</div>` : ''}${c.legs.map(l => `<div class="cleg"><div class="hbet">${esc(App.fr.label(l.label))}</div><div class="hm">${esc(App.fr.label(l.matchName))} · ${esc(SP[l.sport] || '')} · ${d.hm(l.ts)} · ${t.pct(l.p)} ${l.a ? tvChip(l.a) : ''}</div></div>`).join('')}
+    // un clic sur un pari du combiné ouvre son analyse ; ailleurs sur la carte : fiche du combiné (tous ses paris)
+    const card = (c, top, odd) => `<div class="hc ccard st-${c.result || 'pending'}${state.played.has(c.id) ? ' is-played' : ''}" data-combo="${esc(c.id)}"><i class="hs"></i>
+      <div class="hb">${top ? `<div class="hm tgt">${top}</div>` : ''}${c.legs.map(l => `<div class="cleg" data-openbet="${esc(l.id)}" title="Voir l’analyse de ce pari"><div class="hbet">${esc(App.fr.label(l.label))}</div><div class="hm">${esc(App.fr.label(l.matchName))} · ${esc(SP[l.sport] || '')} · ${d.hm(l.ts)} · ${t.pct(l.p)} ${l.a ? tvChip(l.a) : ''}</div></div>`).join('')}
         <div class="hchips">${playBox(c)}</div></div>
       <div class="hr"><div class="hp num">${t.pct(c.p)}</div><div class="hm">cote mini <b class="num">${odd}</b></div>${c.result ? `<div class="hres">${RES[c.result]}</div>` : ''}</div></div>`;
     const block = (title, list) => `<h3>${title}</h3>` + (list.length ? `<div class="hlist">${list.map(c => card(c, '', t.odd(c.p))).join('')}</div>` : '<div class="empty">Aucun combiné ne correspond (filtre de cote, ou pas assez de matchs différents).</div>');
@@ -1142,7 +1143,7 @@ ${App.compte.html()}
     let heroHtml;
     if (hero) {
       const x = hero.a && hero.a.match, on = state.played.has(hero.id);
-      heroHtml = `<section class="card hero fade">${heroBg(x)}<div>
+      heroHtml = `<section class="card hero fade clickable" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match">${heroBg(x)}<div>
         <div class="tag">Pari phare ${up.length < r.top.length ? 'à venir' : 'du jour'}</div>
         <div class="hteams" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
         <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(App.fr.comp(hero.comp))}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span></div>
@@ -1184,7 +1185,7 @@ ${App.compte.html()}
     const hc = H.find(c => c.target === 5 && c.style !== 'courte') || H[0];
     const comboHtml = hc ? `<section class="card ccard fade" data-gotab="combos" style="animation-delay:.08s"><div class="cardh" style="color:var(--accent)">Grosse cote du jour</div>
       <div class="cbig"><b class="num">${t.num(1 / hc.p, 2)}</b><span>${hc.legs.length} paris · ${hc.style === 'courte' ? 'version courte' : 'version sûre'}<br>passe environ ${Math.max(1, Math.round(hc.p * 10))} fois sur 10</span></div>
-      <div class="legs2">${hc.legs.slice(0, 4).map(l => `<div class="leg"><span class="spb">${esc(SP[l.sport] || '')}</span><span>${esc(App.fr.label(l.label))}</span><em>${t.pct(l.p)}</em></div>`).join('')}</div>
+      <div class="legs2">${hc.legs.slice(0, 4).map(l => `<div class="leg" data-openbet="${esc(l.id)}" title="Voir l’analyse de ce pari"><span class="spb">${esc(SP[l.sport] || '')}</span><span>${esc(App.fr.label(l.label))}</span><em>${t.pct(l.p)}</em></div>`).join('')}</div>
       ${hc.legs.length > 4 ? `<div class="more2">+ ${hc.legs.length - 4} autres paris · <span style="color:var(--accent)">voir le combiné</span></div>` : ''}</section>` : '';
     const todayRows = w.rows.filter(x => x.day === d.window(0).key);
     const walletCard = `<section class="card wcard fade" data-gotab="wallet" style="animation-delay:.14s"><div class="cardh">Portefeuille de l’app</div>
@@ -1282,12 +1283,20 @@ ${App.compte.html()}
   function renderSheet() {
     const S = state.sheet; if (!S) { sheetEl.hidden = true; document.body.classList.remove('sheet-open'); return; }
     let head = '', body = '';
-    if (S.bet) { const b = findBet(S.bet); if (!b) return closeSheet(); head = sheetHead(b.a, b); body = detailHtml(b.a, b.id); }
+    // pari introuvable (analyse rechargée entre-temps…) : on le dit au lieu de ne rien faire
+    if (S.bet) { const b = findBet(S.bet); if (!b) { head = '<div class="shhead"><div class="shsub">Analyse indisponible</div></div>'; body = '<p class="why">Ce pari n’est plus dans l’analyse chargée (nouvelle analyse ou changement de jour). Rechargez la page, ou retrouvez-le dans l’Historique.</p>'; } else { head = sheetHead(b.a, b); body = detailHtml(b.a, b.id); } }
     else if (S.match) { const a = state.result && state.result.analyses.find(x => 'm' + x.match.id === S.match); if (!a) return closeSheet(); head = sheetHead(a, null); body = detailHtml(a, null); }
     else if (S.hist) { const v = state.hmap[S.hist]; if (!v) return closeSheet(); const a = state.result && state.result.analyses.find(x => String(x.match.id) === String(v.bet.ref && v.bet.ref.id)); head = sheetHead(a || null, v.bet, v); body = histDetail(v); }
     if (S.custom) { head = S.custom.head; body = S.custom.body; }
     sheetEl.innerHTML = `<div class="shback" data-shclose></div><div class="shpanel" role="dialog" aria-modal="true" aria-label="Analyse du match"><div class="shgrab" data-shclose></div><button class="shx" data-shclose aria-label="Fermer">×</button><div class="shbody">${head}<div class="shfull">${S.custom ? '' : '<div class="shl">Analyse complète</div>'}${body}</div></div></div>`;
     sheetEl.hidden = false; document.body.classList.add('sheet-open');
+  }
+  function openCombo(id) {
+    const C = state.result && state.result.combos; if (!C) return;
+    const c = [...(C.doubles || []), ...(C.triples || []), ...(C.hard || [])].find(x => x.id === id); if (!c) return;
+    const head = `<div class="shhead"><div class="shsub">Combiné · ${c.legs.length} paris</div><div class="shbrief"><div class="shbet"><div><div class="shl">Le combiné</div><div class="shb">Passe environ ${Math.max(1, Math.round(c.p * 10))} fois sur 10</div></div><div class="shn"><b class="num">${t.pct(c.p)}</b><span>cote mini ${t.num(1 / c.p, 2)}</span></div></div></div></div>`;
+    const body = `<p class="why">Cliquez sur un pari pour voir son analyse complète.</p><div class="hlist">${c.legs.map(l => `<div class="hc hrow" data-openbet="${esc(l.id)}"><i class="hs"></i><div class="hb"><div class="ht">${esc(App.fr.label(l.matchName))}</div><div class="hbet">${esc(App.fr.label(l.label))}</div><div class="hm">${esc(SP[l.sport] || '')} · ${esc(App.fr.comp(l.comp || ''))} · ${d.hm(l.ts)}</div><div class="hchips">${wxChip(l)}</div></div><div class="hr"><div class="hp num">${t.pct(l.p)}</div></div></div>`).join('')}</div>`;
+    openSheet({ custom: { head, body } });
   }
   function openSheet(spec) {
     if (!state.sheet) history.pushState({ sheet: 1 }, '');
@@ -1440,8 +1449,11 @@ ${App.compte.html()}
     if (hd) { state.hv.per = 'day'; state.hv.day = hd.dataset.hday; state.hv.cal = hd.dataset.hday.slice(0, 6); state.hopen = null; render(); window.scrollTo(0, 0); return; }
     const cl = e.target.closest('[data-cal]');
     if (cl) { state.hv.cal = cl.dataset.cal; render(); return; }
-    const gt = e.target.closest('[data-gotab]');
-    if (gt) { e.preventDefault(); goTab(gt.dataset.gotab); return; }
+    const gt = e.target.closest('[data-gotab]'), obIn = e.target.closest('[data-openbet]');
+    if (gt && !(obIn && gt.contains(obIn))) { e.preventDefault(); goTab(gt.dataset.gotab); return; }
+    // carte de combiné (hors d'un pari précis) : fiche listant tous ses paris, chacun cliquable
+    const cb = !obIn && !e.target.closest('input, label, button, a') && e.target.closest('[data-combo]');
+    if (cb) { openCombo(cb.dataset.combo); return; }
     const so = e.target.closest('[data-sopen]');
     if (so) { openSheet({ bet: so.dataset.sopen }); return; }
     if (e.target.closest('[data-ftoggle]')) { state.fopen = !state.fopen; render(); return; }
