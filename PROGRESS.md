@@ -139,8 +139,7 @@
 - 09/11 : écusson de fond HD via TheSportsDB (clé test 123, js/ui.js badgeFor, cache local) ; ▶ streaming (ui.js STREAM) ; prompt IA TV renforcé (match précis, streaming, 6 recherches).
 - 12/11 : rattrapage des jours où l'app n'a pas été ouverte (engine.catchUp, archives en-ligne/AAAAMMJJ.json, 7 jours) ; QR code corrigé ; CGU ; streaming officiel. Vraie cote Winamax gardée par pronostic (bet.wx, engine.fillOdds) + bloc « Et si l'app jouait tout » (ui allInHtml). Suivi cotes 0h30/17h (cotes_api.py --suivi, en-ligne/cotes-suivi.json, 3 req max, quota gratuit) + clôture 1h avant + section « Cotes en mouvement » (ui movesHtml, cotes.track).
 - 20/11 CERVEAU validé (11 étages) : C:\Users\Vinc\ExportTelegram\CERVEAU_ANALYSTE.md + REGLES_WINAMAX.md (règlement officiel). 8 canaux, ne jamais brider les value bets.
-- 20/11 PHASE 1 : js/valeur.js (règle Winamax par pari, fiabilité, cote juste/mini, avantage × 0,6, badges 🟠 15 % / 🔴 25 %) ;
-  tous les value bets affichés ; historique garde vb ; journal CLV (bruit < 300, conclusion 1 000). Worker POST /canal + TELEPHONE_CANAUX.md.
+- 20/11 PHASE 1 : js/valeur.js (règle Winamax, fiabilité, cote juste/mini, ×0,6, badges) ; tous les value bets ; journal CLV ; Worker /canal.
 - 20/11 PHASE 2 : dossiers chiffrés foot/tennis/basket (approfondi.js : appuis / risques = faits du match) ; niveaux Confiance /
   Sélection / Grosse cote / Value pure + mise conseillée (valeur.niveau, palier tournoi tennis) ; signe handicaps extérieur corrigé
   (cotes_api.py ; marge.json handicap se recale en 30 j) ; enjeu calculé (soccer ZONES/enjeuOf : lignes, acquis/impossible,
