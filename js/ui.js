@@ -250,7 +250,8 @@
       const old = state.live[b.id];
       if (old && old.result) continue; // déjà terminé
       const l = await App.engine.live(b).catch(() => null);
-      const v = l ? { st: l.x.st, score: scoreOf(l.x), detail: l.x.detail || '', result: l.result } : { st: 'na' };
+      let sit = null; try { sit = l && App.direct && b.a ? App.direct.situation(b.a, App.direct.fromApp(b.a, l.x)) : null; } catch (e) { sit = null; } // É9 : situation en direct
+      const v = l ? { st: l.x.st, score: scoreOf(l.x), detail: l.x.detail || '', result: l.result, sit: sit && sit.txt } : { st: 'na' };
       if (JSON.stringify(v) !== JSON.stringify(old)) { state.live[b.id] = v; changed = true; }
     }
     liveBusy = false;
@@ -275,7 +276,7 @@
     return bar + `<div class="sect live"><h3>En direct <span style="color:var(--muted);font-size:14px">${list.length} pronostic${list.length > 1 ? 's' : ''} dont le match a commencé · mis à jour chaque minute</span></h3>
       <table class="mini">${list.map(b => { const l = state.live[b.id] || {}; return `<tr><td class="num" style="width:60px;color:var(--muted)">${timeHtml(b)}</td><td>${teamsHtml(b.a)} ${tvChip(b.a)}</td>
         <td class="num" style="font-weight:600">${esc(l.score || '')} <span style="color:var(--muted);font-weight:400">${esc(l.st === 'in' ? l.detail : '')}</span></td>
-        <td>${state.played.has(b.id) ? '<span class="mine">Joué</span> ' : ''}${appIds().has(b.id) ? '<span class="mine appb">App</span> ' : ''}${esc(App.fr.label(b.label))}</td><td class="n">${t.pct(b.p)}</td><td class="n" style="width:150px">${status(b)}</td></tr>`; }).join('')}</table></div>`;
+        <td>${state.played.has(b.id) ? '<span class="mine">Joué</span> ' : ''}${appIds().has(b.id) ? '<span class="mine appb">App</span> ' : ''}${esc(App.fr.label(b.label))}</td><td class="n">${t.pct(b.p)}</td><td class="n" style="width:150px">${status(b)}</td></tr>${l.sit && !l.result ? `<tr class="sitrow"><td></td><td colspan="5">⚡ ${esc(l.sit)}</td></tr>` : ''}`; }).join('')}</table></div>`;
   }
 
   /* ---------- Sélection (top 100) ---------- */

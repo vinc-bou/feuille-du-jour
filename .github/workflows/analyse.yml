@@ -103,6 +103,11 @@ jobs:
         continue-on-error: true
         run: timeout 1500 python tv.py
 
+      - name: Matchs suivis en direct (alertes du Worker)
+        if: steps.heure.outputs.go == '1'
+        continue-on-error: true
+        run: python direct.py
+
       - name: Publication de la sélection
         if: steps.heure.outputs.go == '1'
         run: |

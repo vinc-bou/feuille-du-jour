@@ -5,6 +5,7 @@ compatibility_date = "2026-10-01"
 workers_dev = true
 
 [triggers]
+# */5 : alertes de situation en direct (seulement si un match de la sélection est en cours)
 # */30 : surveillance des compos (seulement si un match de la sélection est proche)
 # 3 h 30, 4 h 30, 5 h 00 UTC : relevé des cotes (le script attend 5 h 15 à Paris et ne refait rien s'il est complet)
-crons = ["*/30 * * * *", "30 3,4 * * *", "0 5 * * *"]
+crons = ["*/5 * * * *", "*/30 * * * *", "30 3,4 * * *", "0 5 * * *"]

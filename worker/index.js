@@ -373,6 +373,116 @@ async function verdict(env, key, rec) {
     body: JSON.stringify({ topic: env.NTFY_TOPIC, title: `${rec.canal || 'Canal'} → ${main}`, message: msg.slice(0, 3500), tags: [main === 'Suivre' ? 'white_check_mark' : main === 'Ne pas suivre' ? 'x' : 'hourglass'] }) });
 }
 
+/* ---------- Alertes de situation en direct (cerveau É9) ----------
+   Toutes les 5 minutes : matchs de la sélection en cours (en-ligne/direct.json, fichier léger fait après l'analyse),
+   score ESPN, chance du favori selon le score et le temps restant -> notification « prends en live seulement à X ou plus ».
+   Une alerte par match et par situation (KV l:<match>:<situation>, 1 jour). MÊME calcul que js/direct.js : garder identiques. */
+const lpois = (l, n) => { const o = []; let p = Math.exp(-l); for (let k = 0; k <= n; k++) { o.push(p); p *= l / (k + 1); } return o; };
+function soccerP(lh, la, fh, min, gh, ga) {
+  const m = Math.max(0, Math.min(90, min));
+  const rem = m < 45 ? fh * (45 - m) / 45 + (1 - fh) : (1 - fh) * (90 - m) / 45;
+  const H = lpois(lh * rem, 10), A = lpois(la * rem, 10);
+  let p1 = 0, pX = 0, p2 = 0;
+  H.forEach((x, i) => A.forEach((y, j) => { const a = gh + i, b = ga + j; if (a > b) p1 += x * y; else if (a === b) pX += x * y; else p2 += x * y; }));
+  return { p1, pX, p2 };
+}
+const matchFromSet = (s, bo) => bo === 5 ? s ** 3 * (1 + 3 * (1 - s) + 6 * (1 - s) ** 2) : s * s * (3 - 2 * s);
+function setProb(p, bo) { let lo = 0.01, hi = 0.99; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (matchFromSet(m, bo) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
+function tennisP(pFav, bo, won, lost) {
+  const need = bo === 5 ? 3 : 2, s = setProb(pFav, bo);
+  const f = (a, b) => a >= need ? 1 : b >= need ? 0 : s * f(a + 1, b) + (1 - s) * f(a, b + 1);
+  return f(won, lost);
+}
+const Phi = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+const PhiInv = p => { let lo = -6, hi = 6; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (Phi(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; };
+function basketP(pFav, diffFav, fracRem, sd = 12) {
+  const M = sd * PhiInv(Math.min(0.99, Math.max(0.01, pFav)));
+  if (fracRem <= 0) return diffFav > 0 ? 1 : 0;
+  return Phi((diffFav + M * fracRem) / (sd * Math.sqrt(fracRem)));
+}
+const liveMin = p => (1 / p) * 1.10;
+function situation(a, s) {
+  if (!a || !s || !a.fav) return null;
+  if (a.sport === 'soccer' && a.lh && a.la) {
+    const F = a.fav.side, fav = F === 'h' ? a.match.h : a.match.a, pre = F === 'h' ? a.p1 : a.p2;
+    if (!(pre >= 0.5) || s.min == null) return null;
+    const gf = F === 'h' ? s.gh : s.ga, go = F === 'h' ? s.ga : s.gh;
+    const behind = gf < go, draw = gf === go;
+    if (!((behind && s.min >= 15) || (draw && (s.ht || s.min >= 40) && pre >= 0.6))) return null;
+    const P = soccerP(a.lh, a.la, a.fh || 0.45, s.ht ? 45 : s.min, s.gh, s.ga);
+    const pw = F === 'h' ? P.p1 : P.p2, pdc = pw + P.pX;
+    if (pw < 0.12 || pw > 0.9) return null;
+    return { key: `${s.gh}-${s.ga}`, p: pw, pre, min: liveMin(pw), txt: `${fav.short} ${behind ? 'est mené' : 'est accroché'} ${s.gh}-${s.ga} ${s.ht ? 'à la mi-temps' : `à la ${s.min}e`}. Avant-match ${Math.round(pre * 100)} %, maintenant ${Math.round(pw * 100)} %. Prends la victoire de ${fav.short} en live seulement à ${odx(liveMin(pw))} ou plus${behind && pdc < 0.9 ? ` ; « ${fav.short} ou nul » à ${odx(liveMin(pdc))} ou plus` : ''}.` };
+  }
+  if (a.sport === 'tennis' && s.sets) {
+    const F = a.fav.side, pre = a.fav.pWin, bo = a.bestOf || 3;
+    if (!(pre >= 0.6)) return null;
+    const won = s.sets.filter(x => x[F] > x[1 - F]).length, lost = s.sets.length - won;
+    if (!(lost > won)) return null;
+    const pw = tennisP(pre, bo, won, lost);
+    if (pw < 0.12) return null;
+    return { key: `sets${won}-${lost}`, p: pw, pre, min: liveMin(pw), txt: `${a.fav.name} perd ${won}-${lost} en sets (${s.sets.map(x => `${x[0]}-${x[1]}`).join(' ')}). Avant-match ${Math.round(pre * 100)} %, maintenant ${Math.round(pw * 100)} %. Prends ${a.fav.name} en live seulement à ${odx(liveMin(pw))} ou plus.` };
+  }
+  if (a.sport === 'basket' && s.fracRem != null && s.brk) {
+    const F = a.fav.side, pre = a.fav.pWin, fav = F === 'h' ? a.match.h : a.match.a;
+    if (!(pre >= 0.55)) return null;
+    const diff = F === 'h' ? s.ph - s.pa : s.pa - s.ph;
+    if (diff > -6) return null;
+    const pw = basketP(pre, diff, s.fracRem);
+    if (pw < 0.12 || pw > 0.9) return null;
+    return { key: `q${s.per}`, p: pw, pre, min: liveMin(pw), txt: `${fav.short} est mené de ${-diff} points ${s.per === 2 ? 'à la mi-temps' : `après le ${s.per}e quart-temps`} (${s.ph}-${s.pa}). Avant-match ${Math.round(pre * 100)} %, maintenant ${Math.round(pw * 100)} %. Prends ${fav.short} en live (prolongation incluse) seulement à ${odx(liveMin(pw))} ou plus.` };
+  }
+  return null;
+}
+const ESPN = 'https://site.api.espn.com/apis/site/v2/sports';
+async function liveCheck(env) {
+  if (!env.DB || !env.NTFY_TOPIC) return;
+  const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/direct.json?ref=main`, {
+    headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'L-Analyste-worker' } });
+  if (!r.ok) return;
+  const now = Date.now(), D = await r.json();
+  const on = (D.m || []).filter(e => e.ts && e.ts <= now && now <= e.ts + (e.sport === 'tennis' ? 5 : 3) * 3600e3);
+  if (!on.length) return;
+  const groups = {}; on.forEach(e => { const k = `${e.sport === 'soccer' ? 'soccer' : e.sport === 'tennis' ? 'tennis' : 'basketball'}/${e.lg}`; (groups[k] = groups[k] || []).push(e); });
+  for (const [path, list] of Object.entries(groups)) {
+    const sb = await fetch(`${ESPN}/${path}/scoreboard`).then(x => x.ok ? x.json() : null).catch(() => null);
+    if (!sb) continue;
+    const comps = [];
+    (sb.events || []).forEach(ev => { (ev.competitions || []).forEach(c => comps.push({ ev, c })); (ev.groupings || []).forEach(g => (g.competitions || []).forEach(c => comps.push({ ev, c }))); });
+    for (const e of list) {
+      const hit = comps.find(x => String(x.c.id) === e.id || String(x.ev.id) === e.id); if (!hit) continue;
+      const c = hit.c, stt = (c.status || hit.ev.status || {}), type = stt.type || {};
+      if (type.state !== 'in') continue;
+      const a = { sport: e.sport, fav: e.fav, p1: e.p1, p2: e.p2, lh: e.lh, la: e.la, fh: e.fh, bestOf: e.bestOf, match: { h: e.h, a: e.a, players: e.players } };
+      let s = null;
+      if (e.sport === 'soccer') {
+        const H = (c.competitors || []).find(x => x.homeAway === 'home') || {}, A = (c.competitors || []).find(x => x.homeAway === 'away') || {};
+        const ht = /HALFTIME/.test(type.name || ''), m = parseInt(stt.displayClock, 10);
+        s = { gh: +H.score || 0, ga: +A.score || 0, ht, min: ht ? 45 : isNaN(m) ? null : m };
+      } else if (e.sport === 'tennis') {
+        const cs = c.competitors || [], nm = x => nrm((x.athlete && x.athlete.displayName) || (x.team && x.team.displayName) || '');
+        const P = (e.players || []).map(n => cs.find(x => nm(x) === nrm(n)) || null);
+        if (!P[0] || !P[1]) continue;
+        const L0 = (P[0].linescores || []).map(x => +x.value), L1 = (P[1].linescores || []).map(x => +x.value), sets = [];
+        L0.forEach((g, i) => { const o = L1[i]; if ((Math.max(g, o) >= 6 && Math.abs(g - o) >= 2) || Math.max(g, o) === 7) sets.push([g, o]); });
+        s = { sets };
+      } else {
+        const H = (c.competitors || []).find(x => x.homeAway === 'home') || {}, A = (c.competitors || []).find(x => x.homeAway === 'away') || {};
+        const per = +stt.period || 0, brk = /HALFTIME|END_PERIOD/.test(type.name || '');
+        s = { ph: +H.score || 0, pa: +A.score || 0, per, brk, fracRem: per ? Math.max(0, (4 - per) / 4) : null };
+      }
+      const sit = situation(a, s); if (!sit) continue;
+      const k = `l:${e.id}:${sit.key}`;
+      if (await env.DB.get(k)) continue;
+      await env.DB.put(k, '1', { expirationTtl: 86400 });
+      const title = e.sport === 'tennis' ? (e.players || []).join(' - ') : `${(e.h || {}).short} - ${(e.a || {}).short}`;
+      await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic: env.NTFY_TOPIC, title: `⚡ Direct : ${title}`, message: sit.txt, tags: ['zap'] }) });
+    }
+  }
+}
+
 const SEC = { 'Strict-Transport-Security': 'max-age=31536000', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin',
   'X-Frame-Options': 'SAMEORIGIN' };
 
@@ -407,6 +517,7 @@ export default {
     return out;
   },
   async scheduled(event, env, ctx) {
+    if (event.cron === '*/5 * * * *') { ctx.waitUntil(liveCheck(env).catch(() => null)); return; } // situations en direct
     if (event.cron === '*/30 * * * *') {
       if (await matchSoon(env).catch(() => false)) ctx.waitUntil(dispatch(env, 'compos.yml'));
     } else {
