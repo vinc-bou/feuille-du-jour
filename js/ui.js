@@ -86,12 +86,14 @@
     return `<div class="tvline"><svg class="ic"><use href="#i-tv"/></svg>${parts.join(' · ')}</div>`;
   };
   // Vraie cote Winamax (relevé de 5 h 30, js/cotes.js)
+  // + cerveau É1/É6 (js/valeur.js) : cote minimum (marge d'erreur), avantage corrigé, badges ; jamais de pari caché
   const wxChip = b => {
-    const r = App.cotes.info(b);
-    if (r === false) return ' <span class="wxc no" title="Le relevé du matin ne trouve pas ce pari sur Winamax pour ce match">Pas sur Winamax</span>';
-    if (!r) return '';
-    const ok = r.odd >= Math.round(100 / b.p) / 100;
-    return ` <span class="wxc ${ok ? 'ok' : 'lo'}" title="Cote Winamax relevée ce matin (${esc(r.src)})${ok ? ' : au-dessus de la cote mini' : ' : sous la cote mini, le pari ne vaut pas le coup'}">Winamax ${t.num(r.odd, 2)}${ok ? '' : ' ▼'}</span>`;
+    const v = App.valeur.evaluate(b), tip = esc(App.valeur.explain(v));
+    const badges = v ? v.badges.filter(x => x.c === 'orange' || x.c === 'red' || (x.c === 'info' && !/^Prendre/.test(x.t))).map(x => ` <span class="vbadge ${x.c}" title="${tip}">${x.c === 'red' ? '🔴 ' : x.c === 'orange' ? '🟠 ' : ''}${esc(x.t)}</span>`).join('') : '';
+    if (!v || v.status === 'absent') return ` <span class="wxc no" title="${tip || 'Le relevé du matin ne trouve pas ce pari sur Winamax pour ce match'}">Pas sur Winamax</span>`;
+    if (!v.odd) return ` <span class="wxc min" title="${tip}">Winamax : à partir de ${t.num(v.minOdd, 2)}</span>`;
+    const ok = v.odd >= v.minOdd, est = v.status === 'estime';
+    return ` <span class="wxc ${ok ? 'ok' : 'lo'}${est ? ' est' : ''}" title="${tip}">Winamax ${est ? '≈ ' : ''}${t.num(v.odd, 2)}${ok ? '' : ' ▼'}${v.edge > 0 ? ` · +${t.num(v.edge * 100, 1)} %` : ''}</span>${badges}`;
   };
   const adjTag = b => b.adj && Math.abs(b.p - b.adj.p0) >= 0.005 ? ` <s class="p0" title="Valeur de la nuit, avant la compo officielle ou l’actualité">${t.pct(b.adj.p0)}</s>` : '';
 
@@ -282,11 +284,12 @@
     // cote mini la plus basse acceptée (1,15) : aussi après une ré-analyse avec la compo, qui peut monter la fiabilité
     if (!state.result.replay) base = base.filter(b => 1 / b.p >= App.config.settings.minOdd - 0.005);
     if (f.value) {
-      // paris qui rapportent : gain moyen attendu d'au moins +2 %, du meilleur au moins bon, un par match au plus deux
-      const seen = new Set(), per = {};
+      // value bets (cerveau É6) : TOUS les paris dont l'avantage corrigé est positif et la cote ≥ cote minimum,
+      // sans quota ni limite par match (règle « jamais brider ») ; les risques sont des badges
+      const seen = new Set();
       base = [...state.result.top, ...state.result.all].filter(b => !seen.has(b.id) && seen.add(b.id))
-        .map(b => { b.val = App.engine.valueOf(b); return b; }).filter(b => b.val && b.val.ev >= 1.02 && b.ts > Date.now() - 2 * 3600000 && oddOk(b.p, f))
-        .sort((x, y) => y.val.ev - x.val.ev).filter(b => (per[b.ref.id] = (per[b.ref.id] || 0) + 1) <= 1);
+        .map(b => { b.val = App.engine.valueOf(b); return b; }).filter(b => b.val && b.val.v.value && b.ts > Date.now() - 2 * 3600000 && oddOk(b.p, f))
+        .sort((x, y) => y.val.ev - x.val.ev);
       base.forEach((b, i) => { b.vr = i + 1; });
     }
     if (f.mine) { const seen = new Set(); base = [...base, ...state.result.all].filter(b => state.played.has(b.id) && !seen.has(b.id) && seen.add(b.id)); base.forEach(b => { if (b.vr === undefined) b.vr = b.rank || 999; }); }
@@ -799,7 +802,7 @@
   async function clvHtml() {
     let rec = [];
     try { const r = await fetch('en-ligne/clv.json', { cache: 'no-store' }); if (r.ok) rec = (await r.json()).rec || []; } catch (e) { /* pas encore de relevé */ }
-    const box = inner => `<section class="card clvbox"><h4>Cote du matin contre cote finale</h4>${inner}<p class="why">Chaque matin vers 5 h 30, l’app relève la cote Winamax de ses paris, puis à nouveau juste avant le coup d’envoi. Si la cote baisse, le marché a fini par penser comme l’app : c’est le meilleur signe d’un vrai avantage, plus fiable que quelques jours de résultats. Il faut au moins 200 paris pour conclure.</p></section>`;
+    const box = inner => `<section class="card clvbox"><h4>Cote du matin contre cote finale</h4>${inner}<p class="why">Chaque matin vers 5 h 30, l’app relève la cote Winamax de ses paris, puis à nouveau juste avant le coup d’envoi. Si la cote baisse, le marché a fini par penser comme l’app : c’est le meilleur signe d’un vrai avantage, plus fiable que quelques jours de résultats. En dessous de 300 paris c’est du bruit ; on conclut à partir de 1 000. Comparaison faite sur la cote Winamax (la cote de clôture Pinnacle n’est pas disponible avec le quota gratuit).</p></section>`;
     if (!rec.length) return box('<div class="clvn">Pas encore de relevé : les premiers chiffres arrivent avec les matchs de demain.</div>');
     const stat = l => {
       const n = l.length, down = l.filter(r => r.co < r.mo).length, up = l.filter(r => r.co > r.mo).length;
@@ -812,13 +815,15 @@
       return `<tr><td>${lab}</td><td class="n">${x.n}</td><td class="n">${t.pct(x.down / x.n)}</td><td class="n">${t.pct(x.up / x.n)}</td><td class="n" style="color:${c};font-weight:600">${x.avg >= 0 ? '+' : ''}${t.num(x.avg * 100, 1)} %</td></tr>`;
     };
     const all = stat(rec);
-    const verdict = all.n < 200 ? `Encore trop peu de paris (${all.n}) pour conclure.`
+    // cerveau É10 : < 300 paris = bruit ; conclusion ferme à partir de 1 000 (BSM, Dorado)
+    const verdict = all.n < 300 ? `Encore trop peu de paris (${all.n}) : en dessous de 300, ce n’est que du bruit.`
+      : all.n < 1000 ? `Tendance sur ${all.n} paris (${all.avg >= 0 ? '+' : ''}${t.num(all.avg * 100, 1)} %) : à confirmer, une vraie conclusion demande 1 000 paris.`
       : all.avg > 0.01 ? 'L’app bat la cote finale : bon signe, elle trouve de la valeur avant le marché.'
       : all.avg < -0.01 ? 'La cote finale est meilleure que celle du matin : le marché corrige l’app, mieux vaut jouer tard ou moins.'
       : 'Pas d’écart net avec le marché pour l’instant.';
     const byG = {}; rec.forEach(r => (byG[r.g || 'Autre'] = byG[r.g || 'Autre'] || []).push(r));
     return box(`<div class="clvn">${verdict}</div><table class="mini"><tr><th></th><th class="n">Paris</th><th class="n">Cote en baisse</th><th class="n">Cote en hausse</th><th class="n">Écart moyen</th></tr>
-      ${line('Tous les paris suivis', rec)}${line('Paris joués par l’app', rec.filter(r => r.app))}${Object.entries(byG).sort((a, b) => b[1].length - a[1].length).slice(0, 6).map(([g, l]) => line(esc(g), l)).join('')}</table>`);
+      ${line('Tous les paris suivis', rec)}${line('Paris joués par l’app', rec.filter(r => r.app))}${Object.entries(byG).sort((a, b) => b[1].length - a[1].length).map(([g, l]) => line(esc(g), l)).join('')}</table>`);
   }
 
   async function renderHistory() {

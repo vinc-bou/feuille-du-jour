@@ -550,6 +550,14 @@ main { padding: 24px 32px 60px; max-width: 1560px; width: 100%; }
 .wxc.ok { background: rgba(47, 191, 113, .14); color: var(--win); }
 .wxc.lo { background: rgba(224, 160, 48, .15); color: #e0a030; }
 .wxc.no { background: rgba(255, 255, 255, .06); color: var(--muted); font-weight: 500; }
+.wxc.min { background: rgba(120, 160, 255, .12); color: #9db6ff; }
+.wxc.est { font-style: italic; }
+/* cerveau É6 : badges de risque (jamais des filtres) */
+.vbadge { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.vbadge.orange { background: rgba(224, 160, 48, .16); color: #e0a030; }
+.vbadge.red { background: rgba(224, 72, 72, .16); color: #ff7a7a; }
+.vbadge.info { background: rgba(255, 255, 255, .06); color: var(--muted); font-weight: 500; }
+td.odd .vbadge { display: block; margin: 3px 0 0 auto; width: max-content; }
 td.odd .wxc { display: block; margin: 3px 0 0; width: max-content; margin-left: auto; }
 
 /* Cote du matin contre cote finale */

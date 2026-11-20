@@ -1,0 +1,99 @@
+/* Cerveau, étages 1 et 6 (voir C:\Users\Vinc\ExportTelegram\CERVEAU_ANALYSTE.md et REGLES_WINAMAX.md).
+   É1 : règle Winamax de chaque pari (ce qui est payé, ce qui est annulé).
+   É6 : cote juste, cote minimum (marge d'erreur selon la fiabilité), avantage corrigé (× 0,6 : l'avantage affiché
+        surestime toujours le vrai, constaté chez BSM/Dorado), badges. JAMAIS de filtre : un risque = un badge. */
+App.valeur = (() => {
+  // avantage réel ≈ 60 % de l'avantage affiché (bot BSM de Dorado : CLV +2,19 % pour des edges affichés de 2 à 5 %)
+  const CORR = 0.6;
+  const ORANGE = 0.15, RED = 0.25; // alertes BSM 15-18 % = souvent des erreurs ; ≥ 25 % = erreur presque sûre
+  // marge d'erreur de base par type de pari (plus le marché est fin ou incertain, plus elle est large)
+  const ERR = { '1x2': .03, dc: .03, win: .03, tot: .035, team: .04, btts: .04, hcp: .04, set1: .04, nil: .05, ht1x2: .05,
+    htot: .05, h1win: .05, h1tot: .05, nsets: .05, games: .05, ghcp: .05, setscore: .07, htft: .08, scorer: .08, cs: .10 };
+
+  /* ---------- É1 : règles du Règlement des paris Winamax ---------- */
+  function rule(b) {
+    const k = b.settle && b.settle.k, sp = b.sport;
+    if (sp === 'soccer') {
+      if (k === 'scorer') return 'Buteur : temps réglementaire. Annulé (remboursé) s’il ne joue pas ; but contre son camp non compté.';
+      return 'Temps réglementaire + arrêts de jeu (prolongation et tirs au but non comptés).';
+    }
+    if (sp === 'basket') {
+      if (k === '1x2') return 'Résultat : temps réglementaire seulement (match nul possible).';
+      if (k === 'h1win') return 'Vainqueur de la mi-temps : remboursé en cas d’égalité.';
+      return 'Prolongation incluse.';
+    }
+    if (sp === 'tennis') {
+      if (k === 'set1') return 'Payé dès que le 1er set est terminé, même si un joueur abandonne ensuite.';
+      if (k === 'games') return 'Abandon : annulé si le seuil n’est pas encore dépassé (un « Moins de » n’est jamais gagné par abandon).';
+      if (k === 'nsets') return 'Abandon : validé si le nombre de sets était déjà certain à la fin d’un set.';
+      return 'Abandon ou disqualification : annulé (remboursé).';
+    }
+    if (sp === 'hockey') return k === 'win' ? 'Vainqueur : prolongation et tirs au but inclus.' : 'Temps réglementaire (60 min).';
+    if (sp === 'handball' || sp === 'rugby') return k === 'win' ? 'Vainqueur : prolongation incluse.' : 'Temps réglementaire.';
+    return '';
+  }
+
+  /* ---------- É6 : fiabilité (remplace la liquidité Pinnacle, introuvable gratuitement) ---------- */
+  const lgCoef = id => { const c = (App.config.soccer || []).find(x => x.id === id); return c && c.coef != null ? c.coef : null; };
+  function reliability(b, now = Date.now()) {
+    const a = b.a || {}, why = [];
+    let r = 55;
+    const mk = !!a.market || a.analysisType === 'marche';
+    if (mk) { r += 15; why.push('avis des bookmakers disponible'); } else why.push('pas d’avis des bookmakers');
+    const c = b.ref && lgCoef(b.ref.lg);
+    if (c != null) { const d = Math.max(-15, Math.min(15, (c - 0.75) * 60)); r += d; if (d >= 5) why.push('grand championnat'); else if (d <= -5) why.push('championnat secondaire'); }
+    else if (b.ref && /nba|atp|wta/i.test(String(b.ref.lg || b.comp || ''))) { r += 8; why.push('circuit majeur'); }
+    const h = (b.ts - now) / 3600000;
+    if (h > 24) { r -= 8; why.push('ligne encore jeune (plus de 24 h)'); } else if (h >= 0 && h < 3) r += 5;
+    if (typeof b.conf === 'number') r += (b.conf - 0.6) * 30;
+    return { r: Math.round(Math.max(5, Math.min(95, r))), why };
+  }
+  const pAdj = b => b.sport === 'tennis' ? b.p * 0.95 : b.p; // tennis : 84 % annoncés, 79 % constatés (102 paris)
+  function marketP(b) {
+    const m = b.a && b.a.market, s = b.settle;
+    if (!m || m.p1 === undefined || !s) return null;
+    if (s.k === '1x2') return s.sel === '1' ? m.p1 : s.sel === '2' ? m.p2 : m.pX;
+    if (s.k === 'dc') return s.sel === '1X' ? m.p1 + m.pX : s.sel === 'X2' ? m.pX + m.p2 : m.p1 + m.p2;
+    if (s.k === 'tot' && s.line === 2.5 && m.pO !== undefined) return s.side === 'o' ? m.pO : 1 - m.pO;
+    return null;
+  }
+
+  /* Évaluation complète d'un pari. status : 'ok' (vraie cote) | 'estime' | 'absent' (pas proposé par Winamax) */
+  function evaluate(b, now = Date.now()) {
+    if (!b || !b.settle || !(b.p > 0)) return null;
+    const p = pAdj(b), fair = 1 / p, rel = reliability(b, now);
+    const k = b.settle.k;
+    const margin = (ERR[k] || 0.06) * (1 + (100 - rel.r) / 100) + (b.sport === 'tennis' ? 0.01 : 0);
+    const minOdd = fair * (1 + margin);
+    const info = App.cotes.info(b), meta = App.cotes.meta(), badges = [];
+    let odd = null, status;
+    if (info === false) status = 'absent';
+    else if (info) { odd = info.odd; status = 'ok'; }
+    else {
+      const pm = marketP(b);
+      if (pm) { odd = (App.cotes.factor('value', k) || 0.875) / pm; status = 'estime'; }
+      else status = 'sans';
+    }
+    const out = { p, fair, minOdd, margin, rel: rel.r, relWhy: rel.why, rule: rule(b), status, odd, badges };
+    if (status === 'absent') { badges.push({ c: 'grey', t: 'Pas sur Winamax' }); return out; }
+    if (!odd) { badges.push({ c: 'info', t: `Prendre à partir de ${minOdd.toFixed(2).replace('.', ',')}` }); return out; }
+    const raw = p * odd - 1, edge = raw > 0 ? raw * CORR : raw;
+    Object.assign(out, { raw, edge, need: 1 / odd, value: edge > 0 && odd >= minOdd });
+    if (status === 'estime') badges.push({ c: 'info', t: 'Cote estimée' });
+    if (status === 'ok' && meta && meta.made && now / 1000 - meta.made > 14 * 3600) badges.push({ c: 'info', t: 'Cote ancienne' });
+    if (raw >= RED) badges.push({ c: 'red', t: 'Erreur probable' });
+    else if (raw >= ORANGE) badges.push({ c: 'orange', t: 'À vérifier' });
+    return out;
+  }
+  const fmt = x => x.toFixed(2).replace('.', ',');
+  // phrase claire pour l'infobulle et la fiche du pari
+  function explain(v) {
+    if (!v) return '';
+    const parts = [`Cote juste ${fmt(v.fair)} · à prendre à partir de ${fmt(v.minOdd)} (marge d’erreur ${Math.round(v.margin * 100)} %, fiabilité ${v.rel}/100 : ${v.relWhy.join(', ')})`];
+    if (v.odd) parts.push(`Winamax ${fmt(v.odd)}${v.status === 'estime' ? ' (estimée)' : ''} : il faut ${Math.round(v.need * 100)} % de réussite pour être gagnant, l’app estime ${Math.round(v.p * 100)} %`);
+    if (v.edge !== undefined) parts.push(`Avantage ${v.raw >= 0 ? '+' : ''}${(v.raw * 100).toFixed(1)} % affiché, ${v.edge >= 0 ? '+' : ''}${(v.edge * 100).toFixed(1)} % réel estimé (× 0,6)`);
+    if (v.rule) parts.push(`Règle Winamax : ${v.rule}`);
+    return parts.join('\n');
+  }
+  return { evaluate, explain, rule, reliability, CORR, ORANGE, RED };
+})();

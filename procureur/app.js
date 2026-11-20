@@ -38,8 +38,9 @@ function allBets() {
   const seen = new Set();
   return raw.map(candidate).filter(b => { const id = b.id || `${b.label}|${b.matchName}`; if (seen.has(id)) return false; seen.add(id); return true; });
 }
-function selections() { const best=new Map(); allBets().filter(b=>b.status==='validé'&&b.odd>=state.settings.minOdd&&!state.dismissed.includes(b.id)).forEach(b=>{const prior=best.get(b.matchName);if(!prior||b.score>prior.score)best.set(b.matchName,b)});return [...best.values()].sort((a,b)=>b.score-a.score).slice(0,3); }
-function valueBets() { return allBets().map(b=>({...b,edge:b.p*b.odd-1,fair:1/b.p})).filter(b=>b.status==='validé'&&b.edge>=.05&&b.edge<=.25&&b.odd<5).sort((a,b)=>b.edge-a.edge); }
+function selections() { const best=new Map(); allBets().filter(b=>b.status==='validé'&&b.odd>=state.settings.minOdd&&!state.dismissed.includes(b.id)).forEach(b=>{const prior=best.get(b.matchName);if(!prior||b.score>prior.score)best.set(b.matchName,b)});return [...best.values()].sort((a,b)=>b.score-a.score); }
+// Cerveau É6 : plus aucun filtre (règle « jamais brider ») ; avantage corrigé × 0,6 et badges de risque
+function valueBets() { return allBets().map(b=>{const raw=b.p*b.odd-1,badges=[];if(raw>=.25)badges.push('🔴 Erreur probable');else if(raw>=.15)badges.push('🟠 À vérifier');if(b.odd>=5)badges.push('Cote longue');if(b.status!=='validé')badges.push(b.status==='écarté'?'Écarté par le Procureur':'Sous surveillance');return {...b,raw,edge:raw*.6,fair:1/b.p,badges};}).filter(b=>b.raw>0).sort((a,b)=>b.edge-a.edge); }
 function reason(b) {
   if (b.status === 'validé') return `Données et confiance cohérentes. Probabilité calculée ${pct(b.p)} ; aucune contradiction majeure détectée.`;
   if (b.issues.length) return b.issues.join(' · ') + '.';
@@ -81,7 +82,7 @@ function archiveSelections() {
       model:'procureur-v1', origin:'sélection automatique figée' });
   });
 }
-function renderValue() { const values=valueBets(), root=$('#value-list'); root.innerHTML=values.length?values.map(b=>`<article class="panel value-card"><p class="eyebrow">VALUE ESTIMÉE ${pct(b.edge)}</p><h3>${esc(b.matchName)}</h3><p>${esc(b.label)}</p><div><strong>Cote Winamax relevée : ${fmt(b.odd)}</strong><span>Repère théorique : ${fmt(b.fair)} · Probabilité modèle : ${pct(b.p)}</span></div><p class="note">À vérifier au moment de jouer : la cote réelle peut avoir changé.</p></article>`).join(''):'<article class="panel"><h3>Aucune value validée.</h3><p>C’est un résultat normal : le Procureur refuse les écarts excessifs et les cotes longues non testées.</p></article>'; }
+function renderValue() { const values=valueBets(), root=$('#value-list'); root.innerHTML=values.length?values.map(b=>`<article class="panel value-card"><p class="eyebrow">VALUE ESTIMÉE ${pct(b.edge)} <small>(affichée ${pct(b.raw)} × 0,6)</small></p>${b.badges.length?`<p class="note">${b.badges.map(esc).join(' · ')}</p>`:''}<h3>${esc(b.matchName)}</h3><p>${esc(b.label)}</p><div><strong>Cote Winamax relevée : ${fmt(b.odd)}</strong><span>Repère théorique : ${fmt(b.fair)} · Probabilité modèle : ${pct(b.p)}</span></div><p class="note">À vérifier au moment de jouer : la cote réelle peut avoir changé.</p></article>`).join(''):'<article class="panel"><h3>Aucune value aujourd’hui.</h3><p>Aucun pari n’a un avantage positif à la cote relevée : c’est un résultat normal certains jours.</p></article>'; }
 function renderLedger() {
   const rows = [...state.archive, ...state.ledger].sort((a,b)=>(b.frozenAt||b.snapshotAt||0)-(a.frozenAt||a.snapshotAt||0));
   const settled = rows.filter(x=>x.result !== 'attente'), wins = settled.filter(x=>x.result === 'gagné');

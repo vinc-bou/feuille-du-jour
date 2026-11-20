@@ -328,13 +328,12 @@ App.engine = (() => {
   }
   // Pari « qui rapporte » : la cote Winamax estimée (marché sans marge × 0,89) paie plus que le risque
   // calculé par l'app. ev = gain moyen pour 1 € misé (1,08 = +8 %).
+  // Cerveau É6 (js/valeur.js) : plus aucun pari n'est écarté ici ; les risques deviennent des badges.
+  // ev = gain moyen pour 1 € avec l'avantage CORRIGÉ (× 0,6) ; v = évaluation complète (cote juste, cote mini, badges)
   function valueOf(b) {
-    const pm = marketP(b);
-    // au moins 40 % de chances (pas de coups de poker) ; un écart énorme avec le marché = donnée douteuse
-    const wx = App.cotes.odd(b); // vraie cote Winamax (relevé du matin) si on l'a
-    if ((!pm && !wx) || b.conf < 0.6 || b.p < 0.4) return null;
-    const odd = wx || (App.cotes.factor('value', b.settle.k) || VALUE_F) / pm, ev = b.p * odd;
-    return ev > 1.25 ? null : { pm, odd, ev, real: !!wx };
+    const v = App.valeur.evaluate(b);
+    if (!v || !v.odd) return null;
+    return { pm: marketP(b), odd: v.odd, ev: 1 + v.edge, raw: 1 + v.raw, real: v.status === 'ok', v };
   }
   // Le portefeuille ne joue QUE les paris à avantage positif avec la VRAIE cote Winamax (relevé du matin) :
   // probabilité × cote réelle ≥ 1,05. Sans cote réelle connue, ou sans avantage, il ne joue pas (des jours sans pari sont normaux).
@@ -344,7 +343,9 @@ App.engine = (() => {
     const ok = b => b.ts > now + 5 * 60000 && b.conf >= 0.6 && !(b.notes || []).includes('Match piège') && b.a && b.a.analysisType !== 'marche';
     const used = new Set(), out = [];
     // 1) « bonne cote » (foot) : cote réelle seulement
-    all.filter(ok).map(b => ({ b, v: valueOf(b) })).filter(x => x.v && x.v.real && pAdj(x.b) * x.v.odd >= APP.minEv && x.v.odd >= 1.4 && x.v.odd <= 3.5)
+    // portefeuille simulé de l'app (pas la section Value bets) : il garde ses propres garde-fous
+    all.filter(ok).filter(b => b.conf >= 0.6 && b.p >= 0.4).map(b => ({ b, v: valueOf(b) }))
+      .filter(x => x.v && x.v.real && x.v.raw <= 1.25 && pAdj(x.b) * x.v.odd >= APP.minEv && x.v.odd >= 1.4 && x.v.odd <= 3.5)
       .sort((x, y) => pAdj(y.b) * y.v.odd - pAdj(x.b) * x.v.odd)
       .forEach(x => { if (out.length < APP.value && !used.has(x.b.ref.id)) { used.add(x.b.ref.id); out.push({ id: x.b.id, odd: +x.v.odd.toFixed(2), wx: x.v.odd, kind: 'valeur', pm: x.v.pm, ev: +(pAdj(x.b) * x.v.odd).toFixed(3), b: x.b }); } });
     const nV = out.length;
@@ -365,9 +366,17 @@ App.engine = (() => {
     compo: a.compo && a.compo.why ? { why: a.compo.why.slice(0, 3) } : undefined,
     scorers: (a.scorers || []).slice(0, 8).map(x => ({ name: x.name, g: x.g, share: x.share })),
     match: { h: a.match.h && { short: a.match.h.short, name: a.match.h.name }, a: a.match.a && { short: a.match.a.short, name: a.match.a.name }, players: a.match.players && a.match.players.map(p => ({ name: p.name })) } });
+  const brainSnap = b => {
+    try {
+      const v = App.valeur.evaluate(b); if (!v) return undefined;
+      const r = x => x == null ? undefined : Math.round(x * 1000) / 1000;
+      return { fair: r(v.fair), min: r(v.minOdd), odd: r(v.odd), raw: r(v.raw), edge: r(v.edge), rel: v.rel, st: v.status, bd: v.badges.map(x => x.t) };
+    } catch (e) { return undefined; }
+  };
   const slim = b => ({ id: b.id, label: b.label, group: b.group, p: b.p, conf: b.conf, settle: b.settle, ref: b.ref,
     matchName: b.matchName, comp: b.comp, sport: b.sport, ts: b.ts, rank: b.rank, notes: b.notes,
     wx: b.wx != null ? b.wx : (App.cotes.odd(b) || null), // vraie cote Winamax du relevé du matin (null si inconnue)
+    vb: b.vb || brainSnap(b), // cerveau É6 au moment de l'analyse (journal : edge annoncé contre CLV obtenue)
     an: b.an || snap(b.a), why: b.why || (b.a ? App.why(b) : ''), factors: b.factors || (b.a ? (b.a.factors || []).slice(0, 10) : []) });
 
   async function saveHistory(dayKey, top, combos, at, app) {

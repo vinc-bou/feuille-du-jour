@@ -133,8 +133,7 @@
   ext ×exp(0,085 zA − 0,065 zH), z = (poss−50)/10) ; pas d'effet « transition contre possession ». Classements dom/ext affichés.
   Non testé : effet une fois mélangé aux bookmakers (MKW 0,7).
 ## Sources étudiées et écartées (2026-11-06)
-- API-Football (blessés, entraîneurs) : gratuit avec compte + clé personnelle → proposé, non intégré.
-- Archive tennis Sackmann (miroir) : arrêtée au 25/06/2026. TML-Database : 2026 incomplet. ClubElo : en panne.
+- API-Football blessés/entraîneurs : proposé, non intégré. Sackmann arrêté 25/06/2026, TML incomplet, ClubElo en panne.
 ## Limites connues / à faire
 - Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
   ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles.
@@ -148,3 +147,13 @@
 - 09/11 : CGU (cgu.html, route publique /cgu du Worker), case obligatoire à la connexion, lien dans Réglages. À faire relire par un juriste.
 - 09/11 : écusson de fond HD via TheSportsDB (clé test 123, js/ui.js badgeFor, cache local) ; ▶ streaming (ui.js STREAM) ; prompt IA TV renforcé (match précis, streaming, 6 recherches).
 - 12/11 : rattrapage des jours où l'app n'a pas été ouverte (engine.catchUp, archives en-ligne/AAAAMMJJ.json, 7 jours) ; QR code corrigé ; CGU ; streaming officiel. Vraie cote Winamax gardée par pronostic (bet.wx, engine.fillOdds) + bloc « Et si l'app jouait tout » (ui allInHtml). Suivi cotes 0h30/17h (cotes_api.py --suivi, en-ligne/cotes-suivi.json, 3 req max, quota gratuit) + clôture 1h avant + section « Cotes en mouvement » (ui movesHtml, cotes.track).
+- 20/11 CERVEAU validé (11 étages) : C:\Users\Vinc\ExportTelegram\CERVEAU_ANALYSTE.md + REGLES_WINAMAX.md (règlement officiel).
+  Règle utilisateur : ne JAMAIS brider les value bets (risque = badge). 8 canaux : PronoVision, ZE, BSM, Dorado, SMART BET,
+  PRONOS IA, Prono World, YOUENN.
+- 20/11 PHASE 1 (socle de vérité) : js/valeur.js (É1 règle Winamax par pari, É6 fiabilité 0-100, cote juste, cote mini =
+  juste × (1 + marge d'erreur), avantage × 0,6, badges 🟠 ≥ 15 % / 🔴 ≥ 25 %, cote estimée/ancienne, « à partir de X ») ;
+  engine.valueOf passe par valeur.js (plus de pari écarté ; garde-fous déplacés dans appPicks) ; section « Paris qui
+  rapportent » = tous les value bets, sans limite par match ; historique garde vb (évaluation du cerveau) ; journal CLV :
+  bruit < 300, conclusion à 1 000, tous les types. Procureur : filtres 5-25 %/cote < 5/top 3 -> badges.
+  Worker : POST /canal (jeton CANAL_TOKEN, texte brut ou JSON) -> KV c:… 180 j ; GET /api/canaux (admin).
+  Téléphone : TELEPHONE_CANAUX.md (MacroDroid). Jeton local jeton-canal.txt (ignoré par git). Pas encore déployé.

@@ -177,6 +177,12 @@ async function api(req, env, me, path) {
     await putUser(env, me.id, u);
     return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json', ...SEC, 'Set-Cookie': await cookieFor(env, me.id, u.v) } });
   }
+  if (path === 'api/canaux' && me.admin && req.method === 'GET') { // derniers messages reçus des canaux (plus récents d'abord)
+    const ks = (await env.DB.list({ prefix: 'c:', limit: 300 })).keys;
+    const out = [];
+    for (const k of ks) { const v = await env.DB.get(k.name, 'json'); if (v) out.push(v); }
+    return json({ n: out.length, messages: out });
+  }
   if (path === 'api/joues' && me.admin && req.method === 'GET') { // paris « Joué » de chaque compte (statistiques)
     const ids = [ADMIN(env), ...(await env.DB.list({ prefix: 'u:' })).keys.map(k => k.name.slice(2))];
     const out = [];
@@ -258,6 +264,27 @@ async function matchSoon(env) {
   });
 }
 
+/* Cerveau É11 : réception des messages des canaux Telegram envoyés par le téléphone Android (MacroDroid lit la
+   notification et l'envoie ici). Pas de cookie possible : jeton secret CANAL_TOKEN (en-tête X-Canal-Token).
+   Rangé dans l'espace KV (clé c:<date inversée>) 180 jours ; lecture réservée à l'administrateur (/api/canaux).
+   Phase 1 = simple journal ; l'extraction du prono et la contre-analyse viendront plus tard. */
+async function canal(req, env) {
+  const tok = req.headers.get('X-Canal-Token') || '';
+  if (!env.CANAL_TOKEN || !env.DB || !same(tok, env.CANAL_TOKEN)) return json({ err: 'refusé' }, 403);
+  // JSON {canal, texte} ou texte brut (le plus sûr depuis MacroDroid : guillemets et retours à la ligne ne cassent rien),
+  // le nom du canal étant alors dans ?canal=… ou l'en-tête X-Canal-Nom
+  let b = null;
+  const raw = await req.text();
+  if (/json/i.test(req.headers.get('Content-Type') || '')) { try { b = JSON.parse(raw); } catch (e) { /* pas du JSON : texte brut */ } }
+  const q = new URL(req.url).searchParams;
+  const txt = String((b && (b.texte || b.text)) || (!b ? raw : '') || '').trim().slice(0, 4000);
+  const name = String((b && (b.canal || b.title)) || q.get('canal') || req.headers.get('X-Canal-Nom') || '').trim().slice(0, 120);
+  if (!txt) return json({ err: 'texte vide' }, 400);
+  const at = Date.now(), key = 'c:' + String(9e15 - at).padStart(16, '0') + ':' + hex(crypto.getRandomValues(new Uint8Array(3)));
+  await env.DB.put(key, JSON.stringify({ at, canal: name, texte: txt }), { expirationTtl: 180 * 86400 });
+  return json({ ok: true });
+}
+
 const SEC = { 'Strict-Transport-Security': 'max-age=31536000', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin',
   'X-Frame-Options': 'SAMEORIGIN' };
 
@@ -278,6 +305,7 @@ export default {
       Object.entries(SEC).forEach(([k, v]) => out.headers.set(k, v));
       return out;
     }
+    if (url.pathname === '/canal' && req.method === 'POST') return canal(req, env); // téléphone (MacroDroid) -> pronos des canaux
     const me = await session(req, env).catch(() => null);
     if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
     if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1)).catch(e => json({ err: String(e.message || e) }, 500));

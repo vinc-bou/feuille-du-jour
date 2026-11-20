@@ -50,6 +50,8 @@ jobs:
         env:
           GH_TOKEN_W: ${{ secrets.WORKER_GH_TOKEN }}
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+          CANAL_TOKEN: ${{ secrets.CANAL_TOKEN }}
         run: |
           if [ -n "$APP_PASSWORD" ]; then printf '%s' "$APP_PASSWORD" | wrangler secret put APP_PASSWORD; fi
+          if [ -n "$CANAL_TOKEN" ]; then printf '%s' "$CANAL_TOKEN" | tr -d '[:space:]' | wrangler secret put CANAL_TOKEN; fi
           printf '%s' "$GH_TOKEN_W" | tr -d '[:space:]' | wrangler secret put GH_TOKEN
