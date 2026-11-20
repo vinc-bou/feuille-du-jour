@@ -42,7 +42,8 @@ CANAUX = {
 
 
 def norm(s):
-    s = unicodedata.normalize('NFD', str(s or '')).encode('ascii', 'ignore').decode().lower()
+    # NFKD : ramène aussi les lettres « stylisées » (𝑷𝒓𝒐𝒏𝒐 𝑾𝒐𝒓𝒍𝒅) à des lettres normales
+    s = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()
     return ' '.join(''.join(c if c.isalnum() else ' ' for c in s).split())
 
 
