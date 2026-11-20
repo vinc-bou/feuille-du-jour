@@ -3,6 +3,16 @@
   const { t, d } = App;
   const $ = s => document.querySelector(s);
   const view = $('#view');
+  // toute erreur JavaScript s'affiche en bas de l'écran (sinon un clic qui plante ne montre rien)
+  const errBar = msg => {
+    let b = document.getElementById('errbar');
+    if (!b) { b = document.createElement('div'); b.id = 'errbar'; b.title = 'Cliquer pour fermer'; b.onclick = () => b.remove();
+      b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#3a1416;color:#ffb3b3;border:1px solid #ff7a7a;border-radius:10px;padding:10px 14px;font:12.5px/1.4 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto;cursor:pointer';
+      document.body.appendChild(b); }
+    b.textContent = 'Erreur (envoyez une capture) : ' + String(msg).slice(0, 1200);
+  };
+  window.addEventListener('error', e => errBar(`${e.message} — ${String(e.filename || '').split('/').pop()}:${e.lineno}:${e.colno}`));
+  window.addEventListener('unhandledrejection', e => errBar(e.reason && (e.reason.stack || e.reason.message) || e.reason));
   const SP = { soccer: 'Foot', tennis: 'Tennis', basket: 'Basket', hockey: 'Hockey', handball: 'Handball', volley: 'Volley', rugby: 'Rugby' };
   const state = { tab: 'home', day: 0, result: null, running: false, alerts: [], filters: { sport: '', comp: '', group: '', time: '', q: '', oddMin: '', oddMax: '', mine: '', value: '' }, open: null,
     sort: 'rel', rev: false, hv: { per: 'yday', day: null, cal: null }, live: {}, played: new Set(), liveMine: false, q: '', hopen: null, cfilters: { oddMin: '', oddMax: '', sort: 'rel' } };
@@ -1299,8 +1309,15 @@ ${App.compte.html()}
     openSheet({ custom: { head, body } });
   }
   function openSheet(spec) {
-    if (!state.sheet) history.pushState({ sheet: 1 }, '');
-    state.sheet = spec; renderSheet();
+    try { if (!state.sheet) history.pushState({ sheet: 1 }, ''); } catch (e) { /* historique du navigateur indisponible */ }
+    state.sheet = spec;
+    try { renderSheet(); } catch (e) {
+      // la fiche plante : on l'affiche quand même, avec l'erreur (pour pouvoir la corriger)
+      console.error(e);
+      state.sheet = { custom: { head: '<div class="shhead"><div class="shsub">Erreur d’affichage</div></div>',
+        body: `<p class="why">La fiche n’a pas pu s’ouvrir. Envoyez une capture de ce message :</p><pre style="white-space:pre-wrap;color:#ff7a7a;font-size:12px">${esc(String(e && (e.stack || e.message) || e)).slice(0, 1500)}</pre>` } };
+      renderSheet();
+    }
     const bd = sheetEl.querySelector('.shbody'); if (bd) bd.scrollTop = 0;
   }
   function closeSheet(fromPop) {
