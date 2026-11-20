@@ -377,6 +377,11 @@ App.deep = (() => {
       out.push(`Cote Winamax ${o.past ? 'relevée le matin du match' : 'relevée ce matin'} : ${t.num(v.odd, 2)}${v.status === 'estime' ? ' (estimée)' : ''}, pour une cote minimum de ${t.num(mini, 2)} : ${v.value ? `elle ${was} au-dessus, avantage réel estimé à +${t.num(v.edge * 100, 1)} %.` : `elle ${was} en dessous : à ce prix, le pari ne ${o.past ? 'valait' : 'vaut'} pas le coup.`}`);
     } else if (v && v.status === 'absent') out.push('Ce pari n’est pas proposé par Winamax sur ce match.');
     else if (!o.past) out.push(`Pas de cote Winamax relevée : à jouer seulement à ${t.num(mini, 2)} ou plus.`);
+    // niveau du cerveau (É7) et mise conseillée (É8)
+    if (v && v.value && App.valeur.niveau) {
+      const nv = App.valeur.niveau(b, v);
+      if (nv) out.push(`Niveau : ${nv.lv} (${nv.signals} signaux pour, ${nv.risques} contre)${nv.stake ? ` — mise conseillée ${t.num(nv.stake * 100, 1)} % de la bankroll${b.sport === 'tennis' && App.valeur.tennisTier(b) < 1 ? ', réduite car petit tournoi' : ''}` : ''}.`);
+    }
     // niveau, façon PronoVision : « ça aurait pu être une Confiance, mais… »
     if (body) {
       const nA = body.appui.length, nR = body.risques.length;
@@ -411,5 +416,12 @@ App.deep = (() => {
         ${sec(o && o.past ? 'Bilan' : 'Verdict', verdict(b, a, o, dossier ? body : null))}</div>`;
     } catch (e) { console.warn('Analyse approfondie', e); return ''; }
   }
+  // faits du match pour le cerveau (É7 : appuis et contre-signaux comptés pour fixer le niveau)
+  deep.facts = b => {
+    const a = b && b.a;
+    if (!a || !a.dossier) return null;
+    try { const body = a.sport === 'soccer' ? soccer(b, a) : a.sport === 'tennis' ? tennis(b, a) : basket(b, a); return body.appui ? { appui: body.appui, risques: body.risques } : null; }
+    catch (e) { return null; }
+  };
   return deep;
 })();

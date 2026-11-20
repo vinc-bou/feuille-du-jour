@@ -103,8 +103,13 @@
     if (!v || v.status === 'absent') return ` <span class="wxc no" title="${tip || 'Le relevé du matin ne trouve pas ce pari sur Winamax pour ce match'}">Pas sur Winamax</span>`;
     if (!v.odd) return ` <span class="wxc min" title="${tip}">Winamax : à partir de ${t.num(v.minOdd, 2)}</span>`;
     const ok = v.odd >= v.minOdd, est = v.status === 'estime';
-    return ` <span class="wxc ${ok ? 'ok' : 'lo'}${est ? ' est' : ''}" title="${tip}">Winamax ${est ? '≈ ' : ''}${t.num(v.odd, 2)}${ok ? '' : ' ▼'}${v.edge > 0 ? ` · +${t.num(v.edge * 100, 1)} %` : ''}</span>${badges}`;
+    // cerveau É7/É8 : niveau et mise conseillée, seulement pour les value bets
+    const nv = v.value ? App.valeur.niveau(b, v) : null;
+    const lvl = nv && LV[nv.lv] ? ` <span class="lvl ${LV[nv.lv]}" title="${esc(`${nv.signals} signaux pour, ${nv.risques} contre${nv.why ? ' — ' + nv.why : ''}`)}">${esc(nv.lv)}${nv.stake ? ` · ${t.num(nv.stake * 100, 1)} %` : ''}</span>` : '';
+    return ` <span class="wxc ${ok ? 'ok' : 'lo'}${est ? ' est' : ''}" title="${tip}">Winamax ${est ? '≈ ' : ''}${t.num(v.odd, 2)}${ok ? '' : ' ▼'}${v.edge > 0 ? ` · +${t.num(v.edge * 100, 1)} %` : ''}</span>${lvl}${badges}`;
   };
+  const LV = { Confiance: 'l1', Sélection: 'l2', 'Grosse cote': 'l3', 'Value pure': 'l4', 'À vérifier': 'l5' };
+  const LVR = { Confiance: 0, Sélection: 1, 'Grosse cote': 2, 'Value pure': 3, 'À vérifier': 4 };
   const adjTag = b => b.adj && Math.abs(b.p - b.adj.p0) >= 0.005 ? ` <s class="p0" title="Valeur de la nuit, avant la compo officielle ou l’actualité">${t.pct(b.adj.p0)}</s>` : '';
 
   function teamsHtml(a) {
@@ -298,8 +303,9 @@
       // sans quota ni limite par match (règle « jamais brider ») ; les risques sont des badges
       const seen = new Set();
       base = [...state.result.top, ...state.result.all].filter(b => !seen.has(b.id) && seen.add(b.id))
-        .map(b => { b.val = App.engine.valueOf(b); return b; }).filter(b => b.val && b.val.v.value && b.ts > Date.now() - 2 * 3600000 && oddOk(b.p, f))
-        .sort((x, y) => y.val.ev - x.val.ev);
+        .map(b => { b.val = App.engine.valueOf(b); if (b.val) b.val.nv = App.valeur.niveau(b, b.val.v); return b; }).filter(b => b.val && b.val.v.value && b.ts > Date.now() - 2 * 3600000 && oddOk(b.p, f))
+        // niveau d'abord (Confiance, Sélection, Grosse cote, Value pure), puis avantage
+        .sort((x, y) => ((LVR[x.val.nv && x.val.nv.lv] ?? 9) - (LVR[y.val.nv && y.val.nv.lv] ?? 9)) || y.val.ev - x.val.ev);
       base.forEach((b, i) => { b.vr = i + 1; });
     }
     if (f.mine) { const seen = new Set(); base = [...base, ...state.result.all].filter(b => state.played.has(b.id) && !seen.has(b.id) && seen.add(b.id)); base.forEach(b => { if (b.vr === undefined) b.vr = b.rank || 999; }); }

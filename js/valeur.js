@@ -98,6 +98,44 @@ App.valeur = (() => {
     if (v.rule) parts.push(`Règle Winamax : ${v.rule}`);
     return parts.join('\n');
   }
+  /* É7 + É8 : niveau du pari et mise conseillée (seuils tirés des canaux, voir CERVEAU_ANALYSTE.md).
+     Signaux indépendants = appuis chiffrés du match + prix au-dessus de la cote minimum + accord avec les bookmakers +
+     données abondantes. Contre-signal = chaque risque chiffré du match. Le niveau CLASSE, il ne cache jamais rien. */
+  const CAP = { Confiance: 0.04, Sélection: 0.02, 'Grosse cote': 0.0075, 'Value pure': 0.015 };
+  function tennisTier(b) {
+    if (b.sport !== 'tennis') return 1;
+    const c = String(b.comp || '').toLowerCase();
+    if ((App.config.slams || []).some(k => c.includes(k)) || /finals/.test(c)) return 1;
+    if (/masters|1000/.test(c)) return 1;
+    if (/500/.test(c)) return 0.75;
+    return 0.5; // ATP / WTA 250 et autres petits tournois : plus de surprises (YOUENN)
+  }
+  function niveau(b, v) {
+    v = v || evaluate(b);
+    if (!v) return null;
+    const f = App.deep && App.deep.facts ? App.deep.facts(b) : null;
+    const appui = f ? f.appui.length : 0, risques = f ? f.risques.length : 0;
+    const m = b.a && b.a.market, mp = m && b.a.p1 !== undefined ? Math.abs(m.p1 - b.a.p1) <= 0.03 : false;
+    const signals = appui + (v.value ? 1 : 0) + (mp ? 1 : 0) + (b.conf >= 0.8 ? 1 : 0);
+    let lv;
+    const red = v.badges.some(x => x.c === 'red'), orange = v.badges.some(x => x.c === 'orange');
+    if (v.status === 'absent') lv = 'Pas sur Winamax';
+    else if (!v.odd) lv = 'Cote à vérifier';
+    else if (red) lv = 'À vérifier'; // avantage ≥ 25 % : presque toujours une erreur de cote ou d'appariement -> aucune mise conseillée
+    else if (!v.value) lv = 'Non recommandé';
+    else if (signals >= 5 && !risques) lv = 'Confiance';
+    else if (signals >= 3 && risques <= 1) lv = 'Sélection';
+    else if (v.odd >= 3 && signals >= 2) lv = 'Grosse cote';
+    else lv = 'Value pure';
+    // mise : Kelly 1/4 × fiabilité, plafonnée par niveau, × niveau du tournoi au tennis
+    let stake = 0;
+    if (CAP[lv] && v.odd > 1) {
+      const kelly = Math.max(0, v.edge) / (v.odd - 1);
+      stake = Math.min(CAP[lv], 0.25 * kelly * (v.rel / 100)) * tennisTier(b) * (orange ? 0.5 : 1); // 🟠 15-25 % : mise divisée par deux
+    }
+    return { lv, signals, appui, risques, stake, why: risques && f ? f.risques[0] : '' };
+  }
+
   /* Historique : évaluation gardée au moment de l'analyse (bet.vb, depuis le 20/11) ou, pour les paris plus anciens,
      recalculée avec la cote Winamax relevée le matin (v.wx). Renvoie { v, again } ; again = recalculée après coup. */
   function ofHistory(h) {
@@ -114,5 +152,5 @@ App.valeur = (() => {
     if (v.odd && v.status !== 'estime') v.value = v.edge > 0 && v.odd >= v.minOdd;
     return { v, again: !(s && s.min) };
   }
-  return { evaluate, explain, rule, reliability, ofHistory, CORR, ORANGE, RED };
+  return { evaluate, explain, rule, reliability, ofHistory, niveau, tennisTier, CORR, ORANGE, RED };
 })();

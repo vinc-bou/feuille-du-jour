@@ -284,11 +284,13 @@ def ps_keys(sport, ev):
             elif cm in ('HOME_WIN_TO_NIL', 'AWAY_WIN_TO_NIL') and oc == 'YES':
                 k = 'nil:' + ('h' if cm.startswith('HOME') else 'a')
             elif cm == 'ASIAN_HANDICAP' and full and ha and line is not None:
-                L = float(line) if ha == 'h' else -float(line)
+                # la ligne de chaque sélection est déjà vue du côté de l'équipe (vérifié le 20/11 : « Pau +1,5 » à 1,21 était
+                # rangé en « Pau −1,5 », et l'inverse) -> on ne l'inverse plus pour l'extérieur
+                L = float(line)
                 if abs(L * 2) % 2 == 1:  # lignes en ,5 seulement (identiques au handicap européen)
                     k = f'hcp:{ha}:{fl(L)}'
             elif cm == 'GAME_HANDICAP' and per == 'FULL_TIME' and ha and line is not None:
-                k = f"ghcp:{ha}:{fl(float(line) if ha == 'h' else -float(line))}"
+                k = f"ghcp:{ha}:{fl(float(line))}"  # même correction que le handicap (ligne déjà vue du côté du joueur)
             elif cm == 'TOTAL_GAMES' and per == 'FULL_TIME' and side:
                 k = f'games:{side}:{fl(line)}'
             elif cm == 'TOTAL_SETS' and side:

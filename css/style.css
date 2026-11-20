@@ -558,6 +558,14 @@ main { padding: 24px 32px 60px; max-width: 1560px; width: 100%; }
 .vbadge.red { background: rgba(224, 72, 72, .16); color: #ff7a7a; }
 .vbadge.info { background: rgba(255, 255, 255, .06); color: var(--muted); font-weight: 500; }
 td.odd .vbadge { display: block; margin: 3px 0 0 auto; width: max-content; }
+/* cerveau É7/É8 : niveau du pari */
+.lvl { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; vertical-align: middle; }
+.lvl.l1 { background: rgba(47, 191, 113, .22); color: #4fe39a; }
+.lvl.l2 { background: rgba(80, 150, 255, .18); color: #9cc2ff; }
+.lvl.l3 { background: rgba(200, 120, 255, .16); color: #d6a8ff; }
+.lvl.l4 { background: rgba(255, 255, 255, .07); color: var(--muted); }
+.lvl.l5 { background: rgba(224, 72, 72, .14); color: #ff9a9a; }
+td.odd .lvl { display: block; margin: 3px 0 0 auto; width: max-content; }
 td.odd .wxc { display: block; margin: 3px 0 0; width: max-content; margin-left: auto; }
 
 /* Cote du matin contre cote finale */
