@@ -146,4 +146,5 @@
 - 20/11 PHASE 2 : dossiers chiffrés foot/tennis/basket (approfondi.js : appuis / risques = faits du match) ; niveaux Confiance /
   Sélection / Grosse cote / Value pure + mise conseillée (valeur.niveau, palier tournoi tennis) ; signe handicaps extérieur corrigé
   (cotes_api.py ; marge.json handicap se recale en 30 j) ; enjeu calculé (soccer ZONES/enjeuOf : lignes, acquis/impossible,
-  match à six points + départage, rivaux le même jour).
+  match à six points + départage, rivaux le même jour) ; météo Open-Meteo (js/meteo.js) ; actu IA élargie (actu.py ctx :
+  nouvel entraîneur, priorité, anciens, enjeu_texte, émotion ; routine cloud mise à jour). PHASE 2 TERMINÉE.
