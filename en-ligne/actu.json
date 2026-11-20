@@ -1,6 +1,6 @@
 {
 "day": "20261120",
-"made": 1795159415.2386382,
+"made": 1795187908.0231454,
 "rec": [
 {
 "match_id": "401876691",
@@ -1609,7 +1609,7 @@
 "match_id": "E2026_130",
 "match": "Olympiacos Piraeus - Real Madrid",
 "kickoff": 1795202100.0,
-"at": 1795158914.9994051,
+"at": 1795187908.0231454,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1617,59 +1617,30 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.sportaragon.com/baloncesto/olympiacos-real-madrid-horario-donde-ver-tv-partido-euroliga-hoy/20261120111151163398.html",
+"https://defensacentral.com/baloncesto/horario-olympiacos-real-madrid-hora-juega-donde-ver-decimotercera-jornada-euroliga-equipo-pedro-martinez_346722_102.html",
+"https://www.eurohoops.net/en/euroleague/1938290/euroleague-tv-returns-to-france-as-partnership-with-fedcom-media-is-terminated",
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "other": [
 {
 "country": "Spain",
 "ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:431238",
 "match": "Grenoble - Briancon",
 "kickoff": 1795202100.0,
-"at": 1795158914.9994051,
+"at": 1795187908.0231454,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1679,16 +1650,13 @@
 "fr": [
 "Magnus.TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.magnus.tv/",
-"https://www.lesducsdangers.fr/magnus-tv/",
 "https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://www.francetvpro.fr/contenu-de-presse/78711779",
-"https://www.hockeyfrance.com/wp-content/uploads/2025/09/Dossier-Presse-SLM-2025.26-VF.pdf",
 "https://www.francetvpro.fr/contenu-de-presse/79250784"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1721,7 +1689,7 @@
 "match_id": "187513",
 "match": "Frances Tiafoe - Daniil Medvedev",
 "kickoff": 1795203000.0,
-"at": 1795158914.9994051,
+"at": 1795187908.0231454,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1729,33 +1697,16 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport 1",
-"HBO Max - option Eurosport (streaming)",
-"Eurosport 1 ou Eurosport 2"
-],
-"other": [
-{
-"country": "Italy",
-"ch": "Sky Sport Tennis"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Uno"
-},
-{
-"country": "International",
-"ch": "Tennis TV (streaming)"
-}
+"Eurosport 1 ou Eurosport 2",
+"HBO Max - option Eurosport (streaming)"
 ],
 "sources": [
-"https://www.tv-direct.fr/actualites/atp-finals-2026-chaine-tv-calendrier-diffusion/",
-"https://wesportfr.com/atp-finals-2026-horaires-chaine-tv-programme-arthur-fils/",
 "https://www.echosdunet.net/tv/actualites/arthur-fils-rafael-jodar-masters-turin-17-novembre-2026-eurosport",
-"https://www.flashscore.fr/actualites/tennis-finals-turin-atp-simples-atp-finals-tableau-programme-et-tout-ce-qu-il-faut-savoir-sur-le-tournoi-de-fin-de-saison/fL4PSfbL/",
-"https://www.diretta.it/news/tennis-finals-turin-atp-singolare-atp-finals-2026-dove-vederle-in-tv-e-streaming/6mGTpaqQ/",
-"https://www.oasport.it/2026/11/calendario-atp-finals-2026-orari-tv-programma-streaming-si-gioca-a-torino/"
+"https://www.ariase.com/streaming/actualite/les-atp-finals-debutent-ce-dimanche-ou-regarder-les-meilleurs-joueurs-du-monde-en-streaming"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1822,7 +1773,7 @@
 "match_id": "api:basketball:506439",
 "match": "Caen - La Rochelle",
 "kickoff": 1795203000.0,
-"at": 1795158914.9994051,
+"at": 1795187908.0231454,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1832,21 +1783,20 @@
 "fr": [
 "LNB TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.lnb.tv/fr-int/page/elite2",
-"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/",
-"https://www.lnb.tv/",
+"https://www.lnb.tv/fr-int/page/caen",
 "https://www.echosdunet.net/tv/sport/basket"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:basketball:506440",
 "match": "ASA - Chalons-Reims",
 "kickoff": 1795203000.0,
-"at": 1795158914.9994051,
+"at": 1795187908.0231454,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1856,14 +1806,13 @@
 "fr": [
 "LNB TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.lnb.tv/fr-int/page/elite2",
-"https://www.basketeurope.com/le-programme-tv-la-rentree-sur-dazn-bein-sports-sport-en-france-twitch-et-youtube/",
-"https://www.lnb.tv/",
-"https://www.echosdunet.net/tv/sport/basket"
+"https://alsasports.fr/programme-tv/programme-tv-basket/elite-2-gries-souffel-chalons-reims-tv-billetterie-et-infos-pratiques/87734",
+"https://www.lnb.tv/fr-int/page/elite2"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -4012,6 +3961,243 @@
 "sources": [
 "https://www.echosdunet.net/tv/actualites/basket-dazn-novembre-2026-betclic-elite-champions-league-liga-endesa",
 "https://www.universfreebox.com/article/568235/dazn-va-diffuser-le-championnat-de-france-de-basket-jusquen-2029"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:soccer:1559198",
+"match": "Club Brugge II - Excelsior Virton",
+"kickoff": 1795201200.0,
+"at": 1795187908.0231454,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Club Brugge II",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Excelsior Virton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/belgium/second-division/",
+"https://www.lalibre.be/dernieres-depeches/2026/08/06/challenger-pro-league-tous-les-matches-seront-diffuses-sur-lapplication-dazn-jusquen-2030-ILHZWIYCXRE5VN3AM4F5KYXF4Y/"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1559201",
+"match": "K. Lierse S.K. - Lokeren-Temse",
+"kickoff": 1795201200.0,
+"at": 1795187908.0231454,
+"src": "actu",
+"sides": {
+"h": {
+"team": "K. Lierse S.K.",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lokeren-Temse",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/belgium/second-division/",
+"https://www.lalibre.be/dernieres-depeches/2026/08/06/challenger-pro-league-tous-les-matches-seront-diffuses-sur-lapplication-dazn-jusquen-2030-ILHZWIYCXRE5VN3AM4F5KYXF4Y/"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401884736",
+"match": "Bayern - Cologne",
+"kickoff": 1795203000.0,
+"at": 1795187908.0231454,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bayern",
+"out": [
+{
+"pn": "Alphonso Davies",
+"st": "Absent",
+"share": 0,
+"raison": "blessure aux ischio-jambiers",
+"pos": "D",
+"start": 0.56
+}
+],
+"changes": null
+},
+"a": {
+"team": "Cologne",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Alphonso Davies": "Absent"
+},
+"notes": [
+"Vincent Kompany, remis d'une méningite virale, retrouve le banc du Bayern pour la réception de Cologne."
+],
+"sources": [
+"https://www.flashscore.com/match/football/bayern-munich-nVp0wiqd/fc-koln-WG9pOTse/?mid=zZPQYkxo",
+"https://ran.joyn.de/sports/fussball/bundesliga/fc-bayern-vincent-kompany-gegen-koeln-auf-der-bank-verein-gibt-update-218771"
+],
+"tv": {
+"fr": [
+"beIN Sports MAX 9"
+],
+"sources": [
+"https://news.footeo.com/2026/11/20/bayern-munich-cologne-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-de-bundesliga-18083",
+"https://www.programmefoot.com/competition/allemagne/bundesliga",
+"https://www.wettfreunde.net/sportwetten-news/bayern-koeln-uebertragung-bundesliga-20-11-2026/",
+"https://ran.joyn.de/sports/fussball/bundesliga/fc-bayern-muenchen-vs1-fc-koeln-live-bundesliga-duell-am-freitagabend-im-tv-livestream-liveticker-216888"
+],
+"comp": false,
+"other": [
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "api:handball:197172",
+"match": "Cherbourg - Massy Essonne",
+"kickoff": 1795203000.0,
+"at": 1795187908.0231454,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV (streaming)"
+],
+"sources": [
+"https://www.tv-direct.fr/sport-direct/handball/",
+"https://www.handballtv.fr/player/videos/cd118045-7540-48ee-94a0-05be24a69eff/massy-cherbourg-j25-proligue"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:197177",
+"match": "Ivry - Saintes",
+"kickoff": 1795203000.0,
+"at": 1795187908.0231454,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV (streaming)"
+],
+"sources": [
+"https://www.tv-direct.fr/sport-direct/handball/",
+"https://www.handballtv.fr/player/videos/5ef88396-0723-40cf-be37-955aa64ed16f/massy-saintes-j27-proligue"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:197176",
+"match": "Istres - Besancon",
+"kickoff": 1795201200.0,
+"at": 1795187908.0231454,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.tv-direct.fr/sport-direct/handball/",
+"https://www.handballtv.fr/player/videos/cd118045-7540-48ee-94a0-05be24a69eff/massy-cherbourg-j25-proligue",
+"https://www.handballtv.fr/player/videos/5ef88396-0723-40cf-be37-955aa64ed16f/massy-saintes-j27-proligue"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:handball:197179",
+"match": "Valence - Pontault",
+"kickoff": 1795203000.0,
+"at": 1795187908.0231454,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"HandballTV (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.tv-direct.fr/sport-direct/handball/",
+"https://www.handballtv.fr/player/videos/cd118045-7540-48ee-94a0-05be24a69eff/massy-cherbourg-j25-proligue",
+"https://www.handballtv.fr/player/videos/5ef88396-0723-40cf-be37-955aa64ed16f/massy-saintes-j27-proligue"
 ],
 "comp": true
 }

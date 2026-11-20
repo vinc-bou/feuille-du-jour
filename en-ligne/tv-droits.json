@@ -37,7 +37,7 @@
 "https://www.sttinfo.fi/tiedote/72224908/suomi-kiekon-superkausi-alkaa-19-poimi-talteen-mtvn-ohjelmisto?lang=fi"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -176,7 +176,7 @@
 "https://www.news.de/sport/860031236/telekom-baskets-bonn-syntainics-mbc-bbl-livestream-basketball-bundesliga-am-27-09-2026-in-bonn-anfahrt-und-tickets/1/"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "FA Cup": {
 "fr": [],
@@ -316,7 +316,7 @@
 "https://www.francetvpro.fr/contenu-de-presse/79250784"
 ],
 "at": 1794295284.6566024,
-"stream_at": 1794928817.3266978
+"stream_at": 1795187908.0231454
 },
 "WTA · DIRECTV Open Presentado por Compesar": {
 "fr": [],
@@ -443,7 +443,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1795073024.6527877
+"stream_at": 1795187908.0231454
 },
 "Australia · NBL": {
 "fr": [],
@@ -475,7 +475,7 @@
 "https://www.austadiums.com/sport/event/34549"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "USA · AHL": {
 "fr": [],
@@ -545,7 +545,7 @@
 "https://www.mysports.ch/de/matches"
 ],
 "at": 1794381592.8670678,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "Denmark · Bambusa Kvindeligaen Women": {
 "fr": [],
@@ -588,7 +588,7 @@
 "https://ecrbs.redbulls.com/en/news/250901-Streaming-auf-SporteuropeTV"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "Germany · DHB Pokal": {
 "fr": [],
@@ -627,7 +627,7 @@
 "https://www.magentasport.de/"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -700,7 +700,7 @@
 "https://www.echosdunet.net/tv/sport/basket"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "Europe · Eurocup": {
 "fr": [
@@ -740,7 +740,7 @@
 "https://www.wtatennis.com/tournaments/2076/lp-open-by-ind/2026"
 ],
 "at": 1794986507.290238,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "ATP · Nitto ATP Finals": {
 "fr": [
@@ -772,7 +772,7 @@
 "https://www.oasport.it/2026/11/calendario-atp-finals-2026-orari-tv-programma-streaming-si-gioca-a-torino/"
 ],
 "at": 1795072637.392107,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "Sweden · SHL": {
 "fr": [],
@@ -834,7 +834,7 @@
 "https://www.jleague.jp/match/section/j1/15/"
 ],
 "at": 1795159403.5519247,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
 },
 "Saudi-Arabia · Pro League": {
 "fr": [
@@ -866,6 +866,20 @@
 "https://www.universfreebox.com/article/568235/dazn-va-diffuser-le-championnat-de-france-de-basket-jusquen-2029"
 ],
 "at": 1795159403.5519247,
-"stream_at": 1795159415.2386382
+"stream_at": 1795187908.0231454
+},
+"France · Proligue": {
+"fr": [
+"HandballTV (streaming)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.tv-direct.fr/sport-direct/handball/",
+"https://www.handballtv.fr/player/videos/cd118045-7540-48ee-94a0-05be24a69eff/massy-cherbourg-j25-proligue",
+"https://www.handballtv.fr/player/videos/5ef88396-0723-40cf-be37-955aa64ed16f/massy-saintes-j27-proligue"
+],
+"at": 1795187908.0231454,
+"stream_at": 1795187908.0231454
 }
 }
