@@ -1,12 +1,12 @@
 {
 "day": "20261121",
-"made": 1795245695.0514247,
+"made": 1795245729.6417532,
 "rec": [
 {
 "match_id": "401888247",
 "match": "Genclerbirli - Gaziantep",
 "kickoff": 1795257000.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -75,7 +75,7 @@
 "match_id": "api:soccer:1553919",
 "match": "Radnicki NIS - Zemun",
 "kickoff": 1795262400.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -117,7 +117,7 @@
 "match_id": "401880153",
 "match": "Southampton - Derby",
 "kickoff": 1795264200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -236,7 +236,7 @@
 "match_id": "401888245",
 "match": "Galatasaray - Samsunspor",
 "kickoff": 1795266000.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -342,7 +342,7 @@
 "match_id": "401874981",
 "match": "Lazio - Lecce",
 "kickoff": 1795269600.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -440,7 +440,7 @@
 "match_id": "401884734",
 "match": "Frankfurt - Hoffenheim",
 "kickoff": 1795271400.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -476,7 +476,7 @@
 "match_id": "401878940",
 "match": "Royal Charleroi - Sint-Truidense",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -513,7 +513,7 @@
 "match_id": "401880157",
 "match": "Boro - Bristol City",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -587,7 +587,7 @@
 "match_id": "api:soccer:1559202",
 "match": "Liège - RSC Anderlecht II",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -622,7 +622,7 @@
 "match_id": "api:soccer:1564425",
 "match": "Plymouth - Peterborough",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -696,7 +696,7 @@
 "match_id": "api:soccer:1565533",
 "match": "Kryvbas KR - Kudrivka",
 "kickoff": 1795258800.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -737,7 +737,7 @@
 "match_id": "401880156",
 "match": "Millwall - QPR",
 "kickoff": 1795264200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -838,7 +838,7 @@
 "match_id": "api:soccer:1607737",
 "match": "Liverpool W - Chelsea W",
 "kickoff": 1795265100.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -883,7 +883,7 @@
 "match_id": "api:soccer:1585836",
 "match": "Kayserispor - Sarıyer",
 "kickoff": 1795266000.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -923,7 +923,7 @@
 "match_id": "401884735",
 "match": "Leverkusen - Paderborn",
 "kickoff": 1795271400.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -960,7 +960,7 @@
 "match_id": "401878756",
 "match": "Aston Villa - Sunderland",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1073,7 +1073,7 @@
 "match_id": "401880160",
 "match": "Bolton - Portsmouth",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1265,7 +1265,7 @@
 "match_id": "401880150",
 "match": "West Ham - Preston",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1300,7 +1300,7 @@
 "match_id": "api:soccer:1564419",
 "match": "Cambridge United - Stockport County",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1335,7 +1335,7 @@
 "match_id": "api:soccer:1551896",
 "match": "FC Eindhoven - Waalwijk",
 "kickoff": 1795275000.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1375,7 +1375,7 @@
 "match_id": "api:soccer:1647580",
 "match": "Atlético CP - Casa Pia",
 "kickoff": 1795258800.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1454,7 +1454,7 @@
 "match_id": "401880155",
 "match": "Norwich City - Cardiff",
 "kickoff": 1795264200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1506,7 +1506,7 @@
 "match_id": "401882806",
 "match": "Alavés - Deportivo",
 "kickoff": 1795266000.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1601,7 +1601,7 @@
 "match_id": "187528",
 "match": "Ben Shelton - Carlos Alcaraz",
 "kickoff": 1795267800.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1628,7 +1628,7 @@
 "match_id": "401884731",
 "match": "Gladbach - Dortmund",
 "kickoff": 1795271400.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1756,7 +1756,7 @@
 "match_id": "401879236",
 "match": "Chelsea - Leeds",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1851,7 +1851,7 @@
 "match_id": "401880158",
 "match": "Lincoln City - Wrexham",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -1943,7 +1943,7 @@
 "match_id": "401880149",
 "match": "Wolves - Charlton",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -2007,7 +2007,7 @@
 "match_id": "api:soccer:1564421",
 "match": "Leyton Orient - AFC Wimbledon",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -2040,7 +2040,7 @@
 "match_id": "api:soccer:1565303",
 "match": "CFR 1907 Cluj - Oţelul",
 "kickoff": 1795275000.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -2400,25 +2400,45 @@
 "match_id": "api:soccer:1551381",
 "match": "Vejle - HB Koge",
 "kickoff": 1795264200.0,
-"at": 1795245665.7864497,
+"at": 1795245729.6417532,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Vejle",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "HB Koge",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
-"sources": [],
+"sources": [
+"https://www.viaplay.dk/sport/fodbold/1-division",
+"https://www.livesoccertv.com/match/hb-koge-vs-vejle/k7ch5"
+],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.viaplay.dk/sport/fodbold/1-division",
+"https://www.livesoccertv.com/match/hb-koge-vs-vejle/k7ch5"
+],
 "other": [
 {
 "country": "Denmark",
 "ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming officiel)"
 }
 ],
-"sources": [
-"https://www.svgeurope.org/blog/news-roundup/viaplay-group-extends-danish-3f-superliga-football-rights-to-2030/",
-"https://www.sportbusiness.com/news/nent-to-stream-all-danish-1st-division-matches-on-viaplay/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2562,29 +2582,48 @@
 "match_id": "api:soccer:1565304",
 "match": "Csikszereda - Corvinul Hunedoara",
 "kickoff": 1795266000.0,
-"at": 1795245665.7864497,
+"at": 1795245729.6417532,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Csikszereda",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Corvinul Hunedoara",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Match de la 16e journée de SuperLiga roumaine à Miercurea Ciuc, sans information vérifiable sur les absents."
+],
+"sources": [
+"https://lpf.ro/statistici/3713",
+"https://www.livesoccertv.com/match/4928068/csikszereda-vs-corvinul-hunedoara/"
+],
 "tv": {
 "fr": [],
+"none": true,
+"sources": [
+"https://www.livesoccertv.com/match/4928068/csikszereda-vs-corvinul-hunedoara/",
+"https://www.footmercato.net/programme-tv/",
+"https://lpf.ro/statistici/3713"
+],
 "other": [
 {
 "country": "Romania",
-"ch": "Digi Sport"
+"ch": "Digi Sport 1"
 },
 {
 "country": "Romania",
-"ch": "Prima Sport"
+"ch": "Prima Sport 1"
 }
 ],
-"sources": [
-"https://infocons.ro/incepe-superliga-2026-2027-programul-complet-al-meciurilor-echipele-si-cele-mai-asteptate-derby-uri/",
-"https://newsweek.ro/sport/unde-se-vad-meciurile-de-fotbal-din-liga-1-de-anul-viitor-s-au-platit-peste-100-milioane-eur"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2621,25 +2660,47 @@
 "match_id": "api:soccer:1551378",
 "match": "Esbjerg - AB Copenhagen",
 "kickoff": 1795269600.0,
-"at": 1795245665.7864497,
+"at": 1795245729.6417532,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Esbjerg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "AB Copenhagen",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
-"sources": [],
+"sources": [
+"https://www.viaplay.dk/sport/fodbold/1-division",
+"https://www.livesoccertv.com/match/esbjerg-vs-ab/ay41y",
+"https://sportschedule.tv/sport_event/esbjerg-vs-ab"
+],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.viaplay.dk/sport/fodbold/1-division",
+"https://www.livesoccertv.com/match/esbjerg-vs-ab/ay41y",
+"https://sportschedule.tv/sport_event/esbjerg-vs-ab"
+],
 "other": [
 {
 "country": "Denmark",
 "ch": "Viaplay"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming officiel)"
 }
 ],
-"sources": [
-"https://www.svgeurope.org/blog/news-roundup/viaplay-group-extends-danish-3f-superliga-football-rights-to-2030/",
-"https://www.sportbusiness.com/news/nent-to-stream-all-danish-1st-division-matches-on-viaplay/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3618,7 +3679,7 @@
 "match_id": "api:soccer:1585838",
 "match": "Mardin 1969 - Bandırmaspor",
 "kickoff": 1795257000.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -3653,7 +3714,7 @@
 "match_id": "api:soccer:1649507",
 "match": "Enköping - Orebro SK",
 "kickoff": 1795262400.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -3688,7 +3749,7 @@
 "match_id": "api:soccer:1563868",
 "match": "Gillingham - Crewe",
 "kickoff": 1795264200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -3734,7 +3795,7 @@
 "match_id": "api:soccer:1553913",
 "match": "FK Crvena Zvezda - Radnik Surdulica",
 "kickoff": 1795266000.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -3776,7 +3837,7 @@
 "match_id": "api:soccer:1560078",
 "match": "Sigma Olomouc - Slavia Praha",
 "kickoff": 1795269600.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -3823,7 +3884,7 @@
 "match_id": "api:soccer:1551604",
 "match": "Žilina - Dukla Banská Bystrica",
 "kickoff": 1795271400.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -3865,7 +3926,7 @@
 "match_id": "401878336",
 "match": "Falkirk - St Johnstone",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -3907,7 +3968,7 @@
 "match_id": "401880152",
 "match": "Stoke - Birmingham",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -3943,7 +4004,7 @@
 "match_id": "api:soccer:1563869",
 "match": "Grimsby - Rotherham",
 "kickoff": 1795273200.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -3978,7 +4039,7 @@
 "match_id": "api:soccer:1551151",
 "match": "Spartak Varna - Cherno More Varna",
 "kickoff": 1795274100.0,
-"at": 1795245695.0514247,
+"at": 1795245729.6417532,
 "src": "actu",
 "sides": {
 "h": {
@@ -4007,6 +4068,1187 @@
 "livesoccertv.com match page (Diema Sport / Play Diema Xtra, un seul domaine, non confirmé par un 2e site)",
 "diemasport.bg (503), sportal.bg et sporticos (404/410) : pages inaccessibles"
 ]
+}
+},
+{
+"match_id": "api:soccer:1585834",
+"match": "İstanbulspor - Keçiörengücü",
+"kickoff": 1795257000.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "İstanbulspor",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Keçiörengücü",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://beinsports.com.tr/haber/trendyol-1-ligde-9-15-haftalarin-programi-aciklandi",
+"https://www.sporx.com/istanbulspor-keciorengucu-maci-canli-5908708"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/keciorengucu-vs-istanbulspor/hyo0x",
+"https://sportschedule.tv/sport_event/istanbulspor-vs-keciorengucu"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Avaz"
+},
+{
+"country": "Turkey",
+"ch": "beIN CONNECT"
+},
+{
+"country": "Turkey",
+"ch": "beIN CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1649505",
+"match": "Ostersunds FK - Varbergs BoIS FC",
+"kickoff": 1795262400.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ostersunds FK",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Varbergs BoIS FC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.livesoccertv.com/match/varberg-vs-ostersunds-fk/11ou45"
+],
+"introuvable": {
+"recherches": [
+"Östersunds FK Varbergs BoIS 21 november 2026 tv sändning",
+"Östersund Varberg lördag 21 november TV4 Play Sportkanalen Allsvenskan kval",
+"WebFetch livesoccertv varberg-vs-ostersunds-fk (TV4 Play, TV4 Sportkanalen, VG+ : une seule source)",
+"WebFetch tv4play.se et tv4play.se/sport (aucun programme listé)",
+"sportschedule.tv (slugs introuvables, 404)"
+]
+}
+},
+{
+"match_id": "api:soccer:1494810",
+"match": "Tromso - Viking",
+"kickoff": 1795266000.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Tromso",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Viking",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://play.tv2.no/sport",
+"https://www.livesoccertv.com/match/tromso-vs-viking/6emlg"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://play.tv2.no/sport",
+"https://www.livesoccertv.com/match/tromso-vs-viking/6emlg"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play"
+},
+{
+"country": "Norway",
+"ch": "TV 2 Play (streaming officiel)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551603",
+"match": "AS Trencin - Podbrezová",
+"kickoff": 1795271400.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "AS Trencin",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Podbrezová",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.livesoccertv.com/match/trencin-vs-podbrezova/e3l4v",
+"https://sportschedule.tv/sport_event/trencin-vs-podbrezova"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/trencin-vs-podbrezova/e3l4v",
+"https://sportschedule.tv/sport_event/trencin-vs-podbrezova"
+],
+"other": [
+{
+"country": "Slovakia",
+"ch": "Voyo"
+},
+{
+"country": "Slovakia",
+"ch": "Voyo (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401878338",
+"match": "Celtic - St Mirren",
+"kickoff": 1795273200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Celtic",
+"out": [
+{
+"pn": "Alistair Johnston",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (ischio-jambiers)",
+"pos": "D",
+"start": 0.15
+},
+{
+"pn": "Mika Baur",
+"st": "Incertain",
+"share": 0,
+"raison": "non précisée (devrait manquer le match)",
+"pos": "M",
+"start": 0.77
+},
+{
+"pn": "Auston Trusty",
+"st": "Incertain",
+"share": 0,
+"raison": "absence personnelle (décès de son père), retour possible",
+"pos": "D",
+"start": 0.46
+}
+],
+"changes": null
+},
+"a": {
+"team": "St Mirren",
+"out": [
+{
+"pn": "Nikolas Agrafiotis",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure (retour attendu sous peu)",
+"pos": "F",
+"start": 0.38
+},
+{
+"pn": "Malik Dijksteel",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure (retour attendu sous peu)",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Keanu Baccus",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure (retour attendu sous peu)",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Jonah Ayunga",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (retour début 2027)",
+"pos": "F",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Alistair Johnston": "Absent",
+"Mika Baur": "Incertain",
+"Auston Trusty": "Incertain",
+"Nikolas Agrafiotis": "Incertain",
+"Malik Dijksteel": "Incertain",
+"Keanu Baccus": "Incertain",
+"Jonah Ayunga": "Absent"
+},
+"notes": [
+"Match de la 14e journée de Premiership à Celtic Park, à 15h locales ; Celtic privé de plusieurs éléments, Saint Mirren avec une infirmerie chargée."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/celtic/preview/celtic-vs-st-mirren-prediction-team-news-lineups_609406.html",
+"https://celticfc.tv/faq",
+"https://www.livesoccertv.com/match/celtic-vs-st-mirren/1g0dt"
+],
+"tv": {
+"fr": [
+"Celtic TV (streaming officiel, hors UK/Irlande)"
+],
+"none": true,
+"sources": [
+"https://www.livesoccertv.com/match/celtic-vs-st-mirren/1g0dt",
+"https://www.livesoccertv.com/schedules/2026-11-21/france/",
+"https://celticfc.tv/faq"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880154",
+"match": "Sheffield Utd - Watford",
+"kickoff": 1795273200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sheffield Utd",
+"out": [
+{
+"pn": "Femi Seriki",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou (tendon rotulien), 12 mois",
+"pos": "D",
+"start": 0.13
+},
+{
+"pn": "Ryan One",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (non précisée)",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Matt Doherty",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (non précisée)",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Jamie Shackleton",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (non précisée)",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Joe Rothwell",
+"st": "Incertain",
+"share": 0,
+"raison": "non précisée",
+"pos": "M",
+"start": 0.4
+},
+{
+"pn": "Patrick Bamford",
+"st": "Incertain",
+"share": 0.2381,
+"raison": "blessure à l'épaule (annoncé apte à revenir)",
+"pos": "F",
+"start": 0.67
+}
+],
+"changes": null
+},
+"a": {
+"team": "Watford",
+"out": [
+{
+"pn": "Kwadwo Baah",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Jeremy Ngakia",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Soumaila Coulibaly",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.27
+},
+{
+"pn": "Edoardo Bove",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.27
+},
+{
+"pn": "Krépin Diatta",
+"st": "Incertain",
+"share": 0,
+"raison": "sorti sur blessure contre Middlesbrough",
+"pos": "M",
+"start": 0.27
+}
+],
+"changes": null
+}
+},
+"players": {
+"Femi Seriki": "Absent",
+"Ryan One": "Absent",
+"Matt Doherty": "Absent",
+"Jamie Shackleton": "Absent",
+"Joe Rothwell": "Incertain",
+"Patrick Bamford": "Incertain",
+"Kwadwo Baah": "Absent",
+"Jeremy Ngakia": "Absent",
+"Soumaila Coulibaly": "Absent",
+"Edoardo Bove": "Absent",
+"Krépin Diatta": "Incertain"
+},
+"notes": [
+"Sheffield United (10e, battu 2-1 à Charlton) reçoit un Watford à cinq points de la zone de relégation, à 15h locales à Bramall Lane."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/sheffield-united/preview/sheff-utd-vs-watford-prediction-team-news-lineups_609352.html",
+"https://the72.co.uk/2026/11/20/sheffield-united-femi-seriki-out-12-months-bamford-returns/"
+],
+"introuvable": {
+"recherches": [
+"Sheffield United Watford Championship 21 November 2026 TV Sky Sports kick-off",
+"Championship Sheffield United Watford 21 novembre 2026 diffusion TV France chaîne",
+"Championship droits TV France 2026-2027 diffuseur EFL",
+"livesoccertv schedules 2026-11-21 (page France) et page match sheffield-united-vs-watford : seulement Viaplay Nordics, a",
+"efl.com fixtures / fourfourtwo EFL Championship 2026-27 (rien de précis pour ce match)"
+]
+}
+},
+{
+"match_id": "api:soccer:1560283",
+"match": "Ujpest - Kisvarda FC",
+"kickoff": 1795273200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ujpest",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Kisvarda FC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://m4sport.hu/musor",
+"https://www.livesoccertv.com/match/ujpest-vs-varda-se/w0aq1"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://m4sport.hu/musor",
+"https://www.livesoccertv.com/match/ujpest-vs-varda-se/w0aq1"
+],
+"other": [
+{
+"country": "Hungary",
+"ch": "M4 Sport"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1603611",
+"match": "Omonia Nicosia - Apoel Nicosia",
+"kickoff": 1795273200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Omonia Nicosia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Apoel Nicosia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Derby de Nicosie de la 10e journée de première division chypriote au GSP Stadium, billets épuisés selon le club."
+],
+"sources": [
+"https://www.omonoiafc.com.cy/",
+"https://www.livesoccertv.com/match/omonia-nicosia-vs-apoel/3iw36"
+],
+"introuvable": {
+"recherches": [
+"Ομόνοια ΑΠΟΕΛ 21 Νοεμβρίου 2026 απευθείας μετάδοση κανάλι",
+"Τηλεοπτικό πρόγραμμα Α' Κατηγορία Κύπρου Ομόνοια ΑΠΟΕΛ Σάββατο 21 Νοεμβρίου CYTA Sports Cablenet",
+"omonoiafc.com.cy (aucune chaîne nommée)",
+"cyta.com.cy / epg.cyta.com.cy sports events et TV guide (rien d'exploitable)",
+"sportschedule.tv (page 2025 uniquement)"
+]
+}
+},
+{
+"match_id": "api:soccer:1565532",
+"match": "Kolos Kovalivka - FC Kharkiv",
+"kickoff": 1795258800.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kolos Kovalivka",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Kharkiv",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Match de la 13e journée de la Premier League ukrainienne, sans actualité vérifiable disponible sur les absents."
+],
+"sources": [
+"https://upl.ua/en",
+"https://www.livesoccertv.com/teams/ukraine/kolos-kovalivka/"
+],
+"tv": {
+"fr": [],
+"none": true,
+"sources": [
+"https://www.livesoccertv.com/teams/ukraine/kolos-kovalivka/",
+"https://www.footmercato.net/programme-tv/",
+"https://upl.ua/en"
+],
+"other": [
+{
+"country": "Ukraine",
+"ch": "UPL.TV (streaming officiel de la ligue)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401879233",
+"match": "Man City - Fulham",
+"kickoff": 1795264200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Man City",
+"out": [
+{
+"pn": "Antoine Semenyo",
+"st": "Absent",
+"share": 0.0924,
+"raison": "blessure au genou",
+"pos": "F",
+"start": 0.6
+},
+{
+"pn": "Matheus Nunes",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.5
+},
+{
+"pn": "Abdukodir Khusanov",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.6
+}
+],
+"changes": null
+},
+"a": {
+"team": "Fulham",
+"out": [
+{
+"pn": "Emile Smith Rowe",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à la hanche",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Benjamin Lecomte",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au tendon d'Achille",
+"pos": "G",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Antoine Semenyo": "Absent",
+"Matheus Nunes": "Incertain",
+"Abdukodir Khusanov": "Incertain",
+"Emile Smith Rowe": "Absent",
+"Benjamin Lecomte": "Absent"
+},
+"notes": [
+"Manchester City (3e, 6 points derrière Arsenal) reste sur trois défaites de suite en championnat et reçoit Fulham (15e, à 2 points de la zone rouge), qui n'a plus gagné à l'Etihad depuis 2009."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/man-city/preview/man-city-vs-fulham-prediction-team-news-lineups_609367.html",
+"https://www.livesoccertv.com/match/4237410/manchester-city-vs-fulham/",
+"https://www.footmercato.net/programme-tv/"
+],
+"tv": {
+"fr": [
+"Canal+",
+"Canal+ Live 1"
+],
+"sources": [
+"https://www.livesoccertv.com/match/4237410/manchester-city-vs-fulham/",
+"https://www.footmercato.net/programme-tv/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1564426",
+"match": "Reading - Bromley",
+"kickoff": 1795264200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Reading",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bromley",
+"out": [
+{
+"pn": "Victor Adeboyejo",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure à l'échauffement avant le match contre Rotherham",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Victor Adeboyejo": "Incertain"
+},
+"notes": [
+"Reading (7e) reçoit Bromley, dernier avec 9 points en 13 matchs et sans victoire depuis 10 rencontres, pour le premier match de championnat du nouvel entraîneur Karl Robinson."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/reading/preview/reading-vs-bromley-prediction-team-news-lineups_609401.html",
+"https://www.skysports.com/football/reading-vs-bromley/table/561793",
+"https://sporticos.com/en-gb/match/bromley-vs-reading",
+"https://www.livesoccertv.com/schedules/2026-11-21/"
+],
+"ctx": {
+"enjeu": "Bromley, dernier de League One, lutte pour le maintien."
+},
+"tv": {
+"fr": [],
+"none": true,
+"sources": [
+"https://www.livesoccertv.com/fr/schedules/2026-11-21/",
+"https://www.footmercato.net/live/6241970413729708701-reading-vs-bromley",
+"https://www.livesoccertv.com/schedules/2026-11-21/",
+"https://sporticos.com/en-gb/match/bromley-vs-reading"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401884732",
+"match": "Union Berlin - RB Leipzig",
+"kickoff": 1795271400.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Union Berlin",
+"out": [
+{
+"pn": "Stanley Nsoki",
+"st": "Absent",
+"share": 0,
+"raison": "blessure musculaire",
+"pos": null,
+"start": null
+},
+{
+"pn": "Andrik Markgraf",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Robert Skov",
+"st": "Incertain",
+"share": 0,
+"raison": "de retour à l'entraînement individuel",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Janik Haberer",
+"st": "Incertain",
+"share": 0.069,
+"raison": "maladie",
+"pos": "M",
+"start": 0.67
+}
+],
+"changes": null
+},
+"a": {
+"team": "RB Leipzig",
+"out": [
+{
+"pn": "Assan Ouedraogo",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à l'épaule",
+"pos": "M",
+"start": 0.11
+},
+{
+"pn": "Viggo Gebel",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Marc Guiu",
+"st": "Absent",
+"share": 0,
+"raison": "blessure aux ischio-jambiers",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Max Finkgrafe",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure à la cuisse, proche du retour",
+"pos": "D",
+"start": 0.11
+}
+],
+"changes": null
+}
+},
+"players": {
+"Stanley Nsoki": "Absent",
+"Andrik Markgraf": "Absent",
+"Robert Skov": "Incertain",
+"Janik Haberer": "Incertain",
+"Assan Ouedraogo": "Absent",
+"Viggo Gebel": "Absent",
+"Marc Guiu": "Absent",
+"Max Finkgrafe": "Incertain"
+},
+"notes": [
+"Union Berlin, dans le bas du classement avec 7 points en 9 matchs et une défense record (21 buts encaissés), reçoit un RB Leipzig en forme (3 victoires de suite, 27 buts marqués)."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/union-berlin/preview/union-berlin-vs-rb-leipzig-prediction-team-news-lineups_609454.html",
+"https://www.footmercato.net/programme-tv/",
+"https://www.livesoccertv.com/fr/match/union-berlin-vs-rb-leipzig/80oq3"
+],
+"ctx": {
+"enjeu": "Union est dans la zone de relégation et son entraîneur Mauro Lustrinelli est fragilisé, le directeur Horst Heldt doutant qu'il reste en poste dans les cinq prochains mois."
+},
+"tv": {
+"fr": [
+"beIN Sports 7"
+],
+"sources": [
+"https://www.footmercato.net/programme-tv/",
+"https://www.livesoccertv.com/fr/match/union-berlin-vs-rb-leipzig/80oq3"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879238",
+"match": "Bournemouth - Nottm Forest",
+"kickoff": 1795273200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bournemouth",
+"out": [
+{
+"pn": "Alex Toth",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à la cuisse",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Juanlu Sanchez",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à la cheville",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Julian Araujo",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure à la cuisse, peu probable",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Rayan",
+"st": "Incertain",
+"share": 0.0778,
+"raison": "coup reçu avec le Brésil, attendu titulaire",
+"pos": "F",
+"start": 1.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "Nottm Forest",
+"out": [
+{
+"pn": "Nicolas Dominguez",
+"st": "Absent",
+"share": 0,
+"raison": "blessure aux ischio-jambiers",
+"pos": "M",
+"start": 0.1
+},
+{
+"pn": "Callum Hudson-Odoi",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à l'aine",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Neco Williams",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure à la cheville",
+"pos": "D",
+"start": 1.0
+},
+{
+"pn": "Xaver Schlager",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure à la cuisse",
+"pos": "M",
+"start": 0.9
+},
+{
+"pn": "Nicolo Savona",
+"st": "Incertain",
+"share": 0,
+"raison": "genou, de retour à l'entraînement",
+"pos": "D",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Alex Toth": "Absent",
+"Juanlu Sanchez": "Absent",
+"Julian Araujo": "Incertain",
+"Rayan": "Incertain",
+"Nicolas Dominguez": "Absent",
+"Callum Hudson-Odoi": "Absent",
+"Neco Williams": "Incertain",
+"Xaver Schlager": "Incertain",
+"Nicolo Savona": "Incertain"
+},
+"notes": [
+"Bournemouth (7e) arrive sur huit victoires de suite sous Marco Rose face à Nottingham Forest (16e, à un point de la zone rouge) qui vient de battre Manchester City 3-1."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-nottm-forest-prediction-team-news-lineups_609373.html",
+"https://www.footmercato.net/live/7554592275990829055-bournemouth-vs-nottingham-forest",
+"https://www.footmercato.net/programme-tv/"
+],
+"ctx": {
+"enjeu": "Forest est à un point de la zone de relégation ; match n°100 d'Oliver Glasner en Premier League."
+},
+"tv": {
+"fr": [
+"Canal+ Live 3"
+],
+"sources": [
+"https://www.footmercato.net/live/7554592275990829055-bournemouth-vs-nottingham-forest",
+"https://www.footmercato.net/programme-tv/",
+"https://www.livesoccertv.com/fr/match/4668058/afc-bournemouth-vs-nottingham-forest/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878335",
+"match": "Hibernian - Dundee Utd",
+"kickoff": 1795273200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hibernian",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dundee Utd",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Hibernian reçoit Dundee United en Premiership écossaise ; aucune information vérifiée sur les absents."
+],
+"sources": [
+"https://www.hibernianfc.co.uk/news",
+"https://www.livesoccertv.com/schedules/2026-11-21/"
+],
+"tv": {
+"fr": [],
+"none": true,
+"sources": [
+"https://www.livesoccertv.com/fr/schedules/2026-11-21/",
+"https://www.footmercato.net/programme-tv/",
+"https://www.hibernianfc.co.uk/news",
+"https://www.livesoccertv.com/schedules/2026-11-21/"
+],
+"other": [
+{
+"country": "International",
+"ch": "Hibs TV (streaming officiel du club)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880151",
+"match": "Swansea - West Brom",
+"kickoff": 1795273200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Swansea",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "West Brom",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Swansea, dirigé par l'entraîneur intérimaire Ashley Williams, retrouve Stephen Welsh et Stephen Eustaquio, de nouveau aptes, pour recevoir West Brom."
+],
+"sources": [
+"https://www.swanseacity.com/",
+"https://www.livesoccertv.com/schedules/2026-11-21/"
+],
+"tv": {
+"fr": [],
+"none": true,
+"sources": [
+"https://www.livesoccertv.com/fr/schedules/2026-11-21/",
+"https://www.footmercato.net/programme-tv/"
+],
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1563871",
+"match": "Northampton - Rochdale",
+"kickoff": 1795273200.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Northampton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Rochdale",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Match de League Two sans information vérifiable sur la diffusion au Royaume-Uni (sources contradictoires) ni sur les absents."
+],
+"sources": [
+"https://www.livesoccertv.com/schedules/2026-11-21/",
+"https://sporticos.com/en-gb/match/northampton-vs-rochdale"
+],
+"tv": {
+"fr": [],
+"none": true,
+"sources": [
+"https://www.livesoccertv.com/fr/schedules/2026-11-21/",
+"https://sporticos.com/en-gb/match/northampton-vs-rochdale"
+],
+"match": true
+}
+},
+{
+"match_id": "401875541",
+"match": "NEC - PSV",
+"kickoff": 1795275000.0,
+"at": 1795245729.6417532,
+"src": "actu",
+"sides": {
+"h": {
+"team": "NEC",
+"out": [
+{
+"pn": "Emre Mor",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à l'aine",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Bram Nuytinck",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à la cheville",
+"pos": "D",
+"start": 0.25
+},
+{
+"pn": "Adamo Nagalo",
+"st": "Absent",
+"share": 0,
+"raison": "absence de longue durée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Jerdy Schouten",
+"st": "Absent",
+"share": 0,
+"raison": "absence de longue durée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Alassane Plea",
+"st": "Absent",
+"share": 0,
+"raison": "absence de longue durée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Perr Schuurs",
+"st": "Incertain",
+"share": 0.1,
+"raison": "a manqué le match contre Utrecht",
+"pos": "D",
+"start": 0.33
+},
+{
+"pn": "Dennis Geiger",
+"st": "Incertain",
+"share": 0,
+"raison": "retour à la forme physique en cours",
+"pos": "M",
+"start": 0.25
+}
+],
+"changes": null
+},
+"a": {
+"team": "PSV",
+"out": [
+{
+"pn": "Sami Ouaissa",
+"st": "Absent",
+"share": 0,
+"raison": "problème musculaire",
+"pos": "F",
+"start": 0.08
+}
+],
+"changes": null
+}
+},
+"players": {
+"Emre Mor": "Absent",
+"Bram Nuytinck": "Absent",
+"Adamo Nagalo": "Absent",
+"Jerdy Schouten": "Absent",
+"Alassane Plea": "Absent",
+"Perr Schuurs": "Incertain",
+"Dennis Geiger": "Incertain",
+"Sami Ouaissa": "Absent"
+},
+"notes": [
+"NEC, toujours sans victoire à domicile en championnat cette saison, reçoit le PSV, leader en tête qui peut creuser un écart de quatre points et joue le Real Madrid en Ligue des champions mardi."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/nec/preview/nijmegen-vs-psv-prediction-team-news-lineups_609357.html",
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/nec-psv-21-11-2026",
+"https://www.footmercato.net/programme-tv/"
+],
+"tv": {
+"fr": [
+"DAZN"
+],
+"sources": [
+"https://www.footmercato.net/programme-tv/",
+"https://www.livesoccertv.com/pt/match/nec-vs-psv/1ixi8",
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/nec-psv-21-11-2026"
+],
+"comp": false,
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 2"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN (app, streaming)"
+}
+],
+"stream_ok": true,
+"match": true
 }
 }
 ]
