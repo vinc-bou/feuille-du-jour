@@ -746,7 +746,9 @@
 "fr": [
 "Eurosport 1",
 "HBO Max - option Eurosport (streaming)",
-"Eurosport 1 ou Eurosport 2"
+"Eurosport 1 ou Eurosport 2",
+"Eurosport 2",
+"HBO Max - option Sport (streaming)"
 ],
 "other": [
 {
@@ -772,7 +774,7 @@
 "https://www.oasport.it/2026/11/calendario-atp-finals-2026-orari-tv-programma-streaming-si-gioca-a-torino/"
 ],
 "at": 1795072637.392107,
-"stream_at": 1795187908.0231454
+"stream_at": 1795245695.0514247
 },
 "Sweden · SHL": {
 "fr": [],
