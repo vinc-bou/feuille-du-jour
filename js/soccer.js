@@ -637,7 +637,10 @@ App.soccer = (() => {
         } else sc._rev = null;
       });
       const cands = list.map(sc => {
-        let share = (sc.g + 0.5 * sc.gPrev) / (TG + 0.5 * TGp);
+        // part des buts de l'équipe, lissée vers 8 % (≈ 10 buts d'équipe fictifs) : 3 buts sur 10 en début de saison ne font
+        // pas d'un milieu un buteur à 30 %. Contrôle 06-20/11 (76 paris buteurs réglés) : prévu 22 %, réel 13 % sans lissage.
+        const K = 10, PRIOR = 0.08;
+        let share = (sc.g + 0.5 * sc.gPrev + K * PRIOR) / (TG + 0.5 * TGp + K);
         let mod = 0.88;
         if (sc.since !== null && sc.since >= 6) mod *= 0.9;
         if (sc.hot >= 3) mod *= 1.08;
