@@ -1,6 +1,6 @@
 {
 "day": "20261121",
-"made": 1795245729.6417532,
+"made": 1795274207.5025804,
 "rec": [
 {
 "match_id": "401888247",
@@ -5248,6 +5248,672 @@
 }
 ],
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401876398",
+"match": "Nice - PSG",
+"kickoff": 1795277700.0,
+"at": 1795274207.5025804,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nice",
+"out": [
+{
+"pn": "Aaron Mendy",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": "D",
+"start": 0.1
+},
+{
+"pn": "Bombito",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": null,
+"start": null
+},
+{
+"pn": "Abergel",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": null,
+"start": null
+},
+{
+"pn": "Ali Abdi",
+"st": "Incertain",
+"share": 0,
+"raison": "indisponible",
+"pos": "D",
+"start": 0.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "PSG",
+"out": [
+{
+"pn": "Khvicha Kvaratskhelia",
+"st": "Absent",
+"share": 0.0847,
+"raison": "indisponible",
+"pos": "F",
+"start": 0.5
+},
+{
+"pn": "Ousmane Dembélé",
+"st": "Incertain",
+"share": 0.1017,
+"raison": "indisponible",
+"pos": "F",
+"start": 0.3
+},
+{
+"pn": "Marquinhos",
+"st": "Incertain",
+"share": 0,
+"raison": "indisponible",
+"pos": "D",
+"start": 0.5
+},
+{
+"pn": "Nuno Mendes",
+"st": "Incertain",
+"share": 0,
+"raison": "indisponible",
+"pos": "D",
+"start": 0.2
+},
+{
+"pn": "Désiré Doué",
+"st": "Incertain",
+"share": 0.0763,
+"raison": "blessure",
+"pos": "F",
+"start": 0.6
+}
+],
+"changes": null
+}
+},
+"players": {
+"Aaron Mendy": "Absent",
+"Bombito": "Absent",
+"Abergel": "Absent",
+"Ali Abdi": "Incertain",
+"Khvicha Kvaratskhelia": "Absent",
+"Ousmane Dembélé": "Incertain",
+"Marquinhos": "Incertain",
+"Nuno Mendes": "Incertain",
+"Désiré Doué": "Incertain"
+},
+"notes": [
+"Le PSG se déplace à Nice avec plusieurs cadres incertains au retour de la trêve internationale, évalués au cas par cas."
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_6070-",
+"https://www.flashscore.fr/actualites/football-ligue-1-nice-psg-ou-regarder-le-match-de-ligue-1-j11-heure-et-compos/MBjTTTCT/"
+],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5839-programmation-tv-j10-j11-ligue-1-2026-2027"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876399",
+"match": "Monaco - Auxerre",
+"kickoff": 1795290300.0,
+"at": 1795274207.5025804,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Monaco",
+"out": [
+{
+"pn": "Aleksandr Golovin",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 1.0
+},
+{
+"pn": "Ansu Fati",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.2
+},
+{
+"pn": "Stanis Idumbo-Muzambo",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Christian Mawissa",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "Auxerre",
+"out": [
+{
+"pn": "Assane Diousse",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Bryan Okoh",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Sekou Fofana",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Yvan Zaddy",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Danny Namaso",
+"st": "Incertain",
+"share": 0.15,
+"raison": "blessure",
+"pos": "F",
+"start": 1.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Aleksandr Golovin": "Absent",
+"Ansu Fati": "Absent",
+"Stanis Idumbo-Muzambo": "Absent",
+"Christian Mawissa": "Incertain",
+"Assane Diousse": "Absent",
+"Bryan Okoh": "Absent",
+"Sekou Fofana": "Absent",
+"Yvan Zaddy": "Absent",
+"Danny Namaso": "Incertain"
+},
+"notes": [
+"Monaco (7e, 16 points) reste sur cinq matchs sans victoire en championnat ; Auxerre (14e) n'a gagné que trois de ses dix premiers matchs."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/as-monaco/preview/monaco-vs-auxerre-prediction-team-news-lineups_609420.html",
+"https://www.flashscore.fr/actualites/football-ligue-1-monaco-auxerre-ou-regarder-le-match-de-ligue-1-heure-et-compos/27BlGiWG/"
+],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5839-programmation-tv-j10-j11-ligue-1-2026-2027"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876403",
+"match": "Lens - Toulouse",
+"kickoff": 1795290300.0,
+"at": 1795274207.5025804,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lens",
+"out": [
+{
+"pn": "Nawrocki",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Odsonne Édouard",
+"st": "Absent",
+"share": 0.14,
+"raison": "blessure",
+"pos": "F",
+"start": 0.3
+},
+{
+"pn": "Ismaelo Ganiou",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Abdallah Sima",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.5
+},
+{
+"pn": "Jhoanner Chavez",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Andrija Bulatovic",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.2
+}
+],
+"changes": null
+},
+"a": {
+"team": "Toulouse",
+"out": [
+{
+"pn": "Rafik Messali",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.6
+},
+{
+"pn": "Thomas Jorgensen",
+"st": "Incertain",
+"share": 0,
+"raison": "indisponible",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Nawrocki": "Absent",
+"Odsonne Édouard": "Absent",
+"Ismaelo Ganiou": "Absent",
+"Abdallah Sima": "Absent",
+"Jhoanner Chavez": "Absent",
+"Andrija Bulatovic": "Incertain",
+"Rafik Messali": "Absent",
+"Thomas Jorgensen": "Incertain"
+},
+"notes": [
+"Lens et Toulouse sont à égalité (13 points) ; Lens reste sur cinq défaites en sept matchs toutes compétitions."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/lens/preview/lens-vs-toulouse-prediction-team-news-lineups_609417.html"
+],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5839-programmation-tv-j10-j11-ligue-1-2026-2027"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876402",
+"match": "Lille - Lyon",
+"kickoff": 1795290300.0,
+"at": 1795274207.5025804,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lille",
+"out": [
+{
+"pn": "Tiago Santos",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.6
+},
+{
+"pn": "Ayase Ueda",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.2
+}
+],
+"changes": null
+},
+"a": {
+"team": "Lyon",
+"out": [
+{
+"pn": "Mohamed Ouédraogo",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.1
+},
+{
+"pn": "Tyler Morton",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.6
+},
+{
+"pn": "Pavel Sulc",
+"st": "Absent",
+"share": 0.1566,
+"raison": "blessure",
+"pos": "M",
+"start": 0.5
+},
+{
+"pn": "Loïs Openda",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.5
+}
+],
+"changes": null
+}
+},
+"players": {
+"Tiago Santos": "Absent",
+"Ayase Ueda": "Incertain",
+"Mohamed Ouédraogo": "Absent",
+"Tyler Morton": "Absent",
+"Pavel Sulc": "Absent",
+"Loïs Openda": "Incertain"
+},
+"notes": [
+"Lyon se déplace à Lille avec plusieurs blessés ; Tagliafico, rentré tard de sélection, devrait débuter sur le banc."
+],
+"sources": [
+"https://www.flashscore.fr/actualites/football-ligue-1-lille-lyon-ou-regarder-le-match-de-ligue-1-heure-et-compos/UNEU4DKH/"
+],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5839-programmation-tv-j10-j11-ligue-1-2026-2027"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876396",
+"match": "Strasbourg - Brest",
+"kickoff": 1795290300.0,
+"at": 1795274207.5025804,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Strasbourg",
+"out": [
+{
+"pn": "Panichelli",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Maxi Oyedele",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Filip Jorgensen",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Giovanni Reyna",
+"st": "Incertain",
+"share": 0.0638,
+"raison": "blessure",
+"pos": "M",
+"start": 0.8
+},
+{
+"pn": "Fabio Balde",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.1
+},
+{
+"pn": "Jeyland Mitchell",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.7
+}
+],
+"changes": null
+},
+"a": {
+"team": "Brest",
+"out": [
+{
+"pn": "Raphael Le Guen",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.5
+},
+{
+"pn": "Brendan Chardonnet",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Panichelli": "Absent",
+"Maxi Oyedele": "Absent",
+"Filip Jorgensen": "Incertain",
+"Giovanni Reyna": "Incertain",
+"Fabio Balde": "Incertain",
+"Jeyland Mitchell": "Incertain",
+"Raphael Le Guen": "Absent",
+"Brendan Chardonnet": "Incertain"
+},
+"notes": [
+"Premier match de Vitor Matos à la tête de Strasbourg après le départ de Hugo Oliveira ; Strasbourg (13e) a perdu cinq de ses six derniers matchs."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/strasbourg/preview/strasbourg-vs-brest-prediction-team-news-lineups_609408.html"
+],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5839-programmation-tv-j10-j11-ligue-1-2026-2027"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888244",
+"match": "Kocaelispor - Fenerbahce",
+"kickoff": 1795276800.0,
+"at": 1795274207.5025804,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kocaelispor",
+"out": [
+{
+"pn": "Bruno Petkovic",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Massadio Haidara",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.55
+},
+{
+"pn": "Show",
+"st": "Absent",
+"share": 0.0385,
+"raison": "blessure",
+"pos": "M",
+"start": 1.0
+},
+{
+"pn": "Tanguy Zoukrou",
+"st": "Incertain",
+"share": 0,
+"raison": "indisponible",
+"pos": "D",
+"start": 0.45
+}
+],
+"changes": null
+},
+"a": {
+"team": "Fenerbahce",
+"out": [
+{
+"pn": "Marco Asensio",
+"st": "Absent",
+"share": 0.1111,
+"raison": "blessure",
+"pos": "M",
+"start": 0.27
+},
+{
+"pn": "Nathan Aké",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.73
+},
+{
+"pn": "Archie Brown",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "D",
+"start": 0.64
+}
+],
+"changes": null
+}
+},
+"players": {
+"Bruno Petkovic": "Absent",
+"Massadio Haidara": "Absent",
+"Show": "Absent",
+"Tanguy Zoukrou": "Incertain",
+"Marco Asensio": "Absent",
+"Nathan Aké": "Absent",
+"Archie Brown": "Absent"
+},
+"notes": [
+"Les deux équipes comptent 19 points après 11 journées ; Emre Belözoğlu dirige Fenerbahçe pour son deuxième match de championnat."
+],
+"sources": [
+"https://www.habergazetesi.com.tr/kocaelispor-fenerbahce-maci-bugun-saat-kacta-hangi-kanalda-muhtemel-11ler-ve-eksik-oyuncular",
+"https://www.aspor.com.tr/fenerbahce/2026/11/21/kocaelispor-fenerbahce-maci-canli-trendyol-super-lig-12-hafta"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.aspor.com.tr/fenerbahce/2026/11/21/kocaelispor-fenerbahce-maci-canli-trendyol-super-lig-12-hafta",
+"https://www.sabah.com.tr/spor/futbol/2026/11/21/canli-super-ligde-kocaelispor-fenerbahce-maci-ne-zaman-saat-kacta-hangi-kanalda",
+"https://www.habergazetesi.com.tr/kocaelispor-fenerbahce-maci-bugun-saat-kacta-hangi-kanalda-muhtemel-11ler-ve-eksik-oyuncular"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
 "match": true
 }
 }
