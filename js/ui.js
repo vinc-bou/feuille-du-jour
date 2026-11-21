@@ -1621,6 +1621,15 @@ ${App.compte.html()}
   App.backup.sync().then(async n => { if (n) { const s = await App.engine.settleAll().catch(() => 0); if (s) render(); } if (n || state.tab === 'settings' || state.tab === 'home') render(); }).catch(() => {});
   setInterval(async () => { if (await App.cotes.load()) { await stampWx().catch(() => {}); if (state.result && !state.q.trim()) render(); } }, 1800000); // cotes Winamax (relevé 5 h 30, nouvel essai 6 h)
   setInterval(() => refreshCompos(false), 120000);
+  // Résultats : revérifiés toutes les 15 min et au retour sur l'onglet (page laissée ouverte toute la nuit, source
+  // indisponible au premier essai, match fini après la vérification de l'ouverture)
+  let settling = false;
+  const resettle = async () => {
+    if (settling) return; settling = true;
+    try { if (await App.engine.settleAll()) render(); } catch (e) { console.warn(e); } finally { settling = false; }
+  };
+  setInterval(resettle, 900000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resettle(); });
   setInterval(pollLive, 60000);
 
   dateline();
