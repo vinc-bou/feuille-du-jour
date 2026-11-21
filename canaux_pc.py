@@ -113,11 +113,21 @@ async def main():
         if not await client.is_user_authorized():
             sys.exit('Pas encore connecté : lance d’abord « Connexion Telegram.bat ».')
     # canaux suivis parmi les discussions du compte
-    ids = {}
+    # canal officiel (diffusion, icône mégaphone) en priorité : le groupe de discussion des abonnés, qui porte souvent le
+    # même nom, n'est écouté que si le canal n'a pas de version diffusion (ex. BSM - Hotline, qui est un groupe)
+    diff, grp = {}, {}
     async for d in client.iter_dialogs():
         name = canal_of(d.name)
-        if name and (d.is_channel or d.is_group):
-            ids[d.id] = name
+        if not name or not (d.is_channel or d.is_group):
+            continue
+        (diff if getattr(d.entity, 'broadcast', False) else grp).setdefault(name, []).append(d.id)
+    ids = {}
+    for name in CANAUX:
+        for i in diff.get(name) or grp.get(name) or []:
+            ids[i] = name
+    ignores = [n for n in grp if n in diff]
+    if ignores:
+        log('Groupes de discussion ignorés (on garde le canal officiel) : ' + ', '.join(sorted(ignores)))
     found = sorted(set(ids.values()))
     log(f'Canaux reconnus ({len(found)}/8) : {", ".join(found) or "aucun"}')
     missing = [n for n in CANAUX if n not in found]
