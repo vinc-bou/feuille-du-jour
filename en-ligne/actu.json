@@ -1,6 +1,6 @@
 {
 "day": "20261121",
-"made": 1795274479.4998813,
+"made": 1795274561.7847245,
 "rec": [
 {
 "match_id": "401888247",
@@ -2799,7 +2799,7 @@
 "match_id": "api:volleyball:208334",
 "match": "Zawiercie - Slepsk Suwalki",
 "kickoff": 1795280400.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3355,7 +3355,7 @@
 "match_id": "186810",
 "match": "Rebeka Masarova - Guiomar Maristany Zuleta De Reales",
 "kickoff": 1795296600.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -5247,7 +5247,7 @@
 "match_id": "401876398",
 "match": "Nice - PSG",
 "kickoff": 1795277700.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -5368,7 +5368,7 @@
 "match_id": "401876399",
 "match": "Monaco - Auxerre",
 "kickoff": 1795290300.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -5489,7 +5489,7 @@
 "match_id": "401876403",
 "match": "Lens - Toulouse",
 "kickoff": 1795290300.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -5600,7 +5600,7 @@
 "match_id": "401876402",
 "match": "Lille - Lyon",
 "kickoff": 1795290300.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -5693,7 +5693,7 @@
 "match_id": "401876396",
 "match": "Strasbourg - Brest",
 "kickoff": 1795290300.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -5804,7 +5804,7 @@
 "match_id": "401888244",
 "match": "Kocaelispor - Fenerbahce",
 "kickoff": 1795276800.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -5913,7 +5913,7 @@
 "match_id": "api:soccer:1647587",
 "match": "Maritimo - Chaves",
 "kickoff": 1795280400.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -5954,7 +5954,7 @@
 "match_id": "api:soccer:1607738",
 "match": "London City - Crystal Palace W",
 "kickoff": 1795281300.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -5992,7 +5992,7 @@
 "match_id": "401882797",
 "match": "Sevilla - Betis",
 "kickoff": 1795282200.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6125,7 +6125,7 @@
 "match_id": "401875544",
 "match": "FC Utrecht - Cambuur",
 "kickoff": 1795283100.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6250,7 +6250,7 @@
 "match_id": "401875543",
 "match": "Feyenoord - Excelsior",
 "kickoff": 1795283100.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6330,7 +6330,7 @@
 "match_id": "401875546",
 "match": "FC Groningen - Heerenveen",
 "kickoff": 1795291200.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6427,7 +6427,7 @@
 "match_id": "401875539",
 "match": "Telstar - PEC Zwolle",
 "kickoff": 1795291200.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6498,7 +6498,7 @@
 "match_id": "401878337",
 "match": "Dundee - Hearts",
 "kickoff": 1795283100.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6578,7 +6578,7 @@
 "match_id": "401878333",
 "match": "Motherwell - Rangers",
 "kickoff": 1795291200.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6703,7 +6703,7 @@
 "match_id": "401876684",
 "match": "Reims - St. Étienne",
 "kickoff": 1795287600.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6743,7 +6743,7 @@
 "match_id": "api:handball:197918",
 "match": "Chambray Touraine W - Paris 92 W",
 "kickoff": 1795287600.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -6765,7 +6765,7 @@
 "match_id": "api:soccer:1549555",
 "match": "Alianza Lima - FC Cajamarca",
 "kickoff": 1795293000.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6814,7 +6814,7 @@
 "match_id": "api:soccer:1553235",
 "match": "Zaglebie Lubin - Gornik Zabrze",
 "kickoff": 1795278600.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6851,7 +6851,7 @@
 "match_id": "api:soccer:1553231",
 "match": "Radomiak Radom - Wisla Krakow",
 "kickoff": 1795288500.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6892,7 +6892,7 @@
 "match_id": "api:soccer:1494811",
 "match": "Valerenga - Start",
 "kickoff": 1795280400.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6930,7 +6930,7 @@
 "match_id": "api:soccer:1560279",
 "match": "Ferencvarosi TC - Gyori ETO FC",
 "kickoff": 1795282200.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -6967,7 +6967,7 @@
 "match_id": "api:soccer:1585835",
 "match": "Fatih Karagümrük - Boluspor",
 "kickoff": 1795276800.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -7008,7 +7008,7 @@
 "match_id": "api:soccer:1492468",
 "match": "Palmeiras - Flamengo",
 "kickoff": 1795289400.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -7106,7 +7106,7 @@
 "match_id": "api:soccer:1492462",
 "match": "Bahia - Coritiba",
 "kickoff": 1795293000.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -7143,7 +7143,7 @@
 "match_id": "api:soccer:1505568",
 "match": "O'Higgins - Universidad de Chile",
 "kickoff": 1795294800.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -7180,7 +7180,7 @@
 "match_id": "401878939",
 "match": "Genk - La Louvière",
 "kickoff": 1795281300.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -7221,7 +7221,7 @@
 "match_id": "401878935",
 "match": "KV Mechelen - Club Brugge",
 "kickoff": 1795290300.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -7262,7 +7262,7 @@
 "match_id": "401878938",
 "match": "Zulte-Waregem - Antwerp",
 "kickoff": 1795290300.0,
-"at": 1795274479.4998813,
+"at": 1795274561.7847245,
 "src": "actu",
 "sides": {
 "h": {
@@ -7296,6 +7296,352 @@
 }
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "401875067",
+"match": "Napoli - Torino",
+"kickoff": 1795290300.0,
+"at": 1795274561.7847245,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Napoli",
+"out": [
+{
+"pn": "Alessandro Buongiorno",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Benoit Badiashile",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.27
+},
+{
+"pn": "Giovanni Di Lorenzo",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.91
+},
+{
+"pn": "Stanislav Lobotka",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.73
+},
+{
+"pn": "Alex Meret",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "G",
+"start": 0.64
+}
+],
+"changes": null
+},
+"a": {
+"team": "Torino",
+"out": [
+{
+"pn": "Israel",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Alessandro Buongiorno": "Absent",
+"Benoit Badiashile": "Absent",
+"Giovanni Di Lorenzo": "Absent",
+"Stanislav Lobotka": "Absent",
+"Alex Meret": "Absent",
+"Israel": "Absent"
+},
+"notes": [
+"Napoli (15 points) n'a pas gagné depuis le 4 novembre ; Allegri a remplacé Conte sur le banc napolitain. Torino d'Abate n'est qu'à un point."
+],
+"sources": [
+"https://www.tuttosport.com/news/calcio/serie-a/2026/11/21-152694941/napoli-torino_probabili_formazioni_aggiornate_orario_e_dove_vedere_in_tv_e_streaming_la_serie_a",
+"https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-torino-prediction-team-news-lineups_609322.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tuttosport.com/news/calcio/serie-a/2026/11/21-152694941/napoli-torino_probabili_formazioni_aggiornate_orario_e_dove_vedere_in_tv_e_streaming_la_serie_a",
+"https://www.touchpoint.news/2026/11/21/serie-a-oggi-napoli-torino-orario-probabili-formazioni-e-dove-vederla/"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport 251"
+},
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "NOW (streaming)"
+},
+{
+"country": "Italy",
+"ch": "DAZN"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1555427",
+"match": "FC Lugano - Grasshoppers",
+"kickoff": 1795280400.0,
+"at": 1795274561.7847245,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Lugano",
+"out": [
+{
+"pn": "Albian Ajeti",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": null,
+"start": null
+},
+{
+"pn": "Bekhruz Karimov",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": null,
+"start": null
+},
+{
+"pn": "Hannes Delcroix",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "David von Ballmoos",
+"st": "Incertain",
+"share": 0,
+"raison": "indisponible",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Grasshoppers",
+"out": [
+{
+"pn": "Plange",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Hübel",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Creti",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Diaby",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Meyer",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Albian Ajeti": "Absent",
+"Bekhruz Karimov": "Absent",
+"Hannes Delcroix": "Absent",
+"David von Ballmoos": "Incertain",
+"Plange": "Absent",
+"Hübel": "Absent",
+"Creti": "Absent",
+"Diaby": "Absent",
+"Meyer": "Absent"
+},
+"notes": [
+"Lugano (leader, 34 points) sort d'un 0-5 à Saint-Gall qui a mis fin à 24 matchs sans défaite ; Grasshopper (10e) est sans victoire depuis sept matchs de championnat."
+],
+"sources": [
+"https://www.blick.ch/sport/fussball/superleague/lugano-holt-stadion-award-und-will-gegen-gc-die-fuehrung-sichern/0h2dcct",
+"https://www.blick.ch/sport/fussball/superleague/das-gc-inside-der-14-runde-darum-flog-hassane-aus-dem-kader/dx5fxkt"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/switzerland/super-league/",
+"https://fussballgucken.info/wettbewerb/super-league-schweiz",
+"https://www.livesoccertv.com/competitions/switzerland/super-league/watch/switzerland/"
+],
+"other": [
+{
+"country": "Switzerland",
+"ch": "Blue Sport"
+},
+{
+"country": "Switzerland",
+"ch": "blue Sport (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1555429",
+"match": "BSC Young Boys - FC Thun",
+"kickoff": 1795280400.0,
+"at": 1795274561.7847245,
+"src": "actu",
+"sides": {
+"h": {
+"team": "BSC Young Boys",
+"out": [
+{
+"pn": "Loris Benito",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "FC Thun",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Loris Benito": "Absent"
+},
+"notes": [
+"Derby cantonal bernois : YB (2e, 28 points) a battu Thun 8-3 lors du dernier duel ; Thun (8e) a encaissé 37 buts, le plus de la ligue."
+],
+"sources": [
+"https://www.nau.ch/sport/fussball/yb-alles-zum-kantons-derby-gegen-den-fc-thun-67204754"
+],
+"ctx": {
+"emotion": "Derby bernois (YB – Thun)"
+},
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/switzerland/super-league/",
+"https://fussballgucken.info/wettbewerb/super-league-schweiz",
+"https://www.livesoccertv.com/competitions/switzerland/super-league/watch/switzerland/"
+],
+"other": [
+{
+"country": "Switzerland",
+"ch": "Blue Sport"
+},
+{
+"country": "Switzerland",
+"ch": "blue Sport (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1560073",
+"match": "Bohemians 1905 - Plzen",
+"kickoff": 1795280400.0,
+"at": 1795274561.7847245,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bohemians 1905",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Plzen",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.oneplay.cz/sport/fotbal/t/ad2a9939-48d1-5e5c-bfef-6b367e1779df/fc-viktoria-plzen"
+],
+"other": [
+{
+"country": "Czech Republic",
+"ch": "Oneplay Sport"
+},
+{
+"country": "Czech Republic",
+"ch": "Oneplay (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
