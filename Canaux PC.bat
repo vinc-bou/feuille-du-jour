@@ -1,4 +1,5 @@
 @echo off
-rem Ecoute des canaux Telegram depuis le PC (lecture seule) : chaque prono part au Worker, verdict sur le telephone.
+rem Ecoute des canaux Telegram depuis le PC (lecture seule), SANS fenetre : chaque prono part au Worker, verdict sur le telephone.
+rem Journal : resultats\canaux-pc.log. Pour arreter : "Arreter canaux PC.bat".
 cd /d "%~dp0"
-start "Canaux PC" /min python canaux_pc.py
+start "" pythonw canaux_pc.py

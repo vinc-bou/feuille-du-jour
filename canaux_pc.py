@@ -146,7 +146,7 @@ async def main():
         st = await asyncio.to_thread(send, name, text[:4000], tok)
         log(f'{name} : message transmis ({st}) — {text[:70].replace(chr(10), " ")}')
 
-    log('Écoute en cours (lecture seule). Ferme cette fenêtre pour arrêter.')
+    log('Écoute en cours (lecture seule). Pour arrêter : « Arreter canaux PC.bat ».')
     await client.run_until_disconnected()
 
 
@@ -155,3 +155,10 @@ if __name__ == '__main__':
         asyncio.run(main())
     except KeyboardInterrupt:
         pass
+    except SystemExit as e:  # sans fenêtre (pythonw), le message ne se verrait pas : on l'écrit au journal
+        if e.code not in (None, 0):
+            log(f'Arrêt : {e.code}')
+        raise
+    except Exception as e:
+        log(f'Arrêt sur erreur : {e!r}')
+        raise
