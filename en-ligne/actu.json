@@ -1,6 +1,6 @@
 {
 "day": "20261121",
-"made": 1795274207.5025804,
+"made": 1795274319.0197253,
 "rec": [
 {
 "match_id": "401888247",
@@ -5255,7 +5255,7 @@
 "match_id": "401876398",
 "match": "Nice - PSG",
 "kickoff": 1795277700.0,
-"at": 1795274207.5025804,
+"at": 1795274319.0197253,
 "src": "actu",
 "sides": {
 "h": {
@@ -5376,7 +5376,7 @@
 "match_id": "401876399",
 "match": "Monaco - Auxerre",
 "kickoff": 1795290300.0,
-"at": 1795274207.5025804,
+"at": 1795274319.0197253,
 "src": "actu",
 "sides": {
 "h": {
@@ -5497,7 +5497,7 @@
 "match_id": "401876403",
 "match": "Lens - Toulouse",
 "kickoff": 1795290300.0,
-"at": 1795274207.5025804,
+"at": 1795274319.0197253,
 "src": "actu",
 "sides": {
 "h": {
@@ -5608,7 +5608,7 @@
 "match_id": "401876402",
 "match": "Lille - Lyon",
 "kickoff": 1795290300.0,
-"at": 1795274207.5025804,
+"at": 1795274319.0197253,
 "src": "actu",
 "sides": {
 "h": {
@@ -5701,7 +5701,7 @@
 "match_id": "401876396",
 "match": "Strasbourg - Brest",
 "kickoff": 1795290300.0,
-"at": 1795274207.5025804,
+"at": 1795274319.0197253,
 "src": "actu",
 "sides": {
 "h": {
@@ -5812,7 +5812,7 @@
 "match_id": "401888244",
 "match": "Kocaelispor - Fenerbahce",
 "kickoff": 1795276800.0,
-"at": 1795274207.5025804,
+"at": 1795274319.0197253,
 "src": "actu",
 "sides": {
 "h": {
@@ -5911,6 +5911,796 @@
 {
 "country": "Turkey",
 "ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1647587",
+"match": "Maritimo - Chaves",
+"kickoff": 1795280400.0,
+"at": 1795274319.0197253,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Maritimo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Chaves",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Marítimo a perdu 0-2 à domicile contre Santa Clara début novembre ; Chaves sort d'une défaite 0-2 à Leixões en Liga Portugal 2."
+],
+"sources": [
+"https://diadejogo.pt/noticias/maritimo-chaves-a-que-horas-onde-ver-2026-11-21"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://diadejogo.pt/noticias/maritimo-chaves-a-que-horas-onde-ver-2026-11-21",
+"https://www.livesoccertv.com/match/maritimo-vs-chaves/8qi7p"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Canal 11"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1607738",
+"match": "London City - Crystal Palace W",
+"kickoff": 1795281300.0,
+"at": 1795274319.0197253,
+"src": "actu",
+"sides": {
+"h": {
+"team": "London City",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Crystal Palace W",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.cpfc.co.uk/news/women/how-to-watch-london-city-lionesses-v-palace-women/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.cpfc.co.uk/news/women/how-to-watch-london-city-lionesses-v-palace-women/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Mix"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401882797",
+"match": "Sevilla - Betis",
+"kickoff": 1795282200.0,
+"at": 1795274319.0197253,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sevilla",
+"out": [
+{
+"pn": "Marcao",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Miguel Sierra",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.67
+},
+{
+"pn": "Alfon",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Carmona",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Peque",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.25
+},
+{
+"pn": "Rubén Vargas",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.17
+}
+],
+"changes": null
+},
+"a": {
+"team": "Betis",
+"out": [
+{
+"pn": "Diego Llorente",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.42
+},
+{
+"pn": "Cucho Hernández",
+"st": "Incertain",
+"share": 0.1515,
+"raison": "blessure",
+"pos": "F",
+"start": 0.58
+},
+{
+"pn": "Dani Ceballos",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.17
+}
+],
+"changes": null
+}
+},
+"players": {
+"Marcao": "Absent",
+"Miguel Sierra": "Absent",
+"Alfon": "Absent",
+"Carmona": "Absent",
+"Peque": "Incertain",
+"Rubén Vargas": "Incertain",
+"Diego Llorente": "Incertain",
+"Cucho Hernández": "Incertain",
+"Dani Ceballos": "Incertain"
+},
+"notes": [
+"Derby de Séville : Betis (4e, 26 points) a pris l'avantage sur Sevilla (6e, 18 points) dans les confrontations récentes et est aussi engagé en Ligue des champions."
+],
+"sources": [
+"https://mundobetis.com/2026/11/18/sevilla-betis-horario-y-donde-ver-el-gran-derbi-en-tv/",
+"https://www.sportsmole.co.uk/football/sevilla/seville-derby/preview/sevilla-vs-betis-prediction-team-news-lineups_609397.html"
+],
+"ctx": {
+"emotion": "Derby de Séville (El Gran Derbi)"
+},
+"tv": {
+"fr": [],
+"sources": [
+"https://mundobetis.com/2026/11/18/sevilla-betis-horario-y-donde-ver-el-gran-derbi-en-tv/",
+"https://www.101tv.es/sevillafc/horario-y-donde-ver-en-television-el-gran-derbi-entre-el-sevilla-fc-y-el-real-betis/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "DAZN LaLiga"
+},
+{
+"country": "Spain",
+"ch": "DAZN"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401875544",
+"match": "FC Utrecht - Cambuur",
+"kickoff": 1795283100.0,
+"at": 1795274319.0197253,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Utrecht",
+"out": [
+{
+"pn": "Miliano Jonathans",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Noah Ohio",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Victor Jensen",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Kevin Paredes",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Alonzo Engwanda",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "Cambuur",
+"out": [
+{
+"pn": "Jamal Amofa",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.42
+},
+{
+"pn": "Daan Visser",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Damian Westerhof",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Wout Asselman",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Miliano Jonathans": "Absent",
+"Noah Ohio": "Absent",
+"Victor Jensen": "Absent",
+"Kevin Paredes": "Absent",
+"Alonzo Engwanda": "Absent",
+"Jamal Amofa": "Absent",
+"Daan Visser": "Absent",
+"Damian Westerhof": "Absent",
+"Wout Asselman": "Incertain"
+},
+"notes": [
+"Utrecht (14e) n'a que deux points d'avance sur la zone de relégation après deux défaites ; Cambuur est de retour en Eredivisie après trois ans."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/fc-utrecht/preview/utrecht-vs-cambuur-prediction-team-news-lineups_609395.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma",
+"https://www.bet-experts.nl/nieuws/eredivisie-speelronde-13-op-tv-21-november-2026"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 3"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401875543",
+"match": "Feyenoord - Excelsior",
+"kickoff": 1795283100.0,
+"at": 1795274319.0197253,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Feyenoord",
+"out": [
+{
+"pn": "Jeremiah St. Juste",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.75
+},
+{
+"pn": "Anis Hadj Moussa",
+"st": "Incertain",
+"share": 0.1944,
+"raison": "blessure",
+"pos": "F",
+"start": 0.92
+}
+],
+"changes": null
+},
+"a": {
+"team": "Excelsior",
+"out": [
+{
+"pn": "Nesto Groen",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "F",
+"start": 0.17
+},
+{
+"pn": "Aymen Sliti",
+"st": "Incertain",
+"share": 0.1875,
+"raison": "blessure",
+"pos": "F",
+"start": 0.83
+}
+],
+"changes": null
+}
+},
+"players": {
+"Jeremiah St. Juste": "Absent",
+"Anis Hadj Moussa": "Incertain",
+"Nesto Groen": "Absent",
+"Aymen Sliti": "Incertain"
+},
+"notes": [
+"Feyenoord (2e, 25 points) reste sur cinq matchs sans victoire ; Excelsior (15e) a perdu cinq matchs de suite en championnat."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/feyenoord/preview/feyenoord-vs-excelsior-prediction-team-news-lineups_609450.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma",
+"https://eredivisie.tv/programma"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401875546",
+"match": "FC Groningen - Heerenveen",
+"kickoff": 1795291200.0,
+"at": 1795274319.0197253,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Groningen",
+"out": [
+{
+"pn": "Etienne Vaessen",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "G",
+"start": 1.0
+},
+{
+"pn": "Hans Hateboer",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "D",
+"start": 0.42
+},
+{
+"pn": "Malcolm Jeng",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Rijk Janse",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "G",
+"start": 0.0
+},
+{
+"pn": "Travis Hernes",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Ryan Metu",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "Heerenveen",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Etienne Vaessen": "Absent",
+"Hans Hateboer": "Absent",
+"Malcolm Jeng": "Absent",
+"Rijk Janse": "Absent",
+"Travis Hernes": "Incertain",
+"Ryan Metu": "Incertain"
+},
+"notes": [
+"Derby du Nord : Groningen (9e) n'a pris qu'un point sur quatre matchs et son entraîneur Dick Lukkien, opéré de la hanche, est absent du banc ; Heerenveen (6e) reste sur quatre victoires."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/groningen/preview/groningen-vs-heerenveen-prediction-team-news-lineups_609452.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma",
+"https://eredivisie.tv/programma"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401875539",
+"match": "Telstar - PEC Zwolle",
+"kickoff": 1795291200.0,
+"at": 1795274319.0197253,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Telstar",
+"out": [
+{
+"pn": "Gerald Alders",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.67
+},
+{
+"pn": "Rui Mendes",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.67
+},
+{
+"pn": "Filip Krastev",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "PEC Zwolle",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Gerald Alders": "Absent",
+"Rui Mendes": "Incertain",
+"Filip Krastev": "Absent"
+},
+"notes": [
+"Deux équipes du bas de tableau ; PEC Zwolle est dirigé par Alex Pastoor, nommé récemment jusqu'à la fin de la saison après le départ de Henry van der Vegt en octobre."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/telstar/preview/telstar-vs-pec-zwolle-prediction-team-news-lineups_609428.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma",
+"https://www.bet-experts.nl/nieuws/eredivisie-speelronde-13-op-tv-21-november-2026",
+"https://eredivisie.tv/programma"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 2"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878337",
+"match": "Dundee - Hearts",
+"kickoff": 1795283100.0,
+"at": 1795274319.0197253,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Dundee",
+"out": [
+{
+"pn": "Finlay Robertson",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.08
+},
+{
+"pn": "Simon Murray",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.17
+}
+],
+"changes": null
+},
+"a": {
+"team": "Hearts",
+"out": [
+{
+"pn": "Harry Milne",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.25
+},
+{
+"pn": "Calvin Miller",
+"st": "Absent",
+"share": 0.084,
+"raison": "blessure",
+"pos": "F",
+"start": 0.75
+}
+],
+"changes": null
+}
+},
+"players": {
+"Finlay Robertson": "Absent",
+"Simon Murray": "Absent",
+"Harry Milne": "Absent",
+"Calvin Miller": "Absent"
+},
+"notes": [
+"Hearts traverse une crise de blessés (jusqu'à 11 indisponibles) et reste sur trois défaites ; Dundee (5e) peut aligner la même équipe."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/hearts/preview/dundee-vs-hearts-prediction-team-news-lineups_609385.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/scottish-premiership-on-tv.html",
+"https://www.wheresthematch.com/Football/Dundee.asp"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Premier Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878333",
+"match": "Motherwell - Rangers",
+"kickoff": 1795291200.0,
+"at": 1795274319.0197253,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Motherwell",
+"out": [
+{
+"pn": "Alex Lowry",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.54
+},
+{
+"pn": "Johnny Koutroumbis",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Dylan Williams",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.08
+}
+],
+"changes": null
+},
+"a": {
+"team": "Rangers",
+"out": [
+{
+"pn": "Ross McCrorie",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Cameron Devlin",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.33
+},
+{
+"pn": "Daisuke Yokota",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.08
+},
+{
+"pn": "Lawrence Shankland",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.42
+},
+{
+"pn": "Youssef Chermiti",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.08
+},
+{
+"pn": "Jose Cifuentes",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Alex Lowry": "Absent",
+"Johnny Koutroumbis": "Absent",
+"Dylan Williams": "Absent",
+"Ross McCrorie": "Absent",
+"Cameron Devlin": "Absent",
+"Daisuke Yokota": "Absent",
+"Lawrence Shankland": "Absent",
+"Youssef Chermiti": "Absent",
+"Jose Cifuentes": "Absent"
+},
+"notes": [
+"Rangers (invaincu en 12 matchs, à quatre points du Celtic avec un match en retard) joue à Motherwell, dirigé par Alfred Johansson qui a remplacé Jens Berthel Askou."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/rangers/preview/motherwell-vs-rangers-prediction-team-news-lineups_609393.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/scottish-premiership-on-tv.html",
+"https://www.wheresthematch.com/live-scottish-premier-league-football-on-tv/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Football"
 }
 ],
 "comp": false,
