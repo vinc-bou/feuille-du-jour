@@ -38,6 +38,7 @@ jobs:
         env:
           PULSESCORE_KEY: ${{ secrets.PULSESCORE_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           MODE="${{ inputs.mode }}"
           if [ -z "$MODE" ] || [ "$MODE" = "auto" ]; then python cotes_api.py --auto
@@ -47,7 +48,7 @@ jobs:
         run: |
           git config user.name "feuille-du-jour"
           git config user.email "feuille-du-jour@users.noreply.github.com"
-          git add en-ligne/cotes.json en-ligne/cotes-quota.json en-ligne/marge.json en-ligne/cotes-suivi.json 2>/dev/null || exit 0
+          git add en-ligne/cotes.json en-ligne/cotes-quota.json en-ligne/marge.json en-ligne/cotes-suivi.json en-ligne/gros-coups.json 2>/dev/null || exit 0
           git commit -m "Cotes Winamax $(date +%H:%M)" || exit 0
           git pull --rebase
           git push

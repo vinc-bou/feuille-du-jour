@@ -77,11 +77,12 @@ def ntfy_topic():
     return t
 
 
-def notify(title, text):
-    """Notification Windows sur le PC + notification téléphone (application ntfy) si configurée."""
+def notify(title, text, phone=False):
+    """Notification Windows sur le PC ; téléphone (ntfy) seulement si phone=True : l'utilisateur ne veut sur son
+    téléphone que les très gros coups (cotes_api.gros_coups et verdicts « Bonne cote » nets des canaux)."""
     if os.name == 'nt':
         toast(title, text)
-    topic = ntfy_topic()
+    topic = ntfy_topic() if phone else None
     if topic:
         try:
             body = json.dumps({'topic': topic, 'title': title, 'message': text, 'tags': ['soccer']}).encode('utf-8')

@@ -315,8 +315,12 @@ async function verdict(env, key, rec, opt = {}) {
   const msg = legs.map(l => l.v === 'nr' ? `❔ ${l.line.slice(0, 80)} : ${l.why}` : `${ICON[l.v]}${l.v === 'mini' ? '' : ' :'} ${l.label} (${l.match}) — l’app ${Math.round(l.p * 100)} %, ${l.why}${l.edge ? `, avantage ${Math.round(l.edge * 100)} %` : ''}`).join('\n');
   const main = legs.some(l => l.v === 'suivre') ? 'Suivre' : legs.some(l => l.v === 'non') ? 'Ne pas suivre' : legs.some(l => l.v === 'mini' || l.v === 'attendre') ? 'À surveiller' : 'Non reconnu';
   if (opt.save !== false) await env.DB.put(key, JSON.stringify({ at: rec.at, canal: rec.canal, texte: rec.texte, verdict: main, legs }), { expirationTtl: 180 * 86400 });
-  if (!opt.silent && env.NTFY_TOPIC && legs.some(l => l.v !== 'nr')) await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ topic: env.NTFY_TOPIC, title: `${rec.canal || 'Canal'} → ${main}`, message: msg.slice(0, 3500), tags: [main === 'Suivre' ? 'white_check_mark' : main === 'Ne pas suivre' ? 'x' : 'hourglass'] }) });
+  // téléphone : seulement les très gros coups (cote du canal nettement au-dessus de la cote mini, avantage affiché ≥ 12 %
+  // et < 25 %, cote ≥ 1,40, pas de buteur). Tout le reste est visible dans l'onglet Canaux, sans notification.
+  const gros = legs.filter(l => l.v === 'suivre' && l.odd >= 1.40 && l.settle && !['scorer', 'player'].includes(l.settle.k) && l.p * l.odd - 1 >= 0.12 && l.p * l.odd - 1 < 0.25);
+  if (!opt.silent && env.NTFY_TOPIC && gros.length) await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ topic: env.NTFY_TOPIC, title: `🔥 Gros coup · ${rec.canal || 'Canal'}`, priority: 4, tags: ['fire'],
+      message: gros.map(l => `${l.label} (${l.match}) à ${odx(l.odd)} : l’app ${Math.round(l.p * 100)} %, cote mini ${odx(l.min)}, avantage ${Math.round((l.p * l.odd - 1) * 100)} %`).join('\n') + '\nCote du canal (son bookmaker) : sur Winamax, prends seulement au-dessus de la cote mini.' }) });
   return legs;
 }
 /* ---------- Alertes de situation en direct (cerveau É9) ----------
@@ -389,7 +393,7 @@ function situation(a, s) {
 }
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports';
 async function liveCheck(env) {
-  if (!env.DB || !env.NTFY_TOPIC) return;
+  if (!env.DB || !env.NTFY_TOPIC || env.LIVE_NTFY !== '1') return; // alertes téléphone en direct coupées (voir plus bas)
   const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/direct.json?ref=main`, {
     headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'L-Analyste-worker' } });
   if (!r.ok) return;
@@ -428,6 +432,9 @@ async function liveCheck(env) {
       const k = `l:${e.id}:${sit.key}`;
       if (await env.DB.get(k)) continue;
       await env.DB.put(k, '1', { expirationTtl: 86400 });
+      // plus de notification téléphone (souhait de l'utilisateur : seulement les très gros coups) ; la situation reste
+      // affichée dans l'onglet En direct de l'app. Remettre LIVE_NTFY = "1" dans les variables du Worker pour les réactiver.
+      if (env.LIVE_NTFY !== '1') continue;
       const title = e.sport === 'tennis' ? (e.players || []).join(' - ') : `${(e.h || {}).short} - ${(e.a || {}).short}`;
       await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic: env.NTFY_TOPIC, title: `⚡ Direct : ${title}`, message: sit.txt, tags: ['zap'] }) });

@@ -530,6 +530,65 @@ def releve(force=False):
         marge(d, out)
     except Exception as e:
         print('Marge Winamax : calcul impossible', e)
+    try:
+        gros_coups(d, out)
+    except Exception as e:
+        print('Gros coups : calcul impossible', e)
+
+
+# ===================== Gros coups : la seule notification téléphone =====================
+# L'utilisateur ne veut être dérangé que pour les très gros coups : un pari de l'Analyste que la VRAIE cote Winamax
+# relevée paie nettement plus que sa chance. Avantage affiché p × cote − 1 entre 12 % et 25 % (au-delà : erreur
+# probable de cote, cerveau É6), cote de 1,40 à 6, match dans plus de 30 min, pas de buteur (modèle encore trop
+# optimiste). Trois au plus, une seule fois chacun (en-ligne/gros-coups.json).
+GROS = os.path.join(RES, 'gros-coups.json')
+
+
+def gros_coups(d, cot):
+    topic = os.environ.get('NTFY_TOPIC', '').strip()
+    if not d or not cot.get('ids'):
+        return
+    sent = load_json(GROS, {})
+    now = time.time() * 1000
+    an, picks = d['analyses'], []
+    for b in d.get('top', []) + d.get('others', []):
+        s = b.get('settle') or {}
+        if s.get('k') in ('scorer', 'player') or not b.get('ts') or b['ts'] < now + 30 * 60e3:
+            continue
+        v = cot['ids'].get(str((b.get('ref') or {}).get('id')))
+        if v is None:
+            continue
+        i, sw = v if isinstance(v, list) else [v, 0]
+        o = odd_in(cot['ev'][i]['o'], key_of(s, sw))
+        if not o or not 1.40 <= o <= 6:
+            continue
+        raw = b['p'] * o - 1
+        bid = str(b.get('id') or f"{b['ref']['id']}|{json.dumps(s, sort_keys=True)}")
+        if 0.12 <= raw < 0.25 and bid not in sent:
+            picks.append((raw, o, b, bid))
+    picks.sort(key=lambda x: -x[0])
+    picks = picks[:3]
+    if not picks:
+        return
+    lines = []
+    for raw, o, b, bid in picks:
+        a = an[b['ai']] if 0 <= b.get('ai', -1) < len(an) else {}
+        hm = time.strftime('%H:%M', time.localtime(b['ts'] / 1000))
+        f2 = lambda x: f'{x:.2f}'.replace('.', ',')
+        lines.append(f"{b.get('matchName') or ''} ({hm}) : {b['label']} à {f2(o)} sur Winamax. Chance {round(b['p'] * 100)} %, "
+                     f"cote juste {f2(1 / b['p'])}, avantage {round(raw * 100)} % (≈ {round(raw * 60)} % réel)")
+        sent[bid] = int(now)
+    sent = dict(sorted(sent.items(), key=lambda x: x[1])[-300:])
+    with open(GROS, 'w', encoding='utf-8') as f:
+        json.dump(sent, f)
+    print('Gros coups :', len(lines))
+    if topic:
+        body = json.dumps({'topic': topic, 'title': f"🔥 Gros coup{'s' if len(lines) > 1 else ''} du jour", 'priority': 4,
+                           'message': '\n'.join(lines) + '\nVérifie la cote juste avant de jouer : elle a pu bouger.', 'tags': ['fire']}).encode('utf-8')
+        try:
+            urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/', data=body, headers={'Content-Type': 'application/json', 'User-Agent': 'analyste'}), timeout=20).read()
+        except Exception as e:
+            print('ntfy :', e)
 
 
 # ===================== Marge de Winamax apprise =====================
