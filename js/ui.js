@@ -452,6 +452,18 @@
     const comps = [...new Set(r.top.map(b => b.comp))].sort().map(c => [c, App.fr.comp(c)]);
     const groups = [...new Set(r.top.map(b => b.group))].sort().map(g => [g, g]);
     const rows = filtered();
+    // paris à petite cote (moins de 1,40, cote Winamax relevée sinon cote juste) : gardés, mais pas en paris principaux
+    const SMALL = 1.40;
+    const oddOfB = b => { const v = App.valeur.evaluate(b); return v && v.status === 'ok' && v.odd ? v.odd : 1 / b.p; };
+    let main = rows, small = [];
+    if (!r.replay && !f.value && !f.mine) {
+      small = rows.filter(b => oddOfB(b) < SMALL - 1e-9);
+      // paris principaux : les plus fiables parmi TOUS les paris analysés à 1,40 ou plus (un par match), pas seulement la sélection
+      if (!(+f.oddMin >= SMALL)) { const keep = f.oddMin; f.oddMin = String(SMALL); main = filtered().filter(b => oddOfB(b) >= SMALL - 1e-9); f.oddMin = keep; }
+      else main = rows.filter(b => oddOfB(b) >= SMALL - 1e-9);
+      main.forEach((b, i) => { b.vr = i + 1; });
+      small.forEach(b => { b.vr = '·'; });
+    }
     let html = r.replay ? replaySummary(r) : renderAlerts(r);
     const nLive = r.replay ? 0 : liveBets(r).length;
     if (nLive) html += `<p class="warn" style="color:var(--text)"><a href="#" data-gotab="live" style="color:var(--accent)">${nLive} match${nLive > 1 ? 's' : ''} de la sélection en cours ou terminé${nLive > 1 ? 's' : ''} : voir l’onglet En direct</a></p>`;
@@ -478,7 +490,8 @@
     const th = (k, txt, st) => `<th data-sort="${k}" class="${state.sort === k ? 'sorted' : ''}" ${st ? `style="${st}"` : ''} title="Trier (cliquer à nouveau pour inverser)">${txt}${state.sort === k ? (state.rev ? ' ▲' : ' ▼') : ''}</th>`;
     html += `<table class="grid"><thead><tr><th class="pl" title="Cochez les paris que vous jouez">Joué</th><th style="text-align:right">#</th>${th('time', 'Heure')}${th('comp', 'Compétition')}${th('match', 'Match')}${th('group', 'Pari')}${th('rel', 'Fiabilité')}${th('odd', 'Cote mini')}${th('conf', 'Confiance')}<th>À savoir</th>${r.replay ? th('res', 'Résultat') : ''}</tr></thead><tbody>`;
     const aIds = appIds();
-    rows.forEach(b => {
+    const rowOf = b => {
+      let html = '';
       const open = state.open === b.id;
       html += `<tr class="row ${b.vr <= 10 ? 't10' : ''}" data-id="${esc(b.id)}">
         <td class="pl"><input type="checkbox" data-play="${esc(b.id)}" ${state.played.has(b.id) ? 'checked' : ''} title="Je joue ce pari"></td>
@@ -494,9 +507,15 @@
         ${r.replay ? `<td class="res res-${b.result}">${RES[b.result] || ''}<div style="color:var(--dim);font-size:12px">${esc(realScore(b.a))}</div></td>` : ''}
       </tr>`;
       if (open) html += `<tr class="detail"><td colspan="11">${detailHtml(b.a, b.id)}</td></tr>`;
-    });
+      return html;
+    };
+    main.forEach(b => { html += rowOf(b); });
+    if (!main.length) html += `<tr><td colspan="11" class="empty">Aucun pari principal (cote d’au moins ${t.num(SMALL, 2)}) avec ces filtres : voir les paris à petite cote plus bas.</td></tr>`;
     html += `</tbody></table>
       <p class="warn" style="margin-top:14px">Heures du tennis (≈) : indicatives, le match commence à la suite du précédent sur le même court. Fiabilité : probabilité calculée que le pari passe. Cote mini : en dessous de cette cote sur Winamax, le pari ne vaut pas le coup sur la durée. Confiance : quantité de données disponibles (faible = pari déclassé).</p>`;
+    if (small.length) html += `<div class="sect"><h3>Paris à petite cote (moins de ${t.num(SMALL, 2)}) <span style="color:var(--muted);font-size:14px">${small.length} pari${small.length > 1 ? 's' : ''}</span></h3>
+      <p class="muted" style="margin:0 0 8px">Gardés pour information, mais ce ne sont pas des paris principaux : à une cote si basse, un seul pari perdu efface le gain de plusieurs paris gagnés, et la marge de Winamax mange l’avantage. Cote Winamax relevée quand elle existe, sinon cote juste calculée.</p>
+      <table class="grid"><thead><tr><th class="pl">Joué</th><th style="text-align:right">#</th><th>Heure</th><th>Compétition</th><th>Match</th><th>Pari</th><th>Fiabilité</th><th>Cote mini</th><th>Confiance</th><th>À savoir</th>${r.replay ? '<th>Résultat</th>' : ''}</tr></thead><tbody>${small.map(rowOf).join('')}</tbody></table></div>`;
     if (!r.replay) html += bttsHtml(r);
     return html;
   }
@@ -1217,19 +1236,27 @@ ${App.compte.html()}
         <p class="why">${state.day < 0 ? 'L’app se place au matin de ce jour-là, fait sa sélection avec uniquement les données connues à ce moment, puis la compare aux vrais résultats.' : 'L’analyse se fait toute seule chaque nuit. Si elle n’est pas encore là, cliquez sur Analyser : l’app étudie les matchs de foot, tennis et basket (quelques minutes la première fois).'}</p>
         <div class="hacts"><button class="btn go" data-run>Analyser</button></div></div></section>${kpis}</div></div>`;
     }
-    const up = r.top.filter(b => b.ts > now).sort((a, b) => a.rank - b.rank);
+    // pari phare : jamais un pari à petite cote (moins de 1,40, cote Winamax relevée sinon cote juste)
+    const bigOdd = b => { const v = App.valeur.evaluate(b); return (v && v.status === 'ok' && v.odd ? v.odd : 1 / b.p) >= 1.40 - 1e-9; };
+    const upAll = r.top.filter(b => b.ts > now);
+    const up = [...new Set([...r.top, ...(r.all || [])])].filter(b => b.ts > now && 1 / b.p >= 1.40 - 1e-9 && 1 / b.p >= App.config.settings.minOdd - 0.005 && bigOdd(b))
+      .sort((a, b) => (b.score ?? b.p) - (a.score ?? a.p));
     const hero = up[0];
     let heroHtml;
-    if (hero) {
+    if (!hero && upAll.length) {
+      heroHtml = `<section class="card hero fade"><div><div class="tag">Sélection du jour</div><div class="hbet"><small>Pas de pari phare</small>Aucun pari principal à venir</div>
+        <p class="why">Les ${upAll.length} paris à venir de la sélection ont une cote de moins de 1,40 : ils restent visibles dans la Sélection, rubrique « Paris à petite cote », mais ne sont pas mis en avant.</p>
+        <div class="hacts"><button class="btn go" data-gotab="top">Voir la sélection</button></div></div></section>`;
+    } else if (hero) {
       const x = hero.a && hero.a.match, on = state.played.has(hero.id);
       heroHtml = `<section class="card hero fade clickable" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match">${heroBg(x)}<div>
-        <div class="tag">Pari phare ${up.length < r.top.length ? 'à venir' : 'du jour'}</div>
+        <div class="tag">Pari phare ${upAll.length < r.top.length ? 'à venir' : 'du jour'}</div>
         <div class="hteams" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
         <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(App.fr.comp(hero.comp))}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span></div>
         <div class="hbet"><small>Le pari</small>${esc(App.fr.label(hero.label))}</div>${hero.adj ? `<div class="alchip" style="background:rgba(47,191,113,.12);color:var(--accent);border-color:rgba(47,191,113,.4)">Compo officielle prise en compte : ${t.pct(hero.adj.p0)} → ${t.pct(hero.p)}</div>` : ''}${matchAlert(hero) ? `<div class="alchip">Alerte compo sur ce match${betAlert(hero) ? ' : ce pari est concerné' : ''}</div>` : ''}
         <p class="why">${esc(shortWhy(App.why(hero)))}</p>
         <div class="hacts"><button class="btn go ${on ? 'on' : ''}" data-play="${esc(hero.id)}">${on ? '✓ Joué' : 'Je le joue'}</button><button class="btn ghost" data-openbet="${esc(hero.id)}">Voir l’analyse</button><span class="count">Début dans <b data-cd="${hero.ts}">${untilTxt(hero.ts)}</b></span></div>
-      </div><div class="ringbox">${bigRing(hero.p)}<div class="odds"><div class="oddb"><div class="l">Cote mini</div><div class="v num">${t.odd(hero.p)}</div></div>${(w => w ? `<div class="oddb"><div class="l">Winamax</div><div class="v num" style="color:var(${w.odd >= Math.round(100 / hero.p) / 100 ? '--win' : '--warn, #e0a030'})">${t.num(w.odd, 2)}</div></div>` : '')(App.cotes.info(hero))}<div class="oddb"><div class="l">Classement</div><div class="v num">${hero.rank}<span style="font-size:13px;color:var(--muted)"> / ${r.top.length}</span></div></div></div>${tvChip(hero.a, true)}</div></section>`;
+      </div><div class="ringbox">${bigRing(hero.p)}<div class="odds"><div class="oddb"><div class="l">Cote mini</div><div class="v num">${t.odd(hero.p)}</div></div>${(w => w ? `<div class="oddb"><div class="l">Winamax</div><div class="v num" style="color:var(${w.odd >= Math.round(100 / hero.p) / 100 ? '--win' : '--warn, #e0a030'})">${t.num(w.odd, 2)}</div></div>` : '')(App.cotes.info(hero))}${hero.rank ? `<div class="oddb"><div class="l">Classement</div><div class="v num">${hero.rank}<span style="font-size:13px;color:var(--muted)"> / ${r.top.length}</span></div></div>` : ''}</div>${tvChip(hero.a, true)}</div></section>`;
     } else {
       heroHtml = `<section class="card hero fade"><div><div class="tag">Sélection du jour</div><div class="hbet"><small>Tous les matchs ont commencé</small>Suivez-les en direct</div>
         <p class="why">Les ${r.top.length} paris de la sélection sont en cours ou terminés. Les résultats arrivent au fil de la journée, et le bilan complet sera prêt demain matin.</p>
