@@ -1,11 +1,12 @@
-# Déploie le programme Cloudflare (site privé + déclenchements à l'heure). Lancement à la main ou quand worker/ change.
+# Déploie le programme Cloudflare (site privé + déclenchements à l'heure). Lancement à la main ou quand worker/ change
+# (ou js/lecteur.js, le lecteur des canaux commun au serveur et à l'app).
 name: Cloudflare (déploiement)
 
 on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['worker/**']
+    paths: ['worker/**', 'js/lecteur.js']
 
 permissions:
   contents: read
