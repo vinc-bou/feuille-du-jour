@@ -526,7 +526,8 @@ App.soccer = (() => {
         add('Buts équipe', `${nm} -${fmtLine(l)} but${l > 1 ? 's' : ''}`, 1 - po, { k: 'team', who, side: 'u', line: l });
       });
     });
-    const btts = sumM(M, (i, j) => i > 0 && j > 0);
+    // corrigée par le calibrage mesuré (js/calib.js : prévu contre réel des 14 derniers jours)
+    const btts = App.calib ? App.calib.btts(sumM(M, (i, j) => i > 0 && j > 0)) : sumM(M, (i, j) => i > 0 && j > 0);
     add('Les deux marquent', 'Les deux équipes marquent', btts, { k: 'btts', sel: true });
     add('Les deux marquent', 'Les deux équipes marquent : non', 1 - btts, { k: 'btts', sel: false });
     add('Score', `${H} gagne sans encaisser`, sumM(M, (i, j) => i > j && j === 0), { k: 'nil', who: 'h' });

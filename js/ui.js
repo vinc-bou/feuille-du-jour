@@ -393,6 +393,29 @@
   }
 
   /* ---------- Cotes en mouvement : la vraie cote Winamax relevée à 0 h 30, 5 h 30, 17 h et 1 h avant le match ---------- */
+  /* « Les deux équipes marquent » du jour : les meilleurs candidats, avec la chance corrigée par le calibrage mesuré
+     (js/calib.js), la cote juste, la cote minimum et la cote Winamax si elle est relevée. Affichés même sans bonne cote
+     (règle « jamais brider ») : c'est la cote minimum qui dit s'il faut jouer. */
+  function bttsHtml(r) {
+    const seen = new Set(), now = Date.now();
+    const list = [...(r.top || []), ...(r.others || []), ...(r.all || [])].filter(b => {
+      if (!b || !b.settle || b.settle.k !== 'btts' || b.settle.sel !== true || !(b.ts > now) || seen.has(b.id)) return false;
+      seen.add(b.id); return true;
+    }).sort((a, b) => b.p - a.p).slice(0, 15);
+    if (!list.length) return '';
+    const C = App.calib && App.calib.info && App.calib.info.btts;
+    const rows = list.map(b => {
+      const v = App.valeur.evaluate(b) || {}, good = v.value;
+      return `<tr><td class="num" style="color:var(--muted);width:60px">${new Date(b.ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td>
+        <td>${esc(b.matchName || (b.a && b.a.match ? `${b.a.match.h.short} - ${b.a.match.a.short}` : ''))}<div style="color:var(--muted);font-size:11.5px">${esc(App.fr.comp(b.comp || ''))}</div></td>
+        <td class="n"><b>${t.pct(b.p)}</b></td><td class="n">${v.fair ? t.num(v.fair, 2) : '–'}</td><td class="n">${v.minOdd ? t.num(v.minOdd, 2) : '–'}</td>
+        <td class="n">${v.odd ? `${t.num(v.odd, 2)}${v.status === 'estime' ? ' <span style="color:var(--muted)">(estimée)</span>' : ''}` : '<span style="color:var(--muted)">à vérifier</span>'}</td>
+        <td class="${good ? 'res-won' : ''}" style="white-space:nowrap">${good ? '✅ Bonne cote' : v.odd ? 'Cote trop basse' : `Prendre à ${v.minOdd ? t.num(v.minOdd, 2) : '–'} ou plus`}</td></tr>`;
+    }).join('');
+    return `<div class="sect"><h3>Les deux équipes marquent du jour</h3>
+      <p class="muted" style="margin:0 0 8px">Les ${list.length} matchs où l’app voit le plus de chances que les deux équipes marquent. Chance corrigée avec les résultats réels des 14 derniers jours${C && C.n ? ` (${C.n} matchs contrôlés : ${t.pct(C.prevu)} prévus, ${t.pct(C.reel)} réels ; correction appliquée à ${Math.round(App.calib.weight(C.n) * 100)} %)` : ''}. Joue seulement si la cote Winamax atteint la cote minimum.</p>
+      <table class="mini"><tr style="color:var(--muted)"><td>Heure</td><td>Match</td><td class="n">Chance</td><td class="n">Cote juste</td><td class="n">Cote mini</td><td class="n">Winamax</td><td>Verdict</td></tr>${rows}</table></div>`;
+  }
   function movesHtml(r) {
     if (!r || r.replay) return '';
     const seen = new Set(), list = [];
@@ -474,6 +497,7 @@
     });
     html += `</tbody></table>
       <p class="warn" style="margin-top:14px">Heures du tennis (≈) : indicatives, le match commence à la suite du précédent sur le même court. Fiabilité : probabilité calculée que le pari passe. Cote mini : en dessous de cette cote sur Winamax, le pari ne vaut pas le coup sur la durée. Confiance : quantité de données disponibles (faible = pari déclassé).</p>`;
+    if (!r.replay) html += bttsHtml(r);
     return html;
   }
 
@@ -510,7 +534,7 @@
     const r = state.result;
     const groups = {};
     r.analyses.forEach(a => { const k = SP[a.sport] + ' · ' + App.fr.comp(a.comp); (groups[k] = groups[k] || []).push(a); });
-    let html = '';
+    let html = !r.replay && App.recherche ? App.recherche.html() : '';
     Object.entries(groups).sort().forEach(([g, list]) => {
       html += `<div class="mgroup"><h3>${esc(g)}</h3><div class="hlist">`;
       list.forEach(a => {
@@ -891,7 +915,9 @@
       return `<tr><td>${esc(lab)}</td><td class="n">${l.length}</td><td class="n" style="color:${c};font-weight:600">${avg >= 0 ? '+' : ''}${t.num(avg * 100, 1)} %</td><td class="${l.length < 300 ? 'muted' : ''}">${sta}</td></tr>`;
     };
     const cal = C ? `<div class="clvn">Correction de l’avantage affiché : <b>× ${t.num(C.used, 2)}</b> — ${C.etat === 'bruit' || !C.n ? `valeur de départ (bot BSM de Dorado), le journal n’a que ${C.n} pari${C.n > 1 ? 's' : ''} de valeur mesurable (300 nécessaires)` : `mesurée sur ${C.n} paris de valeur (estimation brute × ${t.num(C.est, 2)}) ; ${C.etat === 'mélange' ? 'mélangée avec 0,6 tant qu’on n’a pas 1 000 paris' : 'appliquée telle quelle'}`}.</div>` : '';
-    return `<section class="card clvbox"><h4>Laboratoire des stratégies</h4>${cal}
+    const B = App.calib && App.calib.info && App.calib.info.btts;
+    const btc = B && B.n ? `<div class="clvn">« Les deux équipes marquent » : <b>${B.n} matchs</b> contrôlés sur 14 jours, ${t.pct(B.prevu)} prévus pour ${t.pct(B.reel)} réels. Par tranche (prévu → réel) : ${B.pts.map(q => `${t.pct(q[0])} → ${t.pct(q[1])}`).join(' · ')}. Correction appliquée à ${Math.round(App.calib.weight(B.n) * 100)} % (${B.n < 300 ? 'bruit : moitié du chemin' : B.n < 1000 ? 'tendance : trois quarts' : 'conclusion : complète'}).</div>` : '';
+    return `<section class="card clvbox"><h4>Laboratoire des stratégies</h4>${cal}${btc}
       <table class="mini"><tr><th>Stratégie / hypothèse</th><th class="n">Paris</th><th class="n">Écart moyen</th><th>Statut</th></tr>
       ${H.map(([lab, f]) => row(lab, rec.filter(f))).join('')}
       ${Object.entries(SP).sort((a, b) => b[1].length - a[1].length).map(([sp, l]) => row('Sport : ' + ({ soccer: 'football', basket: 'basket', tennis: 'tennis', hockey: 'hockey', volley: 'volley', handball: 'handball', rugby: 'rugby' }[sp] || sp), l)).join('')}</table>

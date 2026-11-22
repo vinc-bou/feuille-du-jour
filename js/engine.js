@@ -27,7 +27,7 @@ App.engine = (() => {
 
   /* ---------- Analyse complète d'une journée ---------- */
   async function run(dayOffset, onStep) {
-    await Promise.all([App.winamax.ready, App.cotes.ready]);
+    await Promise.all([App.winamax.ready, App.cotes.ready, App.calib ? App.calib.ready : null]);
     let horsWx = [];
     const S = await settings();
     const W = d.window(dayOffset);
@@ -548,7 +548,7 @@ App.engine = (() => {
   }
   // Dernière analyse : serveur local (PC) ou fichier publié (version en ligne, GitHub Pages)
   async function loadRemote() {
-    await Promise.all([App.winamax.ready, App.cotes.ready]);
+    await Promise.all([App.winamax.ready, App.cotes.ready, App.calib ? App.calib.ready : null]);
     const found = [];
     for (const url of ['/api/last-analysis', 'en-ligne/dernier.json']) {
       try {
@@ -564,7 +564,7 @@ App.engine = (() => {
 
   // Analyse archivée d'une journée passée (en-ligne/AAAAMMJJ.json), pour rattraper un jour où l'app n'a pas été ouverte
   async function loadDay(key) {
-    await Promise.all([App.winamax.ready, App.cotes.ready]);
+    await Promise.all([App.winamax.ready, App.cotes.ready, App.calib ? App.calib.ready : null]);
     try {
       const res = await fetch(`en-ligne/${key}.json`, { cache: 'no-store' });
       if (!res.ok || !(res.headers.get('content-type') || '').includes('json')) return null;
