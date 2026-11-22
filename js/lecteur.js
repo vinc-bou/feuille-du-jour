@@ -20,9 +20,47 @@
   const wre = w => new RegExp(`\\b${w}\\b`);
   // cote annoncée dans la ligne brute
   function oddOf(line) {
-    const m = line.match(/(?:@\s*|cote\s*:?\s*|\bx\s?|(?:^|\s)[àa]\s+|\()(\d{1,2}[.,]\d{1,2})\b/i) || line.match(/(\d{1,2}[.,]\d{2})\s*\)?\s*[^\w\s]*\s*$/u);
+    // 1 à 3 décimales (Pinnacle donne « 1.367 »)
+    const m = line.match(/(?:@\s*|cote\s*:?\s*|\bx\s?|(?:^|\s)[àa]\s+|\()(\d{1,2}[.,]\d{1,3})\b/i) || line.match(/(\d{1,2}[.,]\d{2,3})\s*\)?\s*[^\w\s]*\s*$/u);
     const v = m ? parseFloat(m[1].replace(',', '.')) : null;
     return v && v >= 1.01 && v <= 50 ? { v, rest: line.replace(m[0], ' ') } : { v: null, rest: line };
+  }
+  // noms français ou surnoms des équipes NBA -> noms ESPN (« Philadelphie Sixers » -> Philadelphia 76ers)
+  const ALIAS = [[/\bsixers\b/g, '76ers'], [/\bphiladelphie\b/g, 'philadelphia'], [/\bnouvelle orleans\b/g, 'new orleans'], [/\bcavs\b/g, 'cavaliers'],
+    [/\bmavs\b/g, 'mavericks'], [/\bwolves\b/g, 'timberwolves'], [/\bblazers\b/g, 'trail blazers'], [/\bdubs\b/g, 'warriors']];
+  const alias = t => ALIAS.reduce((s, [re, v]) => s.replace(re, v), t);
+  /* Quarts-temps NBA (paris de Dorado en direct) : écart et total d'un quart-temps = un quart de ceux du match attendu,
+     écart-type mesuré en NBA ≈ 7 points pour l'écart et ≈ 8,5 pour le total d'un quart-temps. Quart-temps à égalité :
+     pari remboursé (règle Pinnacle / Winamax), d'où la chance calculée hors égalité. */
+  const Phi = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+  function quarterBets(a, base) {
+    const e = a && a.sport === 'basket' && a.dossier && a.dossier.exp, m = a && a.match;
+    if (!e || !m || m.lg !== 'nba') return [];
+    const M = (e.ph - e.pa) / 4, T = (e.ph + e.pa) / 4, SM = 7, ST = 8.5, N = { h: m.h.short, a: m.a.short }, out = [];
+    const over = (mean, sd, l) => 1 - Phi((l - mean) / sd), fl = v => String(v).replace('.', ',');
+    for (let q = 1; q <= 4; q++) {
+      const ph = over(M, SM, 0.5), pa = 1 - over(M, SM, -0.5), tie = 1 - ph - pa;
+      out.push({ ...base, label: `${N.h} gagne le ${q === 1 ? '1er' : q + 'e'} quart-temps`, p: ph / (1 - tie), settle: { k: 'qwin', q, who: 'h' }, gen: true },
+        { ...base, label: `${N.a} gagne le ${q === 1 ? '1er' : q + 'e'} quart-temps`, p: pa / (1 - tie), settle: { k: 'qwin', q, who: 'a' }, gen: true });
+      for (const l of [0.5, 1.5, 2.5, 3.5, 4.5, 5.5]) for (const s of [1, -1]) {
+        const ph2 = over(M, SM, -s * l); // l'équipe à domicile avec un handicap de s*l
+        out.push({ ...base, label: `${N.h} ${s > 0 ? '+' : '-'}${fl(l)} points (${q === 1 ? '1er' : q + 'e'} quart-temps)`, p: ph2, settle: { k: 'qhcp', q, who: 'h', line: s * l }, gen: true },
+          { ...base, label: `${N.a} ${s > 0 ? '-' : '+'}${fl(l)} points (${q === 1 ? '1er' : q + 'e'} quart-temps)`, p: 1 - ph2, settle: { k: 'qhcp', q, who: 'a', line: -s * l }, gen: true });
+      }
+      const c = Math.round(T) + 0.5;
+      for (let l = c - 10; l <= c + 10; l++) {
+        const po = over(T, ST, l);
+        out.push({ ...base, label: `+${fl(l)} points (${q === 1 ? '1er' : q + 'e'} quart-temps)`, p: po, settle: { k: 'qtot', q, side: 'o', line: l }, gen: true },
+          { ...base, label: `-${fl(l)} points (${q === 1 ? '1er' : q + 'e'} quart-temps)`, p: 1 - po, settle: { k: 'qtot', q, side: 'u', line: l }, gen: true });
+      }
+    }
+    return out;
+  }
+  // numéro de quart-temps cité (« 2QT », « Q3 », « 1er quart-temps », « 4th quarter »)
+  function quarterOf(t) {
+    const m = t.match(/\b([1-4])\s*(?:qt|q|e quart|er quart|eme quart|th quarter|st quarter|nd quarter|rd quarter)\b|\bq\s*([1-4])\b|\b(premier|deuxieme|troisieme|quatrieme|dernier) quart/);
+    if (!m) return null;
+    return +(m[1] || m[2]) || { premier: 1, deuxieme: 2, troisieme: 3, quatrieme: 4, dernier: 4 }[m[3]];
   }
   // paris foot recalculés depuis les buts attendus du match (même modèle que l'app : Poisson indépendant)
   function poisBets(a, base) {
@@ -64,7 +102,7 @@
     const betsOf = i => {
       const own = byAi.get(i) || []; if (!own.length) return own;
       const a = d.analyses[i], base = { ai: i, ref: own[0].ref, ts: own[0].ts, matchName: own[0].matchName, sport: own[0].sport };
-      const gen = poisBets(a, base);
+      const gen = [...poisBets(a, base), ...quarterBets(a, base)];
       // tennis, basket… : le fichier ne garde parfois qu'un des deux vainqueurs, l'autre s'en déduit
       const m = a.match || {}, nm = m.players ? m.players.map(p => p.name) : [m.h && m.h.short, m.a && m.a.short];
       own.filter(o => o.settle.k === 'win').forEach(o => {
@@ -85,7 +123,7 @@
     let ctxMatch = null, section = '', risky = false, prevLine = '';
     for (const line of lines) {
       // t = ligne sans la cote (sinon « @1,55 » passerait pour une ligne « 1,5 »)
-      const { v: odd, rest } = oddOf(line), t = nrm(rest);
+      const { v: odd, rest } = oddOf(line), t = alias(nrm(rest));
       if (!t) continue;
       // rubrique : vaut pour les lignes suivantes (« _COTES DE » = grosses cotes, mise réduite)
       if (!odd && t.length < 60) {
@@ -128,6 +166,19 @@
         const sideName = k => (M.sides[k] || []);
         let cand = [];
         if (/decisif/.test(tt)) { why = 'pari « décisif » (but ou passe) non calculé par l’app'; continue; }
+        const qn = quarterOf(t);
+        if (qn) { // pari sur un quart-temps (NBA)
+          const k = sideOf(), q = mine.filter(x => ['qwin', 'qhcp', 'qtot'].includes(x.settle.k) && x.settle.q === qn);
+          if (!q.length) { why = 'quart-temps : calculé seulement pour la NBA'; continue; }
+          const sg = (t.match(/([+-])\s*\d+[.,]5/) || [])[1];
+          // ligne de 20 points ou plus = total du quart-temps (≈ 55), en dessous = handicap
+          if (L != null && L >= 20 && (over || under)) cand = q.filter(x => x.settle.k === 'qtot' && x.settle.line === L && x.settle.side === (over && !under ? 'o' : 'u'));
+          else if (L != null && L < 20 && sg && k >= 0) cand = q.filter(x => x.settle.k === 'qhcp' && x.settle.who === (k === 0 ? 'h' : 'a') && x.settle.line === (sg === '-' ? -L : L));
+          else if (k >= 0) cand = q.filter(x => x.settle.k === 'qwin' && x.settle.who === (k === 0 ? 'h' : 'a'));
+          b = cand[0] || null;
+          if (b) break;
+          continue;
+        }
         if (/(deux|2) equipes marquent|btts|ldem/.test(tt) && L != null && (over || under)) { why = 'pari double (les deux marquent + buts) non calculé par l’app'; continue; }
         if (/buteur|marque|to score|anytime/.test(tt) && !/equipes marquent/.test(tt)) cand = mine.filter(x => x.settle.k === 'scorer' && words(x.settle.pn).some(w => wre(w).test(t)));
         else if (/(deux|2) equipes marquent|btts|ldem|both teams/.test(tt)) cand = mine.filter(x => x.settle.k === 'btts' && x.settle.sel === !/\bnon\b|\bno\b/.test(t));

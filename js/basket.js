@@ -161,6 +161,15 @@ App.basket = (() => {
       case 'team': return over(s.who === 'h' ? hp : ap);
       case 'h1win': if (x.h.q.length < 2) return 'void'; return s.who === 'h' ? h1 > a1 : a1 > h1;
       case 'h1tot': if (x.h.q.length < 2) return 'void'; return over(h1 + a1);
+      // quarts-temps (paris des canaux, js/lecteur.js) ; égalité sur le quart-temps = remboursé
+      case 'qwin': case 'qhcp': case 'qtot': {
+        const qh = x.h.q[s.q - 1], qa = x.a.q[s.q - 1];
+        if (qh == null || qa == null) return 'void';
+        if (s.k === 'qtot') return over(qh + qa);
+        const dm = s.who === 'h' ? qh - qa : qa - qh;
+        if (s.k === 'qwin') return dm === 0 ? 'void' : dm > 0;
+        return dm + s.line > 0;
+      }
     }
     return null;
   }
