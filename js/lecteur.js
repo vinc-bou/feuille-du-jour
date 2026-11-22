@@ -40,6 +40,20 @@
     }
     return out;
   }
+  /* Mise conseillée par le canal, en unités (1 unité = 1 % de la bankroll) : mise écrite (« 2 % », « mise 3 »,
+     « 4/10 »), sinon niveau de confiance (« grosse confiance » 2, « confiance » 1,5, normal 1, « ⚠️ » 0,75,
+     « pas une confiance », « risqué », « fun », rubrique grosses cotes 0,5). */
+  function miseOf(line, t, risky) {
+    const pc = line.match(/(\d+(?:[.,]\d+)?)\s*%/) || t.match(/\bmise\s*:?\s*(\d+(?:[.,]\d+)?)\b/), on10 = t.match(/\b(\d{1,2})\s*\/\s*10\b/);
+    if (pc) { const v = parseFloat(pc[1].replace(',', '.')); if (v > 0 && v <= 10) return { mise: v, conf: `mise annoncée ${pc[1]} %` }; }
+    if (on10) { const v = +on10[1]; if (v > 0 && v <= 10) return { mise: Math.max(0.5, v / 4), conf: `confiance ${v}/10` }; }
+    if (/pas (une |de )?confiance|pas (un |de )?safe|risque|risqu|petite mise|\bfun\b|folie|tentative|a tenter|outsider/.test(t)) return { mise: 0.5, conf: 'faible confiance' };
+    if (/grosse confiance|forte confiance|max confiance|confiance max|\bbanco\b|\bsafe\b/.test(t)) return { mise: 2, conf: 'grosse confiance' };
+    if (/\bconfiance\b/.test(t)) return { mise: 1.5, conf: 'confiance' };
+    if (risky) return { mise: 0.5, conf: 'rubrique grosses cotes' };
+    if (/⚠/.test(line)) return { mise: 0.75, conf: 'avec une réserve' };
+    return { mise: 1, conf: 'mise normale' };
+  }
   /* d = analyse du jour, texte = message, now = heure du message. Renvoie les lignes de verdict. */
   function lireMessage(d, texte, now) {
     const all = [...(d.top || []), ...(d.others || [])].filter(b => b && b.settle && b.ts > now - 3 * 3600e3);
@@ -65,18 +79,22 @@
     const scorers = all.filter(b => b.settle.k === 'scorer').map(b => ({ b, ws: words(b.settle.pn) }));
     const lines = String(texte).split(/\n+/).map(l => l.trim()).filter(Boolean).slice(0, 80);
     const legs = [];
-    let ctxMatch = null, section = '';
+    let ctxMatch = null, section = '', risky = false, prevLine = '';
     for (const line of lines) {
       // t = ligne sans la cote (sinon « @1,55 » passerait pour une ligne « 1,5 »)
       const { v: odd, rest } = oddOf(line), t = nrm(rest);
       if (!t) continue;
-      // rubrique : vaut pour les lignes suivantes
+      // rubrique : vaut pour les lignes suivantes (« _COTES DE » = grosses cotes, mise réduite)
       if (!odd && t.length < 60) {
-        if (/buteur/.test(t)) { section = 'buteur'; continue; }
-        if (/(deux|2) equipes marquent|btts|ldem/.test(t) && !names.some(n => n.sides.some(ws => ws.some(w => wre(w).test(t))))) { section = 'btts'; continue; }
-        if (/^_|^cotes? de|^nos selections|^tennis|^basket/.test(t)) { section = /tennis|basket/.test(t) ? '' : section; continue; }
+        if (/buteur/.test(t)) { section = 'buteur'; risky = false; continue; }
+        if (/(deux|2) equipes marquent|btts|ldem/.test(t) && !names.some(n => n.sides.some(ws => ws.some(w => wre(w).test(t))))) { section = 'btts'; risky = false; continue; }
+        if (/^_|^cotes? de|^nos selections|^tennis|^basket/.test(t)) { section = /tennis|basket/.test(t) ? '' : section; risky = /cotes? de|fun|folie|outsider|risque/.test(t); continue; }
       }
       if (/combine|combo/.test(t)) continue; // « Combiné @3,00 » : la cote du combiné, pas un pari de plus
+      // ligne de commentaire juste après un prono (« 💡 Pas une confiance… ») : elle règle la mise de ce prono
+      const last = legs[legs.length - 1];
+      if (!odd && last && last.label && last.conf === 'mise normale' && last.line === prevLine && /confiance|safe|banco|risqu|fun\b|petite mise/.test(t)) { Object.assign(last, miseOf(line, t, false)); prevLine = line; continue; }
+      prevLine = line;
       const tt = section && !/buteur|marque|equipes|btts|ldem|nul|victoire|gagne|plus de|moins de|over|under|handicap|\d[.,]5/.test(t) ? `${t} ${section === 'btts' ? 'ldem' : 'buteur'}` : t;
       // matchs nommés : le plus de noms, puis analysé aujourd'hui, puis le plus proche dans le temps
       let found = names.map(n => {
@@ -130,7 +148,7 @@
       if (!b && !tries.some(TM => byAi.has(TM.i))) { legs.push({ line, odd, v: 'nr', match: mName, why: 'match déjà commencé ou non analysé par l’app' }); continue; }
       if (!b) { legs.push({ line, odd, v: 'nr', match: mName, why: why || (player ? 'buteur non calculé pour ce match' : 'pari non reconnu ou non calculé') }); continue; }
       const fair = 1 / b.p, mo = fair * (1 + (ERRK[b.settle.k] || 0.07) * 1.4);
-      const leg = { line, label: b.label, match: b.matchName || mName, p: b.p, fair, min: mo, odd, settle: b.settle, ref: b.ref, ts: b.ts, sport: b.sport || M.a.sport, gen: !!b.gen };
+      const leg = { line, label: b.label, match: b.matchName || mName, p: b.p, fair, min: mo, odd, settle: b.settle, ref: b.ref, ts: b.ts, sport: b.sport || M.a.sport, gen: !!b.gen, ...miseOf(line, t, risky) };
       if (b.settle.k === 'scorer' && b.ts - now > 90 * 60e3 && !odd) { leg.v = 'attendre'; leg.why = 'attendre la compo officielle'; }
       else if (!odd) { leg.v = 'mini'; leg.why = `seulement à ${odx(mo)} ou plus`; }
       else if (odd >= mo) { leg.v = 'suivre'; leg.edge = (b.p * odd - 1) * 0.6; leg.why = `cote ${odx(odd)} ≥ ${odx(mo)}`; }

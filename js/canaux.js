@@ -6,7 +6,8 @@
 App.canaux = (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const od = x => x ? x.toFixed(2).replace('.', ',') : '–';
-  const eur = x => `${x >= 0 ? '+' : ''}${x.toFixed(2).replace('.', ',')} €`;
+  const eur = x => `${x >= 0 ? '+' : ''}${x.toFixed(2).replace('.', ',')} u`; // unités : 1 u = 1 % de la bankroll
+  const mise = p => p.mise || 1;
   const dayKey = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
   const files = new Map(), results = new Map();
   let cache = null, cacheAt = 0;
@@ -56,11 +57,11 @@ App.canaux = (() => {
     return cache;
   }
 
-  const gain = l => l.reduce((s, p) => s + (p.res === 'won' ? p.odd - 1 : p.res === 'lost' ? -1 : 0), 0);
+  const gain = l => l.reduce((s, p) => s + mise(p) * (p.res === 'won' ? p.odd - 1 : p.res === 'lost' ? -1 : 0), 0);
   const done = l => l.filter(p => p.odd && (p.res === 'won' || p.res === 'lost'));
   const wl = l => { const x = done(l); return x.length ? `${x.filter(p => p.res === 'won').length}/${x.length}` : '–'; };
   const cell = l => { const x = done(l); if (!x.length) return '<td class="n" style="color:var(--muted)">–</td>'; const g = gain(x); return `<td class="n"><b class="${g >= 0 ? 'res-won' : 'res-lost'}">${eur(g)}</b><div style="color:var(--muted);font-size:11.5px">${wl(x)} gagnés</div></td>`; };
-  const VERD = { suivre: ['✅ Suivre', 'res-won'], non: ['❌ Pas rentable', 'res-lost'], mini: ['⏳ Cote à vérifier', ''], attendre: ['⏸ Attendre la compo', ''] };
+  const VERD = { suivre: ['✅ Bonne cote', 'res-won'], non: ['❌ Cote trop basse', 'res-lost'], mini: ['⏳ Cote à vérifier', ''], attendre: ['⏸ Attendre la compo', ''] };
 
   async function render() {
     const c = await load();
@@ -68,14 +69,14 @@ App.canaux = (() => {
     const P = c.picks, canals = [...new Set(P.map(p => p.canal))].sort();
     const withOdd = P.filter(p => p.odd);
     let html = `<div class="sect"><h3>Canaux Telegram face à l’Analyste</h3>
-      <p class="recap">Chaque prono reçu de tes canaux est relu et comparé au calcul de l’Analyste du jour. <b>Suivre</b> : la cote annoncée par le canal dépasse la cote minimum de l’Analyste. <b>Pas rentable</b> : elle est en dessous. Le canal donne la cote de <b>son</b> bookmaker : sur Winamax, prends seulement si la cote est au moins égale à la cote minimum. Bilans pour 1 € par prono, à la cote du canal.</p>
+      <p class="recap">Chaque prono reçu de tes canaux est relu et comparé au calcul de l’Analyste du jour. <b>Bonne cote</b> : la cote annoncée par le canal dépasse la cote minimum de l’Analyste. <b>Cote trop basse</b> : elle est en dessous. Ce n’est pas un pronostic de défaite : un pari à cote trop basse peut très bien gagner, mais à force de jouer ce genre de pari on perd plus qu’on ne gagne. Le canal donne la cote de <b>son</b> bookmaker : sur Winamax, prends seulement si la cote est au moins égale à la cote minimum.<br>Bilans en <b>unités</b> (1 u = 1 % de ta bankroll), avec la mise que le canal conseille : 2 u « grosse confiance », 1,5 u « confiance », 1 u normal, 0,75 u avec une réserve (⚠️), 0,5 u « pas une confiance », « fun » ou rubrique grosses cotes ; une mise écrite (« 3 % ») est reprise telle quelle.</p>
       <div class="kpis">
         <div class="kpi"><div class="l">Messages reçus</div><div class="v num">${c.n}</div></div>
         <div class="kpi"><div class="l">Pronos reconnus</div><div class="v num">${P.length}</div><div class="l">${withOdd.length} avec une cote · ${c.nr} non reconnus</div></div>
         <div class="kpi"><div class="l">Tout suivre</div><div class="v num ${gain(done(P)) >= 0 ? 'res-won' : 'res-lost'}">${done(P).length ? eur(gain(done(P))) : '–'}</div><div class="l">${wl(P)} gagnés</div></div>
-        <div class="kpi"><div class="l">Seulement « Suivre »</div><div class="v num ${gain(done(P.filter(p => p.v === 'suivre'))) >= 0 ? 'res-won' : 'res-lost'}">${done(P.filter(p => p.v === 'suivre')).length ? eur(gain(done(P.filter(p => p.v === 'suivre')))) : '–'}</div><div class="l">${wl(P.filter(p => p.v === 'suivre'))} gagnés</div></div>
+        <div class="kpi"><div class="l">Seulement « Bonne cote »</div><div class="v num ${gain(done(P.filter(p => p.v === 'suivre'))) >= 0 ? 'res-won' : 'res-lost'}">${done(P.filter(p => p.v === 'suivre')).length ? eur(gain(done(P.filter(p => p.v === 'suivre')))) : '–'}</div><div class="l">${wl(P.filter(p => p.v === 'suivre'))} gagnés</div></div>
       </div>
-      <table class="mini"><tr style="color:var(--muted)"><td>Canal</td><td class="n">Pronos</td><td class="n">Avec cote</td><td class="n">Tout suivre</td><td class="n">Seulement « Suivre »</td><td class="n">Les « Pas rentable »</td></tr>
+      <table class="mini"><tr style="color:var(--muted)"><td>Canal</td><td class="n">Pronos</td><td class="n">Avec cote</td><td class="n">Tout suivre</td><td class="n">Seulement « Bonne cote »</td><td class="n">Les « Cote trop basse »</td></tr>
       ${canals.map(cn => { const l = P.filter(p => p.canal === cn); return `<tr><td><b>${esc(cn)}</b></td><td class="n">${l.length}</td><td class="n">${l.filter(p => p.odd).length}</td>${cell(l)}${cell(l.filter(p => p.v === 'suivre'))}${cell(l.filter(p => p.v === 'non'))}</tr>`; }).join('')}
       </table>
       <p class="muted" style="margin:8px 0 0">Peu de pronos pour l’instant : un bilan sur quelques jours ne prouve rien. Il devient parlant à partir de plusieurs centaines de pronos par canal.</p></div>`;
@@ -84,12 +85,12 @@ App.canaux = (() => {
     Object.keys(byDay).sort().reverse().forEach(day => {
       const l = byDay[day], dt = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8));
       html += `<div class="sect"><h3>${esc(dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))} <span style="color:var(--muted);font-size:14px">${l.length} prono${l.length > 1 ? 's' : ''}</span></h3>
-        <table class="mini"><tr style="color:var(--muted)"><td>Reçu</td><td>Canal</td><td>Pari</td><td class="n">Cote canal</td><td class="n">Analyste</td><td class="n">Cote mini</td><td>Verdict</td><td class="n">Résultat</td></tr>
+        <table class="mini"><tr style="color:var(--muted)"><td>Reçu</td><td>Canal</td><td>Pari</td><td class="n">Cote canal</td><td class="n">Mise</td><td class="n">Analyste</td><td class="n">Cote mini</td><td>Verdict</td><td class="n">Résultat</td></tr>
         ${l.map(p => { const [vt, vc] = VERD[p.v] || [p.v, '']; return `<tr>
           <td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td>
           <td>${esc(p.canal)}</td>
           <td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match)} · « ${esc(p.line.slice(0, 90))} »${p.gen ? ' · chance recalculée' : ''}</div></td>
-          <td class="n">${od(p.odd)}</td><td class="n">${Math.round(p.p * 100)} %</td><td class="n">${od(p.min)}</td>
+          <td class="n">${od(p.odd)}</td><td class="n" title="${esc(p.conf || '')}">${String(mise(p)).replace('.', ',')} u</td><td class="n">${Math.round(p.p * 100)} %</td><td class="n">${od(p.min)}</td>
           <td class="${vc}" style="white-space:nowrap">${vt}</td>
           <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : '<span style="color:var(--muted)">en attente</span>'}</td></tr>`; }).join('')}
         </table></div>`;
