@@ -25,6 +25,17 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
+import socket
+
+# Sur ce PC, l'IPv6 vers Cloudflare ne répond pas : chaque envoi attendait ~40 s avant de passer en IPv4.
+# On demande directement les adresses IPv4 (le reste du PC n'est pas touché).
+_gai = socket.getaddrinfo
+def _gai4(host, *a, **k):
+    r = _gai(host, *a, **k)
+    v4 = [x for x in r if x[0] == socket.AF_INET]
+    return v4 or r
+socket.getaddrinfo = _gai4
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORKER = 'https://analyste.igo-famille-relais.workers.dev/canal'
 LOG = os.path.join(HERE, 'resultats', 'canaux-pc.log')
