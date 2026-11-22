@@ -48,6 +48,8 @@
     if (pc) { const v = parseFloat(pc[1].replace(',', '.')); if (v > 0 && v <= 10) return { mise: v, conf: `mise annoncée ${pc[1]} %` }; }
     if (on10) { const v = +on10[1]; if (v > 0 && v <= 10) return { mise: Math.max(0.5, v / 4), conf: `confiance ${v}/10` }; }
     if (/pas (une |de )?confiance|pas (un |de )?safe|risque|risqu|petite mise|\bfun\b|folie|tentative|a tenter|outsider/.test(t)) return { mise: 0.5, conf: 'faible confiance' };
+    // « ça aurait pu être une confiance mais la cote n'est pas assez intéressante » : pas une confiance
+    if (/aurait (pu|ete)|aurait pu etre|pas assez|sans confiance/.test(t) && /confiance/.test(t)) return { mise: 1, conf: 'mise normale (confiance écartée par le canal)' };
     if (/grosse confiance|forte confiance|max confiance|confiance max|\bbanco\b|\bsafe\b/.test(t)) return { mise: 2, conf: 'grosse confiance' };
     if (/\bconfiance\b/.test(t)) return { mise: 1.5, conf: 'confiance' };
     if (risky) return { mise: 0.5, conf: 'rubrique grosses cotes' };
