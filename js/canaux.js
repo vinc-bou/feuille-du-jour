@@ -1,0 +1,102 @@
+/* Onglet « Canaux » : comparaison canaux Telegram / Analyste (cerveau É11).
+   Les messages reçus (écoute du PC ou du téléphone) sont relus ici avec le lecteur commun (js/lecteur.js) et l'analyse
+   DU JOUR de chaque message (en-ligne/AAAAMMJJ.json). Pour chaque prono reconnu : cote annoncée par le canal, chance
+   calculée par l'Analyste, cote minimum, verdict, puis résultat réel. Bilan par canal : tout suivre à la cote du canal,
+   ou seulement ce que l'Analyste valide. La cote du canal est celle de SON bookmaker, pas forcément Winamax. */
+App.canaux = (() => {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const od = x => x ? x.toFixed(2).replace('.', ',') : '–';
+  const eur = x => `${x >= 0 ? '+' : ''}${x.toFixed(2).replace('.', ',')} €`;
+  const dayKey = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
+  const files = new Map(), results = new Map();
+  let cache = null, cacheAt = 0;
+
+  async function analyse(day) {
+    if (!files.has(day)) files.set(day, (async () => {
+      const r = await fetch(`en-ligne/${day}.json`, { cache: 'no-store' });
+      if (r.ok) return r.json();
+      if (day === dayKey(Date.now())) { const r2 = await fetch('en-ligne/dernier.json', { cache: 'no-store' }); if (r2.ok) return r2.json(); }
+      return null;
+    })().catch(() => null));
+    return files.get(day);
+  }
+
+  async function settle(l) {
+    if (!l.settle || !l.ref || l.ts > Date.now() - 2.5 * 3600e3) return null;
+    const k = JSON.stringify([l.ref.id, l.settle]);
+    if (results.has(k)) return results.get(k);
+    let r = null;
+    try { r = await App.engine.settleBet({ ref: l.ref, ts: l.ts, sport: l.sport, settle: l.settle }, new Map()); } catch (e) { r = null; }
+    if (r !== null) results.set(k, r);
+    return r;
+  }
+
+  async function load() {
+    if (cache && Date.now() - cacheAt < 10 * 60e3) return cache;
+    const r = await fetch('/api/canaux', { cache: 'no-store' });
+    if (r.status === 401 || r.status === 403 || r.status === 404) return { err: 'L’onglet Canaux est réservé au compte administrateur (celui qui reçoit les messages des canaux).' };
+    if (!r.ok) return { err: `Messages des canaux indisponibles (erreur ${r.status}).` };
+    const msgs = ((await r.json()).messages || []).filter(m => m && m.texte);
+    const picks = [], seen = new Map();
+    let nr = 0;
+    for (const m of msgs) {
+      const d = await analyse(dayKey(m.at));
+      if (!d) continue;
+      for (const l of App.lecteur(d, m.texte, m.at)) {
+        if (l.v === 'nr') { if (l.odd) nr++; continue; }
+        // un canal répète souvent le même prono (rappel, « validé ») : on le garde une fois, avec sa cote si elle a été donnée
+        const key = `${m.canal}|${l.match}|${l.label}`, prev = seen.get(key);
+        if (prev) { if (!prev.odd && l.odd) Object.assign(prev, { ...l, at: prev.at, canal: m.canal }); continue; }
+        const p = { ...l, at: m.at, canal: m.canal || 'Canal' };
+        seen.set(key, p); picks.push(p);
+      }
+    }
+    await Promise.all(picks.map(async p => { const r = await settle(p); p.res = r === null ? null : r === 'void' ? 'void' : r ? 'won' : 'lost'; }));
+    cache = { picks: picks.sort((a, b) => b.at - a.at), nr, n: msgs.length }; cacheAt = Date.now();
+    return cache;
+  }
+
+  const gain = l => l.reduce((s, p) => s + (p.res === 'won' ? p.odd - 1 : p.res === 'lost' ? -1 : 0), 0);
+  const done = l => l.filter(p => p.odd && (p.res === 'won' || p.res === 'lost'));
+  const wl = l => { const x = done(l); return x.length ? `${x.filter(p => p.res === 'won').length}/${x.length}` : '–'; };
+  const cell = l => { const x = done(l); if (!x.length) return '<td class="n" style="color:var(--muted)">–</td>'; const g = gain(x); return `<td class="n"><b class="${g >= 0 ? 'res-won' : 'res-lost'}">${eur(g)}</b><div style="color:var(--muted);font-size:11.5px">${wl(x)} gagnés</div></td>`; };
+  const VERD = { suivre: ['✅ Suivre', 'res-won'], non: ['❌ Pas rentable', 'res-lost'], mini: ['⏳ Cote à vérifier', ''], attendre: ['⏸ Attendre la compo', ''] };
+
+  async function render() {
+    const c = await load();
+    if (c.err) return `<div class="sect"><h3>Canaux</h3><div class="empty">${esc(c.err)}</div></div>`;
+    const P = c.picks, canals = [...new Set(P.map(p => p.canal))].sort();
+    const withOdd = P.filter(p => p.odd);
+    let html = `<div class="sect"><h3>Canaux Telegram face à l’Analyste</h3>
+      <p class="recap">Chaque prono reçu de tes canaux est relu et comparé au calcul de l’Analyste du jour. <b>Suivre</b> : la cote annoncée par le canal dépasse la cote minimum de l’Analyste. <b>Pas rentable</b> : elle est en dessous. Le canal donne la cote de <b>son</b> bookmaker : sur Winamax, prends seulement si la cote est au moins égale à la cote minimum. Bilans pour 1 € par prono, à la cote du canal.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Messages reçus</div><div class="v num">${c.n}</div></div>
+        <div class="kpi"><div class="l">Pronos reconnus</div><div class="v num">${P.length}</div><div class="l">${withOdd.length} avec une cote · ${c.nr} non reconnus</div></div>
+        <div class="kpi"><div class="l">Tout suivre</div><div class="v num ${gain(done(P)) >= 0 ? 'res-won' : 'res-lost'}">${done(P).length ? eur(gain(done(P))) : '–'}</div><div class="l">${wl(P)} gagnés</div></div>
+        <div class="kpi"><div class="l">Seulement « Suivre »</div><div class="v num ${gain(done(P.filter(p => p.v === 'suivre'))) >= 0 ? 'res-won' : 'res-lost'}">${done(P.filter(p => p.v === 'suivre')).length ? eur(gain(done(P.filter(p => p.v === 'suivre')))) : '–'}</div><div class="l">${wl(P.filter(p => p.v === 'suivre'))} gagnés</div></div>
+      </div>
+      <table class="mini"><tr style="color:var(--muted)"><td>Canal</td><td class="n">Pronos</td><td class="n">Avec cote</td><td class="n">Tout suivre</td><td class="n">Seulement « Suivre »</td><td class="n">Les « Pas rentable »</td></tr>
+      ${canals.map(cn => { const l = P.filter(p => p.canal === cn); return `<tr><td><b>${esc(cn)}</b></td><td class="n">${l.length}</td><td class="n">${l.filter(p => p.odd).length}</td>${cell(l)}${cell(l.filter(p => p.v === 'suivre'))}${cell(l.filter(p => p.v === 'non'))}</tr>`; }).join('')}
+      </table>
+      <p class="muted" style="margin:8px 0 0">Peu de pronos pour l’instant : un bilan sur quelques jours ne prouve rien. Il devient parlant à partir de plusieurs centaines de pronos par canal.</p></div>`;
+    const byDay = {};
+    P.forEach(p => (byDay[dayKey(p.at)] = byDay[dayKey(p.at)] || []).push(p));
+    Object.keys(byDay).sort().reverse().forEach(day => {
+      const l = byDay[day], dt = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8));
+      html += `<div class="sect"><h3>${esc(dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))} <span style="color:var(--muted);font-size:14px">${l.length} prono${l.length > 1 ? 's' : ''}</span></h3>
+        <table class="mini"><tr style="color:var(--muted)"><td>Reçu</td><td>Canal</td><td>Pari</td><td class="n">Cote canal</td><td class="n">Analyste</td><td class="n">Cote mini</td><td>Verdict</td><td class="n">Résultat</td></tr>
+        ${l.map(p => { const [vt, vc] = VERD[p.v] || [p.v, '']; return `<tr>
+          <td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td>
+          <td>${esc(p.canal)}</td>
+          <td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match)} · « ${esc(p.line.slice(0, 90))} »${p.gen ? ' · chance recalculée' : ''}</div></td>
+          <td class="n">${od(p.odd)}</td><td class="n">${Math.round(p.p * 100)} %</td><td class="n">${od(p.min)}</td>
+          <td class="${vc}" style="white-space:nowrap">${vt}</td>
+          <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : '<span style="color:var(--muted)">en attente</span>'}</td></tr>`; }).join('')}
+        </table></div>`;
+    });
+    if (!P.length) html += `<div class="sect"><div class="empty">Aucun prono reconnu pour l’instant. L’écoute des canaux (PC ou téléphone) doit tourner.</div></div>`;
+    return html;
+  }
+  return { render, reset: () => { cache = null; } };
+})();
+App.lecteur = (d, texte, at) => globalThis.Lecteur.lireMessage(d, texte, at);

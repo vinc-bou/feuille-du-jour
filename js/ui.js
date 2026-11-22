@@ -1394,13 +1394,14 @@ ${App.compte.html()}
   async function renderView() {
     const searching = !!state.q.trim();
     document.querySelectorAll('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]').forEach(b => b.classList.toggle('on', !searching && b.dataset.tab === state.tab));
-    const more = $('#tabbar [data-more]'); if (more) more.classList.toggle('on', !searching && ['scorers', 'matches', 'history', 'wallet', 'settings'].includes(state.tab));
+    const more = $('#tabbar [data-more]'); if (more) more.classList.toggle('on', !searching && ['scorers', 'matches', 'history', 'canaux', 'wallet', 'settings'].includes(state.tab));
     liveBadge();
     // une seule mise à jour gagne si plusieurs rendus se chevauchent (frappe rapide dans la recherche)
     const tok = ++renderTok;
     const put = html => { if (tok === renderTok) view.innerHTML = html; };
     if (searching) { put(await renderSearch().catch(e => { console.error(e); return `<div class="empty">Erreur de recherche : ${esc(e.message)}</div>`; })); return; }
     if (state.tab === 'history') { put(await renderHistory()); return; }
+    if (state.tab === 'canaux') { put('<div class="empty">Relecture des messages des canaux…</div>'); put(await App.canaux.render().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; })); return; }
     if (state.tab === 'home') { const h = await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); App.club.fill().catch(() => {}); } return; }
     if (state.tab === 'wallet') { put(await renderWallet()); return; }
     if (state.tab === 'settings') { view.innerHTML = await renderSettings(); App.compte.fill(); return; }

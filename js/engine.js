@@ -622,5 +622,5 @@ App.engine = (() => {
     return v.played;
   }
 
-  return { run, loadDay, catchUp, fillOdds, settleAll, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
+  return { run, loadDay, catchUp, fillOdds, settleAll, settleBet, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
 })();
