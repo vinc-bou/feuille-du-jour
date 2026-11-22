@@ -278,7 +278,7 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795073024.6527877
+"stream_at": 1795360915.3915434
 },
 "Portugal · Segunda Liga": {
 "fr": [],
@@ -870,7 +870,7 @@
 "https://dazngroup.com/?p=5052"
 ],
 "at": 1795159403.5519247,
-"stream_at": 1795332153.7939968
+"stream_at": 1795360915.3915434
 },
 "France · Proligue": {
 "fr": [
@@ -905,7 +905,7 @@
 "https://sport.ua/news/904789-gde-smotret-onlayn-match-chempionata-ukrainy-epitsentr-bukovina"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795332153.7939968
+"stream_at": 1795360915.3915434
 },
 "Eredivisie": {
 "fr": [
@@ -936,7 +936,7 @@
 "https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795332153.7939968
+"stream_at": 1795360915.3915434
 },
 "Serie A": {
 "fr": [
@@ -958,7 +958,7 @@
 "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795332153.7939968
+"stream_at": 1795360915.3915434
 },
 "Pro League": {
 "fr": [
@@ -980,6 +980,10 @@
 {
 "country": "Belgium",
 "ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
 }
 ],
 "none": false,
@@ -992,7 +996,7 @@
 "https://www.dazn.com/fr-BE/help/articles/16184063399709"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795332153.7939968
+"stream_at": 1795360915.3915434
 },
 "Germany · 3. Liga": {
 "fr": [],
@@ -1015,7 +1019,7 @@
 "https://presseportal.de/pm/147981/6395100"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795332153.7939968
+"stream_at": 1795360915.3915434
 },
 "LaLiga": {
 "fr": [
@@ -1059,6 +1063,6 @@
 "https://aarau24.ch/articles/394447-so-streamst-du-die-super-league-und-challenge-league-im-ausland"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795332153.7939968
+"stream_at": 1795360915.3915434
 }
 }
