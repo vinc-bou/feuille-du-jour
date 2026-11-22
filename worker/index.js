@@ -177,8 +177,9 @@ async function api(req, env, me, path) {
     await putUser(env, me.id, u);
     return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json', ...SEC, 'Set-Cookie': await cookieFor(env, me.id, u.v) } });
   }
+  if (path === 'api/canaux/relire' && me.admin && req.method === 'POST') return json(await relireCanaux(env, new URL(req.url).searchParams.get('essai') === '1'));
   if (path === 'api/canaux' && me.admin && req.method === 'GET') { // derniers messages reçus des canaux (plus récents d'abord)
-    const ks = (await env.DB.list({ prefix: 'c:', limit: 300 })).keys;
+    const ks = (await env.DB.list({ prefix: 'c:', limit: 1000 })).keys;
     const out = [];
     for (const k of ks) { const v = await env.DB.get(k.name, 'json'); if (v) out.push(v); }
     return json({ n: out.length, messages: out });
@@ -294,90 +295,180 @@ async function canal(req, env, ctx) {
 }
 
 /* Cerveau É11 complet : contre-analyse d'un prono de canal avec l'analyse du jour (en-ligne/dernier.json).
-   Pour chaque ligne du message : match reconnu (noms des équipes / joueurs), type de pari (victoire, nul, double chance,
-   plus/moins, les deux marquent, handicap, buteur), cote annoncée. Verdict : Suivre (cote ≥ cote minimum de l'app),
-   Ne pas suivre (en dessous, ou l'app est contre), Prendre seulement à X ou plus (pas de cote), Attendre (buteur avant
-   la compo), Non reconnu. Résultat rangé avec le message (journal canal par canal) et envoyé sur le téléphone (ntfy). */
-const nrm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9.,+\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
-const STOPW = new Set(['fc', 'cf', 'sc', 'ac', 'as', 'club', 'de', 'la', 'le', 'les', 'real', 'city', 'united', 'sporting', 'athletic', 'stade', 'olympique', 'racing', 'union', 'team', 'basket', 'the']);
+   Pour chaque ligne du message : match reconnu (équipes, joueurs de tennis, buteurs), type de pari (victoire, nul, double
+   chance, plus/moins, buts d'équipe, les deux marquent, handicap, buteur), cote annoncée (« @1,85 », « à 1,85 »,
+   « cote 1,85 », « (1,85) », nombre en fin de ligne). Les rubriques (« _BUTEURS », « LES DEUX ÉQUIPES MARQUENT ») valent
+   pour les lignes qui suivent ; les lignes « Combiné @3,00 » ne sont pas des paris en plus.
+   Paris foot absents du fichier (il ne garde qu'une partie des marchés) : recalculés par la grille de Poisson du match.
+   Verdict : Suivre (cote ≥ cote minimum de l'app), Ne pas suivre (en dessous, ou l'app est contre), Prendre seulement à X
+   ou plus (pas de cote), Attendre (buteur avant la compo), Non reconnu. Chaque pari reconnu garde de quoi être réglé
+   (settle, ref, ts) : l'onglet Canaux de l'app compare canal et Analyste, résultats à l'appui. */
+const nrm = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9.,+\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const STOPW = new Set(['fc', 'cf', 'sc', 'ac', 'as', 'club', 'de', 'la', 'le', 'les', 'real', 'city', 'united', 'sporting', 'athletic', 'stade', 'olympique', 'racing', 'union', 'team', 'basket', 'the', 'ville']);
 const words = s => { const all = nrm(s).split(' ').filter(w => /[a-z]/.test(w) && !STOPW.has(w)); const long = all.filter(w => w.length >= 4); return long.length ? long : all.filter(w => w.length >= 3); };
 const ERRK = { '1x2': 0.05, dc: 0.04, win: 0.05, tot: 0.06, team: 0.07, btts: 0.06, hcp: 0.06, scorer: 0.12, games: 0.07, set1: 0.06 };
 const odx = x => x.toFixed(2).replace('.', ',');
-async function verdict(env, key, rec) {
-  const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/dernier.json?ref=main`, {
-    headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'L-Analyste-worker' } });
-  if (!r.ok) return;
-  const d = await r.json(), now = Date.now();
-  const bets = [...(d.top || []), ...(d.others || [])].filter(b => b && b.settle && b.ts > now - 3 * 3600e3);
-  // noms par analyse
+const wre = w => new RegExp(`\\b${w}\\b`);
+// cote annoncée dans la ligne brute
+function oddOf(line) {
+  const m = line.match(/(?:@\s*|cote\s*:?\s*|\bx\s?|(?:^|\s)[àa]\s+|\()(\d{1,2}[.,]\d{1,2})\b/i) || line.match(/(\d{1,2}[.,]\d{2})\s*\)?\s*[^\w\s]*\s*$/u);
+  const v = m ? parseFloat(m[1].replace(',', '.')) : null;
+  return v && v >= 1.01 && v <= 50 ? { v, rest: line.replace(m[0], ' ') } : { v: null, rest: line };
+}
+// paris foot recalculés depuis les buts attendus du match (même modèle que l'app : Poisson indépendant)
+function poisBets(a, base) {
+  if (!a || a.sport !== 'soccer' || !a.lh || !a.la) return [];
+  const P = (l, n) => { const o = []; let p = Math.exp(-l); for (let k = 0; k <= n; k++) { o.push(p); p *= l / (k + 1); } return o; };
+  const H = P(a.lh, 10), A = P(a.la, 10), m = a.match, N = { h: m.h.short, a: m.a.short };
+  const sum = f => { let s = 0; H.forEach((x, i) => A.forEach((y, j) => { if (f(i, j)) s += x * y; })); return s; };
+  const mk = (label, p, settle) => ({ ...base, label, p, settle, gen: true });
+  const out = [mk('Les deux équipes marquent', sum((i, j) => i > 0 && j > 0), { k: 'btts', sel: true }), mk('Les deux équipes marquent : non', sum((i, j) => !(i > 0 && j > 0)), { k: 'btts', sel: false }),
+    mk(`Victoire ${N.h}`, sum((i, j) => i > j), { k: '1x2', sel: '1' }), mk('Match nul', sum((i, j) => i === j), { k: '1x2', sel: 'X' }), mk(`Victoire ${N.a}`, sum((i, j) => i < j), { k: '1x2', sel: '2' }),
+    mk(`${N.h} ou nul`, sum((i, j) => i >= j), { k: 'dc', sel: '1X' }), mk(`Nul ou ${N.a}`, sum((i, j) => i <= j), { k: 'dc', sel: 'X2' })];
+  for (const l of [0.5, 1.5, 2.5, 3.5, 4.5]) {
+    const o = sum((i, j) => i + j > l); out.push(mk(`+${String(l).replace('.', ',')} buts`, o, { k: 'tot', side: 'o', line: l }), mk(`-${String(l).replace('.', ',')} buts`, 1 - o, { k: 'tot', side: 'u', line: l }));
+    for (const w of ['h', 'a']) { const t = sum((i, j) => (w === 'h' ? i : j) > l); out.push(mk(`${N[w]} +${String(l).replace('.', ',')} buts`, t, { k: 'team', who: w, side: 'o', line: l }), mk(`${N[w]} -${String(l).replace('.', ',')} buts`, 1 - t, { k: 'team', who: w, side: 'u', line: l })); }
+  }
+  return out;
+}
+/* d = analyse du jour, texte = message, now = heure du message. Renvoie les lignes de verdict. */
+function lireMessage(d, texte, now) {
+  const all = [...(d.top || []), ...(d.others || [])].filter(b => b && b.settle && b.ts > now - 3 * 3600e3);
+  const byAi = new Map(); all.forEach(b => { (byAi.get(b.ai) || byAi.set(b.ai, []).get(b.ai)).push(b); });
+  const betsOf = i => {
+    const own = byAi.get(i) || []; if (!own.length) return own;
+    const a = d.analyses[i], base = { ai: i, ref: own[0].ref, ts: own[0].ts, matchName: own[0].matchName, sport: own[0].sport };
+    const gen = poisBets(a, base);
+    // tennis, basket… : le fichier ne garde parfois qu'un des deux vainqueurs, l'autre s'en déduit
+    const m = a.match || {}, nm = m.players ? m.players.map(p => p.name) : [m.h && m.h.short, m.a && m.a.short];
+    own.filter(o => o.settle.k === 'win').forEach(o => {
+      const other = typeof o.settle.who === 'number' ? 1 - o.settle.who : o.settle.who === 'h' ? 'a' : 'h', k = typeof other === 'number' ? other : other === 'h' ? 0 : 1;
+      gen.push({ ...base, label: `Victoire ${nm[k]}${/prolongation/.test(o.label) ? ' (prolongation incluse)' : ''}`, p: 1 - o.p, settle: { k: 'win', who: other }, gen: true });
+    });
+    return [...own, ...gen.filter(g => !own.some(o => JSON.stringify(o.settle) === JSON.stringify(g.settle)))];
+  };
   const names = (d.analyses || []).map((a, i) => {
-    const m = a.match || {};
+    const m = (a && a.match) || {};
     const sides = m.players ? m.players.map(p => p.name) : [m.h && (m.h.name + ' ' + m.h.short + ' ' + (m.h.abbr || '')), m.a && (m.a.name + ' ' + m.a.short + ' ' + (m.a.abbr || ''))];
     return { i, a, sides: sides.map(s => words(s)) };
-  });
-  const lines = String(rec.texte).split(/\n+/).map(l => l.trim()).filter(Boolean).slice(0, 12);
+  }).filter(n => n.a);
+  // buteurs connus du jour : nom de famille -> matchs
+  const scorers = all.filter(b => b.settle.k === 'scorer').map(b => ({ b, ws: words(b.settle.pn) }));
+  const lines = String(texte).split(/\n+/).map(l => l.trim()).filter(Boolean).slice(0, 80);
   const legs = [];
-  let ctxMatch = null; // un message peut nommer le match une fois puis lister les paris
-  const hasBets = new Set(bets.map(b => b.ai));
+  let ctxMatch = null, section = '';
   for (const line of lines) {
-    const t = nrm(line);
+    // t = ligne sans la cote (sinon « @1,55 » passerait pour une ligne « 1,5 »)
+    const { v: odd, rest } = oddOf(line), t = nrm(rest);
+    if (!t) continue;
+    // rubrique : vaut pour les lignes suivantes
+    if (!odd && t.length < 60) {
+      if (/buteur/.test(t)) { section = 'buteur'; continue; }
+      if (/(deux|2) equipes marquent|btts|ldem/.test(t) && !names.some(n => n.sides.some(ws => ws.some(w => wre(w).test(t))))) { section = 'btts'; continue; }
+      if (/^_|^cotes? de|^nos selections|^tennis|^basket/.test(t)) { section = /tennis|basket/.test(t) ? '' : section; continue; }
+    }
+    if (/combine|combo/.test(t)) continue; // « Combiné @3,00 » : la cote du combiné, pas un pari de plus
+    const tt = section && !/buteur|marque|equipes|btts|ldem|nul|victoire|gagne|plus de|moins de|over|under|handicap|\d[.,]5/.test(t) ? `${t} ${section === 'btts' ? 'ldem' : 'buteur'}` : t;
     // matchs nommés : le plus de noms, puis analysé aujourd'hui, puis le plus proche dans le temps
-    const found = names.map(n => { const hit = n.sides.map(ws => ws.some(w => new RegExp(`\\b${w}\\b`).test(t))); return { ...n, hit, sc: hit.filter(Boolean).length }; })
-      .filter(n => n.sc).sort((x, y) => y.sc - x.sc || hasBets.has(y.i) - hasBets.has(x.i) || Math.abs((x.a.match || {}).ts - now) - Math.abs((y.a.match || {}).ts - now));
-    const oddM = line.match(/(?:@|cote\s*:?\s*|\bx\s?)(\d{1,2}[.,]\d{1,2})/i) || line.match(/(\d{1,2}[.,]\d{2})\s*$/);
-    const odd = oddM ? parseFloat(oddM[1].replace(',', '.')) : null;
+    let found = names.map(n => {
+      const pos = n.sides.map(ws => { let p = -1; ws.forEach(w => { const m = t.match(wre(w)); if (m && (p < 0 || m.index < p)) p = m.index; }); return p; });
+      const hit = pos.map(p => p >= 0); return { ...n, hit, pos, sc: hit.filter(Boolean).length };
+    }).filter(n => n.sc).sort((x, y) => y.sc - x.sc || byAi.has(y.i) - byAi.has(x.i) || Math.abs((x.a.match || {}).ts - now) - Math.abs((y.a.match || {}).ts - now));
+    // pas d'équipe nommée : un buteur du jour ? (« Schick @1,55 », « Jackson @2,20 (Aston Villa) »)
+    let player = null;
+    if (!found.length || /buteur|marque|decisif/.test(tt)) {
+      const sc = scorers.filter(s => s.ws.some(w => w.length >= 4 && wre(w).test(t)));
+      if (sc.length) { player = sc; if (!found.length) { const ai = new Set(sc.map(s => s.b.ai)); found = names.filter(n => ai.has(n.i)).map(n => ({ ...n, hit: [false, false], pos: [-1, -1], sc: 0 })); } }
+    }
     const num = (t.match(/(\d+[.,]5)/) || [])[1]; const L = num ? parseFloat(num.replace(',', '.')) : null;
-    const intent = /buteur|marque|score|equipes|btts|ldem|nul|draw|double chance|victoire|gagne|vainqueur|win|plus de|moins de|over|under|handicap|\d[.,]5/.test(t);
+    const intent = /buteur|marque|score|equipes|btts|ldem|nul|draw|double chance|victoire|gagne|vainqueur|win|plus de|moins de|over|under|handicap|decisif|\d[.,]5/.test(tt);
     if (found.length && !intent && !odd) { ctxMatch = found[0]; continue; } // ligne-titre : « Bayern - Cologne »
-    if (found.length) ctxMatch = found[0]; else if (!ctxMatch) continue;
+    // sans match nommé ni cote, une ligne n'est un pari que si elle le dit elle-même (pas seulement par sa rubrique)
+    if (found.length) ctxMatch = found[0]; else if (!ctxMatch || !(odd || (intent && tt === t))) continue;
     const tries = found.length ? found.slice(0, 4) : [ctxMatch];
     const over = /(\+\s*\d|plus de|over|\bo\s?\d)/.test(t), under = /(moins de|under|\bu\s?\d|(^|\s)-\s*\d)/.test(t);
     const lab = b => nrm(b.label);
-    let b = null, M = tries[0];
+    let b = null, M = tries[0], why = '';
     for (const TM of tries) {
-    M = TM;
-    const mine = bets.filter(x => x.ai === M.i);
-    if (!mine.length) continue;
-    const sideOf = () => { const h = M.hit.findIndex(Boolean); return M.hit.filter(Boolean).length === 1 ? h : -1; };
-    let cand = [];
-    const sideName = k => (M.sides[k] || []);
-    if (/buteur|marque|to score|anytime/.test(t) && !/equipes marquent/.test(t)) cand = mine.filter(b => b.settle.k === 'scorer' && words(b.settle.pn).some(w => t.includes(w)));
-    else if (/(deux|2) equipes marquent|btts|ldem|both teams/.test(t)) cand = mine.filter(b => b.settle.k === 'btts' && b.settle.sel === !/\bnon\b|\bno\b/.test(t));
-    else if (/ ou nul|nul ou |double chance|\b1x\b|\bx2\b/.test(t)) {
-      const k = sideOf(); cand = mine.filter(b => b.settle.k === 'dc' && (k < 0 || sideName(k).some(w => lab(b).includes(w))));
-    } else if (L != null && (over || under) && !/handicap|hcp/.test(t)) {
-      const k = sideOf(), side = over && !under ? 'o' : 'u';
-      // une seule équipe nommée (« Pau -2,5 buts ») : d'abord les buts de cette équipe, sinon le total du match
-      if (k >= 0) cand = mine.filter(b => b.settle.k === 'team' && b.settle.line === L && b.settle.side === side && sideName(k).some(w => lab(b).includes(w)));
-      if (!cand.length) cand = mine.filter(b => ['tot', 'games'].includes(b.settle.k) && b.settle.line === L && b.settle.side === side);
-      if (!cand.length && k >= 0) cand = mine.filter(b => b.settle.k === 'team' && b.settle.line === L && b.settle.side === side && sideName(k).some(w => lab(b).includes(w)));
-      if (!cand.length && k >= 0) cand = mine.filter(b => ['hcp', 'ghcp'].includes(b.settle.k) && Math.abs(b.settle.line) === L && sideName(k).some(w => lab(b).includes(w)));
-    } else if (/\bnul\b|\bdraw\b/.test(t) && !/victoire|gagne/.test(t)) cand = mine.filter(b => b.settle.k === '1x2' && b.settle.sel === 'X');
-    else {
-      const k = sideOf();
-      if (k >= 0) cand = mine.filter(b => ['1x2', 'win'].includes(b.settle.k) && b.settle.sel !== 'X' && sideName(k).some(w => lab(b).includes(w)));
+      M = TM;
+      const mine = betsOf(M.i);
+      if (!mine.length) continue;
+      // côté visé : celui nommé, ou le premier nommé quand les deux le sont (« Zverev à 1,47 contre Medvedev »)
+      const sideOf = () => { const h = M.hit.map((x, k) => x ? k : -1).filter(k => k >= 0); return h.length === 1 ? h[0] : h.length === 2 ? (M.pos[0] <= M.pos[1] ? 0 : 1) : -1; };
+      const sideName = k => (M.sides[k] || []);
+      let cand = [];
+      if (/decisif/.test(tt)) { why = 'pari « décisif » (but ou passe) non calculé par l’app'; continue; }
+      if (/(deux|2) equipes marquent|btts|ldem/.test(tt) && L != null && (over || under)) { why = 'pari double (les deux marquent + buts) non calculé par l’app'; continue; }
+      if (/buteur|marque|to score|anytime/.test(tt) && !/equipes marquent/.test(tt)) cand = mine.filter(x => x.settle.k === 'scorer' && words(x.settle.pn).some(w => wre(w).test(t)));
+      else if (/(deux|2) equipes marquent|btts|ldem|both teams/.test(tt)) cand = mine.filter(x => x.settle.k === 'btts' && x.settle.sel === !/\bnon\b|\bno\b/.test(t));
+      else if (/ ou nul|nul ou |double chance|\b1x\b|\bx2\b/.test(t)) {
+        const k = sideOf(); cand = mine.filter(x => x.settle.k === 'dc' && x.settle.sel !== '12' && (k < 0 || sideName(k).some(w => lab(x).includes(w))));
+      } else if (L != null && (over || under) && !/handicap|hcp/.test(t)) {
+        const k = sideOf(), side = over && !under ? 'o' : 'u', one = M.hit.filter(Boolean).length === 1;
+        // une seule équipe nommée (« Pau -2,5 buts ») : d'abord les buts de cette équipe, sinon le total du match
+        if (one) cand = mine.filter(x => x.settle.k === 'team' && x.settle.line === L && x.settle.side === side && sideName(k).some(w => lab(x).includes(w)));
+        if (!cand.length) cand = mine.filter(x => ['tot', 'games'].includes(x.settle.k) && x.settle.line === L && x.settle.side === side);
+        if (!cand.length && k >= 0) cand = mine.filter(x => ['hcp', 'ghcp'].includes(x.settle.k) && Math.abs(x.settle.line) === L && sideName(k).some(w => lab(x).includes(w)));
+      } else if (/\bnul\b|\bdraw\b/.test(t) && !/victoire|gagne/.test(t)) cand = mine.filter(x => x.settle.k === '1x2' && x.settle.sel === 'X');
+      else {
+        const k = sideOf();
+        if (k >= 0) cand = mine.filter(x => ['1x2', 'win'].includes(x.settle.k) && x.settle.sel !== 'X' && sideName(k).some(w => lab(x).includes(w)));
+      }
+      b = cand.sort((x, y) => y.p - x.p)[0] || null;
+      if (b) break;
     }
-    b = cand.sort((x, y) => y.p - x.p)[0] || null;
-    if (b) break;
-    }
-    if (!b && !tries.some(TM => hasBets.has(TM.i))) { legs.push({ line, v: 'nr', why: 'match déjà commencé ou non analysé par l’app' }); continue; }
-    if (!b) { legs.push({ line, v: 'nr', match: M.a.match && (M.a.match.h ? `${M.a.match.h.short} - ${M.a.match.a.short}` : ''), why: 'pari non reconnu ou non calculé' }); continue; }
+    const mName = M.a.match && (M.a.match.players ? M.a.match.players.map(p => p.name).join(' - ') : M.a.match.h ? `${M.a.match.h.short} - ${M.a.match.a.short}` : '');
+    if (!b && !tries.some(TM => byAi.has(TM.i))) { legs.push({ line, odd, v: 'nr', match: mName, why: 'match déjà commencé ou non analysé par l’app' }); continue; }
+    if (!b) { legs.push({ line, odd, v: 'nr', match: mName, why: why || (player ? 'buteur non calculé pour ce match' : 'pari non reconnu ou non calculé') }); continue; }
     const fair = 1 / b.p, mo = fair * (1 + (ERRK[b.settle.k] || 0.07) * 1.4);
-    const leg = { line, label: b.label, match: b.matchName, p: b.p, fair, min: mo, odd };
+    const leg = { line, label: b.label, match: b.matchName || mName, p: b.p, fair, min: mo, odd, settle: b.settle, ref: b.ref, ts: b.ts, sport: b.sport || M.a.sport, gen: !!b.gen };
     if (b.settle.k === 'scorer' && b.ts - now > 90 * 60e3 && !odd) { leg.v = 'attendre'; leg.why = 'attendre la compo officielle'; }
     else if (!odd) { leg.v = 'mini'; leg.why = `seulement à ${odx(mo)} ou plus`; }
     else if (odd >= mo) { leg.v = 'suivre'; leg.edge = (b.p * odd - 1) * 0.6; leg.why = `cote ${odx(odd)} ≥ ${odx(mo)}`; }
     else { leg.v = 'non'; leg.why = b.p * odd - 1 > 0 ? `avantage trop mince : il faudrait ${odx(mo)}` : `l’app ne voit pas de valeur (juste ${odx(fair)})`; }
     legs.push(leg);
   }
-  if (!legs.length && /(@|cote|\d[.,]\d{2})/i.test(rec.texte)) legs.push({ line: String(rec.texte).split('\n')[0].slice(0, 80), v: 'nr', why: 'match introuvable dans l’analyse du jour' });
-  if (!legs.length) return;
+  if (!legs.length && /(@|cote|\d[.,]\d{2})/i.test(texte)) legs.push({ line: String(texte).split('\n')[0].slice(0, 80), v: 'nr', why: 'match introuvable dans l’analyse du jour' });
+  return legs;
+}
+// analyse du jour : dernier.json, ou le fichier d'un jour donné (relecture des anciens messages)
+async function analyseDu(env, day) {
+  const get = async f => { const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/${f}?ref=main`, { headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'L-Analyste-worker' } }); return r.ok ? r.json() : null; };
+  if (day) { const d = await get(`${day}.json`); if (d) return d; }
+  return get('dernier.json');
+}
+async function verdict(env, key, rec, opt = {}) {
+  const d = opt.d || await analyseDu(env, opt.day);
+  if (!d) return null;
+  const legs = lireMessage(d, rec.texte, opt.now || Date.now());
+  if (!legs.length) { if (opt.save !== false && opt.relire) await env.DB.put(key, JSON.stringify({ at: rec.at, canal: rec.canal, texte: rec.texte }), { expirationTtl: 180 * 86400 }); return legs; }
   const ICON = { suivre: '✅ Suivre', non: '❌ Ne pas suivre', mini: '⏳ Prendre à', attendre: '⏸ Attendre', nr: '❔ Non reconnu' };
   const msg = legs.map(l => l.v === 'nr' ? `❔ ${l.line.slice(0, 80)} : ${l.why}` : `${ICON[l.v]}${l.v === 'mini' ? '' : ' :'} ${l.label} (${l.match}) — l’app ${Math.round(l.p * 100)} %, ${l.why}${l.edge ? `, avantage ${Math.round(l.edge * 100)} %` : ''}`).join('\n');
   const main = legs.some(l => l.v === 'suivre') ? 'Suivre' : legs.some(l => l.v === 'non') ? 'Ne pas suivre' : legs.some(l => l.v === 'mini' || l.v === 'attendre') ? 'À surveiller' : 'Non reconnu';
-  await env.DB.put(key, JSON.stringify({ ...rec, verdict: main, legs }), { expirationTtl: 180 * 86400 });
-  if (env.NTFY_TOPIC) await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  if (opt.save !== false) await env.DB.put(key, JSON.stringify({ at: rec.at, canal: rec.canal, texte: rec.texte, verdict: main, legs }), { expirationTtl: 180 * 86400 });
+  if (!opt.silent && env.NTFY_TOPIC && legs.some(l => l.v !== 'nr')) await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ topic: env.NTFY_TOPIC, title: `${rec.canal || 'Canal'} → ${main}`, message: msg.slice(0, 3500), tags: [main === 'Suivre' ? 'white_check_mark' : main === 'Ne pas suivre' ? 'x' : 'hourglass'] }) });
+  return legs;
+}
+// jour (clé AAAAMMJJ, heure de Paris) d'un instant
+const dayKey = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
+/* Relecture des messages déjà reçus avec le lecteur actuel (administrateur) : chaque message est relu avec l'analyse de
+   SON jour, sans notification. ?essai=1 : rien n'est enregistré, on renvoie seulement le bilan. */
+async function relireCanaux(env, essai) {
+  const ks = (await env.DB.list({ prefix: 'c:', limit: 1000 })).keys;
+  const files = new Map(), st = { messages: 0, avecProno: 0, paris: 0, reconnus: 0, avecCote: 0, v: {} }, ex = [];
+  for (const k of ks) {
+    const rec = await env.DB.get(k.name, 'json'); if (!rec || !rec.texte) continue;
+    st.messages++;
+    const day = dayKey(rec.at);
+    if (!files.has(day)) files.set(day, await analyseDu(env, day));
+    const d = files.get(day); if (!d) continue;
+    const legs = await verdict(env, k.name, rec, { d, now: rec.at, silent: true, save: !essai, relire: true }) || [];
+    if (!legs.length) continue;
+    st.avecProno++; st.paris += legs.length;
+    legs.forEach(l => { st.v[l.v] = (st.v[l.v] || 0) + 1; if (l.v !== 'nr') st.reconnus++; if (l.odd) st.avecCote++; if (ex.length < 40) ex.push(`${rec.canal} | ${l.line.slice(0, 70)} | ${l.label || '-'} | cote ${l.odd || '-'} | ${l.v}${l.v === 'nr' ? ' : ' + l.why : ''}`); });
+  }
+  return { ...st, exemples: ex };
 }
 
 /* ---------- Alertes de situation en direct (cerveau É9) ----------
