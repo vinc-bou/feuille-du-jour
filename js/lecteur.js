@@ -44,7 +44,8 @@
      « 4/10 »), sinon niveau de confiance (« grosse confiance » 2, « confiance » 1,5, normal 1, « ⚠️ » 0,75,
      « pas une confiance », « risqué », « fun », rubrique grosses cotes 0,5). */
   function miseOf(line, t, risky) {
-    const pc = line.match(/(\d+(?:[.,]\d+)?)\s*%/) || t.match(/\bmise\s*:?\s*(\d+(?:[.,]\d+)?)\b/), on10 = t.match(/\b(\d{1,2})\s*\/\s*10\b/);
+    // « 2 % », « mise 3 », « Mise : 0.78U » (unités, comme Dorado)
+    const pc = line.match(/(\d+(?:[.,]\d+)?)\s*%/) || t.match(/\bmise\s*:?\s*(\d+(?:[.,]\d+)?)\s*(?:u\b|unites?\b|\b)/) || t.match(/\b(\d+(?:[.,]\d+)?)\s*u\b/), on10 = t.match(/\b(\d{1,2})\s*\/\s*10\b/);
     if (pc) { const v = parseFloat(pc[1].replace(',', '.')); if (v > 0 && v <= 10) return { mise: v, conf: `mise annoncée ${pc[1]} %` }; }
     if (on10) { const v = +on10[1]; if (v > 0 && v <= 10) return { mise: Math.max(0.5, v / 4), conf: `confiance ${v}/10` }; }
     if (/pas (une |de )?confiance|pas (un |de )?safe|risque|risqu|petite mise|\bfun\b|folie|tentative|a tenter|outsider/.test(t)) return { mise: 0.5, conf: 'faible confiance' };
@@ -95,7 +96,7 @@
       if (/combine|combo/.test(t)) continue; // « Combiné @3,00 » : la cote du combiné, pas un pari de plus
       // ligne de commentaire juste après un prono (« 💡 Pas une confiance… ») : elle règle la mise de ce prono
       const last = legs[legs.length - 1];
-      if (!odd && last && last.label && last.conf === 'mise normale' && last.line === prevLine && /confiance|safe|banco|risqu|fun\b|petite mise/.test(t)) { Object.assign(last, miseOf(line, t, false)); prevLine = line; continue; }
+      if (!odd && last && last.label && last.conf === 'mise normale' && last.line === prevLine && /confiance|safe|banco|risqu|fun\b|petite mise|\bmise\b/.test(t)) { Object.assign(last, miseOf(line, t, false)); prevLine = line; continue; }
       prevLine = line;
       const tt = section && !/buteur|marque|equipes|btts|ldem|nul|victoire|gagne|plus de|moins de|over|under|handicap|\d[.,]5/.test(t) ? `${t} ${section === 'btts' ? 'ldem' : 'buteur'}` : t;
       // matchs nommés : le plus de noms, puis analysé aujourd'hui, puis le plus proche dans le temps
@@ -160,5 +161,5 @@
     if (!legs.length && /(@|cote|\d[.,]\d{2})/i.test(texte)) legs.push({ line: String(texte).split('\n')[0].slice(0, 80), v: 'nr', why: 'match introuvable dans l’analyse du jour' });
     return legs;
   }
-  globalThis.Lecteur = { nrm, words, oddOf, poisBets, lireMessage, ERRK, odx };
+  globalThis.Lecteur = { nrm, words, oddOf, poisBets, lireMessage, miseOf, ERRK, odx };
 })();
