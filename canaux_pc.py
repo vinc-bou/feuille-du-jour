@@ -17,6 +17,7 @@ Ensuite : « Canaux PC.bat » (fenêtre réduite) ou démarrage automatique avec
 Options : --connexion (première connexion, fenêtre visible)  --liste (affiche les canaux reconnus et quitte)
 """
 import asyncio
+import json
 import os
 import sys
 import time
@@ -84,9 +85,27 @@ def token():
     return open(p, encoding='utf-8').read().strip()
 
 
-def send(name, text, tok):
-    """Texte brut vers le Worker (le plus robuste) ; 3 essais."""
-    url = WORKER + '?' + urllib.parse.urlencode({'canal': name})
+ETAT = os.path.join(HERE, 'resultats', 'canaux-pc-etat.json')  # dernier message transmis de chaque canal
+
+
+def etat_lire():
+    try:
+        return json.load(open(ETAT, encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def etat_ecrire(e):
+    os.makedirs(os.path.dirname(ETAT), exist_ok=True)
+    json.dump(e, open(ETAT, 'w', encoding='utf-8'))
+
+
+def send(name, text, tok, at=None):
+    """Texte brut vers le Worker (le plus robuste) ; 3 essais. at = heure du message (ms) pour un message rattrapé."""
+    q = {'canal': name}
+    if at:
+        q['at'] = str(int(at))
+    url = WORKER + '?' + urllib.parse.urlencode(q)
     for i in range(3):
         try:
             req = urllib.request.Request(url, data=text.encode('utf-8'), method='POST',
@@ -105,7 +124,8 @@ async def main():
     from telethon import TelegramClient, events
     api_id, api_hash = read_conf()
     tok = token()
-    client = TelegramClient(os.path.join(HERE, 'canaux_pc'), api_id, api_hash)
+    # reconnexion sans limite (mise en veille du PC, coupure internet) : sinon le programme s'arrête en silence
+    client = TelegramClient(os.path.join(HERE, 'canaux_pc'), api_id, api_hash, connection_retries=None, retry_delay=15, auto_reconnect=True)
     if '--connexion' in sys.argv:
         await client.start()  # demande le numéro puis le code (dans cette fenêtre)
     else:
@@ -137,28 +157,69 @@ async def main():
         await client.disconnect()
         return
 
+    etat = etat_lire()
+
     @client.on(events.NewMessage(chats=list(ids.keys())))
     async def on_msg(ev):
         text = (ev.raw_text or '').strip()
+        etat[str(ev.chat_id)] = max(ev.id, etat.get(str(ev.chat_id), 0)); etat_ecrire(etat)
         if len(text) < 4:  # image seule, autocollant : rien à analyser
             return
         name = ids.get(ev.chat_id) or canal_of(getattr(ev.chat, 'title', ''))
         st = await asyncio.to_thread(send, name, text[:4000], tok)
         log(f'{name} : message transmis ({st}) — {text[:70].replace(chr(10), " ")}')
 
+    # rattrapage : messages publiés pendant que l'écoute était arrêtée (PC éteint, veille), 36 h au plus, 40 par canal
+    depuis = time.time() - 36 * 3600
+    if not etat:  # première fois : on repart du dernier message transmis noté au journal (pas de doublons)
+        try:
+            for line in reversed(open(LOG, encoding='utf-8').read().splitlines()):
+                if 'message transmis' in line:
+                    t = time.mktime(time.strptime(f'{time.localtime().tm_year} {line[:14]}', '%Y %d/%m %H:%M:%S'))
+                    depuis = max(depuis, t + 1)
+                    break
+        except Exception:
+            pass
+    n = 0
+    for cid, name in ids.items():
+        last = etat.get(str(cid), 0)
+        msgs = []
+        async for m in client.iter_messages(cid, limit=40, min_id=last):
+            if m.date.timestamp() < depuis:
+                break
+            msgs.append(m)
+        for m in reversed(msgs):
+            text = (m.raw_text or '').strip()
+            etat[str(cid)] = max(m.id, etat.get(str(cid), 0))
+            if len(text) < 4:
+                continue
+            st = await asyncio.to_thread(send, name, text[:4000], tok, m.date.timestamp() * 1000)
+            n += 1
+            log(f'{name} : message rattrapé ({st}) — {text[:60].replace(chr(10), " ")}')
+        etat_ecrire(etat)
+    if n:
+        log(f'{n} message(s) rattrapé(s).')
+
     log('Écoute en cours (lecture seule). Pour arrêter : « Arreter canaux PC.bat ».')
     await client.run_until_disconnected()
+    log('Connexion à Telegram perdue.')
 
 
 if __name__ == '__main__':
-    try:
-        asyncio.run(main())
-    except KeyboardInterrupt:
-        pass
-    except SystemExit as e:  # sans fenêtre (pythonw), le message ne se verrait pas : on l'écrit au journal
-        if e.code not in (None, 0):
-            log(f'Arrêt : {e.code}')
-        raise
-    except Exception as e:
-        log(f'Arrêt sur erreur : {e!r}')
-        raise
+    one_shot = '--connexion' in sys.argv or '--liste' in sys.argv
+    while True:
+        try:
+            asyncio.run(main())
+        except KeyboardInterrupt:
+            break
+        except SystemExit as e:  # sans fenêtre (pythonw), le message ne se verrait pas : on l'écrit au journal
+            if e.code not in (None, 0):
+                log(f'Arrêt : {e.code}')
+            raise
+        except Exception as e:
+            log(f'Erreur : {e!r}')
+        if one_shot:
+            break
+        # la connexion a lâché (veille, coupure) : on relance l'écoute au lieu de s'arrêter
+        log('Nouvelle tentative dans 30 secondes.')
+        time.sleep(30)

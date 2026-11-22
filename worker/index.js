@@ -288,9 +288,12 @@ async function canal(req, env, ctx) {
     if (await env.DB.get(dk)) return json({ ok: true, doublon: true });
     await env.DB.put(dk, '1', { expirationTtl: 1800 });
   }
-  const at = Date.now(), key = 'c:' + String(9e15 - at).padStart(16, '0') + ':' + hex(crypto.getRandomValues(new Uint8Array(3)));
+  // ?at= : heure réelle d'un message rattrapé (écoute du PC relancée après une coupure), 3 jours au plus
+  const now = Date.now(), atq = +q.get('at'), at = atq > now - 3 * 864e5 && atq <= now ? atq : now;
+  const key = 'c:' + String(9e15 - at).padStart(16, '0') + ':' + hex(crypto.getRandomValues(new Uint8Array(3)));
   await env.DB.put(key, JSON.stringify({ at, canal: name, texte: txt }), { expirationTtl: 180 * 86400 });
-  if (ctx) ctx.waitUntil(verdict(env, key, { at, canal: name, texte: txt }).catch(() => null));
+  // message rattrapé de plus de 3 h : verdict enregistré, sans notification (pas d'avalanche d'alertes périmées)
+  if (ctx) ctx.waitUntil(verdict(env, key, { at, canal: name, texte: txt }, { now: at, silent: now - at > 3 * 3600e3 }).catch(() => null));
   return json({ ok: true });
 }
 
