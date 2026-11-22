@@ -865,10 +865,12 @@
 "none": false,
 "sources": [
 "https://www.echosdunet.net/tv/actualites/basket-dazn-novembre-2026-betclic-elite-champions-league-liga-endesa",
-"https://www.universfreebox.com/article/568235/dazn-va-diffuser-le-championnat-de-france-de-basket-jusquen-2029"
+"https://www.universfreebox.com/article/568235/dazn-va-diffuser-le-championnat-de-france-de-basket-jusquen-2029",
+"https://parisbasketball.com/en/fixtures/",
+"https://dazngroup.com/?p=5052"
 ],
 "at": 1795159403.5519247,
-"stream_at": 1795187908.0231454
+"stream_at": 1795332153.7939968
 },
 "France · Proligue": {
 "fr": [
@@ -883,5 +885,180 @@
 ],
 "at": 1795187908.0231454,
 "stream_at": 1795187908.0231454
+},
+"Ukraine · Premier League": {
+"fr": [],
+"other": [
+{
+"country": "Ukraine",
+"ch": "UPL.TV"
+},
+{
+"country": "Ukraine",
+"ch": "MEGOGO (UPL.TV)"
+}
+],
+"none": false,
+"sources": [
+"https://ogo.ua/veres-zigraye-z-bukovynoyu-u-rivnomu-koly-pochatok-matchu-ta-de-dyvytysya-translyacziyu/",
+"https://www.ua-football.com/ua/ukrainian/high/1795244171-veres-bukovina-de-i-koli-divitisya-onlayn-live-pryamu-videotranslyaciyu-matchu-chempionatu-ukrayini.html",
+"https://sport.ua/news/904789-gde-smotret-onlayn-match-chempionata-ukrainy-epitsentr-bukovina"
+],
+"at": 1795332153.7939968,
+"stream_at": 1795332153.7939968
+},
+"Eredivisie": {
+"fr": [
+"DAZN",
+"DAZN (streaming)"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 3"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN app (streaming)"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN 1"
+}
+],
+"none": false,
+"sources": [
+"https://www.nrmagazine.com/?p=41164",
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
+"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
+"https://eredivisie.nl/competitie/live/",
+"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
+],
+"at": 1795332153.7939968,
+"stream_at": 1795332153.7939968
+},
+"Serie A": {
+"fr": [
+"DAZN",
+"DAZN (streaming)"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+}
+],
+"none": false,
+"sources": [
+"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
+"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
+"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
+"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
+"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw"
+],
+"at": 1795332153.7939968,
+"stream_at": 1795332153.7939968
+},
+"Pro League": {
+"fr": [
+"DAZN"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"at": 1795332153.7939968,
+"stream_at": 1795332153.7939968
+},
+"Germany · 3. Liga": {
+"fr": [],
+"other": [
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (app et streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-22-11-2026-546587.html",
+"https://www.magentasport.de/",
+"https://fussballgucken.info/team/1-fc-saarbruecken",
+"https://presseportal.de/pm/147981/6395100"
+],
+"at": 1795332153.7939968,
+"stream_at": 1795332153.7939968
+},
+"LaLiga": {
+"fr": [
+"DAZN",
+"Disney+"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "M+ LaLiga (Movistar)"
+}
+],
+"none": false,
+"sources": [
+"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
+"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad"
+],
+"at": 1795332153.7939968,
+"stream_at": 0
+},
+"Switzerland · Super League": {
+"fr": [],
+"other": [
+{
+"country": "Switzerland",
+"ch": "blue Sport"
+},
+{
+"country": "Switzerland",
+"ch": "blue Sport (livestream, blue TV)"
+}
+],
+"none": false,
+"sources": [
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://www.livesoccertv.com/competitions/switzerland/super-league/",
+"https://www.fussball-im-tv.ch/sender/blue-sport-f",
+"https://fussballgucken.info/live-fussball-schweiz",
+"https://aarau24.ch/articles/394447-so-streamst-du-die-super-league-und-challenge-league-im-ausland"
+],
+"at": 1795332153.7939968,
+"stream_at": 1795332153.7939968
 }
 }
