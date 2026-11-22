@@ -36,6 +36,9 @@
   /* Situation à signaler. a = analyse (sport, match, fav, lh/la/fh, bestOf) ; s = état normalisé :
      foot {min, gh, ga, ht} ; tennis {sets: [[jeux joueur 0, jeux joueur 1], …] terminés} ; basket {ph, pa, fracRem, per, brk} */
   function situation(a, s) {
+  // toutes les issues avec leur cote minimum en live, de la plus probable à la moins probable : l'app ne voit pas
+  // la cote live, c'est à toi de prendre l'issue que Winamax paie au-dessus de son minimum (souvent l'autre équipe)
+  const offre = l => l.filter(([, p]) => p >= 0.05 && p <= 0.97).sort((x, y) => y[1] - x[1]).map(([n, p]) => `${n} ${Math.round(p * 100)} % → cote mini ${od(minOdd(p))}`).join(' · ');
     if (!a || !s || !a.fav) return null;
     if (a.sport === 'soccer' && a.lh && a.la) {
       const F = a.fav.side, fav = F === 'h' ? a.match.h : a.match.a, pre = F === 'h' ? a.p1 : a.p2;
@@ -46,7 +49,8 @@
       const P = soccerP(a.lh, a.la, a.fh || 0.45, s.ht ? 45 : s.min, s.gh, s.ga);
       const pw = F === 'h' ? P.p1 : P.p2, pdc = pw + P.pX;
       if (pw < 0.12 || pw > 0.9) return null;
-      return { key: `${s.gh}-${s.ga}`, p: pw, pre, min: minOdd(pw), txt: `${fav.short} ${behind ? 'est mené' : 'est accroché'} ${s.gh}-${s.ga} ${s.ht ? 'à la mi-temps' : `à la ${s.min}e`}. Avant-match ${Math.round(pre * 100)} %, maintenant ${Math.round(pw * 100)} %. Prends la victoire de ${fav.short} en live seulement à ${od(minOdd(pw))} ou plus${behind && pdc < 0.9 ? ` ; « ${fav.short} ou nul » à ${od(minOdd(pdc))} ou plus` : ''}.` };
+      const H = a.match.h.short, A = a.match.a.short, lead = s.gh > s.ga ? H : A;
+    return { key: `${s.gh}-${s.ga}`, p: pw, pre, min: minOdd(pw), txt: `${fav.short} ${behind ? 'est mené' : 'est accroché'} ${s.gh}-${s.ga} ${s.ht ? 'à la mi-temps' : `à la ${s.min}e`} (avant-match ${Math.round(pre * 100)} % pour ${fav.short}). Chances maintenant : ${offre([[`Victoire ${H}`, P.p1], ['Nul', P.pX], [`Victoire ${A}`, P.p2], ...(behind ? [[`${lead} ou nul`, (lead === H ? P.p1 : P.p2) + P.pX], [`${fav.short} ou nul`, pdc]] : [])])}. Prends seulement une issue payée au moins à sa cote mini sur Winamax.` };
     }
     if (a.sport === 'tennis' && s.sets) {
       const F = a.fav.side, pre = a.fav.pWin, bo = a.bestOf || 3;
@@ -55,7 +59,8 @@
       if (!(lost > won)) return null;
       const pw = tennisP(pre, bo, won, lost);
       if (pw < 0.12) return null;
-      return { key: `sets${won}-${lost}`, p: pw, pre, min: minOdd(pw), txt: `${a.fav.name} perd ${won}-${lost} en sets (${s.sets.map(x => `${x[0]}-${x[1]}`).join(' ')}). Avant-match ${Math.round(pre * 100)} %, maintenant ${Math.round(pw * 100)} %. Prends ${a.fav.name} en live seulement à ${od(minOdd(pw))} ou plus.` };
+      const pl = (a.players || ((a.match && a.match.players) || []).map(x => x.name)), other = pl.find(n => n && n !== a.fav.name) || 'l’adversaire';
+    return { key: `sets${won}-${lost}`, p: pw, pre, min: minOdd(pw), txt: `${a.fav.name} perd ${won}-${lost} en sets (${s.sets.map(x => `${x[0]}-${x[1]}`).join(' ')}), avant-match ${Math.round(pre * 100)} %. Chances maintenant : ${offre([[a.fav.name, pw], [other, 1 - pw]])}. Prends seulement un joueur payé au moins à sa cote mini sur Winamax.` };
     }
     if (a.sport === 'basket' && s.fracRem != null && s.brk) {
       const F = a.fav.side, pre = a.fav.pWin, fav = F === 'h' ? a.match.h : a.match.a;
@@ -64,7 +69,8 @@
       if (diff > -6) return null;
       const pw = basketP(pre, diff, s.fracRem);
       if (pw < 0.12 || pw > 0.9) return null;
-      return { key: `q${s.per}`, p: pw, pre, min: minOdd(pw), txt: `${fav.short} est mené de ${-diff} points ${s.per === 2 ? 'à la mi-temps' : `après le ${s.per}e quart-temps`} (${s.ph}-${s.pa}). Avant-match ${Math.round(pre * 100)} %, maintenant ${Math.round(pw * 100)} %. Prends ${fav.short} en live (prolongation incluse) seulement à ${od(minOdd(pw))} ou plus.` };
+      const oth = F === 'h' ? a.match.a : a.match.h;
+    return { key: `q${s.per}`, p: pw, pre, min: minOdd(pw), txt: `${fav.short} est mené de ${-diff} points ${s.per === 2 ? 'à la mi-temps' : `après le ${s.per}e quart-temps`} (${s.ph}-${s.pa}), avant-match ${Math.round(pre * 100)} %. Chances maintenant (prolongation incluse) : ${offre([[fav.short, pw], [oth.short, 1 - pw]])}. Prends seulement une équipe payée au moins à sa cote mini sur Winamax.` };
     }
     return null;
   }
