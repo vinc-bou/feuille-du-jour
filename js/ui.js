@@ -833,7 +833,7 @@
     const v = x.v, b = v.bet;
     const st = v.result === 'won' ? `<span class="res-won">+${euro(x.gain)}</span>` : v.result === 'lost' ? `<span class="res-lost">${euro(x.gain)}</span>`
       : v.result === 'void' ? '<span style="color:var(--muted)">annulé, remboursé</span>' : b.ts <= Date.now() - 6 * 3600000 ? '<span style="color:var(--muted)" title="Le résultat n’a pas encore pu être vérifié">résultat à vérifier</span>' : b.ts <= Date.now() ? '<span style="color:var(--accent)">en cours</span>' : '<span style="color:var(--muted)">à venir</span>';
-    return `<tr class="hrow" data-h="${esc(v._k)}"><td class="num" style="width:54px;color:var(--muted)">${b.sport === 'tennis' ? '≈ ' : ''}${d.hm(b.ts)}</td>
+    return `<tr class="hrow" data-h="${esc(v._k)}"><td class="num" style="width:84px;color:var(--muted)">${b.sport === 'tennis' ? '≈ ' : ''}${d.ymd(new Date(b.ts)) !== d.ymd(new Date()) ? new Date(b.ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' : ''}${d.hm(b.ts)}</td>
       <td>${esc(App.fr.label(b.label))}<div style="color:var(--muted);font-size:12.5px">${esc(App.fr.label(b.matchName))} · ${esc(SP[b.sport] || '')} · ${esc(App.fr.comp(b.comp))}</div></td>
       <td><span class="akind ${v.app.kind}">${v.app.kind === 'valeur' ? 'Bonne cote' : 'Sûr'}</span></td>
       <td class="n">${t.num(x.odd, 2)}</td><td class="n">${euro(x.stake)}</td><td class="n" style="width:130px">${st}</td></tr>`

@@ -201,7 +201,8 @@
       const mName = M.a.match && (M.a.match.players ? M.a.match.players.map(p => p.name).join(' - ') : M.a.match.h ? `${M.a.match.h.short} - ${M.a.match.a.short}` : '');
       if (!b && !tries.some(TM => byAi.has(TM.i))) { legs.push({ line, odd, v: 'nr', match: mName, why: 'match déjà commencé ou non analysé par l’app' }); continue; }
       if (!b) { legs.push({ line, odd, v: 'nr', match: mName, why: why || (player ? 'buteur non calculé pour ce match' : 'pari non reconnu ou non calculé') }); continue; }
-      const fair = 1 / b.p, mo = fair * (1 + (ERRK[b.settle.k] || 0.07) * 1.4);
+      // buteurs : chances vérifiées sur 612 paris réels (23/11 : prévu ≈ réel) → petite marge seulement
+      const fair = 1 / b.p, mo = fair * (b.settle.k === 'scorer' ? 1.05 : 1 + (ERRK[b.settle.k] || 0.07) * 1.4);
       const leg = { line, label: b.label, match: b.matchName || mName, p: b.p, fair, min: mo, odd, settle: b.settle, ref: b.ref, ts: b.ts, sport: b.sport || M.a.sport, gen: !!b.gen, ...miseOf(line, t, risky) };
       if (b.settle.k === 'scorer' && b.ts - now > 90 * 60e3 && !odd) { leg.v = 'attendre'; leg.why = 'attendre la compo officielle'; }
       else if (!odd) { leg.v = 'mini'; leg.why = `seulement à ${odx(mo)} ou plus`; }

@@ -82,6 +82,28 @@ function archiveSelections() {
       model:'procureur-v1', origin:'sélection automatique figée' });
   });
 }
+// Résultats automatiques : chaque décision figée (id espn:<match>:<home|draw|away>) est vérifiée sur le score final ESPN.
+async function settleAuto() {
+  const pending = [...state.archive, ...state.ledger].filter(x => x.result === 'attente' && /^espn:\d+:(home|draw|away)$/.test(String(x.id || '')));
+  if (!pending.length) return 0;
+  const ymd = t => new Date(t).toISOString().slice(0, 10).replaceAll('-', ''), days = new Set();
+  pending.forEach(x => { const t = new Date(x.day + 'T12:00:00Z').getTime(); [t - 864e5, t, t + 864e5].forEach(v => { if (v < Date.now() + 864e5) days.add(ymd(v)); }); });
+  const ev = new Map();
+  await Promise.all([...days].map(async y => { try { const r = await fetch(`/api/espn?u=${encodeURIComponent(`/apis/site/v2/sports/soccer/all/scoreboard?dates=${y}&limit=1000`)}`, { cache: 'no-store' }); if (r.ok) (await r.json()).events?.forEach(e => ev.set(String(e.id), e)); } catch (e) { /* réessai à la prochaine ouverture */ } }));
+  let n = 0;
+  pending.forEach(x => {
+    const [, id, side] = x.id.split(':'), e = ev.get(id), c = e?.competitions?.[0], st = c?.status?.type || {};
+    const old = Date.now() - new Date(x.day).getTime() > 4 * 864e5;
+    if (!e || /POSTPON|CANCEL|SUSPEND|ABANDON/i.test(`${st.name || ''} ${st.detail || ''}`)) { if (old) { x.result = 'annulé'; n++; } return; }
+    if (st.state !== 'post' || !st.completed) return;
+    const h = c.competitors.find(v => v.homeAway === 'home'), a = c.competitors.find(v => v.homeAway === 'away'), gh = +h.score, ga = +a.score;
+    if (!Number.isFinite(gh) || !Number.isFinite(ga)) return;
+    const win = side === 'home' ? gh > ga : side === 'away' ? ga > gh : gh === ga;
+    x.result = win ? 'gagné' : 'perdu'; x.score = `${gh}-${ga}`; n++;
+  });
+  if (n) save();
+  return n;
+}
 function renderValue() { const values=valueBets(), root=$('#value-list'); root.innerHTML=values.length?values.map(b=>`<article class="panel value-card"><p class="eyebrow">VALUE ESTIMÉE ${pct(b.edge)} <small>(affichée ${pct(b.raw)} × 0,6)</small></p>${b.badges.length?`<p class="note">${b.badges.map(esc).join(' · ')}</p>`:''}<h3>${esc(b.matchName)}</h3><p>${esc(b.label)}</p><div><strong>Cote Winamax relevée : ${fmt(b.odd)}</strong><span>Repère théorique : ${fmt(b.fair)} · Probabilité modèle : ${pct(b.p)}</span></div><p class="note">À vérifier au moment de jouer : la cote réelle peut avoir changé.</p></article>`).join(''):'<article class="panel"><h3>Aucune value aujourd’hui.</h3><p>Aucun pari n’a un avantage positif à la cote relevée : c’est un résultat normal certains jours.</p></article>'; }
 function renderLedger() {
   const rows = [...state.archive, ...state.ledger].sort((a,b)=>(b.frozenAt||b.snapshotAt||0)-(a.frozenAt||a.snapshotAt||0));
@@ -91,7 +113,7 @@ function renderLedger() {
   $('#ledger-rows').innerHTML = rows.length ? rows.map(x => {
     const frozen = x.frozenAt ? `figé ${new Date(x.frozenAt).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})}` : 'ajout manuel';
     const action = x.archiveId ? '<small>figé</small>' : `<button class="delete" data-delete-id="${esc(x.id)}" aria-label="Supprimer">×</button>`;
-    return `<tr><td>${new Date(x.day).toLocaleDateString('fr-FR')}<br><small>${frozen}</small></td><td><strong>${esc(x.match)}</strong><br><small>${esc(x.label)} · modèle ${pct(x.p)}</small></td><td>${fmt(x.odd)}</td><td>${fmt(x.stake)} €</td><td>${esc(x.origin||x.status)}</td><td><select class="result" data-id="${esc(x.archiveId||x.id)}"><option ${x.result==='attente'?'selected':''}>attente</option><option ${x.result==='gagné'?'selected':''}>gagné</option><option ${x.result==='perdu'?'selected':''}>perdu</option><option ${x.result==='annulé'?'selected':''}>annulé</option></select></td><td>${action}</td></tr>`;
+    return `<tr><td>${new Date(x.day).toLocaleDateString('fr-FR')}<br><small>${frozen}</small></td><td><strong>${esc(x.match)}</strong><br><small>${esc(x.label)} · modèle ${pct(x.p)}${x.score?` · score ${esc(x.score)}`:''}</small></td><td>${fmt(x.odd)}</td><td>${fmt(x.stake)} €</td><td>${esc(x.origin||x.status)}</td><td><select class="result" data-id="${esc(x.archiveId||x.id)}"><option ${x.result==='attente'?'selected':''}>attente</option><option ${x.result==='gagné'?'selected':''}>gagné</option><option ${x.result==='perdu'?'selected':''}>perdu</option><option ${x.result==='annulé'?'selected':''}>annulé</option></select></td><td>${action}</td></tr>`;
   }).join('') : '<tr><td colspan="7">Aucune décision figée : actualisez le Procureur pour enregistrer le premier bulletin.</td></tr>';
   document.querySelectorAll('[data-id]').forEach(el=>el.onchange=e=>{const id=e.target.dataset.id,x=state.archive.find(v=>v.archiveId===id)||state.ledger.find(v=>v.id===id);if(x){x.result=e.target.value;save();renderAll();}});
   document.querySelectorAll('[data-delete-id]').forEach(el=>el.onclick=e=>{const i=state.ledger.findIndex(v=>v.id===e.target.dataset.deleteId);if(i>=0){state.ledger.splice(i,1);save();renderAll();}});
@@ -144,7 +166,7 @@ async function refresh() {
     state.snapshot={analyses:[],top:raw,others:[],source:'espn+winamax',at:Date.now()}; state.matches=matches; state.winamax=wx; state.dismissed=[]; archiveSelections(); save(); setSource(`Moteur indépendant · ${raw.length} cotes Winamax · ${state.archive.length} décisions figées`,true);
   }
   catch(e){ setSource('Source indisponible'); }
-  finally{$('#refresh').disabled=false;renderAll();}
+  finally{await settleAuto();$('#refresh').disabled=false;renderAll();}
 }
 function americanToDecimal(v){const n=Number(v);if(!Number.isFinite(n)||!n)return null;return n>0?1+n/100:1+100/Math.abs(n)}
 function teamSignal(c){const rec=String(c.records?.[0]?.summary||'0-0-0').match(/(\d+)-(\d+)-(\d+)/),w=+(rec?.[1]||0),d=+(rec?.[2]||0),l=+(rec?.[3]||0),n=w+d+l;const f=String(c.form||'').toUpperCase().replace(/[^WDL]/g,'');const pts=[...f].reduce((s,x)=>s+(x==='W'?3:x==='D'?1:0),0);return{w,d,l,n,form:f,rate:n?(w*3+d)/n/3:.5,formN:f.length,formRate:f.length?pts/f.length/3:.5}}
@@ -163,3 +185,5 @@ $('#settings-form').onsubmit=e=>{e.preventDefault();state.settings={minOdd:+$('#
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({settings:state.settings,archive:state.archive,ledger:state.ledger},null,2)],{type:'application/json'}));a.download='procureur-journal.json';a.click();URL.revokeObjectURL(a.href)};
 document.querySelectorAll('.nav').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.nav,.page').forEach(el=>el.classList.remove('active'));btn.classList.add('active');$('#'+btn.dataset.page).classList.add('active');$('#title').textContent=btn.textContent;});
 setSource(state.snapshot?'Analyse locale disponible':'Source en attente',!!state.snapshot);renderAll();
+settleAuto().then(n=>{if(n){renderAll();setSource(`${n} résultat${n>1?'s':''} vérifié${n>1?'s':''} automatiquement`,true);}});
+setInterval(()=>settleAuto().then(n=>{if(n)renderAll();}),15*60000);
