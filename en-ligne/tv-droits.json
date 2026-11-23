@@ -278,7 +278,7 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795360915.3915434
+"stream_at": 1795418544.792843
 },
 "Portugal · Segunda Liga": {
 "fr": [],
@@ -1064,5 +1064,54 @@
 ],
 "at": 1795332153.7939968,
 "stream_at": 1795360915.3915434
+},
+"World · AFC Champions League Elite": {
+"fr": [],
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "beIN SPORTS (HD 1 / HD 2)"
+},
+{
+"country": "Saudi Arabia",
+"ch": "TOD (beIN, streaming)"
+},
+{
+"country": "Saudi Arabia",
+"ch": "beIN CONNECT (streaming)"
+},
+{
+"country": "Qatar",
+"ch": "beIN SPORTS (HD 1 / HD 2)"
+},
+{
+"country": "Qatar",
+"ch": "TOD (beIN, streaming)"
+},
+{
+"country": "Qatar",
+"ch": "beIN CONNECT (streaming)"
+},
+{
+"country": "Iraq",
+"ch": "beIN SPORTS (HD 1 / HD 2)"
+},
+{
+"country": "Iraq",
+"ch": "TOD (beIN, streaming)"
+},
+{
+"country": "Iraq",
+"ch": "beIN CONNECT (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.zawya.com/en/press-release/companies-news/bein-confirms-mena-wide-broadcast-plans-for-asian-football-ms1dv3h6",
+"https://africasoccer.com/afc-champions-league-elite-west-region-full-2026-27-fixture-list-and-how-to-watch/",
+"https://al-ain.com/article/al-hilal-al-sadd-afc-cl-elite-channels-2025"
+],
+"at": 1795418544.792843,
+"stream_at": 1795418544.792843
 }
 }
