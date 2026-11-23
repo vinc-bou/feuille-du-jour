@@ -1,12 +1,12 @@
 {
 "day": "20261123",
-"made": 1795418544.792843,
+"made": 1795418606.2478006,
 "rec": [
 {
 "match_id": "api:soccer:1565529",
 "match": "Chornomorets - Epitsentr Dunayivtsi",
 "kickoff": 1795431600.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -48,7 +48,7 @@
 "match_id": "api:soccer:1551148",
 "match": "Ludogorets - Dunav Ruse",
 "kickoff": 1795449600.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -89,7 +89,7 @@
 "match_id": "401888370",
 "match": "Istanbul BB - Çorum FK",
 "kickoff": 1795453200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -136,7 +136,7 @@
 "match_id": "api:soccer:1603609",
 "match": "Krasava Ypsonas - Anorthosis",
 "kickoff": 1795453200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -177,7 +177,7 @@
 "match_id": "api:soccer:1553233",
 "match": "Wieczysta Kraków - Motor Lublin",
 "kickoff": 1795456800.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -227,7 +227,7 @@
 "match_id": "api:soccer:1551885",
 "match": "Jong Ajax - Jong AZ",
 "kickoff": 1795460400.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -268,7 +268,7 @@
 "match_id": "401875009",
 "match": "Monza - Fiorentina",
 "kickoff": 1795463100.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -318,7 +318,7 @@
 "match_id": "401882802",
 "match": "Levante - Elche",
 "kickoff": 1795464000.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -388,7 +388,7 @@
 "match_id": "api:soccer:1565535",
 "match": "LNZ Cherkasy - Polessya",
 "kickoff": 1795431600.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -434,7 +434,7 @@
 "match_id": "api:soccer:1629976",
 "match": "Al Ain - Esteghlal FC",
 "kickoff": 1795449600.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -472,7 +472,7 @@
 "match_id": "api:soccer:1548566",
 "match": "NK Slaven Belupo - NK Osijek",
 "kickoff": 1795453200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -507,7 +507,7 @@
 "match_id": "api:soccer:1494341",
 "match": "Hammarby FF - IFK Goteborg",
 "kickoff": 1795456800.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -553,7 +553,7 @@
 "match_id": "api:soccer:1565309",
 "match": "Sepsi OSK - Rapid",
 "kickoff": 1795456800.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -606,7 +606,7 @@
 "match_id": "401876686",
 "match": "Nantes - Grenoble",
 "kickoff": 1795463100.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -643,7 +643,7 @@
 "match_id": "api:soccer:1649567",
 "match": "Gimnasia L.P. - Newells Old Boys",
 "kickoff": 1795464000.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -695,12 +695,21 @@
 "match_id": "api:volleyball:208340",
 "match": "Lublin - Slepsk Suwalki",
 "kickoff": 1795462200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Lublin Slepsk Suwalki PlusLiga 23 listopada transmisja na żywo Polsat Sport",
+"Bogdanka LUK Lublin Suwałki PlusLiga 2026 where to watch live stream",
+"PlusLiga 23 listopada 2026 Bogdanka LUK Lublin Ślepsk Suwałki transmisja Polsat Sport Polsat Box Go",
+"polsatsport.pl PlusLiga Bogdanka LUK Lublin Ślepsk Malow Suwałki transmisja TV i stream online 2026-11-23",
+"luk lublin slepsk suwalki gdzie ogladac transmisja tv i stream online 23 11 2026"
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -725,7 +734,7 @@
 "match_id": "api:soccer:1629975",
 "match": "Neftchi - Al-Hilal Saudi FC",
 "kickoff": 1795441500.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -777,7 +786,7 @@
 "match_id": "api:soccer:1629977",
 "match": "Al Shamal - Al-Ahli Jeddah",
 "kickoff": 1795449600.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -829,7 +838,7 @@
 "match_id": "api:soccer:1558279",
 "match": "Podbeskidzie - Nieciecza",
 "kickoff": 1795453200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -880,7 +889,7 @@
 "match_id": "api:soccer:1494343",
 "match": "Orgryte IS - Kalmar FF",
 "kickoff": 1795456800.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -947,7 +956,7 @@
 "match_id": "api:soccer:1629980",
 "match": "Al Quwa Al Jawiya - Al-Gharafa",
 "kickoff": 1795457700.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -999,7 +1008,7 @@
 "match_id": "api:soccer:1570029",
 "match": "AD Ceuta FC - Almeria",
 "kickoff": 1795462200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1045,7 +1054,7 @@
 "match_id": "401876683",
 "match": "Sochaux - Dunkerque",
 "kickoff": 1795463100.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1082,7 +1091,7 @@
 "match_id": "api:soccer:1492467",
 "match": "Internacional - Vitoria",
 "kickoff": 1795473000.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1148,7 +1157,7 @@
 "match_id": "api:soccer:1593359",
 "match": "Asteras Tripolis - Aris Thessalonikis",
 "kickoff": 1795446000.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1239,7 +1248,7 @@
 "match_id": "api:soccer:1629978",
 "match": "Tractor Sazi - Al-Wasl FC",
 "kickoff": 1795449600.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1321,7 +1330,7 @@
 "match_id": "api:soccer:1585830",
 "match": "Bodrum FK - Vanspor FK",
 "kickoff": 1795453200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1375,7 +1384,7 @@
 "match_id": "api:soccer:1549059",
 "match": "Brondby - FC Midtjylland",
 "kickoff": 1795456800.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1432,7 +1441,7 @@
 "match_id": "api:soccer:1551875",
 "match": "Vitesse - De Graafschap",
 "kickoff": 1795460400.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1474,7 +1483,7 @@
 "match_id": "api:soccer:1650506",
 "match": "Juventud - Defensor Sporting",
 "kickoff": 1795462200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1515,7 +1524,7 @@
 "match_id": "api:soccer:1650507",
 "match": "Albion FC - Danubio",
 "kickoff": 1795473000.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1556,7 +1565,7 @@
 "match_id": "401879237",
 "match": "Brentford - Everton",
 "kickoff": 1795464000.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {
 "h": {
@@ -1661,7 +1670,7 @@
 "match_id": "401910036",
 "match": "Charlotte Hornets - Memphis Grizzlies",
 "kickoff": 1795478400.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1684,7 +1693,7 @@
 "match_id": "401910037",
 "match": "Philadelphia 76ers - Portland Trail Blazers",
 "kickoff": 1795478400.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1707,7 +1716,7 @@
 "match_id": "401910038",
 "match": "Indiana Pacers - Oklahoma City Thunder",
 "kickoff": 1795480200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1730,7 +1739,7 @@
 "match_id": "401910039",
 "match": "Toronto Raptors - Milwaukee Bucks",
 "kickoff": 1795480200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1753,7 +1762,7 @@
 "match_id": "401910040",
 "match": "Minnesota Timberwolves - Brooklyn Nets",
 "kickoff": 1795480200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1776,7 +1785,7 @@
 "match_id": "401910041",
 "match": "Chicago Bulls - Cleveland Cavaliers",
 "kickoff": 1795482000.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1799,7 +1808,7 @@
 "match_id": "401910042",
 "match": "New Orleans Pelicans - Phoenix Suns",
 "kickoff": 1795482000.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1822,7 +1831,7 @@
 "match_id": "401910043",
 "match": "Houston Rockets - LA Clippers",
 "kickoff": 1795483800.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1845,7 +1854,7 @@
 "match_id": "401910044",
 "match": "Los Angeles Lakers - Utah Jazz",
 "kickoff": 1795489200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1868,7 +1877,7 @@
 "match_id": "401910045",
 "match": "Sacramento Kings - San Antonio Spurs",
 "kickoff": 1795489200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1891,7 +1900,7 @@
 "match_id": "186822",
 "match": "Ayana Akli - Martina Trevisan",
 "kickoff": 1795442400.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1911,7 +1920,7 @@
 "match_id": "186824",
 "match": "Carole Monnet - Berta Bonardi",
 "kickoff": 1795442400.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1931,7 +1940,7 @@
 "match_id": "186816",
 "match": "Ipek Oz - Polona Hercog",
 "kickoff": 1795447800.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1951,7 +1960,7 @@
 "match_id": "186817",
 "match": "Ariana Geerlings - Josefina Estevez",
 "kickoff": 1795447800.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1971,7 +1980,7 @@
 "match_id": "186813",
 "match": "Anastasia Zolotareva - Nuria Brancaccio",
 "kickoff": 1795453200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1991,7 +2000,7 @@
 "match_id": "186823",
 "match": "Abigail Rencheli - Varvara Lepchenko",
 "kickoff": 1795453200.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2011,7 +2020,7 @@
 "match_id": "186815",
 "match": "Julia Riera - Despina Papamichail",
 "kickoff": 1795460400.0,
-"at": 1795418544.792843,
+"at": 1795418606.2478006,
 "src": "actu",
 "sides": {},
 "players": {},
