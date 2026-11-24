@@ -488,6 +488,7 @@ App.engine = (() => {
     const cache = new Map();
     let n = 0;
     for (const [k, v] of entries) {
+      if (v.manual || (v.type === 'B' && (!v.bet.ref || !v.bet.settle))) continue; // mon prono non reconnu : résultat mis à la main
       if (v.type === 'B') {
         if (v.bet.ts > now - 2.5 * 3600000) continue;
         let r = null;

@@ -57,6 +57,43 @@ App.canaux = (() => {
     return cache;
   }
 
+  /* ---- « Mon compte » : pronos des canaux que je joue + mes propres pronos (historique, joué) ---- */
+  const mineKey = (day, id) => `${day}|B|${id}`;
+  const betOf = (l, src) => ({ id: `m:${l.ref ? l.ref.id : 'x'}:${l.label}`, label: l.label, matchName: l.match, p: l.p, conf: 0.6, settle: l.settle, ref: l.ref,
+    ts: l.ts, sport: l.sport || 'soccer', comp: src, wx: l.odd || null, notes: [] });
+  async function addBet(day, bet, extra) {
+    const k = mineKey(day, bet.id);
+    let v = await App.db.get('history', k);
+    if (v) { v.played = true; if (bet.wx && !v.bet.wx) v.bet.wx = bet.wx; }
+    else v = { type: 'B', day, bet, result: null, savedAt: Date.now(), at: Date.now(), played: true, extra: true, ...extra };
+    await App.db.put('history', k, v);
+  }
+  // bouton « Je le joue » d'un prono de canal : ajoute ou retire le pari de « Mon compte »
+  async function play(i) {
+    const p = cache && cache.picks[i];
+    if (!p || !p.ref) return;
+    const day = dayKey(p.at), bet = betOf(p, p.canal), k = mineKey(day, bet.id), v = await App.db.get('history', k);
+    if (v && v.played) await App.db.del('history', k);
+    else await addBet(day, bet, { src: 'canal', canal: p.canal });
+  }
+  // mon propre prono, écrit comme un message de canal (« PSG gagne @1.85 ») : lu par le lecteur commun
+  async function addOwn(text, odd) {
+    text = String(text || '').trim(); odd = parseFloat(String(odd || '').replace(',', '.')) || null;
+    if (!text) return 'Écris ton prono, par exemple : « Lens gagne @1.85 ».';
+    const now = Date.now(), day = dayKey(now), d = await analyse(day);
+    const inText = globalThis.Lecteur.oddOf(text).v;
+    const legs = d ? App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, now).filter(l => l.v !== 'nr' && l.ref && l.settle) : [];
+    if (legs.length) {
+      for (const l of legs) await addBet(day, betOf({ ...l, odd: l.odd || odd }, 'Mon prono'), { src: 'perso' });
+      return `Ajouté : ${legs.map(l => `${l.label} (${l.match}${l.odd || odd ? ` @${String(l.odd || odd).replace('.', ',')}` : ''})`).join(' · ')}. Résultat vérifié automatiquement.`;
+    }
+    odd = odd || inText;
+    if (!odd) return 'L’app ne reconnaît pas ce pari dans les matchs analysés aujourd’hui. Indique au moins la cote pour l’ajouter : tu mettras toi-même le résultat.';
+    await addBet(day, { id: `m:perso:${now}`, label: text.slice(0, 90), matchName: 'Mon prono', p: Math.min(0.97, 0.95 / odd), conf: 0.6, settle: null,
+      ref: { src: 'perso', id: `perso${now}`, ts: now }, ts: now, sport: 'soccer', comp: 'Mon prono', wx: odd, notes: [] }, { src: 'perso', manual: true });
+    return 'Pari non reconnu par l’app : ajouté quand même. Indique son résultat (gagné / perdu) dans Mon compte quand le match est fini.';
+  }
+
   const gain = l => l.reduce((s, p) => s + mise(p) * (p.res === 'won' ? p.odd - 1 : p.res === 'lost' ? -1 : 0), 0);
   const done = l => l.filter(p => p.odd && (p.res === 'won' || p.res === 'lost'));
   const wl = l => { const x = done(l); return x.length ? `${x.filter(p => p.res === 'won').length}/${x.length}` : '–'; };
@@ -67,6 +104,9 @@ App.canaux = (() => {
     const c = await load();
     if (c.err) return `<div class="sect"><h3>Canaux</h3><div class="empty">${esc(c.err)}</div></div>`;
     const P = c.picks, canals = [...new Set(P.map(p => p.canal))].sort();
+    const H = new Map(await App.db.all('history'));
+    const playBtn = p => { if (!p.ref || p.ts <= Date.now()) return ''; const on = !!(H.get(mineKey(dayKey(p.at), betOf(p).id)) || {}).played;
+      return `<button class="pill ${on ? 'on' : ''}" data-cplay="${P.indexOf(p)}" style="margin-top:4px"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`; };
     const withOdd = P.filter(p => p.odd);
     let html = `<div class="sect"><h3>Canaux Telegram face à l’Analyste</h3>
       <p class="recap">Chaque prono reçu de tes canaux est relu et comparé au calcul de l’Analyste du jour. <b>Bonne cote</b> : la cote annoncée par le canal dépasse la cote minimum de l’Analyste. <b>Cote trop basse</b> : elle est en dessous. Ce n’est pas un pronostic de défaite : un pari à cote trop basse peut très bien gagner, mais à force de jouer ce genre de pari on perd plus qu’on ne gagne. Le canal donne la cote de <b>son</b> bookmaker : sur Winamax, prends seulement si la cote est au moins égale à la cote minimum.<br>Bilans en <b>unités</b> (1 u = 1 % de ta bankroll), avec la mise que le canal conseille : 2 u « grosse confiance », 1,5 u « confiance », 1 u normal, 0,75 u avec une réserve (⚠️), 0,5 u « pas une confiance », « fun » ou rubrique grosses cotes ; une mise écrite (« 3 % ») est reprise telle quelle.</p>
@@ -89,7 +129,7 @@ App.canaux = (() => {
         ${l.map(p => { const [vt, vc] = VERD[p.v] || [p.v, '']; return `<tr>
           <td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td>
           <td>${esc(p.canal)}</td>
-          <td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match)} · « ${esc(p.line.slice(0, 90))} »${p.gen ? ' · chance recalculée' : ''}</div></td>
+          <td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match)} · « ${esc(p.line.slice(0, 90))} »${p.gen ? ' · chance recalculée' : ''}</div>${playBtn(p)}</td>
           <td class="n">${od(p.odd)}</td><td class="n" title="${esc(p.conf || '')}">${String(mise(p)).replace('.', ',')} u</td><td class="n">${Math.round(p.p * 100)} %</td><td class="n">${od(p.min)}</td>
           <td class="${vc}" style="white-space:nowrap">${vt}</td>
           <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : '<span style="color:var(--muted)">en attente</span>'}</td></tr>`; }).join('')}
@@ -98,6 +138,6 @@ App.canaux = (() => {
     if (!P.length) html += `<div class="sect"><div class="empty">Aucun prono reconnu pour l’instant. L’écoute des canaux (PC ou téléphone) doit tourner.</div></div>`;
     return html;
   }
-  return { render, reset: () => { cache = null; } };
+  return { render, play, addOwn, reset: () => { cache = null; } };
 })();
 App.lecteur = (d, texte, at) => globalThis.Lecteur.lireMessage(d, texte, at);

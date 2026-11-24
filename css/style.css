@@ -875,3 +875,53 @@ body { background: radial-gradient(1100px 620px at 78% -8%, rgba(52, 211, 153, .
 
 /* Situations en direct (É9) */
 .sitrow td{padding-top:0;color:var(--accent);font-size:12.5px}
+
+/* ---------- Portefeuille : 3 comptes ---------- */
+.wal-accts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 18px; }
+.wal-acc { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; cursor: pointer; text-align: left; color: var(--text); font: inherit; transition: border-color .15s, background .15s; }
+.wal-acc:hover { border-color: var(--muted); }
+.wal-acc.on { border-color: var(--accent); background: var(--card2); box-shadow: inset 0 0 0 1px var(--accent); }
+.wal-acc .n { font: 600 13px var(--cond); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.wal-acc.on .n { color: var(--accent); }
+.wal-acc .b { font: 700 34px var(--cond); line-height: 1.1; margin: 6px 0 4px; }
+.wal-acc .s { font-size: 13px; color: var(--muted); }
+.wal-acc .d { font-size: 12.5px; color: var(--dim); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line2); line-height: 1.4; }
+.wal-add { display: flex; gap: 8px; margin: 0 0 6px; }
+.wal-add input { background: var(--card); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 9px 12px; font: inherit; font-size: 14px; }
+.wal-add #myp-txt { flex: 1; min-width: 0; } .wal-add #myp-odd { width: 80px; }
+.wal-msg { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.wal-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; margin: 0 0 22px; }
+.wal-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wal-stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
+.wal-stat .l { color: var(--muted); font-size: 12.5px; }
+.wal-stat .v { font: 700 28px var(--cond); line-height: 1.15; margin: 4px 0 2px; }
+.wal-stat .x { color: var(--dim); font-size: 12px; line-height: 1.35; }
+.wal-curve { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 16px; display: flex; align-items: center; }
+.wal-curve svg { width: 100%; height: auto; display: block; }
+.wal-curve > div { width: 100%; }
+table.wal-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+.wal-t col.c-h { width: 84px; } .wal-t col.c-k { width: 150px; } .wal-t col.c-o { width: 72px; } .wal-t col.c-m { width: 78px; } .wal-t col.c-r { width: 110px; } .wal-t col.c-p { width: 112px; }
+.wal-t th { font: 600 12.5px var(--cond); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+.wal-t th.n, .wal-t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wal-t td { padding: 10px 8px; border-bottom: 1px solid var(--line2); vertical-align: middle; }
+.wal-t tr.hrow { cursor: pointer; } .wal-t tr.hrow:hover td { background: var(--card); }
+.wal-t tr.day td { padding: 22px 8px 8px; border-bottom: 1px solid var(--line); font: 700 16px var(--cond); text-transform: uppercase; letter-spacing: .03em; background: none; }
+.wal-t tr.day .ds { float: right; font: 500 13.5px var(--cond); text-transform: none; color: var(--muted); letter-spacing: 0; }
+.wal-t .lbl { overflow-wrap: anywhere; }
+.wal-t .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wal-t .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.wal-t .akind { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.wal-play { background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 600 12px var(--cond); text-transform: uppercase; letter-spacing: .03em; padding: 4px 11px; cursor: pointer; white-space: nowrap; }
+.wal-play:hover { border-color: var(--accent); color: var(--accent); }
+.wal-play.on { border-color: var(--accent); color: var(--accent); background: rgba(52, 211, 153, .1); }
+.wal-play.del:hover { border-color: var(--loss); color: var(--loss); }
+.wal-mres { display: inline-flex; gap: 4px; }
+.wal-mres button { background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); width: 26px; height: 24px; cursor: pointer; font-size: 13px; }
+.wal-mres button:hover { color: var(--text); border-color: var(--muted); }
+.wal-note { color: var(--dim); font-size: 12.5px; margin: 14px 0 22px; }
+@media (max-width: 860px) {
+  .wal-accts, .wal-top { grid-template-columns: 1fr; }
+  .wal-acc { padding: 12px 14px; } .wal-acc .b { font-size: 28px; } .wal-acc .d { display: none; }
+  .wal-t .hk { display: none; } .wal-t col.c-h { width: 54px; } .wal-t col.c-p { width: 92px; } .wal-t col.c-r { width: 82px; } .wal-t col.c-o { width: 58px; }
+  .wal-add { flex-wrap: wrap; } .wal-add #myp-txt { flex-basis: 100%; }
+}
