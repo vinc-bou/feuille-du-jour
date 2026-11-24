@@ -381,11 +381,23 @@ App.engine = (() => {
     vb: b.vb || brainSnap(b), // cerveau É6 au moment de l'analyse (journal : edge annoncé contre CLV obtenue)
     an: b.an || snap(b.a), why: b.why || (b.a ? App.why(b) : ''), factors: b.factors || (b.a ? (b.a.factors || []).slice(0, 10) : []) });
 
+  // 3e compte « l'app sans regarder la cote » : chaque jour ses BLIND_N paris les plus fiables (un par match),
+  // choisis sur sa seule analyse ; la cote Winamax ne sert qu'après coup, pour compter le gain
+  const BLIND_N = 5;
+  function blindPicks(top, now, already) {
+    const ok = b => b.ts > now + 5 * 60000 && b.conf >= 0.6 && !(b.notes || []).includes('Match piège') && b.a && b.a.analysisType !== 'marche';
+    const seen = new Set();
+    return [...top].sort((x, y) => (x.rank || 999) - (y.rank || 999)).filter(ok)
+      .filter(b => !seen.has(b.ref.id) && seen.add(b.ref.id)).slice(0, Math.max(0, BLIND_N - already));
+  }
+
   async function saveHistory(dayKey, top, combos, at, app) {
     const H = combos.hard || [];
     app = app || [];
     const now = Date.now();
     const existing = (await App.db.all('history')).filter(([k]) => k.startsWith(dayKey + '|'));
+    const startedBlind = existing.filter(([, v]) => v.blind && v.type === 'B' && v.bet.ts <= now).length;
+    const blindIds = new Set(blindPicks(top, now, startedBlind).map(b => b.id));
     const keep = new Set();
     top.forEach(b => keep.add(`${dayKey}|B|${b.id}`));
     app.forEach(x => keep.add(`${dayKey}|B|${x.id}`));
@@ -400,7 +412,8 @@ App.engine = (() => {
       const k = `${dayKey}|B|${b.id}`;
       const prev = exMap.get(k);
       if (prev && b.ts <= now) continue; // match commencé : on garde le pronostic d'origine
-      await App.db.put('history', k, { type: 'B', day: dayKey, bet: slim(b), result: prev ? prev.result : null, savedAt: now, at: at || now, played: !!(prev && prev.played) });
+      await App.db.put('history', k, { type: 'B', day: dayKey, bet: slim(b), result: prev ? prev.result : null, savedAt: now, at: at || now, played: !!(prev && prev.played),
+        blind: blindIds.has(b.id) ? { at: at || now } : undefined });
     }
     // paris de l'app (le choix d'un match commencé n'est jamais modifié)
     const topIds = new Set(top.map(b => b.id));
@@ -417,6 +430,7 @@ App.engine = (() => {
     for (const [k, v] of existing) {
       if (!v.app || appIds.has(k) || v.type !== 'B' || v.bet.ts <= now || v.result !== null) continue;
       delete v.app;
+      v.blind = blindIds.has(v.bet.id) ? { at: at || now } : undefined;
       if (v.extra && !v.played) await App.db.del('history', k); else await App.db.put('history', k, v);
     }
     for (const c of [...combos.doubles, ...combos.triples, ...H]) {

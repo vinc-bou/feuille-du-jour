@@ -809,8 +809,15 @@
   }
   /* ---------- Portefeuille de l'app : elle choisit et mise toute seule ---------- */
   const APP_START = 100, APP_FRAC = 0.03; // 100 € au départ, 3 % du solde du matin par pari
-  function appWallet(allBets) {
-    const list = allBets.filter(v => v.app);
+  // cote d'un pari sans cote de l'app : vraie cote Winamax du matin, sinon estimation prudente (cote juste × facteur « sûr »)
+  const estOdd = v => v.bet.wx || Math.max(1.01, Math.round((App.cotes.factor('safe', v.bet.settle && v.bet.settle.k) || App.engine.SAFE_F) / v.bet.p * 100) / 100);
+  const appOdd = v => { const k = v.bet.settle && v.bet.settle.k;
+    return v.app.wx ? v.app.wx : v.app.kind === 'fiable' ? Math.max(1.01, Math.round((App.cotes.factor('safe', k) || App.engine.SAFE_F) / v.bet.p * 100) / 100)
+      : v.app.pm ? Math.round((App.cotes.factor('value', k) || App.engine.VALUE_F) / v.app.pm * 100) / 100 : v.app.odd; };
+  const appWallet = allBets => runWallet(allBets.filter(v => v.app), appOdd);
+  const blindWallet = allBets => runWallet(allBets.filter(v => v.blind && v.type === 'B'), estOdd);
+  const mineWallet = allBets => runWallet(allBets.filter(v => v.played && v.type === 'B'), estOdd);
+  function runWallet(list, oddOf) {
     const days = Object.entries(groupBy(list, v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
     let bank = APP_START, staked = 0, inPlay = 0;
     const curve = [], rows = [];
@@ -820,10 +827,7 @@
       let g = 0;
       l.sort((a, b) => a.bet.ts - b.bet.ts).forEach(v => {
         const stake = Math.max(1, Math.round(start * APP_FRAC * 100) / 100);
-        // paris « sûrs » : cote estimée corrigée (Winamax paie moins que prévu au départ)
-        const k = v.bet.settle && v.bet.settle.k;
-        const odd = v.app.wx ? v.app.wx : v.app.kind === 'fiable' ? Math.max(1.01, Math.round((App.cotes.factor('safe', k) || App.engine.SAFE_F) / v.bet.p * 100) / 100)
-          : v.app.pm ? Math.round((App.cotes.factor('value', k) || App.engine.VALUE_F) / v.app.pm * 100) / 100 : v.app.odd;
+        const odd = oddOf(v);
         const gain = v.result === 'won' ? stake * (odd - 1) : v.result === 'lost' ? -stake : 0;
         if (v.result === 'won' || v.result === 'lost') staked += stake;
         if (v.result === null) inPlay += stake;
@@ -835,15 +839,15 @@
     });
     return { bank, staked, inPlay, curve, rows, days: days.map(d0 => d0[0]) };
   }
-  function appBetRow(x) {
+  function appBetRow(x, acct = 'app') {
     const v = x.v, b = v.bet;
     const st = v.result === 'won' ? `<span class="res-won">+${euro(x.gain)}</span>` : v.result === 'lost' ? `<span class="res-lost">${euro(x.gain)}</span>`
       : v.result === 'void' ? '<span style="color:var(--muted)">annulé, remboursé</span>' : b.ts <= Date.now() - 6 * 3600000 ? '<span style="color:var(--muted)" title="Le résultat n’a pas encore pu être vérifié">résultat à vérifier</span>' : b.ts <= Date.now() ? '<span style="color:var(--accent)">en cours</span>' : '<span style="color:var(--muted)">à venir</span>';
-    return `<tr class="hrow" data-h="${esc(v._k)}"><td class="num" style="width:84px;color:var(--muted)">${b.sport === 'tennis' ? '≈ ' : ''}${d.ymd(new Date(b.ts)) !== d.ymd(new Date()) ? new Date(b.ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' : ''}${d.hm(b.ts)}</td>
+    return `<tr class="hrow" data-h="${esc(v._k + acct)}"><td class="num" style="width:84px;color:var(--muted)">${b.sport === 'tennis' ? '≈ ' : ''}${d.ymd(new Date(b.ts)) !== d.ymd(new Date()) ? new Date(b.ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' : ''}${d.hm(b.ts)}</td>
       <td>${esc(App.fr.label(b.label))}${b.ts > Date.now() && findBet(b.id) ? (on => ` <button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}" style="margin-left:6px"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`)(state.played.has(b.id)) : ''}<div style="color:var(--muted);font-size:12.5px">${esc(App.fr.label(b.matchName))} · ${esc(SP[b.sport] || '')} · ${esc(App.fr.comp(b.comp))}</div></td>
-      <td><span class="akind ${v.app.kind}">${v.app.kind === 'valeur' ? 'Bonne cote' : 'Sûr'}</span></td>
-      <td class="n">${t.num(x.odd, 2)}</td><td class="n">${euro(x.stake)}</td><td class="n" style="width:130px">${st}</td></tr>`
-      + (state.hopen === v._k ? `<tr class="hdetail"><td colspan="6">${histDetail(v)}${v.app.kind === 'valeur' && v.app.pm ? `<p class="why"><b>Pourquoi l’app le joue</b>Les bookmakers lui donnent ${t.pct(v.app.pm)} de chances, le calcul de l’app ${t.pct(b.p)} : la cote proposée paie plus que le risque réel.</p>` : ''}</td></tr>` : '');
+      <td>${acct === 'app' ? `<span class="akind ${v.app.kind}">${v.app.kind === 'valeur' ? 'Bonne cote' : 'Sûr'}</span>` : `<span class="akind fiable">${t.pct(b.p)}</span>`}</td>
+      <td class="n" title="${b.wx ? 'Vraie cote Winamax du matin' : 'Cote Winamax estimée (pas de relevé pour ce pari)'}">${b.wx || acct === 'app' ? '' : '≈ '}${t.num(x.odd, 2)}</td><td class="n">${euro(x.stake)}</td><td class="n" style="width:130px">${st}</td></tr>`
+      + (state.hopen === v._k + acct ? `<tr class="hdetail"><td colspan="6">${histDetail(v)}${acct === 'app' && v.app.kind === 'valeur' && v.app.pm ? `<p class="why"><b>Pourquoi l’app le joue</b>Les bookmakers lui donnent ${t.pct(v.app.pm)} de chances, le calcul de l’app ${t.pct(b.p)} : la cote proposée paie plus que le risque réel.</p>` : ''}</td></tr>` : '');
   }
   // « Et si l'app jouait tous ses pronostics ? » : 1 € sur chaque pari de la sélection, à la VRAIE cote Winamax (relevé du matin)
   function allInHtml(allBets) {
@@ -862,15 +866,29 @@
         <div class="kpi"><div class="l">Cote moyenne réelle</div><div class="v num">${t.num(cote, 2)}</div><div class="l">${pos} jour${pos > 1 ? 's' : ''} gagnant${pos > 1 ? 's' : ''} sur ${nd}</div></div>
       </div><p class="warn">Calcul avec la vraie cote Winamax relevée le matin de chaque pari${sans ? ` ; ${sans} pari${sans > 1 ? 's' : ''} terminé${sans > 1 ? 's' : ''} sans cote connue ne ${sans > 1 ? 'sont' : 'est'} pas compté${sans > 1 ? 's' : ''}` : ''}. Simulation : ce n’est pas un conseil de jeu.</p></div>`;
   }
+  // Trois comptes de 100 € côte à côte : le mien (paris cochés « Joué »), l'app avec la cote Winamax, l'app sans regarder la cote
+  const ACCTS = {
+    mine: { n: 'Mon compte', f: mineWallet, empty: 'Aucun pari joué pour l’instant : cochez « Joué » (Sélection) ou « Je le joue » (portefeuille) sur les paris que vous prenez.',
+      recap: 'Vos paris cochés « Joué ». Pour comparer à armes égales, le compte part de 100 € et mise 3 % de son solde du matin sur chaque pari, à la vraie cote Winamax du matin (≈ cote estimée quand elle n’a pas été relevée).' },
+    app: { n: 'L’app avec la cote', f: appWallet, empty: 'L’app n’a encore joué aucun pari. Elle choisit les siens à chaque analyse, à partir de la prochaine.',
+      recap: 'L’app ne joue que les paris où sa probabilité multipliée par la <b>vraie cote Winamax</b> du matin dépasse 1,05 (au plus 3 « bonnes cotes » et 3 « sûrs » par jour). Sans avantage, elle ne joue pas. Mise : 3 % de son solde du matin. Jamais un match commencé, un match piège ou un match analysé seulement par les cotes.' },
+    blind: { n: 'L’app sans la cote', f: blindWallet, empty: 'Ce compte démarre à la prochaine analyse : l’app y choisit ses 5 paris les plus sûrs du jour.',
+      recap: `Chaque jour, l’app prend ses <b>${5} paris les plus sûrs</b> (un par match), choisis sur sa seule analyse du match, <b>sans regarder la cote Winamax</b>. La cote ne sert qu’après coup, pour compter le gain : vraie cote Winamax du matin, sinon estimation (≈). Mise : 3 % de son solde du matin.` }
+  };
   function walletHtml(allBets) {
-    const s = appWallet(allBets), profit = s.bank - APP_START;
-    if (!s.rows.length) return `<div class="sect"><h3>Portefeuille de l’app</h3><div class="empty">L’app n’a encore joué aucun pari. Elle choisit les siens à chaque analyse, à partir de la prochaine.</div></div>`;
+    const acct = ACCTS[state.acct] ? state.acct : 'app', A = ACCTS[acct];
+    const all3 = Object.entries(ACCTS).map(([k, a]) => [k, a, a.f(allBets)]);
+    let html = `<div class="kpis acct3">${all3.map(([k, a, w]) => { const pr = w.bank - APP_START, dn = w.rows.filter(x => x.v.result === 'won' || x.v.result === 'lost');
+      return `<div class="kpi clickable ${k === acct ? 'on' : ''}" data-acct="${k}" style="cursor:pointer;${k === acct ? 'outline:2px solid var(--accent)' : ''}"><div class="l">${a.n}</div>
+        <div class="v num ${w.rows.length ? (pr >= 0 ? 'res-won' : 'res-lost') : ''}">${euro(w.bank)}</div>
+        <div class="l">${w.rows.length ? `${pr >= 0 ? '+' : ''}${euro(pr)} · ${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés` : 'en attente'}${w.staked ? ` · ${pr >= 0 ? '+' : ''}${t.num(pr / w.staked * 100, 1)} % des mises` : ''}` : 'pas encore de pari'}</div></div>`; }).join('')}</div>`;
+    const s = all3.find(x => x[0] === acct)[2], profit = s.bank - APP_START;
+    if (!s.rows.length) return html + `<div class="sect"><h3>${A.n}</h3><p class="recap">${A.recap}</p><div class="empty">${A.empty}</div></div>`;
     const done = s.rows.filter(x => x.v.result === 'won' || x.v.result === 'lost');
-    const first = s.days[0];
     const byDay = groupBy(s.rows, x => x.day);
     const today = d.window(0).key;
-    let html = `<div class="sect"><h3>Portefeuille de l’app</h3>
-      <p class="recap">L’app a reçu ${euro(APP_START)} le ${esc(longDate(keyDate(first)))} et parie toute seule. Depuis le 12 novembre, elle ne joue que les paris où elle a un <b>avantage réel</b> : sa probabilité multipliée par la <b>vraie cote Winamax</b> du matin doit dépasser 1,05 (au plus 3 « bonnes cotes » et 3 « sûrs » par jour). Sans avantage, elle ne joue pas : des jours sans pari sont normaux. Elle mise 3 % de son solde du matin sur chacun. Elle ne joue jamais un match déjà commencé, un match piège ou un match analysé seulement par les cotes.</p>
+    html += `<div class="sect"><h3>${A.n}</h3>
+      <p class="recap">Départ ${euro(APP_START)} le ${esc(longDate(keyDate(s.days[0])))}. ${A.recap}</p>
       <div class="kpis">
         <div class="kpi"><div class="l">Solde</div><div class="v num ${profit >= 0 ? 'res-won' : 'res-lost'}">${euro(s.bank)}</div><div class="l">départ ${euro(APP_START)}</div></div>
         <div class="kpi"><div class="l">Gain / perte</div><div class="v num ${profit >= 0 ? 'res-won' : 'res-lost'}">${profit >= 0 ? '+' : ''}${euro(profit)}</div><div class="l">${profit >= 0 ? '+' : ''}${t.num(profit / APP_START * 100, 1)} % du capital de départ</div>${s.staked ? `<div class="l" title="Gain divisé par le total des mises des paris terminés (${euro(s.staked)})">soit ${profit >= 0 ? '+' : ''}${t.num(profit / s.staked * 100, 1)} % des ${euro(s.staked)} misés</div>` : ''}</div>
@@ -881,9 +899,9 @@
     Object.keys(byDay).sort().reverse().forEach(day => {
       const l = byDay[day], g = l.reduce((a, x) => a + x.gain, 0), dn = l.filter(x => x.v.result === 'won' || x.v.result === 'lost');
       html += `<div class="sect"><h3>${day === today ? 'Aujourd’hui · ' : ''}${esc(longDate(keyDate(day)))} <span style="color:var(--muted);font-size:14px">${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés · ` : ''}${dn.length ? `<span class="${g >= 0 ? 'res-won' : 'res-lost'}">${g >= 0 ? '+' : ''}${euro(g)}</span>` : 'en attente'}</span></h3>
-        <table class="mini"><tr style="color:var(--muted)"><td>Heure</td><td>Pari</td><td>Type</td><td class="n">Cote</td><td class="n">Mise</td><td class="n">Résultat</td></tr>${l.map(appBetRow).join('')}</table></div>`;
+        <table class="mini"><tr style="color:var(--muted)"><td>Heure</td><td>Pari</td><td>${acct === 'app' ? 'Type' : 'Fiabilité'}</td><td class="n">Cote</td><td class="n">Mise</td><td class="n">Résultat</td></tr>${l.map(x => appBetRow(x, acct)).join('')}</table></div>`;
     });
-    return html + `<p class="warn">Cote utilisée : la vraie cote Winamax relevée vers 5 h 30 quand elle est connue ; sinon une estimation d’après la marge de Winamax mesurée chaque matin sur ses vraies cotes (30 derniers jours). Cliquez sur un pari pour voir son analyse.</p>`;
+    return html + `<p class="warn">Cote utilisée : la vraie cote Winamax relevée vers 5 h 30 quand elle est connue ; sinon une estimation d’après la marge de Winamax mesurée chaque matin (≈). Cliquez sur un compte pour l’afficher, sur un pari pour voir son analyse.</p>`;
   }
 
   // « Cote du matin contre cote finale » (en-ligne/clv.json, relevé juste avant chaque match) : le vrai test de l'app
@@ -1539,6 +1557,8 @@ ${App.compte.html()}
   });
   sheetEl.addEventListener('click', e => { if (e.target.closest('[data-shclose]')) { e.stopImmediatePropagation(); closeSheet(); } });
   const onViewClick = async e => {
+    const ac = e.target.closest('[data-acct]');
+    if (ac) { state.acct = ac.dataset.acct; state.hopen = null; render(); return; }
     const pb = e.target.closest('[data-play], [data-playc]');
     if (pb) {
       const isC = !!pb.dataset.playc, id = isC ? pb.dataset.playc : pb.dataset.play;
@@ -1644,7 +1664,7 @@ ${App.compte.html()}
       // analyse publiée avant le portefeuille de l'app : elle choisit ses paris maintenant (matchs à venir seulement)
       // analyse faite avant le relevé des cotes (5 h 30) : aucun choix possible à ce moment-là, on choisit maintenant
       if (!r.app || !r.app.length) r.app = App.engine.appPicks(r.all);
-      const flag = `hist3|${r.W.key}|${r.ranAt}|${r.app.map(x => x.id).join(',')}`;
+      const flag = `hist4|${r.W.key}|${r.ranAt}|${r.app.map(x => x.id).join(',')}`;
       if (!(await App.db.get('kv', flag))) { await App.engine.saveHistory(r.W.key, r.top, r.combos, r.ranAt, r.app); await App.db.put('kv', flag, 1); }
       await App.engine.fillOdds(r.W.key).catch(() => 0);
       dateline(); render(); await pollLive();
