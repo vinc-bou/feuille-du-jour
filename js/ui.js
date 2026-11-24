@@ -461,6 +461,12 @@
       // paris principaux : les plus fiables parmi TOUS les paris analysés à 1,40 ou plus (un par match), pas seulement la sélection
       if (!(+f.oddMin >= SMALL)) { const keep = f.oddMin; f.oddMin = String(SMALL); main = filtered().filter(b => oddOfB(b) >= SMALL - 1e-9); f.oddMin = keep; }
       else main = rows.filter(b => oddOfB(b) >= SMALL - 1e-9);
+      // paris du portefeuille de l'app : toujours visibles dans la Sélection (choisis pour leur gain, pas leur fiabilité)
+      const inList = new Set([...main, ...small].map(b => b.id));
+      const appB = (r.app || []).map(x => r.all.find(b => b.id === x.id) || x.b)
+        .filter(b => b && b.a && !inList.has(b.id) && (!f.sport || b.sport === f.sport) && (!f.comp || b.comp === f.comp) && (!f.q || t.norm(b.matchName + ' ' + b.label).includes(t.norm(f.q))));
+      appB.forEach(b => { b.notes = b.notes || []; b.a.tags = b.a.tags || []; });
+      main = [...main, ...appB];
       main.forEach((b, i) => { b.vr = i + 1; });
       small.forEach(b => { b.vr = '·'; });
     }
