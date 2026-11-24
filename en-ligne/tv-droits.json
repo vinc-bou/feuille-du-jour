@@ -37,7 +37,7 @@
 "https://www.sttinfo.fi/tiedote/72224908/suomi-kiekon-superkausi-alkaa-19-poimi-talteen-mtvn-ohjelmisto?lang=fi"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795504664.0635157
+"stream_at": 1795504814.1292486
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -431,6 +431,14 @@
 {
 "country": "Serbia",
 "ch": "Arena Sport Premium 2"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
 }
 ],
 "none": false,
@@ -443,7 +451,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1795187908.0231454
+"stream_at": 1795504814.1292486
 },
 "Australia · NBL": {
 "fr": [],
@@ -545,7 +553,7 @@
 "https://www.mysports.ch/de/matches"
 ],
 "at": 1794381592.8670678,
-"stream_at": 1795504664.0635157
+"stream_at": 1795504814.1292486
 },
 "Denmark · Bambusa Kvindeligaen Women": {
 "fr": [],
@@ -628,7 +636,7 @@
 "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1795504664.0635157
+"stream_at": 1795504814.1292486
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -678,15 +686,20 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "none": false,
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1794928817.3266978
+"stream_at": 1795504814.1292486
 },
 "France · Pro B": {
 "fr": [
@@ -1114,5 +1127,21 @@
 ],
 "at": 1795418544.792843,
 "stream_at": 1795418606.2478006
+},
+"WTA · IEB+ Argentina Open": {
+"fr": [],
+"other": [
+{
+"country": "Worldwide",
+"ch": "125Live (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
+],
+"at": 1795504814.1292486,
+"stream_at": 1795504814.1292486
 }
 }

@@ -1,12 +1,12 @@
 {
 "day": "20261124",
-"made": 1795504664.0635157,
+"made": 1795504814.1292486,
 "rec": [
 {
 "match_id": "401915300",
 "match": "Galatasaray - Aston Villa",
 "kickoff": 1795542300.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "401915380",
 "match": "Bodo/Glimt - LASK Linz",
 "kickoff": 1795542300.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "api:soccer:1629981",
 "match": "Newcastle Jets - Kashiwa Reysol",
 "kickoff": 1795506300.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -106,7 +106,7 @@
 "match_id": "api:soccer:1629983",
 "match": "Kyoto Sanga - Pohang Steelers",
 "kickoff": 1795514400.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -140,7 +140,7 @@
 "match_id": "api:soccer:1629984",
 "match": "Công An Nhân Dân - Vissel Kobe",
 "kickoff": 1795522500.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -461,7 +461,7 @@
 "match_id": "api:hockey:425914",
 "match": "Vaasan Sport - Kiekko-Espoo",
 "kickoff": 1795537800.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -487,7 +487,7 @@
 "match_id": "api:hockey:425915",
 "match": "SaiPa - Lukko",
 "kickoff": 1795537800.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -513,7 +513,7 @@
 "match_id": "api:hockey:425916",
 "match": "Ilves - Assat",
 "kickoff": 1795537800.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -539,7 +539,7 @@
 "match_id": "E2026_132",
 "match": "Besiktas Fuzul Istanbul - Paris Basketball",
 "kickoff": 1795539600.0,
-"at": 1795504539.377536,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -547,52 +547,14 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-}
+"beIN Sports"
 ],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
 "https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -631,11 +593,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -644,7 +611,7 @@
 "match_id": "api:handball:199140",
 "match": "Savehof - Bergischer",
 "kickoff": 1795542300.0,
-"at": 1795504539.377536,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -652,37 +619,22 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/dyn-set-to-broadcast-premium-european-club-handball-as-of-202627/"
+],
 "other": [
 {
-"country": "Croatia",
-"ch": "Arenasport"
+"country": "Germany",
+"ch": "Dyn"
 },
 {
-"country": "Worldwide",
-"ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
+"country": "Germany",
+"ch": "Dyn (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -721,11 +673,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -766,11 +723,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -811,11 +773,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -824,7 +791,7 @@
 "match_id": "api:handball:199193",
 "match": "Kadetten Schaffhausen - Chambery Savoie",
 "kickoff": 1795542300.0,
-"at": 1795504539.377536,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -832,44 +799,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.ringier.com/red-secures-broadcasting-rights-for-swiss-teams-matches-in-the-ehf-european-league/"
+],
 "other": [
 {
-"country": "Croatia",
-"ch": "Arenasport"
-},
-{
-"country": "Worldwide",
-"ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
+"country": "Switzerland",
+"ch": "RED+ (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199198",
 "match": "Holstebro - Karvina",
 "kickoff": 1795542300.0,
-"at": 1795504539.377536,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -877,97 +825,57 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+],
 "other": [
-{
-"country": "Croatia",
-"ch": "Arenasport"
-},
-{
-"country": "Worldwide",
-"ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
 {
 "country": "Denmark",
 "ch": "Viaplay"
 },
 {
 "country": "Denmark",
-"ch": "PlutoTV"
+"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_131",
 "match": "Crvena Zvezda Meridianbet Belgrade - Virtus Bologna",
 "kickoff": 1795543200.0,
-"at": 1795504539.377536,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.vunerebologna.it/news/eurolega-oggi-stella-rossa-belgrado-virtus-bologna-alle-1900/24/11/2026/",
+"https://sport2u.tv/basket-eurolega-2026-2027-stella-rossa-virtus-costa-bologna-alla-beogradska-arena-di-belgrado-programma-orario-e-dove-vederla-in-diretta-tv-e-streaming-su-sky-sport-max-sky-go-e-now"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
+"country": "Italy",
+"ch": "Sky Sport"
 },
 {
 "country": "Italy",
-"ch": "Sky Sport Basket"
+"ch": "NOW (streaming)"
 },
 {
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
+"country": "Italy",
+"ch": "Sky Go (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1142,7 +1050,7 @@
 "match_id": "api:hockey:433739",
 "match": "Augsburger Panther - Krefeld Pinguine",
 "kickoff": 1795545000.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1172,7 +1080,7 @@
 "match_id": "api:hockey:433740",
 "match": "Eisbaren Berlin - Frankfurt Lowen",
 "kickoff": 1795545000.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1202,7 +1110,7 @@
 "match_id": "api:hockey:433741",
 "match": "ERC Ingolstadt - Bremerhaven",
 "kickoff": 1795545000.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1232,7 +1140,7 @@
 "match_id": "api:hockey:433742",
 "match": "Kolner - Nurnberg Ice Tigers",
 "kickoff": 1795545000.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1262,7 +1170,7 @@
 "match_id": "api:hockey:433743",
 "match": "Straubing Tigers - Adler Mannheim",
 "kickoff": 1795545000.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1292,7 +1200,7 @@
 "match_id": "api:hockey:428907",
 "match": "Zug - EHC Kloten",
 "kickoff": 1795545900.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1322,7 +1230,7 @@
 "match_id": "api:hockey:428908",
 "match": "Lugano - Biel",
 "kickoff": 1795545900.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1352,7 +1260,7 @@
 "match_id": "api:hockey:428909",
 "match": "Lausanne - Rapperswil-Jona",
 "kickoff": 1795545900.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1382,7 +1290,7 @@
 "match_id": "api:hockey:428910",
 "match": "Langnau Tigers - Ajoie",
 "kickoff": 1795545900.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1412,7 +1320,7 @@
 "match_id": "api:hockey:428911",
 "match": "Bern - Ambri-Piotta",
 "kickoff": 1795545900.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1442,7 +1350,7 @@
 "match_id": "api:hockey:428912",
 "match": "Fribourg - Zurich",
 "kickoff": 1795545900.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1472,7 +1380,7 @@
 "match_id": "api:hockey:428913",
 "match": "Davos - Servette",
 "kickoff": 1795545900.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1502,60 +1410,31 @@
 "match_id": "E2026_134",
 "match": "Fc Bayern Munich - Maccabi Rapyd Tel Aviv",
 "kickoff": 1795546800.0,
-"at": 1795504539.377536,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/news/euroleague-basketball-and-deutsche-telekom-extend-partnership-for-three-more-seasons",
+"https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2026/09/mehr-von-europas-bestem-basketball"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
+"country": "Germany",
+"ch": "MagentaSport"
 },
 {
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1636,6 +1515,14 @@
 {
 "country": "Serbia",
 "ch": "Arena Sport Premium 2"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
 }
 ],
 "sources": [
@@ -1726,6 +1613,14 @@
 {
 "country": "Serbia",
 "ch": "Arena Sport Premium 2"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
 }
 ],
 "sources": [
@@ -1775,11 +1670,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -1820,11 +1720,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -1865,11 +1770,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -1910,11 +1820,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -1955,11 +1870,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -2000,11 +1920,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -2045,11 +1970,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -2090,11 +2020,16 @@
 {
 "country": "Denmark",
 "ch": "PlutoTV"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/"
+"https://ehfel.eurohandball.com/men/2026-27/",
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "comp": true
 }
@@ -2146,6 +2081,14 @@
 {
 "country": "Serbia",
 "ch": "Arena Sport Premium 2"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
 }
 ],
 "sources": [
@@ -2337,7 +2280,7 @@
 "match_id": "api:soccer:1601617",
 "match": "Juve Stabia - Catanzaro",
 "kickoff": 1795543200.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -2383,7 +2326,7 @@
 "match_id": "api:soccer:1601613",
 "match": "Benevento - Empoli",
 "kickoff": 1795546800.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -2429,7 +2372,7 @@
 "match_id": "api:soccer:1601614",
 "match": "Cesena - Ascoli",
 "kickoff": 1795546800.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -2471,7 +2414,7 @@
 "match_id": "api:soccer:1601616",
 "match": "Virtus Entella - Hellas Verona",
 "kickoff": 1795546800.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -2517,7 +2460,7 @@
 "match_id": "api:soccer:1601618",
 "match": "Vicenza Virtus - Carrarese",
 "kickoff": 1795546800.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -2563,7 +2506,7 @@
 "match_id": "api:soccer:1601621",
 "match": "Palermo - Sudtirol",
 "kickoff": 1795546800.0,
-"at": 1795504664.0635157,
+"at": 1795504814.1292486,
 "src": "actu",
 "sides": {
 "h": {
@@ -2601,6 +2544,222 @@
 }
 ],
 "comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186819",
+"match": "Laura Samson - Victoria Bosio",
+"kickoff": 1795528800.0,
+"at": 1795504814.1292486,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
+],
+"other": [
+{
+"country": "Worldwide",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186820",
+"match": "Veronika Erjavec - Zhibek Kulambayeva",
+"kickoff": 1795528800.0,
+"at": 1795504814.1292486,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
+],
+"other": [
+{
+"country": "Worldwide",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186814",
+"match": "Luna Maria Cinalli - Guiomar Maristany Zuleta De Reales",
+"kickoff": 1795534200.0,
+"at": 1795504814.1292486,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
+],
+"other": [
+{
+"country": "Worldwide",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186818",
+"match": "Alicia Herrero Linana - Lucia Bronzetti",
+"kickoff": 1795534200.0,
+"at": 1795504814.1292486,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
+],
+"other": [
+{
+"country": "Worldwide",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186821",
+"match": "Irene Burillo - Lourdes Ayala",
+"kickoff": 1795543200.0,
+"at": 1795504814.1292486,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
+],
+"other": [
+{
+"country": "Worldwide",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186826",
+"match": "Victoria Jimenez Kasintseva - Solana Sierra",
+"kickoff": 1795543200.0,
+"at": 1795504814.1292486,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
+],
+"other": [
+{
+"country": "Worldwide",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186827",
+"match": "Leyre Romero Gormaz - Nadia Podoroska",
+"kickoff": 1795548600.0,
+"at": 1795504814.1292486,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
+],
+"other": [
+{
+"country": "Worldwide",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186825",
+"match": "Sofia Costoulas - Polona Hercog",
+"kickoff": 1795548600.0,
+"at": 1795504814.1292486,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
+],
+"other": [
+{
+"country": "Worldwide",
+"ch": "125Live (streaming)"
+}
+],
+"comp": true,
 "stream_ok": true,
 "match": true
 }
