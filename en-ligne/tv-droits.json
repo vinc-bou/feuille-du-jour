@@ -37,7 +37,7 @@
 "https://www.sttinfo.fi/tiedote/72224908/suomi-kiekon-superkausi-alkaa-19-poimi-talteen-mtvn-ohjelmisto?lang=fi"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795504874.0053608
+"stream_at": 1795504997.4981077
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -59,7 +59,7 @@
 "https://gsmonline.pl/artykuly/polska-liga-siatkowki-gdzie-ogladac-kto-jest-sponsorem"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795504874.0053608
+"stream_at": 1795504997.4981077
 },
 "Italy · Lega A": {
 "fr": [],
@@ -452,7 +452,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1795504874.0053608
+"stream_at": 1795504997.4981077
 },
 "Australia · NBL": {
 "fr": [],
@@ -497,10 +497,11 @@
 "none": false,
 "sources": [
 "https://www.flohockey.tv/articles/12841250-how-to-watch-2025-rockford-icehogs-vs-grand-rapids-griffins-hockey",
-"https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
+"https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv",
+"https://www.flohockey.tv/articles/16055362-ahl-announces-2026-27-schedule-opening-night-set-for-oct-2"
 ],
 "at": 1794381461.5048916,
-"stream_at": 1794410246.9916532
+"stream_at": 1795504997.4981077
 },
 "EuroCup": {
 "fr": [
@@ -554,7 +555,7 @@
 "https://www.mysports.ch/de/matches"
 ],
 "at": 1794381592.8670678,
-"stream_at": 1795504874.0053608
+"stream_at": 1795504997.4981077
 },
 "Denmark · Bambusa Kvindeligaen Women": {
 "fr": [],
@@ -637,7 +638,7 @@
 "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1795504874.0053608
+"stream_at": 1795504997.4981077
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -691,16 +692,33 @@
 {
 "country": "Denmark",
 "ch": "Viaplay (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "AMC"
+},
+{
+"country": "North Macedonia",
+"ch": "Arenasport"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 }
 ],
 "none": false,
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
 "https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1795504874.0053608
+"stream_at": 1795504997.4981077
 },
 "France · Pro B": {
 "fr": [
@@ -837,7 +855,7 @@
 "https://tvsport.se/vilken-kanal-visar-shl/"
 ],
 "at": 1795072680.6141064,
-"stream_at": 1795504874.0053608
+"stream_at": 1795504997.4981077
 },
 "Japan · J1 League": {
 "fr": [],
@@ -1120,16 +1138,22 @@
 {
 "country": "Iraq",
 "ch": "beIN CONNECT (streaming)"
+},
+{
+"country": "Saudi Arabia",
+"ch": "beIN Sports"
 }
 ],
 "none": false,
 "sources": [
 "https://www.zawya.com/en/press-release/companies-news/bein-confirms-mena-wide-broadcast-plans-for-asian-football-ms1dv3h6",
 "https://africasoccer.com/afc-champions-league-elite-west-region-full-2026-27-fixture-list-and-how-to-watch/",
-"https://al-ain.com/article/al-hilal-al-sadd-afc-cl-elite-channels-2025"
+"https://al-ain.com/article/al-hilal-al-sadd-afc-cl-elite-channels-2025",
+"https://africasoccer.com/real-madrid-manchester-city-and-asian-elite-action-feature-in-tuesdays-football-schedule/",
+"https://www.goal.com/en-us/news/watch-live-stream-afc-champions-league-soccer/blt5bd31a4e17a4ebfb"
 ],
 "at": 1795418544.792843,
-"stream_at": 1795418606.2478006
+"stream_at": 1795504997.4981077
 },
 "WTA · IEB+ Argentina Open": {
 "fr": [],
@@ -1145,7 +1169,7 @@
 "https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
 ],
 "at": 1795504814.1292486,
-"stream_at": 1795504874.0053608
+"stream_at": 1795504997.4981077
 },
 "France · Coupe de France": {
 "fr": [
@@ -1158,6 +1182,22 @@
 "https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
 ],
 "at": 1795504874.0053608,
-"stream_at": 1795504874.0053608
+"stream_at": 1795504997.4981077
+},
+"World · AFC Champions League Two": {
+"fr": [],
+"other": [
+{
+"country": "India",
+"ch": "FanCode (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://khelnow.com/football/indian-football-afc-champions-league-two-live-streaming",
+"https://www.outlookindia.com/sports/football/al-hussein-vs-east-bengal-afc-champions-league-two-2026-27-preview-when-and-where-to-watch"
+],
+"at": 1795504997.4981077,
+"stream_at": 1795504997.4981077
 }
 }

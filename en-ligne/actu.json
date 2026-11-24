@@ -1,12 +1,12 @@
 {
 "day": "20261124",
-"made": 1795504874.0053608,
+"made": 1795504997.4981077,
 "rec": [
 {
 "match_id": "401915300",
 "match": "Galatasaray - Aston Villa",
 "kickoff": 1795542300.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "401915380",
 "match": "Bodo/Glimt - LASK Linz",
 "kickoff": 1795542300.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "api:soccer:1629981",
 "match": "Newcastle Jets - Kashiwa Reysol",
 "kickoff": 1795506300.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -106,7 +106,7 @@
 "match_id": "api:soccer:1629983",
 "match": "Kyoto Sanga - Pohang Steelers",
 "kickoff": 1795514400.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -140,7 +140,7 @@
 "match_id": "api:soccer:1629984",
 "match": "Công An Nhân Dân - Vissel Kobe",
 "kickoff": 1795522500.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -174,18 +174,33 @@
 "match_id": "api:soccer:1629982",
 "match": "Daejeon Citizen - Beijing Guoan",
 "kickoff": 1795514400.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Daejeon Citizen",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Beijing Guoan",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/beijing-guoan-vs-daejeon-citizen/5t6w4",
+"https://africasoccer.com/real-madrid-manchester-city-and-asian-elite-action-feature-in-tuesdays-football-schedule/"
+],
 "other": [
 {
 "country": "Saudi Arabia",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
+"ch": "beIN Sports HD 2"
 },
 {
 "country": "Saudi Arabia",
@@ -193,57 +208,45 @@
 },
 {
 "country": "Saudi Arabia",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Qatar",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Iraq",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Iraq",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Iraq",
 "ch": "beIN CONNECT (streaming)"
 }
 ],
-"sources": [
-"https://www.zawya.com/en/press-release/companies-news/bein-confirms-mena-wide-broadcast-plans-for-asian-football-ms1dv3h6",
-"https://africasoccer.com/afc-champions-league-elite-west-region-full-2026-27-fixture-list-and-how-to-watch/",
-"https://al-ain.com/article/al-hilal-al-sadd-afc-cl-elite-channels-2025"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1629985",
 "match": "Ratchaburi - Johor Darul Takzim FC",
 "kickoff": 1795522500.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Ratchaburi",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Johor Darul Takzim FC",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/johor-darul-tazim-vs-ratchaburi/139md4",
+"https://africasoccer.com/real-madrid-manchester-city-and-asian-elite-action-feature-in-tuesdays-football-schedule/"
+],
 "other": [
 {
 "country": "Saudi Arabia",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
+"ch": "beIN Sports HD 4"
 },
 {
 "country": "Saudi Arabia",
@@ -251,57 +254,45 @@
 },
 {
 "country": "Saudi Arabia",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Qatar",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Iraq",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Iraq",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Iraq",
 "ch": "beIN CONNECT (streaming)"
 }
 ],
-"sources": [
-"https://www.zawya.com/en/press-release/companies-news/bein-confirms-mena-wide-broadcast-plans-for-asian-football-ms1dv3h6",
-"https://africasoccer.com/afc-champions-league-elite-west-region-full-2026-27-fixture-list-and-how-to-watch/",
-"https://al-ain.com/article/al-hilal-al-sadd-afc-cl-elite-channels-2025"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1629986",
 "match": "SHANGHAI SIPG - Buriram United",
 "kickoff": 1795522500.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "SHANGHAI SIPG",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Buriram United",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://africasoccer.com/real-madrid-manchester-city-and-asian-elite-action-feature-in-tuesdays-football-schedule/",
+"https://www.goal.com/en-us/news/watch-live-stream-afc-champions-league-soccer/blt5bd31a4e17a4ebfb"
+],
 "other": [
 {
 "country": "Saudi Arabia",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
+"ch": "beIN Sports"
 },
 {
 "country": "Saudi Arabia",
@@ -309,46 +300,19 @@
 },
 {
 "country": "Saudi Arabia",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Qatar",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Iraq",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Iraq",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Iraq",
 "ch": "beIN CONNECT (streaming)"
 }
 ],
-"sources": [
-"https://www.zawya.com/en/press-release/companies-news/bein-confirms-mena-wide-broadcast-plans-for-asian-football-ms1dv3h6",
-"https://africasoccer.com/afc-champions-league-elite-west-region-full-2026-27-fixture-list-and-how-to-watch/",
-"https://al-ain.com/article/al-hilal-al-sadd-afc-cl-elite-channels-2025"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:434910",
 "match": "Manitoba Moose - Grand Rapids Griffins",
 "kickoff": 1795534200.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -356,35 +320,51 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.flohockey.tv/articles/16055362-ahl-announces-2026-27-schedule-opening-night-set-for-oct-2"
+],
 "other": [
 {
 "country": "USA",
 "ch": "AHLTV on FloHockey (streaming)"
 }
 ],
-"sources": [
-"https://www.flohockey.tv/articles/12841250-how-to-watch-2025-rockford-icehogs-vs-grand-rapids-griffins-hockey",
-"https://www.flohockey.tv/articles/12844622-how-to-watch-rockford-icehogs-hockey-in-2024-on-ahl-tv"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1629987",
 "match": "Shabab Al Ahli Dubai - Al-Qadisiyah FC",
 "kickoff": 1795536000.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Shabab Al Ahli Dubai",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al-Qadisiyah FC",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://africasoccer.com/real-madrid-manchester-city-and-asian-elite-action-feature-in-tuesdays-football-schedule/",
+"https://www.goal.com/en-us/news/watch-live-stream-afc-champions-league-soccer/blt5bd31a4e17a4ebfb"
+],
 "other": [
 {
 "country": "Saudi Arabia",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
+"ch": "beIN Sports"
 },
 {
 "country": "Saudi Arabia",
@@ -392,46 +372,19 @@
 },
 {
 "country": "Saudi Arabia",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Qatar",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Iraq",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Iraq",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Iraq",
 "ch": "beIN CONNECT (streaming)"
 }
 ],
-"sources": [
-"https://www.zawya.com/en/press-release/companies-news/bein-confirms-mena-wide-broadcast-plans-for-asian-football-ms1dv3h6",
-"https://africasoccer.com/afc-champions-league-elite-west-region-full-2026-27-fixture-list-and-how-to-watch/",
-"https://al-ain.com/article/al-hilal-al-sadd-afc-cl-elite-channels-2025"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:volleyball:208345",
 "match": "Gdansk - Norwid Czestochowa",
 "kickoff": 1795537800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -462,7 +415,7 @@
 "match_id": "api:hockey:425914",
 "match": "Vaasan Sport - Kiekko-Espoo",
 "kickoff": 1795537800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -488,7 +441,7 @@
 "match_id": "api:hockey:425915",
 "match": "SaiPa - Lukko",
 "kickoff": 1795537800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -514,7 +467,7 @@
 "match_id": "api:hockey:425916",
 "match": "Ilves - Assat",
 "kickoff": 1795537800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -540,7 +493,7 @@
 "match_id": "E2026_132",
 "match": "Besiktas Fuzul Istanbul - Paris Basketball",
 "kickoff": 1795539600.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -562,7 +515,7 @@
 "match_id": "api:handball:199124",
 "match": "Presov - Sesvete",
 "kickoff": 1795542300.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -570,49 +523,29 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
+],
 "other": [
 {
-"country": "Croatia",
-"ch": "Arenasport"
+"country": "Slovakia",
+"ch": "AMC"
 },
 {
 "country": "Worldwide",
 "ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199140",
 "match": "Savehof - Bergischer",
 "kickoff": 1795542300.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -642,7 +575,7 @@
 "match_id": "api:handball:199162",
 "match": "Slovan - Tatabanya",
 "kickoff": 1795542300.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -650,49 +583,29 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
+],
 "other": [
 {
-"country": "Croatia",
-"ch": "Arenasport"
+"country": "Slovakia",
+"ch": "AMC"
 },
 {
 "country": "Worldwide",
 "ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199178",
 "match": "Eurofarm Pelister - Wybrzeze Gdansk",
 "kickoff": 1795542300.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -700,49 +613,29 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
+],
 "other": [
 {
-"country": "Croatia",
+"country": "North Macedonia",
 "ch": "Arenasport"
 },
 {
 "country": "Worldwide",
 "ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199181",
 "match": "Buzau - Granollers",
 "kickoff": 1795542300.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -750,66 +643,54 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
+],
 "other": [
 {
-"country": "Croatia",
-"ch": "Arenasport"
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 },
 {
 "country": "Worldwide",
 "ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199193",
 "match": "Kadetten Schaffhausen - Chambery Savoie",
 "kickoff": 1795542300.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"HandballTV"
+],
 "sources": [
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
+"https://www.sportcal.com/news/handballtv-and-bein-to-share-french-rights-to-ehf-club-competitions/",
 "https://www.ringier.com/red-secures-broadcasting-rights-for-swiss-teams-matches-in-the-ehf-european-league/"
 ],
+"comp": false,
 "other": [
 {
 "country": "Switzerland",
 "ch": "RED+ (streaming)"
 }
 ],
-"comp": false,
 "stream_ok": true,
 "match": true
 }
@@ -818,7 +699,7 @@
 "match_id": "api:handball:199198",
 "match": "Holstebro - Karvina",
 "kickoff": 1795542300.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -848,7 +729,7 @@
 "match_id": "E2026_131",
 "match": "Crvena Zvezda Meridianbet Belgrade - Virtus Bologna",
 "kickoff": 1795543200.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -883,7 +764,7 @@
 "match_id": "api:hockey:425331",
 "match": "Luleå - Malmo",
 "kickoff": 1795543200.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -910,7 +791,7 @@
 "match_id": "api:hockey:425332",
 "match": "Orebro - Frölunda",
 "kickoff": 1795543200.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -937,18 +818,34 @@
 "match_id": "api:soccer:1629988",
 "match": "Al-Nassr - Al Sadd",
 "kickoff": 1795544100.0,
-"at": 1795504539.377536,
+"at": 1795504997.4981077,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al-Nassr",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Sadd",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://africasoccer.com/real-madrid-manchester-city-and-asian-elite-action-feature-in-tuesdays-football-schedule/",
+"https://africasoccer.com/al-nassrs-al-sadd-test-date-broadcasters-and-online-coverage/",
+"https://www.tod.tv/en/sports/football/afc-champions-league-elite/league-stage/al-nassr-vs-al-sadd-5060448"
+],
 "other": [
 {
 "country": "Saudi Arabia",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
+"ch": "beIN Sports HD 2"
 },
 {
 "country": "Saudi Arabia",
@@ -956,46 +853,19 @@
 },
 {
 "country": "Saudi Arabia",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Qatar",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Qatar",
-"ch": "beIN CONNECT (streaming)"
-},
-{
-"country": "Iraq",
-"ch": "beIN SPORTS (HD 1 / HD 2)"
-},
-{
-"country": "Iraq",
-"ch": "TOD (beIN, streaming)"
-},
-{
-"country": "Iraq",
 "ch": "beIN CONNECT (streaming)"
 }
 ],
-"sources": [
-"https://www.zawya.com/en/press-release/companies-news/bein-confirms-mena-wide-broadcast-plans-for-asian-football-ms1dv3h6",
-"https://africasoccer.com/afc-champions-league-elite-west-region-full-2026-27-fixture-list-and-how-to-watch/",
-"https://al-ain.com/article/al-hilal-al-sadd-afc-cl-elite-channels-2025"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:433739",
 "match": "Augsburger Panther - Krefeld Pinguine",
 "kickoff": 1795545000.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1025,7 +895,7 @@
 "match_id": "api:hockey:433740",
 "match": "Eisbaren Berlin - Frankfurt Lowen",
 "kickoff": 1795545000.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1055,7 +925,7 @@
 "match_id": "api:hockey:433741",
 "match": "ERC Ingolstadt - Bremerhaven",
 "kickoff": 1795545000.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1085,7 +955,7 @@
 "match_id": "api:hockey:433742",
 "match": "Kolner - Nurnberg Ice Tigers",
 "kickoff": 1795545000.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1115,7 +985,7 @@
 "match_id": "api:hockey:433743",
 "match": "Straubing Tigers - Adler Mannheim",
 "kickoff": 1795545000.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1145,7 +1015,7 @@
 "match_id": "api:hockey:428907",
 "match": "Zug - EHC Kloten",
 "kickoff": 1795545900.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1175,7 +1045,7 @@
 "match_id": "api:hockey:428908",
 "match": "Lugano - Biel",
 "kickoff": 1795545900.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1205,7 +1075,7 @@
 "match_id": "api:hockey:428909",
 "match": "Lausanne - Rapperswil-Jona",
 "kickoff": 1795545900.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1235,7 +1105,7 @@
 "match_id": "api:hockey:428910",
 "match": "Langnau Tigers - Ajoie",
 "kickoff": 1795545900.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1265,7 +1135,7 @@
 "match_id": "api:hockey:428911",
 "match": "Bern - Ambri-Piotta",
 "kickoff": 1795545900.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1295,7 +1165,7 @@
 "match_id": "api:hockey:428912",
 "match": "Fribourg - Zurich",
 "kickoff": 1795545900.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1325,7 +1195,7 @@
 "match_id": "api:hockey:428913",
 "match": "Davos - Servette",
 "kickoff": 1795545900.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1355,7 +1225,7 @@
 "match_id": "E2026_134",
 "match": "Fc Bayern Munich - Maccabi Rapyd Tel Aviv",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1620,12 +1490,29 @@
 {
 "country": "Denmark",
 "ch": "Viaplay (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "AMC"
+},
+{
+"country": "North Macedonia",
+"ch": "Arenasport"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
 "https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
 ],
 "comp": true
 }
@@ -1670,12 +1557,29 @@
 {
 "country": "Denmark",
 "ch": "Viaplay (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "AMC"
+},
+{
+"country": "North Macedonia",
+"ch": "Arenasport"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
 "https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
 ],
 "comp": true
 }
@@ -1720,12 +1624,29 @@
 {
 "country": "Denmark",
 "ch": "Viaplay (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "AMC"
+},
+{
+"country": "North Macedonia",
+"ch": "Arenasport"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
 "https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
 ],
 "comp": true
 }
@@ -1770,12 +1691,29 @@
 {
 "country": "Denmark",
 "ch": "Viaplay (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "AMC"
+},
+{
+"country": "North Macedonia",
+"ch": "Arenasport"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
 "https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
 ],
 "comp": true
 }
@@ -1820,12 +1758,29 @@
 {
 "country": "Denmark",
 "ch": "Viaplay (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "AMC"
+},
+{
+"country": "North Macedonia",
+"ch": "Arenasport"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
 "https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
 ],
 "comp": true
 }
@@ -1870,12 +1825,29 @@
 {
 "country": "Denmark",
 "ch": "Viaplay (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "AMC"
+},
+{
+"country": "North Macedonia",
+"ch": "Arenasport"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
 "https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
 ],
 "comp": true
 }
@@ -1920,12 +1892,29 @@
 {
 "country": "Denmark",
 "ch": "Viaplay (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "AMC"
+},
+{
+"country": "North Macedonia",
+"ch": "Arenasport"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
 "https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
 ],
 "comp": true
 }
@@ -1970,12 +1959,29 @@
 {
 "country": "Denmark",
 "ch": "Viaplay (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "AMC"
+},
+{
+"country": "North Macedonia",
+"ch": "Arenasport"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Digi Sport"
 }
 ],
 "sources": [
 "https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
 "https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
+"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
+"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
 ],
 "comp": true
 }
@@ -2226,7 +2232,7 @@
 "match_id": "api:soccer:1601617",
 "match": "Juve Stabia - Catanzaro",
 "kickoff": 1795543200.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -2272,7 +2278,7 @@
 "match_id": "api:soccer:1601613",
 "match": "Benevento - Empoli",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -2318,7 +2324,7 @@
 "match_id": "api:soccer:1601614",
 "match": "Cesena - Ascoli",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -2360,7 +2366,7 @@
 "match_id": "api:soccer:1601616",
 "match": "Virtus Entella - Hellas Verona",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -2406,7 +2412,7 @@
 "match_id": "api:soccer:1601618",
 "match": "Vicenza Virtus - Carrarese",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -2452,7 +2458,7 @@
 "match_id": "api:soccer:1601621",
 "match": "Palermo - Sudtirol",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {
 "h": {
@@ -2498,7 +2504,7 @@
 "match_id": "186819",
 "match": "Laura Samson - Victoria Bosio",
 "kickoff": 1795528800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2525,7 +2531,7 @@
 "match_id": "186820",
 "match": "Veronika Erjavec - Zhibek Kulambayeva",
 "kickoff": 1795528800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2552,7 +2558,7 @@
 "match_id": "186814",
 "match": "Luna Maria Cinalli - Guiomar Maristany Zuleta De Reales",
 "kickoff": 1795534200.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2579,7 +2585,7 @@
 "match_id": "186818",
 "match": "Alicia Herrero Linana - Lucia Bronzetti",
 "kickoff": 1795534200.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2606,7 +2612,7 @@
 "match_id": "186821",
 "match": "Irene Burillo - Lourdes Ayala",
 "kickoff": 1795543200.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2633,7 +2639,7 @@
 "match_id": "186826",
 "match": "Victoria Jimenez Kasintseva - Solana Sierra",
 "kickoff": 1795543200.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2660,7 +2666,7 @@
 "match_id": "186827",
 "match": "Leyre Romero Gormaz - Nadia Podoroska",
 "kickoff": 1795548600.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2687,7 +2693,7 @@
 "match_id": "186825",
 "match": "Sofia Costoulas - Polona Hercog",
 "kickoff": 1795548600.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2714,7 +2720,7 @@
 "match_id": "api:volleyball:218403",
 "match": "Cannes - Royan",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2737,7 +2743,7 @@
 "match_id": "api:volleyball:218404",
 "match": "Chalon-sur-Saone - Nice",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2760,7 +2766,7 @@
 "match_id": "api:volleyball:218406",
 "match": "Nancy - Poitiers",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2783,7 +2789,7 @@
 "match_id": "api:volleyball:218407",
 "match": "Narbonne - Montpellier",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2806,7 +2812,7 @@
 "match_id": "api:volleyball:218408",
 "match": "REC Volley - Toulouse",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2829,7 +2835,7 @@
 "match_id": "api:volleyball:218410",
 "match": "St-Quentin - Tours",
 "kickoff": 1795546800.0,
-"at": 1795504874.0053608,
+"at": 1795504997.4981077,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2890,6 +2896,44 @@
 "https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "api:soccer:1630405",
+"match": "East Bengal II - Al Hussein",
+"kickoff": 1795527900.0,
+"at": 1795504997.4981077,
+"src": "actu",
+"sides": {
+"h": {
+"team": "East Bengal II",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Hussein",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://khelnow.com/football/indian-football-afc-champions-league-two-live-streaming",
+"https://www.outlookindia.com/sports/football/al-hussein-vs-east-bengal-afc-champions-league-two-2026-27-preview-when-and-where-to-watch"
+],
+"other": [
+{
+"country": "India",
+"ch": "FanCode (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 }
 ]
