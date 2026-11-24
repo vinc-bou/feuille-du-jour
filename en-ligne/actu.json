@@ -1,6 +1,6 @@
 {
 "day": "20261124",
-"made": 1795504997.4981077,
+"made": 1795533554.7678268,
 "rec": [
 {
 "match_id": "401915300",
@@ -1287,68 +1287,26 @@
 "match_id": "E2026_135",
 "match": "Valencia Basket - Panathinaikos Aktor Athens",
 "kickoff": 1795548600.0,
-"at": 1795504539.377536,
+"at": 1795533554.7678268,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.vavel.com/es/baloncesto/2026/11/23/1280452-valencia-basket-y-panathinaikos-duelo-de-reencuentros.html",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars"
 ],
 "other": [
 {
 "country": "Spain",
 "ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1386,7 +1344,7 @@
 "match_id": "E2026_136",
 "match": "Ldlc Asvel Villeurbanne - Armani Olimpia Milan",
 "kickoff": 1795549500.0,
-"at": 1795504539.377536,
+"at": 1795533554.7678268,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1394,67 +1352,23 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
+"beIN Sports 1",
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.bebasket.fr/euroleague-le-programme-tv-complet-de-la-14e-journee",
+"https://x.com/EuroLeague/status/2095458690274869457"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199119",
 "match": "Mors - Valur",
 "kickoff": 1795549500.0,
-"at": 1795504539.377536,
+"at": 1795533554.7678268,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1462,126 +1376,47 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://danskhaandbold.dk/tv-program",
+"https://digitalt.tv/pluto-tv-sender-igen-european-league-haandbold/",
+"https://www.eurohandball.com/en/news/en/pressure-on-as-ehf-european-league-men-group-phase-nears-end"
+],
 "other": [
 {
-"country": "Croatia",
-"ch": "Arenasport"
+"country": "Denmark",
+"ch": "Pluto TV (streaming)"
 },
 {
-"country": "Worldwide",
+"country": "Denmark",
 "ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay (streaming)"
-},
-{
-"country": "Slovakia",
-"ch": "AMC"
-},
-{
-"country": "North Macedonia",
-"ch": "Arenasport"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Digi Sport"
 }
 ],
-"sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
-"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:199126",
 "match": "St. Raphael - Nexe",
 "kickoff": 1795549500.0,
-"at": 1795504539.377536,
+"at": 1795533554.7678268,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
-"other": [
-{
-"country": "Croatia",
-"ch": "Arenasport"
-},
-{
-"country": "Worldwide",
-"ch": "EHFTV (streaming)"
-},
-{
-"country": "Hungary",
-"ch": "AMC"
-},
-{
-"country": "Bosnia and Herzegovina",
-"ch": "Arenasport"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay"
-},
-{
-"country": "Denmark",
-"ch": "PlutoTV"
-},
-{
-"country": "Denmark",
-"ch": "Viaplay (streaming)"
-},
-{
-"country": "Slovakia",
-"ch": "AMC"
-},
-{
-"country": "North Macedonia",
-"ch": "Arenasport"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Digi Sport"
-}
+"fr": [
+"EHFTV (streaming)"
 ],
 "sources": [
-"https://ehfcl.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/",
-"https://ehfel.eurohandball.com/men/2026-27/",
-"https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/",
-"https://ehfel.eurohandball.com/news/en/where-to-watch-the-ehf-european-league-men-202627/"
+"https://www.eurohandball.com/en/news/en/pressure-on-as-ehf-european-league-men-group-phase-nears-end",
+"https://www.touslesforfaits.fr/box-internet/guides/sports/handball/ligue-europeenne"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2932,6 +2767,914 @@
 }
 ],
 "comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880148",
+"match": "Bristol City - Wrexham",
+"kickoff": 1795549500.0,
+"at": 1795533554.7678268,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bristol City",
+"out": [
+{
+"pn": "Noah Eile",
+"st": "Absent",
+"share": 0,
+"raison": "maladie",
+"pos": "D",
+"start": 0.12
+}
+],
+"changes": null
+},
+"a": {
+"team": "Wrexham",
+"out": [
+{
+"pn": "Liberato Cacace",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Nathan Broadhead",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.19
+},
+{
+"pn": "Josh Windass",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.25
+},
+{
+"pn": "Sam Smith",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.25
+},
+{
+"pn": "Callum O'Hare",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.44
+},
+{
+"pn": "Sebastian Revan",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Noah Eile": "Absent",
+"Liberato Cacace": "Absent",
+"Nathan Broadhead": "Absent",
+"Josh Windass": "Absent",
+"Sam Smith": "Absent",
+"Callum O'Hare": "Incertain",
+"Sebastian Revan": "Incertain"
+},
+"notes": [
+"Bristol City (18e) reste sur cinq défaites en sept matchs et son entraîneur Michael Skubala est sous pression ; Wrexham (14e) est invaincu depuis trois matchs."
+],
+"sources": [
+"https://africa.espn.com/football/story/_/id/50560797/bristol-city-vs-wrexham-tv-channel-how-watch-uk-kickoff-live-stream-team-news-referee-predicted-lineups",
+"https://si.com/soccer/bristol-city-vs-wrexham-preview-predictions-lineups-11-24-26"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.fotmob.com/tv-guide/gb",
+"https://www.fotmob.com/matches/bristol-city-vs-wrexham/2rcskn"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "NOW (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880147",
+"match": "Cardiff - Preston",
+"kickoff": 1795549500.0,
+"at": 1795533554.7678268,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Cardiff",
+"out": [
+{
+"pn": "Perry Ng",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.88
+},
+{
+"pn": "Gabriel Osho",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.62
+},
+{
+"pn": "Dylan Lawlor",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.12
+},
+{
+"pn": "Calum Chambers",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "Preston",
+"out": [
+{
+"pn": "Andrija Vukčević",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.69
+},
+{
+"pn": "Lewis Gibson",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.25
+},
+{
+"pn": "Johnny Kenny",
+"st": "Absent",
+"share": 0.1167,
+"raison": "blessure",
+"pos": "F",
+"start": 0.44
+},
+{
+"pn": "Harry Clarke",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.5
+},
+{
+"pn": "Liam Gibbs",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.12
+},
+{
+"pn": "Alistair McCann",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.12
+}
+],
+"changes": null
+}
+},
+"players": {
+"Perry Ng": "Absent",
+"Gabriel Osho": "Absent",
+"Dylan Lawlor": "Incertain",
+"Calum Chambers": "Incertain",
+"Andrija Vukčević": "Absent",
+"Lewis Gibson": "Absent",
+"Johnny Kenny": "Absent",
+"Harry Clarke": "Absent",
+"Liam Gibbs": "Absent",
+"Alistair McCann": "Incertain"
+},
+"notes": [
+"Cardiff (15e) retrouve Joel Bagan après suspension ; Preston, dernier du classement, reste sur deux matchs sans défaite (1-0 contre Southampton, 1-1 à West Ham)."
+],
+"sources": [
+"https://www.fotmob.com/matches/cardiff-city-vs-preston-north-end/2bkvah",
+"https://www.sportsmole.co.uk/football/cardiff-city/preview/cardiff-vs-preston-prediction-team-news-lineups_609608.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.fotmob.com/tv-guide/gb",
+"https://www.fotmob.com/matches/cardiff-city-vs-preston-north-end/2bkvah"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "NOW (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880146",
+"match": "Charlton - Lincoln City",
+"kickoff": 1795549500.0,
+"at": 1795533554.7678268,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Charlton",
+"out": [
+{
+"pn": "Rob Apter",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Collins Sichenje",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "Lincoln City",
+"out": [
+{
+"pn": "Mason Melia",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Tendayi Darikwa",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.12
+}
+],
+"changes": null
+}
+},
+"players": {
+"Rob Apter": "Absent",
+"Collins Sichenje": "Absent",
+"Mason Melia": "Incertain",
+"Tendayi Darikwa": "Incertain"
+},
+"notes": [
+"Duel de bas de tableau : Charlton (19e) n'a gagné qu'un de ses 13 derniers matchs, Lincoln (20e) reste sur quatre défaites mais a pris 10 points à l'extérieur."
+],
+"sources": [
+"https://www.fotmob.com/matches/lincoln-city-vs-charlton-athletic/2cuagc",
+"https://www.sportsmole.co.uk/football/charlton-athletic/preview/charlton-vs-lincoln-prediction-team-news-lineups_609618.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.fotmob.com/tv-guide/gb",
+"https://www.fotmob.com/matches/lincoln-city-vs-charlton-athletic/2cuagc"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "NOW (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880145",
+"match": "Boro - Swansea",
+"kickoff": 1795549500.0,
+"at": 1795533554.7678268,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Boro",
+"out": [
+{
+"pn": "Rokas Pukštas",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Alfie Jones",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.12
+}
+],
+"changes": null
+},
+"a": {
+"team": "Swansea",
+"out": [
+{
+"pn": "Josh Tymon",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "D",
+"start": 1.0
+},
+{
+"pn": "Marko Stamenić",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "M",
+"start": 0.75
+},
+{
+"pn": "Ronald",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.06
+},
+{
+"pn": "Cameron Burgess",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Gonçalo Franco",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.25
+}
+],
+"changes": null
+}
+},
+"players": {
+"Rokas Pukštas": "Absent",
+"Alfie Jones": "Incertain",
+"Josh Tymon": "Absent",
+"Marko Stamenić": "Absent",
+"Ronald": "Absent",
+"Cameron Burgess": "Absent",
+"Gonçalo Franco": "Incertain"
+},
+"notes": [
+"Middlesbrough reçoit Swansea, qui doit composer sans deux joueurs suspendus (Tymon, Stamenić)."
+],
+"sources": [
+"https://www.fotmob.com/matches/middlesbrough-vs-swansea-city/2ugtz5"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.fotmob.com/tv-guide/gb",
+"https://www.fotmob.com/matches/middlesbrough-vs-swansea-city/2ugtz5"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "NOW (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880144",
+"match": "Norwich City - QPR",
+"kickoff": 1795549500.0,
+"at": 1795533554.7678268,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Norwich City",
+"out": [
+{
+"pn": "Mohamed Toure",
+"st": "Absent",
+"share": 0.1318,
+"raison": "blessure",
+"pos": "F",
+"start": 0.44
+}
+],
+"changes": null
+},
+"a": {
+"team": "QPR",
+"out": [
+{
+"pn": "Tariq Lamptey",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.12
+}
+],
+"changes": 4
+}
+},
+"players": {
+"Mohamed Toure": "Absent",
+"Tariq Lamptey": "Incertain"
+},
+"notes": [
+"Norwich (11e) reste sur cinq victoires de suite ; QPR (7e) vient de gagner 1-0 à Millwall et son entraîneur Julien Stephan devrait faire tourner."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/norwich-city/preview/norwich-vs-qpr-prediction-team-news-lineups_609607.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.fotmob.com/tv-guide/gb"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "NOW (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880143",
+"match": "Portsmouth - West Ham",
+"kickoff": 1795549500.0,
+"at": 1795533554.7678268,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Portsmouth",
+"out": [
+{
+"pn": "Marko Milovanovic",
+"st": "Absent",
+"share": 0.1226,
+"raison": "blessure",
+"pos": "F",
+"start": 0.44
+},
+{
+"pn": "Colby Bishop",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.31
+},
+{
+"pn": "Luke Brooke-Smith",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.06
+},
+{
+"pn": "Keshi Anderson",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "John Swift",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Benjamin Arthur",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.31
+},
+{
+"pn": "Connor Ogilvie",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Jayden Meghoma",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.69
+},
+{
+"pn": "Marlon Pack",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.75
+}
+],
+"changes": null
+},
+"a": {
+"team": "West Ham",
+"out": [
+{
+"pn": "Kyle Walker-Peters",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.56
+},
+{
+"pn": "Keiber LaMadrid",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Alphonse Areola",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "G",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Marko Milovanovic": "Absent",
+"Colby Bishop": "Absent",
+"Luke Brooke-Smith": "Absent",
+"Keshi Anderson": "Absent",
+"John Swift": "Absent",
+"Benjamin Arthur": "Absent",
+"Connor Ogilvie": "Absent",
+"Jayden Meghoma": "Incertain",
+"Marlon Pack": "Incertain",
+"Kyle Walker-Peters": "Absent",
+"Keiber LaMadrid": "Absent",
+"Alphonse Areola": "Incertain"
+},
+"notes": [
+"West Ham (10e), dirigé par Scott Parker depuis le limogeage de Nuno Espírito Santo, cherche sa première victoire en trois matchs (deux nuls, une défaite) ; Portsmouth est 12e."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/portsmouth/preview/portsmouth-vs-west-ham-prediction-team-news-lineups_609617.html",
+"https://www.thescore.com/news/3644899/west-ham-hire-parker-as-coach-after-sacking-nuno",
+"https://www.beinsports.com/en-us/soccer/championship/articles/west-ham-appoint-parker-as-nunos-successor-2026-11-04"
+],
+"ctx": {
+"a": {
+"coach": {
+"nom": "Scott Parker",
+"depuis": "2026-11-04",
+"matchs": 3
+}
+}
+},
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.fotmob.com/tv-guide/gb"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "NOW (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880142",
+"match": "Sheffield Utd - Southampton",
+"kickoff": 1795549500.0,
+"at": 1795533554.7678268,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sheffield Utd",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Southampton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Sheffield United (9e) reste sur peu de défaites (une sur six) ; Southampton (6e) n'a gagné que deux fois à l'extérieur cette saison et retrouve Cyle Larin."
+],
+"sources": [
+"https://the72.co.uk/2026/11/23/sheffield-united-vs-southampton-predictions/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.fotmob.com/tv-guide/gb"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "NOW (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401878348",
+"match": "Hibernian - Dundee",
+"kickoff": 1795549500.0,
+"at": 1795533554.7678268,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hibernian",
+"out": [
+{
+"pn": "Felix Passlack",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.85
+},
+{
+"pn": "Grant Hanley",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.31
+},
+{
+"pn": "Kanayo Megwa",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.15
+},
+{
+"pn": "Rocky Bushiri",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Adam Mayor",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Nathan Lowe",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.31
+}
+],
+"changes": null
+},
+"a": {
+"team": "Dundee",
+"out": [
+{
+"pn": "Owen Bevan",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "D",
+"start": 0.92
+},
+{
+"pn": "Simon Murray",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.15
+},
+{
+"pn": "Finlay Robertson",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.08
+},
+{
+"pn": "Jack Moorhouse",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Bobby Wales",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.08
+}
+],
+"changes": null
+}
+},
+"players": {
+"Felix Passlack": "Absent",
+"Grant Hanley": "Absent",
+"Kanayo Megwa": "Absent",
+"Rocky Bushiri": "Absent",
+"Adam Mayor": "Incertain",
+"Nathan Lowe": "Incertain",
+"Owen Bevan": "Absent",
+"Simon Murray": "Absent",
+"Finlay Robertson": "Absent",
+"Jack Moorhouse": "Absent",
+"Bobby Wales": "Incertain"
+},
+"notes": [
+"Hibernian (11e) n'a pas gagné à Easter Road en championnat cette saison et sort d'un 0-4 contre Dundee United ; Dundee (7e) vient de perdre 0-8 contre Hearts."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/hibernian/preview/hibernian-vs-dundee-prediction-team-news-lineups_609710.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-scottish-football-on-tv.html",
+"https://www.hibernianfc.co.uk/news/2026/november/23/pay-per-view-dundee-h"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Hibs TV (streaming payant)"
+}
+],
+"comp": false,
 "stream_ok": true,
 "match": true
 }
