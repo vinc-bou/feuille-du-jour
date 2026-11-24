@@ -37,7 +37,7 @@
 "https://www.sttinfo.fi/tiedote/72224908/suomi-kiekon-superkausi-alkaa-19-poimi-talteen-mtvn-ohjelmisto?lang=fi"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1795504814.1292486
+"stream_at": 1795504874.0053608
 },
 "Poland · PlusLiga": {
 "fr": [],
@@ -55,10 +55,11 @@
 "sources": [
 "https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
 "https://www.thesportsdb.com/league/5619-polish-plusliga",
-"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
+"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593",
+"https://gsmonline.pl/artykuly/polska-liga-siatkowki-gdzie-ogladac-kto-jest-sponsorem"
 ],
 "at": 1794250612.5209067,
-"stream_at": 1794410246.9916532
+"stream_at": 1795504874.0053608
 },
 "Italy · Lega A": {
 "fr": [],
@@ -451,7 +452,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1795504814.1292486
+"stream_at": 1795504874.0053608
 },
 "Australia · NBL": {
 "fr": [],
@@ -553,7 +554,7 @@
 "https://www.mysports.ch/de/matches"
 ],
 "at": 1794381592.8670678,
-"stream_at": 1795504814.1292486
+"stream_at": 1795504874.0053608
 },
 "Denmark · Bambusa Kvindeligaen Women": {
 "fr": [],
@@ -636,7 +637,7 @@
 "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1795504814.1292486
+"stream_at": 1795504874.0053608
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -699,7 +700,7 @@
 "https://ehfcl.eurohandball.com/news/en/long-term-agreement-with-viaplay-group-brings-european-handball-to-scandinavia/"
 ],
 "at": 1794900068.9373035,
-"stream_at": 1795504814.1292486
+"stream_at": 1795504874.0053608
 },
 "France · Pro B": {
 "fr": [
@@ -831,10 +832,12 @@
 "https://www.tvsporten.nu/liga/shl",
 "https://www.tvmatchen.nu/ishockey/shl",
 "https://www.tv4.se/shl",
-"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/"
+"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/",
+"https://hurbra.se/shl-spelschema-2026-2027/",
+"https://tvsport.se/vilken-kanal-visar-shl/"
 ],
 "at": 1795072680.6141064,
-"stream_at": 1795073024.6527877
+"stream_at": 1795504874.0053608
 },
 "Japan · J1 League": {
 "fr": [],
@@ -1142,6 +1145,19 @@
 "https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026"
 ],
 "at": 1795504814.1292486,
-"stream_at": 1795504814.1292486
+"stream_at": 1795504874.0053608
+},
+"France · Coupe de France": {
+"fr": [
+"LNVtv (streaming)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.lnv.fr/competitions/coupes-de-france",
+"https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
+],
+"at": 1795504874.0053608,
+"stream_at": 1795504874.0053608
 }
 }

@@ -1,12 +1,12 @@
 {
 "day": "20261124",
-"made": 1795504814.1292486,
+"made": 1795504874.0053608,
 "rec": [
 {
 "match_id": "401915300",
 "match": "Galatasaray - Aston Villa",
 "kickoff": 1795542300.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "401915380",
 "match": "Bodo/Glimt - LASK Linz",
 "kickoff": 1795542300.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "api:soccer:1629981",
 "match": "Newcastle Jets - Kashiwa Reysol",
 "kickoff": 1795506300.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -106,7 +106,7 @@
 "match_id": "api:soccer:1629983",
 "match": "Kyoto Sanga - Pohang Steelers",
 "kickoff": 1795514400.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -140,7 +140,7 @@
 "match_id": "api:soccer:1629984",
 "match": "Công An Nhân Dân - Vissel Kobe",
 "kickoff": 1795522500.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -431,7 +431,7 @@
 "match_id": "api:volleyball:208345",
 "match": "Gdansk - Norwid Czestochowa",
 "kickoff": 1795537800.0,
-"at": 1795504539.377536,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -439,6 +439,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
+"https://gsmonline.pl/artykuly/polska-liga-siatkowki-gdzie-ogladac-kto-jest-sponsorem"
+],
 "other": [
 {
 "country": "Poland",
@@ -449,19 +453,16 @@
 "ch": "Polsat Box Go (streaming)"
 }
 ],
-"sources": [
-"https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
-"https://www.thesportsdb.com/league/5619-polish-plusliga",
-"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425914",
 "match": "Vaasan Sport - Kiekko-Espoo",
 "kickoff": 1795537800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -487,7 +488,7 @@
 "match_id": "api:hockey:425915",
 "match": "SaiPa - Lukko",
 "kickoff": 1795537800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -513,7 +514,7 @@
 "match_id": "api:hockey:425916",
 "match": "Ilves - Assat",
 "kickoff": 1795537800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -539,7 +540,7 @@
 "match_id": "E2026_132",
 "match": "Besiktas Fuzul Istanbul - Paris Basketball",
 "kickoff": 1795539600.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -611,7 +612,7 @@
 "match_id": "api:handball:199140",
 "match": "Savehof - Bergischer",
 "kickoff": 1795542300.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -791,7 +792,7 @@
 "match_id": "api:handball:199193",
 "match": "Kadetten Schaffhausen - Chambery Savoie",
 "kickoff": 1795542300.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -817,7 +818,7 @@
 "match_id": "api:handball:199198",
 "match": "Holstebro - Karvina",
 "kickoff": 1795542300.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -847,7 +848,7 @@
 "match_id": "E2026_131",
 "match": "Crvena Zvezda Meridianbet Belgrade - Virtus Bologna",
 "kickoff": 1795543200.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -882,7 +883,7 @@
 "match_id": "api:hockey:425331",
 "match": "Luleå - Malmo",
 "kickoff": 1795543200.0,
-"at": 1795504539.377536,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -890,54 +891,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://hurbra.se/shl-spelschema-2026-2027/",
+"https://tvsport.se/vilken-kanal-visar-shl/"
+],
 "other": [
 {
 "country": "Sweden",
-"ch": "TV4 Sport Live 3"
-},
-{
-"country": "Sweden",
 "ch": "TV4 Play (streaming)"
-},
-{
-"country": "Sweden",
-"ch": "TV12"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 1"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sportkanalen"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Hockey"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 2"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 4"
 }
 ],
-"sources": [
-"https://www.tvsporten.nu/liga/shl",
-"https://www.tvmatchen.nu/ishockey/shl",
-"https://www.tv4.se/shl",
-"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425332",
 "match": "Orebro - Frölunda",
 "kickoff": 1795543200.0,
-"at": 1795504539.377536,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -945,47 +918,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://hurbra.se/shl-spelschema-2026-2027/",
+"https://tvsport.se/vilken-kanal-visar-shl/"
+],
 "other": [
 {
 "country": "Sweden",
-"ch": "TV4 Sport Live 3"
-},
-{
-"country": "Sweden",
 "ch": "TV4 Play (streaming)"
-},
-{
-"country": "Sweden",
-"ch": "TV12"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 1"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sportkanalen"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Hockey"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 2"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 4"
 }
 ],
-"sources": [
-"https://www.tvsporten.nu/liga/shl",
-"https://www.tvmatchen.nu/ishockey/shl",
-"https://www.tv4.se/shl",
-"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1050,7 +995,7 @@
 "match_id": "api:hockey:433739",
 "match": "Augsburger Panther - Krefeld Pinguine",
 "kickoff": 1795545000.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1080,7 +1025,7 @@
 "match_id": "api:hockey:433740",
 "match": "Eisbaren Berlin - Frankfurt Lowen",
 "kickoff": 1795545000.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1110,7 +1055,7 @@
 "match_id": "api:hockey:433741",
 "match": "ERC Ingolstadt - Bremerhaven",
 "kickoff": 1795545000.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1140,7 +1085,7 @@
 "match_id": "api:hockey:433742",
 "match": "Kolner - Nurnberg Ice Tigers",
 "kickoff": 1795545000.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1170,7 +1115,7 @@
 "match_id": "api:hockey:433743",
 "match": "Straubing Tigers - Adler Mannheim",
 "kickoff": 1795545000.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1200,7 +1145,7 @@
 "match_id": "api:hockey:428907",
 "match": "Zug - EHC Kloten",
 "kickoff": 1795545900.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1230,7 +1175,7 @@
 "match_id": "api:hockey:428908",
 "match": "Lugano - Biel",
 "kickoff": 1795545900.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1260,7 +1205,7 @@
 "match_id": "api:hockey:428909",
 "match": "Lausanne - Rapperswil-Jona",
 "kickoff": 1795545900.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1290,7 +1235,7 @@
 "match_id": "api:hockey:428910",
 "match": "Langnau Tigers - Ajoie",
 "kickoff": 1795545900.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1320,7 +1265,7 @@
 "match_id": "api:hockey:428911",
 "match": "Bern - Ambri-Piotta",
 "kickoff": 1795545900.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1350,7 +1295,7 @@
 "match_id": "api:hockey:428912",
 "match": "Fribourg - Zurich",
 "kickoff": 1795545900.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1380,7 +1325,7 @@
 "match_id": "api:hockey:428913",
 "match": "Davos - Servette",
 "kickoff": 1795545900.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1410,7 +1355,7 @@
 "match_id": "E2026_134",
 "match": "Fc Bayern Munich - Maccabi Rapyd Tel Aviv",
 "kickoff": 1795546800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1561,7 +1506,8 @@
 "sources": [
 "https://www.polsatmedia.pl/Aktualnosc_6786/Grupa-Polsat-Plus-Gra-Z-Polska-Siatkowka-Przez-Kolejne-Siedem-Lat_1812981/index.html",
 "https://www.thesportsdb.com/league/5619-polish-plusliga",
-"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593"
+"https://www.meczyki.pl/bukmacherzy/plusliga-gdzie-ogladac/593",
+"https://gsmonline.pl/artykuly/polska-liga-siatkowki-gdzie-ogladac-kto-jest-sponsorem"
 ],
 "comp": true
 }
@@ -2280,7 +2226,7 @@
 "match_id": "api:soccer:1601617",
 "match": "Juve Stabia - Catanzaro",
 "kickoff": 1795543200.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -2326,7 +2272,7 @@
 "match_id": "api:soccer:1601613",
 "match": "Benevento - Empoli",
 "kickoff": 1795546800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -2372,7 +2318,7 @@
 "match_id": "api:soccer:1601614",
 "match": "Cesena - Ascoli",
 "kickoff": 1795546800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -2414,7 +2360,7 @@
 "match_id": "api:soccer:1601616",
 "match": "Virtus Entella - Hellas Verona",
 "kickoff": 1795546800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -2460,7 +2406,7 @@
 "match_id": "api:soccer:1601618",
 "match": "Vicenza Virtus - Carrarese",
 "kickoff": 1795546800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -2506,7 +2452,7 @@
 "match_id": "api:soccer:1601621",
 "match": "Palermo - Sudtirol",
 "kickoff": 1795546800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {
 "h": {
@@ -2552,7 +2498,7 @@
 "match_id": "186819",
 "match": "Laura Samson - Victoria Bosio",
 "kickoff": 1795528800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2579,7 +2525,7 @@
 "match_id": "186820",
 "match": "Veronika Erjavec - Zhibek Kulambayeva",
 "kickoff": 1795528800.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2606,7 +2552,7 @@
 "match_id": "186814",
 "match": "Luna Maria Cinalli - Guiomar Maristany Zuleta De Reales",
 "kickoff": 1795534200.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2633,7 +2579,7 @@
 "match_id": "186818",
 "match": "Alicia Herrero Linana - Lucia Bronzetti",
 "kickoff": 1795534200.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2660,7 +2606,7 @@
 "match_id": "186821",
 "match": "Irene Burillo - Lourdes Ayala",
 "kickoff": 1795543200.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2687,7 +2633,7 @@
 "match_id": "186826",
 "match": "Victoria Jimenez Kasintseva - Solana Sierra",
 "kickoff": 1795543200.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2714,7 +2660,7 @@
 "match_id": "186827",
 "match": "Leyre Romero Gormaz - Nadia Podoroska",
 "kickoff": 1795548600.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2741,7 +2687,7 @@
 "match_id": "186825",
 "match": "Sofia Costoulas - Polona Hercog",
 "kickoff": 1795548600.0,
-"at": 1795504814.1292486,
+"at": 1795504874.0053608,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2762,6 +2708,188 @@
 "comp": true,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "api:volleyball:218403",
+"match": "Cannes - Royan",
+"kickoff": 1795546800.0,
+"at": 1795504874.0053608,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNVtv (streaming)"
+],
+"sources": [
+"https://www.lnv.fr/competitions/coupes-de-france",
+"https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:volleyball:218404",
+"match": "Chalon-sur-Saone - Nice",
+"kickoff": 1795546800.0,
+"at": 1795504874.0053608,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNVtv (streaming)"
+],
+"sources": [
+"https://www.lnv.fr/competitions/coupes-de-france",
+"https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:volleyball:218406",
+"match": "Nancy - Poitiers",
+"kickoff": 1795546800.0,
+"at": 1795504874.0053608,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNVtv (streaming)"
+],
+"sources": [
+"https://www.lnv.fr/competitions/coupes-de-france",
+"https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:volleyball:218407",
+"match": "Narbonne - Montpellier",
+"kickoff": 1795546800.0,
+"at": 1795504874.0053608,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNVtv (streaming)"
+],
+"sources": [
+"https://www.lnv.fr/competitions/coupes-de-france",
+"https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:volleyball:218408",
+"match": "REC Volley - Toulouse",
+"kickoff": 1795546800.0,
+"at": 1795504874.0053608,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNVtv (streaming)"
+],
+"sources": [
+"https://www.lnv.fr/competitions/coupes-de-france",
+"https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:volleyball:218410",
+"match": "St-Quentin - Tours",
+"kickoff": 1795546800.0,
+"at": 1795504874.0053608,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNVtv (streaming)"
+],
+"sources": [
+"https://www.lnv.fr/competitions/coupes-de-france",
+"https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:volleyball:218405",
+"match": "Chaumont - Tourcoing",
+"kickoff": 1795546800.0,
+"at": 1795504874.0053608,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNVtv (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.lnv.fr/competitions/coupes-de-france",
+"https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "api:volleyball:218409",
+"match": "Sete - St. Nazaire",
+"kickoff": 1795546800.0,
+"at": 1795504874.0053608,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"LNVtv (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.lnv.fr/competitions/coupes-de-france",
+"https://quelleheurequellechaine.fr/sports/volley-ball/programme-16es-finale-coupe-france-volley-2025-2026/"
+],
+"comp": true
 }
 }
 ]
