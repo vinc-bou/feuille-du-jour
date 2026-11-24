@@ -1,12 +1,12 @@
 {
 "day": "20261124",
-"made": 1795504539.377536,
+"made": 1795504664.0635157,
 "rec": [
 {
 "match_id": "401915300",
 "match": "Galatasaray - Aston Villa",
 "kickoff": 1795542300.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "401915380",
 "match": "Bodo/Glimt - LASK Linz",
 "kickoff": 1795542300.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "api:soccer:1629981",
 "match": "Newcastle Jets - Kashiwa Reysol",
 "kickoff": 1795506300.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {
 "h": {
@@ -106,7 +106,7 @@
 "match_id": "api:soccer:1629983",
 "match": "Kyoto Sanga - Pohang Steelers",
 "kickoff": 1795514400.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {
 "h": {
@@ -140,7 +140,7 @@
 "match_id": "api:soccer:1629984",
 "match": "Công An Nhân Dân - Vissel Kobe",
 "kickoff": 1795522500.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {
 "h": {
@@ -461,7 +461,7 @@
 "match_id": "api:hockey:425914",
 "match": "Vaasan Sport - Kiekko-Espoo",
 "kickoff": 1795537800.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -469,48 +469,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/mtv-on-jaakiekon-superkauden-koti-tassa-asiantuntijat-ja-odotetut-tv-ottelut/9377532"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV3 / MTV Sub (Liiga)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+ (streaming)"
-},
-{
-"country": "Finland",
 "ch": "MTV Katsomo+ Urheilu (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga",
-"https://atleetti.fi/liiga/",
-"https://www.sttinfo.fi/tiedote/72224908/suomi-kiekon-superkausi-alkaa-19-poimi-talteen-mtvn-ohjelmisto?lang=fi"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425915",
 "match": "SaiPa - Lukko",
 "kickoff": 1795537800.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -518,48 +495,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/mtv-on-jaakiekon-superkauden-koti-tassa-asiantuntijat-ja-odotetut-tv-ottelut/9377532"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV3 / MTV Sub (Liiga)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+ (streaming)"
-},
-{
-"country": "Finland",
 "ch": "MTV Katsomo+ Urheilu (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga",
-"https://atleetti.fi/liiga/",
-"https://www.sttinfo.fi/tiedote/72224908/suomi-kiekon-superkausi-alkaa-19-poimi-talteen-mtvn-ohjelmisto?lang=fi"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425916",
 "match": "Ilves - Assat",
 "kickoff": 1795537800.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -567,41 +521,18 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mtvuutiset.fi/artikkeli/mtv-on-jaakiekon-superkauden-koti-tassa-asiantuntijat-ja-odotetut-tv-ottelut/9377532"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV3 / MTV Sub (Liiga)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+ (streaming)"
-},
-{
-"country": "Finland",
 "ch": "MTV Katsomo+ Urheilu (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga",
-"https://atleetti.fi/liiga/",
-"https://www.sttinfo.fi/tiedote/72224908/suomi-kiekon-superkausi-alkaa-19-poimi-talteen-mtvn-ohjelmisto?lang=fi"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1211,7 +1142,7 @@
 "match_id": "api:hockey:433739",
 "match": "Augsburger Panther - Krefeld Pinguine",
 "kickoff": 1795545000.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1219,6 +1150,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
+],
 "other": [
 {
 "country": "Germany",
@@ -1229,21 +1163,16 @@
 "ch": "MagentaSport (streaming)"
 }
 ],
-"sources": [
-"https://www.dslweb.de/eishockey-live.php",
-"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433",
-"https://www.magentasport.de/eishockey/del",
-"https://www.straubing-tigers.de/tigers-vor-auswaertsspiel-in-krefeld-und-heimduell-mit-dem-deutschen-meister/",
-"https://www.magentasport.de/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:433740",
 "match": "Eisbaren Berlin - Frankfurt Lowen",
 "kickoff": 1795545000.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1251,6 +1180,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
+],
 "other": [
 {
 "country": "Germany",
@@ -1261,21 +1193,16 @@
 "ch": "MagentaSport (streaming)"
 }
 ],
-"sources": [
-"https://www.dslweb.de/eishockey-live.php",
-"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433",
-"https://www.magentasport.de/eishockey/del",
-"https://www.straubing-tigers.de/tigers-vor-auswaertsspiel-in-krefeld-und-heimduell-mit-dem-deutschen-meister/",
-"https://www.magentasport.de/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:433741",
 "match": "ERC Ingolstadt - Bremerhaven",
 "kickoff": 1795545000.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1283,6 +1210,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
+],
 "other": [
 {
 "country": "Germany",
@@ -1293,21 +1223,16 @@
 "ch": "MagentaSport (streaming)"
 }
 ],
-"sources": [
-"https://www.dslweb.de/eishockey-live.php",
-"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433",
-"https://www.magentasport.de/eishockey/del",
-"https://www.straubing-tigers.de/tigers-vor-auswaertsspiel-in-krefeld-und-heimduell-mit-dem-deutschen-meister/",
-"https://www.magentasport.de/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:433742",
 "match": "Kolner - Nurnberg Ice Tigers",
 "kickoff": 1795545000.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1315,6 +1240,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
+],
 "other": [
 {
 "country": "Germany",
@@ -1325,21 +1253,16 @@
 "ch": "MagentaSport (streaming)"
 }
 ],
-"sources": [
-"https://www.dslweb.de/eishockey-live.php",
-"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433",
-"https://www.magentasport.de/eishockey/del",
-"https://www.straubing-tigers.de/tigers-vor-auswaertsspiel-in-krefeld-und-heimduell-mit-dem-deutschen-meister/",
-"https://www.magentasport.de/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:433743",
 "match": "Straubing Tigers - Adler Mannheim",
 "kickoff": 1795545000.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1347,6 +1270,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
+],
 "other": [
 {
 "country": "Germany",
@@ -1357,21 +1283,16 @@
 "ch": "MagentaSport (streaming)"
 }
 ],
-"sources": [
-"https://www.dslweb.de/eishockey-live.php",
-"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433",
-"https://www.magentasport.de/eishockey/del",
-"https://www.straubing-tigers.de/tigers-vor-auswaertsspiel-in-krefeld-und-heimduell-mit-dem-deutschen-meister/",
-"https://www.magentasport.de/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:428907",
 "match": "Zug - EHC Kloten",
 "kickoff": 1795545900.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1379,6 +1300,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.swisscom.ch/en/residential/tv-subscription/additional-packages/mysports.html"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1389,22 +1313,16 @@
 "ch": "MySports (streaming)"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
-"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv",
-"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
-"https://www.mysports.ch/de/matches"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:428908",
 "match": "Lugano - Biel",
 "kickoff": 1795545900.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1412,6 +1330,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.swisscom.ch/en/residential/tv-subscription/additional-packages/mysports.html"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1422,22 +1343,16 @@
 "ch": "MySports (streaming)"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
-"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv",
-"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
-"https://www.mysports.ch/de/matches"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:428909",
 "match": "Lausanne - Rapperswil-Jona",
 "kickoff": 1795545900.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1445,6 +1360,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.swisscom.ch/en/residential/tv-subscription/additional-packages/mysports.html"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1455,22 +1373,16 @@
 "ch": "MySports (streaming)"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
-"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv",
-"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
-"https://www.mysports.ch/de/matches"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:428910",
 "match": "Langnau Tigers - Ajoie",
 "kickoff": 1795545900.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1478,6 +1390,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.swisscom.ch/en/residential/tv-subscription/additional-packages/mysports.html"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1488,22 +1403,16 @@
 "ch": "MySports (streaming)"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
-"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv",
-"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
-"https://www.mysports.ch/de/matches"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:428911",
 "match": "Bern - Ambri-Piotta",
 "kickoff": 1795545900.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1511,6 +1420,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.swisscom.ch/en/residential/tv-subscription/additional-packages/mysports.html"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1521,22 +1433,16 @@
 "ch": "MySports (streaming)"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
-"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv",
-"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
-"https://www.mysports.ch/de/matches"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:428912",
 "match": "Fribourg - Zurich",
 "kickoff": 1795545900.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1544,6 +1450,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.swisscom.ch/en/residential/tv-subscription/additional-packages/mysports.html"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1554,22 +1463,16 @@
 "ch": "MySports (streaming)"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
-"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv",
-"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
-"https://www.mysports.ch/de/matches"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:428913",
 "match": "Davos - Servette",
 "kickoff": 1795545900.0,
-"at": 1795504539.377536,
+"at": 1795504664.0635157,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1577,6 +1480,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.swisscom.ch/en/residential/tv-subscription/additional-packages/mysports.html"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1587,15 +1493,9 @@
 "ch": "MySports (streaming)"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
-"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv",
-"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
-"https://www.mysports.ch/de/matches"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2431,6 +2331,278 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
+}
+},
+{
+"match_id": "api:soccer:1601617",
+"match": "Juve Stabia - Catanzaro",
+"kickoff": 1795543200.0,
+"at": 1795504664.0635157,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Juve Stabia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Catanzaro",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr",
+"https://www.sport-flash.com/sports/football/it/events/serie-b-2026-2027/juve-stabia-catanzaro"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1601613",
+"match": "Benevento - Empoli",
+"kickoff": 1795546800.0,
+"at": 1795504664.0635157,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Benevento",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Empoli",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr",
+"https://www.virgilio.it/sport/dove-vedere-benevento-empoli-sky-o-dazn-2670789"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1601614",
+"match": "Cesena - Ascoli",
+"kickoff": 1795546800.0,
+"at": 1795504664.0635157,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Cesena",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Ascoli",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr",
+"https://www.livesoccertv.com/schedules/2026-11-24/"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "DAZN (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1601616",
+"match": "Virtus Entella - Hellas Verona",
+"kickoff": 1795546800.0,
+"at": 1795504664.0635157,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Virtus Entella",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hellas Verona",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr",
+"https://www.sport-flash.com/sports/football/it/events/serie-b-2026-2027/virtus-entella-hellas-verona"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1601618",
+"match": "Vicenza Virtus - Carrarese",
+"kickoff": 1795546800.0,
+"at": 1795504664.0635157,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Vicenza Virtus",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Carrarese",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr",
+"https://www.sport-flash.com/sports/football/it/events/serie-b-2026-2027/vicenza-carrarese"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1601621",
+"match": "Palermo - Sudtirol",
+"kickoff": 1795546800.0,
+"at": 1795504664.0635157,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Palermo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sudtirol",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr",
+"https://www.sporticily.it/palermo-sudtirol-dove-vedere-la-gara-in-diretta-tv-e-streaming-dazn-e-amazon-prime/"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
