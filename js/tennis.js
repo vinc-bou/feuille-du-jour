@@ -165,7 +165,10 @@ App.tennis = (() => {
     const bets = [];
     const add = (group, label, p, settle, c = conf) => {
       if (!(p > 0.02 && p < 0.995)) return;
-      bets.push({ group, label, p: m.temper(p, 0.78), conf: c, settle, notes: [] });
+      // « gagne au moins un set » : surestimé de 5 points (69,5 % annoncés, 64,1 % réels sur 209 paris, 10-24/11/2026) ;
+      // correction ×0,95 vérifiée sur des jours à part (réglée sur la 1re moitié, elle améliore la 2e)
+      const q = m.temper(p, 0.78) * (settle && settle.k === 'oneSet' ? 0.95 : 1);
+      bets.push({ group, label, p: q, conf: c, settle, notes: [] });
     };
     const need = bestOf === 5 ? 3 : 2;
     const pWinA = sum(x => x.sa === need);

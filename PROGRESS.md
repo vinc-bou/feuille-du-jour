@@ -8,7 +8,6 @@
   ≥ 5 titulaires changés vs dernier match de la même compétition, forfait tennis. Pas de doublon.
 
 ## Version en ligne GitHub (2026-11-06, V1.5)
-- Dépôt public github.com/vinc-bou/feuille-du-jour (identité git anonyme noreply), page :
   https://vinc-bou.github.io/feuille-du-jour/ (lit en-ligne/dernier.json et en-ligne/alertes.json).
 - Workflows : analyse.yml (cron 22:10 et 23:10 UTC, ne tourne que s'il est 00-01 h à Paris ; Chrome invisible ;
   cache actions pour cache/ et profil-auto/), compos.yml (toutes les 15 min, seulement si un match de la
@@ -148,3 +147,4 @@
 - 25/11 Fiches v2 : noms cliquables aussi Historique/Portefeuille/tennis, tuiles + radar des centiles, photos joueurs et logos clubs, fiche tennis (classement ATP/WTA).
 - 25/11 Audit sécurité appliqué : clés cle-*.txt ignorées, session admin sans fail-open, ids _ interdits, SESSION_SECRET optionnel, GH_TOKEN gardé en CI, serveur.py (chemin décodé + Origin sur POST), cotes_api robuste + quota compté, actu.py garde le matin, esc('), club.js sans cache d'erreur.
 - 25/11 Backtest des poids : MKW 0,7 confirmé (356 matchs rejoués) ; effet compo coupé K=0 (174 matchs, dégradait 0,897->0,911) ; tennis ×0,95->×0,97 (3 150 paris).
+- 25/11 Tennis « gagne au moins un set » ×0,95 (surestimé de 5 pts sur 209 paris, vérifié hors échantillon).
