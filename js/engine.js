@@ -272,8 +272,23 @@ App.engine = (() => {
     return out;
   }
 
-  function buildCombos(top, all) {
-    const pool = top.slice(0, 40);
+  /* Combinés : cote Winamax d'AU MOINS 3 (la vraie cote du matin quand elle est connue, sinon la cote estimée d'après la marge de
+     Winamax). Les paris les plus sûrs du jour valent 1,10 à 1,20 chacun : pour atteindre 3 il faudrait 8 paris. On choisit donc, un
+     par match, des paris à cote 1,25-2,60 et, parmi tous les combinés de 2 ou 3 paris qui atteignent 3, ceux qui ont le plus de chances. */
+  const COMBO_MIN = 3;
+  const legOdd = b => App.cotes.odd(b) || Math.max(1.01, (App.cotes.factor('safe', b.settle && b.settle.k) || SAFE_F) / b.p);
+  function buildCombos(top, all, now = Date.now()) {
+    const best = new Map();
+    (all || top).forEach(b => {
+      const o = legOdd(b);
+      if (!b.ref || b.conf < 0.5 || o < 1.25 || o > 2.6 || (b.notes || []).includes('Match piège') || b.ts < now + 5 * 60000) return;
+      const cur = best.get(b.ref.id);
+      if (!cur || b.score > cur.score) best.set(b.ref.id, b);
+    });
+    // deux familles de jambes : cotes basses (1,25-1,60) et cotes moyennes (1,60-2,60), pour pouvoir atteindre 3 avec 2 ou 3 paris
+    const sorted = [...best.values()].sort((x, y) => y.score - x.score);
+    const lo = sorted.filter(b => legOdd(b) < 1.6), hi = sorted.filter(b => legOdd(b) >= 1.6);
+    const pool = [...lo.slice(0, 22), ...hi.slice(0, 22)];
     const leagueKey = b => b.sport === 'soccer' ? b.ref.lg : b.sport + b.ref.id;
     const ok = legs => {
       const ids = new Set(legs.map(l => l.ref.id));
@@ -282,11 +297,12 @@ App.engine = (() => {
       const lgs = legs.filter(l => l.sport === 'soccer').map(leagueKey);
       return new Set(lgs).size === lgs.length;
     };
-    const mk = legs => ({ legs, p: legs.reduce((a, b) => a * b.p, 1), conf: Math.min(...legs.map(l => l.conf)),
+    const mk = legs => ({ legs, p: legs.reduce((a, b) => a * b.p, 1), conf: Math.min(...legs.map(l => l.conf)), wo: legs.reduce((a, b) => a * legOdd(b), 1),
       id: legs.map(l => l.id).sort().join('§') });
+    const big = c => c.wo >= COMBO_MIN && c.wo <= COMBO_MIN * 2.2; // au moins 3, sans partir dans les cotes folles
     const doubles = [];
     for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) {
-      const legs = [pool[i], pool[j]]; if (ok(legs)) doubles.push(mk(legs));
+      const legs = [pool[i], pool[j]]; if (ok(legs)) { const c = mk(legs); if (big(c)) doubles.push(c); }
     }
     doubles.sort((a, b) => (b.p - 0.05 * (1 - b.conf)) - (a.p - 0.05 * (1 - a.conf)));
     // On évite de réutiliser trop souvent les mêmes paris
@@ -301,13 +317,13 @@ App.engine = (() => {
       return out;
     };
     const d2 = pick(doubles, 10, 2);
-    const p25 = pool.slice(0, 25), triples = [];
+    const p25 = [...lo.slice(0, 14), ...hi.slice(0, 11)], triples = [];
     for (let i = 0; i < p25.length; i++) for (let j = i + 1; j < p25.length; j++) for (let k = j + 1; k < p25.length; k++) {
-      const legs = [p25[i], p25[j], p25[k]]; if (ok(legs)) triples.push(mk(legs));
+      const legs = [p25[i], p25[j], p25[k]]; if (ok(legs)) { const c = mk(legs); if (big(c)) triples.push(c); }
     }
     triples.sort((a, b) => b.p - a.p);
     const d3 = pick(triples, 6, 3);
-    return { doubles: d2, triples: d3, hard: hardCombos(all || top) };
+    return { doubles: d2, triples: d3, hard: hardCombos(all || top), min: COMBO_MIN };
   }
 
   /* ---------- Portefeuille de l'app : elle choisit ses propres paris chaque jour ---------- */
@@ -546,7 +562,7 @@ App.engine = (() => {
     // on garde 30 paris par match : de quoi refaire un classement par fourchette de cotes
     // + tous les paris comparables aux bookmakers (1N2, double chance, ±2,5 buts) pour le filtre « paris qui rapportent »
     r.analyses.forEach(a => r.all.filter(b => b.a === a).filter((b, i) => i < 30 || marketP(b) !== null || b.group === 'Buteur').forEach(b => others.push(betOut(b, idx.get(a)))));
-    const cmb = list => list.map(c => ({ p: c.p, conf: c.conf, id: c.id, legs: c.legs.map(l => r.top.indexOf(l)) }));
+    const cmb = list => list.map(c => ({ p: c.p, conf: c.conf, id: c.id, wo: c.wo, legs: c.legs.map(l => betOut(l, idx.get(l.a))) }));
     const app = (r.app || []).map(({ b, ...x }) => ({ ...x, bet: betOut(b, idx.get(b.a)) }));
     return { W: r.W, ranAt: r.ranAt, auto: !!r.auto, analyses, top, others, app, combos: { doubles: cmb(r.combos.doubles), triples: cmb(r.combos.triples),
       hard: (r.combos.hard || []).map(c => ({ ...c, legs: c.legs.map(l => betOut(l, idx.get(l.a))) })) },
@@ -576,7 +592,8 @@ App.engine = (() => {
     top.forEach((b, i) => { b.rank = i + 1; });
     const okC = c => c.legs.every(l => l && !bad.has(l.a) && App.winamax.betOk(l));
     const app = j.app ? j.app.map(({ bet, ...x }) => ({ ...x, b: { ...bet, a: analyses0[bet.ai] } })).filter(x => !bad.has(x.b.a)) : null;
-    const cmb = list => list.map(c => ({ ...c, legs: c.legs.map(i => topAll[i]) })).filter(okC);
+    // anciennes archives : jambes = numéros de la sélection ; nouvelles : paris complets
+    const cmb = list => list.map(c => ({ ...c, legs: c.legs.map(l => typeof l === 'number' ? topAll[l] : { ...l, a: analyses0[l.ai] }) })).filter(okC);
     const horsWinamax = [...new Set([...(j.horsWinamax || []), ...[...bad].map(a => a.comp)])];
     return { ...j, horsWinamax, app, analyses, top, all, combos: { doubles: cmb(j.combos.doubles), triples: cmb(j.combos.triples),
       hard: (j.combos.hard || []).map(c => ({ ...c, legs: c.legs.map(l => ({ ...l, a: analyses0[l.ai] })) })).filter(okC) } };
@@ -663,5 +680,5 @@ App.engine = (() => {
     return v.played;
   }
 
-  return { run, loadDay, catchUp, fillOdds, snap, settleAll, settleBet, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
+  return { run, loadDay, catchUp, fillOdds, snap, buildCombos, serialize, deserialize, settleAll, settleBet, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
 })();

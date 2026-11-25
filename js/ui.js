@@ -251,8 +251,14 @@
     return [...r.top, ...(r.started || []), ...(r.app || []).map(x => x.b), ...r.all.filter(b => state.played.has(b.id))].filter(b => b.ts <= now && b.ts > now - 6 * 3600000 && !seen.has(b.id) && seen.add(b.id));
   }
   let liveBusy = false;
+  // buteurs dont le match a commencé (ou fini depuis moins de 6 h) : suivis seulement dans l'onglet Buteurs
+  function scorerBets(r) {
+    if (!r) return [];
+    const now = Date.now(), seen = new Set();
+    return [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.settle && b.settle.k === 'scorer' && b.ts <= now && (r.replay || b.ts > now - 6 * 3600000) && !seen.has(b.id) && seen.add(b.id));
+  }
   async function pollLive() {
-    const list = liveBets(state.result);
+    const seenL = new Set(), list = [...liveBets(state.result), ...(state.tab === 'scorers' ? scorerBets(state.result) : [])].filter(b => !seenL.has(b.id) && seenL.add(b.id));
     if (!list.length || liveBusy || document.hidden) return;
     liveBusy = true;
     let changed = false;
@@ -262,10 +268,12 @@
       const l = await App.engine.live(b).catch(() => null);
       let sit = null; try { sit = l && App.direct && b.a ? App.direct.situation(b.a, App.direct.fromApp(b.a, l.x)) : null; } catch (e) { sit = null; } // É9 : situation en direct
       const v = l ? { st: l.x.st, score: scoreOf(l.x), detail: l.x.detail || '', result: l.result, sit: sit && sit.txt } : { st: 'na' };
+      // buteur : minutes de ses buts (hors csc), lues dans le détail du match
+      if (l && b.settle && b.settle.k === 'scorer' && Array.isArray(l.x.goals)) v.g = l.x.goals.filter(g => !g.og && g.pid === b.settle.pid).map(g => g.min);
       if (JSON.stringify(v) !== JSON.stringify(old)) { state.live[b.id] = v; changed = true; }
     }
     liveBusy = false;
-    if (changed && (state.tab === 'live' || state.tab === 'home') && !state.q.trim()) render(); else if (changed) liveBadge();
+    if (changed && (state.tab === 'live' || state.tab === 'home' || state.tab === 'scorers') && !state.q.trim()) render(); else if (changed) liveBadge();
   }
   function renderLive(r) {
     let list = liveBets(r);
@@ -477,6 +485,7 @@
         .filter(b => b && b.a && !inList.has(b.id) && (!f.sport || b.sport === f.sport) && (!f.comp || b.comp === f.comp) && (!f.q || t.norm(b.matchName + ' ' + b.label).includes(t.norm(f.q))));
       appB.forEach(b => { b.notes = b.notes || []; b.a.tags = b.a.tags || []; });
       main = [...main, ...appB];
+      if (appB.length) main.sort(sorter()); // les paris de l'app s'insèrent à leur place dans le tri choisi (heure, fiabilité…), pas en fin de liste
       main.forEach((b, i) => { b.vr = i + 1; });
       small.forEach(b => { b.vr = '·'; });
     }
@@ -554,14 +563,14 @@
     const card = (c, top, odd) => `<div class="hc ccard st-${c.result || 'pending'}${state.played.has(c.id) ? ' is-played' : ''}" data-combo="${esc(c.id)}"><i class="hs"></i>
       <div class="hb">${top ? `<div class="hm tgt">${top}</div>` : ''}${c.legs.map(l => `<div class="cleg" data-openbet="${esc(l.id)}" title="Voir l’analyse de ce pari"><div class="hbet">${esc(App.fr.label(l.label))}</div><div class="hm">${esc(App.fr.label(l.matchName))} · ${esc(SP[l.sport] || '')} · ${d.hm(l.ts)} · ${t.pct(l.p)} ${l.a ? tvChip(l.a) : ''}</div></div>`).join('')}
         <div class="hchips">${playBox(c)}</div></div>
-      <div class="hr"><div class="hp num">${t.pct(c.p)}</div><div class="hm">cote mini <b class="num">${odd}</b></div>${c.result ? `<div class="hres">${RES[c.result]}</div>` : ''}</div></div>`;
+      <div class="hr"><div class="hp num">${t.pct(c.p)}</div><div class="hm">cote mini <b class="num">${odd}</b></div>${c.wo ? `<div class="hm" title="Cote Winamax vraie (relevé du matin) ou estimée, des paris du combiné multipliées">Winamax ≈ <b class="num">${t.num(c.wo, 2)}</b></div>` : ''}${c.result ? `<div class="hres">${RES[c.result]}</div>` : ''}</div></div>`;
     const block = (title, list) => `<h3>${title}</h3>` + (list.length ? `<div class="hlist">${list.map(c => card(c, '', t.odd(c.p))).join('')}</div>` : '<div class="empty">Aucun combiné ne correspond (filtre de cote, ou pas assez de matchs différents).</div>');
     const H = state.result.combos.hard || [];
     const hard = `<h3>Grosses cotes du jour</h3>` + (H.length ? `<div class="hlist">${[5, 10, 15].map(T => H.filter(c => c.target === T).map(c => card(c, `Cote visée ${T} · ${c.style === 'courte' ? 'version courte' : 'version sûre'} · ${c.legs.length} pari${c.legs.length > 1 ? 's' : ''}`, t.num(1 / c.p, 2))).join('')).join('')}</div>
       <p class="warn">Version sûre : beaucoup de paris parmi les plus fiables du jour. Version courte : moins de matchs (cotes de 1,40 à 2,30), donc moins de marge prise par Winamax. Un seul pari par match, deux matchs au plus d’un même championnat. Une grosse cote reste un pari risqué : à jouer petit.</p>`
       : '<div class="empty">Pas assez de paris fiables aujourd’hui pour construire une grosse cote.</div>');
-    return `<div class="combos">${bar}${hard}${block('Combinés à 2 paris', doubles)}${block('Combinés à 3 paris', triples)}
-      <p class="warn" style="margin-top:14px">Chaque combiné ne mélange que des matchs différents, et jamais deux matchs du même championnat de foot (pour ne pas empiler les favoris d'une même journée).</p></div>`;
+    return `<div class="combos">${bar}${hard}${block('Combinés à 2 paris · cote Winamax d’au moins 3', doubles)}${block('Combinés à 3 paris · cote Winamax d’au moins 3', triples)}
+      <p class="warn" style="margin-top:14px">Chaque combiné vise une cote Winamax d’au moins 3 (vraie cote du matin quand elle est connue, sinon estimée) : pour y arriver on prend des paris à cote 1,25-2,60, pas les plus sûrs du jour (1,10-1,20), donc la fiabilité d’un combiné est plus basse (30 à 45 %). Chaque combiné ne mélange que des matchs différents, et jamais deux matchs du même championnat de foot (pour ne pas empiler les favoris d'une même journée).</p></div>`;
   }
 
   /* ---------- Matchs ---------- */
@@ -1463,12 +1472,21 @@ ${App.compte.html()}
     if (!list.length) return intro + `<div class="empty">Aucun pari buteur pour cette journée : ${r.analyses.some(a => a.sport === 'soccer') ? 'les matchs de foot du jour sont dans des championnats où les buteurs ne sont pas suivis (féminines, divisions inférieures, coupes)' : 'pas de match de foot analysé'}. Les buteurs reviennent dès qu’un grand championnat joue (Ligue 1, Premier League, Liga, Serie A, Bundesliga…).</div>`;
     return intro + `<section class="bets">${list.slice(0, 60).map((b, i) => {
       const { side, team, opp } = scorerTeam(b), x = b.a.match, on = state.played.has(b.id), started = b.ts <= now;
-      const st = b.lineup;
+      const st = b.lineup, lv = state.live[b.id] || (b.result === 'won' || b.result === 'lost' ? { st: 'post', g: b.result === 'won' ? [''] : [], result: b.result } : null); // test à l'aveugle : résultat connu sans minute
+      let did = '';
+      if (started) {
+        const scored = lv && lv.g && lv.g.length, sc = lv && lv.score ? ` · ${esc(lv.score)}` : '';
+        did = !lv || lv.st === 'na' ? '<span class="spb">résultat en cours de lecture…</span>'
+          : scored ? `<span class="spb did won">⚽ A marqué${lv.g.some(Boolean) ? ` (${lv.g.map(m => (m || '?') + '′').join(', ')})` : ''}${sc}</span>`
+          : lv.st === 'post' ? `<span class="spb did lost">N’a pas marqué${sc}</span>`
+          : lv.st === 'in' ? `<span class="spb did live">Pas encore marqué · ${esc(lv.detail || 'en cours')}${sc}</span>` : '';
+      }
       return `<article class="card bc ${started ? 'past' : ''}" data-sopen="${esc(b.id)}">
         <div class="r1"><span class="rank">${i + 1}</span><span class="c">${esc(App.fr.comp(b.comp))}</span><span class="tm num">${started ? 'commencé' : d.hm(b.ts)}</span></div>
         <div class="mt2">${crestOf(x, side)}<span class="nm">${esc(team)}</span><span class="x">contre</span><span class="nm" style="color:var(--muted)">${esc(opp)}</span></div>
         <div class="r3"><div class="pk">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">marque pendant le match</div></div>${tvChip(b.a)}${miniRing(b.p)}</div>
         ${(b.notes || []).length || st ? `<div class="r1">${st ? `<span class="spb" style="color:${st === 'Titulaire' ? 'var(--win)' : 'var(--live)'}">${esc(st)}</span>` : ''}${(b.notes || []).map(n => `<span class="spb">${esc(n)}</span>`).join('')}</div>` : ''}
+        ${did ? `<div class="r1">${did}</div>` : ''}
         <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${wxChip(b)}${started ? '' : `<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`}</div>
       </article>${state.open === b.id ? `<div class="card detail" style="grid-column:1/-1;padding:16px">${detailHtml(b.a, b.id)}</div>` : ''}`;
     }).join('')}</section>`;
@@ -1596,7 +1614,7 @@ ${App.compte.html()}
   });
   const goTab = tab => {
     state.tab = tab; state.open = null; state.hopen = null; clearSearch(); $('#moresheet').hidden = true; render(); window.scrollTo(0, 0);
-    if (tab === 'live') pollLive();
+    if (tab === 'live' || tab === 'scorers') pollLive();
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]');
