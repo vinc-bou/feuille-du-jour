@@ -13,7 +13,6 @@
   sélection est dans 80 min). Résultats en ligne dans en-ligne/ (FEUILLE_RESULTATS), jamais dans resultats/.
   abonnement-ntfy.txt). Premier essai sur GitHub : 100 paris, 44 matchs en 58 s, ESPN accepte GitHub.
 ## Tous les matchs des bookmakers : API-Football gratuit (2026-11-06, V1.6)
-- Clé dans le secret GitHub APIFOOTBALL_KEY (jamais en clair). Formule Free : 100 req/jour/sport, 10/min,
   dates hier-aujourd'hui-demain seulement, saison en cours bloquée pour classements/historique,
   odds?date limité à 3 pages (30 matchs) ; odds?fixture OK ; quota remis à 0 h UTC.
 - collecte_api.py (avant l'analyse de nuit) : foot = matchs du jour + 3 pages de cotes + ~80 cotes match par
@@ -148,3 +147,4 @@
 - 25/11 Pronos joueurs NHL (worker/sports.js nhlProps + serveur.py) : buteur, 1 point, 2/3 tirs ; validé sur 11 544 matchs-joueur, recalibré ; affiché sous chaque match NHL à venir (Matchs).
 - 25/11 Noms cliquables visibles (soulignés vert), sigles (PSG), joueurs des tableaux d'analyse et des analyses gardées du Portefeuille ; absents de la compo/actu retirés du tableau joueurs (joueurs.js).
 - 25/11 Fiche joueur façon Data'Scout (fiche.js) : roue des centiles par poste, points forts/axes d'amélioration, terrain des postes, carrière, comparaison avec un autre joueur (FotMob). Pas d'historique des blessures (non fourni).
+- 25/11 NHL intégrée à l'analyse (js/nhl.js) : pronos joueurs en Sélection/accueil (1 par match), section NHL dans Décisifs, tableau joueurs dans l'analyse du match, règlement par feuille de match NHL (absent = remboursé).

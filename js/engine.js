@@ -161,6 +161,12 @@ App.engine = (() => {
       if (extra.length) extrasInfo = { ...(extrasInfo || {}), marche: extra.length };
     }
 
+    // NHL : pronos joueurs (buteur, point, tirs) des matchs de la nuit
+    if (!replay && App.nhl) {
+      onStep('Hockey : pronos joueurs NHL');
+      try { analyses.push(...await App.nhl.analyses(W)); } catch (e) { warnings.push('NHL : pronos joueurs indisponibles'); }
+    }
+
     onStep('Classement des paris');
     const { top, all } = rank(analyses, S);
     const combos = buildCombos(top, all);
@@ -542,6 +548,7 @@ App.engine = (() => {
   }
   async function settleBet(b, cache) {
     if (b.settle && (b.settle.k === 'decisif' || b.settle.k === 'buteurn')) return settleDecisif(b);
+    if (b.settle && b.settle.k === 'nhlp') return App.nhl ? App.nhl.settle(b) : null; // joueur NHL : feuille de match officielle
     if (b.ref.src === 'api') { const r = await App.marche.settle(b); return r === undefined ? null : r; }
     if (cache.has(b.ref.id)) return cache.get(b.ref.id)(b);
     const x = await findMatch(b.ref);

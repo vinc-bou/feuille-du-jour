@@ -405,7 +405,7 @@
       ${fb && fb.adj ? `<div class="cmpv">Ce pari : <span>${t.pct(fb.adj.p0)}</span> la nuit → <strong>${t.pct(fb.p)}</strong> ${avec}${fb.adj.note ? ` · ${esc(fb.adj.note)}` : ''}</div>` : ''}
       <ul>${a.compo.why.map(w => `<li>${esc(w)}</li>`).join('') || `<li>${isActu ? 'Pas d’absent ni de rotation annoncés.' : 'Compositions habituelles : rien ne change.'}</li>`}</ul>
       <div style="color:var(--muted);font-size:12.5px">Buts attendus : ${t.num(a.lh, 1)} - ${t.num(a.la, 1)} la nuit → ${t.num(a.compo.lh, 1)} - ${t.num(a.compo.la, 1)} ${avec}. L’analyse de la nuit reste gardée pour comparer.${srcs}</div></div>` : '';
-    return `${tvLine(a)}${cmp}${fb ? ((App.deep && App.deep(fb)) || whyHtml(App.why(fb))) : ''}${secondHtml(a, fb)}${App.construits && a.sport === 'soccer' ? App.construits.html(a, [...new Set([...state.result.top, ...state.result.all])]) : ''}${App.joueurs ? App.joueurs.html(a) : ''}<div class="cols">
+    return `${tvLine(a)}${cmp}${fb ? ((App.deep && App.deep(fb)) || whyHtml(App.why(fb))) : ''}${secondHtml(a, fb)}${App.construits && a.sport === 'soccer' ? App.construits.html(a, [...new Set([...state.result.top, ...state.result.all])]) : ''}${App.joueurs ? App.joueurs.html(a) : ''}${App.nhl ? App.nhl.html(a) : ''}<div class="cols">
       <div><h4>Analyse</h4><ul>${a.factors.map(f => `<li>${esc(f)}</li>`).join('') || '<li>Rien de particulier</li>'}</ul>${form ? `<h4 style="margin-top:12px">Forme (du plus récent au plus ancien)</h4>${form}` : ''}${st}</div>
       <div><h4>Autres paris sur ce match</h4><table class="mini">${others.map(b => `<tr><td>${esc(App.fr.label(b.label))}</td><td class="n">${t.pct(b.p)}</td><td class="n">${t.odd(b.p)}</td></tr>`).join('')}</table>${sc}</div>
     </div>`;
@@ -1482,7 +1482,7 @@ ${App.compte.html()}
     const intro = `<div class="sh" style="margin-bottom:6px"><h2>Décisifs du jour</h2><span class="sub">${list.length} joueur${list.length > 1 ? 's' : ''} analysé${list.length > 1 ? 's' : ''}</span></div>
       <p class="why"><b>Décisif</b> = le joueur marque OU fait une passe décisive, en temps réglementaire (règlement Winamax : prolongations et tirs au but exclus ; pari remboursé s’il ne joue pas). La mention <b>⚽ Buteur</b> donne sa chance de marquer lui-même. Chances mesurées sur 753 pronos réels de buteurs (10 au 24/11) : un joueur est décisif environ 1,3 fois plus souvent qu’il ne marque.</p>
       <p class="why"><b>À savoir</b>Un buteur marque rarement plus d’une fois sur deux, même le meilleur attaquant : ces paris ont des cotes plus hautes (souvent 1,8 à 3) mais sont bien plus risqués que la sélection. À jouer petit, et seulement si Winamax propose au moins la cote mini. Si le joueur ne joue pas, Winamax rembourse en général le pari ; s’il entre en cours de match, le pari compte.</p>`;
-    if (!list.length) return intro + `<div class="empty">Aucun pari buteur pour cette journée : ${r.analyses.some(a => a.sport === 'soccer') ? 'les matchs de foot du jour sont dans des championnats où les buteurs ne sont pas suivis (féminines, divisions inférieures, coupes)' : 'pas de match de foot analysé'}. Les buteurs reviennent dès qu’un grand championnat joue (Ligue 1, Premier League, Liga, Serie A, Bundesliga…).</div>`;
+    if (!list.length) return intro + `<div class="empty">Aucun pari buteur pour cette journée : ${r.analyses.some(a => a.sport === 'soccer') ? 'les matchs de foot du jour sont dans des championnats où les buteurs ne sont pas suivis (féminines, divisions inférieures, coupes)' : 'pas de match de foot analysé'}. Les buteurs reviennent dès qu’un grand championnat joue (Ligue 1, Premier League, Liga, Serie A, Bundesliga…).</div>${nhlScorersHtml(r)}`;
     return intro + `<section class="bets">${list.slice(0, 60).map((b, i) => {
       const { side, team, opp } = scorerTeam(b), x = b.a.match, on = state.played.has(b.id), started = b.ts <= now;
       const st = b.lineup, lv = state.live[b.id] || (b.result === 'won' || b.result === 'lost' ? { st: 'post', g: b.result === 'won' ? [''] : [], result: b.result } : null); // test à l'aveugle : résultat connu sans minute
@@ -1508,7 +1508,24 @@ ${App.compte.html()}
         ${did ? `<div class="r1">${did}</div>` : ''}
         <div class="r4">Cote mini décisif <span class="chip num">${t.odd(pd(b))}</span>${started ? '' : `<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`}</div>
       </article>${state.open === b.id ? `<div class="card detail" style="grid-column:1/-1;padding:16px">${detailHtml(b.a, b.id)}</div>` : ''}`;
-    }).join('')}</section>`;
+    }).join('')}</section>${nhlScorersHtml(r)}`;
+  }
+  // Hockey (NHL) : buteurs, points et tirs des joueurs, les plus probables d'abord
+  function nhlScorersHtml(r) {
+    const now = Date.now(), seen = new Set();
+    const L = [...r.top, ...r.all].filter(b => b.settle && b.settle.k === 'nhlp' && !seen.has(b.id) && seen.add(b.id));
+    if (!L.length) return '';
+    const by = k => L.filter(b => b.settle.stat === k.stat && b.settle.min === k.min).sort((a, b) => (a.ts <= now) - (b.ts <= now) || b.p - a.p).slice(0, 12);
+    const card = b => { const on = state.played.has(b.id), started = b.ts <= now, P = b.prof || {};
+      return `<article class="card bc ${started ? 'past' : ''}" data-sopen="${esc(b.id)}">
+        <div class="r1"><span class="spb">Hockey</span><span class="c">NHL</span><span class="tm num">${started ? 'commencé' : d.hm(b.ts)}</span></div>
+        <div class="r3"><div class="pk">${P.img ? `<img class="fimg ph" src="${esc(P.img)}" alt="" onerror="this.remove()">` : ''}${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">${esc(App.fr.label(b.label).replace(b.settle.pn, '').replace(/^\s*:\s*/, '') || '')} · ${esc(b.matchName)}</div></div>${miniRing(b.p)}</div>
+        <div class="r1"><span class="spb">${esc(P.pos || '')} · ${P.gp} matchs · ${P.g} buts · ${P.pts} points · ${P.sh} tirs · ${P.toi} min</span></div>
+        <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${started ? '' : `<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`}</div>
+      </article>${state.open === b.id ? `<div class="card detail" style="grid-column:1/-1;padding:16px">${detailHtml(b.a, b.id)}</div>` : ''}`; };
+    const blk = (title, k) => { const l = by(k); return l.length ? `<div class="sh" style="margin:18px 0 6px"><h2>${title}</h2><span class="sub">${l.length} joueurs · NHL</span></div><section class="bets">${l.map(card).join('')}</section>` : ''; };
+    return `<p class="why" style="margin-top:22px"><b>Hockey (NHL)</b> Chances calculées sur la saison de chaque joueur et la défense adverse, recalibrées sur 11 544 matchs-joueur de cette saison. Prolongation comprise, tirs au but exclus ; joueur absent de la feuille de match = pari remboursé.</p>
+      ${blk('Buteurs NHL', { stat: 'g', min: 1 })}${blk('Au moins 1 point (NHL)', { stat: 'p', min: 1 })}${blk('3 tirs cadrés ou plus (NHL)', { stat: 's', min: 3 })}`;
   }
 
   /* ---------- Rendu ---------- */
