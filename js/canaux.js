@@ -94,7 +94,7 @@ App.canaux = (() => {
   }
   // mon propre prono, écrit comme un message de canal (« PSG gagne @1.85 ») : lu par le lecteur commun.
   // « jour » = AAAA-MM-JJ choisi dans le calendrier (par défaut aujourd'hui) ; « file » = capture facultative
-  async function addOwn(text, odd, jour, file) {
+  async function addOwn(text, odd, jour, file, opts = {}) {
     text = String(text || '').trim(); odd = parseFloat(String(odd || '').replace(',', '.')) || null;
     if (!text) return file
       ? (ocrBusy ? 'Lecture de la capture en cours : patiente quelques secondes, puis clique sur Ajouter.' : 'Je n’ai pas pu lire de texte sur la capture. Écris le prono, par exemple « Lens gagne @1.85 » : la capture sera gardée avec.')
@@ -105,7 +105,7 @@ App.canaux = (() => {
     // début de la journée choisie (avant tous ses matchs) : le lecteur ne prend pas ses matchs pour « déjà commencés »
     const t0 = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8), 3).getTime();
     const shot = await shrink(file).catch(() => null);
-    const extra = { src: 'perso', ...(shot ? { shot } : {}), ...(past ? { late: true } : {}) };
+    const extra = { src: 'perso', ...(shot ? { shot } : {}), ...(past ? { late: true } : {}), ...(opts.reread ? { reread: true } : {}) };
     const d = await analyse(day);
     const inText = globalThis.Lecteur.oddOf(text).v;
     const legs = d ? App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, past ? t0 : now).filter(l => l.v !== 'nr' && l.ref && l.settle) : [];
@@ -123,9 +123,34 @@ App.canaux = (() => {
     if (!odd) return `L’app ne reconnaît pas ce pari dans les matchs analysés le ${dd}. Indique au moins la cote pour l’ajouter : tu mettras toi-même le résultat.`;
     const ts = past ? t0 + 9 * 3600e3 : now; // midi de la journée choisie
     await addBet(day, { id: `m:perso:${now}`, label: text.slice(0, 90), matchName: 'Mon prono', p: Math.min(0.97, 0.95 / odd), conf: 0.6, settle: null,
-      ref: { src: 'perso', id: `perso${now}`, ts }, ts, sport: 'soccer', comp: 'Mon prono', wx: odd, notes: [] }, { ...extra, manual: true }
+      ref: { src: 'perso', id: `perso${now}`, ts }, ts, sport: 'soccer', comp: 'Mon prono', wx: odd, notes: [] }, { ...extra, manual: true, ...(opts.res ? { result: opts.res } : {}) }
     );
     return `Pari non reconnu par l’app : ajouté quand même pour le ${dd}${lateTxt}. Indique son résultat (gagné / perdu) dans Mon compte quand le match est fini.${shotTxt}`;
+  }
+
+  /* Réparation : les captures ajoutées avant la lecture « carte Winamax » ont un libellé illisible (charabia). On relit leur
+     capture enregistrée avec le lecteur actuel et on refait le pari proprement (reconnu par l'app, résultat suivi comme les autres). */
+  let repairing = false;
+  async function repair() {
+    if (repairing || !App.ocr) return 0;
+    repairing = true;
+    let n = 0;
+    try {
+      const list = (await App.db.all('history')).filter(([k, v]) => v.src === 'perso' && v.manual && v.shot && !v.reread);
+      for (const [k, v] of list) {
+        try {
+          const blob = await (await fetch(v.shot)).blob();
+          const file = new File([blob], 'ticket.jpg', { type: blob.type || 'image/jpeg' });
+          const r = await App.ocr.read(file);
+          if (!r || r.kind !== 'carte' || !r.text) { v.reread = true; await App.db.put('history', k, v); continue; }
+          const jour = r.date || `${v.day.slice(0, 4)}-${v.day.slice(4, 6)}-${v.day.slice(6, 8)}`;
+          await App.db.del('history', k);
+          try { await addOwn(r.text, r.odd, jour, file, { reread: true, res: r.res }); n++; }
+          catch (e) { await App.db.put('history', k, { ...v, reread: true }); }
+        } catch (e) { v.reread = true; await App.db.put('history', k, v); }
+      }
+    } finally { repairing = false; }
+    return n;
   }
 
   const gain = l => l.reduce((s, p) => s + mise(p) * (p.res === 'won' ? p.odd - 1 : p.res === 'lost' ? -1 : 0), 0);
@@ -245,6 +270,6 @@ App.canaux = (() => {
     const f = [...(e.clipboardData && e.clipboardData.items || [])].map(i => i.kind === 'file' ? i.getAsFile() : null).find(isImg);
     if (f) { e.preventDefault(); setShot(f); }
   });
-  return { shotPending: () => pend, shotClear: clearShot, prevHtml, render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
+  return { repair, shotPending: () => pend, shotClear: clearShot, prevHtml, render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
 })();
 App.lecteur = (d, texte, at) => globalThis.Lecteur.lireMessage(d, texte, at);

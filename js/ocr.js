@@ -25,12 +25,17 @@ App.ocr = (() => {
     });
   }
   // zone de l'image (fractions) -> canvas agrandi, en niveaux de gris, texte sombre sur fond clair
-  function crop(im, x0, y0, x1, y1, scale = 2) {
+  // mode « blanc » : on ne garde que le texte BLANC/CLAIR (carte Winamax : texte blanc sur fond noir ou sur pastille verte)
+  function crop(im, x0, y0, x1, y1, scale = 2, blanc = false) {
     const sx = Math.round(im.width * x0), sy = Math.round(im.height * y0), sw = Math.round(im.width * (x1 - x0)), sh = Math.round(im.height * (y1 - y0));
     const k = Math.min(scale, 2600 / Math.max(sw, 1));
     const c = document.createElement('canvas'); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
     const g = c.getContext('2d'); g.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
     const d = g.getImageData(0, 0, c.width, c.height), p = d.data; let sum = 0;
+    if (blanc) { // clair partout (R, V et B hauts) = texte -> noir sur fond blanc ; le reste (noir, vert, décor) = fond
+      for (let i = 0; i < p.length; i += 4) { const m = Math.min(p[i], p[i + 1], p[i + 2]), v = m > 150 ? 0 : 255; p[i] = p[i + 1] = p[i + 2] = v; }
+      g.putImageData(d, 0, 0); return c;
+    }
     for (let i = 0; i < p.length; i += 4) { const l = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]; p[i] = p[i + 1] = p[i + 2] = l; sum += l; }
     const dark = sum / (p.length / 4) < 120; // fond sombre (texte clair) : on inverse
     for (let i = 0; i < p.length; i += 4) { let l = dark ? 255 - p[i] : p[i]; l = l < 110 ? 0 : l > 170 ? 255 : (l - 110) * 255 / 60; p[i] = p[i + 1] = p[i + 2] = l; }
@@ -61,7 +66,8 @@ App.ocr = (() => {
     const L = ln(blocBas);
     const mi = L.findIndex(l => /\S\s+[-–—]\s+\S/.test(l) && /[A-Za-zÀ-ÿ]{3}/.test(l) && !/\d{2}\/\d{2}\/\d{4}/.test(l));
     if (mi < 0) return null;
-    const matchName = L[mi].replace(/^[^A-Za-zÀ-ÿ0-9]+/, '').replace(/\s*[-–—]\s*/, ' - ');
+    // on retire les caractères parasites de début de ligne (icône de ballon lue comme « 4 », « Q »…)
+    const matchName = L[mi].replace(/^([^A-Za-zÀ-ÿ]+|\S\s+)+/, '').replace(/\s*[-–—]\s*/, ' - ');
     const dm = L.map(l => l.match(/(\d{2})\/(\d{2})\/(\d{4})/)).find(Boolean);
     const mk = L.slice(mi + 1).find(l => /[:：]/.test(l));
     let label = '', sel = '';
@@ -70,7 +76,7 @@ App.ocr = (() => {
     const res = /gagn|rentr/i.test(bandeau) ? 'won' : /perdu|rat[ée]/i.test(bandeau) ? 'lost' : /annul|rembours/i.test(bandeau) ? 'void' : null;
     const sport = /buts|r[ée]sultat|double chance|deux [ée]quipes/i.test(label) ? '' : '';
     const pari = label ? marche(label, sel, matchName) : '';
-    return { text: `${titre(matchName)}${pari ? ' ' + pari : ''}`.trim(), odd, date: dm ? `${dm[3]}-${dm[2]}-${dm[1]}` : null, res, sport };
+    return { kind: 'carte', text: `${titre(matchName)}${pari ? ' ' + pari : ''}`.trim(), odd, date: dm ? `${dm[3]}-${dm[2]}-${dm[1]}` : null, res, sport };
   }
 
   // texte brut quelconque (message de canal, autre ticket) : lignes lisibles + première cote vraisemblable
@@ -92,7 +98,7 @@ App.ocr = (() => {
       // carte Winamax (portrait) : zones utiles seulement
       if (im.height / im.width > 1.25) {
         await w.setParameters({ tessedit_pageseg_mode: '6' });
-        const bas = (await w.recognize(crop(im, 0, 0.775, 0.84 + 0.16, 0.935))).data.text;
+        const bas = (await w.recognize(crop(im, 0, 0.775, 1, 0.935, 3, true))).data.text;
         await w.setParameters({ tessedit_pageseg_mode: '7' });
         const haut = (await w.recognize(crop(im, 0.12, 0.14, 0.34, 0.215, 3))).data.text;
         await w.setParameters({ tessedit_pageseg_mode: '6' });
