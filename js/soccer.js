@@ -643,6 +643,7 @@ App.soccer = (() => {
       const RS = ctx.rosterStats && ctx.rosterStats[team.id];
       const fiche = sc => RS && RS.find(p => App.extras.sameName(p.n, sc.pn));
       const TGr = RS ? RS.reduce((a, p) => a + p.g, 0) : 0, TAr = RS ? RS.reduce((a, p) => a + p.a, 0) : 0, Mr = RS ? Math.max(1, ...RS.map(p => p.apps)) : 1;
+      const TPen = list.reduce((a, x) => a + (x.pen || 0), 0);
       const cands = list.filter(sc => { const f = fiche(sc); return !(f && /^(out|injur|suspend)/.test(f.inj)); }).map(sc => {
         // part des buts de l'équipe, lissée vers 8 % (≈ 10 buts d'équipe fictifs) : 3 buts sur 10 en début de saison ne font
         // pas d'un milieu un buteur à 30 %. Contrôle 06-20/11 (76 paris buteurs réglés) : prévu 22 %, réel 13 % sans lissage.
@@ -656,25 +657,39 @@ App.soccer = (() => {
         // titulaire ? (matchs joués - entrées en cours de match) / matchs de l'équipe ; un joueur rarement titulaire marque et passe moins
         const start = f ? (f.apps - f.sub) / Mr : null;
         if (f && start < 0.3) mod *= 0.7;
-        const p = 1 - Math.exp(-lam * share * mod);
+        const pOld = 1 - Math.exp(-lam * share * mod);
+        // TIREUR DE PENALTY : un penalty marqué pèse comme un but de jeu dans la part du joueur, alors qu'il dépend de la désignation
+        // pour le tirer, pas de son jeu. On sépare donc buts de jeu (part lissée) et penalty (≈ 0,24 penalty marqué par équipe et par match
+        // × part des penalties de l'équipe tirés par ce joueur). Appliqué seulement aux TIREURS DÉSIGNÉS (au moins 2 penaltys marqués et 60 % de ceux
+        // de l'équipe) : contrôle sur 732 buteurs réglés (19-24/11), prévu 25,9 % sans correction, 32,5 % avec, réel 32,7 % ; pour les autres joueurs
+        // la correction ne changeait rien (ou surestimait : 19,3 % prévu pour 15,0 % réel), donc on garde l'ancien calcul.
+        const taker = TPen >= 2 && (sc.pen || 0) >= 2 && sc.pen / TPen >= 0.6;
+        let p = pOld;
+        if (taker) {
+          const lamPen = 0.24, tk = ((sc.pen || 0) + 0.3) / (TPen + 0.6);
+          const shareNP = (Math.max(0, sc.g - (sc.pen || 0)) + 0.5 * sc.gPrev + K * PRIOR) / (Math.max(TG - TPen, 0) + 0.5 * TGp + K);
+          p = 1 - Math.exp(-(Math.max(0, lam - lamPen) * shareNP * mod + lamPen * tk * 0.95));
+        }
         // passes décisives : part des passes de l'équipe (lissée vers 6 %), ≈ 0,7 passe par but ; décisif = marquer OU passer
         let pd = null;
         if (f && TAr >= 3) {
           const ratio = Math.min(0.95, Math.max(0.5, TAr / Math.max(TGr, 1)));
           const shareA = (f.a + 10 * 0.06) / (TAr + 10);
-          pd = 1 - Math.exp(-(lam * share * mod + lam * ratio * shareA * 0.88 * (f && start < 0.3 ? 0.7 : 1)));
+          pd = 1 - Math.exp(-(-Math.log(1 - p) + lam * ratio * shareA * 0.88 * (f && start < 0.3 ? 0.7 : 1)));
         }
-        return { sc, p, share, f, start, pd };
+        return { sc, p, pOld, share, f, start, pd, taker };
       }).sort((a, b) => b.p - a.p);
       const top = cands.slice(0, 3);
       cands.filter(c => c.sc._rev && !top.includes(c)).forEach(c => top.push(c));
-      top.forEach(({ sc, p, share, f, start, pd }) => {
+      top.forEach(({ sc, p, pOld, share, f, start, pd, taker }) => {
         const notes = [];
         if (sc._rev) notes.push(sc._rev.decisive ? 'Revenant décisif' : 'Revenant');
         if (sc.hot >= 3) notes.push('En série');
         if (f && f.inj) notes.push('Incertain');
         if (f && start < 0.3) notes.push('Rarement titulaire');
+        if (taker) notes.push('Tireur de penalty');
         const bt = add('Buteur', `${sc.pn} marque`, p, { k: 'scorer', pid: sc.pid, pn: sc.pn }, conf * 0.75, notes);
+        if (bt) bt.pOld = +m.temper(pOld).toFixed(4); // ancienne valeur (sans la gestion des penaltys) : pour mesurer ce que la correction change
         // fiche détaillée du joueur + chance d'être décisif (but OU passe) : moyenne du modèle buts+passes et de la courbe mesurée sur 753 pronos réels
         if (bt && f) bt.prof = { pos: f.pos, apps: f.apps, start: Math.round(f.apps - f.sub), g: f.g, a: f.a, sh: f.sh, sot: f.sot, y: f.y, inj: f.inj || '', pd: pd == null ? null : +pd.toFixed(4) };
         scorerInfo.push({ team: team.short, name: sc.pn, g: sc.g, rank: sc.rank, share, since: sc.since, hot: sc.hot, rev: !!sc._rev });
