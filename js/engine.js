@@ -467,7 +467,21 @@ App.engine = (() => {
     return null;
   }
 
+  // « joueur décisif » (but ou passe décisive) : ESPN donne le buteur et le passeur de chaque but (résumé du match)
+  async function settleDecisif(b) {
+    const x = await findMatch(b.ref);
+    if (!x) return Date.now() - b.ts > 3 * d.DAY ? 'void' : null;
+    if (x.st !== 'post' || paused(x)) return null;
+    const j = await App.data.getJSON(`https://site.api.espn.com/apis/site/v2/sports/soccer/${b.ref.lg}/summary?event=${b.ref.id}`);
+    if (!j || !Array.isArray(j.keyEvents)) return null;
+    const nz = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const want = nz(b.settle.pn).split(/[^a-z]+/).filter(w => w.length >= 3);
+    if (!want.length) return null;
+    return j.keyEvents.some(e => e.scoringPlay && !/own goal/i.test((e.type && e.type.text) || '')
+      && (e.participants || []).slice(0, 2).some(p => { const n = nz(p.athlete && p.athlete.displayName); return want.every(w => n.includes(w)); }));
+  }
   async function settleBet(b, cache) {
+    if (b.settle && b.settle.k === 'decisif') return settleDecisif(b);
     if (b.ref.src === 'api') { const r = await App.marche.settle(b); return r === undefined ? null : r; }
     if (cache.has(b.ref.id)) return cache.get(b.ref.id)(b);
     const x = await findMatch(b.ref);

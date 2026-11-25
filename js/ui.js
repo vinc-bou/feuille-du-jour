@@ -913,7 +913,7 @@
       return `<button class="wal-acc ${k === acct ? 'on' : ''}" data-acct="${k}"><div class="n">${a.n}</div><div class="b num ${cl}">${euro(w.bank)}</div>
         <div class="s">${w.rows.length ? `<span class="${cl}">${sgn(pr)}</span> · ${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés` : 'aucun résultat'}${w.staked ? ` · ${pr >= 0 ? '+' : ''}${t.num(pr / w.staked * 100, 1)} % des mises` : ''}` : 'pas encore de pari'}</div>
         <div class="d">${a.d}</div></button>`; }).join('')}</div>`;
-    if (acct === 'mine') App.canaux.repair().then(n => { if (n) render(); }).catch(() => {});
+    if (acct === 'mine') App.canaux.repair().then(async n => { if (n) { await App.engine.settleAll().catch(() => 0); render(); } }).catch(() => {});
     if (acct === 'mine') html += `<div class="wal-add"><textarea id="myp-txt" rows="1" placeholder="Mon prono, comme dans un canal : « Lens gagne @1.85 », « Arsenal - Dortmund +2.5 buts » — ou dépose une capture du pari : je lis le texte pour toi" autocomplete="off"></textarea>
       <input id="myp-odd" placeholder="Cote" inputmode="decimal">
       <input id="myp-day" type="date" value="${esc(new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" max="${esc(new Date(Date.now() + 86400e3).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" title="Date du pari (par défaut aujourd’hui) : si tu as oublié de l’ajouter, choisis le jour où tu l’as joué">
@@ -1626,7 +1626,7 @@ ${App.compte.html()}
       const tx = document.getElementById('myp-txt'), od = document.getElementById('myp-odd');
       const dy = document.getElementById('myp-day'), img = App.canaux.shotPending();
       state.myMsg = await App.canaux.addOwn(tx && tx.value, od && od.value, dy && dy.value, img).catch(err => 'Erreur : ' + err.message);
-      if (/^(Ajouté|Pari non reconnu)/.test(state.myMsg)) App.canaux.shotClear();
+      if (/^(Ajouté|Pari non reconnu)/.test(state.myMsg)) { App.canaux.shotClear(); await App.engine.settleAll().catch(() => 0); } // résultat tout de suite si le match est déjà fini
       render(); return;
     }
     const mres = e.target.closest('[data-mres]');

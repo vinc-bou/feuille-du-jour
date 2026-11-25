@@ -354,7 +354,7 @@ App.data = (() => {
   }
 
   return {
-    soccerRoster, local, localAvailable,
+    soccerRoster, local, localAvailable, getJSON,
     setProgress(fn) { onProgress = fn; stats.done = 0; stats.total = 0; },
     soccerHistory, soccerDay, tennisHistory, tennisDay, tennisRanks, basketHistory, basketDay, nbaInjuries,
   };

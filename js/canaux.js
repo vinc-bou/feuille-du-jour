@@ -131,23 +131,38 @@ App.canaux = (() => {
   /* Réparation : les captures ajoutées avant la lecture « carte Winamax » ont un libellé illisible (charabia). On relit leur
      capture enregistrée avec le lecteur actuel et on refait le pari proprement (reconnu par l'app, résultat suivi comme les autres). */
   let repairing = false;
+  // ce pari manuel serait-il reconnu aujourd'hui ? (le lecteur progresse : « joueur décisif », nouveaux formats…)
+  async function recognizable(text, odd, jour) {
+    const day = jour.replace(/-/g, ''), d = await analyse(day);
+    if (!d || !text) return false;
+    const t0 = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8), 3).getTime();
+    const inText = globalThis.Lecteur.oddOf(text).v;
+    return App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, t0).some(l => l.v !== 'nr' && l.ref && l.settle);
+  }
   async function repair() {
     if (repairing || !App.ocr) return 0;
     repairing = true;
     let n = 0;
     try {
-      const list = (await App.db.all('history')).filter(([k, v]) => v.src === 'perso' && v.manual && v.shot && !v.reread);
+      const list = (await App.db.all('history')).filter(([k, v]) => v.src === 'perso' && v.manual && v.result == null && !v.reread);
       for (const [k, v] of list) {
+        const keep = async () => { v.reread = true; await App.db.put('history', k, v); };
         try {
-          const blob = await (await fetch(v.shot)).blob();
-          const file = new File([blob], 'ticket.jpg', { type: blob.type || 'image/jpeg' });
-          const r = await App.ocr.read(file);
-          if (!r || r.kind !== 'carte' || !r.text) { v.reread = true; await App.db.put('history', k, v); continue; }
-          const jour = r.date || `${v.day.slice(0, 4)}-${v.day.slice(4, 6)}-${v.day.slice(6, 8)}`;
+          const day = `${v.day.slice(0, 4)}-${v.day.slice(4, 6)}-${v.day.slice(6, 8)}`;
+          let file = null, text = null, odd = v.bet.wx, jour = day, res = null;
+          if (v.shot) {
+            const blob = await (await fetch(v.shot)).blob();
+            file = new File([blob], 'ticket.jpg', { type: blob.type || 'image/jpeg' });
+            const r = await App.ocr.read(file).catch(() => null);
+            if (r && r.kind === 'carte' && r.text) { text = r.text; odd = r.odd || odd; jour = r.date || day; res = r.res; }
+          }
+          // pas de ticket lisible : on retente le texte écrit à la main avec le lecteur actuel
+          if (!text && await recognizable(v.bet.label, odd, day)) text = v.bet.label;
+          if (!text) { await keep(); continue; }
           await App.db.del('history', k);
-          try { await addOwn(r.text, r.odd, jour, file, { reread: true, res: r.res }); n++; }
+          try { await addOwn(text, odd, jour, file, { reread: true, res }); n++; }
           catch (e) { await App.db.put('history', k, { ...v, reread: true }); }
-        } catch (e) { v.reread = true; await App.db.put('history', k, v); }
+        } catch (e) { await keep(); }
       }
     } finally { repairing = false; }
     return n;

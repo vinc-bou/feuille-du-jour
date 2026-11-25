@@ -165,7 +165,16 @@
         const sideOf = () => { const h = M.hit.map((x, k) => x ? k : -1).filter(k => k >= 0); return h.length === 1 ? h[0] : h.length === 2 ? (M.pos[0] <= M.pos[1] ? 0 : 1) : -1; };
         const sideName = k => (M.sides[k] || []);
         let cand = [];
-        if (/decisif/.test(tt)) { why = 'pari « décisif » (but ou passe) non calculé par l’app'; continue; }
+        if (/decisif/.test(tt)) {
+          // « joueur décisif » = but OU passe décisive : l'app ne le calcule pas (pas de chance propre), mais elle sait le VÉRIFIER
+          // après le match (ESPN : buteur + passeur). La chance affichée est celle que la cote suppose, sans avantage supposé.
+          const nm = (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){1,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+d[ée]cisif/) || [])[1];
+          const pn = nm && nm.trim().replace(/\s+\d.*$/, '');
+          if (!pn) { why = 'pari « décisif » : nom du joueur non trouvé'; continue; }
+          const own0 = mine[0];
+          b = { label: `${pn} décisif (but ou passe)`, matchName: own0.matchName, p: odd ? Math.min(0.9, 0.95 / odd) : 0.4, settle: { k: 'decisif', pn }, ref: own0.ref, ts: own0.ts, sport: 'soccer', ai: M.i, gen: true };
+          break;
+        }
         const qn = quarterOf(t);
         if (qn) { // pari sur un quart-temps (NBA)
           const k = sideOf(), q = mine.filter(x => ['qwin', 'qhcp', 'qtot'].includes(x.settle.k) && x.settle.q === qn);
