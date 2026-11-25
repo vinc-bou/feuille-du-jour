@@ -1851,7 +1851,7 @@ ${App.compte.html()}
     // Jours manqués (app pas ouverte ce jour-là) : on relit les analyses archivées des 7 derniers jours
     await App.engine.catchUp([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(i => d.window(-i).key)).then(n => { if (n) render(); }).catch(() => {});
     // Vérifie en arrière-plan les résultats des jours précédents (historique), y compris sur téléphone
-    App.engine.settleAll().then(n => { if (n) render(); }).catch(() => {});
+    resettle();
   })();
   // Paris cochés « je joue » (gardés sur cet appareil, dans l'historique)
   App.db.all('history').then(list => { list.forEach(([k, v]) => { if (v.played) state.played.add(v.type === 'B' ? v.bet.id : k.split('|').slice(2).join('|')); }); if (state.played.size && state.result) render(); });
@@ -1883,11 +1883,17 @@ ${App.compte.html()}
   // Résultats : revérifiés toutes les 15 min et au retour sur l'onglet (page laissée ouverte toute la nuit, source
   // indisponible au premier essai, match fini après la vérification de l'ouverture)
   let settling = false;
-  const resettle = async () => {
+  // petit message en bas de l'écran (vérification des résultats à l'ouverture)
+  const toast = (txt, ms = 3500) => { let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+    t.textContent = txt; t.className = 'show'; clearTimeout(t._h); if (ms) t._h = setTimeout(() => { t.className = ''; }, ms); };
+  const resettle = async (show) => {
     if (settling) return; settling = true;
-    try { if (await App.engine.settleAll()) render(); } catch (e) { console.warn(e); } finally { settling = false; }
+    if (show) toast('Vérification des résultats…', 0);
+    try { const n = await App.engine.settleAll(); if (n) render(); if (show) toast(n ? `Résultats à jour : ${n} pari${n > 1 ? 's' : ''} réglé${n > 1 ? 's' : ''}` : 'Résultats à jour'); }
+    catch (e) { console.warn(e); if (show) toast('Résultats : vérification impossible pour le moment'); } finally { settling = false; }
   };
-  setInterval(resettle, 300000); // toutes les 5 min : portefeuilles à jour peu après la fin des matchs
+  resettle(true); // dès l'ouverture ou le bouton « Rafraîchir » : les résultats d'abord, avant le chargement du reste
+  setInterval(resettle, 900000); // puis toutes les 15 min
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resettle(); });
   setInterval(pollLive, 60000);
 

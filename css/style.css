@@ -1034,3 +1034,4 @@ svg.chart { cursor: crosshair; }
 .fface td:first-child{white-space:normal}
 .fcn .fimg{vertical-align:middle;margin-right:4px}
 .jrep{margin:6px 0;font-size:13px}.jrep .wal-play{margin-left:6px;padding:2px 8px;font-size:12px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#1d2633;color:#e8eef6;border:1px solid #2c3a4d;padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9999;max-width:90vw;text-align:center}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
