@@ -192,7 +192,17 @@
         if (/buteur|marque|to score|anytime/.test(tt) && !/equipes marquent/.test(tt)) cand = mine.filter(x => x.settle.k === 'scorer' && words(x.settle.pn).some(w => wre(w).test(t)));
         else if (/(deux|2) equipes marquent|btts|ldem|both teams/.test(tt)) cand = mine.filter(x => x.settle.k === 'btts' && x.settle.sel === !/\bnon\b|\bno\b/.test(t));
         else if (/ ou nul|nul ou |double chance|\b1x\b|\bx2\b/.test(t)) {
-          const k = sideOf(); cand = mine.filter(x => x.settle.k === 'dc' && x.settle.sel !== '12' && (k < 0 || sideName(k).some(w => lab(x).includes(w))));
+          // l'équipe est celle écrite JUSTE AVANT « ou nul » (ou juste après « nul ou ») : « Club Bruges ou nul (vs Liverpool) »
+          // Les noms peuvent différer (Bruges / Brugge), donc on regarde aussi quel côté n'est PAS collé à l'expression.
+          let k = sideOf();
+          const iA = t.indexOf(' ou nul'), iB = t.indexOf('nul ou ');
+          if (iA >= 0 || iB >= 0) {
+            const near = (iA >= 0 ? t.slice(Math.max(0, iA - 30), iA) : t.slice(iB + 7, iB + 37));
+            const hitK = [0, 1].filter(s => sideName(s).some(w => near.includes(w)));
+            if (hitK.length === 1) k = hitK[0];
+            else if (!hitK.length) { const other = [0, 1].filter(s => sideName(s).some(w => t.includes(w))); if (other.length === 1) k = 1 - other[0]; }
+          }
+          cand = mine.filter(x => x.settle.k === 'dc' && x.settle.sel !== '12' && (k < 0 || sideName(k).some(w => lab(x).includes(w))));
         } else if (L != null && (over || under) && !/handicap|hcp/.test(t)) {
           const k = sideOf(), side = over && !under ? 'o' : 'u', one = M.hit.filter(Boolean).length === 1;
           // une seule équipe nommée (« Pau -2,5 buts ») : d'abord les buts de cette équipe, sinon le total du match
