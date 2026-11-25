@@ -946,3 +946,4 @@ svg.chart .cvt text { fill: var(--text); font: 600 13px/1 system-ui, sans-serif;
 svg.chart .cvt .cv1 { fill: var(--muted); font-weight: 500; font-size: 12px; }
 svg.chart { cursor: crosshair; }
 .spb.did { font-weight: 600; } .spb.did.won { color: var(--win); } .spb.did.lost { color: var(--loss); } .spb.did.live { color: var(--live, #f59e0b); }
+.mcard, .ccard { cursor: pointer; } .mcard:hover { filter: brightness(1.12); }

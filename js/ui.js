@@ -1746,7 +1746,7 @@ ${App.compte.html()}
     if (hit) { state.open = state.open === hit.dataset.s ? null : hit.dataset.s; render(); return; }
     const hr = !e.target.closest('a, button, input') && e.target.closest('.hrow');
     if (hr) { if (hr.classList.contains('hc')) { openSheet({ hist: hr.dataset.h }); return; } state.hopen = state.hopen === hr.dataset.h ? null : hr.dataset.h; render(); return; }
-    const mr = e.target.closest('.mrow');
+    const mr = !e.target.closest('a, button, input') && e.target.closest('.mrow, .mcard'); // l'onglet Matchs est passé en cartes (.mcard) : le clic ne les reconnaissait plus
     if (mr) { openSheet({ match: mr.dataset.m }); return; }
     if (e.target.id === 'clearCache') {
       if (!confirm('Vider le cache ? La prochaine analyse retéléchargera tout l\'historique.')) return;
