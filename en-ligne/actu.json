@@ -1,6 +1,6 @@
 {
 "day": "20261125",
-"made": 1795619736.2945364,
+"made": 1795619784.6982024,
 "rec": [
 {
 "match_id": "api:soccer:1606776",
@@ -2637,7 +2637,7 @@
 "match_id": "E2026_139",
 "match": "Real Madrid - Zalgiris Kaunas",
 "kickoff": 1795635900.0,
-"at": 1795619736.2945364,
+"at": 1795619784.6982024,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3255,7 +3255,7 @@
 "match_id": "401915374",
 "match": "PSG - AS Roma",
 "kickoff": 1795636800.0,
-"at": 1795619736.2945364,
+"at": 1795619784.6982024,
 "src": "actu",
 "sides": {
 "h": {
@@ -3295,7 +3295,7 @@
 "match_id": "401915377",
 "match": "Lille - Bayern",
 "kickoff": 1795636800.0,
-"at": 1795619736.2945364,
+"at": 1795619784.6982024,
 "src": "actu",
 "sides": {
 "h": {
@@ -3402,6 +3402,294 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1601619",
+"match": "Mantova - Arezzo",
+"kickoff": 1795633200.0,
+"at": 1795619784.6982024,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Mantova",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Arezzo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"13e journée de Serie B, match en semaine."
+],
+"sources": [
+"https://sporticos.com/de/match/arezzo-vs-mantova"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://cpop.it/notizie/serie-b-oggi-25-novembre-dove-vedere-cremonese-avellino-mantova-arezzo-padova-sampdoria-e-pisa-modena",
+"https://sporticos.com/de/match/arezzo-vs-mantova"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (Prime Video)"
+},
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (Prime Video, streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1601622",
+"match": "Pisa - Modena",
+"kickoff": 1795633200.0,
+"at": 1795619784.6982024,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Pisa",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Modena",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"13e journée de Serie B, match en semaine."
+],
+"sources": [
+"https://www.corrieredellosport.it/news/calcio/serie-b/2026/11/25-152824643/dove_vedere_pisa-modena_in_tv_dazn_o_prime_video_orario"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://cpop.it/notizie/serie-b-oggi-25-novembre-dove-vedere-cremonese-avellino-mantova-arezzo-padova-sampdoria-e-pisa-modena",
+"https://www.corrieredellosport.it/news/calcio/serie-b/2026/11/25-152824643/dove_vedere_pisa-modena_in_tv_dazn_o_prime_video_orario"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (Prime Video)"
+},
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (Prime Video, streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1601620",
+"match": "Padova - Sampdoria",
+"kickoff": 1795633200.0,
+"at": 1795619784.6982024,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Padova",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sampdoria",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Cicconi": "Absent",
+"Diop": "Incertain"
+},
+"notes": [
+"13e journée de Serie B, match en semaine."
+],
+"sources": [
+"https://www.sampnews24.com/padova-sampdoria-streaming-live-diretta-tv-dove-vederla-serie-b-2026-27/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://cpop.it/notizie/serie-b-oggi-25-novembre-dove-vedere-cremonese-avellino-mantova-arezzo-padova-sampdoria-e-pisa-modena",
+"https://www.sampnews24.com/padova-sampdoria-streaming-live-diretta-tv-dove-vederla-serie-b-2026-27/"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (Prime Video)"
+},
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "LaB Channel (Prime Video, streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880140",
+"match": "Bolton - West Brom",
+"kickoff": 1795635900.0,
+"at": 1795619784.6982024,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bolton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "West Brom",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Championship, match en semaine."
+],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://footballontv.uk/efl-championship-on-tv/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880139",
+"match": "Burnley - Birmingham",
+"kickoff": 1795635900.0,
+"at": 1795619784.6982024,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Burnley",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Birmingham",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Championship, match en semaine."
+],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://footballontv.uk/efl-championship-on-tv/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880137",
+"match": "Watford - Blackburn",
+"kickoff": 1795635900.0,
+"at": 1795619784.6982024,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Watford",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Blackburn",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Championship, match en semaine."
+],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://footballontv.uk/efl-championship-on-tv/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
 "match": true
 }
 }
