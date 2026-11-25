@@ -1887,7 +1887,7 @@ ${App.compte.html()}
     if (settling) return; settling = true;
     try { if (await App.engine.settleAll()) render(); } catch (e) { console.warn(e); } finally { settling = false; }
   };
-  setInterval(resettle, 900000);
+  setInterval(resettle, 300000); // toutes les 5 min : portefeuilles à jour peu après la fin des matchs
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resettle(); });
   setInterval(pollLive, 60000);
 
