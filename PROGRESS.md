@@ -6,7 +6,6 @@
   attend resultats/dernier.json, notification Windows. Journal : resultats/auto.log.
   buteur remplaçant/absent, joueur clé (≥ 30 % des buts) remplaçant/absent + pari qui compte sur son équipe,
   ≥ 5 titulaires changés vs dernier match de la même compétition, forfait tennis. Pas de doublon.
-- Alertes : notification Windows + bandeau dans l'app (/api/alerts). Basket : pas de surveillance des compos.
 
 ## Version en ligne GitHub (2026-11-06, V1.5)
 - Dépôt public github.com/vinc-bou/feuille-du-jour (identité git anonyme noreply), page :
@@ -148,3 +147,4 @@
 - 25/11 Fiches équipe/joueur (js/fiche.js) : noms cliquables partout ; foot = FotMob via /api/fm (classement + xG/xPts, forme, centiles par poste) ; basket/hockey = ESPN (classement, moyennes).
 - 25/11 Fiches v2 : noms cliquables aussi Historique/Portefeuille/tennis, tuiles + radar des centiles, photos joueurs et logos clubs, fiche tennis (classement ATP/WTA).
 - 25/11 Audit sécurité appliqué : clés cle-*.txt ignorées, session admin sans fail-open, ids _ interdits, SESSION_SECRET optionnel, GH_TOKEN gardé en CI, serveur.py (chemin décodé + Origin sur POST), cotes_api robuste + quota compté, actu.py garde le matin, esc('), club.js sans cache d'erreur.
+- 25/11 Backtest des poids : MKW 0,7 confirmé (356 matchs rejoués) ; effet compo coupé K=0 (174 matchs, dégradait 0,897->0,911) ; tennis ×0,95->×0,97 (3 150 paris).

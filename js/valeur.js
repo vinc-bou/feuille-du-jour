@@ -69,7 +69,9 @@ App.valeur = (() => {
     if (typeof b.conf === 'number') r += (b.conf - 0.6) * 30;
     return { r: Math.round(Math.max(5, Math.min(95, r))), why };
   }
-  const pAdj = b => b.sport === 'tennis' ? b.p * 0.95 : b.p; // tennis : 84 % annoncés, 79 % constatés (102 paris)
+  /* tennis : backtest du 25/11/2026 sur 3 150 paris réglés (10-24/11) : bien calibré en moyenne (58,6 % prévus, 58,0 % réels) ;
+     au-dessus de 75 % (387 paris) le meilleur facteur est ×0,98, sur la sélection (98 paris) ×0,95 -> compromis ×0,97 */
+  const pAdj = b => b.sport === 'tennis' ? b.p * 0.97 : b.p;
   function marketP(b) {
     const m = b.a && b.a.market, s = b.settle;
     if (!m || m.p1 === undefined || !s) return null;

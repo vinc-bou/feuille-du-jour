@@ -753,5 +753,5 @@ App.soccer = (() => {
     return null;
   }
 
-  return { buildLeague, buildGlobal, analyzeMatch, settle, scoreMatrix, XGW: 0.5, MKW: 0.7 }; // poids xG et bookmakers choisis par backtest (6 semaines, 12 championnats)
+  return { buildLeague, buildGlobal, analyzeMatch, settle, scoreMatrix, XGW: 0.5, MKW: 0.7 }; // poids xG et bookmakers : backtest 6 semaines ; MKW revérifié le 25/11/2026 sur 356 matchs rejoués (28 jours) : 0,7 quasi optimal (1N2 0,9346 contre 0,9339 au mieux, +2,5 buts optimal à 0,6-0,7)
 })();

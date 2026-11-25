@@ -69,6 +69,13 @@ App.compo = (() => {
       } else if (c !== null && c !== undefined && !why.some(w => w.startsWith(S.team))) why.push(`${S.team} : équipe habituelle (${c} changement${c > 1 ? 's' : ''})`);
     });
     (rec.notes || []).forEach(n => why.push(n));
+    /* Backtest du 25/11/2026 (174 matchs avec compo relevée avant le coup d'envoi, rejoués et comparés au score réel) : l'effet
+       chiffré DÉGRADE les prévisions (log-loss 1N2 0,897 sans effet -> 0,911 avec ; −0,25 but prévu par match de trop).
+       Buteurs absents et rotation en cause ; l'effet par poste ne s'appliquait jamais (poste absent des relevés). Les bookmakers
+       intègrent déjà ces nouvelles. -> effet sur les probabilités coupé (K = 0), absences toujours affichées. À re-tester avec
+       plus de matchs avant de le remettre. */
+    const K = 0;
+    ['h', 'a'].forEach(s => { f[s].att = 1 + (f[s].att - 1) * K; f[s].def = 1 + (f[s].def - 1) * K; });
     return { f, why };
   }
   const same = (rec, a) => String(rec.match_id) === String(a.match.id)
