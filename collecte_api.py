@@ -602,9 +602,30 @@ def main():
         x.join()
     with open(os.path.join(OUT, out['day'] + '.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-    # scores : on garde 10 jours
+    # scores : on garde les 6 000 derniers ici ; les plus anciens partent dans l'archive du mois (jamais perdus : tests sur le passé)
+    items = list(scores.items())
+    archive_scores(dict(items[:-6000]))
     with open(sc_path, 'w', encoding='utf-8') as f:
-        json.dump(dict(list(scores.items())[-6000:]), f, separators=(',', ':'))
+        json.dump(dict(items[-6000:]), f, separators=(',', ':'))
+
+
+def archive_scores(old):
+    """Ajoute les scores sortis du fichier courant à en-ligne/archives/scores-AAAAMM.json (scores finaux seulement)."""
+    old = {k: v for k, v in old.items() if isinstance(v, dict) and v.get('h') is not None}
+    if not old:
+        return
+    d = os.path.join(PUB, 'archives')
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, 'scores-' + time.strftime('%Y%m') + '.json')
+    try:
+        with open(p, encoding='utf-8') as f:
+            arc = json.load(f)
+    except Exception:
+        arc = {}
+    arc.update(old)
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(arc, f, separators=(',', ':'))
+    print(f'archive des scores : {len(old)} ajoutés, {len(arc)} dans {os.path.basename(p)}', flush=True)
 
 
 if __name__ == '__main__':
