@@ -51,6 +51,49 @@
     });
   }
 
+  /* Pronos joueurs d'un match NHL à venir : buteur, au moins 1 point, 2 et 3 tirs ou plus (modèle validé sur 11 544 matchs-joueur) */
+  function playerProps(parent, match) {
+    if (!match.home.abbrev || !match.away.abbrev) return;
+    const details = add(parent, 'details', '', 'nhlp');
+    add(details, 'summary', 'Pronos joueurs (buteur, points, tirs)');
+    const body = add(details, 'div', '', 'hm');
+    const pct = p => Math.round(p * 100) + ' %';
+    const odd = p => (1 / p).toFixed(2).replace('.', ',');
+    details.addEventListener('toggle', async () => {
+      if (!details.open || body.dataset.loaded) return;
+      body.dataset.loaded = '1';
+      body.textContent = 'Calcul des chances…';
+      try {
+        const data = await load(`/api/nhl/props?h=${encodeURIComponent(match.home.abbrev)}&a=${encodeURIComponent(match.away.abbrev)}`);
+        body.textContent = '';
+        add(body, 'p', 'Chance de chaque pari et cote à partir de laquelle il vaut le coup. Calcul : la saison du joueur (lissée vers la saison passée), la défense adverse, puis recalibrage mesuré sur 11 544 matchs-joueur de cette saison.', 'muted');
+        for (const [team, list] of [[match.home.name, data.home], [match.away.name, data.away]]) {
+          add(body, 'h5', team);
+          const wrap = add(body, 'div', '', 'ftab');
+          const table = add(wrap, 'table', '', 'mini');
+          const head = add(table, 'tr');
+          ['Joueur', 'Saison', 'Buteur', '1 point', '2 tirs +', '3 tirs +'].forEach(t => add(head, 'th', t));
+          for (const p of list) {
+            const tr = add(table, 'tr');
+            const td = add(tr, 'td');
+            if (p.img) { const im = add(td, 'img', '', 'fimg ph'); im.src = p.img; im.alt = ''; im.loading = 'lazy'; im.onerror = () => im.remove(); }
+            Object.assign(add(td, 'span', `${p.n} `, 'ent').dataset, { ent: 'player', n: p.n, sp: 'hockey', lg: 'nhl' }); // clic : fiche du joueur
+            add(td, 'span', p.pos, 'muted');
+            add(tr, 'td', `${p.gp} m · ${p.g} b · ${p.pts} pts · ${p.sh} tirs · ${p.toi} min`, 'muted');
+            for (const k of ['goal', 'point', 's2', 's3']) {
+              const c = add(tr, 'td', '', 'num');
+              add(c, 'b', pct(p[k]));
+              add(c, 'span', ` ≥ ${odd(p[k])}`, 'muted');
+            }
+          }
+        }
+      } catch (error) {
+        body.textContent = 'Pronos joueurs indisponibles : ' + error.message;
+        delete body.dataset.loaded;
+      }
+    });
+  }
+
   async function fixtures(root, date, hockey, offset) {
     const section = add(root, 'section', '', 'mgroup');
     add(section, 'h3', hockey ? 'Hockey · NHL' : 'Volley · Ligue A');
@@ -77,6 +120,7 @@
         const time = hourFormat.format(new Date(match.date));
         add(body, 'div', label ? time + ' · ' + label : time, 'hm');
         if (hockey && ['LIVE', 'CRIT', 'OFF', 'FINAL'].includes(status)) playerStats(body, match);
+        if (hockey && ['FUT', 'PRE'].includes(status)) playerProps(body, match);
         const score = hockey ? { home: home.score, away: away.score } : match.scores;
         if (score?.home != null && score?.away != null) add(row, 'div', score.home + '–' + score.away, 'hr');
       }

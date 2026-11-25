@@ -5,7 +5,7 @@ import '../js/lecteur.js';
    2. Déclenche à l'heure les tâches GitHub : surveillance des compos (seulement près des matchs de la
       sélection) et relevé des cotes du matin — le planning de GitHub saute souvent des lancements. */
 
-import { sportsData } from './sports.js';
+import { sportsData, nhlProps } from './sports.js';
 
 const REPO = 'vinc-bou/feuille-du-jour';
 const GH = 'https://api.github.com';
@@ -113,6 +113,7 @@ async function login(req, env) {
 
 /* API de l'app (même origine ; l'en-tête X-Analyste empêche les requêtes forgées depuis un autre site) */
 async function api(req, env, me, path, ctx) {
+  if (req.method === 'GET' && path === 'api/nhl/props') return nhlProps(new URL(req.url).searchParams, ctx, json);
   if (req.method === 'GET' && ['api/nhl/matches', 'api/nhl/boxscore', 'api/volley/matches'].includes(path)) {
     return sportsData(path, new URL(req.url).searchParams, env, ctx, json);
   }

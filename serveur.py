@@ -122,6 +122,90 @@ def build_tm():
     return out
 
 
+# ---------------------------------------------------------------- NHL (mêmes réponses que le Worker en ligne)
+NHL = 'https://api-web.nhle.com/v1'
+NHL_POS = {'g': {'C': 0.24, 'L': 0.24, 'R': 0.24, 'D': 0.07}, 'p': {'C': 0.62, 'L': 0.55, 'R': 0.55, 'D': 0.38}, 's': {'C': 2.2, 'L': 2.3, 'R': 2.3, 'D': 1.6}}
+NHL_CAL = {'goal': (0.85, -0.2), 'point': (1, 0), 's2': (0.9, -0.1), 's3': (0.85, -0.2)}
+
+
+def nhl_get(path):
+    try:
+        req = urllib.request.Request(NHL + path, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode('utf-8'))
+    except Exception:
+        return None
+
+
+def nhl_matches(date):
+    import datetime
+    prev = (datetime.date.fromisoformat(date) - datetime.timedelta(days=1)).isoformat()
+    out = {}
+    for day in (prev, date):
+        j = nhl_get(f'/score/{day}') or {}
+        for g in j.get('games') or []:
+            t = g.get('startTimeUTC')
+            if not t:
+                continue
+            loc = datetime.datetime.fromisoformat(t.replace('Z', '+00:00')).astimezone().date().isoformat()
+            if loc != date:
+                continue
+            side = lambda k: {'name': ((g.get(k) or {}).get('name') or {}).get('default') or (g.get(k) or {}).get('abbrev'),
+                              'abbrev': (g.get(k) or {}).get('abbrev'), 'score': (g.get(k) or {}).get('score')}
+            out[g['id']] = {'id': g['id'], 'date': t, 'status': g.get('gameState'), 'home': side('homeTeam'), 'away': side('awayTeam')}
+    return {'source': 'NHL', 'date': date, 'matches': sorted(out.values(), key=lambda m: m['date'])}
+
+
+def nhl_boxscore(gid):
+    d = nhl_get(f'/gamecenter/{gid}/boxscore') or {}
+    teams = d.get('playerByGameStats') or {}
+    sk = []
+    for side in ('homeTeam', 'awayTeam'):
+        for grp in ('forwards', 'defense'):
+            for p in (teams.get(side) or {}).get(grp) or []:
+                sk.append({'id': p.get('playerId'), 'name': (p.get('name') or {}).get('default'), 'team': (d.get(side) or {}).get('abbrev'),
+                           'goals': p.get('goals'), 'assists': p.get('assists'), 'shotsOnGoal': p.get('sog'), 'timeOnIce': p.get('toi')})
+    return {'source': 'NHL', 'id': d.get('id'), 'date': d.get('gameDate'), 'status': d.get('gameState'), 'skaters': sk}
+
+
+def nhl_props(h, a):
+    import math
+    y = time.localtime().tm_year if time.localtime().tm_mon >= 9 else time.localtime().tm_year - 1
+    cur, prev, endp = f'{y}{y + 1}', f'{y - 1}{y}', f'{y}-04-15'
+    ch, ca, ph, pa, st = (nhl_get(f'/club-stats/{h}/{cur}/2'), nhl_get(f'/club-stats/{a}/{cur}/2'), nhl_get(f'/club-stats/{h}/{prev}/2'),
+                          nhl_get(f'/club-stats/{a}/{prev}/2'), nhl_get(f'/standings/{endp}'))
+    if not ch or not ca:
+        return None
+    ga = {t['teamAbbrev']['default']: t['goalAgainst'] / max(1, t['gamesPlayed']) for t in (st or {}).get('standings', [])}
+    lga = sum(ga.values()) / len(ga) if ga else 3
+
+    def cal(p, ab):
+        q = min(0.995, max(0.005, p))
+        return 1 / (1 + math.exp(-(ab[0] * math.log(q / (1 - q)) + ab[1])))
+
+    def atleast(l, k):
+        return 1 - sum(math.exp(-l) * l ** i / math.factorial(i) for i in range(k))
+
+    def side(c, pv, opp, ab):
+        pv = {p['playerId']: p for p in (pv or {}).get('skaters', [])}
+        of = 1 + 0.5 * (ga.get(opp, lga) / lga - 1)
+        out = []
+        for p in c.get('skaters', []):
+            if p['gamesPlayed'] < 3:
+                continue
+            q = pv.get(p['playerId'])
+            pos = p['positionCode'] if p['positionCode'] in NHL_POS['g'] else 'C'
+            prior = lambda k, d: q[k] / q['gamesPlayed'] if q and q['gamesPlayed'] >= 20 else d
+            rate = lambda k, K, d: (p[k] + K * prior(k, d)) / (p['gamesPlayed'] + K)
+            lg, lp, ls = rate('goals', 12, NHL_POS['g'][pos]) * of, rate('points', 10, NHL_POS['p'][pos]) * of, rate('shots', 6, NHL_POS['s'][pos])
+            out.append({'id': p['playerId'], 'n': p['firstName']['default'] + ' ' + p['lastName']['default'], 'team': ab, 'pos': pos, 'gp': p['gamesPlayed'],
+                        'g': p['goals'], 'a': p['assists'], 'pts': p['points'], 'sh': p['shots'], 'toi': round((p.get('avgTimeOnIcePerGame') or 0) / 60, 1),
+                        'img': p.get('headshot'), 'goal': round(cal(1 - math.exp(-lg), NHL_CAL['goal']), 4), 'point': round(cal(1 - math.exp(-lp), NHL_CAL['point']), 4),
+                        's2': round(cal(atleast(ls, 2), NHL_CAL['s2']), 4), 's3': round(cal(atleast(ls, 3), NHL_CAL['s3']), 4)})
+        return sorted(out, key=lambda x: -x['point'])[:12]
+    return {'home': side(ch, ph, a, h), 'away': side(ca, pa, h, a), 'at': int(time.time() * 1000)}
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=ROOT, **k)
@@ -241,6 +325,25 @@ class Handler(SimpleHTTPRequestHandler):
                 req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
                 with urllib.request.urlopen(req, timeout=40) as r:
                     return self.send_body(r.read(), 'application/json; charset=utf-8')
+            if u.path in ('/api/nhl/matches', '/api/nhl/boxscore', '/api/nhl/props'):
+                if u.path == '/api/nhl/matches':
+                    dt = q.get('date', [''])[0]
+                    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', dt):
+                        return self.send_body(b'{"err":"date"}', 'application/json', 400)
+                    res = nhl_matches(dt)
+                elif u.path == '/api/nhl/boxscore':
+                    gid = q.get('id', [''])[0]
+                    if not re.fullmatch(r'20\d{2}0[1-4]\d{4}', gid):
+                        return self.send_body(b'{"err":"id"}', 'application/json', 400)
+                    res = nhl_boxscore(gid)
+                else:
+                    h, a = q.get('h', [''])[0], q.get('a', [''])[0]
+                    if not (re.fullmatch(r'[A-Z]{3}', h) and re.fullmatch(r'[A-Z]{3}', a)):
+                        return self.send_body(b'{"err":"equipes"}', 'application/json', 400)
+                    res = nhl_props(h, a)
+                    if res is None:
+                        return self.send_body('{"err":"Statistiques NHL indisponibles."}'.encode(), 'application/json', 502)
+                return self.send_body(json.dumps(res).encode('utf-8'), 'application/json; charset=utf-8')
             if u.path == '/api/fs':  # relais des résultats Flashscore (tous sports)
                 sp, off = q.get('sp', [''])[0], q.get('off', ['0'])[0]
                 if not re.fullmatch(r'1|3|4|7|8|12', sp) or not re.fullmatch(r'-?[0-7]', off):
