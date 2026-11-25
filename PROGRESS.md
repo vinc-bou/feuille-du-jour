@@ -4,7 +4,6 @@
 ## Analyse automatique + compositions (2026-11-06, V1.4)
   rattrapage si manquée) et « ouverture de session » (auto.py --si-besoin).
   attend resultats/dernier.json, notification Windows. Journal : resultats/auto.log.
-- surveillance.py (dans le serveur) : compo ESPN (summary, ~1 h avant), alerte seulement si un pari est touché :
   buteur remplaçant/absent, joueur clé (≥ 30 % des buts) remplaçant/absent + pari qui compte sur son équipe,
   ≥ 5 titulaires changés vs dernier match de la même compétition, forfait tennis. Pas de doublon.
 - Alertes : notification Windows + bandeau dans l'app (/api/alerts). Basket : pas de surveillance des compos.
@@ -148,3 +147,4 @@
 - 25/11 Noms qui apprennent (canaux.js avecEquipe/quelleEquipe) : mémoire kv noms-appris, effectifs du jour, recherche web ESPN, question si hésitation. Correctif marche.js (toks déclaré 2 fois).
 - 25/11 Fiches équipe/joueur (js/fiche.js) : noms cliquables partout ; foot = FotMob via /api/fm (classement + xG/xPts, forme, centiles par poste) ; basket/hockey = ESPN (classement, moyennes).
 - 25/11 Fiches v2 : noms cliquables aussi Historique/Portefeuille/tennis, tuiles + radar des centiles, photos joueurs et logos clubs, fiche tennis (classement ATP/WTA).
+- 25/11 Audit sécurité appliqué : clés cle-*.txt ignorées, session admin sans fail-open, ids _ interdits, SESSION_SECRET optionnel, GH_TOKEN gardé en CI, serveur.py (chemin décodé + Origin sur POST), cotes_api robuste + quota compté, actu.py garde le matin, esc('), club.js sans cache d'erreur.

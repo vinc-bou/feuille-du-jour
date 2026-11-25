@@ -14,6 +14,7 @@ import gzip
 import io
 import json
 import os
+import posixpath
 import re
 import sys
 import threading
@@ -136,8 +137,15 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def same_origin(self):
+        """Écriture seulement depuis l'app elle-même : une page web ouverte ailleurs ne peut pas modifier les résultats."""
+        o = self.headers.get('Origin') or ''
+        return not o or o in (f'http://localhost:{PORT}', f'http://127.0.0.1:{PORT}')
+
     def do_POST(self):
         u = urlparse(self.path)
+        if not self.same_origin():
+            return self.send_body(b'interdit', 'text/plain', 403)
         n = int(self.headers.get('Content-Length') or 0)
         if n > 50_000_000:
             return self.send_body(b'trop gros', 'text/plain', 413)
@@ -165,7 +173,11 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         if not u.path.startswith('/api/'):
-            if u.path.startswith(('/cache/', '/resultats/', '/profil-auto/')) or u.path.endswith('.py'):
+            # chemin DÉCODÉ (« /ca%63he/ » = « /cache/ ») : dossiers privés, code, clés et sessions jamais servis
+            from urllib.parse import unquote
+            path = posixpath.normpath(unquote(u.path)).lower()
+            if (path.startswith(('/cache', '/resultats', '/profil-auto', '/.git', '/.claude')) or path.endswith(('.py', '.session', '.session-journal', '.bat'))
+                    or os.path.basename(path) in ('telegram.txt', 'jeton-canal.txt', 'ntfy.txt', 'abonnement-ntfy.txt') or os.path.basename(path).startswith('cle-')):
                 return self.send_body(b'interdit', 'text/plain', 403)
             return super().do_GET()
         q = parse_qs(u.query)

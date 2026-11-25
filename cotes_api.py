@@ -251,7 +251,11 @@ def ps_keys(sport, ev):
         sels = [s for s in (m.get('selections') or []) if s.get('odds') and s.get('isActive') is not False]
         three = any(s.get('canonicalOutcome') == 'DRAW' for s in sels)
         for s in sels:
-            oc, odd, raw = s.get('canonicalOutcome'), float(s['odds']), s.get('rawName') or ''
+            try:
+                odd = float(s['odds'])
+            except (TypeError, ValueError):
+                continue  # cote illisible : on saute cette sélection, pas tout le relevé
+            oc, raw = s.get('canonicalOutcome'), s.get('rawName') or ''
             line = s.get('line', m.get('line'))
             k = None
             side = {'OVER': 'o', 'UNDER': 'u'}.get(oc)
@@ -435,7 +439,8 @@ def releve(force=False):
     allow = max(0, int((PS_MONTH - PS_RESERVE - q['ps']) / max(1, days_left(now))))
     allow = min(allow, 20)
     used = 0
-    if key:
+    try:
+      if key:
         H = {'X-Secret': key}
         order = [s for s in ('tennis', 'hockey', 'rugby', 'handball', 'volley', 'basket', 'soccer') if s in need]
         order = order[:-1] + ['soccer'] if 'soccer' in order else order
@@ -458,24 +463,36 @@ def releve(force=False):
                     else:
                         complete = False
                     break
-                j = json.loads(body)
+                try:
+                    j = json.loads(body)
+                except ValueError:
+                    log.append(f'PulseScore {sp} page {page} : réponse illisible')
+                    complete = False
+                    break
                 ev = j.get('events') or []
                 for e in ev:
+                  try:
                     t = datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000
                     if max(t0 - 3600000, time.time() * 1000) <= t < t1 and e.get('home') and e.get('away') and not e.get('live'):
                         o = ps_keys(sp, e)
                         if o:
                             events.append({'s': sp, 'h': e['home'], 'a': e['away'], 't': int(t), 'lg': e.get('league'),
                                            'c': e.get('country'), 'src': 'ps', 'o': o})
-                lt = max((datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000 for e in ev), default=t1)
+                  except Exception as x:  # un match mal formé ne fait pas perdre les autres
+                    log.append(f'PulseScore {sp} : match ignoré ({x})')
+                try:
+                    lt = max((datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000 for e in ev if e.get('startTime')), default=t1)
+                except ValueError:
+                    lt = t1
                 if not j.get('hasNextPage') or lt > min(t1, last):
                     done.add(sp)
                     break
                 page += 1
-    else:
+      else:
         log.append('PulseScore : clé absente')
         complete = False
-    q['ps'] += used
+    finally:
+        q['ps'] += used  # quota mensuel : compté même si le relevé s'arrête en route
     complete = complete and all(sp in done for sp in need if sp in PS_SPORT)
     log.append(f'PulseScore : {used} requêtes, {sum(1 for e in events if e["src"] == "ps")} matchs')
 

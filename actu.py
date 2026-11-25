@@ -267,6 +267,10 @@ def ecrire(path):
             r['tv'] = rec[mid]['tv']
         if not r.get('introuvable') and rec.get(mid, {}).get('introuvable') and not r.get('tv', {}).get('match'):
             r['introuvable'] = rec[mid]['introuvable']
+        # 2e passage (16 h) : ce qui a été trouvé le matin (absents, buteurs, infos…) est gardé si la nouvelle recherche revient vide
+        for k, v in (rec.get(mid) or {}).items():
+            if k not in ('tv', 'introuvable') and (k not in r or r[k] in (None, '', [], {})):
+                r[k] = v
         rec[mid] = r
         n += 1
     appliquer(d, rec, now)

@@ -9,7 +9,7 @@ import { sportsData } from './sports.js';
 
 const REPO = 'vinc-bou/feuille-du-jour';
 const GH = 'https://api.github.com';
-const CACHE_REV = '20261125-sports-3';
+const CACHE_REV = '20261125-audit-1';
 // seuls ces fichiers du dépôt sont servis (jamais les scripts, le cache, les résultats du PC…)
 const ALLOWED = [/^index\.html$/, /^cgu\.html$/, /^manifest\.webmanifest$/, /^winamax\.json$/, /^js\/[\w.-]+\.js$/, /^css\/[\w.-]+\.css$/,
   /^icons\/[\w.-]+\.(png|svg|ico)$/, /^en-ligne\/[\w.-]+\.json$/, /^procureur\/[\w.-]+\.(html|js|css|json)$/];
@@ -28,7 +28,8 @@ const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')
 const ADMIN = env => (env.ADMIN_ID || 'vinc').toLowerCase();
 const DAY = 86400e3, LIFE = 180;
 async function hmac(env, msg) {
-  const k = await crypto.subtle.importKey('raw', enc.encode('analyste:' + env.APP_PASSWORD), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  // secret dédié aux sessions (SESSION_SECRET) : le changer déconnecte tout le monde sans toucher au mot de passe ; à défaut, l'ancien
+  const k = await crypto.subtle.importKey('raw', enc.encode(env.SESSION_SECRET ? 'session:' + env.SESSION_SECRET : 'analyste:' + env.APP_PASSWORD), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', k, enc.encode(msg)));
 }
 function same(a, b) { // comparaison à temps constant
@@ -41,7 +42,7 @@ async function pbkdf2(pw, salt) {
   const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
   return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 100000 }, k, 256));
 }
-const okId = id => /^[a-z0-9._-]{2,24}$/.test(id);
+const okId = id => /^[a-z0-9][a-z0-9._-]{1,23}$/.test(id);
 const users = new Map(); // petit cache (60 s) pour ne pas lire l'espace KV à chaque fichier
 async function getUser(env, id) {
   const c = users.get(id);
@@ -62,7 +63,7 @@ async function session(req, env) {
   if (!same(sig, await hmac(env, `${id}.${v}.${exp}`))) return null;
   if (id === ADMIN(env)) {
     const u = await adminUser(env);
-    return (!u || String(u.v) === v) ? { id, admin: true } : null;
+    return (u ? String(u.v) === v : v === '0') ? { id, admin: true } : null;
   }
   const u = await getUser(env, id);
   return u && String(u.v) === v ? { id, admin: false } : null;
@@ -72,7 +73,7 @@ async function cookieFor(env, id, v) {
   return `analyste=${id}.${v}.${exp}.${await hmac(env, `${id}.${v}.${exp}`)}; Path=/; Max-Age=${LIFE * 86400}; HttpOnly; Secure; SameSite=Lax`;
 }
 
-const LOGIN = err => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+const LOGIN = (err, msg) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>L'Analyste</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1115;color:#e8e8e8;font:16px system-ui,sans-serif}
 form{background:#181b22;padding:28px;border-radius:14px;width:min(320px,86vw);display:grid;gap:14px}h1{margin:0;font-size:20px}
 input,button{font:inherit;padding:12px;border-radius:9px;border:1px solid #333;background:#0f1115;color:inherit}button{background:#2f6fed;border:0;font-weight:600}
@@ -81,7 +82,7 @@ input[type=checkbox]{padding:0;width:18px;height:18px;margin:0;flex:none}a{color
 <input name="id" placeholder="Identifiant" autocomplete="username" autocapitalize="none" autofocus required>
 <input type="password" name="mdp" placeholder="Mot de passe" autocomplete="current-password" required>
 <label><input type="checkbox" name="cgu" required><span>Je suis majeur(e), j'ai lu et j'accepte les <a href="/cgu" target="_blank">conditions générales d'utilisation</a>. Jouer comporte des risques (aide : 09 74 75 13 13).</span></label>
-${err ? `<p>${typeof err === 'string' ? err : 'Identifiant ou mot de passe incorrect.'}</p>` : ''}<button>Entrer</button></form></body></html>`;
+${msg || err ? `<p>${msg || 'Identifiant ou mot de passe incorrect.'}</p>` : ''}<button>Entrer</button></form></body></html>`;
 const html = (body, status) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SEC } });
 
@@ -488,8 +489,9 @@ export default {
     if (url.pathname === '/canal' && req.method === 'POST') return canal(req, env, ctx); // téléphone (MacroDroid) -> pronos des canaux
     const me = await session(req, env).catch(() => null);
     if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
-    if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1), ctx).catch(e => json({ err: String(e.message || e) }, 500));
-    let path = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+    if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1), ctx).catch(e => { console.error(e); return json({ err: 'Erreur du serveur, réessayez.' }, 500); });
+    let path;
+    try { path = decodeURIComponent(url.pathname).replace(/^\/+/, ''); } catch (e) { return new Response('Adresse invalide', { status: 400, headers: SEC }); }
     if (path === '') path = 'index.html';
     if (path === 'procureur' || path === 'procureur/') path = 'procureur/index.html';
     if (!ALLOWED.some(re => re.test(path))) return new Response('Introuvable', { status: 404, headers: SEC });

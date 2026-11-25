@@ -118,5 +118,5 @@ App.t = {
   pct: p => `${Math.round(p * 100)} %`,
   odd: p => (1 / p).toFixed(2).replace('.', ','),
   num: (x, d = 1) => x.toFixed(d).replace('.', ','),
-  esc: s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
+  esc: s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
 };

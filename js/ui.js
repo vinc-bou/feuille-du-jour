@@ -1690,7 +1690,7 @@ ${App.compte.html()}
     if (ac) { state.acct = ac.dataset.acct; state.hopen = null; state.myMsg = ''; state.myAsk = null; render(); return; }
     // « Mon compte » : ajouter mon prono, résultat à la main d'un prono non reconnu, retirer un pari ajouté
     const shotEl = e.target.closest('[data-shot]');
-    if (shotEl) { const w = window.open(); if (w) { w.document.write(`<title>Capture du pari</title><body style="margin:0;background:#000"><img src="${shotEl.src}" style="max-width:100%;display:block;margin:auto">`); w.document.close(); } return; }
+    if (shotEl) { const src = shotEl.src; if (!/^(data:image\/|blob:|https?:)/.test(src)) return; const w = window.open(); if (w) { w.document.title = 'Capture du pari'; w.document.body.style.cssText = 'margin:0;background:#000'; const im = w.document.createElement('img'); im.src = src; im.style.cssText = 'max-width:100%;display:block;margin:auto'; w.document.body.append(im); } return; }
     if (e.target.closest('[data-myadd]')) {
       const tx = document.getElementById('myp-txt'), od = document.getElementById('myp-odd');
       const dy = document.getElementById('myp-day'), img = App.canaux.shotPending();

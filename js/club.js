@@ -31,7 +31,9 @@ App.club = (() => {
     const c = cache.get(url);
     if (c && Date.now() - c.t < ttl) return c.j;
     // passe par le serveur (Worker en ligne, serveur.py en local) : certaines adresses ESPN refusent le navigateur
-    const j = await (await fetch('/api/espn?u=' + encodeURIComponent(url.replace('https://site.api.espn.com', '')))).json();
+    const r = await fetch('/api/espn?u=' + encodeURIComponent(url.replace('https://site.api.espn.com', '')));
+    if (!r.ok) throw new Error('ESPN ' + r.status); // une erreur n'est jamais gardée en cache (24 h sinon)
+    const j = await r.json();
     cache.set(url, { j, t: Date.now() });
     return j;
   };

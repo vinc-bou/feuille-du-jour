@@ -11,3 +11,7 @@ jeton-canal.txt
 telegram.txt
 canaux_pc.session
 canaux_pc.session-journal
+cle-api-football.txt
+cle-*.txt
+*.session
+.env
