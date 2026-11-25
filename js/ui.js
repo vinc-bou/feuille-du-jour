@@ -1327,7 +1327,7 @@ ${App.compte.html()}
   function betCard(b, i) {
     const x = b.a && b.a.match, on = state.played.has(b.id);
     return `<article class="card bc fade" style="animation-delay:${(0.15 + i * 0.04).toFixed(2)}s" data-openbet="${esc(b.id)}">
-      ${betAlert(b) ? '<div class="alchip">Alerte compo : à vérifier</div>' : ''}<div class="r1"><span class="rank">${b.rank}</span><span class="spb">${esc(SP[b.sport] || b.sport)}</span><span class="c">${esc(App.fr.comp(b.comp))}</span><span class="tm num">${timeHtml(b)}</span></div>
+      ${betAlert(b) ? '<div class="alchip">Alerte compo : à vérifier</div>' : ''}<div class="r1"><span class="rank">${i != null ? i + 2 : b.rank || ''}</span><span class="spb">${esc(SP[b.sport] || b.sport)}</span><span class="c">${esc(App.fr.comp(b.comp))}</span><span class="tm num">${timeHtml(b)}</span></div>
       <div class="mt2">${crestOf(x, 0)}<span class="nm">${esc(nameOf(x, 0))}</span><span class="x">–</span>${crestOf(x, 1)}<span class="nm">${esc(nameOf(x, 1))}</span></div>
       <div class="r3"><div class="pk">${esc(App.fr.label(b.label))}</div>${tvChip(b.a)}${miniRing(b.p)}</div>
       <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${wxChip(b)}<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button></div>
