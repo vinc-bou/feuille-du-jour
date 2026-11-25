@@ -4,7 +4,6 @@
 ## Analyse automatique + compositions (2026-11-06, V1.4)
   rattrapage si manquée) et « ouverture de session » (auto.py --si-besoin).
   attend resultats/dernier.json, notification Windows. Journal : resultats/auto.log.
-- ESPN refuse les navigateurs invisibles (403) → en mode auto, requêtes ESPN relayées par /api/espn.
 - Toute analyse (auto ou manuelle) est enregistrée sur le serveur ; l'app la recharge à l'ouverture.
 - surveillance.py (dans le serveur) : compo ESPN (summary, ~1 h avant), alerte seulement si un pari est touché :
   buteur remplaçant/absent, joueur clé (≥ 30 % des buts) remplaçant/absent + pari qui compte sur son équipe,
@@ -148,3 +147,4 @@
 - 25/11 Scores API-Football relevés dans la journée (collecte_api.py --scores dans compos.yml, réserve 15 req/sport le matin) : matchs hors ESPN réglés le jour même.
 - 25/11 Résultats web gratuits : Flashscore (tous sports) en 1er dans collecte_api.py --scores + relais /api/fs (Worker, serveur.py) lu par marche.js ; testé 89/90 matchs, scores identiques à API-Football.
 - 25/11 Noms qui apprennent (canaux.js avecEquipe/quelleEquipe) : mémoire kv noms-appris, effectifs du jour, recherche web ESPN, question si hésitation. Correctif marche.js (toks déclaré 2 fois).
+- 25/11 Fiches équipe/joueur (js/fiche.js) : noms cliquables partout ; foot = FotMob via /api/fm (classement + xG/xPts, forme, centiles par poste) ; basket/hockey = ESPN (classement, moyennes).

@@ -220,6 +220,15 @@ class Handler(SimpleHTTPRequestHandler):
                 ttl = 6 * 3600 if season == cur else None
                 path = download(f'{FD}/mmz4281/{season}/{code}.csv', os.path.join(CACHE, f'fd_{code}_{season}.csv'), ttl)
                 return self.send_body(open(path, 'rb').read(), 'text/csv; charset=utf-8')
+            if u.path == '/api/fm':  # relais FotMob (fiches équipes et joueurs)
+                path = q.get('u', [''])[0]
+                if not re.fullmatch(r'data/(search/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9})', path):
+                    return self.send_body(b'parametres', 'text/plain', 400)
+                term = path.split('term=', 1)
+                url = 'https://www.fotmob.com/api/' + (term[0] + 'term=' + urllib.parse.quote(urllib.parse.unquote(term[1])) if len(term) == 2 else path)
+                req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+                with urllib.request.urlopen(req, timeout=40) as r:
+                    return self.send_body(r.read(), 'application/json; charset=utf-8')
             if u.path == '/api/fs':  # relais des résultats Flashscore (tous sports)
                 sp, off = q.get('sp', [''])[0], q.get('off', ['0'])[0]
                 if not re.fullmatch(r'1|3|4|7|8|12', sp) or not re.fullmatch(r'-?[0-7]', off):

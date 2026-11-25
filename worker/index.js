@@ -135,6 +135,12 @@ async function api(req, env, me, path, ctx) {
     const r = await fetch(`https://www.flashscore.com/x/feed/f_${sp}_${off}_1_en_1`, { headers: { 'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo' }, cf: { cacheTtl: 120, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'private, max-age=120', ...SEC } });
   }
+  if (path === 'api/fm' && req.method === 'GET') { // relais FotMob (fiches équipes et joueurs : classements, xG, statistiques et centiles)
+    const u = new URL(req.url).searchParams.get('u') || '';
+    if (!/^data\/(search\/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9})$/.test(u)) return json({ err: 'paramètres' }, 400);
+    const r = await fetch(`https://www.fotmob.com/api/${u}`, { headers: { 'User-Agent': 'Mozilla/5.0' }, cf: { cacheTtl: 3600, cacheEverything: true } });
+    return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=3600', ...SEC } });
+  }
   if (path === 'api/actu' && req.method === 'GET') { // actualité en français d'un club (flux public Google Actualités)
     const q = (new URL(req.url).searchParams.get('q') || '').replace(/["<>]/g, '').trim().slice(0, 60);
     if (!q) return json([]);

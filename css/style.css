@@ -953,3 +953,34 @@ svg.chart { cursor: crosshair; }
 .mise-in:focus{outline:none;border-color:var(--accent)}
 
 .wal-ask{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+
+/* Fiches équipe / joueur (noms cliquables) */
+.ent{cursor:pointer;text-decoration:underline dotted transparent;text-underline-offset:3px;transition:text-decoration-color .15s}
+.ent:hover{text-decoration-color:var(--accent);color:var(--accent)}
+.fiche .fwait{padding:24px 0;color:var(--muted)}
+.fhead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.fhead img{width:56px;height:56px;object-fit:contain}
+.fhead img.ph{border-radius:50%;background:rgba(255,255,255,.06)}
+.fhead .ft{font:700 20px var(--display,inherit)}
+.fhead .fs{color:var(--muted);font-size:13px;margin-top:3px}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.frow .shl{margin-right:6px}
+.fform{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;font:700 12px var(--body,inherit);color:#111}
+.fform.w{background:#3ecf8e}.fform.d{background:#9aa3ad}.fform.l{background:#ff6b6b}
+.fchip{padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.06);font-size:12.5px}
+.finfo{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:6px 0 10px}
+.ftops{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.ftop div{font-size:13px;display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.ftab{overflow-x:auto}
+.ftab table{width:100%;font-size:12.5px}
+.ftab tr.me td{background:rgba(62,207,142,.14);font-weight:700}
+.ftab tr.op td{background:rgba(255,193,7,.10)}
+.ftab .qd{display:inline-block;width:3px;height:12px;margin-right:5px;vertical-align:middle;border-radius:2px}
+.fsec{margin:10px 0}
+.fst{display:grid;grid-template-columns:minmax(120px,1.3fr) auto minmax(80px,1fr) 30px;gap:10px;align-items:center;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.fbar{height:7px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.fbar i{display:block;height:100%;border-radius:4px}
+.fbar i.top,.pc.top{background:#3ecf8e;color:#3ecf8e}.fbar i.good,.pc.good{background:#a3d977;color:#a3d977}
+.fbar i.mid,.pc.mid{background:#f5c451;color:#f5c451}.fbar i.low,.pc.low{background:#ff7a7a;color:#ff7a7a}
+.pc{background:none!important;text-align:right}
+@media (max-width:600px){.fst{grid-template-columns:1fr auto;}.fst .fbar{grid-column:1/2}}
