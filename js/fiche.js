@@ -105,6 +105,82 @@ App.fiche = (() => {
       <p class="muted" style="font-size:12px">Données FotMob. Cliquez sur une équipe ou un joueur pour ouvrir sa fiche.</p>`;
   }
 
+  /* ---------- Fiche joueur façon outil de scouting : roue, terrain, carrière, points forts, comparaison ---------- */
+  const PIZZA = {
+    att: ['Goals', 'xG', 'Shots', 'Shots on target', 'Touches in opposition box', 'Assists', 'xA', 'Chances created', 'Big chances created', 'Dribbles', 'Duels won', 'Recoveries'],
+    mid: ['Goals', 'xG', 'Assists', 'xA', 'Chances created', 'Line-breaking passes', 'Accurate passes', 'Accurate long balls', 'Dribbles', 'Duels won', 'Recoveries', 'Defensive actions'],
+    def: ['Defensive actions', 'Tackles', 'Interceptions', 'Recoveries', 'Clearances', 'Duels won', 'Aerials won', 'Accurate passes', 'Accurate long balls', 'Line-breaking passes', 'Chances created', 'Dribbled past'],
+  };
+  const roleOf = pos => /Back|Defender|Keeper|Goalkeeper/.test(pos || '') ? 'def' : /Midfielder/.test(pos || '') && !/Attacking/.test(pos || '') ? 'mid' : 'att';
+  const statMap = j => { const m = new Map(); (((j.firstSeasonStats || {}).statsSection || {}).items || []).forEach(g => (g.items || []).forEach(i => { if (i.percentileRank != null) m.set(i.title, i); })); return m; };
+  // roue à parts (« pizza ») : une part par statistique, longueur et couleur = centile face aux joueurs du même poste
+  function pizza(items, size = 340) {
+    const n = items.length; if (n < 4) return '';
+    const C = size / 2, R0 = 14, R = C - 58, col = v => v >= 80 ? '#1fd082' : v >= 60 ? '#5fca5b' : v >= 40 ? '#a5c93a' : v >= 20 ? '#f0a531' : '#ef5b5b';
+    const pt = (a, r) => [C + Math.cos(a) * r, C + Math.sin(a) * r].map(x => x.toFixed(1));
+    const step = 2 * Math.PI / n, a0 = -Math.PI / 2;
+    const wedge = (i, r) => { const s0 = a0 + i * step + 0.01, s1 = a0 + (i + 1) * step - 0.01, [x0, y0] = pt(s0, r), [x1, y1] = pt(s1, r), [u0, v0] = pt(s0, R0), [u1, v1] = pt(s1, R0);
+      return `M${u0},${v0} L${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} L${u1},${v1} A${R0},${R0} 0 0 0 ${u0},${v0} Z`; };
+    return `<svg class="fpizza" viewBox="0 0 ${size} ${size}" role="img" aria-label="Roue des centiles">
+      ${[0.25, 0.5, 0.75, 1].map(f => `<circle cx="${C}" cy="${C}" r="${(R0 + (R - R0) * f).toFixed(1)}" class="pg"/>`).join('')}
+      ${items.map((x, i) => `<path d="${wedge(i, R)}" class="pbg"/><path d="${wedge(i, R0 + (R - R0) * Math.max(0.04, x.v / 100))}" fill="${col(x.v)}"><title>${esc(x.t)} : centile ${Math.round(x.v)}</title></path>`).join('')}
+      ${items.map((x, i) => { const am = a0 + (i + 0.5) * step, [tx, ty] = pt(am, R0 + (R - R0) * Math.max(0.3, x.v / 100) * 0.62), [lx, ly] = pt(am, R + 22);
+        const words = String(x.t).split(' '), half = Math.ceil(words.length / 2), l1 = words.length > 2 ? words.slice(0, half).join(' ') : x.t, l2 = words.length > 2 ? words.slice(half).join(' ') : '';
+        return `<text x="${tx}" y="${ty}" class="pv" text-anchor="middle" dominant-baseline="middle">${Math.round(x.v)}</text>
+          <text x="${lx}" y="${ly}" class="pl" text-anchor="middle" dominant-baseline="middle">${esc(l1)}${l2 ? `<tspan x="${lx}" dy="11">${esc(l2)}</tspan>` : ''}</text>`; }).join('')}
+      <circle cx="${C}" cy="${C}" r="${R0 - 3}" class="pc0"/></svg>`;
+  }
+  // terrain : postes occupés cette saison (taille du point = nombre de matchs à ce poste)
+  function pitch(pd) {
+    const ps = (pd && pd.positions) || []; if (!ps.length) return '';
+    const max = Math.max(...ps.map(x => x.occurences || 1));
+    const dots = ps.map(x => { const d = x.pitchPositionData || {}; if (d.right == null) return '';
+      const cx = (d.right * 100).toFixed(1), cy = (d.top * 150).toFixed(1), r = (4 + 6 * (x.occurences || 1) / max).toFixed(1);
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" class="${x.isMainPosition ? 'pm' : 'po'}"><title>${esc(POS[x.strPos && x.strPos.label] || (x.strPos && x.strPos.label) || '')} : ${x.occurences || 0} matchs</title></circle>
+        <text x="${cx}" y="${(+cy + +r + 8).toFixed(1)}" class="pt" text-anchor="middle">${esc((x.strPosShort && x.strPosShort.label) || '')}</text>`; }).join('');
+    return `<svg class="fpitch" viewBox="-4 -4 108 158" role="img" aria-label="Postes occupés"><rect x="0" y="0" width="100" height="150" rx="3" class="pf"/>
+      <line x1="0" y1="75" x2="100" y2="75" class="pln"/><circle cx="50" cy="75" r="12" class="pln" fill="none"/>
+      <rect x="22" y="0" width="56" height="22" class="pln" fill="none"/><rect x="22" y="128" width="56" height="22" class="pln" fill="none"/>${dots}</svg>
+      <div class="fleg">${ps.map(x => `<span class="${x.isMainPosition ? 'pmain' : ''}">${esc(POS[x.strPos && x.strPos.label] || (x.strPos && x.strPos.label) || '')} · ${x.occurences || 0} m</span>`).join('')}</div>`;
+  }
+  function career(j) {
+    const L = ((((j.careerHistory || {}).careerItems || {}).senior || {}).teamEntries) || [];
+    if (!L.length) return '';
+    const y = d => d ? new Date(d).getFullYear() : '…';
+    return `<div class="ftab"><table class="mini"><tr><th>Club</th><th>Période</th><th>Matchs</th><th>Buts</th><th>Passes</th><th>Arrivée</th></tr>${L.slice(0, 10).map(e => `<tr class="${e.active ? 'me' : ''}"><td>${img(TL(e.teamId))}${entLink('team', e.team, ' data-sp="soccer"')}</td><td class="num">${y(e.startDate)}–${e.active ? 'auj.' : y(e.endDate)}</td><td class="num">${esc(e.appearances || '')}</td><td class="num">${esc(e.goals || '')}</td><td class="num">${esc(e.assists || '')}</td><td class="muted">${esc(({ 'free transfer': 'libre', loan: 'prêt', 'end of loan': 'fin de prêt', 'contract extension': 'prolongation' })[((e.transferType || {}).text || '').toLowerCase()] || (e.transferType && e.transferType.text) || '')}</td></tr>`).join('')}</table></div>`;
+  }
+  // points forts / axes d'amélioration : centiles ≥ 85 et ≤ 25 (statistiques par 90 minutes, même poste)
+  function strengths(m) {
+    const all = [...m.values()].filter(i => !/^(Yellow|Red) cards|Fouls committed|Dispossessed|Dribbled past|Goals conceded|xG against|Clean sheets/.test(i.title));
+    const top = all.filter(i => i.percentileRank >= 85).sort((a, b) => b.percentileRank - a.percentileRank).slice(0, 6);
+    const low = all.filter(i => i.percentileRank <= 25).sort((a, b) => a.percentileRank - b.percentileRank).slice(0, 4);
+    if (!top.length && !low.length) return '';
+    return `<div class="fsw"><div><div class="shl">Points forts</div>${top.map(i => `<div class="fswi up">▲ ${esc(fr(i.title))} <b class="num">${Math.round(i.percentileRank)}</b></div>`).join('') || '<div class="muted">Aucun chiffre au-dessus de 85.</div>'}</div>
+      <div><div class="shl">Axes d’amélioration</div>${low.map(i => `<div class="fswi dn">▼ ${esc(fr(i.title))} <b class="num">${Math.round(i.percentileRank)}</b></div>`).join('') || '<div class="muted">Aucun chiffre sous 25.</div>'}</div></div>`;
+  }
+  // comparaison avec un autre joueur (mêmes statistiques, par 90 minutes et centiles)
+  const cmpBase = new Map();
+  async function compare(id1, name2, out) {
+    out.innerHTML = wait('Recherche de ' + name2 + '…');
+    const s2 = best(await suggest(name2, 'player'), name2);
+    if (!s2) { out.innerHTML = `<p class="why">Joueur introuvable : « ${esc(name2)} ».</p>`; return; }
+    const [j1, j2] = await Promise.all([fm(`data/playerData?id=${id1}`), fm(`data/playerData?id=${s2.id}`)]);
+    if (!j1 || !j2) { out.innerHTML = '<p class="why">Données indisponibles.</p>'; return; }
+    const m1 = statMap(j1), m2 = statMap(j2);
+    const keys = PIZZA[roleOf((((j1.positionDescription || {}).primaryPosition) || {}).label)].filter(k => m1.has(k) && m2.has(k));
+    const cell = i => `${n1(i.per90 != null && !/accuracy|rate|%/i.test(i.title) ? i.per90 : +i.statValue, 2)} <b class="num pc ${pctCls(i.percentileRank)}">${Math.round(i.percentileRank)}</b>`;
+    out.innerHTML = `<div class="fcmpw"><div>${pizza(keys.map(k => ({ t: fr(k), v: m1.get(k).percentileRank })), 300)}<div class="fcn">${esc(j1.name)}</div></div><div>${pizza(keys.map(k => ({ t: fr(k), v: m2.get(k).percentileRank })), 300)}<div class="fcn">${esc(j2.name)}</div></div></div>
+      <div class="ftab"><table class="mini"><tr><th>Par 90 min · centile</th><th>${esc(j1.name)}</th><th>${esc(j2.name)}</th></tr>${keys.map(k => { const a = m1.get(k).percentileRank, b = m2.get(k).percentileRank;
+        return `<tr><td>${esc(fr(k))}</td><td class="num ${a > b ? 'cw' : ''}">${cell(m1.get(k))}</td><td class="num ${b > a ? 'cw' : ''}">${cell(m2.get(k))}</td></tr>`; }).join('')}</table></div>
+      <p class="muted" style="font-size:12px">Chaque centile compare le joueur aux joueurs de SON poste et de SON championnat (FotMob).</p>`;
+  }
+  document.addEventListener('submit', e => {
+    const f = e.target.closest && e.target.closest('form.fcmp'); if (!f) return;
+    e.preventDefault();
+    const q = (f.querySelector('input') || {}).value || ''; if (q.trim().length < 3) return;
+    compare(f.dataset.id, q.trim(), f.parentElement.querySelector('.fcmpout'));
+  });
+
   /* ---------- FOOT : fiche joueur (façon outil de scouting) ---------- */
   async function footPlayer(name, ctx) {
     const s = best(await suggest(name, 'player'), name, ctx && ctx.team);
@@ -120,15 +196,19 @@ App.fiche = (() => {
     const fs = j.firstSeasonStats || {};
     const secs = ((fs.statsSection || {}).items || []).map(g => `<div class="fsec"><div class="shl">${esc(fr(g.title))}</div>${(g.items || []).map(i => `<div class="fst"><span>${esc(fr(i.title))}</span><span class="num">${esc(i.statValue)}${i.per90 != null && !/speed|percent|accuracy|rating|rate|%/i.test(i.title) ? ` <span class="muted">(${n1(i.per90, 2)}/90)</span>` : ''}</span>${i.percentileRank != null ? `${bar(i.percentileRank)}<b class="num pc ${pctCls(i.percentileRank)}">${Math.round(i.percentileRank)}</b>` : '<span></span><span></span>'}</div>`).join('')}</div>`).join('');
     const tr = (j.traits || {}).items || [];
+    const SM = statMap(j), pz = pizza(PIZZA[roleOf(pos)].filter(k => SM.has(k)).slice(0, 12).map(k => ({ t: fr(k), v: SM.get(k).percentileRank })));
     const recent = (j.recentMatches || []).slice(0, 6).map(m => `<tr><td class="muted">${new Date(m.matchDate && m.matchDate.utcTime).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</td><td>${img(TL(m.opponentTeamId))}${m.isHomeTeam ? '' : '@ '}${esc(m.opponentTeamName)}</td><td class="num">${m.homeScore}-${m.awayScore}</td><td class="num">${m.minutesPlayed || 0}′</td><td class="num">${m.goals ? '⚽'.repeat(m.goals) : ''}${m.assists ? ' 🅰'.repeat(m.assists) : ''}</td><td class="num">${m.ratingProps && m.ratingProps.num ? `<b>${esc(m.ratingProps.num)}</b>` : ''}</td></tr>`).join('');
     return `<div class="fhead"><img class="ph" src="https://images.fotmob.com/image_resources/playerimages/${s.id}.png" alt="" onerror="this.remove()"><div><div class="ft">${esc(j.name)}</div>
       <div class="fs">${esc(POS[pos] || pos || '')} · ${j.primaryTeam ? img(TL(j.primaryTeam.teamId)) + entLink('team', j.primaryTeam.teamName, ' data-sp="soccer"') : ''}${mv ? ` · valeur ≈ ${n1(mv.value / 1e6, 1)} M€` : ''}</div></div></div>
       ${inj ? `<p class="warn">Blessé : ${esc(inj.name || '')}${inj.expectedReturn ? ` · retour prévu ${esc(inj.expectedReturn.expectedReturnFallback || '')}` : ''}</p>` : ''}
       <div class="finfo">${info}</div>
       ${tiles((ml.stats || []).filter(x => /^(Goals|Assists|Matches|Started|Rating|FotMob rating)$/.test(x.title)).map(x => [fr(x.title), esc(x.value), x.title === 'Matches' ? esc(`${ml.leagueName || ''} ${ml.season || ''}`) : '']))}
-      ${tr.length >= 3 ? `<div class="fradarw">${radar(tr.map(x => ({ t: fr(x.title), v: x.value * 100 })))}<p class="muted">Son profil face aux joueurs du même poste (centiles : 100 = le meilleur, 50 = la moyenne).</p></div>` : ''}
+      ${pz ? `<div class="fscout"><div class="fpz">${pz}<p class="muted">Centiles par 90 minutes face aux joueurs du même poste de son championnat (100 = le meilleur, 50 = la moyenne).</p></div>
+        <div class="fside">${strengths(SM)}<div class="shl" style="margin-top:10px">Postes occupés</div>${pitch(j.positionDescription) || '<p class="muted">Non renseigné.</p>'}</div></div>` : tr.length >= 3 ? `<div class="fradarw">${radar(tr.map(x => ({ t: fr(x.title), v: x.value * 100 })))}</div>` : ''}
+      <div class="fcmpbox"><div class="shl">Comparer avec un autre joueur</div><form class="fcmp" data-id="${esc(s.id)}"><input type="search" placeholder="Nom d’un joueur (ex. Mbappé)" autocomplete="off"><button class="wal-play" type="submit">Comparer</button></form><div class="fcmpout"></div></div>
       ${ml.stats ? `<div class="frow"><span class="shl">${esc(ml.leagueName || '')} ${esc(ml.season || '')}</span>${ml.stats.map(x => `<span class="fchip">${esc(fr(x.title))} <b class="num">${esc(x.value)}</b></span>`).join('')}</div>` : ''}
-      ${tr.length ? `<div class="fsec"><div class="shl">${esc((j.traits.title || '').replace('Stats compared to other', 'Comparé aux autres').replace('forwards', 'attaquants').replace('midfielders', 'milieux').replace('defenders', 'défenseurs').replace('keepers', 'gardiens'))}</div>${tr.map(x => `<div class="fst"><span>${esc(fr(x.title))}</span><span></span>${bar(x.value * 100)}<b class="num pc ${pctCls(x.value * 100)}">${Math.round(x.value * 100)}</b></div>`).join('')}</div>` : ''}
+      ${tr.length ? `<div class="fsec"><div class="shl">${esc((j.traits.title || '').replace('Stats compared to other', 'Comparé aux autres').replace('attacking midfielders/wingers', 'milieux offensifs et ailiers').replace('center backs', 'défenseurs centraux').replace('full backs', 'latéraux').replace('forwards', 'attaquants').replace('midfielders', 'milieux').replace('defenders', 'défenseurs').replace('keepers', 'gardiens'))}</div>${tr.map(x => `<div class="fst"><span>${esc(fr(x.title))}</span><span></span>${bar(x.value * 100)}<b class="num pc ${pctCls(x.value * 100)}">${Math.round(x.value * 100)}</b></div>`).join('')}</div>` : ''}
+      ${career(j) ? `<div class="shl" style="margin-top:14px">Carrière</div>${career(j)}` : ''}
       ${secs ? `<p class="muted" style="font-size:12px;margin:12px 0 4px">Saison en cours : valeur totale, par 90 minutes, et <b>centile</b> face aux joueurs du même poste (100 = le meilleur, 50 = la moyenne).</p>${secs}` : ''}
       ${recent ? `<div class="shl" style="margin-top:12px">Derniers matchs</div><table class="mini"><tr><th></th><th>Adversaire</th><th>Score</th><th>Min</th><th></th><th>Note</th></tr>${recent}</table>` : ''}
       <p class="muted" style="font-size:12px">Données FotMob (Opta).</p>`;

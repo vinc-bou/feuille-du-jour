@@ -1002,3 +1002,31 @@ svg.chart { cursor: crosshair; }
 .fimg.ph{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);object-fit:cover}
 .fimg.fl{width:18px;height:12px;border-radius:2px;object-fit:cover}
 .ft .fimg.fl{width:24px;height:16px}
+
+/* Fiche joueur façon scouting : roue, terrain, points forts, comparaison */
+.fscout{display:grid;grid-template-columns:minmax(260px,1.3fr) minmax(200px,1fr);gap:16px;align-items:start;margin:10px 0}
+@media (max-width:700px){.fscout{grid-template-columns:1fr}}
+.fpz{background:#111a2b;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px}
+.fpizza{width:100%;height:auto;display:block}
+.fpizza .pg{fill:none;stroke:rgba(255,255,255,.08);stroke-dasharray:3 3}
+.fpizza .pbg{fill:rgba(255,255,255,.035);stroke:#111a2b;stroke-width:1.5}
+.fpizza path[fill]{stroke:#111a2b;stroke-width:1.5}
+.fpizza .pv{font:800 12px var(--display,inherit);fill:#0b1220}
+.fpizza .pl{font-size:9px;fill:#cfd6e4}
+.fpizza .pc0{fill:#1b2537;stroke:rgba(255,255,255,.2)}
+.fside{display:flex;flex-direction:column;gap:6px}
+.fsw{display:grid;grid-template-columns:1fr;gap:10px}
+.fswi{font-size:13px;padding:4px 8px;border-radius:7px;margin:3px 0;display:flex;justify-content:space-between;gap:8px}
+.fswi.up{background:rgba(31,208,130,.1);color:#b9f5d9}.fswi.dn{background:rgba(239,91,91,.1);color:#ffc9c9}
+.fpitch{width:min(170px,60%);height:auto;display:block;margin:4px auto}
+.fpitch .pf{fill:#1d7a45;stroke:rgba(255,255,255,.5);stroke-width:.8}
+.fpitch .pln{stroke:rgba(255,255,255,.5);stroke-width:.8;fill:none}
+.fpitch .pm{fill:#1fd082;stroke:#fff;stroke-width:1}.fpitch .po{fill:rgba(255,255,255,.75)}
+.fpitch .pt{font-size:6px;fill:#fff;font-weight:700}
+.fleg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px;color:var(--muted)}.fleg .pmain{color:#1fd082;font-weight:700}
+.fcmpbox{margin:14px 0;padding:12px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.02)}
+.fcmp{display:flex;gap:8px;margin-top:6px}.fcmp input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:transparent;color:inherit;font:inherit}
+.fcmpw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.fcn{text-align:center;font-weight:700;margin-top:4px}
+@media (max-width:600px){.fcmpw{grid-template-columns:1fr}}
+.ftab td.cw{background:rgba(31,208,130,.10)}
+.fcmpout td.num{white-space:nowrap}.fcmpout .pc{margin-left:6px}.fcmpout table th{text-align:left}

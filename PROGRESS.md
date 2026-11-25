@@ -12,7 +12,6 @@
   cache actions pour cache/ et profil-auto/), compos.yml (toutes les 15 min, seulement si un match de la
   sélection est dans 80 min). Résultats en ligne dans en-ligne/ (FEUILLE_RESULTATS), jamais dans resultats/.
   abonnement-ntfy.txt). Premier essai sur GitHub : 100 paris, 44 matchs en 58 s, ESPN accepte GitHub.
-- Fichiers de l'app versionnés (?v=5 dans index.html) : augmenter à chaque mise à jour.
 ## Tous les matchs des bookmakers : API-Football gratuit (2026-11-06, V1.6)
 - Clé dans le secret GitHub APIFOOTBALL_KEY (jamais en clair). Formule Free : 100 req/jour/sport, 10/min,
   dates hier-aujourd'hui-demain seulement, saison en cours bloquée pour classements/historique,
@@ -148,3 +147,4 @@
 - 25/11 Tennis « gagne au moins un set » ×0,95 (surestimé de 5 pts sur 209 paris, vérifié hors échantillon).
 - 25/11 Pronos joueurs NHL (worker/sports.js nhlProps + serveur.py) : buteur, 1 point, 2/3 tirs ; validé sur 11 544 matchs-joueur, recalibré ; affiché sous chaque match NHL à venir (Matchs).
 - 25/11 Noms cliquables visibles (soulignés vert), sigles (PSG), joueurs des tableaux d'analyse et des analyses gardées du Portefeuille ; absents de la compo/actu retirés du tableau joueurs (joueurs.js).
+- 25/11 Fiche joueur façon Data'Scout (fiche.js) : roue des centiles par poste, points forts/axes d'amélioration, terrain des postes, carrière, comparaison avec un autre joueur (FotMob). Pas d'historique des blessures (non fourni).
