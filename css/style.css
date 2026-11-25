@@ -935,3 +935,7 @@ table.wal-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-
 .shotmini { height: 26px; width: auto; border-radius: 4px; vertical-align: middle; border: 1px solid var(--line); } .shotmark { opacity: .8; }
 
 .wal-add #myp-txt { resize: vertical; min-height: 40px; line-height: 1.35; } .wal-add textarea { font-family: inherit; }
+tr[data-cpick]:hover td { background: rgba(255, 255, 255, .035); }
+.cdet td { background: rgba(255, 255, 255, .03); padding: 8px 12px; }
+.cmsg { white-space: pre-wrap; word-break: break-word; font-size: 13.5px; line-height: 1.5; border-left: 3px solid var(--line); padding: 6px 12px; margin: 6px 0; max-height: 360px; overflow: auto; }
+mark.cl { background: rgba(250, 204, 21, .28); color: inherit; padding: 0 2px; border-radius: 3px; }

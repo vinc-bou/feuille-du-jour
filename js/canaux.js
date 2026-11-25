@@ -47,8 +47,8 @@ App.canaux = (() => {
         if (l.v === 'nr') { if (l.odd) nr++; continue; }
         // un canal répète souvent le même prono (rappel, « validé ») : on le garde une fois, avec sa cote si elle a été donnée
         const key = `${m.canal}|${l.match}|${l.label}`, prev = seen.get(key);
-        if (prev) { if (!prev.odd && l.odd) Object.assign(prev, { ...l, at: prev.at, canal: m.canal }); continue; }
-        const p = { ...l, at: m.at, canal: m.canal || 'Canal' };
+        if (prev) { if (!prev.odd && l.odd) Object.assign(prev, { ...l, at: prev.at, canal: m.canal, texte: m.texte, at2: m.at }); continue; }
+        const p = { ...l, at: m.at, canal: m.canal || 'Canal', texte: m.texte };
         seen.set(key, p); picks.push(p);
       }
     }
@@ -134,6 +134,22 @@ App.canaux = (() => {
   const cell = l => { const x = done(l); if (!x.length) return '<td class="n" style="color:var(--muted)">–</td>'; const g = gain(x); return `<td class="n"><b class="${g >= 0 ? 'res-won' : 'res-lost'}">${eur(g)}</b><div style="color:var(--muted);font-size:11.5px">${wl(x)} gagnés</div></td>`; };
   const VERD = { suivre: ['✅ Bonne cote', 'res-won'], non: ['❌ Cote trop basse', 'res-lost'], mini: ['⏳ Cote à vérifier', ''], attendre: ['⏸ Attendre la compo', ''] };
 
+  // publication réelle (message complet reçu du canal) : la ligne qui a donné le pari est surlignée
+  function detail(p) {
+    if (!p.texte) return '';
+    const key = String(p.line || '').trim().slice(0, 60);
+    const body = String(p.texte).split('\n').map(l => { const h = key && l.includes(key.slice(0, Math.min(key.length, 40))); return h ? `<mark class="cl">${esc(l)}</mark>` : esc(l); }).join('\n');
+    const when = new Date(p.at).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    return `<tr class="cdet" hidden><td colspan="9"><div style="color:var(--muted);font-size:12px">Publication de <b>${esc(p.canal)}</b> reçue le ${esc(when)}</div>
+      <div class="cmsg">${body}</div>
+      <div style="color:var(--muted);font-size:12px">Lu par l’app : <b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b> · ${esc(p.match || '')}${p.odd ? ` · cote du canal ${od(p.odd)}` : ' · pas de cote donnée'}${p.why ? ` · ${esc(p.why)}` : ''}</div></td></tr>`;
+  }
+  document.addEventListener('click', e => {
+    const tr = e.target.closest && e.target.closest('tr[data-cpick]');
+    if (!tr || e.target.closest('button, a')) return;
+    const d = tr.nextElementSibling;
+    if (d && d.classList.contains('cdet')) d.hidden = !d.hidden;
+  });
   async function render() {
     const c = await load();
     if (c.err) return `<div class="sect"><h3>Canaux</h3><div class="empty">${esc(c.err)}</div></div>`;
@@ -160,13 +176,13 @@ App.canaux = (() => {
       const l = byDay[day], dt = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8));
       html += `<div class="sect"><h3>${esc(dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))} <span style="color:var(--muted);font-size:14px">${l.length} prono${l.length > 1 ? 's' : ''}</span></h3>
         <table class="mini"><tr style="color:var(--muted)"><td>Reçu</td><td>Canal</td><td>Pari</td><td class="n">Cote canal</td><td class="n">Mise</td><td class="n">Analyste</td><td class="n">Cote mini</td><td>Verdict</td><td class="n">Résultat</td></tr>
-        ${l.map(p => { const [vt, vc] = VERD[p.v] || [p.v, '']; return `<tr>
+        ${l.map(p => { const [vt, vc] = VERD[p.v] || [p.v, '']; return `<tr data-cpick title="Cliquer pour lire la publication complète" style="cursor:pointer">
           <td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td>
           <td>${esc(p.canal)}</td>
           <td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match)} · « ${esc(p.line.slice(0, 90))} »${p.gen ? ' · chance recalculée' : ''}</div>${playBtn(p)}</td>
           <td class="n">${od(p.odd)}</td><td class="n" title="${esc(p.conf || '')}">${String(mise(p)).replace('.', ',')} u</td><td class="n">${Math.round(p.p * 100)} %</td><td class="n">${od(p.min)}</td>
           <td class="${vc}" style="white-space:nowrap">${vt}</td>
-          <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : '<span style="color:var(--muted)">en attente</span>'}</td></tr>`; }).join('')}
+          <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : '<span style="color:var(--muted)">en attente</span>'}</td></tr>${detail(p)}`; }).join('')}
         </table></div>`;
     });
     if (!P.length) html += `<div class="sect"><div class="empty">Aucun prono reconnu pour l’instant. L’écoute des canaux (PC ou téléphone) doit tourner.</div></div>`;
