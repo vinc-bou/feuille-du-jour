@@ -966,7 +966,7 @@
       <input id="myp-day" type="date" value="${esc(new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" max="${esc(new Date(Date.now() + 86400e3).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" title="Date du pari (par défaut aujourd’hui) : si tu as oublié de l’ajouter, choisis le jour où tu l’as joué">
       <label class="btn2" for="myp-shot" data-shotlbl title="Capture d’écran du pari (facultatif) : bouton, glisser-déposer ou Ctrl+V dans le champ">${App.canaux.shotPending() ? '📷 Changer' : '📷 Capture (ou glisser une image ici)'}</label><input type="file" id="myp-shot" accept="image/*" hidden><span id="myp-prev">${App.canaux.prevHtml()}</span>
       <button class="btn go" data-myadd>Ajouter</button></div>
-      <p class="muted" style="margin:4px 0 0;font-size:12px">Oublié hier ? Choisis la date du jour où tu l’as joué : le pari est alors marqué « ajouté après coup ». L’analyse de l’app sur le match s’affiche en cliquant sur le pari.</p>${state.myMsg ? `<p class="wal-msg">${esc(state.myMsg)}</p>` : ''}`;
+      <p class="muted" style="margin:4px 0 0;font-size:12px">Oublié hier ? Choisis la date du jour où tu l’as joué : le pari est alors marqué « ajouté après coup ». L’analyse de l’app sur le match s’affiche en cliquant sur le pari.</p>${state.myMsg ? `<p class="wal-msg">${esc(state.myMsg)}</p>` : ''}${state.myAsk ? `<div class="wal-ask">${state.myAsk.ask.map((c, i) => `<button class="wal-play" data-mychoix="${i}">${esc(c.n)}${c.kind === 'joueur' && c.team ? ` <span class="muted">(${esc(c.team)})</span>` : ''}</button>`).join('')}<button class="wal-play del" data-mychoix="-1">Aucun</button></div>` : ''}`;
     const s = all3.find(x => x[0] === acct)[2], profit = s.bank - APP_START;
     html += `<div class="sect"><h3>${A.n}</h3><p class="recap">${s.rows.length ? `Départ ${euro(APP_START)} le ${esc(longDate(keyDate(s.days[0])))}. ` : ''}${A.recap}</p></div>`;
     if (!s.rows.length) return html + `<div class="empty">${A.empty}</div>`;
@@ -1687,15 +1687,29 @@ ${App.compte.html()}
   sheetEl.addEventListener('click', e => { if (e.target.closest('[data-shclose]')) { e.stopImmediatePropagation(); closeSheet(); } });
   const onViewClick = async e => {
     const ac = e.target.closest('[data-acct]');
-    if (ac) { state.acct = ac.dataset.acct; state.hopen = null; state.myMsg = ''; render(); return; }
+    if (ac) { state.acct = ac.dataset.acct; state.hopen = null; state.myMsg = ''; state.myAsk = null; render(); return; }
     // « Mon compte » : ajouter mon prono, résultat à la main d'un prono non reconnu, retirer un pari ajouté
     const shotEl = e.target.closest('[data-shot]');
     if (shotEl) { const w = window.open(); if (w) { w.document.write(`<title>Capture du pari</title><body style="margin:0;background:#000"><img src="${shotEl.src}" style="max-width:100%;display:block;margin:auto">`); w.document.close(); } return; }
     if (e.target.closest('[data-myadd]')) {
       const tx = document.getElementById('myp-txt'), od = document.getElementById('myp-odd');
       const dy = document.getElementById('myp-day'), img = App.canaux.shotPending();
-      state.myMsg = await App.canaux.addOwn(tx && tx.value, od && od.value, dy && dy.value, img).catch(err => 'Erreur : ' + err.message);
+      const args = [tx && tx.value, od && od.value, dy && dy.value];
+      const res = await App.canaux.addOwn(...args, img).catch(err => 'Erreur : ' + err.message);
+      // l'app hésite entre plusieurs noms : elle pose la question (et retiendra la réponse)
+      if (res && res.ask) { state.myAsk = { args, ask: res.ask }; state.myMsg = res.q; render(); return; }
+      state.myAsk = null; state.myMsg = res;
       if (/^(Ajouté|Pari non reconnu)/.test(state.myMsg)) { App.canaux.shotClear(); await App.engine.settleAll().catch(() => 0); } // résultat tout de suite si le match est déjà fini
+      render(); return;
+    }
+    const ch = e.target.closest('[data-mychoix]');
+    if (ch && state.myAsk) {
+      const i = +ch.dataset.mychoix, A = state.myAsk, choix = i >= 0 ? A.ask[i] : { kind: 'aucun' };
+      state.myMsg = 'Je retiens ta réponse…'; state.myAsk = null; render();
+      const res = await App.canaux.addOwn(...A.args, App.canaux.shotPending(), { choix }).catch(err => 'Erreur : ' + err.message);
+      if (res && res.ask) { state.myAsk = { args: A.args, ask: res.ask }; state.myMsg = res.q; render(); return; }
+      state.myMsg = res;
+      if (/^(Ajouté|Pari non reconnu)/.test(state.myMsg)) { App.canaux.shotClear(); await App.engine.settleAll().catch(() => 0); }
       render(); return;
     }
     if (e.target.closest('[data-mise]')) return; // champ de mise : ne pas ouvrir le détail du pari

@@ -138,8 +138,8 @@ App.marche = (() => {
      89 matchs sur 90 retrouvés, scores identiques à API-Football). */
   const FS = { soccer: 1, basketball: 3, hockey: 4, handball: 7, volleyball: 12, rugby: 8 };
   const FSTOP = new Set(['fc', 'cf', 'sc', 'ac', 'as', 'cd', 'club', 'de', 'la', 'le', 'the', 'fk', 'sk', 'bc', 'hc', 'vc', 'rc', 'ud', 'sv', 'if', 'bk', 'women', 'utd', 'united', 'city', 'real', 'sporting', 'athletic', 'atletico', 'deportivo']);
-  const toks = n => new Set(String(n || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length >= 3 && !FSTOP.has(w)));
-  const same = (a, b) => { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; const c = [...A].filter(w => B.has(w)).length;
+  const fsToks = n => new Set(String(n || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length >= 3 && !FSTOP.has(w)));
+  const fsSame = (a, b) => { const A = fsToks(a), B = fsToks(b); if (!A.size || !B.size) return 0; const c = [...A].filter(w => B.has(w)).length;
     return c ? c / Math.min(A.size, B.size) : [...A].some(x => x.length >= 5 && [...B].some(y => y.length >= 5 && x.slice(0, 5) === y.slice(0, 5))) ? 0.6 : 0; };
   const fsFeeds = new Map();
   async function fsFeed(sp, off) {
@@ -165,7 +165,7 @@ App.marche = (() => {
     let best = null, bs = 0;
     (await fsFeed(sp, off)).filter(f => f.AB === '3' && f.AG !== undefined && f.AH !== undefined).forEach(f => {
       const dt = Math.abs(+f.AD - ts); if (dt > 3 * 3600) return;
-      const sh = same(hn, f.AE), sa = same(an, f.AF), sc = sh + sa - dt / 36000;
+      const sh = fsSame(hn, f.AE), sa = fsSame(an, f.AF), sc = sh + sa - dt / 36000;
       if (((sh >= 0.5 && sa >= 0.5) || (Math.max(sh, sa) >= 1 && dt <= 900)) && sc > bs) { best = f; bs = sc; }
     });
     if (!best) return null;

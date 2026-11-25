@@ -3,7 +3,6 @@
 ## clé `v2|`) ; js/soccer.js, tennis.js, basket.js (modèles) ; js/engine.js (orchestration, top 100, combinés, historique). Fait V1-V1.3 (06/11) :
 ## Analyse automatique + compositions (2026-11-06, V1.4)
   rattrapage si manquée) et « ouverture de session » (auto.py --si-besoin).
-- auto.py : démarre serveur.py caché (pythonw), ouvre l'app dans Edge invisible (?auto=1, profil `profil-auto/`),
   attend resultats/dernier.json, notification Windows. Journal : resultats/auto.log.
 - ESPN refuse les navigateurs invisibles (403) → en mode auto, requêtes ESPN relayées par /api/espn.
 - Toute analyse (auto ou manuelle) est enregistrée sur le serveur ; l'app la recharge à l'ouverture.
@@ -148,3 +147,4 @@
 - 25/11 Lecteur : « X ou nul »/1/N/N/2, noms français (Bruges…), sigles (PSG), équipe collée au mot du pari ; joueur seul (Kimmich décisif, Ruiz buteur) rattaché via effectifs ESPN ; mise modifiable dans Mon compte.
 - 25/11 Scores API-Football relevés dans la journée (collecte_api.py --scores dans compos.yml, réserve 15 req/sport le matin) : matchs hors ESPN réglés le jour même.
 - 25/11 Résultats web gratuits : Flashscore (tous sports) en 1er dans collecte_api.py --scores + relais /api/fs (Worker, serveur.py) lu par marche.js ; testé 89/90 matchs, scores identiques à API-Football.
+- 25/11 Noms qui apprennent (canaux.js avecEquipe/quelleEquipe) : mémoire kv noms-appris, effectifs du jour, recherche web ESPN, question si hésitation. Correctif marche.js (toks déclaré 2 fois).

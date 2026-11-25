@@ -951,3 +951,5 @@ svg.chart { cursor: crosshair; }
 
 .mise-in{width:64px;padding:3px 5px;background:transparent;border:1px solid var(--line,#333);border-radius:6px;color:inherit;font:inherit;text-align:right}
 .mise-in:focus{outline:none;border-color:var(--accent)}
+
+.wal-ask{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
