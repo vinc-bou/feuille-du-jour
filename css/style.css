@@ -939,3 +939,9 @@ tr[data-cpick]:hover td { background: rgba(255, 255, 255, .035); }
 .cdet td { background: rgba(255, 255, 255, .03); padding: 8px 12px; }
 .cmsg { white-space: pre-wrap; word-break: break-word; font-size: 13.5px; line-height: 1.5; border-left: 3px solid var(--line); padding: 6px 12px; margin: 6px 0; max-height: 360px; overflow: auto; }
 mark.cl { background: rgba(250, 204, 21, .28); color: inherit; padding: 0 2px; border-radius: 3px; }
+svg.chart .cvl { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+svg.chart .cvd { fill: var(--text); stroke: var(--bg, #0b0d12); stroke-width: 2.5; }
+svg.chart .cvt rect { fill: #0e1420; stroke: var(--line); stroke-width: 1; opacity: .96; }
+svg.chart .cvt text { fill: var(--text); font: 600 13px/1 system-ui, sans-serif; }
+svg.chart .cvt .cv1 { fill: var(--muted); font-weight: 500; font-size: 12px; }
+svg.chart { cursor: crosshair; }

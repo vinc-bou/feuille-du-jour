@@ -815,13 +815,41 @@
     const vals = curve.map(c => c[1]), lo = Math.min(start, ...vals), hi = Math.max(start, ...vals), span = (hi - lo) || 1;
     const x = i => pad + i * (W - pad - 6) / (curve.length - 1), y = v => 10 + (1 - (v - lo) / span) * (H - 34);
     const pts = curve.map((c, i) => `${x(i).toFixed(1)},${y(c[1]).toFixed(1)}`).join(' ');
-    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du solde">
+    // données du survol (valeur au passage de la souris) : un point = « horodatage,solde » ; géométrie pour retrouver le point le plus proche
+    const dp = curve.map(c => `${Math.round(c[0])},${c[1].toFixed(2)}`).join(';'), geo = [W, H, pad, lo, hi, start].map(v => +(+v).toFixed(2)).join(',');
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du solde" data-p="${dp}" data-g="${geo}" style="touch-action:pan-y">
       <line x1="${pad}" x2="${W}" y1="${y(start)}" y2="${y(start)}" class="cgrid"/>
       <text x="0" y="${y(hi) + 4}" class="cv">${Math.round(hi)}</text><text x="0" y="${y(lo) + 4}" class="cv">${Math.round(lo)}</text>
       <polyline points="${pts}" class="cline ${vals[vals.length - 1] >= start ? 'up' : 'down'}"/>
       <text x="${pad}" y="${H - 6}" class="cv">${esc(longDate(curve[0][0]))}</text><text x="${W - 6}" y="${H - 6}" text-anchor="end" class="cv">${esc(longDate(curve[curve.length - 1][0]))}</text>
+      <g class="cvh" pointer-events="none" style="display:none"><line y1="8" y2="${H - 22}" class="cvl"/><circle r="7" class="cvd"/>
+        <g class="cvt"><rect rx="7" height="50"/><text class="cv1" x="10" y="21"/><text class="cv2" x="10" y="41"/></g></g>
+      <rect class="cvhit" x="${pad - 10}" y="0" width="${W - pad + 10}" height="${H}" fill="transparent"/>
     </svg>`;
   }
+  /* Courbe du solde : au passage de la souris (ou du doigt), le point le plus proche grossit et affiche sa date, son solde et sa variation */
+  const chartHide = () => document.querySelectorAll('svg.chart .cvh').forEach(g => { g.style.display = 'none'; });
+  document.addEventListener('pointermove', e => {
+    const svg = e.target.closest && e.target.closest('svg.chart[data-p]');
+    if (!svg) { chartHide(); return; }
+    const pts = svg.dataset.p.split(';').map(s => s.split(',').map(Number)), [W, H, pad, lo, hi, start] = svg.dataset.g.split(',').map(Number);
+    if (!pts.length) return;
+    const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) * W / r.width, span = (hi - lo) || 1;
+    const xs = pts.map((_, i) => pts.length < 2 ? pad : pad + i * (W - pad - 6) / (pts.length - 1));
+    let k = 0; xs.forEach((px, i) => { if (Math.abs(px - vx) < Math.abs(xs[k] - vx)) k = i; });
+    const [ts, val] = pts[k], px = xs[k], py = 10 + (1 - (val - lo) / span) * (H - 34);
+    const g = svg.querySelector('.cvh'), L = g.querySelector('.cvl'), D = g.querySelector('.cvd'), T = g.querySelector('.cvt');
+    const dv = val - start, dd = k ? val - pts[k - 1][1] : 0, sg = v => `${v >= 0 ? '+' : '−'}${t.num(Math.abs(v), 2)} €`;
+    L.setAttribute('x1', px); L.setAttribute('x2', px); D.setAttribute('cx', px); D.setAttribute('cy', py);
+    T.querySelector('.cv1').textContent = `${longDate(ts)}`;
+    T.querySelector('.cv2').textContent = `${t.num(val, 2)} €  (${sg(dv)} depuis le départ${k ? `, ${sg(dd)} ce jour` : ''})`;
+    const w = Math.max(190, 14 + Math.max(T.querySelector('.cv1').getComputedTextLength ? T.querySelector('.cv1').getComputedTextLength() : 0, T.querySelector('.cv2').getComputedTextLength ? T.querySelector('.cv2').getComputedTextLength() : 0));
+    const R = T.querySelector('rect'); R.setAttribute('width', w);
+    const tx = px + 14 + w > W ? px - 14 - w : px + 14, ty = Math.min(Math.max(py - 25, 4), H - 56);
+    T.setAttribute('transform', `translate(${tx},${ty})`);
+    g.style.display = '';
+  });
+  document.addEventListener('pointerleave', chartHide);
   /* ---------- Portefeuille de l'app : elle choisit et mise toute seule ---------- */
   const APP_START = 100, APP_FRAC = 0.03; // 100 € au départ, 3 % du solde du matin par pari
   // cote d'un pari sans cote de l'app : vraie cote Winamax du matin, sinon estimation prudente (cote juste × facteur « sûr »)
