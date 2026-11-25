@@ -420,20 +420,14 @@ def refresh_scores(k):
         c.remaining = 99  # la réserve du matin est faite pour ça
         global RESERVE
         RESERVE = 0
-        if sport == 'soccer':
-            got = {}
-            nums = list(ids)
-            for i in range(0, len(nums), 20):
-                d = c.get('/fixtures?ids=' + '-'.join(nums[i:i + 20]))
-                if d:
-                    got.update(soccer_scores(d.get('response') or []))
-        else:
-            days = sorted({time.strftime('%Y-%m-%d', time.localtime(ts / 1000)) for ts in ids.values()})
-            got = {}
-            for dd in days:
-                d = c.get(f'/games?date={dd}&timezone={TZ}')
-                if d:
-                    got.update(other_scores(sport, d.get('response') or []))
+        # offre gratuite : pas de recherche par numéro de match, une requête par jour concerné (tous les matchs du jour)
+        days = sorted({time.strftime('%Y-%m-%d', time.localtime(ts / 1000)) for ts in ids.values()})
+        got = {}
+        for dd in days:
+            d = c.get(f'/fixtures?date={dd}&timezone={TZ}' if sport == 'soccer' else f'/games?date={dd}&timezone={TZ}')
+            if d:
+                r = d.get('response') or []
+                got.update(soccer_scores(r) if sport == 'soccer' else other_scores(sport, r))
         last[sport] = time.time()
         new = {kk: v for kk, v in got.items() if kk not in scores}
         scores.update(got)
