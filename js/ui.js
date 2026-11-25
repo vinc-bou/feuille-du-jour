@@ -270,6 +270,7 @@
       const v = l ? { st: l.x.st, score: scoreOf(l.x), detail: l.x.detail || '', result: l.result, sit: sit && sit.txt } : { st: 'na' };
       // buteur : minutes de ses buts (hors csc), lues dans le détail du match
       if (l && b.settle && b.settle.k === 'scorer' && Array.isArray(l.x.goals)) v.g = l.x.goals.filter(g => !g.og && g.pid === b.settle.pid).map(g => g.min);
+      if (l && b.settle && b.settle.k === 'scorer') { const di = await App.engine.decisifInfo(b).catch(() => null); if (di) v.dec = di; } // buts ET passes décisives
       if (JSON.stringify(v) !== JSON.stringify(old)) { state.live[b.id] = v; changed = true; }
     }
     liveBusy = false;
@@ -1467,7 +1468,9 @@ ${App.compte.html()}
     const r = state.result, now = Date.now(), seen = new Set();
     const list = [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.settle && b.settle.k === 'scorer' && !seen.has(b.id) && seen.add(b.id))
       .sort((a, b) => (a.ts <= now) - (b.ts <= now) || b.p - a.p);
-    const intro = `<div class="sh" style="margin-bottom:6px"><h2>Buteurs du jour</h2><span class="sub">${list.length} joueur${list.length > 1 ? 's' : ''} analysé${list.length > 1 ? 's' : ''}</span></div>
+    const pd = b => App.engine.pDecisif(b.p); // chance d'être décisif (but OU passe)
+    const intro = `<div class="sh" style="margin-bottom:6px"><h2>Décisifs du jour</h2><span class="sub">${list.length} joueur${list.length > 1 ? 's' : ''} analysé${list.length > 1 ? 's' : ''}</span></div>
+      <p class="why"><b>Décisif</b> = le joueur marque OU fait une passe décisive, en temps réglementaire (règlement Winamax : prolongations et tirs au but exclus ; pari remboursé s’il ne joue pas). La mention <b>⚽ Buteur</b> donne sa chance de marquer lui-même. Chances mesurées sur 753 pronos réels de buteurs (10 au 24/11) : un joueur est décisif environ 1,3 fois plus souvent qu’il ne marque.</p>
       <p class="why"><b>À savoir</b>Un buteur marque rarement plus d’une fois sur deux, même le meilleur attaquant : ces paris ont des cotes plus hautes (souvent 1,8 à 3) mais sont bien plus risqués que la sélection. À jouer petit, et seulement si Winamax propose au moins la cote mini. Si le joueur ne joue pas, Winamax rembourse en général le pari ; s’il entre en cours de match, le pari compte.</p>`;
     if (!list.length) return intro + `<div class="empty">Aucun pari buteur pour cette journée : ${r.analyses.some(a => a.sport === 'soccer') ? 'les matchs de foot du jour sont dans des championnats où les buteurs ne sont pas suivis (féminines, divisions inférieures, coupes)' : 'pas de match de foot analysé'}. Les buteurs reviennent dès qu’un grand championnat joue (Ligue 1, Premier League, Liga, Serie A, Bundesliga…).</div>`;
     return intro + `<section class="bets">${list.slice(0, 60).map((b, i) => {
@@ -1475,19 +1478,24 @@ ${App.compte.html()}
       const st = b.lineup, lv = state.live[b.id] || (b.result === 'won' || b.result === 'lost' ? { st: 'post', g: b.result === 'won' ? [''] : [], result: b.result } : null); // test à l'aveugle : résultat connu sans minute
       let did = '';
       if (started) {
-        const scored = lv && lv.g && lv.g.length, sc = lv && lv.score ? ` · ${esc(lv.score)}` : '';
+        const di = lv && lv.dec, sc = lv && lv.score ? ` · ${esc(lv.score)}` : '';
+        const mins = a => a.length && a.some(Boolean) ? ` ${a.map(m => m + '′').join(', ')}` : '';
+        const goal = di ? di.scored : (lv && lv.g) || [], ass = di ? di.assisted : [];
+        const faits = [goal.length ? `⚽ But${mins(goal)}` : '', ass.length ? `🅰 Passe décisive${mins(ass)}` : ''].filter(Boolean).join(' · ');
         did = !lv || lv.st === 'na' ? '<span class="spb">résultat en cours de lecture…</span>'
-          : scored ? `<span class="spb did won">⚽ A marqué${lv.g.some(Boolean) ? ` (${lv.g.map(m => (m || '?') + '′').join(', ')})` : ''}${sc}</span>`
-          : lv.st === 'post' ? `<span class="spb did lost">N’a pas marqué${sc}</span>`
-          : lv.st === 'in' ? `<span class="spb did live">Pas encore marqué · ${esc(lv.detail || 'en cours')}${sc}</span>` : '';
+          : faits ? `<span class="spb did won">✔ Décisif : ${faits}${sc}</span>`
+          : di && di.played === false && lv.st === 'post' ? '<span class="spb did">N’a pas joué : pari remboursé</span>'
+          : lv.st === 'post' ? `<span class="spb did lost">Pas décisif (ni but ni passe)${sc}</span>`
+          : lv.st === 'in' ? `<span class="spb did live">Pas encore décisif · ${esc(lv.detail || 'en cours')}${sc}</span>` : '';
       }
       return `<article class="card bc ${started ? 'past' : ''}" data-sopen="${esc(b.id)}">
         <div class="r1"><span class="rank">${i + 1}</span><span class="c">${esc(App.fr.comp(b.comp))}</span><span class="tm num">${started ? 'commencé' : d.hm(b.ts)}</span></div>
         <div class="mt2">${crestOf(x, side)}<span class="nm">${esc(team)}</span><span class="x">contre</span><span class="nm" style="color:var(--muted)">${esc(opp)}</span></div>
-        <div class="r3"><div class="pk">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">marque pendant le match</div></div>${tvChip(b.a)}${miniRing(b.p)}</div>
+        <div class="r3"><div class="pk">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">décisif : marque ou fait une passe décisive</div></div>${tvChip(b.a)}${miniRing(pd(b))}</div>
+        <div class="r1"><span class="spb butmark" title="Chance de marquer lui-même (sans compter les passes) : la mention « buteur », cote Winamax de ce pari quand elle est connue">⚽ Buteur ${t.pct(b.p)}${App.cotes.odd(b) ? ` · Winamax ${t.num(App.cotes.odd(b), 2)}` : ''}</span></div>
         ${(b.notes || []).length || st ? `<div class="r1">${st ? `<span class="spb" style="color:${st === 'Titulaire' ? 'var(--win)' : 'var(--live)'}">${esc(st)}</span>` : ''}${(b.notes || []).map(n => `<span class="spb">${esc(n)}</span>`).join('')}</div>` : ''}
         ${did ? `<div class="r1">${did}</div>` : ''}
-        <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${wxChip(b)}${started ? '' : `<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`}</div>
+        <div class="r4">Cote mini décisif <span class="chip num">${t.odd(pd(b))}</span>${started ? '' : `<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`}</div>
       </article>${state.open === b.id ? `<div class="card detail" style="grid-column:1/-1;padding:16px">${detailHtml(b.a, b.id)}</div>` : ''}`;
     }).join('')}</section>`;
   }

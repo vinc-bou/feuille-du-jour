@@ -483,6 +483,36 @@ App.engine = (() => {
     return null;
   }
 
+  /* Chance d'être DÉCISIF (but OU passe décisive, règlement Winamax : temps réglementaire) à partir de la chance de marquer.
+     Courbe mesurée sur 753 pronos buteurs réels (10 au 24/11/2026, résumés ESPN) : un joueur décisif en moyenne 1,3 fois plus souvent
+     qu'il ne marque (21,9 % contre 16,7 %), et les plus fortes chances de marquer étaient surestimées (prévu 47 % pour 30 % réels).
+     À réajuster quand l'échantillon grossit. */
+  const DEC_PTS = [[0.075, 0.135], [0.13, 0.14], [0.18, 0.17], [0.225, 0.26], [0.27, 0.33], [0.34, 0.38], [0.475, 0.41], [0.8, 0.6]];
+  function pDecisif(p) {
+    if (p <= DEC_PTS[0][0]) return DEC_PTS[0][1] * p / DEC_PTS[0][0];
+    for (let i = 1; i < DEC_PTS.length; i++) if (p <= DEC_PTS[i][0]) { const [x0, y0] = DEC_PTS[i - 1], [x1, y1] = DEC_PTS[i]; return y0 + (y1 - y0) * (p - x0) / (x1 - x0); }
+    return Math.min(0.85, DEC_PTS[DEC_PTS.length - 1][1]);
+  }
+  // Ce que le joueur a fait dans le match (résumé ESPN, mis en cache 90 s) : minutes de ses buts et de ses passes décisives, a-t-il joué
+  const sumCache = new Map();
+  async function decisifInfo(b) {
+    const r = b.ref; if (!r || !r.id || !b.settle || !b.settle.pn) return null;
+    const key = `${r.lg}|${r.id}`; let hit = sumCache.get(key);
+    if (!hit || Date.now() - hit.t > 90e3) {
+      const j = await App.data.getJSON(`https://site.api.espn.com/apis/site/v2/sports/soccer/${r.lg}/summary?event=${r.id}`).catch(() => null);
+      hit = { t: Date.now(), j }; sumCache.set(key, hit);
+    }
+    const j = hit.j; if (!j || !Array.isArray(j.keyEvents)) return null;
+    const nz = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const want = nz(b.settle.pn).split(/[^a-z]+/).filter(w => w.length >= 3);
+    const isMe = p => { const n = nz(p && p.athlete && p.athlete.displayName); return want.length && want.every(w => n.includes(w)); };
+    const goals = j.keyEvents.filter(e => e.scoringPlay && !/own goal/i.test((e.type && e.type.text) || '') && ((e.period && e.period.number) || 1) <= 2);
+    const min = e => String((e.clock && e.clock.displayValue) || '').replace(/[^\d+]/g, '');
+    const roster = (j.rosters || []).flatMap(x => x.roster || []).find(isMe);
+    return { scored: goals.filter(e => isMe((e.participants || [])[0])).map(min), assisted: goals.filter(e => isMe((e.participants || [])[1])).map(min),
+      played: roster ? !!(roster.starter || roster.subbedIn) : null };
+  }
+
   // « joueur décisif » (but ou passe décisive) : ESPN donne le buteur et le passeur de chaque but (résumé du match)
   async function settleDecisif(b) {
     const x = await findMatch(b.ref);
@@ -680,5 +710,5 @@ App.engine = (() => {
     return v.played;
   }
 
-  return { run, loadDay, catchUp, fillOdds, snap, buildCombos, serialize, deserialize, settleAll, settleBet, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
+  return { pDecisif, decisifInfo, run, loadDay, catchUp, fillOdds, snap, buildCombos, serialize, deserialize, settleAll, settleBet, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
 })();
