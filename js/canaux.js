@@ -76,22 +76,54 @@ App.canaux = (() => {
     if (v && v.played) await App.db.del('history', k);
     else await addBet(day, bet, { src: 'canal', canal: p.canal });
   }
-  // mon propre prono, écrit comme un message de canal (« PSG gagne @1.85 ») : lu par le lecteur commun
-  async function addOwn(text, odd) {
+  // capture d'écran du pari : réduite (1000 px, JPEG) pour rester légère dans l'historique synchronisé
+  function shrink(file) {
+    return new Promise((res, rej) => {
+      if (!file) return res(null);
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        res(c.toDataURL('image/jpeg', 0.72));
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image illisible')); };
+      im.src = url;
+    });
+  }
+  // mon propre prono, écrit comme un message de canal (« PSG gagne @1.85 ») : lu par le lecteur commun.
+  // « jour » = AAAA-MM-JJ choisi dans le calendrier (par défaut aujourd'hui) ; « file » = capture facultative
+  async function addOwn(text, odd, jour, file) {
     text = String(text || '').trim(); odd = parseFloat(String(odd || '').replace(',', '.')) || null;
     if (!text) return 'Écris ton prono, par exemple : « Lens gagne @1.85 ».';
-    const now = Date.now(), day = dayKey(now), d = await analyse(day);
+    const now = Date.now(), today = dayKey(now);
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(jour || '') ? jour.replace(/-/g, '') : today;
+    const past = day < today, dd = `${day.slice(6)}/${day.slice(4, 6)}`;
+    // début de la journée choisie (avant tous ses matchs) : le lecteur ne prend pas ses matchs pour « déjà commencés »
+    const t0 = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8), 3).getTime();
+    const shot = await shrink(file).catch(() => null);
+    const extra = { src: 'perso', ...(shot ? { shot } : {}), ...(past ? { late: true } : {}) };
+    const d = await analyse(day);
     const inText = globalThis.Lecteur.oddOf(text).v;
-    const legs = d ? App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, now).filter(l => l.v !== 'nr' && l.ref && l.settle) : [];
+    const legs = d ? App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, past ? t0 : now).filter(l => l.v !== 'nr' && l.ref && l.settle) : [];
+    const shotTxt = shot ? ' Capture enregistrée.' : '', lateTxt = past ? ' (ajouté après coup, marqué comme tel)' : '';
     if (legs.length) {
-      for (const l of legs) await addBet(day, betOf({ ...l, odd: l.odd || odd }, 'Mon prono'), { src: 'perso' });
-      return `Ajouté : ${legs.map(l => `${l.label} (${l.match}${l.odd || odd ? ` @${String(l.odd || odd).replace('.', ',')}` : ''})`).join(' · ')}. Résultat vérifié automatiquement.`;
+      for (const l of legs) {
+        const bet = betOf({ ...l, odd: l.odd || odd }, 'Mon prono');
+        // photo de l'analyse du match : elle permet d'afficher l'analyse approfondie de l'app sur ce pari
+        if (d && l.ai != null && d.analyses[l.ai]) bet.an = App.engine.snap(d.analyses[l.ai]);
+        await addBet(day, bet, extra);
+      }
+      return `Ajouté pour le ${dd} : ${legs.map(l => `${l.label} (${l.match}${l.odd || odd ? ` @${String(l.odd || odd).replace('.', ',')}` : ''})`).join(' · ')}${lateTxt}. Résultat vérifié automatiquement ; l’analyse de l’app est dans le détail du pari.${shotTxt}`;
     }
     odd = odd || inText;
-    if (!odd) return 'L’app ne reconnaît pas ce pari dans les matchs analysés aujourd’hui. Indique au moins la cote pour l’ajouter : tu mettras toi-même le résultat.';
+    if (!odd) return `L’app ne reconnaît pas ce pari dans les matchs analysés le ${dd}. Indique au moins la cote pour l’ajouter : tu mettras toi-même le résultat.`;
+    const ts = past ? t0 + 9 * 3600e3 : now; // midi de la journée choisie
     await addBet(day, { id: `m:perso:${now}`, label: text.slice(0, 90), matchName: 'Mon prono', p: Math.min(0.97, 0.95 / odd), conf: 0.6, settle: null,
-      ref: { src: 'perso', id: `perso${now}`, ts: now }, ts: now, sport: 'soccer', comp: 'Mon prono', wx: odd, notes: [] }, { src: 'perso', manual: true });
-    return 'Pari non reconnu par l’app : ajouté quand même. Indique son résultat (gagné / perdu) dans Mon compte quand le match est fini.';
+      ref: { src: 'perso', id: `perso${now}`, ts }, ts, sport: 'soccer', comp: 'Mon prono', wx: odd, notes: [] }, { ...extra, manual: true }
+    );
+    return `Pari non reconnu par l’app : ajouté quand même pour le ${dd}${lateTxt}. Indique son résultat (gagné / perdu) dans Mon compte quand le match est fini.${shotTxt}`;
   }
 
   const gain = l => l.reduce((s, p) => s + mise(p) * (p.res === 'won' ? p.odd - 1 : p.res === 'lost' ? -1 : 0), 0);
@@ -138,6 +170,12 @@ App.canaux = (() => {
     if (!P.length) html += `<div class="sect"><div class="empty">Aucun prono reconnu pour l’instant. L’écoute des canaux (PC ou téléphone) doit tourner.</div></div>`;
     return html;
   }
+  // le bouton « Capture » indique qu'une image est choisie
+  document.addEventListener('change', e => {
+    if (e.target.id !== 'myp-shot') return;
+    const l = document.querySelector('[data-shotlbl]');
+    if (l) l.textContent = e.target.files && e.target.files[0] ? '📷 ✓ ' + e.target.files[0].name.slice(0, 14) : '📷 Capture';
+  });
   return { render, play, addOwn, reset: () => { cache = null; } };
 })();
 App.lecteur = (d, texte, at) => globalThis.Lecteur.lireMessage(d, texte, at);
