@@ -20,15 +20,17 @@ export async function sportsData(path, params, env, ctx, json) {
   const hit = await cache.match(key);
   if (hit) return json(await hit.json());
 
-  if (!hockey && !schedule && !env.APIFOOTBALL_KEY) return json({ err: 'Clé API-Sports absente.' }, 503);
+  if (!hockey && !schedule && !env.APIVOLLEY_KEY) return json({ err: 'Clé API-Sports absente.' }, 503);
   const url = hockey ? `https://api-web.nhle.com/v1/gamecenter/${id}/boxscore`
     : `https://v1.volleyball.api-sports.io/games?date=${id}&timezone=Europe%2FParis`;
-  const headers = hockey || schedule ? {} : { 'x-apisports-key': env.APIFOOTBALL_KEY };
+  const headers = hockey || schedule ? {} : { 'x-apisports-key': env.APIVOLLEY_KEY };
   // Workers accepte « manual » et « follow ». Ne jamais transmettre la clé à une redirection.
   const response = schedule ? null : await fetch(url, { headers, redirect: 'manual' }).catch(() => null);
   if (response?.status === 404) return json({ err: 'Match introuvable.' }, 404);
   if (response?.status === 429) return json({ err: 'Quota de la source atteint.' }, 429);
-  if (!schedule && !response?.ok) return json({ err: 'Source sportive indisponible.' }, 502);
+  if (!schedule && !response?.ok) {
+    return json({ err: response ? `La source sportive a répondu HTTP ${response.status}.` : 'Source sportive injoignable.' }, 502);
+  }
   const data = schedule ? null : await response.json().catch(() => null);
   if (!schedule && !data) return json({ err: 'Réponse de la source illisible.' }, 502);
 
@@ -66,7 +68,7 @@ export async function sportsData(path, params, env, ctx, json) {
     ttl = ['OFF', 'FINAL'].includes(data.gameState) && skaters.length ? 86400 : 180;
   } else {
     if (!Array.isArray(data.response) || Object.keys(data.errors || {}).length) {
-      return json({ err: 'API-Sports a refusé la requête volley.', details: data.errors ?? null }, 502);
+      return json({ err: 'API-Sports a refusé la requête volley.' }, 502);
     }
     result = { source: 'API-Sports', date: id, matches: data.response.filter(match => match.league?.id === 63) };
     ttl = 900;

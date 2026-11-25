@@ -7,9 +7,10 @@
   function load(path) {
     const cached = saved.get(path);
     if (cached && cached.until > Date.now()) return cached.promise;
-    const promise = fetch(path).then(response => {
-      if (!response.ok) throw new Error('Source indisponible');
-      return response.json();
+    const promise = fetch(path).then(async response => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.err || 'Source indisponible.');
+      return data;
     }).catch(error => {
       saved.delete(path);
       throw error;
@@ -78,8 +79,8 @@
         const score = hockey ? { home: home.score, away: away.score } : match.scores;
         if (score?.home != null && score?.away != null) add(row, 'div', score.home + '–' + score.away, 'hr');
       }
-    } catch {
-      list.textContent = hockey ? 'Calendrier NHL indisponible.' : 'Calendrier volley indisponible.';
+    } catch (error) {
+      list.textContent = (hockey ? 'Calendrier NHL indisponible. ' : 'Calendrier volley indisponible. ') + error.message;
     }
   }
 
