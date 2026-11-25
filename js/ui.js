@@ -214,16 +214,26 @@
 
   /* ---------- Test à l'aveugle (jour passé) ---------- */
   const RES = { won: 'Gagné', lost: 'Perdu', void: 'Annulé' };
+  // ROI (1 € par pari) : vraie cote Winamax du matin si elle est connue, sinon cote estimée d'après la marge de Winamax
+  const roiOdd = b => b.wx || Math.max(1.01, (App.cotes.factor('safe', b.settle && b.settle.k) || App.engine.SAFE_F) / b.p);
+  function roiOf(l) {
+    const x = l.filter(b => b.result === 'won' || b.result === 'lost');
+    if (!x.length) return null;
+    const g = x.reduce((s, b) => s + (b.result === 'won' ? roiOdd(b) - 1 : -1), 0);
+    return { g, n: x.length, roi: g / x.length, real: x.filter(b => b.wx).length };
+  }
+  const roiTxt = o => o ? `<span class="${o.roi >= 0 ? 'res-won' : 'res-lost'}">ROI ${o.roi >= 0 ? '+' : ''}${t.num(o.roi * 100, 1)} %</span>` : '';
   function replaySummary(r) {
     const done = r.top.filter(b => b.result === 'won' || b.result === 'lost');
     const rate = l => l.length ? l.filter(b => b.result === 'won').length / l.length : 0;
     const exp = l => l.length ? l.reduce((a, b) => a + b.p, 0) / l.length : 0;
-    const part = (label, l) => `<div class="kpi"><div class="l">${label}</div><div class="v num">${l.length ? `${l.filter(b => b.result === 'won').length}/${l.length}` : '-'}</div><div class="l">${l.length ? `${t.pct(rate(l))} réel · ${t.pct(exp(l))} annoncé` : ''}</div></div>`;
+    const part = (label, l) => `<div class="kpi"><div class="l">${label}</div><div class="v num">${l.length ? `${l.filter(b => b.result === 'won').length}/${l.length}` : '-'}</div><div class="l">${l.length ? `${t.pct(rate(l))} réel · ${t.pct(exp(l))} annoncé` : ''}</div><div class="l">${roiTxt(roiOf(l))}</div></div>`;
     const bySport = Object.keys(SP).filter(sp => done.some(b => b.sport === sp)).map(sp => part(SP[sp], done.filter(b => b.sport === sp))).join('');
     const cs = [...r.combos.doubles, ...r.combos.triples].filter(c => c.result !== 'void');
+    const R = roiOf(done), roiKpi = R ? `<div class="kpi roi"><div class="l">ROI de la sélection</div><div class="v num ${R.roi >= 0 ? 'res-won' : 'res-lost'}">${R.roi >= 0 ? '+' : ''}${t.num(R.roi * 100, 1)} %</div><div class="l">${R.g >= 0 ? '+' : '−'}${t.num(Math.abs(R.g), 2)} € pour 1 € par pari · ${R.n} paris</div><div class="l">${R.real ? `${R.real} cotes réelles, ` : ''}cotes Winamax estimées pour le reste</div></div>` : '';
     return `<p class="warn" style="color:var(--text)"><strong>Test à l'aveugle.</strong> Sélection calculée comme si on était le ${esc(d.dayLabel(r.W.start))} à 6 h, avec uniquement les matchs joués avant. Les résultats ne servent qu'à noter.</p>
       <div class="kpis">${part('Sélection complète', done)}${part('Top 10', done.filter(b => b.rank <= 10))}${part('Top 30', done.filter(b => b.rank <= 30))}${bySport}
-      <div class="kpi"><div class="l">Combinés</div><div class="v num">${cs.length ? `${cs.filter(c => c.result === 'won').length}/${cs.length}` : '-'}</div></div></div>`;
+      <div class="kpi"><div class="l">Combinés</div><div class="v num">${cs.length ? `${cs.filter(c => c.result === 'won').length}/${cs.length}` : '-'}</div></div>${roiKpi}</div>`;
   }
 
   // Tennis : seul le 1er match d'un court a une heure fixe, les suivants commencent après le précédent
@@ -959,6 +969,27 @@
       ${line('Tous les paris suivis', rec)}${line('Paris joués par l’app', rec.filter(r => r.app))}${Object.entries(byG).sort((a, b) => b[1].length - a[1].length).map(([g, l]) => line(esc(g), l)).join('')}</table>`);
   }
 
+  /* Pronos réels des canaux, PronoVision et YOUENN séparés (reçus par le Worker, lus par le lecteur commun : js/canaux.js).
+     Réservé au compte administrateur. ROI à la cote annoncée par le canal, 1 unité par prono. */
+  async function canauxLabHtml() {
+    let P = null;
+    try { P = App.canaux && App.canaux.picks ? await App.canaux.picks() : null; } catch (e) { P = null; }
+    if (!P) return '';
+    const dn = l => l.filter(p => p.odd && (p.res === 'won' || p.res === 'lost'));
+    const outsider = p => p.sport === 'tennis' && ((p.p != null && p.p < 0.5) || (p.p == null && p.odd >= 2));
+    const CH = [['PronoVision', /pronovision/i], ['YOUENN YA PRONOS', /youenn/i]];
+    const row = (lab, l) => {
+      const x = dn(l);
+      if (!l.length) return `<tr><td>${esc(lab)}</td><td class="n">0</td><td class="n muted">—</td><td class="n muted">—</td><td class="muted">aucun prono reconnu</td></tr>`;
+      if (!x.length) return `<tr><td>${esc(lab)}</td><td class="n">${l.length}</td><td class="n muted">—</td><td class="n muted">—</td><td class="muted">pas encore de résultat</td></tr>`;
+      const w = x.filter(p => p.res === 'won').length, g = x.reduce((s, p) => s + (p.res === 'won' ? p.odd - 1 : -1), 0);
+      return `<tr><td>${esc(lab)}</td><td class="n">${l.length}</td><td class="n">${w}/${x.length}</td><td class="n" style="color:${g >= 0 ? 'var(--win)' : 'var(--loss)'};font-weight:600">${g >= 0 ? '+' : ''}${t.num(g / x.length * 100, 1)} %</td><td class="${x.length < 300 ? 'muted' : ''}">${x.length < 300 ? 'bruit' : x.length < 1000 ? 'tendance' : 'conclusion'}</td></tr>`;
+    };
+    const rows = CH.map(([n, re]) => { const l = P.filter(p => re.test(p.canal || '')); return row(`${n} : tous les pronos`, l) + row(`${n} : outsiders au tennis`, l.filter(outsider)); }).join('');
+    return `<table class="mini" style="margin-top:10px"><tr><th>Pronos réels des canaux (séparés)</th><th class="n">Pronos</th><th class="n">Gagnés</th><th class="n">ROI</th><th>Statut</th></tr>${rows}</table>
+      <p class="why">Pronos réellement reçus de chaque canal et reconnus par l’app, jugés sur le résultat réel à la cote annoncée par le canal (1 unité par prono). PronoVision et YOUENN sont deux canaux différents : leurs chiffres ne sont plus mélangés.</p>`;
+  }
+
   /* Laboratoire (cerveau É10, phase 7) : chaque stratégie ou hypothèse est jugée sur la CLV (cote du matin contre cote
      finale), règles gelées. Statut : < 300 paris = bruit, 300-1 000 = tendance, ≥ 1 000 = conclusion. + calibrage du ×0,6. */
   async function labHtml() {
@@ -973,7 +1004,7 @@
       ['Outsiders (chance < 40 %)', r => r.p < 0.4],
       ['Cote < 1,50', r => r.mo < 1.5], ['Cote 1,50-2,50', r => r.mo >= 1.5 && r.mo < 2.5], ['Cote 2,50-4', r => r.mo >= 2.5 && r.mo < 4], ['Cote ≥ 4', r => r.mo >= 4],
       ['Hypothèse Dorado : outsider à domicile (foot)', r => r.sp === 'soccer' && st(r).k === '1x2' && st(r).sel === '1' && r.p < 0.45],
-      ['Hypothèse PronoVision/YOUENN : outsiders au tennis', r => r.sp === 'tennis' && st(r).k === 'win' && r.p < 0.5],
+      ['Outsiders au tennis (paris suivis par l’app, chance < 50 %)', r => r.sp === 'tennis' && st(r).k === 'win' && r.p < 0.5],
       ['Hypothèse Dorado : « moins de » buts / points', r => ['tot', 'team'].includes(st(r).k) && st(r).side === 'u'],
       ['Paris de valeur le matin (avantage affiché > 0)', r => r.p * r.mo - 1 > 0]
     ];
@@ -987,11 +1018,12 @@
     const cal = C ? `<div class="clvn">Correction de l’avantage affiché : <b>× ${t.num(C.used, 2)}</b> — ${C.etat === 'bruit' || !C.n ? `valeur de départ (bot BSM de Dorado), le journal n’a que ${C.n} pari${C.n > 1 ? 's' : ''} de valeur mesurable (300 nécessaires)` : `mesurée sur ${C.n} paris de valeur (estimation brute × ${t.num(C.est, 2)}) ; ${C.etat === 'mélange' ? 'mélangée avec 0,6 tant qu’on n’a pas 1 000 paris' : 'appliquée telle quelle'}`}.</div>` : '';
     const B = App.calib && App.calib.info && App.calib.info.btts;
     const btc = B && B.n ? `<div class="clvn">« Les deux équipes marquent » : <b>${B.n} matchs</b> contrôlés sur 14 jours, ${t.pct(B.prevu)} prévus pour ${t.pct(B.reel)} réels. Par tranche (prévu → réel) : ${B.pts.map(q => `${t.pct(q[0])} → ${t.pct(q[1])}`).join(' · ')}. Correction appliquée à ${Math.round(App.calib.weight(B.n) * 100)} % (${B.n < 300 ? 'bruit : moitié du chemin' : B.n < 1000 ? 'tendance : trois quarts' : 'conclusion : complète'}).</div>` : '';
+    const canaux = await canauxLabHtml();
     return `<section class="card clvbox"><h4>Laboratoire des stratégies</h4>${cal}${btc}
-      <table class="mini"><tr><th>Stratégie / hypothèse</th><th class="n">Paris</th><th class="n">Écart moyen</th><th>Statut</th></tr>
+      <table class="mini"><tr><th>Stratégie / hypothèse (sur les paris suivis par l’app)</th><th class="n">Paris</th><th class="n">Écart moyen</th><th>Statut</th></tr>
       ${H.map(([lab, f]) => row(lab, rec.filter(f))).join('')}
       ${Object.entries(SP).sort((a, b) => b[1].length - a[1].length).map(([sp, l]) => row('Sport : ' + ({ soccer: 'football', basket: 'basket', tennis: 'tennis', hockey: 'hockey', volley: 'volley', handball: 'handball', rugby: 'rugby' }[sp] || sp), l)).join('')}</table>
-      <p class="why">Chaque ligne compare la cote du matin à la cote juste avant le match, pour tous les paris suivis (joués ou non) : une cote qui baisse (écart positif) veut dire que le marché a donné raison à l’app. Les règles sont gelées : on ne change pas une stratégie avant qu’elle ait atteint 1 000 paris. Le facteur de correction se recalcule tout seul à chaque ouverture.</p></section>`;
+      <p class="why">Chaque ligne compare la cote du matin à la cote juste avant le match, pour tous les paris suivis (joués ou non) : une cote qui baisse (écart positif) veut dire que le marché a donné raison à l’app. Les règles sont gelées : on ne change pas une stratégie avant qu’elle ait atteint 1 000 paris. Le facteur de correction se recalcule tout seul à chaque ouverture.</p>${canaux}</section>`;
   }
 
   async function renderHistory() {

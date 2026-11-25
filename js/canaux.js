@@ -176,6 +176,6 @@ App.canaux = (() => {
     const l = document.querySelector('[data-shotlbl]');
     if (l) l.textContent = e.target.files && e.target.files[0] ? '📷 ✓ ' + e.target.files[0].name.slice(0, 14) : '📷 Capture';
   });
-  return { render, play, addOwn, reset: () => { cache = null; } };
+  return { render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
 })();
 App.lecteur = (d, texte, at) => globalThis.Lecteur.lireMessage(d, texte, at);
