@@ -265,10 +265,11 @@ App.data = (() => {
   async function euroSeason(lg, year, isPast) {
     const code = EURO[lg] + year;
     return (await cached(`eu|${code}`, isPast ? Infinity : 0.5 * H, async () => {
-      // Passage par le serveur local si possible (l'API officielle n'autorise pas toujours la lecture directe)
-      const viaLocal = await localAvailable();
-      const url = kind => viaLocal ? `/api/euro?kind=${kind}&code=${code}` : `https://api-live.euroleague.net/v1/${kind}?seasonCode=${code}`;
-      const [sch, res] = await Promise.all([getXML(url('schedules')), getXML(url('results'))]);
+      // Passage par le serveur de l'app (PC ou version en ligne : une extension anti-publicités ou le navigateur peut bloquer la lecture
+      // directe de l'API officielle), puis lecture directe en dernier recours
+      const rel = kind => `/api/euro?kind=${kind}&code=${code}`, dir = kind => `https://api-live.euroleague.net/v1/${kind}?seasonCode=${code}`;
+      const get = async kind => (await getXML(rel(kind))) || (await getXML(dir(kind)));
+      const [sch, res] = await Promise.all([get('schedules'), get('results')]);
       if (!sch) return null;
       const scores = {};
       if (res) [...res.getElementsByTagName('game')].forEach(g => {

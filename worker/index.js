@@ -118,6 +118,12 @@ async function api(req, env, me, path) {
     const r = await fetch('https://site.api.espn.com' + u, { headers: { 'User-Agent': 'L-Analyste/1.0' }, cf: { cacheTtl: 900, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=600', ...SEC } });
   }
+  if (path === 'api/euro' && req.method === 'GET') { // relais de l'API officielle de l'Euroligue / EuroCup (calendrier et scores), lue en XML
+    const q = new URL(req.url).searchParams, kind = q.get('kind') || '', code = q.get('code') || '';
+    if (!['schedules', 'results'].includes(kind) || !/^[EU]\d{4}$/.test(code)) return json({ err: 'paramètres' }, 400);
+    const r = await fetch(`https://api-live.euroleague.net/v1/${kind}?seasonCode=${code}`, { headers: { 'User-Agent': 'L-Analyste/1.0' }, cf: { cacheTtl: 300, cacheEverything: true } });
+    return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'text/xml; charset=utf-8', 'Cache-Control': 'private, max-age=300', ...SEC } });
+  }
   if (path === 'api/actu' && req.method === 'GET') { // actualité en français d'un club (flux public Google Actualités)
     const q = (new URL(req.url).searchParams.get('q') || '').replace(/["<>]/g, '').trim().slice(0, 60);
     if (!q) return json([]);

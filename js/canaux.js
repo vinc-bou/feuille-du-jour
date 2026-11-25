@@ -190,7 +190,11 @@ App.canaux = (() => {
       const tx2 = document.getElementById('myp-txt'), od2 = document.getElementById('myp-odd');
       if (r.text && tx2 && !tx2.value.trim()) tx2.value = r.text;
       if (r.odd && od2 && !od2.value.trim()) od2.value = r.odd.replace('.', ',');
-      ocrMsg = r.text ? 'Texte lu : vérifie puis Ajouter' : 'Rien de lisible : écris le prono';
+      // la date du ticket (jour du match) règle le calendrier : plus besoin de la choisir à la main
+      const dy = document.getElementById('myp-day');
+      if (r.date && dy && r.date <= dy.max && r.date >= '2026-01-01') dy.value = r.date;
+      const RES = { won: ' (ticket GAGNÉ)', lost: ' (ticket PERDU)', void: ' (ticket annulé)' };
+      ocrMsg = r.text ? `Ticket lu${RES[r.res] || ''} : vérifie puis Ajouter` : 'Rien de lisible : écris le prono';
     } catch (e) { ocrMsg = 'Lecture impossible : écris le prono'; }
     ocrBusy = false; if (pend === f) paint();
   }
