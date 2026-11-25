@@ -24,7 +24,8 @@ export async function sportsData(path, params, env, ctx, json) {
   const url = hockey ? `https://api-web.nhle.com/v1/gamecenter/${id}/boxscore`
     : `https://v1.volleyball.api-sports.io/games?date=${id}&timezone=Europe%2FParis`;
   const headers = hockey || schedule ? {} : { 'x-apisports-key': env.APIFOOTBALL_KEY };
-  const response = schedule ? null : await fetch(url, { headers, redirect: 'error' }).catch(() => null);
+  // Workers accepte « manual » et « follow ». Ne jamais transmettre la clé à une redirection.
+  const response = schedule ? null : await fetch(url, { headers, redirect: 'manual' }).catch(() => null);
   if (response?.status === 404) return json({ err: 'Match introuvable.' }, 404);
   if (response?.status === 429) return json({ err: 'Quota de la source atteint.' }, 429);
   if (!schedule && !response?.ok) return json({ err: 'Source sportive indisponible.' }, 502);
@@ -36,7 +37,7 @@ export async function sportsData(path, params, env, ctx, json) {
   if (schedule) {
     const previous = new Date(Date.parse(id) - 86400e3).toISOString().slice(0, 10);
     const days = await Promise.all([previous, id].map(async day => {
-      const r = await fetch(`https://api-web.nhle.com/v1/score/${day}`, { redirect: 'error' });
+      const r = await fetch(`https://api-web.nhle.com/v1/score/${day}`, { redirect: 'manual' });
       if (!r.ok) throw new Error('Calendrier NHL indisponible.');
       const payload = await r.json();
       if (!Array.isArray(payload.games)) throw new Error('Calendrier NHL illisible.');
