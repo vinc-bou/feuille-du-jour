@@ -5,9 +5,11 @@ import '../js/lecteur.js';
    2. Déclenche à l'heure les tâches GitHub : surveillance des compos (seulement près des matchs de la
       sélection) et relevé des cotes du matin — le planning de GitHub saute souvent des lancements. */
 
+import { sportsData } from './sports.js';
+
 const REPO = 'vinc-bou/feuille-du-jour';
 const GH = 'https://api.github.com';
-const CACHE_REV = '20261119-admin-password-1';
+const CACHE_REV = '20261125-sports-1';
 // seuls ces fichiers du dépôt sont servis (jamais les scripts, le cache, les résultats du PC…)
 const ALLOWED = [/^index\.html$/, /^cgu\.html$/, /^manifest\.webmanifest$/, /^winamax\.json$/, /^js\/[\w.-]+\.js$/, /^css\/[\w.-]+\.css$/,
   /^icons\/[\w.-]+\.(png|svg|ico)$/, /^en-ligne\/[\w.-]+\.json$/, /^procureur\/[\w.-]+\.(html|js|css|json)$/];
@@ -109,7 +111,10 @@ async function login(req, env) {
 }
 
 /* API de l'app (même origine ; l'en-tête X-Analyste empêche les requêtes forgées depuis un autre site) */
-async function api(req, env, me, path) {
+async function api(req, env, me, path, ctx) {
+  if (req.method === 'GET' && ['api/nhl/matches', 'api/nhl/boxscore', 'api/volley/matches'].includes(path)) {
+    return sportsData(path, new URL(req.url).searchParams, env, ctx, json);
+  }
   if (req.method !== 'GET' && req.headers.get('X-Analyste') !== '1') return json({ err: 'refusé' }, 403);
   if (!env.DB) return json({ err: 'stockage absent' }, 503);
   if (path === 'api/espn' && req.method === 'GET') { // relais des données publiques ESPN (certaines refusent le navigateur)
@@ -471,7 +476,7 @@ export default {
     if (url.pathname === '/canal' && req.method === 'POST') return canal(req, env, ctx); // téléphone (MacroDroid) -> pronos des canaux
     const me = await session(req, env).catch(() => null);
     if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
-    if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1)).catch(e => json({ err: String(e.message || e) }, 500));
+    if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1), ctx).catch(e => json({ err: String(e.message || e) }, 500));
     let path = decodeURIComponent(url.pathname).replace(/^\/+/, '');
     if (path === '') path = 'index.html';
     if (path === 'procureur' || path === 'procureur/') path = 'procureur/index.html';

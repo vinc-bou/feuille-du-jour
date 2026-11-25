@@ -1598,6 +1598,11 @@ ${App.compte.html()}
     if (state.tab === 'home') { const h = await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); App.club.fill().catch(() => {}); } return; }
     if (state.tab === 'wallet') { put(await renderWallet()); return; }
     if (state.tab === 'settings') { view.innerHTML = await renderSettings(); App.compte.fill(); return; }
+    if (state.tab === 'matches') {
+      put('<div id="sports-matches"></div>' + (state.result ? renderMatches() : ''));
+      App.sports.mount(view.querySelector('#sports-matches'), state.day);
+      return;
+    }
     if (!state.result) {
       if (state.day < 0) {
         view.innerHTML = `<div class="empty"><strong>Test à l'aveugle.</strong> Cliquez sur Analyser : l'app se place au matin ${state.day === -1 ? "d'hier" : "d'avant-hier"}, fait sa sélection avec uniquement les données connues à ce moment-là, puis la compare aux vrais résultats.</div>`;
@@ -1609,7 +1614,6 @@ ${App.compte.html()}
     if (state.tab === 'top') view.innerHTML = renderTop();
     else if (state.tab === 'live') view.innerHTML = renderLive(state.result);
     else if (state.tab === 'combos') view.innerHTML = renderCombos();
-    else if (state.tab === 'matches') view.innerHTML = renderMatches();
     else if (state.tab === 'scorers') view.innerHTML = renderScorers();
   }
 
