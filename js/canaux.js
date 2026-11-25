@@ -96,7 +96,9 @@ App.canaux = (() => {
   // « jour » = AAAA-MM-JJ choisi dans le calendrier (par défaut aujourd'hui) ; « file » = capture facultative
   async function addOwn(text, odd, jour, file) {
     text = String(text || '').trim(); odd = parseFloat(String(odd || '').replace(',', '.')) || null;
-    if (!text) return 'Écris ton prono, par exemple : « Lens gagne @1.85 ».';
+    if (!text) return file
+      ? (ocrBusy ? 'Lecture de la capture en cours : patiente quelques secondes, puis clique sur Ajouter.' : 'Je n’ai pas pu lire de texte sur la capture. Écris le prono, par exemple « Lens gagne @1.85 » : la capture sera gardée avec.')
+      : 'Écris ton prono, par exemple : « Lens gagne @1.85 », ou dépose une capture du pari.';
     const now = Date.now(), today = dayKey(now);
     const day = /^\d{4}-\d{2}-\d{2}$/.test(jour || '') ? jour.replace(/-/g, '') : today;
     const past = day < today, dd = `${day.slice(6)}/${day.slice(4, 6)}`;
@@ -172,10 +174,25 @@ App.canaux = (() => {
   }
   /* Capture d'écran du pari : choisie avec le bouton, GLISSÉE sur la ligne d'ajout, ou COLLÉE (Ctrl+V) dans le champ du prono.
      L'image reste en attente (avec un aperçu) jusqu'au clic sur « Ajouter ». */
-  let pend = null, pendUrl = '';
+  let pend = null, pendUrl = '', ocrMsg = '', ocrBusy = false;
   const isImg = f => f && /^image\//.test(f.type || '');
   function prevHtml() {
-    return pend ? `<span class="shotprev"><img src="${pendUrl}" alt="Capture en attente"><b>Capture prête</b><button type="button" data-shotclear title="Retirer la capture">✕</button></span>` : '';
+    return pend ? `<span class="shotprev"><img src="${pendUrl}" alt="Capture en attente"><b>${esc(ocrMsg || 'Capture prête')}</b><button type="button" data-shotclear title="Retirer la capture">✕</button></span>` : '';
+  }
+  // lit le texte de la capture et pré-remplit « Mon prono » + la cote (sans écraser ce que l'utilisateur a déjà écrit)
+  async function readShot(f) {
+    const tx = document.getElementById('myp-txt'), od = document.getElementById('myp-odd');
+    if (tx && tx.value.trim() && od && od.value.trim()) return;
+    ocrBusy = true; ocrMsg = 'Lecture de la capture…'; paint();
+    try {
+      const r = await App.ocr.read(f, p => { if (pend === f) { ocrMsg = `Lecture de la capture… ${p} %`; paint(); } });
+      if (pend !== f) return;
+      const tx2 = document.getElementById('myp-txt'), od2 = document.getElementById('myp-odd');
+      if (r.text && tx2 && !tx2.value.trim()) tx2.value = r.text;
+      if (r.odd && od2 && !od2.value.trim()) od2.value = r.odd.replace('.', ',');
+      ocrMsg = r.text ? 'Texte lu : vérifie puis Ajouter' : 'Rien de lisible : écris le prono';
+    } catch (e) { ocrMsg = 'Lecture impossible : écris le prono'; }
+    ocrBusy = false; if (pend === f) paint();
   }
   function paint() {
     const p = document.getElementById('myp-prev'); if (p) p.innerHTML = prevHtml();
@@ -184,9 +201,9 @@ App.canaux = (() => {
   function setShot(f) {
     if (!isImg(f)) return false;
     if (pendUrl) URL.revokeObjectURL(pendUrl);
-    pend = f; pendUrl = URL.createObjectURL(f); paint(); return true;
+    pend = f; pendUrl = URL.createObjectURL(f); ocrMsg = ''; paint(); readShot(f); return true;
   }
-  const clearShot = () => { if (pendUrl) URL.revokeObjectURL(pendUrl); pend = null; pendUrl = ''; paint(); };
+  const clearShot = () => { if (pendUrl) URL.revokeObjectURL(pendUrl); pend = null; pendUrl = ''; ocrMsg = ''; ocrBusy = false; paint(); };
   document.addEventListener('change', e => {
     if (e.target.id === 'myp-shot') { setShot(e.target.files && e.target.files[0]); e.target.value = ''; }
   });

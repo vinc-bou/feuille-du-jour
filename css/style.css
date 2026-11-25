@@ -933,3 +933,5 @@ table.wal-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-
 .shotprev { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px 3px 4px; font-size: 13px; }
 .shotprev img { height: 34px; width: auto; border-radius: 5px; } .shotprev button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 14px; }
 .shotmini { height: 26px; width: auto; border-radius: 4px; vertical-align: middle; border: 1px solid var(--line); } .shotmark { opacity: .8; }
+
+.wal-add #myp-txt { resize: vertical; min-height: 40px; line-height: 1.35; } .wal-add textarea { font-family: inherit; }
