@@ -220,6 +220,13 @@ class Handler(SimpleHTTPRequestHandler):
                 ttl = 6 * 3600 if season == cur else None
                 path = download(f'{FD}/mmz4281/{season}/{code}.csv', os.path.join(CACHE, f'fd_{code}_{season}.csv'), ttl)
                 return self.send_body(open(path, 'rb').read(), 'text/csv; charset=utf-8')
+            if u.path == '/api/fs':  # relais des résultats Flashscore (tous sports)
+                sp, off = q.get('sp', [''])[0], q.get('off', ['0'])[0]
+                if not re.fullmatch(r'1|3|4|7|8|12', sp) or not re.fullmatch(r'-?[0-7]', off):
+                    return self.send_body(b'parametres', 'text/plain', 400)
+                req = urllib.request.Request(f'https://www.flashscore.com/x/feed/f_{sp}_{off}_1_en_1', headers={'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo'})
+                with urllib.request.urlopen(req, timeout=40) as r:
+                    return self.send_body(r.read(), 'text/plain; charset=utf-8')
             if u.path == '/api/euro':
                 kind, code = q.get('kind', [''])[0], q.get('code', [''])[0]
                 if kind not in ('schedules', 'results') or not re.fullmatch(r'[EU]\d{4}', code):

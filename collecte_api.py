@@ -379,6 +379,101 @@ def other_scores(sport, resp):
     return scores
 
 
+# ---------------------------------------------------------------- résultats Flashscore (gratuit, tous sports)
+FS_SPORT = {'soccer': 1, 'basketball': 3, 'hockey': 4, 'handball': 7, 'volleyball': 12, 'rugby': 8}
+FS_STOP = {'fc', 'cf', 'sc', 'ac', 'as', 'cd', 'club', 'de', 'la', 'le', 'the', 'fk', 'sk', 'bc', 'hc', 'vc', 'rc', 'ud', 'sv', 'if', 'bk',
+           'women', 'utd', 'united', 'city', 'real', 'sporting', 'athletic', 'atletico', 'deportivo'}
+
+
+def _toks(name):
+    import unicodedata
+    n = unicodedata.normalize('NFKD', str(name or '')).encode('ascii', 'ignore').decode().lower()
+    n = ''.join(ch if ch.isalnum() else ' ' for ch in n)
+    return {w for w in n.split() if w not in FS_STOP and len(w) >= 3}
+
+
+def _same(a, b):
+    """Même équipe ? part des mots en commun (« Fagiano Okayama » / « Okayama » = 1), sinon début commun de 5 lettres = 0,6."""
+    ta, tb = _toks(a), _toks(b)
+    if not ta or not tb:
+        return 0
+    if ta & tb:
+        return len(ta & tb) / min(len(ta), len(tb))
+    return 0.6 if any(x[:5] == y[:5] and len(x) >= 5 and len(y) >= 5 for x in ta for y in tb) else 0
+
+
+def flashscore_feed(sp, off):
+    req = urllib.request.Request(f'https://www.flashscore.com/x/feed/f_{sp}_{off}_1_en_1',
+                                 headers={'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo'})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        txt = r.read().decode('utf-8', 'ignore')
+    out, lg = [], ''
+    for blk in txt.split('¬~'):
+        f = {}
+        for kv in blk.split('¬'):
+            if '÷' in kv:
+                a, b = kv.split('÷', 1)
+                f[a] = b
+        if 'ZA' in f:
+            lg = f['ZA']
+        if 'AA' in f:
+            f['lg'] = lg
+            out.append(f)
+    return out
+
+
+def flashscore_scores(todo):
+    """todo = {sport: {numéro: match}} -> {« sport|numéro »: score au format de scores-api.json}.
+    Rapprochement : coup d'envoi à moins de 3 h ET les deux équipes reconnues (ou une seule, sûre, au même horaire à 15 min près)."""
+    import datetime
+    res = {}
+    today = datetime.date.today()
+    for sport, ids in todo.items():
+        sp = FS_SPORT.get(sport)
+        if not sp or not ids:
+            continue
+        offs = sorted({(datetime.date.fromtimestamp(m['ts'] / 1000) - today).days for m in ids.values()})
+        rows = []
+        for off in offs:
+            if -7 <= off <= 0:
+                try:
+                    rows += flashscore_feed(sp, off)
+                except Exception as e:
+                    print(f'  Flashscore {sport} jour {off} : {e}', flush=True)
+        fin = [f for f in rows if f.get('AB') == '3' and f.get('AG', '') != '' and f.get('AH', '') != '']
+        for num, m in ids.items():
+            ts = (m.get('ts') or 0) / 1000
+            best, bs = None, 0
+            for f in fin:
+                dt = abs(int(f.get('AD') or 0) - ts)
+                if dt > 3 * 3600:
+                    continue
+                sh, sa = _same(m['h']['name'], f.get('AE')), _same(m['a']['name'], f.get('AF'))
+                sc = sh + sa - dt / 36000
+                if ((sh >= 0.5 and sa >= 0.5) or (max(sh, sa) >= 1 and dt <= 900)) and sc > bs:
+                    best, bs = f, sc
+            if not best:
+                continue
+
+            def g(k):
+                v = str(best.get(k, ''))
+                return int(v) if v.lstrip('-').isdigit() else None
+            ac = best.get('AC')
+            e = {'st': 'FT' if ac == '3' else 'AOT' if ac == '10' else 'PEN' if ac == '11' else 'FT', 'h': g('AG'), 'a': g('AH'), 'src': 'flashscore'}
+            if sport == 'soccer':
+                if ac != '3':
+                    continue  # prolongations : score du temps réglementaire pas sûr ici, on attend API-Football
+                h2, a2 = g('BC'), g('BD')
+                e['h1'] = g('BA') if g('BA') is not None else (e['h'] - h2 if h2 is not None else None)
+                e['a1'] = g('BB') if g('BB') is not None else (e['a'] - a2 if a2 is not None else None)
+            elif sport == 'hockey':
+                ph, pa = [g(k) for k in ('BA', 'BC', 'BE')], [g(k) for k in ('BB', 'BD', 'BF')]
+                if all(v is not None for v in ph + pa):
+                    e['rh'], e['ra'] = sum(ph), sum(pa)  # temps réglementaire (pour le 1N2)
+            res[f'{sport}|{num}'] = e
+    return res
+
+
 def refresh_scores(k):
     """Dans la journée : scores des matchs API-Football (hors ESPN) commencés depuis plus de 1 h 50 et encore sans score.
     Une requête par sport concerné au plus toutes les 50 minutes, sur la réserve gardée le matin (voir RESERVE)."""
@@ -411,17 +506,29 @@ def refresh_scores(k):
             _, sport, num = mid.split(':', 2)
             if sport not in SPORTS or f'{sport}|{num}' in scores or not (now - 30 * 3600e3 < (m.get('ts') or 0) < now - 110 * 60e3):
                 continue
-            todo.setdefault(sport, {})[num] = m['ts']
-    n = 0
+            todo.setdefault(sport, {})[num] = m
+    n, had = 0, bool(todo)
+    # 1) Flashscore d'abord : gratuit, sans quota, tous les sports
+    if todo:
+        try:
+            got = flashscore_scores(todo)
+            scores.update(got)
+            n += len(got)
+            print(f'Flashscore : {len(got)} scores trouvés sur {sum(len(v) for v in todo.values())} matchs sans score', flush=True)
+        except Exception as e:
+            print(f'Flashscore : échec {e}', flush=True)
+        todo = {sp: {num: m for num, m in ids.items() if f'{sp}|{num}' not in scores} for sp, ids in todo.items()}
+        todo = {sp: ids for sp, ids in todo.items() if ids}
+    # 2) API-Football pour ce qui manque encore (réserve gardée le matin)
     for sport, ids in todo.items():
-        if time.time() - last.get(sport, 0) < 50 * 60:
+        if not k or time.time() - last.get(sport, 0) < 50 * 60:
             continue
         c = Client(SPORTS[sport], k)
         c.remaining = 99  # la réserve du matin est faite pour ça
         global RESERVE
         RESERVE = 0
         # offre gratuite : pas de recherche par numéro de match, une requête par jour concerné (tous les matchs du jour)
-        days = sorted({time.strftime('%Y-%m-%d', time.localtime(ts / 1000)) for ts in ids.values()})
+        days = sorted({time.strftime('%Y-%m-%d', time.localtime(m['ts'] / 1000)) for m in ids.values()})
         got = {}
         for dd in days:
             d = c.get(f'/fixtures?date={dd}&timezone={TZ}' if sport == 'soccer' else f'/games?date={dd}&timezone={TZ}')
@@ -433,7 +540,7 @@ def refresh_scores(k):
         scores.update(got)
         n += len(new)
         print(f'{sport} : {len(ids)} matchs sans score, {len(new)} scores ajoutés ({c.used} requêtes, reste {c.remaining})', flush=True)
-    if todo:
+    if had:
         with open(sc_path, 'w', encoding='utf-8') as f:
             json.dump(scores, f, ensure_ascii=False, separators=(',', ':'))
         with open(at_path, 'w', encoding='utf-8') as f:
@@ -445,11 +552,11 @@ def refresh_scores(k):
 
 def main():
     k = key()
+    if '--scores' in sys.argv:
+        refresh_scores(k)  # sans clé : Flashscore seul
+        return
     if not k:
         print('Pas de clé API-Football : collecte ignorée.')
-        return
-    if '--scores' in sys.argv:
-        refresh_scores(k)
         return
     if len(sys.argv) > 1 and sys.argv[1].isdigit():
         d = sys.argv[1]

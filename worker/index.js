@@ -129,6 +129,12 @@ async function api(req, env, me, path, ctx) {
     const r = await fetch(`https://api-live.euroleague.net/v1/${kind}?seasonCode=${code}`, { headers: { 'User-Agent': 'L-Analyste/1.0' }, cf: { cacheTtl: 300, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'text/xml; charset=utf-8', 'Cache-Control': 'private, max-age=300', ...SEC } });
   }
+  if (path === 'api/fs' && req.method === 'GET') { // relais des résultats publiés par Flashscore (tous sports), pour régler les paris sans attendre
+    const q = new URL(req.url).searchParams, sp = q.get('sp') || '', off = q.get('off') || '0';
+    if (!/^(1|3|4|7|8|12)$/.test(sp) || !/^-?[0-7]$/.test(off)) return json({ err: 'paramètres' }, 400);
+    const r = await fetch(`https://www.flashscore.com/x/feed/f_${sp}_${off}_1_en_1`, { headers: { 'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo' }, cf: { cacheTtl: 120, cacheEverything: true } });
+    return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'private, max-age=120', ...SEC } });
+  }
   if (path === 'api/actu' && req.method === 'GET') { // actualité en français d'un club (flux public Google Actualités)
     const q = (new URL(req.url).searchParams.get('q') || '').replace(/["<>]/g, '').trim().slice(0, 60);
     if (!q) return json([]);

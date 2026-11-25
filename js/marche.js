@@ -133,9 +133,57 @@ App.marche = (() => {
   }
 
   /* ---------- Résultats (historique) ---------- */
+  /* Résultats publiés sur le web (Flashscore, gratuit, tous sports), lus par le relais /api/fs : un match fini depuis 1 h 45 et encore
+     sans score est cherché tout de suite, sans attendre le relevé automatique. Même rapprochement que collecte_api.py (vérifié :
+     89 matchs sur 90 retrouvés, scores identiques à API-Football). */
+  const FS = { soccer: 1, basketball: 3, hockey: 4, handball: 7, volleyball: 12, rugby: 8 };
+  const FSTOP = new Set(['fc', 'cf', 'sc', 'ac', 'as', 'cd', 'club', 'de', 'la', 'le', 'the', 'fk', 'sk', 'bc', 'hc', 'vc', 'rc', 'ud', 'sv', 'if', 'bk', 'women', 'utd', 'united', 'city', 'real', 'sporting', 'athletic', 'atletico', 'deportivo']);
+  const toks = n => new Set(String(n || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length >= 3 && !FSTOP.has(w)));
+  const same = (a, b) => { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; const c = [...A].filter(w => B.has(w)).length;
+    return c ? c / Math.min(A.size, B.size) : [...A].some(x => x.length >= 5 && [...B].some(y => y.length >= 5 && x.slice(0, 5) === y.slice(0, 5))) ? 0.6 : 0; };
+  const fsFeeds = new Map();
+  async function fsFeed(sp, off) {
+    const k = `${sp}|${off}`, hit = fsFeeds.get(k);
+    if (hit && Date.now() - hit.t < 3 * 60e3) return hit.rows;
+    const r = await fetch(`/api/fs?sp=${sp}&off=${off}`, { cache: 'no-store' }).catch(() => null);
+    const txt = r && r.ok ? await r.text() : '', rows = [];
+    let lg = '';
+    txt.split('¬~').forEach(blk => { const f = {}; blk.split('¬').forEach(kv => { const i = kv.indexOf('÷'); if (i > 0) f[kv.slice(0, i)] = kv.slice(i + 1); });
+      if (f.ZA) lg = f.ZA; if (f.AA) { f.lg = lg; rows.push(f); } });
+    fsFeeds.set(k, { t: Date.now(), rows });
+    return rows;
+  }
+  async function fsScore(bet) {
+    const sport = bet.ref.apiSport, sp = FS[sport], now = Date.now();
+    if (!sp || !(bet.ts < now - 105 * 60e3 && bet.ts > now - 7 * d.DAY)) return null;
+    const [hn, an] = String(bet.matchName || '').split(/\s+-\s+/);
+    if (!hn || !an) return null;
+    const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+    const bd = new Date(bet.ts); bd.setHours(0, 0, 0, 0);
+    const off = Math.round((bd - day0) / d.DAY);
+    const ts = bet.ts / 1000;
+    let best = null, bs = 0;
+    (await fsFeed(sp, off)).filter(f => f.AB === '3' && f.AG !== undefined && f.AH !== undefined).forEach(f => {
+      const dt = Math.abs(+f.AD - ts); if (dt > 3 * 3600) return;
+      const sh = same(hn, f.AE), sa = same(an, f.AF), sc = sh + sa - dt / 36000;
+      if (((sh >= 0.5 && sa >= 0.5) || (Math.max(sh, sa) >= 1 && dt <= 900)) && sc > bs) { best = f; bs = sc; }
+    });
+    if (!best) return null;
+    const g = k => /^-?\d+$/.test(best[k] || '') ? +best[k] : null, e = { st: 'FT', h: g('AG'), a: g('AH'), src: 'flashscore' };
+    if (sport === 'soccer') {
+      if (best.AC !== '3') return null; // prolongations : on attend le score du temps réglementaire
+      e.h1 = g('BA') != null ? g('BA') : g('BC') != null ? e.h - g('BC') : null;
+      e.a1 = g('BB') != null ? g('BB') : g('BD') != null ? e.a - g('BD') : null;
+    } else if (sport === 'hockey') {
+      const ph = ['BA', 'BC', 'BE'].map(g), pa = ['BB', 'BD', 'BF'].map(g);
+      if (![...ph, ...pa].includes(null)) { e.rh = ph.reduce((x, y) => x + y, 0); e.ra = pa.reduce((x, y) => x + y, 0); }
+    }
+    return e;
+  }
   async function settle(bet) {
     const sc = await scores();
-    const e = sc[`${bet.ref.apiSport}|${bet.ref.apiId}`];
+    let e = sc[`${bet.ref.apiSport}|${bet.ref.apiId}`];
+    if (!e) { e = await fsScore(bet).catch(() => null); if (e) sc[`${bet.ref.apiSport}|${bet.ref.apiId}`] = e; }
     if (!e) return Date.now() - bet.ts > 3 * d.DAY ? 'void' : null;
     if (!('h' in e) || e.h === null || e.h === undefined) return 'void';
     const s = bet.settle;

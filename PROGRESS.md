@@ -2,7 +2,6 @@
 ## Structure : index.html + css/style.css (interface) ; js/config.js (compétitions, coefs, derbys) ; js/data.js (ESPN + cache
 ## clé `v2|`) ; js/soccer.js, tennis.js, basket.js (modèles) ; js/engine.js (orchestration, top 100, combinés, historique). Fait V1-V1.3 (06/11) :
 ## Analyse automatique + compositions (2026-11-06, V1.4)
-- Tâches Windows (installer-tache.ps1 / desinstaller-tache.ps1) : « analyse 00h10 » (quotidienne, réveil du PC,
   rattrapage si manquée) et « ouverture de session » (auto.py --si-besoin).
 - auto.py : démarre serveur.py caché (pythonw), ouvre l'app dans Edge invisible (?auto=1, profil `profil-auto/`),
   attend resultats/dernier.json, notification Windows. Journal : resultats/auto.log.
@@ -148,3 +147,4 @@
 - 25/11 Joueurs NBA (fiche match) : modèle recalibré, validé sur 9 900 lignes réelles (prévu = réel ±1 pt) ; points/PRA signalés peu prévisibles. À faire : NHL, paris joueurs dans la sélection.
 - 25/11 Lecteur : « X ou nul »/1/N/N/2, noms français (Bruges…), sigles (PSG), équipe collée au mot du pari ; joueur seul (Kimmich décisif, Ruiz buteur) rattaché via effectifs ESPN ; mise modifiable dans Mon compte.
 - 25/11 Scores API-Football relevés dans la journée (collecte_api.py --scores dans compos.yml, réserve 15 req/sport le matin) : matchs hors ESPN réglés le jour même.
+- 25/11 Résultats web gratuits : Flashscore (tous sports) en 1er dans collecte_api.py --scores + relais /api/fs (Worker, serveur.py) lu par marche.js ; testé 89/90 matchs, scores identiques à API-Football.
