@@ -1,6 +1,6 @@
 {
 "day": "20261125",
-"made": 1795591281.8898308,
+"made": 1795619736.2945364,
 "rec": [
 {
 "match_id": "api:soccer:1606776",
@@ -2637,7 +2637,7 @@
 "match_id": "E2026_139",
 "match": "Real Madrid - Zalgiris Kaunas",
 "kickoff": 1795635900.0,
-"at": 1795591281.8898308,
+"at": 1795619736.2945364,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2645,64 +2645,16 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-}
+"beIN Sports 2",
+"EuroLeague TV (streaming officiel)"
 ],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://programmetv.ouest-france.fr/sport/basket-ball/basket-ball-euroligue-masculine-m210022112/basket-ball-euroligue-masculine-c452135701/",
+"https://www.euroleaguebasketball.net/en/euroleague/tv-listings-el/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3297,6 +3249,160 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401915374",
+"match": "PSG - AS Roma",
+"kickoff": 1795636800.0,
+"at": 1795619736.2945364,
+"src": "actu",
+"sides": {
+"h": {
+"team": "PSG",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "AS Roma",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"5e journée de la phase de ligue de Ligue des champions au Parc des Princes."
+],
+"sources": [
+"https://www.sortiraparis.com/loisirs/sport/articles/357186-psg-as-rome-ce-soir-horaires-et-diffusion-tv-et-streaming-en-france-comme-a-l-etranger"
+],
+"tv": {
+"fr": [
+"Canal+",
+"Canal+ (application, streaming)"
+],
+"sources": [
+"https://www.sortiraparis.com/loisirs/sport/articles/357186-psg-as-rome-ce-soir-horaires-et-diffusion-tv-et-streaming-en-france-comme-a-l-etranger",
+"https://www.footmercato.net/live/3716701755207444517-paris-saint-germain-vs-rome",
+"https://www.cnews.fr/shopping-sport/2026-11-25/psg-rome-quelle-heure-et-sur-quelle-chaine-voir-le-match-de-ligue-des"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401915377",
+"match": "Lille - Bayern",
+"kickoff": 1795636800.0,
+"at": 1795619736.2945364,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lille",
+"out": [
+{
+"pn": "Thiago Santos",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.25
+},
+{
+"pn": "Hamza Igamane",
+"st": "Incertain",
+"share": 0,
+"raison": "reprise après blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Bayern",
+"out": [
+{
+"pn": "Harry Kane",
+"st": "Absent",
+"share": 0.2257,
+"raison": "blessure à la cheville",
+"pos": "F",
+"start": 1.0
+},
+{
+"pn": "Michael Olise",
+"st": "Absent",
+"share": 0.1416,
+"raison": "blessure au pied",
+"pos": "M",
+"start": 0.75
+},
+{
+"pn": "Manuel Neuer",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au pied",
+"pos": "G",
+"start": 0.75
+},
+{
+"pn": "Serge Gnabry",
+"st": "Absent",
+"share": 0,
+"raison": "forfait",
+"pos": "F",
+"start": 0.25
+},
+{
+"pn": "Ismael Saibari",
+"st": "Absent",
+"share": 0,
+"raison": "forfait",
+"pos": "M",
+"start": 0.25
+},
+{
+"pn": "Alphonso Davies",
+"st": "Absent",
+"share": 0,
+"raison": "forfait",
+"pos": "D",
+"start": 0.75
+}
+],
+"changes": null
+}
+},
+"players": {
+"Thiago Santos": "Absent",
+"Hamza Igamane": "Incertain",
+"Harry Kane": "Absent",
+"Michael Olise": "Absent",
+"Manuel Neuer": "Absent",
+"Serge Gnabry": "Absent",
+"Ismael Saibari": "Absent",
+"Alphonso Davies": "Absent"
+},
+"notes": [
+"Lille est 35e de la phase de ligue avec 1 point et doit réagir ; le Bayern est invaincu en C1 mais très diminué."
+],
+"sources": [
+"https://www.befoot.net/lille-bayern-munich-compos-probables-chaine-tv-heure/"
+],
+"tv": {
+"fr": [
+"Canal+ Foot",
+"Canal+ (application, streaming)"
+],
+"sources": [
+"https://www.befoot.net/lille-bayern-munich-compos-probables-chaine-tv-heure/",
+"https://news.footeo.com/2026/11/25/lille-bayern-munich-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-de-ligue-des-champions-18496"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
