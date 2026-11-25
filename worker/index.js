@@ -486,6 +486,11 @@ export default {
       Object.entries(SEC).forEach(([k, v]) => out.headers.set(k, v));
       return out;
     }
+    if (url.pathname === '/diag-sources') { // TEMPORAIRE : codes de réponse des sources depuis Cloudflare (aucune donnée renvoyée)
+      const t = async u => { try { const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' } }); return r.status + ' ' + ((await r.text()).length); } catch (e) { return 'err ' + e.message; } };
+      return json({ fm: await t('https://www.fotmob.com/api/data/search/suggest?term=kimmich'), fmTeam: await t('https://www.fotmob.com/api/data/teams?id=9847'),
+        fs: await t('https://www.flashscore.com/x/feed/f_1_0_1_en_1') });
+    }
     if (url.pathname === '/canal' && req.method === 'POST') return canal(req, env, ctx); // téléphone (MacroDroid) -> pronos des canaux
     const me = await session(req, env).catch(() => null);
     if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
