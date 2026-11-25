@@ -8,6 +8,8 @@ App.canaux = (() => {
   const od = x => x ? x.toFixed(2).replace('.', ',') : '–';
   const eur = x => `${x >= 0 ? '+' : ''}${x.toFixed(2).replace('.', ',')} u`; // unités : 1 u = 1 % de la bankroll
   const mise = p => p.mise || 1;
+  // version de la réparation des pronos manuels : une entrée déjà essayée est retentée quand le lecteur progresse (ex. « joueur décisif »)
+  const REPAIR_VER = 3;
   const dayKey = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
   const files = new Map(), results = new Map();
   let cache = null, cacheAt = 0;
@@ -109,7 +111,7 @@ App.canaux = (() => {
     // début de la journée choisie (avant tous ses matchs) : le lecteur ne prend pas ses matchs pour « déjà commencés »
     const t0 = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8), 3).getTime();
     const shot = await shrink(file).catch(() => null);
-    const extra = { src: 'perso', ...(shot ? { shot } : {}), ...(past ? { late: true } : {}), ...(opts.reread ? { reread: true } : {}) };
+    const extra = { src: 'perso', ...(shot ? { shot } : {}), ...(past ? { late: true } : {}), ...(opts.reread ? { reread: REPAIR_VER } : {}) };
     const d = await analyse(day);
     const inText = globalThis.Lecteur.oddOf(text).v;
     const legs = d ? App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, past ? t0 : now).filter(l => l.v !== 'nr' && l.ref && l.settle) : [];
@@ -148,9 +150,9 @@ App.canaux = (() => {
     repairing = true;
     let n = 0;
     try {
-      const list = (await App.db.all('history')).filter(([k, v]) => v.src === 'perso' && v.manual && v.result == null && !v.reread);
+      const list = (await App.db.all('history')).filter(([k, v]) => v.src === 'perso' && v.manual && v.result == null && v.reread !== REPAIR_VER);
       for (const [k, v] of list) {
-        const keep = async () => { v.reread = true; await App.db.put('history', k, v); };
+        const keep = async () => { v.reread = REPAIR_VER; await App.db.put('history', k, v); };
         try {
           const day = `${v.day.slice(0, 4)}-${v.day.slice(4, 6)}-${v.day.slice(6, 8)}`;
           let file = null, text = null, odd = v.bet.wx, jour = day, res = null;
@@ -165,7 +167,7 @@ App.canaux = (() => {
           if (!text) { await keep(); continue; }
           await App.db.del('history', k);
           try { await addOwn(text, odd, jour, file, { reread: true, res }); n++; }
-          catch (e) { await App.db.put('history', k, { ...v, reread: true }); }
+          catch (e) { await App.db.put('history', k, { ...v, reread: REPAIR_VER }); }
         } catch (e) { await keep(); }
       }
       // paris reconnus ajoutés avant l'enregistrement de l'analyse : on rattache l'analyse du match (archive du jour) à leur détail
