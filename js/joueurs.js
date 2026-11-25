@@ -45,16 +45,22 @@
     const lam = k === 'h' ? ((a.compo && a.compo.lh) || a.lh) : ((a.compo && a.compo.la) || a.la);
     const fG = clamp(lam / gpm, 0.5, 2), fS = Math.pow(clamp(lam / gpm, 0.6, 1.6), 0.7);
     const out = [], hurt = [];
+    const CP = (a.compo && a.compo.players) || {};
+    const stOf = n => { const k = Object.keys(CP).find(x => App.extras && App.extras.sameName ? App.extras.sameName(x, n) : x === n); return k ? CP[k] : ''; };
     pl.forEach(p => {
       const s = p.s, app = s.appearances || 0; if (app < 2 || p.pos === 'G') return;
       if (p.inj.length) { hurt.push(`${p.n} (${p.inj[0]})`); return; }
+      const st = stOf(p.n);
+      if (st === 'Absent') { hurt.push(`${p.n} (absent selon ${a.compo && a.compo.src === 'actu' ? 'l’actualité' : 'la compo'})`); return; }
       const pr = PRIOR[p.pos] || PRIOR.M, K = 3;
       const r = x => ((s[x.k] || 0) + pr[x.p] * K) / (app + K);
       const gR = r({ k: 'totalGoals', p: 'g' }), aR = r({ k: 'goalAssists', p: 'a' }), shR = r({ k: 'totalShots', p: 'sh' }), sotR = r({ k: 'shotsOnTarget', p: 'sot' });
-      const starts = Math.max(0, app - (s.subIns || 0)), pStart = starts / Math.max(app, games * 0.8);
+      const starts = Math.max(0, app - (s.subIns || 0));
+      // compo connue : titulaire = joue sûrement ; remplaçant = n'entrera peut-être pas ; incertain = moitié moins de chances
+      const pStart = st === 'Titulaire' ? 1 : st === 'Remplaçant' ? 0 : starts / Math.max(app, games * 0.8) * (st === 'Incertain' ? 0.5 : 1);
       const play = clamp(pStart, 0, 1) + clamp(1 - pStart, 0, 1) * 0.3; // remplaçant : ~30 % du temps de jeu
       const mSh = shR * fS * play, mSot = sotR * fS * play;
-      out.push({ n: p.n, pos: p.pos, app, starts, g: s.totalGoals || 0, as: s.goalAssists || 0, sh: s.totalShots || 0, sot: s.shotsOnTarget || 0, pStart,
+      out.push({ st, n: p.n, pos: p.pos, app, starts, g: s.totalGoals || 0, as: s.goalAssists || 0, sh: s.totalShots || 0, sot: s.shotsOnTarget || 0, pStart,
         pG: T(1 - Math.exp(-gR * fG * play)), pD: T(1 - Math.exp(-(gR + aR) * fG * play)),
         pSot: T(1 - Math.exp(-mSot)), pSh2: T(1 - Math.exp(-mSh) * (1 + mSh)) });
     });
@@ -64,8 +70,8 @@
   function soccerHtml(a, S) {
     const tbl = s => !s ? '' : `<h5>${esc(App.fr.team(s.team))}</h5>
       <table class="mini jt"><tr><th>Joueur</th><th class="n">Buteur</th><th class="n">Décisif</th><th class="n">1 tir cadré</th><th class="n">2 tirs ou +</th></tr>
-      ${s.list.map(p => `<tr><td>${esc(p.n)} <span class="muted">${p.pos} · ${p.g} b, ${p.as} pd, ${n1(p.sh / p.app)} tirs/m${p.pStart < 0.6 ? ' · souvent remplaçant' : ''}</span></td><td class="n">${cell(p.pG)}</td><td class="n">${cell(p.pD)}</td><td class="n">${cell(p.pSot)}</td><td class="n">${cell(p.pSh2)}</td></tr>`).join('')}</table>
-      ${s.hurt.length ? `<p class="muted">Blessés selon ESPN : ${esc(s.hurt.join(', '))}.</p>` : ''}`;
+      ${s.list.map(p => `<tr><td><span class="ent" data-ent="player" data-sp="soccer" data-n="${esc(p.n)}" data-team="${esc(s.team)}" title="Voir la fiche du joueur">${esc(p.n)}</span> <span class="muted">${p.pos} · ${p.g} b, ${p.as} pd, ${n1(p.sh / p.app)} tirs/m${p.st === 'Titulaire' ? ' · titulaire' : p.st === 'Remplaçant' ? ' · remplaçant' : p.st === 'Incertain' ? ' · incertain' : p.pStart < 0.6 ? ' · souvent remplaçant' : ''}</span></td><td class="n">${cell(p.pG)}</td><td class="n">${cell(p.pD)}</td><td class="n">${cell(p.pSot)}</td><td class="n">${cell(p.pSh2)}</td></tr>`).join('')}</table>
+      ${s.hurt.length ? `<p class="muted">Absents ou blessés (retirés du tableau) : ${esc(s.hurt.join(', '))}.</p>` : ''}`;
     return `<h4>Joueurs : buteur, décisif, tirs</h4>
       <p class="muted">Chances calculées sur la saison de chaque joueur (lissées s’il a peu joué), ses chances d’être titulaire et les buts attendus de son équipe aujourd’hui (×${n1(S.h ? S.h.fG : 1)} / ×${n1(S.a ? S.a.fG : 1)} par rapport à sa moyenne). Sous chaque chance : la cote à partir de laquelle le pari vaut le coup. Joueur absent de la feuille de match = pari remboursé. Les remplaçants : attendre la compo officielle.</p>
       ${tbl(S.h)}${tbl(S.a)}`;
@@ -125,7 +131,7 @@
     const c = q => q ? `${q.weak ? '<span class="muted" title="Peu prévisible : mesuré presque au niveau du hasard">' : '<span>'}plus de ${n1(q.line)} : <b>${pct(q.p)}</b> <span class="muted">(${q.hit}/${q.n} réussis, proj. ${n1(q.pr)}, ≥ ${od(minOdd(q.p))})</span></span>` : '';
     const tbl = s => !s ? '' : `<h5>${esc(App.fr.team(s.team))}${s.b2b ? ' · 2e match en 2 soirs : minutes −5 %' : ''}${Math.abs(s.f - 1) >= 0.02 ? ` · production ×${n1(s.f)} (points attendus ce soir face à sa moyenne)` : ''}</h5>
       <table class="mini jt"><tr><th>Joueur</th><th>Points</th><th>Rebonds</th><th>Passes</th><th>Pts+Reb+Pas</th><th>3 points</th></tr>
-      ${s.list.map(p => `<tr><td>${esc(p.n)} <span class="muted">${esc(p.pos)} · ${n1(p.pm)} min proj. (${n1(p.m5)} sur 5, ${n1(p.m10)} sur 10)${p.doubt ? ' · ' + esc(p.doubt) : ''}</span></td><td>${c(p.P.pts)}</td><td>${c(p.P.reb)}</td><td>${c(p.P.ast)}</td><td>${c(p.P.pra)}</td><td>${c(p.P.tpm)}</td></tr>`).join('')}</table>
+      ${s.list.map(p => `<tr><td><span class="ent" data-ent="player" data-sp="basket" data-lg="nba" data-n="${esc(p.n)}" title="Voir la fiche du joueur">${esc(p.n)}</span> <span class="muted">${esc(p.pos)} · ${n1(p.pm)} min proj. (${n1(p.m5)} sur 5, ${n1(p.m10)} sur 10)${p.doubt ? ' · ' + esc(p.doubt) : ''}</span></td><td>${c(p.P.pts)}</td><td>${c(p.P.reb)}</td><td>${c(p.P.ast)}</td><td>${c(p.P.pra)}</td><td>${c(p.P.tpm)}</td></tr>`).join('')}</table>
       ${s.out.length ? `<p class="muted">Forfaits : ${esc(s.out.join(', '))}.</p>` : ''}`;
     return `<h4>Joueurs : minutes et lignes</h4>
       <p class="muted">Minutes projetées (les 5 derniers matchs comptent plus), production par minute (10 derniers matchs + saison), vrai taux de réussite sur la ligne (ex. 7/10), puis recalibrage mesuré sur 9 900 lignes réelles (8 au 24/11) : la chance affichée correspond à la réussite réelle à ±1 point. Les rebonds, passes et 3 points sont les plus prévisibles ; points et Pts+Reb+Pas restent proches du hasard (lignes Winamax souvent justes). Compare la ligne Winamax : si elle est différente, la chance change. Prolongation incluse (règle Winamax).</p>

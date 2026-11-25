@@ -11,7 +11,6 @@
   https://vinc-bou.github.io/feuille-du-jour/ (lit en-ligne/dernier.json et en-ligne/alertes.json).
   cache actions pour cache/ et profil-auto/), compos.yml (toutes les 15 min, seulement si un match de la
   sélection est dans 80 min). Résultats en ligne dans en-ligne/ (FEUILLE_RESULTATS), jamais dans resultats/.
-- Alertes téléphone : application ntfy, sujet dans le secret NTFY_TOPIC (copie locale non publiée :
   abonnement-ntfy.txt). Premier essai sur GitHub : 100 paris, 44 matchs en 58 s, ESPN accepte GitHub.
 - Fichiers de l'app versionnés (?v=5 dans index.html) : augmenter à chaque mise à jour.
 ## Tous les matchs des bookmakers : API-Football gratuit (2026-11-06, V1.6)
@@ -148,3 +147,4 @@
 - 25/11 Backtest des poids : MKW 0,7 confirmé (356 matchs rejoués) ; effet compo coupé K=0 (174 matchs, dégradait 0,897->0,911) ; tennis ×0,95->×0,97 (3 150 paris).
 - 25/11 Tennis « gagne au moins un set » ×0,95 (surestimé de 5 pts sur 209 paris, vérifié hors échantillon).
 - 25/11 Pronos joueurs NHL (worker/sports.js nhlProps + serveur.py) : buteur, 1 point, 2/3 tirs ; validé sur 11 544 matchs-joueur, recalibré ; affiché sous chaque match NHL à venir (Matchs).
+- 25/11 Noms cliquables visibles (soulignés vert), sigles (PSG), joueurs des tableaux d'analyse et des analyses gardées du Portefeuille ; absents de la compo/actu retirés du tableau joueurs (joueurs.js).

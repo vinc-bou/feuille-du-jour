@@ -955,7 +955,7 @@ svg.chart { cursor: crosshair; }
 .wal-ask{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 
 /* Fiches équipe / joueur (noms cliquables) */
-.ent{cursor:pointer;text-decoration:underline dotted transparent;text-underline-offset:3px;transition:text-decoration-color .15s}
+.ent{cursor:pointer;text-decoration:underline dotted rgba(62,207,142,.75);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:color .15s}
 .ent:hover{text-decoration-color:var(--accent);color:var(--accent)}
 .fiche .fwait{padding:24px 0;color:var(--muted)}
 .fhead{display:flex;gap:14px;align-items:center;margin-bottom:12px}

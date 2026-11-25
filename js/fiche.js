@@ -207,6 +207,13 @@ App.fiche = (() => {
       const [h, a] = String(b.matchName).split(/\s+-\s+/);
       if (h && a) { if (!m.has(h)) m.set(h, { kind, sp, lg, opp: a }); if (!m.has(a)) m.set(a, { kind, sp, lg, opp: h }); }
       if (b.settle && b.settle.pn && !m.has(b.settle.pn)) m.set(b.settle.pn, { kind: 'player', sp, team: '' });
+      // analyse gardée avec le pari : buteurs des deux équipes, noms courts (PSG…)
+      const an = b.an;
+      if (an && sp === 'soccer') {
+        (an.scorers || []).forEach(x => x && x.name && !m.has(x.name) && m.set(x.name, { kind: 'player', sp, team: '' }));
+        const mh = an.match || {};
+        [[mh.h, mh.a], [mh.a, mh.h]].forEach(([t, o]) => { if (t && t.short && !m.has(t.short)) m.set(t.short, { kind: 'team', sp, lg, opp: o && o.name }); if (t && t.name && !m.has(t.name)) m.set(t.name, { kind: 'team', sp, lg, opp: o && o.name }); });
+      }
     });
     hist = m; namesFor = null; schedule();
   }
@@ -214,15 +221,17 @@ App.fiche = (() => {
     const r = App.ui.result && App.ui.result();
     loadHist();
     if (namesFor && namesFor === (r || 'aucun')) return names;
-    const m = new Map(), add = (n, v) => { n = String(n || '').trim(); if (n.length >= 4 && !m.has(n)) m.set(n, v); };
+    const m = new Map(), add = (n, v) => { n = String(n || '').trim(); if ((n.length >= 4 || /^[A-Z0-9]{3}$/.test(n)) && !m.has(n)) m.set(n, v); }; // sigles : PSG, OM…
     ((r && r.analyses) || []).forEach(a => {
       const x = a && a.match; if (!x) return;
       // tennis : les deux joueurs
       if (x.players && x.players.length === 2) { x.players.forEach((p, i) => add(p.name, { kind: 'player', sp: 'tennis', lg: x.lg, opp: x.players[1 - i].name })); return; }
       if (!x.h || !x.a) return;
       const sp = a.sport === 'soccer' ? 'soccer' : a.sport, lg = x.lg;
+      if (sp === 'soccer') Object.keys((a.compo && a.compo.players) || {}).forEach(n => add(n, { kind: 'player', sp, team: '' }));
+      if (sp === 'soccer') (a.scorers || []).forEach(sc => sc && (sc.pn || sc.name) && add(sc.pn || sc.name, { kind: 'player', sp, team: '' }));
       [[x.h, x.a], [x.a, x.h]].forEach(([s, o]) => { const v = { kind: 'team', sp, lg, opp: o.name };
-        add(s.name, v); if (App.fr && App.fr.team) add(App.fr.team(s.name), v); if (s.short && s.short.length >= 5) add(s.short, v); });
+        add(s.name, v); if (App.fr && App.fr.team) add(App.fr.team(s.name), v); if (s.short && (s.short.length >= 5 || /^[A-Z0-9]{3}$/.test(s.short))) add(s.short, v); });
     });
     [...((r && r.top) || []), ...((r && r.all) || [])].forEach(b => { const pn = b && b.settle && b.settle.pn; if (pn) add(pn, { kind: 'player', sp: b.sport === 'soccer' ? 'soccer' : b.sport, team: '' }); });
     if (hist) hist.forEach((v, k) => add(k, v));
