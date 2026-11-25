@@ -21,6 +21,10 @@ on:
 permissions:
   contents: write
 
+# heure de Paris pour les dates, les horaires des matchs et les notifications (sinon UTC)
+env:
+  TZ: Europe/Paris
+
 concurrency:
   group: cotes
   cancel-in-progress: false
