@@ -9,7 +9,7 @@ App.canaux = (() => {
   const eur = x => `${x >= 0 ? '+' : ''}${x.toFixed(2).replace('.', ',')} u`; // unités : 1 u = 1 % de la bankroll
   const mise = p => p.mise || 1;
   // version de la réparation des pronos manuels : une entrée déjà essayée est retentée quand le lecteur progresse (ex. « joueur décisif »)
-  const REPAIR_VER = 4;
+  const REPAIR_VER = 5;
   const dayKey = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
   const files = new Map(), results = new Map();
   let cache = null, cacheAt = 0;
@@ -193,7 +193,8 @@ App.canaux = (() => {
   async function avecEquipe(d, text, choix) {
     if (!d || !KW.test(text) || (choix && choix.kind === 'aucun')) return { text };
     const t = ' ' + NZ(text) + ' ';
-    const foot = (d.analyses || []).filter(a => a && a.match && a.match.sp === 'soccer' && a.match.h && a.match.a);
+    // seulement les matchs suivis par ESPN (les matchs venus d'API-Football n'ont pas d'effectif ESPN : attente inutile)
+    const foot = (d.analyses || []).filter(a => a && a.match && a.match.sp === 'soccer' && a.match.h && a.match.a && /^\d+$/.test(String(a.match.id)) && /\./.test(a.match.lg || '') && /^\d+$/.test(String(a.match.h.id)));
     const found = [];
     await Promise.all(foot.flatMap(a => [a.match.h, a.match.a].map(async s => {
       const ro = await App.data.soccerRoster(a.match.lg, s.id).catch(() => null);

@@ -1695,6 +1695,8 @@ ${App.compte.html()}
       const tx = document.getElementById('myp-txt'), od = document.getElementById('myp-odd');
       const dy = document.getElementById('myp-day'), img = App.canaux.shotPending();
       const args = [tx && tx.value, od && od.value, dy && dy.value];
+      // la recherche (effectifs, matchs, web) peut prendre quelques secondes : on le montre tout de suite
+      const btn = e.target.closest('[data-myadd]'); btn.disabled = true; btn.textContent = 'Recherche…';
       const res = await App.canaux.addOwn(...args, img).catch(err => 'Erreur : ' + err.message);
       // l'app hésite entre plusieurs noms : elle pose la question (et retiendra la réponse)
       if (res && res.ask) { state.myAsk = { args, ask: res.ask }; state.myMsg = res.q; render(); return; }

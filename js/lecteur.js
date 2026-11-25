@@ -184,7 +184,7 @@
         if (/decisif/.test(tt) || butN) {
           // « joueur décisif » = but OU passe décisive : l'app ne le calcule pas (pas de chance propre), mais elle sait le VÉRIFIER
           // après le match (ESPN : buteur + passeur). La chance affichée est celle que la cote suppose, sans avantage supposé.
-          const nm = (line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/) || []).length ? line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/)[1] : butN ? null : (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){1,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+d[ée]cisif/) || [])[1];
+          const nm = (line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i) || []).length ? line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i)[1] : butN ? null : (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){1,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+d[ée]cisif/) || [])[1];
           const pn = nm && nm.trim().replace(/\s+\d.*$/, '').replace(/(^|\s)\S/g, c => c.toUpperCase());
           if (!pn) { why = butN ? 'buteur : nom du joueur non trouvé' : 'pari « décisif » : nom du joueur non trouvé'; continue; }
           const own0 = mine[0];
