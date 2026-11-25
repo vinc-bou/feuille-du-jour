@@ -44,14 +44,15 @@
     const gpm = Math.max(0.4, pl.reduce((s, p) => s + (p.s.totalGoals || 0), 0) / games);
     const lam = k === 'h' ? ((a.compo && a.compo.lh) || a.lh) : ((a.compo && a.compo.la) || a.la);
     const fG = clamp(lam / gpm, 0.5, 2), fS = Math.pow(clamp(lam / gpm, 0.6, 1.6), 0.7);
-    const out = [], hurt = [];
+    const out = [], hurt = [], gone = [];
     const CP = (a.compo && a.compo.players) || {};
     const stOf = n => { const k = Object.keys(CP).find(x => App.extras && App.extras.sameName ? App.extras.sameName(x, n) : x === n); return k ? CP[k] : ''; };
     pl.forEach(p => {
       const s = p.s, app = s.appearances || 0; if (app < 2 || p.pos === 'G') return;
-      if (p.inj.length) { hurt.push(`${p.n} (${p.inj[0]})`); return; }
+      const share = Math.max(0, app - (s.subIns || 0)) / games;
+      if (p.inj.length) { hurt.push(`${p.n} (${p.inj[0]})`); if (share >= 0.4) gone.push({ n: p.n, pos: p.pos, share, att: ((s.totalShots || 0) + 3 * (s.totalGoals || 0) + 2 * (s.goalAssists || 0)) / app }); return; }
       const st = stOf(p.n);
-      if (st === 'Absent') { hurt.push(`${p.n} (absent selon ${a.compo && a.compo.src === 'actu' ? 'l’actualité' : 'la compo'})`); return; }
+      if (st === 'Absent') { if (share >= 0.4) gone.push({ n: p.n, pos: p.pos, share, att: ((s.totalShots || 0) + 3 * (s.totalGoals || 0) + 2 * (s.goalAssists || 0)) / app }); hurt.push(`${p.n} (absent selon ${a.compo && a.compo.src === 'actu' ? 'l’actualité' : 'la compo'})`); return; }
       const pr = PRIOR[p.pos] || PRIOR.M, K = 3;
       const r = x => ((s[x.k] || 0) + pr[x.p] * K) / (app + K);
       const gR = r({ k: 'totalGoals', p: 'g' }), aR = r({ k: 'goalAssists', p: 'a' }), shR = r({ k: 'totalShots', p: 'sh' }), sotR = r({ k: 'shotsOnTarget', p: 'sot' });
@@ -64,14 +65,26 @@
         pG: T(1 - Math.exp(-gR * fG * play)), pD: T(1 - Math.exp(-(gR + aR) * fG * play)),
         pSot: T(1 - Math.exp(-mSot)), pSh2: T(1 - Math.exp(-mSh) * (1 + mSh)) });
     });
+    // remplaçant probable d'un titulaire absent : même poste, disponible ; compo connue = le titulaire du jour qui joue d'habitude le moins,
+    // sinon le joueur du poste qui commence le plus de matchs sans être titulaire régulier
+    const used = new Set(), reps = [];
+    gone.sort((x, y) => y.share - x.share).slice(0, 3).forEach(g => {
+      const pool = out.filter(p => p.pos === g.pos && !used.has(p.n));
+      const sh = p => p.starts / games, att = p => (p.sh + 3 * p.g + 2 * p.as) / p.app;
+      // ressemblance : même rôle offensif (tirs, buts, passes décisives par match) ; ESPN ne donne que D / M / A comme poste
+      const fit = p => sh(p) - 0.35 * Math.abs(att(p) - g.att);
+      const c = pool.filter(p => p.st === 'Titulaire').sort((x, y) => sh(x) - sh(y))[0] || pool.filter(p => p.st !== 'Remplaçant' && sh(p) < 0.55).sort((x, y) => fit(y) - fit(x))[0];
+      if (c) { used.add(c.n); reps.push({ out: g.n, in: c.n, sure: c.st === 'Titulaire' }); }
+    });
     out.sort((x, y) => y.pSh2 + y.pG - x.pSh2 - x.pG);
-    return { team: t.short, list: out.slice(0, 6), hurt: hurt.slice(0, 6), fG };
+    return { team: t.short, list: out.slice(0, 6), hurt: hurt.slice(0, 6), fG, reps };
   }
   function soccerHtml(a, S) {
     const tbl = s => !s ? '' : `<h5>${esc(App.fr.team(s.team))}</h5>
       <table class="mini jt"><tr><th>Joueur</th><th class="n">Buteur</th><th class="n">Décisif</th><th class="n">1 tir cadré</th><th class="n">2 tirs ou +</th></tr>
       ${s.list.map(p => `<tr><td><span class="ent" data-ent="player" data-sp="soccer" data-n="${esc(p.n)}" data-team="${esc(s.team)}" title="Voir la fiche du joueur">${esc(p.n)}</span> <span class="muted">${p.pos} · ${p.g} b, ${p.as} pd, ${n1(p.sh / p.app)} tirs/m${p.st === 'Titulaire' ? ' · titulaire' : p.st === 'Remplaçant' ? ' · remplaçant' : p.st === 'Incertain' ? ' · incertain' : p.pStart < 0.6 ? ' · souvent remplaçant' : ''}</span></td><td class="n">${cell(p.pG)}</td><td class="n">${cell(p.pD)}</td><td class="n">${cell(p.pSot)}</td><td class="n">${cell(p.pSh2)}</td></tr>`).join('')}</table>
-      ${s.hurt.length ? `<p class="muted">Absents ou blessés (retirés du tableau) : ${esc(s.hurt.join(', '))}.</p>` : ''}`;
+      ${s.hurt.length ? `<p class="muted">Absents ou blessés (retirés du tableau) : ${esc(s.hurt.join(', '))}.</p>` : ''}
+      ${(s.reps || []).map(r => `<p class="jrep">❌ <b>${esc(r.out)}</b> → ${r.sure ? 'remplacé par' : 'remplaçant probable :'} <b>${esc(r.in)}</b> <button class="wal-play" data-repo="${esc(r.out)}" data-repi="${esc(r.in)}" data-rept="${esc(s.team)}">Comparer les profils</button></p>`).join('')}`;
     return `<h4>Joueurs : buteur, décisif, tirs</h4>
       <p class="muted">Chances calculées sur la saison de chaque joueur (lissées s’il a peu joué), ses chances d’être titulaire et les buts attendus de son équipe aujourd’hui (×${n1(S.h ? S.h.fG : 1)} / ×${n1(S.a ? S.a.fG : 1)} par rapport à sa moyenne). Sous chaque chance : la cote à partir de laquelle le pari vaut le coup. Joueur absent de la feuille de match = pari remboursé. Les remplaçants : attendre la compo officielle.</p>
       ${tbl(S.h)}${tbl(S.a)}`;

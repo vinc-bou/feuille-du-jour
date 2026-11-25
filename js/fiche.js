@@ -160,16 +160,20 @@ App.fiche = (() => {
   }
   // comparaison avec un autre joueur (mêmes statistiques, par 90 minutes et centiles)
   const cmpBase = new Map();
-  async function compare(id1, name2, out) {
+  async function compare(id1, name2, out, team2) {
     out.innerHTML = wait('Recherche de ' + name2 + '…');
-    const s2 = best(await suggest(name2, 'player'), name2);
+    const s2 = best(await suggest(name2, 'player'), name2, team2);
     if (!s2) { out.innerHTML = `<p class="why">Joueur introuvable : « ${esc(name2)} ».</p>`; return; }
     const [j1, j2] = await Promise.all([fm(`data/playerData?id=${id1}`), fm(`data/playerData?id=${s2.id}`)]);
     if (!j1 || !j2) { out.innerHTML = '<p class="why">Données indisponibles.</p>'; return; }
     const m1 = statMap(j1), m2 = statMap(j2);
     const keys = PIZZA[roleOf((((j1.positionDescription || {}).primaryPosition) || {}).label)].filter(k => m1.has(k) && m2.has(k));
     const cell = i => `${n1(i.per90 != null && !/accuracy|rate|%/i.test(i.title) ? i.per90 : +i.statValue, 2)} <b class="num pc ${pctCls(i.percentileRank)}">${Math.round(i.percentileRank)}</b>`;
-    out.innerHTML = `<div class="fcmpw"><div>${pizza(keys.map(k => ({ t: fr(k), v: m1.get(k).percentileRank })), 300)}<div class="fcn">${esc(j1.name)}</div></div><div>${pizza(keys.map(k => ({ t: fr(k), v: m2.get(k).percentileRank })), 300)}<div class="fcn">${esc(j2.name)}</div></div></div>
+    // ce que l'équipe perd / gagne au change (écart de centile d'au moins 20)
+    const diff = keys.map(k => ({ t: fr(k), d: m2.get(k).percentileRank - m1.get(k).percentileRank })).filter(x => Math.abs(x.d) >= 20).sort((a, b) => a.d - b.d);
+    const lose = diff.filter(x => x.d < 0), gain = diff.filter(x => x.d > 0).reverse();
+    const sum = diff.length ? `<p class="why"><b>Avec ${esc(j2.name)} à la place de ${esc(j1.name)}</b>${lose.length ? `moins de : ${lose.map(x => `${esc(x.t)} (${Math.round(x.d)})`).join(', ')}` : ''}${lose.length && gain.length ? ' ; ' : ''}${gain.length ? `plus de : ${gain.map(x => `${esc(x.t)} (+${Math.round(x.d)})`).join(', ')}` : ''}.</p>` : `<p class="why">Profils proches : pas d’écart de 20 points de centile ou plus.</p>`;
+    out.innerHTML = sum + `<div class="fcmpw"><div>${pizza(keys.map(k => ({ t: fr(k), v: m1.get(k).percentileRank })), 300)}<div class="fcn">${esc(j1.name)}</div></div><div>${pizza(keys.map(k => ({ t: fr(k), v: m2.get(k).percentileRank })), 300)}<div class="fcn">${esc(j2.name)}</div></div></div>
       <div class="ftab"><table class="mini"><tr><th>Par 90 min · centile</th><th>${esc(j1.name)}</th><th>${esc(j2.name)}</th></tr>${keys.map(k => { const a = m1.get(k).percentileRank, b = m2.get(k).percentileRank;
         return `<tr><td>${esc(fr(k))}</td><td class="num ${a > b ? 'cw' : ''}">${cell(m1.get(k))}</td><td class="num ${b > a ? 'cw' : ''}">${cell(m2.get(k))}</td></tr>`; }).join('')}</table></div>
       <p class="muted" style="font-size:12px">Chaque centile compare le joueur aux joueurs de SON poste et de SON championnat (FotMob).</p>`;
@@ -287,6 +291,18 @@ App.fiche = (() => {
     }
     return `<p class="why">${esc(name)} n’apparaît pas dans les classements ATP / WTA publiés.</p>`;
   }
+
+  // absent → remplaçant (analyse du match) : les deux roues et ce qui change
+  document.addEventListener('click', async e => {
+    const b = e.target.closest && e.target.closest('[data-repo]'); if (!b) return;
+    const hd = `<div class="shhead"><div class="shsub">Absent et remplaçant</div><div class="shtitle">${esc(b.dataset.repo)} → ${esc(b.dataset.repi)}</div></div>`;
+    App.ui.sheet(hd, `<div class="fiche"><div class="fcmpout">${wait('Recherche…')}</div></div>`);
+    const s1 = best(await suggest(b.dataset.repo, 'player'), b.dataset.repo, b.dataset.rept);
+    const box = document.querySelector('.fiche .fcmpout'); if (!box) return;
+    if (!s1) { box.innerHTML = `<p class="why">Joueur introuvable : « ${esc(b.dataset.repo)} ».</p>`; return; }
+    await compare(s1.id, b.dataset.repi, box, b.dataset.rept);
+    box.insertAdjacentHTML('beforeend', '<p class="muted" style="font-size:12px">Remplaçant probable : même poste, d’après la compo officielle si elle est connue, sinon le joueur du poste qui joue le plus sans être titulaire habituel. Affichage seulement : les chances du match ne changent pas (à valider par un test sur les matchs passés).</p>');
+  });
 
   /* ---------- FOOT : face-à-face des deux équipes (roues FotMob + tableau calculé sur leurs matchs de la saison) ---------- */
   const TW = [['rating_team', 'Note'], ['goals_team_match', 'Buts'], ['expected_goals_team', 'xG'], ['ontarget_scoring_att_team', 'Tirs cadrés'], ['big_chance_team', 'Grosses occasions'],

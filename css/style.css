@@ -1033,3 +1033,4 @@ svg.chart { cursor: crosshair; }
 .fface tr.fsep td{font-weight:700;padding-top:10px;color:var(--muted,#8a94a6);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
 .fface td:first-child{white-space:normal}
 .fcn .fimg{vertical-align:middle;margin-right:4px}
+.jrep{margin:6px 0;font-size:13px}.jrep .wal-play{margin-left:6px;padding:2px 8px;font-size:12px}
