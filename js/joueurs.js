@@ -88,29 +88,32 @@
       const evs = [];
       ((g.seasonTypes || [])[0] ? g.seasonTypes[0].categories || [] : []).forEach(c => (c.events || []).forEach(e => evs.push(e)));
       const date = e => Date.parse(((g.events || {})[e.eventId] || {}).gameDate || 0) || 0;
-      const games = evs.filter(e => +e.stats[iM] > 0 && date(e) < a.match.ts).sort((u, v) => date(v) - date(u)).slice(0, 10)
+      const season = evs.filter(e => +e.stats[iM] > 0 && date(e) < a.match.ts).sort((u, v) => date(v) - date(u))
         .map(e => ({ min: +e.stats[iM], pts: +e.stats[iP], reb: +e.stats[iR], ast: +e.stats[iA], tpm: +(String(e.stats[i3] || '0').split('-')[0]) }));
+      const games = season.slice(0, 10);
       if (games.length < 4) return null;
       const avg = (l, kk) => l.reduce((s, z) => s + z[kk], 0) / l.length;
       const m10 = avg(games, 'min'), m5 = avg(games.slice(0, 5), 'min');
       if (m10 < 16) return null;
       const pm = clamp(0.6 * m5 + 0.4 * m10, 0, 44) * (b2b ? 0.95 : 1);
-      const proj = kk => avg(games, kk) / m10 * pm * (kk === 'pts' ? f : 1);
+      /* Validé sur 9 900 lignes réelles (8 au 24/11/2026, journaux ESPN) : production par minute = 40 % les 10 derniers matchs + 60 %
+         la saison, écart type de la saison ×1,3 (au moins √projection ×1,1), puis recalibrage par statistique (ajusté sur la 1re moitié,
+         vérifié sur la 2e : prévu = réel à ±1 point). Points et Pts+Reb+Pas : presque aucun avantage sur le hasard ; rebonds, passes et
+         3 points : vrai signal. */
+      const val = (z, kk) => kk === 'pra' ? z.pts + z.reb + z.ast : z[kk];
+      const sMin = season.reduce((s2, z) => s2 + z.min, 0), gMin = games.reduce((s2, z) => s2 + z.min, 0);
+      const proj = kk => (0.4 * games.reduce((s2, z) => s2 + val(z, kk), 0) / gMin + 0.6 * season.reduce((s2, z) => s2 + val(z, kk), 0) / sMin) * pm * (kk === 'pts' || kk === 'pra' ? f : 1);
+      const CAL = { pts: [0.6, 0.02], reb: [0.7, 0.04], ast: [0.85, 0.12], tpm: [1.2, -0.18], pra: [0.4, 0.04] };
       const prop = kk => {
-        const pr = proj(kk), vals = games.map(z => kk === 'pra' ? z.pts + z.reb + z.ast : z[kk]);
-        const mean = vals.reduce((s, v) => s + v, 0) / vals.length;
-        const sd = Math.max(Math.sqrt(vals.reduce((s, v) => s + (v - mean) ** 2, 0) / vals.length), 0.25 * pr, 1);
+        const pr = proj(kk), vals = games.map(z => val(z, kk)), sv = season.map(z => val(z, kk));
+        const mean = sv.reduce((s2, v) => s2 + v, 0) / sv.length;
+        const sd = Math.max(1.3 * Math.sqrt(sv.reduce((s2, v) => s2 + (v - mean) ** 2, 0) / sv.length), 1.1 * Math.sqrt(Math.max(pr, 0.1)), 1);
         const line = Math.floor(pr) - 0.5 < 0.5 ? 0.5 : Math.floor(pr) - 0.5;
-        const z = (pr - line) / sd, pN = 0.5 * (1 + erf(z / Math.SQRT2));
-        const hit = vals.filter(v => v > line).length;
-        return { pr, line, hit, n: vals.length, p: T(clamp(0.65 * pN + 0.35 * (hit + 1) / (vals.length + 2), 0.02, 0.98)) }; // calcul + réussite réelle
+        const pN = 0.5 * (1 + erf((pr - line) / sd / Math.SQRT2)), hit = vals.filter(v => v > line).length;
+        const p0 = clamp(0.65 * pN + 0.35 * (hit + 1) / (vals.length + 2), 0.03, 0.97), [ca, cb] = CAL[kk];
+        return { pr, line, hit, n: vals.length, p: clamp(1 / (1 + Math.exp(-(ca * Math.log(p0 / (1 - p0)) + cb))), 0.02, 0.95), weak: kk === 'pts' || kk === 'pra' };
       };
-      const pra = { pr: proj('pts') + proj('reb') + proj('ast') };
-      const P = { pts: prop('pts'), reb: prop('reb'), ast: prop('ast'), tpm: prop('tpm') };
-      const vals = games.map(z => z.pts + z.reb + z.ast), line = Math.floor(pra.pr) - 0.5;
-      const mean = vals.reduce((s, v) => s + v, 0) / vals.length, sd = Math.max(Math.sqrt(vals.reduce((s, v) => s + (v - mean) ** 2, 0) / vals.length), 0.2 * pra.pr);
-      const hitP = vals.filter(v => v > line).length;
-      P.pra = { pr: pra.pr, line, hit: hitP, n: vals.length, p: T(clamp(0.65 * 0.5 * (1 + erf((pra.pr - line) / sd / Math.SQRT2)) + 0.35 * (hitP + 1) / (vals.length + 2), 0.02, 0.98)) };
+      const P = { pts: prop('pts'), reb: prop('reb'), ast: prop('ast'), tpm: prop('tpm'), pra: prop('pra') };
       return { n: x.displayName, pos: (x.position && x.position.abbreviation) || '', doubt: st || '', m10, m5, pm, P };
     }));
     const ok = players.filter(p => p && !p.out).sort((u, v) => v.pm - u.pm).slice(0, 8);
@@ -119,13 +122,13 @@
   function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
     return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); }
   function nbaHtml(a, S) {
-    const c = q => q ? `plus de ${n1(q.line)} : <b>${pct(q.p)}</b> <span class="muted">(${q.hit}/${q.n} réussis, proj. ${n1(q.pr)}, ≥ ${od(minOdd(q.p))})</span>` : '';
+    const c = q => q ? `${q.weak ? '<span class="muted" title="Peu prévisible : mesuré presque au niveau du hasard">' : '<span>'}plus de ${n1(q.line)} : <b>${pct(q.p)}</b> <span class="muted">(${q.hit}/${q.n} réussis, proj. ${n1(q.pr)}, ≥ ${od(minOdd(q.p))})</span></span>` : '';
     const tbl = s => !s ? '' : `<h5>${esc(App.fr.team(s.team))}${s.b2b ? ' · 2e match en 2 soirs : minutes −5 %' : ''}${Math.abs(s.f - 1) >= 0.02 ? ` · production ×${n1(s.f)} (points attendus ce soir face à sa moyenne)` : ''}</h5>
       <table class="mini jt"><tr><th>Joueur</th><th>Points</th><th>Rebonds</th><th>Passes</th><th>Pts+Reb+Pas</th><th>3 points</th></tr>
       ${s.list.map(p => `<tr><td>${esc(p.n)} <span class="muted">${esc(p.pos)} · ${n1(p.pm)} min proj. (${n1(p.m5)} sur 5, ${n1(p.m10)} sur 10)${p.doubt ? ' · ' + esc(p.doubt) : ''}</span></td><td>${c(p.P.pts)}</td><td>${c(p.P.reb)}</td><td>${c(p.P.ast)}</td><td>${c(p.P.pra)}</td><td>${c(p.P.tpm)}</td></tr>`).join('')}</table>
       ${s.out.length ? `<p class="muted">Forfaits : ${esc(s.out.join(', '))}.</p>` : ''}`;
     return `<h4>Joueurs : minutes et lignes</h4>
-      <p class="muted">Sur les 10 derniers matchs joués de chaque joueur : minutes projetées (les 5 derniers comptent plus), production par minute, et le vrai taux de réussite sur la ligne (ex. 7/10) ; la chance affichée mélange les deux (65 % calcul, 35 % réussite réelle). Compare la ligne Winamax : si elle est différente, la chance change. Prolongation incluse (règle Winamax).</p>
+      <p class="muted">Minutes projetées (les 5 derniers matchs comptent plus), production par minute (10 derniers matchs + saison), vrai taux de réussite sur la ligne (ex. 7/10), puis recalibrage mesuré sur 9 900 lignes réelles (8 au 24/11) : la chance affichée correspond à la réussite réelle à ±1 point. Les rebonds, passes et 3 points sont les plus prévisibles ; points et Pts+Reb+Pas restent proches du hasard (lignes Winamax souvent justes). Compare la ligne Winamax : si elle est différente, la chance change. Prolongation incluse (règle Winamax).</p>
       ${tbl(S.h)}${tbl(S.a)}`;
   }
 
