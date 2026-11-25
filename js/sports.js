@@ -68,6 +68,7 @@
         const home = hockey ? match.home : match.teams.home;
         const away = hockey ? match.away : match.teams.away;
         const row = add(list, 'div', '', 'hc');
+        add(row, 'i', '', 'hs').setAttribute('aria-hidden', 'true');
         const body = add(row, 'div', '', 'hb');
         add(body, 'div', home.name + ' – ' + away.name, 'ht');
         const status = hockey ? match.status : match.status.short;
