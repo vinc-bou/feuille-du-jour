@@ -20,7 +20,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'cache', 'api')
 PUB = os.path.join(ROOT, os.environ.get('FEUILLE_RESULTATS', 'resultats'))
 TZ = 'Europe/Paris'
-RESERVE = 3  # requêtes gardées en réserve par sport
+# requêtes gardées le matin pour relever dans la journée les scores des matchs déjà joués (mode --scores, toutes les 30 min)
+RESERVE = int(os.environ.get('API_RESERVE', '15'))
 
 SPORTS = {
     'soccer': 'v3.football.api-sports.io',
@@ -305,8 +306,12 @@ def soccer(c, day, prev):
         r = d.get('response') or []
         if r:
             m['markets'] = consensus(r[0].get('bookmakers') or [], 'soccer')
+    return list(matches.values()), soccer_scores((res.get('response') or []) + (fx.get('response') or [])), total
+
+
+def soccer_scores(resp):
     scores = {}
-    for f in (res.get('response') or []) + (fx.get('response') or []):
+    for f in resp:
         st = f['fixture']['status']['short']
         if st in ('FT', 'AET', 'PEN'):
             ht = f['score'].get('halftime') or {}
@@ -315,7 +320,7 @@ def soccer(c, day, prev):
                                                       'h1': ht.get('home'), 'a1': ht.get('away')}
         elif st in ('PST', 'CANC', 'ABD', 'AWD', 'WO'):
             scores[f'soccer|{f["fixture"]["id"]}'] = {'st': st}
-    return list(matches.values()), scores, total
+    return scores
 
 
 def other(c, sport, day, prev):
@@ -343,9 +348,13 @@ def other(c, sport, day, prev):
         r = (d.get('response') or [])
         if r:
             m['markets'] = consensus(r[0].get('bookmakers') or [], sport)
-    scores = {}
     res = c.get(f'/games?date={prev}&timezone={TZ}') or {}
-    for x in (res.get('response') or []) + (g.get('response') or []):
+    return games, other_scores(sport, (res.get('response') or []) + (g.get('response') or []))
+
+
+def other_scores(sport, resp):
+    scores = {}
+    for x in resp:
         st = (x.get('status') or {}).get('short')
         sc = x.get('scores') or {}
 
@@ -367,13 +376,86 @@ def other(c, sport, day, prev):
             scores[f'{sport}|{x["id"]}'] = e
         elif st in ('POST', 'CANC', 'ABD', 'AWD', 'WO', 'PST'):
             scores[f'{sport}|{x["id"]}'] = {'st': st}
-    return games, scores
+    return scores
+
+
+def refresh_scores(k):
+    """Dans la journée : scores des matchs API-Football (hors ESPN) commencés depuis plus de 1 h 50 et encore sans score.
+    Une requête par sport concerné au plus toutes les 50 minutes, sur la réserve gardée le matin (voir RESERVE)."""
+    sc_path = os.path.join(PUB, 'scores-api.json')
+    at_path = os.path.join(PUB, 'scores-api-at.json')
+    try:
+        with open(sc_path, encoding='utf-8') as f:
+            scores = json.load(f)
+    except Exception:
+        scores = {}
+    try:
+        with open(at_path, encoding='utf-8') as f:
+            last = json.load(f)
+    except Exception:
+        last = {}
+    now = time.time() * 1000
+    todo = {}
+    for back in (0, 1):
+        day = time.strftime('%Y%m%d', time.localtime(time.time() - back * 86400))
+        try:
+            with open(os.path.join(PUB, day + '.json'), encoding='utf-8') as f:
+                an = json.load(f).get('analyses') or []
+        except Exception:
+            continue
+        for a in an:
+            m = (a or {}).get('match') or {}
+            mid = str(m.get('id') or '')
+            if m.get('src') != 'api' or not mid.startswith('api:'):
+                continue
+            _, sport, num = mid.split(':', 2)
+            if sport not in SPORTS or f'{sport}|{num}' in scores or not (now - 30 * 3600e3 < (m.get('ts') or 0) < now - 110 * 60e3):
+                continue
+            todo.setdefault(sport, {})[num] = m['ts']
+    n = 0
+    for sport, ids in todo.items():
+        if time.time() - last.get(sport, 0) < 50 * 60:
+            continue
+        c = Client(SPORTS[sport], k)
+        c.remaining = 99  # la réserve du matin est faite pour ça
+        global RESERVE
+        RESERVE = 0
+        if sport == 'soccer':
+            got = {}
+            nums = list(ids)
+            for i in range(0, len(nums), 20):
+                d = c.get('/fixtures?ids=' + '-'.join(nums[i:i + 20]))
+                if d:
+                    got.update(soccer_scores(d.get('response') or []))
+        else:
+            days = sorted({time.strftime('%Y-%m-%d', time.localtime(ts / 1000)) for ts in ids.values()})
+            got = {}
+            for dd in days:
+                d = c.get(f'/games?date={dd}&timezone={TZ}')
+                if d:
+                    got.update(other_scores(sport, d.get('response') or []))
+        last[sport] = time.time()
+        new = {kk: v for kk, v in got.items() if kk not in scores}
+        scores.update(got)
+        n += len(new)
+        print(f'{sport} : {len(ids)} matchs sans score, {len(new)} scores ajoutés ({c.used} requêtes, reste {c.remaining})', flush=True)
+    if todo:
+        with open(sc_path, 'w', encoding='utf-8') as f:
+            json.dump(scores, f, ensure_ascii=False, separators=(',', ':'))
+        with open(at_path, 'w', encoding='utf-8') as f:
+            json.dump(last, f)
+    else:
+        print('Aucun match API-Football en attente de score.')
+    return n
 
 
 def main():
     k = key()
     if not k:
         print('Pas de clé API-Football : collecte ignorée.')
+        return
+    if '--scores' in sys.argv:
+        refresh_scores(k)
         return
     if len(sys.argv) > 1 and sys.argv[1].isdigit():
         d = sys.argv[1]

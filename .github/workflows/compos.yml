@@ -77,8 +77,13 @@ jobs:
           PULSESCORE_KEY: ${{ secrets.PULSESCORE_KEY }}
         run: python cotes_api.py --cloture
 
+      - name: Scores des matchs API-Football déjà joués (pour régler les paris dans la journée)
+        continue-on-error: true
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+        run: python3 collecte_api.py --scores
+
       - name: Enregistrement des alertes
-        if: steps.besoin.outputs.go == '1'
         run: |
           git config user.name "feuille-du-jour"
           git config user.email "feuille-du-jour@users.noreply.github.com"
