@@ -19,11 +19,17 @@ App.marche = (() => {
     return null;
   }
   const load = day => fetchFirst([`/api/marche?day=${day}`]);
-  let scoresCache = null;
+  let scoresCache = null, scoresAt = 0;
+  // les scores finaux (handball, hockey, volley, petits championnats) sont republiés chaque nuit : on ne garde pas une copie
+  // plus vieille que 5 minutes, sinon une page ouverte la veille ne verrait jamais les résultats du matin
   async function scores() {
-    if (!scoresCache) scoresCache = (await fetchFirst(['/api/scores-api', 'en-ligne/scores-api.json'])) || {};
+    if (!scoresCache || Date.now() - scoresAt > 5 * 60000) {
+      const j = await fetchFirst(['/api/scores-api', 'en-ligne/scores-api.json']);
+      if (j) { scoresCache = j; scoresAt = Date.now(); } else if (!scoresCache) scoresCache = {};
+    }
     return scoresCache;
   }
+  const resetScores = () => { scoresAt = 0; };
 
   /* ---------- Libellés ---------- */
   function labelSoccer(s, H, A) {
@@ -151,5 +157,5 @@ App.marche = (() => {
   // pour les analyses déjà enregistrées (analyse « marché » d'un match jamais proposé par Winamax)
   const exclu = a => a.analysisType === 'marche' && a.match && a.match.h &&
     (horsWinamax({ league: { country: a.country, name: a.comp }, h: a.match.h, a: a.match.a }) || !App.winamax.compOk(a));
-  return { load, build, marketFor, settle, exclu, SPORT };
+  return { load, build, marketFor, settle, exclu, SPORT, resetScores };
 })();

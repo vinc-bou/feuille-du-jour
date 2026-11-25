@@ -484,6 +484,7 @@ App.engine = (() => {
 
   async function settleAll(onStep) {
     const now = Date.now();
+    App.marche.resetScores(); // repart des derniers scores publiés (jamais ceux gardés en mémoire depuis l'ouverture de la page)
     const entries = (await App.db.all('history')).filter(([, v]) => v.result === null);
     const cache = new Map();
     let n = 0;
