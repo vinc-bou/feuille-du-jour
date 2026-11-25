@@ -74,7 +74,11 @@ App.canaux = (() => {
     if (!p || !p.ref) return;
     const day = dayKey(p.at), bet = betOf(p, p.canal), k = mineKey(day, bet.id), v = await App.db.get('history', k);
     if (v && v.played) await App.db.del('history', k);
-    else await addBet(day, bet, { src: 'canal', canal: p.canal });
+    else {
+      const d = await analyse(day); // photo de l'analyse du match : l'analyse approfondie reste visible dans le détail du pari
+      if (d && p.ai != null && d.analyses[p.ai]) bet.an = App.engine.snap(d.analyses[p.ai]);
+      await addBet(day, bet, { src: 'canal', canal: p.canal });
+    }
   }
   // capture d'écran du pari : réduite (1000 px, JPEG) pour rester légère dans l'historique synchronisé
   function shrink(file) {
@@ -163,6 +167,16 @@ App.canaux = (() => {
           try { await addOwn(text, odd, jour, file, { reread: true, res }); n++; }
           catch (e) { await App.db.put('history', k, { ...v, reread: true }); }
         } catch (e) { await keep(); }
+      }
+      // paris reconnus ajoutés avant l'enregistrement de l'analyse : on rattache l'analyse du match (archive du jour) à leur détail
+      const sans = (await App.db.all('history')).filter(([k, v]) => (v.src === 'perso' || v.src === 'canal') && !v.manual && v.bet && !v.bet.an && v.bet.ref && v.bet.ref.id && !v.anTried);
+      for (const [k, v] of sans) {
+        try {
+          const d = await analyse(v.day);
+          const a = d && d.analyses.find(x => x.match && String(x.match.id) === String(v.bet.ref.id));
+          if (a) { v.bet.an = App.engine.snap(a); n++; }
+          v.anTried = true; await App.db.put('history', k, v);
+        } catch (e) { /* on réessaiera */ }
       }
     } finally { repairing = false; }
     return n;

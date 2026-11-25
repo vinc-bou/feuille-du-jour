@@ -477,8 +477,19 @@ App.engine = (() => {
     const nz = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const want = nz(b.settle.pn).split(/[^a-z]+/).filter(w => w.length >= 3);
     if (!want.length) return null;
-    return j.keyEvents.some(e => e.scoringPlay && !/own goal/i.test((e.type && e.type.text) || '')
-      && (e.participants || []).slice(0, 2).some(p => { const n = nz(p.athlete && p.athlete.displayName); return want.every(w => n.includes(w)); }));
+    const isMe = p => { const n = nz(p && p.athlete && p.athlete.displayName); return want.every(w => n.includes(w)); };
+    // Règlement Winamax : « le joueur sera décisif : il marquera au moins un but ou fera au moins une passe décisive (hors
+    // prolongations et TAB). Le pari est annulé si le joueur ne joue pas. » -> remboursé si le joueur n'est ni titulaire ni entré.
+    const roster = (j.rosters || []).flatMap(r => r.roster || []);
+    if (roster.length) {
+      const me = roster.find(isMe);
+      if (!me) return null; // joueur introuvable dans les effectifs (nom différent) : on ne devine pas
+      const apps = ((me.stats || []).find(s => s.name === 'appearances') || {}).value;
+      if (!(me.starter || me.subbedIn || apps > 0)) return 'void';
+    }
+    // temps réglementaire seulement (période 1 et 2, arrêts de jeu compris) ; but contre son camp exclu ; passeur = 2e participant
+    return j.keyEvents.some(e => e.scoringPlay && !/own goal/i.test((e.type && e.type.text) || '') && ((e.period && e.period.number) || 1) <= 2
+      && (e.participants || []).slice(0, 2).some(isMe));
   }
   async function settleBet(b, cache) {
     if (b.settle && b.settle.k === 'decisif') return settleDecisif(b);
