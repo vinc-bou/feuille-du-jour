@@ -231,6 +231,30 @@ App.fiche = (() => {
       ${ents.map((e, i) => `<tr class="${isMe(e) ? 'me' : ''}"><td class="num">${st(e, 'playoffSeed') || i + 1}</td><td>${img(((e.team.logos || [])[0] || {}).href)}${esc(e.team.displayName)}</td><td class="num">${st(e, 'overall') || `${st(e, 'wins')}-${st(e, 'losses')}`}</td><td class="num">${st(e, 'winPercent')}</td><td class="num">${st(e, 'avgPointsFor')}</td><td class="num">${st(e, 'avgPointsAgainst')}</td><td class="num">${st(e, 'differential')}</td><td class="num">${st(e, 'streak')}</td><td class="num">${st(e, 'Home')}</td><td class="num">${st(e, 'Road')}</td></tr>`).join('')}</table></div>
       <p class="muted" style="font-size:12px">Données ESPN.</p>`;
   }
+  // NBA : roue des centiles face aux joueurs du même poste (arrières, ailiers, pivots), moyennes de la saison ESPN (gratuit)
+  let nbaAll = null;
+  const NBA_K = [['avgPoints', 'Points'], ['avgRebounds', 'Rebonds'], ['avgAssists', 'Passes'], ['avgThreePointFieldGoalsMade', '3 pts réussis'], ['threePointFieldGoalPct', '3 pts %'],
+    ['fieldGoalPct', 'Adresse tirs'], ['avgFreeThrowsAttempted', 'Lancers obtenus'], ['freeThrowPct', 'Lancers %'], ['avgSteals', 'Interceptions'], ['avgBlocks', 'Contres'], ['avgTurnovers', 'Balles perdues', 1], ['avgMinutes', 'Minutes']];
+  async function nbaWheel(id) {
+    if (!nbaAll) nbaAll = espn('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?limit=500').then(j => {
+      const idx = {}; (j.categories || []).forEach(c => (c.names || []).forEach((n, i) => { idx[n] = [c.name, i]; }));
+      return (j.athletes || []).map(a => { const cat = {}; (a.categories || []).forEach(c => { cat[c.name] = c.totals || c.values; });
+        const v = {}; Object.entries(idx).forEach(([n, [c, i]]) => { v[n] = +((cat[c] || [])[i]); });
+        return { id: String(a.athlete.id), n: a.athlete.displayName, pos: ((a.athlete.position || {}).abbreviation || 'F')[0], v }; });
+    });
+    const all = await nbaAll; if (!all) return '';
+    const me = all.find(x => x.id === String(id)); if (!me) return '';
+    const peers = all.filter(x => x.pos === me.pos && x.v.gamesPlayed >= 5 && x.v.avgMinutes >= 12);
+    const pct = (k, inv) => { const m = me.v[k]; if (!isFinite(m) || peers.length < 10) return null; const below = peers.filter(x => inv ? x.v[k] > m : x.v[k] < m).length, eq = peers.filter(x => x.v[k] === m).length; return 100 * (below + eq / 2) / peers.length; };
+    const items = NBA_K.map(([k, t, inv]) => ({ k, t, v: pct(k, inv), raw: me.v[k] })).filter(x => x.v != null);
+    if (items.length < 6) return '';
+    const top = items.filter(x => x.v >= 80).sort((a, b) => b.v - a.v).slice(0, 5), low = items.filter(x => x.v <= 25 && x.k !== 'avgMinutes').sort((a, b) => a.v - b.v).slice(0, 4);
+    const POSN = { G: 'arrières', F: 'ailiers', C: 'pivots' }[me.pos] || 'joueurs du poste';
+    return `<div class="fscout"><div class="fpz">${pizza(items)}<p class="muted">Centiles face aux ${peers.length} ${POSN} de NBA (au moins 5 matchs et 12 min). 100 = le meilleur, 50 = la moyenne. Balles perdues : 100 = en perd le moins.</p></div>
+      <div class="fside"><div class="fsw"><div><div class="shl">Points forts</div>${top.map(i => `<div class="fswi up">▲ ${esc(i.t)} <b class="num">${Math.round(i.v)}</b></div>`).join('') || '<div class="muted">Aucun chiffre au-dessus de 80.</div>'}</div>
+      <div><div class="shl">Points faibles</div>${low.map(i => `<div class="fswi dn">▼ ${esc(i.t)} <b class="num">${Math.round(i.v)}</b></div>`).join('') || '<div class="muted">Aucun chiffre sous 25.</div>'}</div></div>
+      <div class="ftab"><table class="mini"><tr><th>Par match</th><th class="num">Valeur</th><th class="num">Centile</th></tr>${items.map(i => `<tr><td>${esc(i.t)}</td><td class="num">${n1(i.raw, 1)}${/%/.test(i.t) || i.k === 'fieldGoalPct' ? ' %' : ''}</td><td class="num"><b class="pc ${pctCls(i.v)}">${Math.round(i.v)}</b></td></tr>`).join('')}</table></div></div></div>`;
+  }
   async function espnPlayer(name, ctx) {
     const sp = ESP[ctx.sp] || 'basketball', lg = ctx.lg || 'nba';
     const j = await espn(`https://site.web.api.espn.com/apis/search/v2?query=${encodeURIComponent(name)}&limit=5`);
@@ -240,7 +264,9 @@ App.fiche = (() => {
     const o = await espn(`https://site.web.api.espn.com/apis/common/v3/sports/${sp}/${lg}/athletes/${id}/overview`);
     const S = o && o.statistics, sp0 = S && (S.splits || [])[0];
     const FRB = { GP: 'Matchs', MIN: 'Minutes', 'FG%': 'Tirs %', '3P%': '3 pts %', 'FT%': 'Lancers %', REB: 'Rebonds', AST: 'Passes', BLK: 'Contres', STL: 'Interceptions', PF: 'Fautes', TO: 'Balles perdues', PTS: 'Points', G: 'Buts', A: 'Passes', '+/-': '+/-', PIM: 'Pénalités (min)', SOG: 'Tirs', 'S%': 'Tirs %', PPG: 'Buts en supériorité', TOI: 'Temps de glace' };
+    const wheel = lg === 'nba' ? await nbaWheel(id).catch(() => '') : '';
     return `<div class="fhead"><img class="ph" src="https://a.espncdn.com/i/headshots/${lg}/players/full/${id}.png" alt="" onerror="this.remove()"><div><div class="ft">${esc(c.displayName)}</div><div class="fs">${esc(c.subtitle || '')}</div></div></div>
+      ${wheel}
       ${sp0 ? `<div class="frow"><span class="shl">${esc(sp0.displayName || 'Saison')}</span>${S.labels.map((l, i) => `<span class="fchip">${esc(FRB[l] || l)} <b class="num">${esc(sp0.stats[i])}</b></span>`).join('')}</div>` : '<p class="why">Statistiques indisponibles.</p>'}
       <p class="muted" style="font-size:12px">Moyennes par match (ESPN). Les lignes de points, rebonds et passes du joueur sont dans la fiche du match.</p>`;
   }
@@ -260,6 +286,54 @@ App.fiche = (() => {
         <p class="muted" style="font-size:12px">Classement ESPN. Forme récente et confrontations : dans l’analyse du match.</p>`;
     }
     return `<p class="why">${esc(name)} n’apparaît pas dans les classements ATP / WTA publiés.</p>`;
+  }
+
+  /* ---------- FOOT : face-à-face des deux équipes (roues FotMob + tableau calculé sur leurs matchs de la saison) ---------- */
+  const TW = [['rating_team', 'Note'], ['goals_team_match', 'Buts'], ['expected_goals_team', 'xG'], ['ontarget_scoring_att_team', 'Tirs cadrés'], ['big_chance_team', 'Grosses occasions'],
+    ['touches_in_opp_box_team', 'Ballons dans la surface'], ['possession_percentage_team', 'Possession'], ['accurate_pass_team', 'Passes réussies'], ['poss_won_att_3rd_team', 'Pressing haut'],
+    ['_set_piece_goals_team', 'Buts sur coup franc / corner'], ['goals_conceded_team_match', 'Défense (buts encaissés)'], ['expected_goals_conceded_team', 'Défense (xG concédés)'], ['clean_sheet_team', 'Matchs sans encaisser']];
+  async function teamWheel(name) {
+    const s = best(await suggest(name, 'team'), name); if (!s) return null;
+    const j = await fm(`data/teams?id=${s.id}`); if (!j || !j.stats) return null;
+    const T = ((j.table || [])[0] || {}).data || {}, tb = T.table || (T.tables && T.tables.find(x => (x.table.all || []).some(r => r.id === +s.id)) || {}).table || {};
+    const N = (tb.all || []).length || 20, by = new Map((j.stats.teams || []).map(x => [x.stat, x.participant]));
+    const items = TW.filter(([k]) => by.has(k)).map(([k, t]) => { const p = by.get(k); return { t, v: Math.max(0, Math.min(100, 100 * (N - p.rank) / (N - 1))), rank: p.rank, val: p.value }; });
+    return { id: s.id, name: (j.details && j.details.name) || name, N, items, league: T.leagueName || '' };
+  }
+  const pct0 = v => v == null ? '–' : Math.round(v) + ' %';
+  async function face(hName, aName, ffH, ffA) {
+    const [wh, wa] = await Promise.all([teamWheel(hName).catch(() => null), teamWheel(aName).catch(() => null)]);
+    const col = w => w ? `<div><div class="fcn">${img(TL(w.id))}${esc(w.name)}</div>${pizza(w.items, 300)}</div>` : `<div><p class="why">Roue indisponible.</p></div>`;
+    // ligne du tableau : [libellé, valeur dom., valeur ext., format, meilleur = 'hi' | 'lo' | '']
+    const R = (t, x, y, f = v => n1(v, 2), best = 'hi') => { const ok = x != null && y != null && x !== y && best;
+      const gx = ok && (best === 'hi' ? x > y : x < y), gy = ok && !gx;
+      return `<tr><td>${t}</td><td class="num ${gx ? 'cw' : ''}">${x == null ? '–' : f(x)}</td><td class="num ${gy ? 'cw' : ''}">${y == null ? '–' : f(y)}</td></tr>`; };
+    const h = ffH || {}, a = ffA || {}, min = v => Math.round(v) + '′';
+    const form = s => (s || '').split('').map(r => `<span class="fform ${r === 'V' ? 'w' : r === 'D' ? 'l' : 'd'}">${r}</span>`).join('');
+    const rank = (k, w) => { const it = w && w.items.find(x => x.t === k); return it ? it.rank : null; };
+    const tbl = (ffH || ffA) ? `<div class="ftab"><table class="mini fface"><tr><th></th><th class="num">${esc(hName)}</th><th class="num">${esc(aName)}</th></tr>
+      <tr class="fsep"><td colspan="3">Buts (par match)</td></tr>
+      ${R(`Marqués : ${esc(hName)} à domicile / ${esc(aName)} à l’extérieur`, h.gfH, a.gfA)}
+      ${R(`Encaissés : ${esc(hName)} à domicile / ${esc(aName)} à l’extérieur`, h.gaH, a.gaA, undefined, 'lo')}
+      ${R('Marqués en 1re mi-temps', h.g1, a.g1)}${R('Marqués en 2e mi-temps', h.g2, a.g2)}
+      ${R('Encaissés en 1re mi-temps', h.c1, a.c1, undefined, 'lo')}${R('Encaissés en 2e mi-temps', h.c2, a.c2, undefined, 'lo')}
+      <tr class="fsep"><td colspan="3">Rapidité et fins de match</td></tr>
+      ${R('Minute moyenne du 1er but marqué', h.fm, a.fm, min, 'lo')}
+      ${R('Marque avant la 15e minute', h.p15, a.p15, pct0)}
+      ${R('Ouvre le score (matchs avec but)', h.open, a.open, pct0)}
+      ${R('Buts marqués après la 75e', h.late, a.late)}${R('Buts encaissés après la 75e', h.lateC, a.lateC, undefined, 'lo')}
+      <tr class="fsep"><td colspan="3">Jeu (par match)</td></tr>
+      ${R('Tirs', h.sh, a.sh, v => n1(v, 1))}${R('Tirs cadrés', h.sot, a.sot, v => n1(v, 1))}${R('Tirs concédés', h.shC, a.shC, v => n1(v, 1), 'lo')}${R('Possession', h.poss, a.poss, pct0)}
+      ${R('Classement FotMob : note', rank('Note', wh), rank('Note', wa), v => v + 'e', 'lo')}
+      <tr><td>Forme (5 derniers)</td><td class="num">${form(h.form)}</td><td class="num">${form(a.form)}</td></tr></table></div>
+      <p class="muted" style="font-size:12px">Tableau calculé sur leurs ${h.n || 0} et ${a.n || 0} derniers matchs toutes compétitions (minutes des buts : ${h.nd || 0} et ${a.nd || 0} matchs détaillés). En vert : le meilleur des deux. Affichage seulement : ces chiffres ne modifient pas les chances calculées.</p>` : '<p class="why">Pas assez de matchs joués pour le tableau.</p>';
+    return `<div class="fcmpw">${col(wh)}${col(wa)}</div><p class="muted" style="font-size:12px">Roues : rang de chaque équipe dans son championnat converti de 0 à 100 (100 = la meilleure). Défense : 100 = encaisse le moins.</p>${tbl}`;
+  }
+  async function openFace(hName, aName, ffH, ffA) {
+    const hd = `<div class="shhead"><div class="shsub">Face-à-face</div><div class="shtitle">${esc(hName)} – ${esc(aName)}</div></div>`;
+    App.ui.sheet(hd, `<div class="fiche">${wait('Chargement des deux équipes…')}</div>`);
+    let html; try { html = await face(hName, aName, ffH, ffA); } catch (e) { html = `<p class="why">Face-à-face indisponible (${esc(e.message)}).</p>`; }
+    App.ui.sheet(hd, `<div class="fiche">${html}</div>`);
   }
 
   /* ---------- ouverture ---------- */
@@ -349,5 +423,12 @@ App.fiche = (() => {
     const fullTeam = el.dataset.n;
     open(el.dataset.ent, fullTeam, { sp: el.dataset.sp, lg: el.dataset.lg, opp: el.dataset.opp, team: el.dataset.team });
   }, true);
-  return { open, wrap };
+  // bouton « Face-à-face » de l'analyse d'un match de foot
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-face]'); if (!b) return;
+    const r = App.ui.result && App.ui.result(), a = r && (r.analyses || []).find(x => String(x.match.id) === b.dataset.face);
+    const d = a && a.dossier;
+    openFace(b.dataset.h, b.dataset.a, d && d.h && d.h.ff, d && d.a && d.a.ff);
+  });
+  return { open, wrap, openFace };
 })();

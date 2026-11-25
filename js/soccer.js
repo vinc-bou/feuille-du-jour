@@ -357,7 +357,28 @@ App.soccer = (() => {
         .map(s => ({ pn: s.pn, g: s.g, pen: s.pen || 0, hot: s.hot || 0, since: s.since, share: TG ? Math.round(s.g / TG * 100) : null,
           vs: global.vsOld[s.pid + '|' + opp.id] || 0 })) : [];
       let en = null; try { en = T && T.row ? enjeuOf(team, L, all, fx, now) : null; } catch (e) { en = null; }
-      return { v: agg(mine.filter(z => z.home === home).slice(0, 8)), r: agg(mine.slice(0, 6)), rest, st, sc, en };
+      return { v: agg(mine.filter(z => z.home === home).slice(0, 8)), r: agg(mine.slice(0, 6)), rest, st, sc, en, ff: faceStats(team.id) };
+    };
+    // face-à-face : profil de la saison (affichage seulement, n'entre pas dans les chances)
+    const faceStats = id => {
+      const L = done.filter(x => x.h.id === id || x.a.id === id).sort((a, b) => b.ts - a.ts).slice(0, 30);
+      if (L.length < 3) return null;
+      const me = x => x.h.id === id ? x.h : x.a, op = x => x.h.id === id ? x.a : x.h;
+      const avg = (l, f) => { const v = l.map(f).filter(z => z != null && isFinite(z)); return v.length ? v.reduce((s, z) => s + z, 0) / v.length : null; };
+      const pc = (l, f) => l.length ? 100 * l.filter(f).length / l.length : null;
+      const H = L.filter(x => x.h.id === id), A = L.filter(x => x.a.id === id), D = L.filter(x => x.detailsOk);
+      const mine = x => (x.goals || []).filter(g => g.t === me(x).id), theirs = x => (x.goals || []).filter(g => !mine(x).includes(g));
+      const S = L.filter(x => x.hasStats);
+      const r1 = v => v == null ? null : Math.round(v * 100) / 100;
+      return { n: L.length, nh: H.length, na: A.length, nd: D.length, ns: S.length,
+        gfH: r1(avg(H, x => x.h.g)), gaH: r1(avg(H, x => x.a.g)), gfA: r1(avg(A, x => x.a.g)), gaA: r1(avg(A, x => x.h.g)),
+        g1: r1(avg(D, x => me(x).g1)), g2: r1(avg(D, x => me(x).g - me(x).g1)), c1: r1(avg(D, x => op(x).g1)), c2: r1(avg(D, x => op(x).g - op(x).g1)),
+        fm: r1(avg(D, x => { const m = mine(x).map(g => g.min).filter(Boolean); return m.length ? Math.min(...m) : null; })),
+        p15: r1(pc(D, x => mine(x).some(g => g.min && g.min <= 15))),
+        open: r1(pc(D.filter(x => x.h.g + x.a.g > 0), x => { const all = (x.goals || []).filter(g => g.min).sort((a, b) => a.min - b.min); return all.length && mine(x).includes(all[0]); })),
+        late: r1(avg(D, x => mine(x).filter(g => g.min >= 76).length)), lateC: r1(avg(D, x => theirs(x).filter(g => g.min >= 76).length)),
+        sh: r1(avg(S, x => me(x).sh)), sot: r1(avg(S, x => me(x).sot)), shC: r1(avg(S, x => op(x).sh)), poss: r1(avg(S, x => parseFloat(me(x).poss))),
+        form: L.slice(0, 5).map(x => me(x).g > op(x).g ? 'V' : me(x).g === op(x).g ? 'N' : 'D').join('') };
     };
     const h2h = done.filter(x => (x.h.id === fx.h.id && x.a.id === fx.a.id) || (x.h.id === fx.a.id && x.a.id === fx.h.id))
       .sort((a, b) => b.ts - a.ts).slice(0, 6).map(x => {

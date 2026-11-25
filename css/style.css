@@ -1030,3 +1030,6 @@ svg.chart { cursor: crosshair; }
 @media (max-width:600px){.fcmpw{grid-template-columns:1fr}}
 .ftab td.cw{background:rgba(31,208,130,.10)}
 .fcmpout td.num{white-space:nowrap}.fcmpout .pc{margin-left:6px}.fcmpout table th{text-align:left}
+.fface tr.fsep td{font-weight:700;padding-top:10px;color:var(--muted,#8a94a6);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.fface td:first-child{white-space:normal}
+.fcn .fimg{vertical-align:middle;margin-right:4px}
