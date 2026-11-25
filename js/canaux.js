@@ -9,7 +9,7 @@ App.canaux = (() => {
   const eur = x => `${x >= 0 ? '+' : ''}${x.toFixed(2).replace('.', ',')} u`; // unités : 1 u = 1 % de la bankroll
   const mise = p => p.mise || 1;
   // version de la réparation des pronos manuels : une entrée déjà essayée est retentée quand le lecteur progresse (ex. « joueur décisif »)
-  const REPAIR_VER = 3;
+  const REPAIR_VER = 4;
   const dayKey = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
   const files = new Map(), results = new Map();
   let cache = null, cacheAt = 0;
@@ -111,8 +111,9 @@ App.canaux = (() => {
     // début de la journée choisie (avant tous ses matchs) : le lecteur ne prend pas ses matchs pour « déjà commencés »
     const t0 = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8), 3).getTime();
     const shot = await shrink(file).catch(() => null);
-    const extra = { src: 'perso', ...(shot ? { shot } : {}), ...(past ? { late: true } : {}), ...(opts.reread ? { reread: REPAIR_VER } : {}) };
+    const extra = { src: 'perso', txt: String(text).slice(0, 300),...(shot ? { shot } : {}), ...(past ? { late: true } : {}), ...(opts.reread ? { reread: REPAIR_VER } : {}) };
     const d = await analyse(day);
+    text = await avecEquipe(d, text);
     const inText = globalThis.Lecteur.oddOf(text).v;
     const legs = d ? App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, past ? t0 : now).filter(l => l.v !== 'nr' && l.ref && l.settle) : [];
     const shotTxt = shot ? ' Capture enregistrée.' : '', lateTxt = past ? ' (ajouté après coup, marqué comme tel)' : '';
@@ -137,11 +138,39 @@ App.canaux = (() => {
   /* Réparation : les captures ajoutées avant la lecture « carte Winamax » ont un libellé illisible (charabia). On relit leur
      capture enregistrée avec le lecteur actuel et on refait le pari proprement (reconnu par l'app, résultat suivi comme les autres). */
   let repairing = false;
+  /* Prono qui ne nomme qu'un joueur (« Kimmich décisif », « Fabian Ruiz buteur ») : on cherche le joueur dans les effectifs des
+     matchs de foot du jour (ESPN, en cache 24 h) et on ajoute le nom de son équipe pour que le lecteur trouve le match. */
+  async function avecEquipe(d, text) {
+    if (!d || !/d[ée]cisif|buteur|marque|passe d/i.test(text)) return text;
+    const N = globalThis.Lecteur.nrm, t = ' ' + N(text) + ' ';
+    const foot = (d.analyses || []).filter(a => a && a.match && a.match.sp === 'soccer' && a.match.h && a.match.a);
+    const found = [];
+    await Promise.all(foot.flatMap(a => [a.match.h, a.match.a].map(async s => {
+      const ro = await App.data.soccerRoster(a.match.lg, s.id).catch(() => null);
+      (ro || []).forEach(n => {
+        const ws = N(n).split(' ').filter(w => w.length >= 3), last = ws[ws.length - 1];
+        if (!last || last.length < 4 || !t.includes(` ${last} `)) return;
+        found.push({ team: s.name, n, sc: ws.filter(w => t.includes(` ${w} `)).length });
+      });
+    })));
+    if (!found.length) return text;
+    found.sort((x, y) => y.sc - x.sc);
+    if (found.length > 1 && found[1].sc === found[0].sc && found[1].team !== found[0].team) return text; // deux joueurs possibles : on ne devine pas
+    // nom complet du joueur à la place de ce qui a été écrit (« fabian ruiz » -> « Fabián Ruiz ») : le règlement le retrouve sûrement
+    const f = found[0], last = N(f.n).split(' ').pop();
+    const words = text.split(/\s+/), iL = words.findIndex(w => N(w) === last);
+    const firsts = N(f.n).split(' ').slice(0, -1);
+    let i0 = iL; while (i0 > 0 && firsts.includes(N(words[i0 - 1]))) i0--;
+    if (iL >= 0) words.splice(i0, iL - i0 + 1, f.n);
+    return `${f.team} : ${words.join(' ')}`;
+  }
+
   // ce pari manuel serait-il reconnu aujourd'hui ? (le lecteur progresse : « joueur décisif », nouveaux formats…)
   async function recognizable(text, odd, jour) {
     const day = jour.replace(/-/g, ''), d = await analyse(day);
     if (!d || !text) return false;
     const t0 = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8), 3).getTime();
+    text = await avecEquipe(d, text);
     const inText = globalThis.Lecteur.oddOf(text).v;
     return App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, t0).some(l => l.v !== 'nr' && l.ref && l.settle);
   }
@@ -301,6 +330,6 @@ App.canaux = (() => {
     const f = [...(e.clipboardData && e.clipboardData.items || [])].map(i => i.kind === 'file' ? i.getAsFile() : null).find(isImg);
     if (f) { e.preventDefault(); setShot(f); }
   });
-  return { repair, shotPending: () => pend, shotClear: clearShot, prevHtml, render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
+  return { avecEquipe, repair, shotPending: () => pend, shotClear: clearShot, prevHtml, render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
 })();
 App.lecteur = (d, texte, at) => globalThis.Lecteur.lireMessage(d, texte, at);

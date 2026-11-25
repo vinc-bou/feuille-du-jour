@@ -860,6 +860,14 @@
     g.style.display = '';
   });
   document.addEventListener('pointerleave', chartHide);
+  // mise modifiable dans Mon compte : enregistrée sur le pari (synchronisée avec le compte en ligne comme le reste de l'historique)
+  document.addEventListener('change', async e => {
+    const el = e.target.closest && e.target.closest('[data-mise]'); if (!el) return;
+    const k = el.dataset.mise, v = await App.db.get('history', k); if (!v) return;
+    const m = Math.round(parseFloat(String(el.value).replace(',', '.')) * 100) / 100;
+    if (m > 0) v.mise = m; else delete v.mise;
+    await App.db.put('history', k, v); render();
+  });
   /* ---------- Portefeuille de l'app : elle choisit et mise toute seule ---------- */
   const APP_START = 100, APP_FRAC = 0.03; // 100 € au départ, 3 % du solde du matin par pari
   // cote d'un pari sans cote de l'app : vraie cote Winamax du matin, sinon estimation prudente (cote juste × facteur « sûr »)
@@ -869,8 +877,8 @@
       : v.app.pm ? Math.round((App.cotes.factor('value', k) || App.engine.VALUE_F) / v.app.pm * 100) / 100 : v.app.odd; };
   const appWallet = allBets => runWallet(allBets.filter(v => v.app), appOdd);
   const blindWallet = allBets => runWallet(allBets.filter(v => v.blind && v.type === 'B'), estOdd);
-  const mineWallet = allBets => runWallet(allBets.filter(v => v.played && v.type === 'B'), estOdd);
-  function runWallet(list, oddOf) {
+  const mineWallet = allBets => runWallet(allBets.filter(v => v.played && v.type === 'B'), estOdd, true);
+  function runWallet(list, oddOf, own = false) {
     const days = Object.entries(groupBy(list, v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
     let bank = APP_START, staked = 0, inPlay = 0;
     const curve = [], rows = [];
@@ -879,7 +887,8 @@
       const start = bank;
       let g = 0;
       l.sort((a, b) => a.bet.ts - b.bet.ts).forEach(v => {
-        const stake = Math.max(1, Math.round(start * APP_FRAC * 100) / 100);
+        // mon compte : la mise que j'ai vraiment jouée quand je l'ai indiquée, sinon 3 % du solde du matin
+        const stake = own && v.mise > 0 ? v.mise : Math.max(1, Math.round(start * APP_FRAC * 100) / 100);
         const odd = oddOf(v);
         const gain = v.result === 'won' ? stake * (odd - 1) : v.result === 'lost' ? -stake : 0;
         if (v.result === 'won' || v.result === 'lost') staked += stake;
@@ -910,7 +919,7 @@
       <td><div class="lbl">${esc(App.fr.label(b.label))}</div><div class="sub">${esc(App.fr.label(b.matchName))}${SP[b.sport] && !v.manual ? ` · ${esc(SP[b.sport])}` : ''}${b.comp && !v.src ? ` · ${esc(App.fr.comp(b.comp))}` : ''}</div></td>
       <td class="hk">${kind}</td>
       <td class="n" title="${b.wx ? 'Vraie cote Winamax' : 'Cote Winamax estimée (pas de relevé pour ce pari)'}">${b.wx || acct === 'app' ? '' : '≈ '}${t.num(x.odd, 2)}</td>
-      <td class="n hk">${euro(x.stake)}</td><td class="n">${res}</td><td class="n">${act}</td></tr>`
+      <td class="n hk">${acct === 'mine' ? `<input class="mise-in num" type="number" inputmode="decimal" min="0" step="0.5" value="${x.stake.toFixed(2)}" data-mise="${esc(v._k)}" title="Ma mise réelle (modifiable)${v.mise > 0 ? '' : ' : par défaut 3 % du solde du matin'}"> €` : euro(x.stake)}</td><td class="n">${res}</td><td class="n">${act}</td></tr>`
       + (state.hopen === k && (!v.manual || v.shot) ? `<tr class="hdetail"><td colspan="7">${histDetail(v)}${acct === 'app' && v.app.kind === 'valeur' && v.app.pm ? `<p class="why"><b>Pourquoi l’app le joue</b>Les bookmakers lui donnent ${t.pct(v.app.pm)} de chances, le calcul de l’app ${t.pct(b.p)} : la cote proposée paie plus que le risque réel.</p>` : ''}</td></tr>` : '');
   }
   // « Et si l'app jouait tous ses pronostics ? » : 1 € sur chaque pari de la sélection, à la VRAIE cote Winamax (relevé du matin)
@@ -1689,6 +1698,7 @@ ${App.compte.html()}
       if (/^(Ajouté|Pari non reconnu)/.test(state.myMsg)) { App.canaux.shotClear(); await App.engine.settleAll().catch(() => 0); } // résultat tout de suite si le match est déjà fini
       render(); return;
     }
+    if (e.target.closest('[data-mise]')) return; // champ de mise : ne pas ouvrir le détail du pari
     const mres = e.target.closest('[data-mres]');
     if (mres) { const [k, res] = mres.dataset.mres.split('|'), v = await App.db.get('history', k); if (v) { v.result = res; await App.db.put('history', k, v); } render(); return; }
     const md = e.target.closest('[data-mdel]');

@@ -948,3 +948,6 @@ svg.chart { cursor: crosshair; }
 .spb.did { font-weight: 600; } .spb.did.won { color: var(--win); } .spb.did.lost { color: var(--loss); } .spb.did.live { color: var(--live, #f59e0b); }
 .mcard, .ccard { cursor: pointer; } .mcard:hover { filter: brightness(1.12); }
 .spb.butmark { background: rgba(250, 204, 21, .12); color: #facc15; font-weight: 600; }
+
+.mise-in{width:64px;padding:3px 5px;background:transparent;border:1px solid var(--line,#333);border-radius:6px;color:inherit;font:inherit;text-align:right}
+.mise-in:focus{outline:none;border-color:var(--accent)}

@@ -27,7 +27,12 @@
   }
   // noms français ou surnoms des équipes NBA -> noms ESPN (« Philadelphie Sixers » -> Philadelphia 76ers)
   const ALIAS = [[/\bsixers\b/g, '76ers'], [/\bphiladelphie\b/g, 'philadelphia'], [/\bnouvelle orleans\b/g, 'new orleans'], [/\bcavs\b/g, 'cavaliers'],
-    [/\bmavs\b/g, 'mavericks'], [/\bwolves\b/g, 'timberwolves'], [/\bblazers\b/g, 'trail blazers'], [/\bdubs\b/g, 'warriors']];
+    [/\bmavs\b/g, 'mavericks'], [/\bwolves\b/g, 'timberwolves'], [/\bblazers\b/g, 'trail blazers'], [/\bdubs\b/g, 'warriors'],
+    // noms français des clubs étrangers (le fichier garde les noms officiels)
+    [/\bbruges\b/g, 'brugge'], [/\bnaples\b/g, 'napoli'], [/\bbarcelone\b/g, 'barcelona'], [/\bseville\b/g, 'sevilla'], [/\blisbonne\b/g, 'lisbon'],
+    [/\bturin\b/g, 'torino'], [/\bcopenhague\b/g, 'copenhagen'], [/\bbale\b/g, 'basel'],
+    // notation des paris : « 1/N » = équipe à domicile ou nul, « N/2 » = nul ou équipe à l'extérieur (le « / » est déjà retiré)
+    [/(^|\s)1 ?n(?=\s|$)/g, '$1 1x '], [/(^|\s)n ?2(?=\s|$)/g, '$1 x2 ']];
   const alias = t => ALIAS.reduce((s, [re, v]) => s.replace(re, v), t);
   /* Quarts-temps NBA (paris de Dorado en direct) : écart et total d'un quart-temps = un quart de ceux du match attendu,
      écart-type mesuré en NBA ≈ 7 points pour l'écart et ≈ 8,5 pour le total d'un quart-temps. Quart-temps à égalité :
@@ -113,8 +118,9 @@
     };
     const names = (d.analyses || []).map((a, i) => {
       const m = (a && a.match) || {};
-      const sides = m.players ? m.players.map(p => p.name) : [m.h && (m.h.name + ' ' + m.h.short + ' ' + (m.h.abbr || '')), m.a && (m.a.name + ' ' + m.a.short + ' ' + (m.a.abbr || ''))];
-      return { i, a, sides: sides.map(s => words(s)) };
+      const sides = m.players ? m.players.map(p => [p.name]) : [m.h && [m.h.name, m.h.short, m.h.abbr], m.a && [m.a.name, m.a.short, m.a.abbr]];
+      // nom complet + nom court + sigle, chacun lu à part : « PSG » (3 lettres) n'est plus écarté à cause de « Paris Saint-Germain »
+      return { i, a, sides: sides.map(l => [...new Set((l || []).filter(Boolean).flatMap(x => words(x)))]) };
     }).filter(n => n.a);
     // buteurs connus du jour : nom de famille -> matchs
     const scorers = all.filter(b => b.settle.k === 'scorer').map(b => ({ b, ws: words(b.settle.pn) }));
@@ -140,8 +146,10 @@
       // matchs nommés : le plus de noms, puis analysé aujourd'hui, puis le plus proche dans le temps
       let found = names.map(n => {
         const pos = n.sides.map(ws => { let p = -1; ws.forEach(w => { const m = t.match(wre(w)); if (m && (p < 0 || m.index < p)) p = m.index; }); return p; });
-        const hit = pos.map(p => p >= 0); return { ...n, hit, pos, sc: hit.filter(Boolean).length };
-      }).filter(n => n.sc).sort((x, y) => y.sc - x.sc || byAi.has(y.i) - byAi.has(x.i) || Math.abs((x.a.match || {}).ts - now) - Math.abs((y.a.match || {}).ts - now));
+        const hit = pos.map(p => p >= 0), nw = n.sides.reduce((c, ws) => c + ws.filter(w => wre(w).test(t)).length, 0);
+        const foot = /buteur|marque|decisif/.test(t) && n.a && n.a.match && n.a.match.sp === 'soccer' ? 1 : 0;
+        return { ...n, hit, pos, sc: hit.filter(Boolean).length, nw, foot };
+      }).filter(n => n.sc).sort((x, y) => y.sc - x.sc || y.foot - x.foot || y.nw - x.nw || byAi.has(y.i) - byAi.has(x.i) || Math.abs((x.a.match || {}).ts - now) - Math.abs((y.a.match || {}).ts - now));
       // pas d'équipe nommée : un buteur du jour ? (« Schick @1,55 », « Jackson @2,20 (Aston Villa) »)
       let player = null;
       if (!found.length || /buteur|marque|decisif/.test(tt)) {
@@ -149,7 +157,7 @@
         if (sc.length) { player = sc; if (!found.length) { const ai = new Set(sc.map(s => s.b.ai)); found = names.filter(n => ai.has(n.i)).map(n => ({ ...n, hit: [false, false], pos: [-1, -1], sc: 0 })); } }
       }
       const num = (t.match(/(\d+[.,]5)/) || [])[1]; const L = num ? parseFloat(num.replace(',', '.')) : null;
-      const intent = /buteur|marque|score|equipes|btts|ldem|nul|draw|double chance|victoire|gagne|vainqueur|win|plus de|moins de|over|under|handicap|decisif|\d[.,]5/.test(tt);
+      const intent = /\b1x\b|\bx2\b|buteur|marque|score|equipes|btts|ldem|nul|draw|double chance|victoire|gagne|vainqueur|win|plus de|moins de|over|under|handicap|decisif|\d[.,]5/.test(tt);
       if (found.length && !intent && !odd) { ctxMatch = found[0]; continue; } // ligne-titre : « Bayern - Cologne »
       // sans match nommé ni cote, une ligne n'est un pari que si elle le dit elle-même (pas seulement par sa rubrique)
       if (found.length) ctxMatch = found[0]; else if (!ctxMatch || !(odd || (intent && tt === t))) continue;
@@ -162,17 +170,25 @@
         const mine = betsOf(M.i);
         if (!mine.length) continue;
         // côté visé : celui nommé, ou le premier nommé quand les deux le sont (« Zverev à 1,47 contre Medvedev »)
-        const sideOf = () => { const h = M.hit.map((x, k) => x ? k : -1).filter(k => k >= 0); return h.length === 1 ? h[0] : h.length === 2 ? (M.pos[0] <= M.pos[1] ? 0 : 1) : -1; };
+        const sideOf = () => {
+          const h = M.hit.map((x, k) => x ? k : -1).filter(k => k >= 0); if (h.length !== 2) return h.length === 1 ? h[0] : -1;
+          // les deux équipes nommées (« Lille - Bayern : victoire Bayern ») : celle collée au mot du pari, sinon la première nommée
+          const kw = t.search(/victoire|gagne|vainqueur|qualifi|ou nul|nul ou|handicap|marque/);
+          if (kw >= 0) { const dist = k => Math.min(...sideName(k).flatMap(w => [...t.matchAll(new RegExp(`\\b${w}\\b`, 'g'))].map(m => Math.abs(m.index - kw)))); const d0 = dist(0), d1 = dist(1); if (d0 !== d1) return d0 < d1 ? 0 : 1; }
+          return M.pos[0] <= M.pos[1] ? 0 : 1;
+        };
         const sideName = k => (M.sides[k] || []);
         let cand = [];
-        if (/decisif/.test(tt)) {
+        // buteur nommé sans pari buteur calculé par l'app ce jour-là : réglé comme « décisif » mais sur le seul but
+        const butN = /buteur|marque/.test(tt) && !/equipes marquent/.test(tt) && !mine.some(x => x.settle.k === 'scorer' && words(x.settle.pn).some(w => wre(w).test(t)));
+        if (/decisif/.test(tt) || butN) {
           // « joueur décisif » = but OU passe décisive : l'app ne le calcule pas (pas de chance propre), mais elle sait le VÉRIFIER
           // après le match (ESPN : buteur + passeur). La chance affichée est celle que la cote suppose, sans avantage supposé.
-          const nm = (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){1,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+d[ée]cisif/) || [])[1];
-          const pn = nm && nm.trim().replace(/\s+\d.*$/, '');
-          if (!pn) { why = 'pari « décisif » : nom du joueur non trouvé'; continue; }
+          const nm = (line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/) || []).length ? line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/)[1] : butN ? null : (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){1,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+d[ée]cisif/) || [])[1];
+          const pn = nm && nm.trim().replace(/\s+\d.*$/, '').replace(/(^|\s)\S/g, c => c.toUpperCase());
+          if (!pn) { why = butN ? 'buteur : nom du joueur non trouvé' : 'pari « décisif » : nom du joueur non trouvé'; continue; }
           const own0 = mine[0];
-          b = { label: `${pn} décisif (but ou passe)`, matchName: own0.matchName, p: odd ? Math.min(0.9, 0.95 / odd) : 0.4, settle: { k: 'decisif', pn }, ref: own0.ref, ts: own0.ts, sport: 'soccer', ai: M.i, gen: true };
+          b = { label: butN ? `${pn} buteur` : `${pn} décisif (but ou passe)`, matchName: own0.matchName, p: odd ? Math.min(0.9, 0.95 / odd) : 0.4, settle: { k: butN ? 'buteurn' : 'decisif', pn }, ref: own0.ref, ts: own0.ts, sport: 'soccer', ai: M.i, gen: true };
           break;
         }
         const qn = quarterOf(t);
@@ -196,7 +212,8 @@
           // Les noms peuvent différer (Bruges / Brugge), donc on regarde aussi quel côté n'est PAS collé à l'expression.
           let k = sideOf();
           const iA = t.indexOf(' ou nul'), iB = t.indexOf('nul ou ');
-          if (iA >= 0 || iB >= 0) {
+          if (/\b1x\b/.test(t)) k = 0; else if (/\bx2\b/.test(t)) k = 1;
+          else if (iA >= 0 || iB >= 0) {
             const near = (iA >= 0 ? t.slice(Math.max(0, iA - 30), iA) : t.slice(iB + 7, iB + 37));
             const hitK = [0, 1].filter(s => sideName(s).some(w => near.includes(w)));
             if (hitK.length === 1) k = hitK[0];

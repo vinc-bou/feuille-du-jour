@@ -538,10 +538,10 @@ App.engine = (() => {
     }
     // temps réglementaire seulement (période 1 et 2, arrêts de jeu compris) ; but contre son camp exclu ; passeur = 2e participant
     return j.keyEvents.some(e => e.scoringPlay && !/own goal/i.test((e.type && e.type.text) || '') && ((e.period && e.period.number) || 1) <= 2
-      && (e.participants || []).slice(0, 2).some(isMe));
+      && (e.participants || []).slice(0, b.settle.k === 'buteurn' ? 1 : 2).some(isMe)); // « buteur » par nom : seul le buteur compte
   }
   async function settleBet(b, cache) {
-    if (b.settle && b.settle.k === 'decisif') return settleDecisif(b);
+    if (b.settle && (b.settle.k === 'decisif' || b.settle.k === 'buteurn')) return settleDecisif(b);
     if (b.ref.src === 'api') { const r = await App.marche.settle(b); return r === undefined ? null : r; }
     if (cache.has(b.ref.id)) return cache.get(b.ref.id)(b);
     const x = await findMatch(b.ref);
