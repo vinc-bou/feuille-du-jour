@@ -862,7 +862,7 @@
       : v.manual && b.ts <= now ? `<span class="wal-mres"><button data-mres="${esc(v._k)}|won" title="Gagné">✓</button><button data-mres="${esc(v._k)}|lost" title="Perdu">✗</button><button data-mres="${esc(v._k)}|void" title="Remboursé">↺</button></span>`
       : b.ts <= now - 6 * 3600000 ? '<span class="res-void" title="Le résultat n’a pas encore pu être vérifié">à vérifier</span>' : b.ts <= now ? '<span style="color:var(--accent)">en cours</span>' : '<span class="res-void">à venir</span>';
     const kind = acct === 'app' ? `<span class="akind ${v.app.kind}">${v.app.kind === 'valeur' ? 'Bonne cote' : 'Sûr'}</span>`
-      : acct === 'mine' ? `<span class="akind">${esc(v.src === 'canal' ? v.canal || 'Canal' : v.src === 'perso' ? 'Mon prono' : 'Analyste')}</span>`
+      : acct === 'mine' ? `<span class="akind">${esc(v.src === 'canal' ? v.canal || 'Canal' : v.src === 'perso' ? 'Mon prono' : 'Analyste')}</span>${v.shot ? ` <img class="shotmini" src="${esc(v.shot)}" alt="Capture" title="Capture d’écran enregistrée : cliquez sur le pari pour l’agrandir">` : ''}${v.late ? ` <span class="shotmark" title="Ajouté après coup">⏱</span>` : ''}`
       : `<span class="akind fiable">${t.pct(b.p)}</span>`;
     const canPlay = acct !== 'mine' && b.ts > now && findBet(b.id), on = state.played.has(b.id);
     const act = canPlay ? `<button class="wal-play ${on ? 'on' : ''}" data-play="${esc(b.id)}">${on ? '✓ Joué' : 'Je le joue'}</button>`
@@ -916,7 +916,7 @@
     if (acct === 'mine') html += `<div class="wal-add"><input id="myp-txt" placeholder="Mon prono, comme dans un canal : « Lens gagne @1.85 », « Arsenal - Dortmund +2.5 buts »" autocomplete="off">
       <input id="myp-odd" placeholder="Cote" inputmode="decimal">
       <input id="myp-day" type="date" value="${esc(new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" max="${esc(new Date(Date.now() + 86400e3).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" title="Date du pari (par défaut aujourd’hui) : si tu as oublié de l’ajouter, choisis le jour où tu l’as joué">
-      <label class="btn2" for="myp-shot" data-shotlbl title="Capture d’écran du pari (facultatif)">📷 Capture</label><input type="file" id="myp-shot" accept="image/*" hidden>
+      <label class="btn2" for="myp-shot" data-shotlbl title="Capture d’écran du pari (facultatif) : bouton, glisser-déposer ou Ctrl+V dans le champ">${App.canaux.shotPending() ? '📷 Changer' : '📷 Capture (ou glisser une image ici)'}</label><input type="file" id="myp-shot" accept="image/*" hidden><span id="myp-prev">${App.canaux.prevHtml()}</span>
       <button class="btn go" data-myadd>Ajouter</button></div>
       <p class="muted" style="margin:4px 0 0;font-size:12px">Oublié hier ? Choisis la date du jour où tu l’as joué : le pari est alors marqué « ajouté après coup ». L’analyse de l’app sur le match s’affiche en cliquant sur le pari.</p>${state.myMsg ? `<p class="wal-msg">${esc(state.myMsg)}</p>` : ''}`;
     const s = all3.find(x => x[0] === acct)[2], profit = s.bank - APP_START;
@@ -1623,8 +1623,9 @@ ${App.compte.html()}
     if (shotEl) { const w = window.open(); if (w) { w.document.write(`<title>Capture du pari</title><body style="margin:0;background:#000"><img src="${shotEl.src}" style="max-width:100%;display:block;margin:auto">`); w.document.close(); } return; }
     if (e.target.closest('[data-myadd]')) {
       const tx = document.getElementById('myp-txt'), od = document.getElementById('myp-odd');
-      const dy = document.getElementById('myp-day'), sh = document.getElementById('myp-shot');
-      state.myMsg = await App.canaux.addOwn(tx && tx.value, od && od.value, dy && dy.value, sh && sh.files && sh.files[0]).catch(err => 'Erreur : ' + err.message);
+      const dy = document.getElementById('myp-day'), img = App.canaux.shotPending();
+      state.myMsg = await App.canaux.addOwn(tx && tx.value, od && od.value, dy && dy.value, img).catch(err => 'Erreur : ' + err.message);
+      if (/^(Ajouté|Pari non reconnu)/.test(state.myMsg)) App.canaux.shotClear();
       render(); return;
     }
     const mres = e.target.closest('[data-mres]');

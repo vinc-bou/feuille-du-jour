@@ -170,12 +170,44 @@ App.canaux = (() => {
     if (!P.length) html += `<div class="sect"><div class="empty">Aucun prono reconnu pour l’instant. L’écoute des canaux (PC ou téléphone) doit tourner.</div></div>`;
     return html;
   }
-  // le bouton « Capture » indique qu'une image est choisie
+  /* Capture d'écran du pari : choisie avec le bouton, GLISSÉE sur la ligne d'ajout, ou COLLÉE (Ctrl+V) dans le champ du prono.
+     L'image reste en attente (avec un aperçu) jusqu'au clic sur « Ajouter ». */
+  let pend = null, pendUrl = '';
+  const isImg = f => f && /^image\//.test(f.type || '');
+  function prevHtml() {
+    return pend ? `<span class="shotprev"><img src="${pendUrl}" alt="Capture en attente"><b>Capture prête</b><button type="button" data-shotclear title="Retirer la capture">✕</button></span>` : '';
+  }
+  function paint() {
+    const p = document.getElementById('myp-prev'); if (p) p.innerHTML = prevHtml();
+    const l = document.querySelector('[data-shotlbl]'); if (l) l.textContent = pend ? '📷 Changer' : '📷 Capture (ou glisser une image ici)';
+  }
+  function setShot(f) {
+    if (!isImg(f)) return false;
+    if (pendUrl) URL.revokeObjectURL(pendUrl);
+    pend = f; pendUrl = URL.createObjectURL(f); paint(); return true;
+  }
+  const clearShot = () => { if (pendUrl) URL.revokeObjectURL(pendUrl); pend = null; pendUrl = ''; paint(); };
   document.addEventListener('change', e => {
-    if (e.target.id !== 'myp-shot') return;
-    const l = document.querySelector('[data-shotlbl]');
-    if (l) l.textContent = e.target.files && e.target.files[0] ? '📷 ✓ ' + e.target.files[0].name.slice(0, 14) : '📷 Capture';
+    if (e.target.id === 'myp-shot') { setShot(e.target.files && e.target.files[0]); e.target.value = ''; }
   });
-  return { render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
+  document.addEventListener('click', e => { if (e.target.closest('[data-shotclear]')) clearShot(); });
+  const zone = e => e.target.closest && e.target.closest('.wal-add');
+  ['dragenter', 'dragover'].forEach(ev => document.addEventListener(ev, e => {
+    const z = zone(e); if (!z) return;
+    e.preventDefault(); z.classList.add('drag');
+  }));
+  document.addEventListener('dragleave', e => { const z = zone(e); if (z && !z.contains(e.relatedTarget)) z.classList.remove('drag'); });
+  document.addEventListener('drop', e => {
+    const z = zone(e); if (!z) return;
+    e.preventDefault(); z.classList.remove('drag');
+    const f = [...(e.dataTransfer && e.dataTransfer.files || [])].find(isImg);
+    if (f) setShot(f);
+  });
+  document.addEventListener('paste', e => {
+    if (!e.target || e.target.id !== 'myp-txt') return;
+    const f = [...(e.clipboardData && e.clipboardData.items || [])].map(i => i.kind === 'file' ? i.getAsFile() : null).find(isImg);
+    if (f) { e.preventDefault(); setShot(f); }
+  });
+  return { shotPending: () => pend, shotClear: clearShot, prevHtml, render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
 })();
 App.lecteur = (d, texte, at) => globalThis.Lecteur.lireMessage(d, texte, at);

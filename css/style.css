@@ -929,3 +929,7 @@ table.wal-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-
 .wal-add #myp-day { width: 150px; }
 .wal-add label[data-shotlbl] { cursor: pointer; white-space: nowrap; }
 .shotbox { margin: 8px 0; } .shot { max-width: min(340px, 100%); border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
+.wal-add.drag { outline: 2px dashed var(--accent, #4ade80); outline-offset: 3px; background: rgba(74, 222, 128, .06); border-radius: 10px; }
+.shotprev { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px 3px 4px; font-size: 13px; }
+.shotprev img { height: 34px; width: auto; border-radius: 5px; } .shotprev button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 14px; }
+.shotmini { height: 26px; width: auto; border-radius: 4px; vertical-align: middle; border: 1px solid var(--line); } .shotmark { opacity: .8; }
