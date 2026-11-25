@@ -1468,7 +1468,8 @@ ${App.compte.html()}
     const r = state.result, now = Date.now(), seen = new Set();
     const list = [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.settle && b.settle.k === 'scorer' && !seen.has(b.id) && seen.add(b.id))
       .sort((a, b) => (a.ts <= now) - (b.ts <= now) || b.p - a.p);
-    const pd = b => App.engine.pDecisif(b.p); // chance d'être décisif (but OU passe)
+    // chance d'être décisif (but OU passe) : moyenne du modèle buts + passes (fiche du joueur) et de la courbe mesurée sur 753 pronos réels
+    const pd = b => { const c = App.engine.pDecisif(b.p); return b.prof && b.prof.pd != null ? Math.min(0.85, 0.5 * b.prof.pd + 0.5 * c) : c; };
     const intro = `<div class="sh" style="margin-bottom:6px"><h2>Décisifs du jour</h2><span class="sub">${list.length} joueur${list.length > 1 ? 's' : ''} analysé${list.length > 1 ? 's' : ''}</span></div>
       <p class="why"><b>Décisif</b> = le joueur marque OU fait une passe décisive, en temps réglementaire (règlement Winamax : prolongations et tirs au but exclus ; pari remboursé s’il ne joue pas). La mention <b>⚽ Buteur</b> donne sa chance de marquer lui-même. Chances mesurées sur 753 pronos réels de buteurs (10 au 24/11) : un joueur est décisif environ 1,3 fois plus souvent qu’il ne marque.</p>
       <p class="why"><b>À savoir</b>Un buteur marque rarement plus d’une fois sur deux, même le meilleur attaquant : ces paris ont des cotes plus hautes (souvent 1,8 à 3) mais sont bien plus risqués que la sélection. À jouer petit, et seulement si Winamax propose au moins la cote mini. Si le joueur ne joue pas, Winamax rembourse en général le pari ; s’il entre en cours de match, le pari compte.</p>`;
@@ -1492,6 +1493,7 @@ ${App.compte.html()}
         <div class="r1"><span class="rank">${i + 1}</span><span class="c">${esc(App.fr.comp(b.comp))}</span><span class="tm num">${started ? 'commencé' : d.hm(b.ts)}</span></div>
         <div class="mt2">${crestOf(x, side)}<span class="nm">${esc(team)}</span><span class="x">contre</span><span class="nm" style="color:var(--muted)">${esc(opp)}</span></div>
         <div class="r3"><div class="pk">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">décisif : marque ou fait une passe décisive</div></div>${tvChip(b.a)}${miniRing(pd(b))}</div>
+        ${b.prof ? `<div class="r1"><span class="spb" title="Statistiques de la saison de ce joueur (ESPN)">${esc(b.prof.pos || '')} · ${b.prof.apps} match${b.prof.apps > 1 ? 's' : ''} (${b.prof.start} titulaire${b.prof.start > 1 ? 's' : ''}) · ${b.prof.g} but${b.prof.g > 1 ? 's' : ''} · ${b.prof.a} passe${b.prof.a > 1 ? 's' : ''} décisive${b.prof.a > 1 ? 's' : ''} · ${b.prof.sot} tir${b.prof.sot > 1 ? 's' : ''} cadré${b.prof.sot > 1 ? 's' : ''} sur ${b.prof.sh}${b.prof.inj ? ` · ⚠ ${esc(b.prof.inj)}` : ''}</span></div>` : ''}
         <div class="r1"><span class="spb butmark" title="Chance de marquer lui-même (sans compter les passes) : la mention « buteur », cote Winamax de ce pari quand elle est connue">⚽ Buteur ${t.pct(b.p)}${App.cotes.odd(b) ? ` · Winamax ${t.num(App.cotes.odd(b), 2)}` : ''}</span></div>
         ${(b.notes || []).length || st ? `<div class="r1">${st ? `<span class="spb" style="color:${st === 'Titulaire' ? 'var(--win)' : 'var(--live)'}">${esc(st)}</span>` : ''}${(b.notes || []).map(n => `<span class="spb">${esc(n)}</span>`).join('')}</div>` : ''}
         ${did ? `<div class="r1">${did}</div>` : ''}

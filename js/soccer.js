@@ -502,8 +502,10 @@ App.soccer = (() => {
     const bets = [];
     const H = fx.h.short, A = fx.a.short;
     const add = (group, label, p, settle, c = conf, extra = []) => {
-      if (!(p > 0.02 && p < 0.995)) return;
-      bets.push({ group, label, p: m.temper(p), conf: c, settle, notes: extra });
+      if (!(p > 0.02 && p < 0.995)) return null;
+      const bet = { group, label, p: m.temper(p), conf: c, settle, notes: extra };
+      bets.push(bet);
+      return bet;
     };
 
     const M = scoreMatrix(lh, la);
@@ -637,7 +639,11 @@ App.soccer = (() => {
           revenants.push(`${sc.pn} (${team.short}) retrouve ${opp.short}, son ancien club${vs ? ` : déjà ${vs} but${vs > 1 ? 's' : ''} contre eux` : ''}`);
         } else sc._rev = null;
       });
-      const cands = list.map(sc => {
+      // fiches de joueurs de la saison (poste, titularisations, buts, passes, tirs, blessure) : permettent de juger aussi les PASSES
+      const RS = ctx.rosterStats && ctx.rosterStats[team.id];
+      const fiche = sc => RS && RS.find(p => App.extras.sameName(p.n, sc.pn));
+      const TGr = RS ? RS.reduce((a, p) => a + p.g, 0) : 0, TAr = RS ? RS.reduce((a, p) => a + p.a, 0) : 0, Mr = RS ? Math.max(1, ...RS.map(p => p.apps)) : 1;
+      const cands = list.filter(sc => { const f = fiche(sc); return !(f && /^(out|injur|suspend)/.test(f.inj)); }).map(sc => {
         // part des buts de l'équipe, lissée vers 8 % (≈ 10 buts d'équipe fictifs) : 3 buts sur 10 en début de saison ne font
         // pas d'un milieu un buteur à 30 %. Contrôle 06-20/11 (76 paris buteurs réglés) : prévu 22 %, réel 13 % sans lissage.
         const K = 10, PRIOR = 0.08;
@@ -646,16 +652,31 @@ App.soccer = (() => {
         if (sc.since !== null && sc.since >= 6) mod *= 0.9;
         if (sc.hot >= 3) mod *= 1.08;
         if (sc._rev) mod *= sc._rev.decisive || sc._rev.vs ? 1.25 : 1.10;
+        const f = fiche(sc);
+        // titulaire ? (matchs joués - entrées en cours de match) / matchs de l'équipe ; un joueur rarement titulaire marque et passe moins
+        const start = f ? (f.apps - f.sub) / Mr : null;
+        if (f && start < 0.3) mod *= 0.7;
         const p = 1 - Math.exp(-lam * share * mod);
-        return { sc, p, share };
+        // passes décisives : part des passes de l'équipe (lissée vers 6 %), ≈ 0,7 passe par but ; décisif = marquer OU passer
+        let pd = null;
+        if (f && TAr >= 3) {
+          const ratio = Math.min(0.95, Math.max(0.5, TAr / Math.max(TGr, 1)));
+          const shareA = (f.a + 10 * 0.06) / (TAr + 10);
+          pd = 1 - Math.exp(-(lam * share * mod + lam * ratio * shareA * 0.88 * (f && start < 0.3 ? 0.7 : 1)));
+        }
+        return { sc, p, share, f, start, pd };
       }).sort((a, b) => b.p - a.p);
       const top = cands.slice(0, 3);
       cands.filter(c => c.sc._rev && !top.includes(c)).forEach(c => top.push(c));
-      top.forEach(({ sc, p, share }) => {
+      top.forEach(({ sc, p, share, f, start, pd }) => {
         const notes = [];
         if (sc._rev) notes.push(sc._rev.decisive ? 'Revenant décisif' : 'Revenant');
         if (sc.hot >= 3) notes.push('En série');
-        add('Buteur', `${sc.pn} marque`, p, { k: 'scorer', pid: sc.pid, pn: sc.pn }, conf * 0.75, notes);
+        if (f && f.inj) notes.push('Incertain');
+        if (f && start < 0.3) notes.push('Rarement titulaire');
+        const bt = add('Buteur', `${sc.pn} marque`, p, { k: 'scorer', pid: sc.pid, pn: sc.pn }, conf * 0.75, notes);
+        // fiche détaillée du joueur + chance d'être décisif (but OU passe) : moyenne du modèle buts+passes et de la courbe mesurée sur 753 pronos réels
+        if (bt && f) bt.prof = { pos: f.pos, apps: f.apps, start: Math.round(f.apps - f.sub), g: f.g, a: f.a, sh: f.sh, sot: f.sot, y: f.y, inj: f.inj || '', pd: pd == null ? null : +pd.toFixed(4) };
         scorerInfo.push({ team: team.short, name: sc.pn, g: sc.g, rank: sc.rank, share, since: sc.since, hot: sc.hot, rev: !!sc._rev });
       });
       // Dépendance au meilleur buteur

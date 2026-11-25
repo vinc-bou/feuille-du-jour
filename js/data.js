@@ -337,6 +337,22 @@ App.data = (() => {
     })) || null;
   }
 
+  /* Fiche de chaque joueur d'une équipe (même appel que l'effectif) : poste, matchs joués, entrées en cours de match, buts, passes
+     décisives, tirs, tirs cadrés, cartons et BLESSURE. Les titularisations = matchs joués - entrées en cours de match. */
+  async function soccerRosterStats(lg, teamId) {
+    return (await cached(`rs|${lg}|${teamId}`, 12 * H, async () => {
+      const j = await getJSON(`${BASE}/soccer/${lg}/teams/${teamId}/roster`);
+      if (!j || !j.athletes) return null;
+      const val = (a, cat, name) => { const c = (((a.statistics || {}).splits || {}).categories || []).find(x => x.name === cat); const s = c && c.stats.find(x => x.name === name); return s ? (+s.value || 0) : 0; };
+      return j.athletes.map(a => {
+        const inj = (a.injuries || [])[0];
+        return { n: a.displayName, pos: (a.position && a.position.abbreviation) || '', apps: val(a, 'general', 'appearances'), sub: val(a, 'general', 'subIns'),
+          g: val(a, 'offensive', 'totalGoals'), a: val(a, 'offensive', 'goalAssists'), sh: val(a, 'offensive', 'totalShots'), sot: val(a, 'offensive', 'shotsOnTarget'),
+          y: val(a, 'general', 'yellowCards'), inj: inj ? String((inj.status || inj.type && inj.type.description || inj.type || 'blessé')).toLowerCase() : '' };
+      }).filter(p => p.n);
+    })) || null;
+  }
+
   // Données ouvertes via le petit serveur local (serveur.py) : null si l'app n'est pas ouverte avec Lancer.bat
   async function local(path, key, ttl, asJson) {
     return cached(`loc|${key}`, ttl, async () => {
@@ -354,7 +370,7 @@ App.data = (() => {
   }
 
   return {
-    soccerRoster, local, localAvailable, getJSON,
+    soccerRoster, soccerRosterStats, local, localAvailable, getJSON,
     setProgress(fn) { onProgress = fn; stats.done = 0; stats.total = 0; },
     soccerHistory, soccerDay, tennisHistory, tennisDay, tennisRanks, basketHistory, basketDay, nbaInjuries,
   };

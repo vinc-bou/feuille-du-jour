@@ -89,7 +89,10 @@ App.engine = (() => {
         onStep('Football : effectifs des équipes du jour');
         await Promise.all(fixtures.flatMap(fx => [fx.h, fx.a].map(async s => { rosters[s.id] = await D.soccerRoster(fx.lg, s.id); })));
       }
-      const ctxBase = { leagues, global, all, teamLeague, X, rosters };
+      // statistiques de la SAISON dans le championnat du club (en coupe d'Europe, ESPN ne donne que 3-4 matchs de la compétition)
+      const rosterStats = {};
+      await Promise.all(fixtures.flatMap(fx => [fx.h, fx.a].map(async s => { rosterStats[s.id] = await D.soccerRosterStats(teamLeague[s.id] || fx.lg, s.id).catch(() => null); })));
+      const ctxBase = { leagues, global, all, teamLeague, X, rosters, rosterStats };
       const byLg = {};
       fixtures.forEach(fx => {
         const cfg = S.soccer.find(c => c.id === fx.lg);
