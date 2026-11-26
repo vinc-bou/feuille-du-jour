@@ -9,7 +9,7 @@ App.canaux = (() => {
   const eur = x => `${x >= 0 ? '+' : ''}${x.toFixed(2).replace('.', ',')} u`; // unités : 1 u = 1 % de la bankroll
   const mise = p => p.mise || 1;
   // version de la réparation des pronos manuels : une entrée déjà essayée est retentée quand le lecteur progresse (ex. « joueur décisif »)
-  const REPAIR_VER = 6;
+  const REPAIR_VER = 7;
   const dayKey = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
   const files = new Map(), results = new Map();
   let cache = null, cacheAt = 0;
@@ -68,7 +68,7 @@ App.canaux = (() => {
           const kk = `${m.canal}|${l.line}`;
           // match hors de l'analyse : cherché sur Flashscore, avec les chances du modèle simple
           if (!bilan(m.texte) && l.odd && App.universel) {
-            const u = await App.universel.lire(l.line, dayKey(m.at), null, true).catch(() => ({}));
+            const u = await App.universel.lire(l.q || l.line, dayKey(m.at), null, true).catch(() => ({}));
             const x = u.bets && u.bets[0];
             if (x && !seen.has(`${m.canal}|${x.matchName}|${x.label}`)) {
               const p0 = x.p, fair = p0 ? 1 / p0 : null, mo = fair ? fair * 1.12 : null;

@@ -13,6 +13,11 @@ App.universel = (() => {
     'premiere', 'seconde', 'total', 'points', 'pts', 'prolongation', 'incluse', 'inclus', 'avec', 'sans', 'reglementaire', 'double', 'chance', 'de', 'des', 'du', 'la',
     'le', 'et', 'en', 'dans', 'vs', 'contre', 'cote', 'pari', 'mise', 'fc', 'sc', 'cf', 'ac', 'club', 'the', 'hc', 'bc', 'vc', 'fk', 'sk', 'united', 'city']);
   const toks = s => N(s).split(/[\s.,+\-]+/).filter(w => w.length >= 3 && !STOP.has(w) && !/^\d/.test(w));
+  const FRA = { fribourg: 'freiburg', cologne: 'koln', munich: 'munchen', mayence: 'mainz', breme: 'bremen', hambourg: 'hamburger', seville: 'sevilla', lisbonne: 'lisbon', anvers: 'antwerp',
+    bruges: 'brugge', gand: 'gent', naples: 'napoli', turin: 'torino', genes: 'genoa', florence: 'fiorentina', prague: 'praha', varsovie: 'warszawa', belgrade: 'belgrade', copenhague: 'copenhagen',
+    athenes: 'athens', moscou: 'moscow', kiev: 'kyiv', bale: 'basel', lucerne: 'luzern', salzbourg: 'salzburg', vienne: 'wien', glasgow: 'glasgow', eindhoven: 'psv', leverkusen: 'leverkusen',
+    francfort: 'frankfurt', dortmund: 'dortmund', saragosse: 'zaragoza', majorque: 'mallorca', 'la coruna': 'coruna', sporting: 'sporting', bilbao: 'bilbao', saint: 'st', besiktas: 'besiktas' };
+  const withFr = w => FRA[w] && FRA[w] !== w ? [w, FRA[w]] : [w];
   const YOUTH = /\b(u1\d|u2\d|women|w|ii|b|reserves?)\b/i;
 
   // matchs d'une journée (décalage en jours par rapport à aujourd'hui) pour un sport
@@ -32,10 +37,15 @@ App.universel = (() => {
 
   // matchs dont les noms d'équipe sont écrits dans le texte, le jour choisi (et la nuit suivante)
   async function candidates(text, day) {
-    const words = toks(text); if (!words.length) return [];
+    const words = toks(text).flatMap(withFr); if (!words.length) return [];
+    const ball = /⚽/.test(text) || /buteur|decisif|marque\b|corner|carton|ldem|equipes marquent/.test(N(text));
     const d0 = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8)).getTime(), off = offOf(d0);
     const youthAsked = YOUTH.test(text);
-    const hitW = (name, w) => toks(name).some(x => x === w || (w.length >= 5 && x.startsWith(w)) || (x.length >= 5 && w.startsWith(x)));
+    // une faute de frappe tolérée sur les noms de 6 lettres ou plus (« Toreense » pour Torreense)
+    const near = (x, w) => { if (Math.min(x.length, w.length) < 6 || Math.abs(x.length - w.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < x.length && j < w.length) { if (x[i] === w[j]) { i++; j++; continue; } if (++e > 1) return false; if (x.length > w.length) i++; else if (w.length > x.length) j++; else { i++; j++; } } return e + (x.length - i) + (w.length - j) <= 1; };
+    // abréviation Flashscore (« Din. Zagreb ») : « din. » vaut pour « dinamo »
+    const abbr = (name, w) => (String(name).match(/[A-Za-z]{3,}\./g) || []).some(a => w.startsWith(N(a).replace('.', '')));
+    const hitW = (name, w) => abbr(name, w) || toks(name).some(x => x === w || (w.length >= 5 && x.startsWith(w)) || (x.length >= 5 && w.startsWith(x)) || near(x, w));
     const out = [];
     for (const [sp, sport, sn] of SPS) {
       for (const o of [off, off + 1]) {
@@ -46,7 +56,7 @@ App.universel = (() => {
           if (!h && !a) continue;
           const young = YOUTH.test(`${f.AE} ${f.AF}`) && !youthAsked;
           // après minuit (nuit suivante) : un peu moins probable qu'un match du jour choisi
-          out.push({ f, sp, sport, sn, ts, h, a, sc: h + a + (sport === 'soccer' ? 0.2 : 0) - (young ? 1.5 : 0) - (ts >= d0 + DAY ? 0.4 : 0) });
+          out.push({ f, sp, sport, sn, ts, h, a, sc: h + a + (sport === 'soccer' ? (ball ? 1 : 0.2) : 0) - (young ? 1.5 : 0) - (ts >= d0 + DAY ? 0.4 : 0) });
         }
       }
     }
@@ -70,6 +80,13 @@ App.universel = (() => {
       const sd = over && !under ? 'o' : 'u', tot = o(`${ou(stat[1], L, sd)} dans le match${hl}`, { kind: 'stat', stat: stat[0], line: L, side: sd, who: null });
       if (!side || L > stat[2] + 1) return [tot];
       return [tot, o(`${nm} : ${ou(stat[1], L, sd)}${hl}`, { kind: 'stat', stat: stat[0], line: L, side: sd, who: side })];
+    }
+    if (c.sport === 'soccer' && /buteur|decisif|marque\b|marque un but/.test(t) && !/equipes marquent/.test(t)) {
+      // nom du joueur : les mots avant « décisif / buteur / marque » qui ne sont pas l'équipe
+      const pre = t.split(/\b(?:decisif|buteur|marque)\b|\(| - /)[0].split(' ').filter(w => w.length >= 3 && !STOP.has(w) && !/^\d/.test(w) && !toks(`${H} ${A}`).some(x => x === w || w.startsWith(x) || x.startsWith(w)));
+      const pn = pre.slice(-2).join(' ').replace(/\b\w/g, x => x.toUpperCase()); if (!pn) return [];
+      const dec = /decisif/.test(t);
+      return [o(dec ? `${pn} décisif (but ou passe)` : `${pn} buteur`, { kind: dec ? 'dec' : 'scr', pn })];
     }
     if (/(deux|2) equipes marquent|ldem|btts/.test(t)) return [o(`Les deux équipes marquent : ${/\bnon\b|\bno\b/.test(t) ? 'non' : 'oui'}${hl}`, { kind: 'btts', yes: !/\bnon\b|\bno\b/.test(t) })];
     const unit = c.sport === 'soccer' ? 'buts' : c.sport === 'hockey' ? 'buts' : 'points';
@@ -102,7 +119,7 @@ App.universel = (() => {
     if (choix && choix.kind === 'aucun') return {};
     let cs = await candidates(text, day);
     // messages de canaux (strict) : les deux équipes nommées, ou une équipe + un vrai mot de pari ; jamais de question
-    if (strict) cs = cs.filter(c => (c.h && c.a) || /gagne|victoire|vainqueur|nul|buts?|corner|carton|handicap|marquent|plus de|moins de|over|under/.test(N(text)));
+    if (strict) cs = cs.filter(c => (c.h && c.a) || /gagne|victoire|vainqueur|\bnul\b|buts?\b|corner|carton|handicap|marquent|buteur|decisif|marque|plus de|moins de|over|under/.test(N(text)));
     if (!cs.length) return {};
     if (choix && (choix.kind === 'fsm' || choix.kind === 'fsb')) cs = cs.filter(c => c.f.AA === choix.id);
     else {
@@ -244,6 +261,16 @@ App.universel = (() => {
       case 'tot': return side(h + a, s.line, s.side);
       case 'team': return side(me, s.line, s.side);
       case 'hcp': return me + s.line > op ? true : me + s.line === op ? 'void' : false;
+      case 'scr': case 'dec': {
+        const r = await fetch(`/api/fs?sp=${s.sp}&su=${s.fsId}`, { cache: 'no-store' }).catch(() => null);
+        const txt = r && r.ok ? await r.text() : '', ev = [];
+        txt.split('¬~').forEach(blk => { let k = null; blk.split('¬').forEach(kv => { const i = kv.indexOf('÷'); if (i < 0) return; const key = kv.slice(0, i), v = kv.slice(i + 1);
+          if (key === 'IF') k = { n: v }; if (key === 'IK' && k) { k.t = v; ev.push(k); } }); });
+        if (!ev.length) return h + a === 0 ? false : now - b.ts > 2 * DAY ? 'void' : null; // pas encore de détail
+        const sur = N(s.pn).split(' ').pop(), me2 = e => N(e.n).replace(/ [a-z]\.?$/, '').split(' ').includes(sur);
+        const ok = ev.some(e => me2(e) && (e.t === 'Goal' || (s.kind === 'dec' && e.t === 'Assistance')));
+        return ok;
+      }
       case 'stat': {
         const r = (await statOf(s.sp, s.fsId)).filter(x => x.part === (s.half || 0) && x.n === s.stat);
         if (!r.length) return now - b.ts > 2 * DAY ? 'void' : null;

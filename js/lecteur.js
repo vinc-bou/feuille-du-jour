@@ -133,9 +133,9 @@
       if (!t) continue;
       // rubrique : vaut pour les lignes suivantes (« _COTES DE » = grosses cotes, mise réduite)
       if (!odd && t.length < 60) {
-        if (/buteur/.test(t)) { section = 'buteur'; risky = false; continue; }
-        if (/(deux|2) equipes marquent|btts|ldem/.test(t) && !names.some(n => n.sides.some(ws => ws.some(w => wre(w).test(t))))) { section = 'btts'; risky = false; continue; }
-        if (/^_|^cotes? de|^nos selections|^tennis|^basket/.test(t)) { section = /tennis|basket/.test(t) ? '' : section; risky = /cotes? de|fun|folie|outsider|risque/.test(t); continue; }
+        if (/buteur/.test(t)) { section = 'buteur'; risky = false; ctxMatch = null; continue; }
+        if (/(deux|2) equipes marquent|btts|ldem/.test(t) && !names.some(n => n.sides.some(ws => ws.some(w => wre(w).test(t))))) { section = 'btts'; risky = false; ctxMatch = null; continue; }
+        if (/^_|^cotes? de|^nos selections|^tennis|^basket/.test(t)) { section = /tennis|basket/.test(t) ? '' : section; risky = /cotes? de|fun|folie|outsider|risque/.test(t); ctxMatch = null; continue; }
       }
       if (!odd && t.length > 140) continue; // longue phrase d'analyse sans cote (« on l'a déjà joué et gagné… ») : un commentaire, pas un prono
       if (/combine|combo/.test(t)) continue; // « Combiné @3,00 » : la cote du combiné, pas un pari de plus
@@ -143,14 +143,16 @@
       const last = legs[legs.length - 1];
       if (!odd && last && last.label && last.conf === 'mise normale' && last.line === prevLine && /confiance|safe|banco|risqu|fun\b|petite mise|\bmise\b/.test(t)) { Object.assign(last, miseOf(line, t, false)); prevLine = line; continue; }
       prevLine = line;
-      const tt = section && !/buteur|marque|equipes|btts|ldem|nul|victoire|gagne|plus de|moins de|over|under|handicap|\d[.,]5/.test(t) ? `${t} ${section === 'btts' ? 'ldem' : 'buteur'}` : t;
+      const tt = section && !/buteur|marque\b|equipes marquent|btts|ldem|nul|victoire|gagne|plus de|moins de|over|under|handicap|\d[.,]5/.test(t.split(/\s[-–]\s/)[0]) ? `${t} ${section === 'btts' ? 'ldem' : 'buteur'}` : t;
+      const ball = /⚽/.test(line), vsLine = /[a-zà-ÿ]\s+(?:vs?|contre)\s+[a-zà-ÿ]/i.test(line);
       // matchs nommés : le plus de noms, puis analysé aujourd'hui, puis le plus proche dans le temps
       let found = names.map(n => {
         const pos = n.sides.map(ws => { let p = -1; ws.forEach(w => { const m = t.match(wre(w)); if (m && (p < 0 || m.index < p)) p = m.index; }); return p; });
         const hit = pos.map(p => p >= 0), nw = n.sides.reduce((c, ws) => c + ws.filter(w => wre(w).test(t)).length, 0);
         const foot = /buteur|marque|decisif/.test(t) && n.a && n.a.match && n.a.match.sp === 'soccer' ? 1 : 0;
         return { ...n, hit, pos, sc: hit.filter(Boolean).length, nw, foot };
-      }).filter(n => n.sc).sort((x, y) => y.sc - x.sc || y.foot - x.foot || y.nw - x.nw || byAi.has(y.i) - byAi.has(x.i) || Math.abs((x.a.match || {}).ts - now) - Math.abs((y.a.match || {}).ts - now));
+      // ⚽ = match de foot ; « A vs B » = les deux équipes doivent être celles du match (Fribourg vs Twente ≠ Fribourg - Zug en hockey)
+      }).filter(n => n.sc && !(ball && n.a && n.a.match && n.a.match.sp && n.a.match.sp !== 'soccer') && !(vsLine && n.sc < 2)).sort((x, y) => y.sc - x.sc || y.foot - x.foot || y.nw - x.nw || byAi.has(y.i) - byAi.has(x.i) || Math.abs((x.a.match || {}).ts - now) - Math.abs((y.a.match || {}).ts - now));
       // pas d'équipe nommée : un buteur du jour ? (« Schick @1,55 », « Jackson @2,20 (Aston Villa) »)
       let player = null;
       if (!found.length || /buteur|marque|decisif/.test(tt)) {
@@ -166,6 +168,7 @@
       const intent = /\b1x\b|\bx2\b|buteur|marque|score|equipes|btts|ldem|nul|draw|double chance|victoire|gagne|vainqueur|win|plus de|moins de|over|under|handicap|decisif|\d[.,]5/.test(tt);
       if (found.length && !intent && !odd) { ctxMatch = found[0]; continue; } // ligne-titre : « Bayern - Cologne »
       // sans match nommé ni cote, une ligne n'est un pari que si elle le dit elle-même (pas seulement par sa rubrique)
+      if (!found.length && !player && odd && /\bvs?\b|\s[-–]\s\S.*@|\([^)]{3,}\)/.test(line)) { legs.push({ line, q: tt, odd, v: 'nr', why: 'match non analysé par l’app' }); continue; }
       if (found.length) ctxMatch = found[0]; else if (!ctxMatch || !(odd || (intent && tt === t))) continue;
       const tries = found.length ? found.slice(0, 4) : [ctxMatch];
       const over = /(\+\s*\d|plus de|over|\bo\s?\d)/.test(t), under = /(moins de|under|\bu\s?\d|(^|\s)-\s*\d)/.test(t);
@@ -242,8 +245,8 @@
         if (b) break;
       }
       const mName = M.a.match && (M.a.match.players ? M.a.match.players.map(p => p.name).join(' - ') : M.a.match.h ? `${M.a.match.h.short} - ${M.a.match.a.short}` : '');
-      if (!b && !tries.some(TM => byAi.has(TM.i))) { legs.push({ line, odd, v: 'nr', match: mName, why: 'match déjà commencé ou non analysé par l’app' }); continue; }
-      if (!b) { legs.push({ line, odd, v: 'nr', match: mName, why: why || (player ? 'buteur non calculé pour ce match' : 'pari non reconnu ou non calculé') }); continue; }
+      if (!b && !tries.some(TM => byAi.has(TM.i))) { legs.push({ line, q: tt, odd, v: 'nr', match: mName, why: 'match déjà commencé ou non analysé par l’app' }); continue; }
+      if (!b) { legs.push({ line, q: tt, odd, v: 'nr', match: mName, why: why || (player ? 'buteur non calculé pour ce match' : 'pari non reconnu ou non calculé') }); continue; }
       // buteurs : chances vérifiées sur 612 paris réels (23/11 : prévu ≈ réel) → petite marge seulement
       const fair = 1 / b.p, mo = fair * (b.settle.k === 'scorer' ? 1.05 : 1 + (ERRK[b.settle.k] || 0.07) * 1.4);
       const leg = { line, label: b.label, match: b.matchName || mName, p: b.p, fair, min: mo, odd, settle: b.settle, ref: b.ref, ts: b.ts, sport: b.sport || M.a.sport, gen: !!b.gen, ai: b.ai, ...miseOf(line, t, risky) };
