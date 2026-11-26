@@ -1,4 +1,3 @@
-# PROGRESS — L’Analyste (ex-« Feuille du jour » ; dossier, dépôt et tâches Windows gardent l’ancien nom)
 ## Structure : index.html + css/style.css (interface) ; js/config.js (compétitions, coefs, derbys) ; js/data.js (ESPN + cache
 ## clé `v2|`) ; js/soccer.js, tennis.js, basket.js (modèles) ; js/engine.js (orchestration, top 100, combinés, historique). Fait V1-V1.3 (06/11) :
 ## Analyse automatique + compositions (2026-11-06, V1.4)
@@ -148,3 +147,4 @@
 - 25/11 Noms cliquables visibles (soulignés vert), sigles (PSG), joueurs des tableaux d'analyse et des analyses gardées du Portefeuille ; absents de la compo/actu retirés du tableau joueurs (joueurs.js).
 - 25/11 Fiche joueur façon Data'Scout (fiche.js) : roue des centiles par poste, points forts/axes d'amélioration, terrain des postes, carrière, comparaison avec un autre joueur (FotMob). Pas d'historique des blessures (non fourni).
 - 25/11 Roue NBA (fiche.js nbaWheel : centiles par poste, ESPN byathlete gratuit ; balldontlie gratuit inutile). Face-à-face foot : bouton dans l'analyse, roues FotMob (rang→0-100) + tableau dossier.ff (soccer.js faceStats), affichage seul. Absent → remplaçant probable (joueurs.js reps : même poste + profil offensif, compo si connue) + bouton « Comparer les profils » ; affichage seul. Scores : au-delà des 6 000 récents, archivés dans en-ligne/archives/scores-AAAAMM.json (12 468 rattrapés de l'historique git). Règlement : délai 1 h 40 (ESPN, statut terminé vérifié) au lieu de 2 h 30, vérif. dès l'ouverture/Rafraîchir (message en bas), puis toutes les 15 min.
+- 26/11 Canaux : pronos non reconnus affichés (repliés, avec la raison, hors bilans) ; lecteur : texte gras Telegram (NFKC), buteur par NOM de famille (Suarez≠Luis Díaz), stats joueur NBA ≠ victoire.

@@ -124,7 +124,7 @@
     }).filter(n => n.a);
     // buteurs connus du jour : nom de famille -> matchs
     const scorers = all.filter(b => b.settle.k === 'scorer').map(b => ({ b, ws: words(b.settle.pn) }));
-    const lines = String(texte).split(/\n+/).map(l => l.trim()).filter(Boolean).slice(0, 80);
+    const lines = String(texte).normalize('NFKC').split(/\n+/).map(l => l.trim()).filter(Boolean).slice(0, 80);
     const legs = [];
     let ctxMatch = null, section = '', risky = false, prevLine = '';
     for (const line of lines) {
@@ -153,7 +153,9 @@
       // pas d'équipe nommée : un buteur du jour ? (« Schick @1,55 », « Jackson @2,20 (Aston Villa) »)
       let player = null;
       if (!found.length || /buteur|marque|decisif/.test(tt)) {
-        const sc = scorers.filter(s => s.ws.some(w => w.length >= 4 && wre(w).test(t)));
+        // le NOM de famille doit y être (« Luis Suarez » ne tombe plus sur Luis Díaz) ; à égalité, le plus de mots en commun
+        const sur = s => s.ws[s.ws.length - 1] || '', hits = s => s.ws.filter(w => wre(w).test(t)).length;
+        const sc0 = scorers.filter(s => sur(s).length >= 3 && wre(sur(s)).test(t)), top = Math.max(0, ...sc0.map(hits)), sc = sc0.filter(s => hits(s) === top);
         if (sc.length) { player = sc; if (!found.length) { const ai = new Set(sc.map(s => s.b.ai)); found = names.filter(n => ai.has(n.i)).map(n => ({ ...n, hit: [false, false], pos: [-1, -1], sc: 0 })); } }
       }
       const num = (t.match(/(\d+[.,]5)/) || [])[1]; const L = num ? parseFloat(num.replace(',', '.')) : null;
@@ -227,6 +229,7 @@
           if (!cand.length) cand = mine.filter(x => ['tot', 'games'].includes(x.settle.k) && x.settle.line === L && x.settle.side === side);
           if (!cand.length && k >= 0) cand = mine.filter(x => ['hcp', 'ghcp'].includes(x.settle.k) && Math.abs(x.settle.line) === L && sideName(k).some(w => lab(x).includes(w)));
         } else if (/\bnul\b|\bdraw\b/.test(t) && !/victoire|gagne/.test(t)) cand = mine.filter(x => x.settle.k === '1x2' && x.settle.sel === 'X');
+        else if (/points|passes|rebonds|rebounds|assists|\bpra\b|tirs cadres|3 pts|paniers/.test(t)) why = 'pari sur les statistiques d’un joueur : non calculé par l’app';
         else {
           const k = sideOf();
           if (k >= 0) cand = mine.filter(x => ['1x2', 'win'].includes(x.settle.k) && x.settle.sel !== 'X' && sideName(k).some(w => lab(x).includes(w)));

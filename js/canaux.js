@@ -40,13 +40,21 @@ App.canaux = (() => {
     if (r.status === 401 || r.status === 403 || r.status === 404) return { err: 'L’onglet Canaux est réservé au compte administrateur (celui qui reçoit les messages des canaux).' };
     if (!r.ok) return { err: `Messages des canaux indisponibles (erreur ${r.status}).` };
     const msgs = ((await r.json()).messages || []).filter(m => m && m.texte);
-    const picks = [], seen = new Map();
+    const picks = [], seen = new Map(), nrs = [], nrSeen = new Set();
     let nr = 0;
+    // message de bilan (« ✅ », « validé ») : il rappelle des pronos déjà reçus, ce n'en sont pas de nouveaux
+    const bilan = t => /✅|✖|❌|valid[ée]|dans la poche|gagn[ée]/i.test(t);
     for (const m of msgs) {
       const d = await analyse(dayKey(m.at));
       if (!d) continue;
       for (const l of App.lecteur(d, m.texte, m.at)) {
-        if (l.v === 'nr') { if (l.odd) nr++; continue; }
+        if (l.v === 'nr') {
+          if (l.odd) nr++;
+          // gardé à l'écran (avec la raison) pour que rien ne disparaisse ; pas les bilans
+          const kk = `${m.canal}|${l.line}`;
+          if (!bilan(m.texte) && !nrSeen.has(kk)) { nrSeen.add(kk); nrs.push({ at: m.at, canal: m.canal || 'Canal', line: l.line, why: l.why, odd: l.odd, match: l.match, texte: m.texte }); }
+          continue;
+        }
         // un canal répète souvent le même prono (rappel, « validé ») : on le garde une fois, avec sa cote si elle a été donnée
         const key = `${m.canal}|${l.match}|${l.label}`, prev = seen.get(key);
         if (prev) { if (!prev.odd && l.odd) Object.assign(prev, { ...l, at: prev.at, canal: m.canal, texte: m.texte, at2: m.at }); continue; }
@@ -55,7 +63,7 @@ App.canaux = (() => {
       }
     }
     await Promise.all(picks.map(async p => { const r = await settle(p); p.res = r === null ? null : r === 'void' ? 'void' : r ? 'won' : 'lost'; }));
-    cache = { picks: picks.sort((a, b) => b.at - a.at), nr, n: msgs.length }; cacheAt = Date.now();
+    cache = { picks: picks.sort((a, b) => b.at - a.at), nr, nrs: nrs.sort((a, b) => b.at - a.at), n: msgs.length }; cacheAt = Date.now();
     return cache;
   }
 
@@ -360,8 +368,12 @@ App.canaux = (() => {
       ${canals.map(cn => { const l = P.filter(p => p.canal === cn); return `<tr><td><b>${esc(cn)}</b></td><td class="n">${l.length}</td><td class="n">${l.filter(p => p.odd).length}</td>${cell(l)}${cell(l.filter(p => p.v === 'suivre'))}${cell(l.filter(p => p.v === 'non'))}</tr>`; }).join('')}
       </table>
       <p class="muted" style="margin:8px 0 0">Peu de pronos pour l’instant : un bilan sur quelques jours ne prouve rien. Il devient parlant à partir de plusieurs centaines de pronos par canal.</p></div>`;
-    const byDay = {};
+    const byDay = {}, nrDay = {};
     P.forEach(p => (byDay[dayKey(p.at)] = byDay[dayKey(p.at)] || []).push(p));
+    (c.nrs || []).forEach(p => { (nrDay[dayKey(p.at)] = nrDay[dayKey(p.at)] || []).push(p); byDay[dayKey(p.at)] = byDay[dayKey(p.at)] || []; });
+    // pronos que l'app n'a pas su relier à un pari calculé : affichés quand même, avec la raison
+    const nrHtml = l => !l || !l.length ? '' : `<details class="cnr"><summary>${l.length} prono${l.length > 1 ? 's' : ''} non reconnu${l.length > 1 ? 's' : ''} (pas de chance calculée)</summary>
+      <table class="mini">${l.map(p => `<tr data-cpick style="cursor:pointer"><td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td><td>${esc(p.canal)}</td><td>« ${esc(String(p.line).slice(0, 110))} »<div style="color:var(--muted);font-size:11.5px">${p.match ? esc(p.match) + ' · ' : ''}${esc(p.why || '')}</div></td><td class="n">${od(p.odd)}</td></tr><tr class="cdet" hidden><td colspan="4"><div class="cmsg">${esc(p.texte)}</div></td></tr>`).join('')}</table></details>`;
     Object.keys(byDay).sort().reverse().forEach(day => {
       const l = byDay[day], dt = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8));
       html += `<div class="sect"><h3>${esc(dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))} <span style="color:var(--muted);font-size:14px">${l.length} prono${l.length > 1 ? 's' : ''}</span></h3>
@@ -373,7 +385,7 @@ App.canaux = (() => {
           <td class="n">${od(p.odd)}</td><td class="n" title="${esc(p.conf || '')}">${String(mise(p)).replace('.', ',')} u</td><td class="n">${Math.round(p.p * 100)} %</td><td class="n">${od(p.min)}</td>
           <td class="${vc}" style="white-space:nowrap">${vt}</td>
           <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : '<span style="color:var(--muted)">en attente</span>'}</td></tr>${detail(p)}`; }).join('')}
-        </table></div>`;
+        </table>${nrHtml(nrDay[day])}</div>`;
     });
     if (!P.length) html += `<div class="sect"><div class="empty">Aucun prono reconnu pour l’instant. L’écoute des canaux (PC ou téléphone) doit tourner.</div></div>`;
     return html;
