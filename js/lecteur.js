@@ -137,6 +137,7 @@
         if (/(deux|2) equipes marquent|btts|ldem/.test(t) && !names.some(n => n.sides.some(ws => ws.some(w => wre(w).test(t))))) { section = 'btts'; risky = false; continue; }
         if (/^_|^cotes? de|^nos selections|^tennis|^basket/.test(t)) { section = /tennis|basket/.test(t) ? '' : section; risky = /cotes? de|fun|folie|outsider|risque/.test(t); continue; }
       }
+      if (!odd && t.length > 140) continue; // longue phrase d'analyse sans cote (« on l'a déjà joué et gagné… ») : un commentaire, pas un prono
       if (/combine|combo/.test(t)) continue; // « Combiné @3,00 » : la cote du combiné, pas un pari de plus
       // ligne de commentaire juste après un prono (« 💡 Pas une confiance… ») : elle règle la mise de ce prono
       const last = legs[legs.length - 1];
@@ -186,7 +187,7 @@
         if (/decisif/.test(tt) || butN) {
           // « joueur décisif » = but OU passe décisive : l'app ne le calcule pas (pas de chance propre), mais elle sait le VÉRIFIER
           // après le match (ESPN : buteur + passeur). La chance affichée est celle que la cote suppose, sans avantage supposé.
-          const nm = (line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i) || []).length ? line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i)[1] : butN ? null : (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){1,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+d[ée]cisif/) || [])[1];
+          const nm = (line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i) || []).length ? line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i)[1] : butN ? null : (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+d[ée]cisif/) || [])[1];
           const pn = nm && nm.trim().replace(/\s+\d.*$/, '').replace(/(^|\s)\S/g, c => c.toUpperCase());
           if (!pn) { why = butN ? 'buteur : nom du joueur non trouvé' : 'pari « décisif » : nom du joueur non trouvé'; continue; }
           const own0 = mine[0];
