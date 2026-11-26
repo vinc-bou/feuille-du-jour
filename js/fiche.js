@@ -224,7 +224,7 @@ App.fiche = (() => {
     const sp = ESP[ctx.sp], lg = ctx.lg; if (!sp || !lg) return `<p class="why">Classement non disponible pour cette compétition.</p>`;
     const j = await espn(`https://site.api.espn.com/apis/v2/sports/${sp}/${lg}/standings`);
     const groups = (j && (j.children || [j])) || [];
-    const g = groups.find(x => ((x.standings || {}).entries || []).some(e => NZ(e.team.displayName).includes(NZ(name)) || NZ(name).includes(NZ(e.team.shortDisplayName || '~')))) || groups[0];
+    const g = groups.find(x => ((x.standings || {}).entries || []).some(e => NZ(e.team.displayName).includes(NZ(name)) || NZ(name).includes(NZ(e.team.shortDisplayName || '~'))));
     if (!g) return '<p class="why">Classement indisponible.</p>';
     const st = (e, k) => ((e.stats || []).find(s => s.name === k) || {}).displayValue || '';
     const ents = [...g.standings.entries].sort((a, b) => (+st(a, 'playoffSeed') || 99) - (+st(b, 'playoffSeed') || 99));
@@ -352,6 +352,41 @@ App.fiche = (() => {
     App.ui.sheet(hd, `<div class="fiche">${html}</div>`);
   }
 
+  /* ---------- TOUS SPORTS : TheSportsDB (clé publique gratuite) quand FotMob / ESPN ne connaissent pas l'équipe ----------
+     KHL, hockey et basket européens, handball, volley, rugby, petites ligues de foot. Clé gratuite : 10 joueurs par équipe. */
+  const TS = 'https://www.thesportsdb.com/api/v1/json/123/';
+  const TSP = { soccer: 'Soccer', hockey: 'Ice Hockey', basket: 'Basketball', basketball: 'Basketball', handball: 'Handball', volley: 'Volleyball', rugby: 'Rugby', tennis: 'Tennis' };
+  const tsj = u => fetch(TS + u).then(r => r.ok ? r.json() : null).catch(() => null);
+  async function tsdbTeam(name, ctx) {
+    const j = await tsj(`searchteams.php?t=${encodeURIComponent(name)}`);
+    const L = ((j && j.teams) || []).filter(t => !ctx.sp || !TSP[ctx.sp] || t.strSport === TSP[ctx.sp]);
+    const t = L.sort((a, b) => (NZ(b.strTeam) === NZ(name)) - (NZ(a.strTeam) === NZ(name)))[0];
+    if (!t) return null;
+    const [ev, nx, pl] = await Promise.all([tsj(`eventslast.php?id=${t.idTeam}`), tsj(`eventsnext.php?id=${t.idTeam}`), tsj(`lookup_all_players.php?id=${t.idTeam}`)]);
+    const last = (ev && ev.results) || [], next = (nx && nx.events) || [], players = (pl && pl.player) || [];
+    const evRow = e => `<tr><td class="num muted">${esc(e.dateEvent || '')}</td><td>${esc(e.strHomeTeam)} – ${esc(e.strAwayTeam)}</td><td class="num">${e.intHomeScore != null ? `${esc(e.intHomeScore)}-${esc(e.intAwayScore)}` : ''}</td><td class="muted">${esc(e.strLeague || '')}</td></tr>`;
+    const desc = (t.strDescriptionFR || t.strDescriptionEN || '').split('\n')[0].slice(0, 420);
+    return `<div class="fhead">${t.strBadge ? `<img src="${esc(t.strBadge)}" alt="" onerror="this.remove()">` : ''}<div><div class="ft">${esc(t.strTeam)}</div><div class="fs">${esc([t.strLeague, t.strCountry, t.strStadium].filter(Boolean).join(' · '))}</div></div></div>
+      ${tiles([t.intFormedYear && ['Fondé en', esc(t.intFormedYear), ''], t.strStadium && ['Salle / stade', esc(t.strStadium), esc(t.intStadiumCapacity ? `${t.intStadiumCapacity} places` : '')], players.length && ['Joueurs listés', players.length, 'version gratuite : 10 au plus']])}
+      ${desc ? `<p class="muted" style="font-size:13px">${esc(desc)}${desc.length >= 420 ? '…' : ''}</p>` : ''}
+      ${last.length || next.length ? `<div class="ftab"><table class="mini"><tr><th>Date</th><th>Match</th><th>Score</th><th>Compétition</th></tr>${[...next.slice(0, 3), ...last].map(evRow).join('')}</table></div>` : ''}
+      ${players.length ? `<div class="shl" style="margin-top:12px">Joueurs</div><div class="ftops">${players.map(p => `<div>${img(p.strCutout || p.strThumb, 'ph')}${entLink('player', p.strPlayer, ` data-sp="${esc(ctx.sp || '')}" data-team="${esc(t.strTeam)}"`)} <span class="muted">${esc([p.strPosition, p.strNationality].filter(Boolean).join(' · '))}</span></div>`).join('')}</div>` : ''}
+      <p class="muted" style="font-size:12px">Données TheSportsDB (gratuit). Forme récente et chances du match : dans le pari (modèle simple, 10 derniers matchs Flashscore).</p>`;
+  }
+  async function tsdbPlayer(name, ctx) {
+    const j = await tsj(`searchplayers.php?p=${encodeURIComponent(name)}`);
+    const L = ((j && j.player) || []).filter(p => !ctx.sp || !TSP[ctx.sp] || p.strSport === TSP[ctx.sp]);
+    const p = L.sort((a, b) => (ctx.team && NZ(b.strTeam).includes(NZ(ctx.team).split(' ')[0]) ? 1 : 0) - (ctx.team && NZ(a.strTeam).includes(NZ(ctx.team).split(' ')[0]) ? 1 : 0))[0];
+    if (!p) return null;
+    const age = p.dateBorn ? Math.floor((Date.now() - Date.parse(p.dateBorn)) / (365.25 * 86400e3)) : null;
+    const desc = (p.strDescriptionFR || p.strDescriptionEN || '').split('\n')[0].slice(0, 500);
+    return `<div class="fhead">${img(p.strCutout || p.strThumb, 'ph')}<div><div class="ft">${esc(p.strPlayer)}</div><div class="fs">${esc([p.strPosition, p.strTeam].filter(Boolean).join(' · '))}</div></div></div>
+      <div class="finfo">${[['Âge', age ? `${age} ans` : ''], ['Pays', p.strNationality], ['Taille', p.strHeight], ['Poids', p.strWeight], ['Numéro', p.strNumber]].filter(x => x[1]).map(([k, v]) => `<span><span class="muted">${k}</span> ${esc(v)}</span>`).join('')}</div>
+      ${desc ? `<p class="muted" style="font-size:13px">${esc(desc)}${desc.length >= 500 ? '…' : ''}</p>` : ''}
+      <p class="muted" style="font-size:12px">Données TheSportsDB (gratuit).</p>`;
+  }
+  const failed = h => !h || /class="why"/.test(h.slice(0, 200));
+
   /* ---------- ouverture ---------- */
   async function open(kind, name, ctx = {}) {
     const title = kind === 'team' ? 'Fiche équipe' : 'Fiche joueur';
@@ -359,7 +394,10 @@ App.fiche = (() => {
     let html;
     try {
       const soccer = !ctx.sp || ctx.sp === 'soccer';
-      html = ctx.sp === 'tennis' ? await tennisPlayer(name, ctx) : soccer ? (kind === 'team' ? await footTeam(name, ctx) : await footPlayer(name, ctx)) : (kind === 'team' ? await espnTeam(name, ctx) : await espnPlayer(name, ctx));
+      html = ctx.sp === 'tennis' ? await tennisPlayer(name, ctx) : soccer ? (kind === 'team' ? await footTeam(name, ctx) : await footPlayer(name, ctx)) : (kind === 'team' ? await espnTeam(name, ctx).catch(() => '') : await espnPlayer(name, ctx).catch(() => ''));
+      // inconnu de FotMob / ESPN (KHL, handball, volley, petites ligues) : TheSportsDB
+      if (failed(html) && ctx.sp !== 'tennis') { const alt = kind === 'team' ? await tsdbTeam(name, ctx) : await tsdbPlayer(name, ctx); if (alt) html = alt; }
+      if (!html) html = `<p class="why">Aucune fiche trouvée pour « ${esc(name)} ».</p>`;
     } catch (e) { html = `<p class="why">La fiche n’a pas pu être chargée (${esc(e.message)}).</p>`; }
     App.ui.sheet(`<div class="shhead"><div class="shsub">${title}</div></div>`, `<div class="fiche">${html}</div>`);
   }
