@@ -1,6 +1,6 @@
 {
 "day": "20261126",
-"made": 1795677713.6548185,
+"made": 1795706131.9455094,
 "rec": [
 {
 "match_id": "401915506",
@@ -2036,6 +2036,306 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401915512",
+"match": "Torreense - Celtic",
+"kickoff": 1795723200.0,
+"at": 1795706131.9455094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Torreense",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Celtic",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.livescore.com/en/news/football/more/torreense-warn-celtic-they-are-not-in-europa-league-to-make-up-the-numbers-celtic-shorts/"
+],
+"tv": {
+"fr": [
+"Canal+ Live 10"
+],
+"sources": [
+"https://www.programmefoot.com/competition/europe/uefa-europa-league/sc-uniao-torreense-vs-celtic-glasgow",
+"https://www.footmercato.net/live/8582056249360832468-torreense-vs-celtic-glasgow",
+"https://www.foot01.com/europa-league/el-programme-tv-et-resultats-de-la-5e-journe"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915515",
+"match": "Hoffenheim - Sturm Graz",
+"kickoff": 1795723200.0,
+"at": 1795706131.9455094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hoffenheim",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sturm Graz",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live"
+],
+"sources": [
+"https://www.foot01.com/europa-league/el-programme-tv-et-resultats-de-la-5e-journe",
+"https://news.footeo.com/2026/11/26/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-26-novembre-18591"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915806",
+"match": "Borac - Atalanta",
+"kickoff": 1795723200.0,
+"at": 1795706131.9455094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Borac",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Atalanta",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live"
+],
+"sources": [
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-4e-journee",
+"https://news.footeo.com/2026/11/26/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-26-novembre-18591"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915802",
+"match": "Braga - KuPS Kuopio",
+"kickoff": 1795723200.0,
+"at": 1795706131.9455094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Braga",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "KuPS Kuopio",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live"
+],
+"sources": [
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-4e-journee",
+"https://news.footeo.com/2026/11/26/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-26-novembre-18591"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915803",
+"match": "CSKA Sofia - Trabzonspor",
+"kickoff": 1795723200.0,
+"at": 1795706131.9455094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "CSKA Sofia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Trabzonspor",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live"
+],
+"sources": [
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-4e-journee",
+"https://news.footeo.com/2026/11/26/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-26-novembre-18591"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915807",
+"match": "Nordsjælland - Panathinaikos",
+"kickoff": 1795723200.0,
+"at": 1795706131.9455094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nordsjælland",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Panathinaikos",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live"
+],
+"sources": [
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-4e-journee",
+"https://news.footeo.com/2026/11/26/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-26-novembre-18591"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915805",
+"match": "Hajduk Split - Sint-Truidense",
+"kickoff": 1795723200.0,
+"at": 1795706131.9455094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hajduk Split",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sint-Truidense",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live"
+],
+"sources": [
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-4e-journee",
+"https://news.footeo.com/2026/11/26/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-26-novembre-18591"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915738",
+"match": "Inter D'Escaldes - København",
+"kickoff": 1795723200.0,
+"at": 1795706131.9455094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Inter D'Escaldes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "København",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live"
+],
+"sources": [
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-4e-journee",
+"https://news.footeo.com/2026/11/26/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-26-novembre-18591"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915804",
+"match": "KAA Gent - Red Star",
+"kickoff": 1795723200.0,
+"at": 1795706131.9455094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "KAA Gent",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Red Star",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live"
+],
+"sources": [
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-4e-journee",
+"https://news.footeo.com/2026/11/26/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-26-novembre-18591"
+],
+"comp": false,
 "match": true
 }
 }
