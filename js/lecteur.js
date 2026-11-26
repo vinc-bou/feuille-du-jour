@@ -156,7 +156,10 @@
       if (!found.length || /buteur|marque|decisif/.test(tt)) {
         // le NOM de famille doit y être (« Luis Suarez » ne tombe plus sur Luis Díaz) ; à égalité, le plus de mots en commun
         const sur = s => s.ws[s.ws.length - 1] || '', hits = s => s.ws.filter(w => wre(w).test(t)).length;
-        const sc0 = scorers.filter(s => sur(s).length >= 3 && wre(sur(s)).test(t)), top = Math.max(0, ...sc0.map(hits)), sc = sc0.filter(s => hits(s) === top);
+        // sinon (surnom : « Cucho » pour Cucho Hernández) n'importe quel mot du nom de 4 lettres ou plus
+        let sc0 = scorers.filter(s => sur(s).length >= 3 && wre(sur(s)).test(t));
+        if (!sc0.length) sc0 = scorers.filter(s => s.ws.some(w => w.length >= 4 && wre(w).test(t)));
+        const top = Math.max(0, ...sc0.map(hits)), sc = sc0.filter(s => hits(s) === top);
         if (sc.length) { player = sc; if (!found.length) { const ai = new Set(sc.map(s => s.b.ai)); found = names.filter(n => ai.has(n.i)).map(n => ({ ...n, hit: [false, false], pos: [-1, -1], sc: 0 })); } }
       }
       const num = (t.match(/(\d+[.,]5)/) || [])[1]; const L = num ? parseFloat(num.replace(',', '.')) : null;
