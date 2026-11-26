@@ -354,6 +354,10 @@
 {
 "country": "Germany",
 "ch": "MagentaSport"
+},
+{
+"country": "Europe",
+"ch": "EuroVolley TV (streaming)"
 }
 ],
 "none": false,
@@ -366,7 +370,7 @@
 "https://www.advanced-television.com/?p=292774"
 ],
 "at": 1794324152.886475,
-"stream_at": 1795014994.9960792
+"stream_at": 1795677713.6548185
 },
 "Italy · Serie A1 Women": {
 "fr": [],
@@ -548,6 +552,10 @@
 {
 "country": "Switzerland",
 "ch": "MySports (streaming)"
+},
+{
+"country": "Switzerland",
+"ch": "MySports Live (streaming)"
 }
 ],
 "none": false,
@@ -560,7 +568,7 @@
 "https://www.mysports.ch/de/matches"
 ],
 "at": 1794381592.8670678,
-"stream_at": 1795533554.7678268
+"stream_at": 1795677713.6548185
 },
 "Denmark · Bambusa Kvindeligaen Women": {
 "fr": [],
@@ -643,7 +651,7 @@
 "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1795619784.6982024
+"stream_at": 1795677713.6548185
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -902,7 +910,7 @@
 "https://www.spl.com.sa/en/broadcasters"
 ],
 "at": 1795159403.5519247,
-"stream_at": 1795677412.7746303
+"stream_at": 1795677713.6548185
 },
 "France · LNB": {
 "fr": [
@@ -1197,7 +1205,7 @@
 "https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live"
 ],
 "at": 1795504814.1292486,
-"stream_at": 1795619784.6982024
+"stream_at": 1795677713.6548185
 },
 "France · Coupe de France": {
 "fr": [
@@ -1234,7 +1242,7 @@
 "https://alkhabarkw.com/46060/%D8%B4%D8%A7%D9%87%D8%AF-%D8%A7%D9%84%D8%A7%D9%86-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D9%88%D8%A7%D9%84%D9%86%D9%87%D8%B6%D8%A"
 ],
 "at": 1795504997.4981077,
-"stream_at": 1795677412.7746303
+"stream_at": 1795677713.6548185
 },
 "Japan · J2 League": {
 "fr": [],

@@ -1,12 +1,12 @@
 {
 "day": "20261126",
-"made": 1795677412.7746303,
+"made": 1795677713.6548185,
 "rec": [
 {
 "match_id": "401915506",
 "match": "Besiktas - Hapoel Be'er",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "401915519",
 "match": "Celta Vigo - Bournemouth",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "401915517",
 "match": "Dinamo Zagreb - Leverkusen",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -105,7 +105,7 @@
 "match_id": "401915507",
 "match": "Marseille - Levski Sofia",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -139,7 +139,7 @@
 "match_id": "401915521",
 "match": "Olympiacos - Milan",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -172,7 +172,7 @@
 "match_id": "401915520",
 "match": "RB Salzburg - Ararat-Armenia",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -205,7 +205,7 @@
 "match_id": "401915508",
 "match": "Union SG - Lech Poznan",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -238,7 +238,7 @@
 "match_id": "401915518",
 "match": "Viktoria Plzen - Benfica",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -271,7 +271,7 @@
 "match_id": "401915504",
 "match": "C Palace - Real Sociedad",
 "kickoff": 1795723200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -304,7 +304,7 @@
 "match_id": "401915516",
 "match": "Ferencvaros - NK Celje",
 "kickoff": 1795723200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -337,7 +337,7 @@
 "match_id": "401915502",
 "match": "Juventus - Omonia",
 "kickoff": 1795723200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -370,7 +370,7 @@
 "match_id": "401915501",
 "match": "Lyon - Lillestrom",
 "kickoff": 1795723200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -404,7 +404,7 @@
 "match_id": "401915505",
 "match": "NEC - Rennes",
 "kickoff": 1795723200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -438,7 +438,7 @@
 "match_id": "401915503",
 "match": "OFI Crete - Anderlecht",
 "kickoff": 1795723200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -471,7 +471,7 @@
 "match_id": "401915514",
 "match": "Sparta - AZ Alkmaar",
 "kickoff": 1795723200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -504,7 +504,7 @@
 "match_id": "401915513",
 "match": "Sunderland - Jagiellonia ",
 "kickoff": 1795723200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -537,7 +537,7 @@
 "match_id": "api:soccer:1636307",
 "match": "Olympiakos Piraeus - AC Milan",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -570,7 +570,7 @@
 "match_id": "401915816",
 "match": "Kairat Almaty - Mjällby",
 "kickoff": 1795707000.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -603,7 +603,7 @@
 "match_id": "401915815",
 "match": "Ajax - FC Thun",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -636,7 +636,7 @@
 "match_id": "401915814",
 "match": "Brighton - CSU Craiova",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -669,7 +669,7 @@
 "match_id": "401915810",
 "match": "Egnatia - Red Imps",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -702,7 +702,7 @@
 "match_id": "401915811",
 "match": "Hearts - Monaco",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -735,7 +735,7 @@
 "match_id": "401915813",
 "match": "Iberia 1999 - Getafe",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -768,7 +768,7 @@
 "match_id": "401915812",
 "match": "Jablonec - FC Lugano",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -801,7 +801,7 @@
 "match_id": "401915739",
 "match": "Kauno Zalgiris - Riga FC",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -834,7 +834,7 @@
 "match_id": "401915809",
 "match": "Pafos - Midtjylland",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -867,7 +867,7 @@
 "match_id": "401915808",
 "match": "SK Brann - AGF",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -900,7 +900,7 @@
 "match_id": "api:soccer:1636393",
 "match": "Brann - Aarhus",
 "kickoff": 1795715100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -933,7 +933,7 @@
 "match_id": "api:soccer:1630414",
 "match": "Gangwon FC - Kitchee",
 "kickoff": 1795687200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -976,7 +976,7 @@
 "match_id": "api:soccer:1630415",
 "match": "Kuching FA - Phnom Penh Crown",
 "kickoff": 1795687200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -1019,7 +1019,7 @@
 "match_id": "api:soccer:1630416",
 "match": "Tampines Rovers - Shanghai Shenhua",
 "kickoff": 1795687200.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -1062,7 +1062,7 @@
 "match_id": "api:soccer:1630417",
 "match": "BG Pathum United - Home United",
 "kickoff": 1795695300.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -1105,7 +1105,7 @@
 "match_id": "api:soccer:1630418",
 "match": "Svay Rieng - Machida Zelvia",
 "kickoff": 1795695300.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -1148,7 +1148,7 @@
 "match_id": "api:soccer:1630419",
 "match": "Wofoo Tai Po - Adelaide United",
 "kickoff": 1795695300.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -1191,7 +1191,7 @@
 "match_id": "api:soccer:1603084",
 "match": "Al-Fateh - Al Riyadh",
 "kickoff": 1795703100.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -1233,7 +1233,7 @@
 "match_id": "api:soccer:1603080",
 "match": "Abha - Al Shabab",
 "kickoff": 1795705500.0,
-"at": 1795677412.7746303,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {
 "h": {
@@ -1275,7 +1275,7 @@
 "match_id": "api:hockey:425921",
 "match": "Vaasan Sport - Ilves",
 "kickoff": 1795710600.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1283,53 +1283,44 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportschedule.tv/sport_event/vaasan-sport-vs-ilves",
+"https://www.mtvuutiset.fi/artikkeli/mtv-on-jaakiekon-superkauden-koti-tassa-asiantuntijat-ja-odotetut-tv-ottelut/9377532"
+],
 "other": [
 {
 "country": "Finland",
-"ch": "MTV Katsomo"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV3 / MTV Sub (Liiga)"
+"ch": "MTV Katsomo+"
 },
 {
 "country": "Finland",
 "ch": "MTV Katsomo+ (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+ Urheilu (streaming)"
-},
-{
-"country": "Finland",
-"ch": "MTV Katsomo+"
 }
 ],
-"sources": [
-"https://www.sttinfo.fi/tiedote/72139125/mtv-jatkaa-liiga-kiekon-kotina-kevaaseen-2032-saakka?lang=fi",
-"https://www.sportcal.com/news/mtv-extends-domestic-finnish-ice-hockey-rights-through-2031-32/",
-"https://www.mtvuutiset.fi/artikkeli/jattisopimus-sm-liiga-jatkaa-mtv-lla/9354832",
-"https://etusuora.com/live-stream/jaakiekko/liiga",
-"https://atleetti.fi/liiga/",
-"https://www.sttinfo.fi/tiedote/72224908/suomi-kiekon-superkausi-alkaa-19-poimi-talteen-mtvn-ohjelmisto?lang=fi"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:volleyball:211636",
 "match": "Opole W - Mulhouse W",
 "kickoff": 1795712400.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Opole Mulhouse volley Ligue des champions 26 novembre 2026 diffusion streaming",
+"Uni Opole ASPTT Mulhouse Liga Mistrzyń 26 listopada 2026 transmisja gdzie oglądać",
+"touslesforfaits Ligue des champions de volley chaînes TV (saison 2023-24 seulement)",
+"Champions League volley femminile Sky NOW partite italiane giornata 26 novembre 2026",
+"eurovolley.tv page (aucune grille de matchs lisible)"
+]
+},
 "tv": {
 "fr": [
 "EuroVolley TV (streaming)"
@@ -1357,43 +1348,34 @@
 "match_id": "api:handball:205362",
 "match": "Veszprem - Aalborg",
 "kickoff": 1795715100.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN Courtside 1891 (streaming)",
-"Courtside 1891 (DAZN)"
+"fr": [],
+"sources": [
+"https://www.futbolenlatv.es/deporte/balonmano/competicion/liga-de-campeones",
+"https://www.sportcal.com/news/handballtv-and-bein-to-share-french-rights-to-ehf-club-competitions/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
+"country": "Spain",
+"ch": "EHF TV (streaming)"
 }
 ],
-"sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
-"https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl",
-"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
-"https://www.advanced-television.com/?p=292774"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186836",
 "match": "Nuria Brancaccio - Guiomar Maristany Zuleta De Reales",
 "kickoff": 1795716000.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1401,35 +1383,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live"
+],
 "other": [
 {
 "country": "Worldwide",
 "ch": "125Live (streaming)"
-},
-{
-"country": "Argentina",
-"ch": "TyC Sports"
-},
-{
-"country": "Argentina",
-"ch": "DSports"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026",
-"https://www.lanacion.com.ar/deportes/tenis/wta-argentina-open-2026-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-nid22112026/",
-"https://prensalibreonline.com.ar/sociedad/wta-argentina-open-2026-arranca-este-lunes-con-diez-tenistas-locales",
-"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "186834",
 "match": "Varvara Lepchenko - Sofia Costoulas",
 "kickoff": 1795716000.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1437,35 +1409,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live"
+],
 "other": [
 {
 "country": "Worldwide",
 "ch": "125Live (streaming)"
-},
-{
-"country": "Argentina",
-"ch": "TyC Sports"
-},
-{
-"country": "Argentina",
-"ch": "DSports"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026",
-"https://www.lanacion.com.ar/deportes/tenis/wta-argentina-open-2026-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-nid22112026/",
-"https://prensalibreonline.com.ar/sociedad/wta-argentina-open-2026-arranca-este-lunes-con-diez-tenistas-locales",
-"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425333",
 "match": "Vaxjo - Djurgarden",
 "kickoff": 1795716000.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1473,56 +1435,29 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tv4.se/ishockey"
+],
 "other": [
 {
 "country": "Sweden",
-"ch": "TV4 Sport Live 3"
+"ch": "TV4 Sport Live"
 },
 {
 "country": "Sweden",
 "ch": "TV4 Play (streaming)"
-},
-{
-"country": "Sweden",
-"ch": "TV12"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 1"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sportkanalen"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Hockey"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 2"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 4"
 }
 ],
-"sources": [
-"https://www.tvsporten.nu/liga/shl",
-"https://www.tvmatchen.nu/ishockey/shl",
-"https://www.tv4.se/shl",
-"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/",
-"https://hurbra.se/shl-spelschema-2026-2027/",
-"https://tvsport.se/vilken-kanal-visar-shl/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425334",
 "match": "Timrå - Farjestad",
 "kickoff": 1795716000.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1530,56 +1465,29 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tv4.se/ishockey"
+],
 "other": [
 {
 "country": "Sweden",
-"ch": "TV4 Sport Live 3"
+"ch": "TV4 Sport Live"
 },
 {
 "country": "Sweden",
 "ch": "TV4 Play (streaming)"
-},
-{
-"country": "Sweden",
-"ch": "TV12"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 1"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sportkanalen"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Hockey"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 2"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 4"
 }
 ],
-"sources": [
-"https://www.tvsporten.nu/liga/shl",
-"https://www.tvmatchen.nu/ishockey/shl",
-"https://www.tv4.se/shl",
-"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/",
-"https://hurbra.se/shl-spelschema-2026-2027/",
-"https://tvsport.se/vilken-kanal-visar-shl/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425335",
 "match": "Skellefteå - Rögle",
 "kickoff": 1795716000.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1587,56 +1495,29 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tv4.se/ishockey"
+],
 "other": [
 {
 "country": "Sweden",
-"ch": "TV4 Sport Live 3"
+"ch": "TV4 Sport Live"
 },
 {
 "country": "Sweden",
 "ch": "TV4 Play (streaming)"
-},
-{
-"country": "Sweden",
-"ch": "TV12"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 1"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sportkanalen"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Hockey"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 2"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 4"
 }
 ],
-"sources": [
-"https://www.tvsporten.nu/liga/shl",
-"https://www.tvmatchen.nu/ishockey/shl",
-"https://www.tv4.se/shl",
-"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/",
-"https://hurbra.se/shl-spelschema-2026-2027/",
-"https://tvsport.se/vilken-kanal-visar-shl/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425336",
 "match": "Orebro - HV 71",
 "kickoff": 1795716000.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1644,56 +1525,30 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tv4.se/ishockey",
+"https://hurbra.se/orebro-hv71-tv-26-november-2026/"
+],
 "other": [
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 3"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Play (streaming)"
-},
-{
-"country": "Sweden",
-"ch": "TV12"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 1"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sportkanalen"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Hockey"
-},
 {
 "country": "Sweden",
 "ch": "TV4 Sport Live 2"
 },
 {
 "country": "Sweden",
-"ch": "TV4 Sport Live 4"
+"ch": "TV4 Play (streaming)"
 }
 ],
-"sources": [
-"https://www.tvsporten.nu/liga/shl",
-"https://www.tvmatchen.nu/ishockey/shl",
-"https://www.tv4.se/shl",
-"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/",
-"https://hurbra.se/shl-spelschema-2026-2027/",
-"https://tvsport.se/vilken-kanal-visar-shl/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425337",
 "match": "Frölunda - IF Bjorkloven",
 "kickoff": 1795716000.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1701,56 +1556,29 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tv4.se/ishockey"
+],
 "other": [
 {
 "country": "Sweden",
-"ch": "TV4 Sport Live 3"
+"ch": "TV4 Sport Live"
 },
 {
 "country": "Sweden",
 "ch": "TV4 Play (streaming)"
-},
-{
-"country": "Sweden",
-"ch": "TV12"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 1"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sportkanalen"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Hockey"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 2"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 4"
 }
 ],
-"sources": [
-"https://www.tvsporten.nu/liga/shl",
-"https://www.tvmatchen.nu/ishockey/shl",
-"https://www.tv4.se/shl",
-"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/",
-"https://hurbra.se/shl-spelschema-2026-2027/",
-"https://tvsport.se/vilken-kanal-visar-shl/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:425338",
 "match": "Linkoping - Brynas",
 "kickoff": 1795716000.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1758,81 +1586,72 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tv4.se/ishockey"
+],
 "other": [
 {
 "country": "Sweden",
-"ch": "TV4 Sport Live 3"
+"ch": "TV4 Sport Live"
 },
 {
 "country": "Sweden",
 "ch": "TV4 Play (streaming)"
-},
-{
-"country": "Sweden",
-"ch": "TV12"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 1"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sportkanalen"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Hockey"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 2"
-},
-{
-"country": "Sweden",
-"ch": "TV4 Sport Live 4"
 }
 ],
-"sources": [
-"https://www.tvsporten.nu/liga/shl",
-"https://www.tvmatchen.nu/ishockey/shl",
-"https://www.tv4.se/shl",
-"https://www.tvmatchen.nu/sport/ishockey/farjestad-frolunda-19-november-2026/",
-"https://hurbra.se/shl-spelschema-2026-2027/",
-"https://tvsport.se/vilken-kanal-visar-shl/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1551383",
 "match": "Aalborg - Esbjerg",
 "kickoff": 1795716000.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Aalborg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Esbjerg",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvsporten.dk/program/aab-esbjerg-fb-1901320",
+"https://www.livesoccertv.com/competitions/denmark/1st-division/",
+"https://www.fodbold-i-tv.net/"
+],
 "other": [
+{
+"country": "Denmark",
+"ch": "TV3 Sport"
+},
 {
 "country": "Denmark",
 "ch": "Viaplay"
 }
 ],
-"sources": [
-"https://www.svgeurope.org/blog/news-roundup/viaplay-group-extends-danish-3f-superliga-football-rights-to-2030/",
-"https://www.sportbusiness.com/news/nent-to-stream-all-danish-1st-division-matches-on-viaplay/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:433746",
 "match": "Frankfurt Lowen - Adler Mannheim",
 "kickoff": 1795717800.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1840,6 +1659,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.magentasport.de/",
+"https://www.dslweb.de/del-live.php"
+],
 "other": [
 {
 "country": "Germany",
@@ -1850,22 +1673,16 @@
 "ch": "MagentaSport (streaming)"
 }
 ],
-"sources": [
-"https://www.dslweb.de/eishockey-live.php",
-"https://www.wochenblatt-reporter.de/c-sport/magentasport-1000-live-stunden-eishockey-dazu-noebels-meister-fingerzeig_a858433",
-"https://www.magentasport.de/eishockey/del",
-"https://www.straubing-tigers.de/tigers-vor-auswaertsspiel-in-krefeld-und-heimduell-mit-dem-deutschen-meister/",
-"https://www.magentasport.de/",
-"https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:428914",
 "match": "Fribourg - Zug",
 "kickoff": 1795718700.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1873,6 +1690,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mysports.ch/de/matches",
+"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1880,25 +1701,19 @@
 },
 {
 "country": "Switzerland",
-"ch": "MySports (streaming)"
+"ch": "MySports Live (streaming)"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
-"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv",
-"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
-"https://www.mysports.ch/de/matches"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:hockey:428915",
 "match": "Ajoie - Biel",
 "kickoff": 1795718700.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1906,6 +1721,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mysports.ch/de/matches",
+"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1913,61 +1732,19 @@
 },
 {
 "country": "Switzerland",
-"ch": "MySports (streaming)"
+"ch": "MySports Live (streaming)"
 }
 ],
-"sources": [
-"https://www.cash.ch/news/top-news/sunrise-gewinnt-erneut-tv-rechte-fur-schweizer-eishockey-meisterschaft-853409",
-"https://www.blick.ch/sport/eishockey/nl/neuer-tv-deal-ist-durch-mysports-schnappt-sich-die-hockey-rechte-bis-2035-id21152510.html",
-"https://pctipp.ch/themen/news/sunrise-national-league-verlaengern-medienpartnerschaft-mysports-2035",
-"https://www.nationalleague.ch/en/tv",
-"https://www.mysports.ch/de/game/sc-bern-vs-ehc-kloten_fr-20112026-1945",
-"https://www.mysports.ch/de/matches"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:volleyball:218690",
 "match": "ACH Ljubljana - Khilasedichi Baku",
 "kickoff": 1795719600.0,
-"at": 1795677290.545531,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"DAZN Courtside 1891 (streaming)",
-"Courtside 1891 (DAZN)"
-],
-"other": [
-{
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-}
-],
-"sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
-"https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl",
-"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
-"https://www.advanced-television.com/?p=292774"
-],
-"comp": true
-}
-},
-{
-"match_id": "186833",
-"match": "Laura Samson - Irene Burillo",
-"kickoff": 1795721400.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1975,40 +1752,65 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.eurovolley.tv/pages/Y4Ynn1M7S"
+],
+"other": [
+{
+"country": "Europe",
+"ch": "EuroVolley TV (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "186833",
+"match": "Laura Samson - Irene Burillo",
+"kickoff": 1795721400.0,
+"at": 1795677713.6548185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live"
+],
 "other": [
 {
 "country": "Worldwide",
 "ch": "125Live (streaming)"
-},
-{
-"country": "Argentina",
-"ch": "TyC Sports"
-},
-{
-"country": "Argentina",
-"ch": "DSports"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026",
-"https://www.lanacion.com.ar/deportes/tenis/wta-argentina-open-2026-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-nid22112026/",
-"https://prensalibreonline.com.ar/sociedad/wta-argentina-open-2026-arranca-este-lunes-con-diez-tenistas-locales",
-"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:volleyball:211639",
 "match": "Rzeszow W - Dresdner SC W",
 "kickoff": 1795721400.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Dresdner SC Developres Rzeszów Champions League 26.11.2026 live Stream Übertragung",
+"Developres Rzeszów Dresdner SC Liga Mistrzyń 26 listopada 2026 transmisja Polsat Sport",
+"CEV Champions League Volley 2026 broadcast EuroVolley TV Conegliano Novara Rzeszow Dresdner",
+"Champions League volley femminile Sky NOW partite italiane giornata 26 novembre 2026",
+"page CEV CLVolleyW group stage article (aucun diffuseur cité)"
+]
+},
 "tv": {
 "fr": [
 "EuroVolley TV (streaming)"
@@ -2036,40 +1838,42 @@
 "match_id": "api:volleyball:211642",
 "match": "Conegliano W - Novara W",
 "kickoff": 1795721400.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroVolley TV (streaming)"
+"fr": [],
+"sources": [
+"https://sport.sky.it/volley/2026/11/24/cev-champions-league-volley-femminile-fase-gironi-su-sky",
+"https://www.oasport.it/2026/11/su-che-canale-vedere-in-tv-conegliano-novara-champions-league-volley-femminile-orario-canale-streaming/"
 ],
 "other": [
 {
 "country": "Italy",
-"ch": "Sky Sport Max"
+"ch": "Sky Sport Arena"
 },
 {
 "country": "Italy",
-"ch": "DAZN"
+"ch": "NOW (streaming)"
+},
+{
+"country": "Italy",
+"ch": "Sky Go (streaming)"
 }
 ],
-"sources": [
-"https://www.oasport.it/2026/11/su-che-canale-vedere-in-tv-milano-levallois-parigi-champions-league-volley-femminile-orario-canale-streaming/",
-"https://www.verovolley.com/la-numia-vero-volley-milano-torna-in-europa-mercoledi-allopiquad-arena-lesordio-in-cev-champions-league-contro-levallois-paris/",
-"https://volleyactu.fr/ligue-des-champions-f/",
-"https://wheresports.com/league/cev-champions-league/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:205363",
 "match": "PSG - Wisla Plock",
 "kickoff": 1795722300.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2077,100 +1881,68 @@
 "sources": [],
 "tv": {
 "fr": [
-"DAZN Courtside 1891 (streaming)",
-"Courtside 1891 (DAZN)"
-],
-"other": [
-{
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-}
+"HandballTV (streaming)"
 ],
 "sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
-"https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl",
-"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
-"https://www.advanced-television.com/?p=292774"
+"https://www.psg.fr/content/la-ligue-des-champions-a-suivre-sur-bein-sports-et-handballtv-paris-saint-germain-handball-ehf-champions-league/",
+"https://www.sportcal.com/news/handballtv-and-bein-to-share-french-rights-to-ehf-club-competitions/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:205364",
 "match": "Barcelona - GOG",
 "kickoff": 1795722300.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN Courtside 1891 (streaming)",
-"Courtside 1891 (DAZN)"
+"fr": [],
+"sources": [
+"https://www.futbolenlatv.es/deporte/balonmano/competicion/liga-de-campeones",
+"https://www.sportcal.com/news/handballtv-and-bein-to-share-french-rights-to-ehf-club-competitions/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
+"country": "Spain",
+"ch": "EHF TV (streaming)"
 }
 ],
-"sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
-"https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl",
-"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
-"https://www.advanced-television.com/?p=292774"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:205365",
 "match": "Fuchse Berlin - MT Melsungen",
 "kickoff": 1795722300.0,
-"at": 1795677290.545531,
+"at": 1795677713.6548185,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN Courtside 1891 (streaming)",
-"Courtside 1891 (DAZN)"
+"fr": [],
+"sources": [
+"https://ehfcl.eurohandball.com/news/en/dyn-set-to-broadcast-premium-european-club-handball-as-of-202627/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "DAZN Courtside 1891 (streaming)"
-},
-{
 "country": "Germany",
-"ch": "MagentaSport"
+"ch": "Dyn (streaming)"
 }
 ],
-"sources": [
-"https://www.dazn.com/en-GB/news/basketball/basketball-champions-league-fixtures-berlin-bilbao-bamberg-nanterre-murcia/r0jimwpfvc7w1l2gey8wll0h7",
-"https://www.championsleague.basketball/en",
-"https://www.tv-direct.fr/?p=10701",
-"https://about.fiba.basketball/en/news/where-to-watch-season-11-of-the-bcl",
-"https://www.fiba.basketball/en/news/deutsche-telekom-acquires-exclusive-rights-to-the-basketball-champions-league",
-"https://www.advanced-television.com/?p=292774"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2207,6 +1979,64 @@
 "https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live"
 ],
 "comp": true
+}
+},
+{
+"match_id": "api:volleyball:210304",
+"match": "Perugia - Lube Civitanova",
+"kickoff": 1795721400.0,
+"at": 1795677713.6548185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.oasport.it/2026/11/dove-vedere-in-tv-perugia-civitanova-oggi-superlega-volley-orario-programma-streaming/",
+"https://sport2u.tv/volley-maschile-superlega-sir-susa-scai-perugia-cucine-lube-civitanova-giovedi-26-novembre-alle-2030-sfida-per-il-primo-posto-dopo-la-supercoppa-e-dove-vederla-in-streaming-su-vbtv-"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "VBTV (streaming)"
+},
+{
+"country": "Italy",
+"ch": "DAZN"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:195026",
+"match": "HBW Balingen-Weilstetten - Lemgo",
+"kickoff": 1795716000.0,
+"at": 1795677713.6548185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tbv-lemgo-lippe.de/jetzt-startet-die-heisse-phase-tbv-lemgo-lippe-will-in-balingen-die-gute-auswaertsbilanz-ausbauen/",
+"https://newsgo.de/sport/tbv-lemgo-lippe-will-in-balingen-die-gute-auswaertsbilanz-ausbauen/"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "Dyn (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
