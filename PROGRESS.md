@@ -1,3 +1,4 @@
+# PROGRESS — L’Analyste (ex-« Feuille du jour » ; dossier, dépôt et tâches Windows gardent l’ancien nom)
 ## Structure : index.html + css/style.css (interface) ; js/config.js (compétitions, coefs, derbys) ; js/data.js (ESPN + cache
 ## clé `v2|`) ; js/soccer.js, tennis.js, basket.js (modèles) ; js/engine.js (orchestration, top 100, combinés, historique). Fait V1-V1.3 (06/11) :
 ## Analyse automatique + compositions (2026-11-06, V1.4)
@@ -32,7 +33,6 @@
   Tennis : heure « ≈ ». Case « Joué » → engine.togglePlayed (extra:true si hors top 100, exclu des stats).
 
 ## Bilans, calendrier, portefeuille + retards GitHub (2026-11-07, V1.12)
-- 7/11 : crons GitHub retardés de 3 h → analyse sautée (contrôle « minuit »). analyse.yml : crons de secours
   jusqu'à 4 h 25 UTC, lance si 0-7 h Paris et en-ligne/AAAAMMJJ.json absent ; workflow_dispatch toujours.
 - Historique refait : Hier / semaine / mois / année / depuis le début (texte simple + barre empilée + SVG par
   sport, fiabilité, type, jour par jour), calendrier mensuel cliquable, « Mes paris joués » par période.
