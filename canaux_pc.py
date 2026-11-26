@@ -52,6 +52,13 @@ CANAUX = {
     'YOUENN YA PRONOS': ['youenn'],
 }
 
+_extra = os.path.join(HERE, 'canaux-en-plus.txt')  # « Nom affiché = mot du titre Telegram, autre mot » (une ligne par canal)
+if os.path.exists(_extra):
+    for _l in open(_extra, encoding='utf-8'):
+        if '=' in _l and not _l.lstrip().startswith('#'):
+            _n, _k = _l.split('=', 1)
+            CANAUX[_n.strip()] = [k.strip().lower() for k in _k.split(',') if k.strip()]
+
 
 def norm(s):
     # NFKD : ramène aussi les lettres « stylisées » (𝑷𝒓𝒐𝒏𝒐 𝑾𝒐𝒓𝒍𝒅) à des lettres normales
@@ -131,6 +138,31 @@ def send(name, text, tok, at=None):
     return None
 
 
+async def texte_de(m):
+    """Texte du message + texte lu dans l'image (capture de pronos) avec la reconnaissance intégrée à Windows."""
+    text = (m.raw_text or '').strip()
+    if not getattr(m, 'photo', None):
+        return text
+    try:
+        import subprocess
+        import tempfile
+        d = tempfile.mkdtemp(prefix='canal-img-')
+        f = await m.download_media(file=os.path.join(d, 'img.jpg'))
+        r = await asyncio.to_thread(subprocess.run, ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', os.path.join(HERE, 'ocr_image.ps1'), f],
+                                    capture_output=True, timeout=90, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        lu = r.stdout.decode('utf-8', 'ignore').strip()
+        try:
+            os.remove(f); os.rmdir(d)
+        except Exception:
+            pass
+        if len(lu) >= 8:
+            log(f'image lue ({len(lu)} caractères)')
+            return (text + '\n' if text else '') + lu
+    except Exception as e:
+        log(f'image non lue : {e!r}')
+    return text
+
+
 async def main():
     from telethon import TelegramClient, events
     api_id, api_hash = read_conf()
@@ -160,7 +192,7 @@ async def main():
     if ignores:
         log('Groupes de discussion ignorés (on garde le canal officiel) : ' + ', '.join(sorted(ignores)))
     found = sorted(set(ids.values()))
-    log(f'Canaux reconnus ({len(found)}/8) : {", ".join(found) or "aucun"}')
+    log(f'Canaux reconnus ({len(found)}/{len(CANAUX)}) : {", ".join(found) or "aucun"}')
     missing = [n for n in CANAUX if n not in found]
     if missing:
         log('Non trouvés (titre différent ou pas abonné) : ' + ', '.join(missing))
@@ -172,13 +204,31 @@ async def main():
 
     @client.on(events.NewMessage(chats=list(ids.keys())))
     async def on_msg(ev):
-        text = (ev.raw_text or '').strip()
+        vus[f'{ev.chat_id}:{ev.id}'] = (ev.message.raw_text or '').strip()
+        text = await texte_de(ev.message)
         etat[str(ev.chat_id)] = max(ev.id, etat.get(str(ev.chat_id), 0)); etat_ecrire(etat)
         if len(text) < 4:  # image seule, autocollant : rien à analyser
             return
         name = ids.get(ev.chat_id) or canal_of(getattr(ev.chat, 'title', ''))
         st = await asyncio.to_thread(send, name, text[:4000], tok)
         log(f'{name} : message transmis ({st}) — {text[:70].replace(chr(10), " ")}')
+
+    vus = {}  # texte déjà transmis de chaque message (id) : pour ne renvoyer que les vraies modifications
+
+    @client.on(events.MessageEdited(chats=list(ids.keys())))
+    async def on_edit(ev):
+        # une réaction ou un compteur de vues déclenche aussi « modifié » : on ne renvoie que si le TEXTE a changé
+        cle, brut = f'{ev.chat_id}:{ev.id}', (ev.message.raw_text or '').strip()
+        if vus.get(cle) == brut or (ev.message.edit_date is None):
+            return
+        vus[cle] = brut
+        text = await texte_de(ev.message)
+        if len(text) < 4:
+            return
+        name = ids.get(ev.chat_id) or canal_of(getattr(ev.chat, 'title', ''))
+        at = ev.message.date.timestamp() * 1000 if ev.message.date else None
+        st = await asyncio.to_thread(send, name, text[:4000], tok, at)
+        log(f'{name} : message modifié transmis ({st}) — {text[:70].replace(chr(10), " ")}')
 
     # rattrapage : messages publiés pendant que l'écoute était arrêtée (PC éteint, veille), 36 h au plus, 40 par canal
     depuis = time.time() - 36 * 3600
@@ -200,7 +250,7 @@ async def main():
                 break
             msgs.append(m)
         for m in reversed(msgs):
-            text = (m.raw_text or '').strip()
+            text = await texte_de(m)
             etat[str(cid)] = max(m.id, etat.get(str(cid), 0))
             if len(text) < 4:
                 continue
@@ -218,6 +268,13 @@ async def main():
 
 if __name__ == '__main__':
     one_shot = '--connexion' in sys.argv or '--liste' in sys.argv
+    if not one_shot:  # une seule écoute à la fois (double lancement au démarrage de Windows)
+        _verrou = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        try:
+            _verrou.bind(('127.0.0.1', 47831))
+        except OSError:
+            log('Écoute déjà lancée : cette copie s’arrête.')
+            sys.exit(0)
     while True:
         try:
             asyncio.run(main())
