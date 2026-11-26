@@ -88,7 +88,7 @@ App.universel = (() => {
     if (side) {
       const reg = o(`Victoire ${nm}${ot ? ' (temps réglementaire)' : ''}${hl}`, { kind: 'win', who: side, ot: false });
       const inc = o(`Victoire ${nm} (prolongation incluse)${hl}`, { kind: 'win', who: side, ot: true });
-      if (!ot) return [reg, o(`${nm} ou nul${hl}`, { kind: 'dc', who: side })];
+      if (!ot) return /gagne|victoire|vainqueur|win/.test(t) ? [reg] : [reg, o(`${nm} ou nul${hl}`, { kind: 'dc', who: side })];
       if (/prolongation|incluse|inclus|vainqueur/.test(t)) return [inc];
       if (/reglementaire|60 min|1n2|1x2/.test(t)) return [reg];
       return c.sport === 'basket' ? [inc] : [reg, inc];
@@ -98,13 +98,16 @@ App.universel = (() => {
 
   /* text : le prono ; day : AAAAMMJJ ; choix : réponse à une question précédente
      -> { bets: [{ label, matchName, settle, ref, ts, sport, comp }] } ou { ask, q } ou {} (rien trouvé) */
-  async function lire(text, day, choix) {
+  async function lire(text, day, choix, strict) {
     if (choix && choix.kind === 'aucun') return {};
     let cs = await candidates(text, day);
+    // messages de canaux (strict) : les deux équipes nommées, ou une équipe + un vrai mot de pari ; jamais de question
+    if (strict) cs = cs.filter(c => (c.h && c.a) || /gagne|victoire|vainqueur|nul|buts?|corner|carton|handicap|marquent|plus de|moins de|over|under/.test(N(text)));
     if (!cs.length) return {};
     if (choix && (choix.kind === 'fsm' || choix.kind === 'fsb')) cs = cs.filter(c => c.f.AA === choix.id);
     else {
       const best = cs[0].sc, close = cs.filter(c => c.sc >= best - 0.3);
+      if (close.length > 1 && strict) return {};
       if (close.length > 1) return { ask: close.slice(0, 4).map(c => ({ kind: 'fsm', id: c.f.AA, n: `${c.f.AE} - ${c.f.AF}`, team: `${c.sn} · ${c.f.lg.split(':').pop().trim()} · ${new Date(c.ts).toLocaleString('fr-FR', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}` })), q: 'Quel match ? (l’app ne l’analyse pas : elle suivra seulement le résultat)' };
       cs = [cs[0]];
     }
@@ -112,11 +115,95 @@ App.universel = (() => {
     let opts = readBet(text, c);
     if (choix && choix.kind === 'fsb') opts = opts.filter(x => x.label === choix.n);
     if (!opts.length) return {};
+    if (opts.length > 1 && strict) opts = [opts[0]];
     if (opts.length > 1) return { ask: opts.map(x => ({ kind: 'fsb', n: x.label, mid: c.f.AA, id: c.f.AA })), q: `${c.f.AE} - ${c.f.AF} : quel pari exactement ?` };
-    const x = opts[0];
-    return { bets: [{ label: x.label, matchName: `${c.f.AE} - ${c.f.AF}`, settle: { ...x.settle, fsId: c.f.AA, sp: c.sp }, ref: { src: 'fs', id: `fs:${c.f.AA}`, fsId: c.f.AA, sp: c.sp, ts: c.ts },
+    const x = opts[0], M = await modelOf(c).catch(() => null), p = pOf(M, x.settle);
+    return { bets: [{ p: p != null && p > 0.01 && p < 0.99 ? p : null, model: modelTxt(M, c), label: x.label, matchName: `${c.f.AE} - ${c.f.AF}`, settle: { ...x.settle, fsId: c.f.AA, sp: c.sp }, ref: { src: 'fs', id: `fs:${c.f.AA}`, fsId: c.f.AA, sp: c.sp, ts: c.ts },
       ts: c.ts, sport: c.sport, comp: `${c.sn} · ${c.f.lg.split(':').pop().trim()}` }] };
   }
+
+  /* ---------- Modèle simple pour n'importe quel match : 10 derniers matchs de chaque équipe (Flashscore) ----------
+     Foot, hockey : buts attendus (Poisson) = attaque de l'un × défense de l'autre, au niveau du championnat (moyenne des matchs lus),
+     lissés vers cette moyenne quand une équipe a peu joué. Basket, handball, rugby : points attendus et écart (loi normale).
+     Volley : taux de victoires. Pas de compos ni de blessés : badge « modèle simple », vérifié ensuite sur les résultats réels. */
+  const SD = { basket: [12.5, 18], handball: [5.2, 6.5], rugby: [14, 16] }; // écart-type de l'écart et du total
+  const models = new Map();
+  async function form(c) {
+    const r = await fetch(`/api/fs?sp=${c.sp}&hh=${c.f.AA}`, { cache: 'no-store' }).catch(() => null);
+    const txt = r && r.ok ? await r.text() : ''; if (!txt) return null;
+    const lists = []; let sec = -1, tab = 0;
+    txt.split('¬~').forEach(blk => { const f = {}; blk.split('¬').forEach(kv => { const i = kv.indexOf('÷'); if (i > 0) f[kv.slice(0, i)] = kv.slice(i + 1); });
+      if (f.KA) tab++; if (tab !== 1) return; // onglet « Overall » seulement
+      if (f.KB) { sec++; lists[sec] = []; return; }
+      if (f.KC && sec >= 0 && sec < 3 && +f.KC < +c.f.AD - 3600 && f.KP !== c.f.AA) { // seulement les matchs AVANT celui-ci (jamais son propre résultat)
+        const reg = /^\d+$/.test(f.KX || '') && /^\d+$/.test(f.KY || ''), H = +(reg && c.sport !== 'basket' ? f.KX : f.KU), A = +(reg && c.sport !== 'basket' ? f.KY : f.KT);
+        if (!isFinite(H) || !isFinite(A) || f.KU === undefined) return;
+        const away = f.KS === 'away'; if (lists[sec].length < 10) lists[sec].push({ lg: f.KF || '', ts: +f.KC * 1000, gf: away ? A : H, ga: away ? H : A, home: !away, hS: H, aS: A, w: /^w/.test(f.WIS || '') });
+      } });
+    return lists.length >= 2 ? { h: lists[0] || [], a: lists[1] || [], h2h: lists[2] || [] } : null;
+  }
+  const pois = (l, k) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; };
+  const ncdf = x => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
+  async function modelOf(c) {
+    if (models.has(c.f.AA)) return models.get(c.f.AA);
+    const F = await form(c).catch(() => null); let M = null;
+    // championnat principal de chaque équipe : s'ils diffèrent (coupe d'Europe…), les buts ne se comparent pas → pas de chance
+    const main = l => { const n = {}; l.forEach(x => { n[x.lg] = (n[x.lg] || 0) + 1; }); return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0]; };
+    if (F && F.h.length >= 3 && F.a.length >= 3 && main(F.h) === main(F.a)) {
+      const all = [...F.h, ...F.a], K = 4;
+      const bh = all.reduce((s, x) => s + x.hS, 0) / all.length, ba = all.reduce((s, x) => s + x.aS, 0) / all.length, b = (bh + ba) / 2;
+      const avg = (l, f) => l.reduce((s, x) => s + f(x), 0) / l.length, sh = (v, n) => (v * n + b * K) / (n + K);
+      const hA = sh(avg(F.h, x => x.gf), F.h.length) / b, hD = sh(avg(F.h, x => x.ga), F.h.length) / b;
+      const aA = sh(avg(F.a, x => x.gf), F.a.length) / b, aD = sh(avg(F.a, x => x.ga), F.a.length) / b;
+      const lh = bh * hA * aD, la = ba * aA * hD;
+      M = { sport: c.sport, lh, la, n: [F.h.length, F.a.length], h2h: F.h2h.length,
+        form: [F.h.slice(0, 5).map(x => x.gf > x.ga ? 'V' : x.gf < x.ga ? 'D' : 'N').join(''), F.a.slice(0, 5).map(x => x.gf > x.ga ? 'V' : x.gf < x.ga ? 'D' : 'N').join('')],
+        wr: [(F.h.filter(x => x.gf > x.ga).length + 1) / (F.h.length + 2), (F.a.filter(x => x.gf > x.ga).length + 1) / (F.a.length + 2)] };
+      if (c.sport === 'soccer' || c.sport === 'hockey') {
+        const G = c.sport === 'soccer' ? 10 : 14, grid = [];
+        for (let i = 0; i <= G; i++) for (let j = 0; j <= G; j++) grid.push([i, j, pois(lh, i) * pois(la, j)]);
+        M.grid = grid;
+      }
+    }
+    models.set(c.f.AA, M);
+    return M;
+  }
+  // chance d'un pari selon le modèle (null si le modèle ne sait pas : corners, cartons, mi-temps hors foot…)
+  function pOf(M, s) {
+    if (!M) return null;
+    const sum = f => M.grid.reduce((t, [i, j, p]) => t + (f(i, j) ? p : 0), 0);
+    const me = (i, j) => s.who === 'h' ? [i, j] : [j, i];
+    if (M.grid) {
+      let g = M.grid;
+      if (s.half) { if (M.sport !== 'soccer') return null; const f = s.half === 1 ? 0.45 : 0.55, lh = M.lh * f, la = M.la * f; g = []; for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) g.push([i, j, pois(lh, i) * pois(la, j)]); }
+      const S = f => g.reduce((t, [i, j, p]) => t + (f(i, j) ? p : 0), 0);
+      const pH = S((i, j) => i > j), pA = S((i, j) => i < j), pX = 1 - pH - pA;
+      switch (s.kind) {
+        case 'win': { const base = s.who === 'h' ? pH : pA; return s.ot ? base + pX * (s.who === 'h' ? M.lh : M.la) / (M.lh + M.la) : base; }
+        case 'x': return pX;
+        case 'dc': return (s.who === 'h' ? pH : pA) + pX;
+        case 'btts': { const y = S((i, j) => i > 0 && j > 0); return s.yes ? y : 1 - y; }
+        case 'tot': return S((i, j) => s.side === 'o' ? i + j > s.line : i + j < s.line);
+        case 'team': return S((i, j) => { const [m] = me(i, j); return s.side === 'o' ? m > s.line : m < s.line; });
+        case 'hcp': { const w = S((i, j) => { const [m, o] = me(i, j); return m + s.line > o; }), v = S((i, j) => { const [m, o] = me(i, j); return m + s.line === o; }); return v < 0.999 ? w / (1 - v) : null; }
+      }
+      return null;
+    }
+    if (s.half || s.kind === 'stat' || s.kind === 'btts') return null;
+    if (M.sport === 'volley') { const a = M.wr[0] + 0.04, b = M.wr[1]; const ph = a * (1 - b) / (a * (1 - b) + b * (1 - a)); return s.kind === 'win' ? (s.who === 'h' ? ph : 1 - ph) : null; }
+    const sd = SD[M.sport]; if (!sd) return null;
+    const dH = M.lh - M.la, tot = M.lh + M.la, mine = s.who === 'h' ? dH : -dH;
+    switch (s.kind) {
+      case 'win': return ncdf(mine / sd[0]);
+      case 'x': return ncdf(0.5 / sd[0]) - ncdf(-0.5 / sd[0]);
+      case 'dc': return ncdf((mine + 0.5) / sd[0]);
+      case 'tot': return s.side === 'o' ? 1 - ncdf((s.line - tot) / sd[1]) : ncdf((s.line - tot) / sd[1]);
+      case 'team': { const m = s.who === 'h' ? M.lh : M.la, z = (s.line - m) / (sd[1] / Math.SQRT2); return s.side === 'o' ? 1 - ncdf(z) : ncdf(z); }
+      case 'hcp': return ncdf((mine + s.line) / sd[0]);
+    }
+    return null;
+  }
+  const modelTxt = (M, c) => !M ? '' : `Modèle simple (${M.n[0]} et ${M.n[1]} derniers matchs, Flashscore) : ${c.sport === 'soccer' || c.sport === 'hockey' ? 'buts' : 'points'} attendus ${M.lh.toFixed(1).replace('.', ',')} - ${M.la.toFixed(1).replace('.', ',')} · forme ${M.form[0] || '–'} / ${M.form[1] || '–'}`;
 
   // règlement d'après le score final et les statistiques Flashscore
   const stats = new Map();
@@ -166,5 +253,5 @@ App.universel = (() => {
     }
     return null;
   }
-  return { lire, settle, candidates, readBet };
+  return { lire, settle, candidates, readBet, modelOf, pOf };
 })();

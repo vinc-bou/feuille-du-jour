@@ -66,6 +66,18 @@ App.canaux = (() => {
           if (l.odd) nr++;
           // gardé à l'écran (avec la raison) pour que rien ne disparaisse ; pas les bilans
           const kk = `${m.canal}|${l.line}`;
+          // match hors de l'analyse : cherché sur Flashscore, avec les chances du modèle simple
+          if (!bilan(m.texte) && l.odd && App.universel) {
+            const u = await App.universel.lire(l.line, dayKey(m.at), null, true).catch(() => ({}));
+            const x = u.bets && u.bets[0];
+            if (x && !seen.has(`${m.canal}|${x.matchName}|${x.label}`)) {
+              const p0 = x.p, fair = p0 ? 1 / p0 : null, mo = fair ? fair * 1.12 : null;
+              const pk = { line: l.line, label: x.label, match: x.matchName, p: p0 || Math.min(0.97, 0.95 / l.odd), fair, min: mo, odd: l.odd, settle: x.settle, ref: x.ref, ts: x.ts, sport: x.sport, gen: true, fs: true, model: x.model,
+                v: !p0 ? 'mini' : l.odd >= mo ? 'suivre' : 'non', why: !p0 ? 'match hors analyse : pas de chance calculée' : l.odd >= mo ? `modèle simple : cote ${l.odd} ≥ ${mo.toFixed(2)}` : `modèle simple : il faudrait ${mo.toFixed(2)}`,
+                conf: 'mise normale', at: m.at, canal: m.canal || 'Canal', texte: m.texte };
+              seen.set(`${m.canal}|${x.matchName}|${x.label}`, pk); picks.push(pk); continue;
+            }
+          }
           if (!bilan(m.texte) && !nrSeen.has(kk)) { nrSeen.add(kk); nrs.push({ at: m.at, canal: m.canal || 'Canal', line: l.line, why: l.why, odd: l.odd, match: l.match, texte: m.texte }); }
           continue;
         }
@@ -164,8 +176,8 @@ App.canaux = (() => {
       const u = await App.universel.lire(text, day, opts.choix).catch(() => ({}));
       if (u.ask) return { ask: u.ask, q: u.q };
       if (u.bets && u.bets.length) {
-        for (const x of u.bets) await addBet(day, { id: `m:${x.ref.id}:${x.label}`, label: x.label, matchName: x.matchName, p: odd ? Math.min(0.97, 0.95 / odd) : 0.5, conf: 0.6, settle: x.settle, ref: x.ref, ts: x.ts, sport: x.sport, comp: x.comp, wx: odd || null, notes: [], fs: true }, extra);
-        return `Ajouté pour le ${dd} : ${u.bets.map(x => `${x.label} (${x.matchName})`).join(' · ')}${odd ? ` @${String(odd).replace('.', ',')}` : ''}${lateTxt}. Match hors de l’analyse de l’app : pas de chance calculée, mais le résultat sera vérifié automatiquement.${shotTxt}`;
+        for (const x of u.bets) await addBet(day, { id: `m:${x.ref.id}:${x.label}`, label: x.label, matchName: x.matchName, p: x.p || (odd ? Math.min(0.97, 0.95 / odd) : 0.5), pModel: x.p || null, conf: 0.6, settle: x.settle, ref: x.ref, ts: x.ts, sport: x.sport, comp: x.comp, wx: odd || null, notes: x.model ? [x.model] : [], fs: true }, extra);
+        return `Ajouté pour le ${dd} : ${u.bets.map(x => `${x.label} (${x.matchName})`).join(' · ')}${odd ? ` @${String(odd).replace('.', ',')}` : ''}${lateTxt}. ${u.bets[0].p ? ` Modèle simple : ${Math.round(u.bets[0].p * 100)} % (cote mini ${(1.12 / u.bets[0].p).toFixed(2).replace('.', ',')})${odd ? (odd * u.bets[0].p >= 1.12 ? ' → bonne cote' : ' → cote trop basse') : ''}.` : ' Pas de chance calculée pour ce type de pari.'} Résultat vérifié automatiquement.${shotTxt}`;
       }
     }
     if (!odd) return `${rj.info ? rj.info + ' ' : ''}L’app ne reconnaît pas ce pari dans les matchs analysés le ${dd}. Indique au moins la cote pour l’ajouter : tu mettras toi-même le résultat.`;
