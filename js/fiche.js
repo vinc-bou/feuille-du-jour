@@ -387,6 +387,50 @@ App.fiche = (() => {
   }
   const failed = h => !h || /class="why"/.test(h.slice(0, 200));
 
+  /* ---------- KHL : API officielle (gratuite, ouverte) : stats de la saison + maximum de la ligue. Noms en cyrillique → translittérés ---------- */
+  const KA = 'https://khl.api.webcaster.pro/api/khl_mobile/';
+  const TR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  const lat = s => String(s || '').toLowerCase().split('').map(c => TR[c] ?? c).join('');
+  // squelette tolérant aux variantes (Daryin / Darin, Khabarovsk / Habarovsk, Ovechkin / Ovetchkine)
+  const sk = s => NZ(lat(s)).replace(/[^a-z]/g, '').replace(/kh/g, 'h').replace(/tch/g, 'ch').replace(/ts/g, 'c').replace(/[aeiouy]/g, '').replace(/(.)\1+/g, '$1');
+  const kj = u => fetch(KA + u).then(r => r.ok ? r.json() : null).catch(() => null);
+  let khlTeams = null; const khlRoster = new Map();
+  async function khlTeamId(team) {
+    khlTeams = khlTeams || (await kj('teams_v2')) || [];
+    const toks = NZ(team).split(/[\s.-]+/).filter(w => w.length > 2).map(sk), hit = n => String(n || '').split(/[\s-]+/).filter(w => w.length > 2).some(w => toks.includes(sk(w)));
+    // nom (2 points) + ville (1 point) : Barys Astana ≠ Ak Bars, CSKA ≠ Spartak (Moscou)
+    const sc = x => 2 * hit(x.name) + hit(x.location), t = khlTeams.map(x => x.team).filter(sc).sort((a, b) => sc(b) - sc(a))[0];
+    return t ? t.id : null;
+  }
+  async function roster(id) {
+    if (khlRoster.has(id)) return khlRoster.get(id);
+    const all = [];
+    for (let pg = 1; pg <= 6; pg++) { const d = await kj(`players_v2?q[team_id_eq]=${id}&page=${pg}`); if (!d || !d.length) break; all.push(...d.map(x => x.player)); if (d.length < 16) break; }
+    khlRoster.set(id, all); return all;
+  }
+  const KS = { gp: 'Matchs', pts: 'Points', g: 'Buts', a: 'Passes', pm: '+/-', toi_avg: 'Temps de jeu / match', sog: 'Tirs', fow: 'Mises au jeu gagnées', pim: 'Pénalités (min)', gaa: 'Buts encaissés / match', svp: 'Arrêts %', so: 'Blanchissages', w: 'Victoires' };
+  const kv = (id, v) => /_avg$/.test(id) && id !== 'pim_avg' ? `${Math.floor(v)}:${String(Math.round((v % 1) * 60)).padStart(2, '0')}` : esc(Math.round(v * 100) / 100);
+  function khlBars(p) {
+    const st = (p.stats || []).filter(s => KS[s.id] && s.val != null && s.max);
+    if (!st.length) return '';
+    return `<div class="shl" style="margin-top:12px">Saison KHL (barre = part du meilleur de la ligue)</div><div class="ftab"><table class="mini">${st.map(s => `<tr><td>${KS[s.id]}</td><td class="num">${kv(s.id, s.val)}</td><td style="width:45%"><div style="background:var(--line,#ddd);border-radius:3px;height:8px"><div style="width:${Math.max(0, Math.min(100, 100 * s.val / s.max))}%;height:8px;border-radius:3px;background:var(--acc,#2a7)"></div></div></td><td class="num muted">${kv(s.id, s.max)}</td></tr>`).join('')}</table></div>`;
+  }
+  async function khlPlayer(name, team) {
+    const id = team && await khlTeamId(team); if (!id) return '';
+    const parts = NZ(name).split(/\s+/).filter(w => w.length > 1).map(sk);
+    const p = (await roster(id)).find(x => { const ru = String(x.name).split(/\s+/).map(sk); return ru[0] && parts.includes(ru[0]) && (ru.length < 2 || parts.length < 2 || parts.some(w => w[0] === (ru[1] || '')[0])); });
+    if (!p) return '';
+    const g = (p.stats || []).find(s => s.id === 'gp');
+    return `${khlBars(p)}<p class="muted" style="font-size:12px">${g ? `${esc(g.val)} matchs cette saison. ` : ''}Source : API officielle KHL.</p>`;
+  }
+  async function khlTeam(team) {
+    const id = await khlTeamId(team); if (!id) return '';
+    const v = (p, k) => +(((p.stats || []).find(s => s.id === k) || {}).val) || 0;
+    const top = (await roster(id)).filter(p => v(p, 'gp') > 0).sort((a, b) => v(b, 'pts') - v(a, 'pts')).slice(0, 10);
+    if (!top.length) return '';
+    return `<div class="shl" style="margin-top:12px">Meilleurs marqueurs KHL de la saison</div><div class="ftab"><table class="mini"><tr><th>Joueur</th><th class="num">MJ</th><th class="num">B</th><th class="num">A</th><th class="num">Pts</th></tr>${top.map(p => `<tr><td>${esc(lat(p.name).replace(/\b\w/g, c => c.toUpperCase()))}</td><td class="num">${v(p, 'gp')}</td><td class="num">${v(p, 'g')}</td><td class="num">${v(p, 'a')}</td><td class="num">${v(p, 'pts')}</td></tr>`).join('')}</table></div><p class="muted" style="font-size:12px">Source : API officielle KHL (noms translittérés du russe).</p>`;
+  }
+
   /* ---------- ouverture ---------- */
   async function open(kind, name, ctx = {}) {
     const title = kind === 'team' ? 'Fiche équipe' : 'Fiche joueur';
@@ -396,7 +440,11 @@ App.fiche = (() => {
       const soccer = !ctx.sp || ctx.sp === 'soccer';
       html = ctx.sp === 'tennis' ? await tennisPlayer(name, ctx) : soccer ? (kind === 'team' ? await footTeam(name, ctx) : await footPlayer(name, ctx)) : (kind === 'team' ? await espnTeam(name, ctx).catch(() => '') : await espnPlayer(name, ctx).catch(() => ''));
       // inconnu de FotMob / ESPN (KHL, handball, volley, petites ligues) : TheSportsDB
-      if (failed(html) && ctx.sp !== 'tennis') { const alt = kind === 'team' ? await tsdbTeam(name, ctx) : await tsdbPlayer(name, ctx); if (alt) html = alt; }
+      if (failed(html) && ctx.sp !== 'tennis') { const alt = kind === 'team' ? await tsdbTeam(name, ctx) : await tsdbPlayer(name, ctx); if (alt) html = alt;
+        // hockey hors NHL : stats KHL officielles si l'équipe est en KHL
+        if (ctx.sp === 'hockey') { const tms = [ctx.team, (/class="fs">[^<]*·\s*([^<]+)</.exec(html || '') || [])[1]].filter(Boolean); let k = '';
+          if (kind === 'team') k = await khlTeam(name).catch(() => ''); else for (const tm of tms) { k = await khlPlayer(name, tm).catch(() => ''); if (k) break; }
+          if (k) html = (html || '') + k; } }
       if (!html) html = `<p class="why">Aucune fiche trouvée pour « ${esc(name)} ».</p>`;
     } catch (e) { html = `<p class="why">La fiche n’a pas pu être chargée (${esc(e.message)}).</p>`; }
     App.ui.sheet(`<div class="shhead"><div class="shsub">${title}</div></div>`, `<div class="fiche">${html}</div>`);
