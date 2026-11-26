@@ -102,7 +102,6 @@
   titularisations, plafonds ±15 %, estimation non validée). Marge Winamax apprise : cotes_api.marge -> en-ligne/marge.json
   (médiane cote Winamax × proba, par type, 30 j, n ≥ 30) ; App.cotes.factor remplace SAFE_F 0,91 / VALUE_F 0,875 (mesuré
   08/11 : sûrs 0,877, valeur 0,886).
-- 08/11 : 1 pari par match (maxPerMatch forcé à 1 ; deserialize dédoublonne) ; 2e avis + combiné même match dans l'analyse
   (App.compo.joint : grille des scores, corrélation) ; Réglages : partager l'app par QR code (icons/qr.svg, segno).
 - Cote mini la plus basse acceptée = 1,15 (choix utilisateur 08/11) : config minOdd, plancher dans engine (réglage
   ne descend plus dessous), deserialize complète une sélection faite avec l'ancien seuil, filtre aussi à l'affichage.
@@ -148,3 +147,4 @@
 - 25/11 Fiche joueur façon Data'Scout (fiche.js) : roue des centiles par poste, points forts/axes d'amélioration, terrain des postes, carrière, comparaison avec un autre joueur (FotMob). Pas d'historique des blessures (non fourni).
 - 25/11 Roue NBA (fiche.js nbaWheel : centiles par poste, ESPN byathlete gratuit ; balldontlie gratuit inutile). Face-à-face foot : bouton dans l'analyse, roues FotMob (rang→0-100) + tableau dossier.ff (soccer.js faceStats), affichage seul. Absent → remplaçant probable (joueurs.js reps : même poste + profil offensif, compo si connue) + bouton « Comparer les profils » ; affichage seul. Scores : au-delà des 6 000 récents, archivés dans en-ligne/archives/scores-AAAAMM.json (12 468 rattrapés de l'historique git). Règlement : délai 1 h 40 (ESPN, statut terminé vérifié) au lieu de 2 h 30, vérif. dès l'ouverture/Rafraîchir (message en bas), puis toutes les 15 min.
 - 26/11 Canaux : pronos non reconnus affichés (repliés, avec la raison, hors bilans) ; lecteur : texte gras Telegram (NFKC), buteur par NOM de famille (Suarez≠Luis Díaz), stats joueur NBA ≠ victoire. Date sous l'horloge ; « +1 » (hmJ, ui.js) pour les matchs du lendemain ; paris de canaux mal rattachés déplacés au bon match (load).
+- 26/11 js/universel.js : prono sur n'importe quel match Winamax (Flashscore, tous sports) ; types : victoire (réglem./prolong.), nul, DC, +/- toute ligne, équipe, handicap, BTTS, mi-temps, corners/cartons (/api/fs?st=) ; question si doute ; settle k='fsx'. REPAIR_VER 6.

@@ -548,6 +548,7 @@ App.engine = (() => {
   }
   async function settleBet(b, cache) {
     if (b.settle && (b.settle.k === 'decisif' || b.settle.k === 'buteurn')) return settleDecisif(b);
+    if (b.settle && b.settle.k === 'fsx') return App.universel ? App.universel.settle(b) : null; // match hors analyse : score et stats Flashscore
     if (b.settle && b.settle.k === 'nhlp') return App.nhl ? App.nhl.settle(b) : null; // joueur NHL : feuille de match officielle
     if (b.ref.src === 'api') { const r = await App.marche.settle(b); return r === undefined ? null : r; }
     if (cache.has(b.ref.id)) return cache.get(b.ref.id)(b);

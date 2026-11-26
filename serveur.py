@@ -345,10 +345,11 @@ class Handler(SimpleHTTPRequestHandler):
                         return self.send_body('{"err":"Statistiques NHL indisponibles."}'.encode(), 'application/json', 502)
                 return self.send_body(json.dumps(res).encode('utf-8'), 'application/json; charset=utf-8')
             if u.path == '/api/fs':  # relais des résultats Flashscore (tous sports)
-                sp, off = q.get('sp', [''])[0], q.get('off', ['0'])[0]
-                if not re.fullmatch(r'1|3|4|7|8|12', sp) or not re.fullmatch(r'-?[0-7]', off):
+                sp, off, st = q.get('sp', [''])[0], q.get('off', ['0'])[0], q.get('st', [''])[0]
+                if not re.fullmatch(r'1|3|4|7|8|12', sp) or not re.fullmatch(r'-?[0-7]', off) or (st and not re.fullmatch(r'[A-Za-z0-9]{8}', st)):
                     return self.send_body(b'parametres', 'text/plain', 400)
-                req = urllib.request.Request(f'https://www.flashscore.com/x/feed/f_{sp}_{off}_1_en_1', headers={'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo'})
+                feed = f'df_st_{sp}_{st}' if st else f'f_{sp}_{off}_1_en_1'  # st = statistiques d'un match (corners, cartons)
+                req = urllib.request.Request(f'https://www.flashscore.com/x/feed/{feed}', headers={'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo'})
                 with urllib.request.urlopen(req, timeout=40) as r:
                     return self.send_body(r.read(), 'text/plain; charset=utf-8')
             if u.path == '/api/euro':

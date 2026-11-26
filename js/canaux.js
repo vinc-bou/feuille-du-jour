@@ -9,7 +9,7 @@ App.canaux = (() => {
   const eur = x => `${x >= 0 ? '+' : ''}${x.toFixed(2).replace('.', ',')} u`; // unités : 1 u = 1 % de la bankroll
   const mise = p => p.mise || 1;
   // version de la réparation des pronos manuels : une entrée déjà essayée est retentée quand le lecteur progresse (ex. « joueur décisif »)
-  const REPAIR_VER = 5;
+  const REPAIR_VER = 6;
   const dayKey = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
   const files = new Map(), results = new Map();
   let cache = null, cacheAt = 0;
@@ -142,7 +142,8 @@ App.canaux = (() => {
     text = rj.text;
     const inText = globalThis.Lecteur.oddOf(text).v;
     let legs = d ? App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, past ? t0 : now).filter(l => l.v !== 'nr' && l.ref && l.settle) : [];
-    if (!legs.length && d && !opts.equipeVue) { // aucun match trouvé : l'équipe est peut-être écrite autrement
+    const fsChoix = opts.choix && /^fs/.test(opts.choix.kind);
+    if (!legs.length && d && !opts.equipeVue && !fsChoix) { // aucun match trouvé : l'équipe est peut-être écrite autrement
       const re = await quelleEquipe(d, text, opts.choix && opts.choix.kind === 'equipe' ? opts.choix : opts.choix && opts.choix.kind === 'aucun' ? opts.choix : null);
       if (re.ask) return { ask: re.ask, q: re.q };
       if (re.text !== text) return addOwn(re.text, odd, jour, file, { ...opts, choix: null, equipeVue: true });
@@ -158,6 +159,15 @@ App.canaux = (() => {
       return `Ajouté pour le ${dd} : ${legs.map(l => `${l.label} (${l.match}${l.odd || odd ? ` @${String(l.odd || odd).replace('.', ',')}` : ''})`).join(' · ')}${lateTxt}. Résultat vérifié automatiquement ; l’analyse de l’app est dans le détail du pari.${shotTxt}`;
     }
     odd = odd || inText;
+    // match hors de l'analyse (KHL, petites ligues…) ou pari non calculé : cherché sur Flashscore, réglé d'après le score et les stats
+    if (App.universel && !opts.noFs) {
+      const u = await App.universel.lire(text, day, opts.choix).catch(() => ({}));
+      if (u.ask) return { ask: u.ask, q: u.q };
+      if (u.bets && u.bets.length) {
+        for (const x of u.bets) await addBet(day, { id: `m:${x.ref.id}:${x.label}`, label: x.label, matchName: x.matchName, p: odd ? Math.min(0.97, 0.95 / odd) : 0.5, conf: 0.6, settle: x.settle, ref: x.ref, ts: x.ts, sport: x.sport, comp: x.comp, wx: odd || null, notes: [], fs: true }, extra);
+        return `Ajouté pour le ${dd} : ${u.bets.map(x => `${x.label} (${x.matchName})`).join(' · ')}${odd ? ` @${String(odd).replace('.', ',')}` : ''}${lateTxt}. Match hors de l’analyse de l’app : pas de chance calculée, mais le résultat sera vérifié automatiquement.${shotTxt}`;
+      }
+    }
     if (!odd) return `${rj.info ? rj.info + ' ' : ''}L’app ne reconnaît pas ce pari dans les matchs analysés le ${dd}. Indique au moins la cote pour l’ajouter : tu mettras toi-même le résultat.`;
     const ts = past ? t0 + 9 * 3600e3 : now; // midi de la journée choisie
     await addBet(day, { id: `m:perso:${now}`, label: text.slice(0, 90), matchName: 'Mon prono', p: Math.min(0.97, 0.95 / odd), conf: 0.6, settle: null,
@@ -300,7 +310,10 @@ App.canaux = (() => {
     const t0 = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8), 3).getTime();
     text = (await avecEquipe(d, text)).text;
     const inText = globalThis.Lecteur.oddOf(text).v;
-    return App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, t0).some(l => l.v !== 'nr' && l.ref && l.settle);
+    if (App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, t0).some(l => l.v !== 'nr' && l.ref && l.settle)) return true;
+    // sinon : match trouvé sur Flashscore avec un seul pari possible (s'il faut demander, l'utilisateur l'ajoutera à nouveau)
+    const u = App.universel ? await App.universel.lire(text, day).catch(() => ({})) : {};
+    return !!(u.bets && u.bets.length);
   }
   async function repair() {
     if (repairing || !App.ocr) return 0;
@@ -323,7 +336,7 @@ App.canaux = (() => {
           if (!text && await recognizable(v.bet.label, odd, day)) text = v.bet.label;
           if (!text) { await keep(); continue; }
           await App.db.del('history', k);
-          try { await addOwn(text, odd, jour, file, { reread: true, res }); n++; }
+          try { const r = await addOwn(text, odd, jour, file, { reread: true, res }); if (r && r.ask) await App.db.put('history', k, { ...v, reread: REPAIR_VER }); else n++; } // une question : on garde le pari tel quel
           catch (e) { await App.db.put('history', k, { ...v, reread: REPAIR_VER }); }
         } catch (e) { await keep(); }
       }
