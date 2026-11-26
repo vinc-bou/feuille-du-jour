@@ -1071,12 +1071,35 @@
     const B = App.calib && App.calib.info && App.calib.info.btts;
     const btc = B && B.n ? `<div class="clvn">« Les deux équipes marquent » : <b>${B.n} matchs</b> contrôlés sur 14 jours, ${t.pct(B.prevu)} prévus pour ${t.pct(B.reel)} réels. Par tranche (prévu → réel) : ${B.pts.map(q => `${t.pct(q[0])} → ${t.pct(q[1])}`).join(' · ')}. Correction appliquée à ${Math.round(App.calib.weight(B.n) * 100)} % (${B.n < 300 ? 'bruit : moitié du chemin' : B.n < 1000 ? 'tendance : trois quarts' : 'conclusion : complète'}).</div>` : '';
     const canaux = await canauxLabHtml();
-    return `<section class="card clvbox"><h4>Laboratoire des stratégies</h4>${cal}${btc}
+    return `${apprisHtml()}<section class="card clvbox"><h4>Laboratoire des stratégies</h4>${cal}${btc}
       <table class="mini"><tr><th>Stratégie / hypothèse (sur les paris suivis par l’app)</th><th class="n">Paris</th><th class="n">Écart moyen</th><th>Statut</th></tr>
       ${H.map(([lab, f]) => row(lab, rec.filter(f))).join('')}
       ${Object.entries(SP).sort((a, b) => b[1].length - a[1].length).map(([sp, l]) => row('Sport : ' + ({ soccer: 'football', basket: 'basket', tennis: 'tennis', hockey: 'hockey', volley: 'volley', handball: 'handball', rugby: 'rugby' }[sp] || sp), l)).join('')}</table>
       <p class="why">Chaque ligne compare la cote du matin à la cote juste avant le match, pour tous les paris suivis (joués ou non) : une cote qui baisse (écart positif) veut dire que le marché a donné raison à l’app. Les règles sont gelées : on ne change pas une stratégie avant qu’elle ait atteint 1 000 paris. Le facteur de correction se recalcule tout seul à chaque ouverture.</p>${canaux}</section>`;
   }
+
+  /* « Ce que l'app a appris » : calib.py règle chaque nuit les paris des 14 derniers jours et corrige les chances par
+     sport et type de pari, seulement si la correction fait mieux sur des jours qu'elle n'a pas vus (js/calib.js). */
+  const KN = { tot: 'Plus / moins (match)', team: 'Buts / points d’une équipe', htot: 'Plus / moins 1re mi-temps', dc: 'Double chance', '1x2': '1N2 (temps réglementaire)',
+    win: 'Vainqueur', hcp: 'Handicap', btts: 'Les deux équipes marquent', ht1x2: '1N2 mi-temps' };
+  function apprisHtml() {
+    const C = App.calib && App.calib.info, L = C && C.learn; if (!L) return '';
+    const off = App.calib.off(), G = Object.entries(L.groups).sort((a, b) => b[1].n - a[1].n);
+    const eff = g => g.ok ? `<b style="color:var(--win)">corrigé</b> · ${g.b > 1 ? 'l’app était trop prudente : ses chances fortes sont relevées, les faibles baissées' : 'l’app était trop sûre d’elle : ses chances sont ramenées vers le milieu'} · ${t.num((g.ll0 - g.ll1) / g.ll0 * 100, 1)} % plus juste sur les jours de contrôle`
+      : `<span class="muted">pas de correction : ${esc(g.why || '')}</span>`;
+    const hist = (C.hist || []).slice(-8).map(h => `${new Date(h.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} : ${h.n} paris, ${h.corr} correction${h.corr > 1 ? 's' : ''}`).join(' · ');
+    return `<section class="card clvbox"><h4>Ce que l’app a appris</h4>
+      <div class="clvn">Chaque nuit, l’app règle ses <b>${L.n.toLocaleString('fr-FR')} paris</b> des ${L.days} derniers jours et compare ses chances aux résultats réels. Une correction n’est gardée que si elle fait mieux sur les jours les plus récents, qu’elle n’a pas utilisés pour apprendre, et seulement avec 300 paris ou plus. ${off ? '<b>Corrections désactivées.</b>' : ''}</div>
+      <div class="ftab"><table class="mini"><tr><th>Sport · pari</th><th class="n">Paris</th><th class="n">Annoncé</th><th class="n">Réel</th><th>Ce qu’elle en a tiré</th></tr>
+      ${G.map(([k, g]) => { const [sp, kk] = k.split('|'); return `<tr><td>${esc(({ soccer: 'Foot', basket: 'Basket', hockey: 'Hockey', handball: 'Handball', volley: 'Volley', rugby: 'Rugby', tennis: 'Tennis' })[sp] || sp)} · ${esc(KN[kk] || kk)}</td><td class="n">${g.n}</td><td class="n">${t.pct(g.prevu)}</td><td class="n">${t.pct(g.reel)}</td><td>${eff(g)}</td></tr>`; }).join('')}</table></div>
+      ${hist ? `<p class="muted" style="font-size:12px">Historique : ${hist}</p>` : ''}
+      <p><button class="wal-play" data-appris="${off ? 'on' : 'off'}">${off ? 'Réactiver les corrections' : 'Désactiver les corrections (revenir aux chances d’origine)'}</button></p></section>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-appris]'); if (!b) return;
+    try { localStorage.setItem('appris-off', b.dataset.appris === 'off' ? '1' : '0'); } catch (x) { /* rien */ }
+    location.reload();
+  });
 
   async function renderHistory() {
     const raw = await App.db.all('history');

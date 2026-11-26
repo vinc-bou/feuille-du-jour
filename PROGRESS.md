@@ -15,12 +15,10 @@
 ## Tous les matchs des bookmakers : API-Football gratuit (2026-11-06, V1.6)
   dates hier-aujourd'hui-demain seulement, saison en cours bloquée pour classements/historique,
   odds?date limité à 3 pages (30 matchs) ; odds?fixture OK ; quota remis à 0 h UTC.
-- collecte_api.py (avant l'analyse de nuit) : foot = matchs du jour + 3 pages de cotes + ~80 cotes match par
   match (priorité : non couverts par ESPN, D1, pays européens, sans jeunes/réserves) ; basket, hockey, handball,
   volley, rugby = matchs du jour + cotes match par match (compétitions prioritaires). Probabilités = moyenne
   des bookmakers marge retirée (Pinnacle ×3). Sortie privée cache/api/AAAAMMJJ.json (non publiée, conditions
   API) + en-ligne/scores-api.json (scores, pour l'historique).
-- js/marche.js : analyses « marché » pour les matchs non analysés en détail ; Pinnacle sert aussi d'avis du
   marché pour les matchs ESPN. Test 06/11 : 108 matchs analysés (44 avant), 6 sports.
 - PC sans clé : pas de données marché en local ; l'app du PC affiche la version en ligne si plus complète.
 ## Sélection, recherche, direct (2026-11-06, V1.7-V1.11)
@@ -148,3 +146,5 @@
 - 26/11 Canaux : pronos non reconnus affichés (repliés, avec la raison, hors bilans) ; lecteur : texte gras Telegram (NFKC), buteur par NOM de famille (Suarez≠Luis Díaz), stats joueur NBA ≠ victoire. Date sous l'horloge ; « +1 » (hmJ, ui.js) pour les matchs du lendemain ; paris de canaux mal rattachés déplacés au bon match (load).
 - 26/11 js/universel.js : prono sur n'importe quel match Winamax (Flashscore, tous sports) ; types : victoire (réglem./prolong.), nul, DC, +/- toute ligne, équipe, handicap, BTTS, mi-temps, corners/cartons (/api/fs?st=) ; question si doute ; settle k='fsx'. REPAIR_VER 6. Modèle simple (universel.modelOf : 10 derniers matchs Flashscore /api/fs?hh=, Poisson foot/hockey, normale basket/hand/rugby ; pas de chance si championnats différents). Test 26/11 sans fuite : log-loss 1X2 foot 1,033 (base 1,076, n=179), hockey 0,963 (1,007, n=193). Canaux : NR → Flashscore (strict).
 - 26/11 Fiches tous sports : repli TheSportsDB (clé 123) si FotMob/ESPN échouent. Hockey KHL : API officielle khl.api.webcaster.pro (CORS ouvert, noms russes translittérés, équipe = nom×2+ville) → barres saison vs max ligue (joueur), top 10 marqueurs (équipe). Compos foot tout match : relais /api/fm accepte matchDetails ; fiche.compos() (fixtures équipe → matchDetails : onze officiel / dernier onze, absents motif+retour) dans le face-à-face, bouton aussi dans le détail historique des paris foot. Reste : suivi calibrage modèle simple. Canaux 26/11 : rubrique (BTTS/buteurs) jugée sur le début de ligne, ⚽ exclut les autres sports, « A vs B » exige les 2 équipes, alias FR (Fribourg→Freiburg…), 1 faute tolérée, abréviations « Din. » ; buteur/décisif hors analyse via universel, réglés par Flashscore df_sui (relais ?su=).
+
+- 26/11 APPRENTISSAGE : calib.py (chaque nuit, analyse.yml) règle ~25 000 paris/14 j (scores API+archives, ESPN) par « sport|type », correction logistique a+b·logit(p) apprise sur 70 % des jours, gardée seulement si meilleure sur les 30 % récents (≥300 paris) ; calib.json « learn » + « hist ». App : App.calib.apply dans engine.rank et deserialize (pRaw gardé), carte « Ce que l'app a appris » (Historique), bouton désactiver (localStorage appris-off). 1er passage : 7/25 groupes corrigés (foot plus/moins trop prudent).

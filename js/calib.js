@@ -21,5 +21,21 @@ App.calib = (() => {
     if (!w) return p;
     return Math.min(0.95, Math.max(0.05, p + w * (curve(B.pts, p) - p)));
   }
-  return { ready, btts, get info() { return C; }, weight };
+  // apprentissage (calib.py, chaque nuit) : correction par « sport | type de pari », retenue seulement si elle a fait mieux
+  // sur des jours jamais vus ; adoucie selon le nombre de paris mesurés. pRaw = chance avant correction (gardée).
+  const off = () => { try { return localStorage.getItem('appris-off') === '1'; } catch (e) { return false; } };
+  function adj(sport, k, p) {
+    const g = !off() && C && C.learn && C.learn.groups && C.learn.groups[`${sport}|${k}`];
+    if (!g || !g.ok || !(p > 0 && p < 1)) return p;
+    const x = Math.log(Math.min(0.98, Math.max(0.02, p)) / (1 - Math.min(0.98, Math.max(0.02, p)))), q = 1 / (1 + Math.exp(-(g.a + g.b * x)));
+    return Math.min(0.97, Math.max(0.03, p + weight(g.n) * (q - p)));
+  }
+  // applique la correction à un pari (une seule fois)
+  function apply(b) {
+    if (!b || !b.settle || b.pRaw != null || typeof b.p !== 'number') return b;
+    const q = adj(b.sport || (b.a && b.a.sport), b.settle.k, b.p);
+    if (q !== b.p) { b.pRaw = b.p; b.p = Math.round(q * 1000) / 1000; }
+    return b;
+  }
+  return { ready, btts, adj, apply, off, get info() { return C; }, weight };
 })();

@@ -111,7 +111,7 @@ jobs:
       - name: Calibrage mesuré (les deux équipes marquent, prévu contre réel)
         if: steps.heure.outputs.go == '1'
         continue-on-error: true
-        run: timeout 600 python calib.py
+        run: timeout 1500 python calib.py
 
       - name: Publication de la sélection
         if: steps.heure.outputs.go == '1'

@@ -206,6 +206,8 @@ App.engine = (() => {
         const trapBet = !!a.trap && favBet(a, b.settle);
         const notes = [...b.notes];
         if (trapBet) notes.unshift('Match piège');
+        // ce que l'app a appris de ses résultats passés (js/calib.js)
+        if (App.calib && App.calib.apply && b.pRaw == null) { const q = App.calib.apply({ ...b, sport: a.sport }); if (q.pRaw != null) { b.p = q.p; b.pRaw = q.pRaw; } }
         const score = b.p - 0.07 * (1 - b.conf) - (trapBet ? 0.05 : 0);
         all.push({
           ...b, notes, score, a,
@@ -617,12 +619,13 @@ App.engine = (() => {
     // analyses enregistrées avant le filtre « jamais sur Winamax » (Russie, jeunes…) : on les retire
     const bad = new Set(analyses0.filter(a => App.marche.exclu(a)));
     const analyses = analyses0.filter(a => !bad.has(a));
-    const topAll = j.top.map(b => ({ ...b, a: analyses0[b.ai] }));
+    const cal = b => App.calib && App.calib.apply ? App.calib.apply(b) : b; // analyses du serveur faites avant l'apprentissage
+    const topAll = j.top.map(b => cal({ ...b, a: analyses0[b.ai] }));
     const floor = App.config.settings.minOdd; // sélections enregistrées avec l'ancien seuil : on retire les cotes trop basses
     const seenM = new Set(); // sélections enregistrées avec 2 paris par match : on garde le meilleur
     const top = topAll.filter(b => !bad.has(b.a) && App.winamax.betOk(b) && 1 / b.p >= floor - 1e-9)
       .filter(b => { const k = b.ref && b.ref.id; if (seenM.has(k)) return false; seenM.add(k); return true; });
-    let all = j.others.map(b => ({ ...b, a: analyses0[b.ai] })).filter(b => !bad.has(b.a) && App.winamax.betOk(b));
+    let all = j.others.map(b => cal({ ...b, a: analyses0[b.ai] })).filter(b => !bad.has(b.a) && App.winamax.betOk(b));
     // sélection faite avec un seuil plus bas : on la complète avec les meilleurs paris restants (un par match)
     if (top.length < topAll.length) {
       const used = new Set(top.map(b => b.a)), extra = [];
