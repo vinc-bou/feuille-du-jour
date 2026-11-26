@@ -237,9 +237,11 @@
   }
 
   // Tennis : seul le 1er match d'un court a une heure fixe, les suivants commencent après le précédent
+  // heure d'un match + « +1 » en petit quand il se joue le lendemain du jour affiché (matchs de la nuit : NBA, NHL…)
+  const hmJ = ts => { const W = d.window(state.day), j = d.ymd(new Date(ts)) > d.ymd(new Date(W.start)); return `${d.hm(ts)}${j ? '<sup class="j1" title="La nuit suivante (lendemain)">+1</sup>' : ''}`; };
   const timeHtml = b => b.sport === 'tennis'
-    ? `<span title="Heure indicative : au tennis, le match commence après la fin du précédent sur le même court (Winamax met l’heure à jour au fil de la journée)">≈ ${d.hm(b.ts)}</span>`
-    : d.hm(b.ts);
+    ? `<span title="Heure indicative : au tennis, le match commence après la fin du précédent sur le même court (Winamax met l’heure à jour au fil de la journée)">≈ ${hmJ(b.ts)}</span>`
+    : hmJ(b.ts);
 
   /* ---------- En direct : pronostics dont le match a commencé ---------- */
   const scoreOf = x => !x ? '' : x.sp === 'tennis' ? x.players[0].sets.map((v, i) => `${v}-${x.players[1].sets[i]}`).join(' ')
@@ -457,7 +459,7 @@
     const row = x => {
       const up = x.ch > 0, tag = up && x.edge >= 1.05 ? '<span class="mv good">avantage qui grandit</span>'
         : up ? '<span class="mv">la cote monte</span>' : '<span class="mv bad">le marché y croit de plus en plus</span>';
-      return `<tr class="hrow" data-openbet="${esc(x.b.id)}"><td class="num" style="width:54px;color:var(--muted)">${d.hm(x.b.ts)}</td>
+      return `<tr class="hrow" data-openbet="${esc(x.b.id)}"><td class="num" style="width:54px;color:var(--muted)">${hmJ(x.b.ts)}</td>
         <td>${esc(App.fr.label(x.b.label))}<div style="color:var(--muted);font-size:12.5px">${esc(App.fr.label(x.b.matchName))} · ${esc(SP[x.b.sport] || '')} · ${t.pct(x.b.p)}</div></td>
         <td class="n" style="white-space:nowrap">${x.tr.map(z => `<span title="${esc(z.lab)}">${t.num(z.odd, 2)}</span>`).join(' → ')} <b class="${up ? 'res-won' : 'res-lost'}">${up ? '▲' : '▼'} ${t.num(Math.abs(x.ch) * 100, 0)} %</b><div style="color:var(--muted);font-size:11.5px">${x.tr.map(z => esc(z.lab)).join(' → ')}</div></td>
         <td>${tag}</td></tr>`;
@@ -562,7 +564,7 @@
     // Carte d'un combiné (même style que l'historique) : paris à gauche, fiabilité et cote mini à droite
     // un clic sur un pari du combiné ouvre son analyse ; ailleurs sur la carte : fiche du combiné (tous ses paris)
     const card = (c, top, odd) => `<div class="hc ccard st-${c.result || 'pending'}${state.played.has(c.id) ? ' is-played' : ''}" data-combo="${esc(c.id)}"><i class="hs"></i>
-      <div class="hb">${top ? `<div class="hm tgt">${top}</div>` : ''}${c.legs.map(l => `<div class="cleg" data-openbet="${esc(l.id)}" title="Voir l’analyse de ce pari"><div class="hbet">${esc(App.fr.label(l.label))}</div><div class="hm">${esc(App.fr.label(l.matchName))} · ${esc(SP[l.sport] || '')} · ${d.hm(l.ts)} · ${t.pct(l.p)} ${l.a ? tvChip(l.a) : ''}</div></div>`).join('')}
+      <div class="hb">${top ? `<div class="hm tgt">${top}</div>` : ''}${c.legs.map(l => `<div class="cleg" data-openbet="${esc(l.id)}" title="Voir l’analyse de ce pari"><div class="hbet">${esc(App.fr.label(l.label))}</div><div class="hm">${esc(App.fr.label(l.matchName))} · ${esc(SP[l.sport] || '')} · ${hmJ(l.ts)} · ${t.pct(l.p)} ${l.a ? tvChip(l.a) : ''}</div></div>`).join('')}
         <div class="hchips">${playBox(c)}</div></div>
       <div class="hr"><div class="hp num">${t.pct(c.p)}</div><div class="hm">cote mini <b class="num">${odd}</b></div>${c.wo ? `<div class="hm" title="Cote Winamax vraie (relevé du matin) ou estimée, des paris du combiné multipliées">Winamax ≈ <b class="num">${t.num(c.wo, 2)}</b></div>` : ''}${c.result ? `<div class="hres">${RES[c.result]}</div>` : ''}</div></div>`;
     const block = (title, list) => `<h3>${title}</h3>` + (list.length ? `<div class="hlist">${list.map(c => card(c, '', t.odd(c.p))).join('')}</div>` : '<div class="empty">Aucun combiné ne correspond (filtre de cote, ou pas assez de matchs différents).</div>');
@@ -588,7 +590,7 @@
         if (a.sport === 'soccer' && a.p1 !== undefined && a.pX !== undefined) probs = `1 <b>${t.pct(a.p1)}</b> · N <b>${t.pct(a.pX)}</b> · 2 <b>${t.pct(a.p2)}</b>`;
         else probs = `Favori : <b>${esc(a.fav.name)}</b> ${t.pct(a.fav.pWin)}`;
         html += `<div class="hc mcard${state.open === id ? ' open' : ''}" data-m="${id}"><i class="hs"></i>
-          <div class="hb"><div class="ht">${teamsHtml(a)}</div><div class="hm">${d.hm(a.match.ts)} ${tvChip(a)}</div>
+          <div class="hb"><div class="ht">${teamsHtml(a)}</div><div class="hm">${hmJ(a.match.ts)} ${tvChip(a)}</div>
             ${a.tags.length ? `<div class="hchips">${a.tags.map(x => `<span class="hch${x === 'Match piège' ? ' trap' : ''}">${esc(x)}</span>`).join('')}</div>` : ''}</div>
           <div class="hr probs">${probs}</div></div>`;
         if (state.open === id) html += `<div class="mdetail detail hcard-detail">${detailHtml(a, null)}</div>`;
@@ -914,7 +916,7 @@
     const canPlay = acct !== 'mine' && b.ts > now && findBet(b.id), on = state.played.has(b.id);
     const act = canPlay ? `<button class="wal-play ${on ? 'on' : ''}" data-play="${esc(b.id)}">${on ? '✓ Joué' : 'Je le joue'}</button>`
       : acct === 'mine' && v.src && v.result == null ? `<button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">Retirer</button>` : '';
-    const when = (d.ymd(new Date(b.ts)) !== d.ymd(new Date(keyDate(v.day))) ? new Date(b.ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' : '') + d.hm(b.ts);
+    const when = (d.ymd(new Date(b.ts)) !== d.ymd(new Date(keyDate(v.day))) ? new Date(b.ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' : '') + hmJ(b.ts);
     return `<tr class="hrow" data-h="${esc(k)}"><td class="num" style="color:var(--muted)">${v.manual ? '–' : when}</td>
       <td><div class="lbl">${esc(App.fr.label(b.label))}</div><div class="sub">${esc(App.fr.label(b.matchName))}${SP[b.sport] && !v.manual ? ` · ${esc(SP[b.sport])}` : ''}${b.comp && !v.src ? ` · ${esc(App.fr.comp(b.comp))}` : ''}</div></td>
       <td class="hk">${kind}</td>
@@ -1194,7 +1196,7 @@
           const bets = r.top.filter(b => b.a === a);
           const id = 's' + a.match.id;
           const hasAl = state.alerts.some(al => sameMatch(al, pseudo(a)));
-          html += `<div class="hit" data-s="${esc(id)}"><div class="num m">${d.hm(a.match.ts)}</div><div>${teamsHtml(a)} <span class="m">· ${esc(SP[a.sport])} · ${esc(App.fr.comp(a.comp))}</span></div>
+          html += `<div class="hit" data-s="${esc(id)}"><div class="num m">${hmJ(a.match.ts)}</div><div>${teamsHtml(a)} <span class="m">· ${esc(SP[a.sport])} · ${esc(App.fr.comp(a.comp))}</span></div>
             <div class="m">${hasAl ? '<span class="altag2">Alerte compo</span> ' : ''}${bets.length ? `${bets.length} pari${bets.length > 1 ? 's' : ''} dans la sélection` : 'hors sélection'}</div></div>`;
           if (state.open === id) {
             const best = bets[0] || r.all.find(b => b.a === a);
@@ -1383,7 +1385,7 @@ ${App.compte.html()}
       heroHtml = `<section class="card hero fade clickable" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match">${heroBg(x)}<div>
         <div class="tag">Pari phare ${upAll.length < r.top.length ? 'à venir' : 'du jour'}</div>
         <div class="hteams" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
-        <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(App.fr.comp(hero.comp))}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${d.hm(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span></div>
+        <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(App.fr.comp(hero.comp))}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${hmJ(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span></div>
         <div class="hbet"><small>Le pari</small>${esc(App.fr.label(hero.label))}</div>${hero.adj ? `<div class="alchip" style="background:rgba(47,191,113,.12);color:var(--accent);border-color:rgba(47,191,113,.4)">Compo officielle prise en compte : ${t.pct(hero.adj.p0)} → ${t.pct(hero.p)}</div>` : ''}${matchAlert(hero) ? `<div class="alchip">Alerte compo sur ce match${betAlert(hero) ? ' : ce pari est concerné' : ''}</div>` : ''}
         <p class="why">${esc(shortWhy(App.why(hero)))}</p>
         <div class="hacts"><button class="btn go ${on ? 'on' : ''}" data-play="${esc(hero.id)}">${on ? '✓ Joué' : 'Je le joue'}</button><button class="btn ghost" data-openbet="${esc(hero.id)}">Voir l’analyse</button><span class="count">Début dans <b data-cd="${hero.ts}">${untilTxt(hero.ts)}</b></span></div>
@@ -1416,7 +1418,7 @@ ${App.compte.html()}
         ${inPlay.length > 1 ? `<a class="lmore" data-gotab="live">Les ${inPlay.length} matchs en cours ›</a>` : ''}</section>`;
     } else {
       const nx = [...up].sort((a, b) => a.ts - b.ts)[0];
-      liveHtml = `<section class="card lcard fade"><div class="cardh">En direct</div><p style="color:var(--muted);margin:10px 0 0;font-size:14px">Aucun match de la sélection en cours.${nx ? `<br>Prochain : <b style="color:var(--text)">${esc(App.fr.label(nx.matchName))}</b> à ${d.hm(nx.ts)}.` : ''}</p></section>`;
+      liveHtml = `<section class="card lcard fade"><div class="cardh">En direct</div><p style="color:var(--muted);margin:10px 0 0;font-size:14px">Aucun match de la sélection en cours.${nx ? `<br>Prochain : <b style="color:var(--text)">${esc(App.fr.label(nx.matchName))}</b> à ${hmJ(nx.ts)}.` : ''}</p></section>`;
     }
     const H = (r.combos && r.combos.hard) || [];
     const hc = H.find(c => c.target === 5 && c.style !== 'courte') || H[0];
@@ -1430,16 +1432,16 @@ ${App.compte.html()}
       ${sparkSvg(w.curve)}</section>`;
     const soon = [...up].sort((a, b) => a.ts - b.ts).slice(0, 5);
     const soonHtml = soon.length ? `<section class="card soon fade" style="animation-delay:.2s"><div class="cardh">Ça commence bientôt</div>
-      ${soon.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="h num">${d.hm(b.ts)}</span><span>${esc(App.fr.label(b.matchName))}${tvChip(b.a) ? `<br>${tvChip(b.a)}` : ''}</span><em>${t.pct(b.p)}</em></div>`).join('')}</section>` : '';
+      ${soon.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="h num">${hmJ(b.ts)}</span><span>${esc(App.fr.label(b.matchName))}${tvChip(b.a) ? `<br>${tvChip(b.a)}` : ''}</span><em>${t.pct(b.p)}</em></div>`).join('')}</section>` : '';
     // 3e colonne (grands écrans) : mes paris du jour, buteurs du jour, actualité des matchs
     const mine = r.top.filter(b => state.played.has(b.id)).sort((a, b) => a.ts - b.ts);
     const mineHtml = `<section class="card x3 fade" style="animation-delay:.1s"><div class="cardh">Mes paris du jour</div>${mine.length ? mine.map(b => {
-      const l = state.live[b.id] || {}, st = l.result ? `<em class="res-${l.result}">${RES[l.result]}</em>` : l.st === 'in' ? `<em style="color:var(--live)">${esc(l.score || 'en cours')}</em>` : `<em>${d.hm(b.ts)}</em>`;
+      const l = state.live[b.id] || {}, st = l.result ? `<em class="res-${l.result}">${RES[l.result]}</em>` : l.st === 'in' ? `<em style="color:var(--live)">${esc(l.score || 'en cours')}</em>` : `<em>${hmJ(b.ts)}</em>`;
       return `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc(App.fr.label(b.matchName))}</b><small>${esc(App.fr.label(b.label))} · ${t.pct(b.p)}</small>${tvChip(b.a)}</span>${st}</div>`; }).join('')
       : '<p class="x3e">Cochez « Je le joue » sur un pari : il sera suivi ici en direct.</p>'}</section>`;
     const seenS = new Set();
     const sc = [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.ts > now && !seenS.has(b.id) && seenS.add(b.id)).sort((a, b) => b.p - a.p).slice(0, 5);
-    const scHtml = sc.length ? `<section class="card x3 fade" style="animation-delay:.16s"><div class="cardh">Buteurs du jour<a class="r" data-gotab="scorers">Tout voir ›</a></div>${sc.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc((b.settle && b.settle.pn) || b.label)}</b><small>${esc(App.fr.label(b.matchName))} · ${d.hm(b.ts)}</small></span><em>${t.pct(b.p)}<small>cote ${t.odd(b.p)}</small></em></div>`).join('')}</section>` : '';
+    const scHtml = sc.length ? `<section class="card x3 fade" style="animation-delay:.16s"><div class="cardh">Buteurs du jour<a class="r" data-gotab="scorers">Tout voir ›</a></div>${sc.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc((b.settle && b.settle.pn) || b.label)}</b><small>${esc(App.fr.label(b.matchName))} · ${hmJ(b.ts)}</small></span><em>${t.pct(b.p)}<small>cote ${t.odd(b.p)}</small></em></div>`).join('')}</section>` : '';
     const news = r.analyses.filter(a => a.compo && a.match.ts > now - 2 * 3600000 && a.compo.why.length).sort((a, b) => a.match.ts - b.match.ts).slice(0, 6);
     const newsHtml = news.length ? `<section class="card x3 fade" style="animation-delay:.22s"><div class="cardh">Actualité des matchs</div>${news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')}</section>` : '';
     const wide = matchMedia('(min-width: 1700px)').matches; // 3e colonne visible : « Mon club » y va
@@ -1499,7 +1501,7 @@ ${App.compte.html()}
           : lv.st === 'in' ? `<span class="spb did live">Pas encore décisif · ${esc(lv.detail || 'en cours')}${sc}</span>` : '';
       }
       return `<article class="card bc ${started ? 'past' : ''}" data-sopen="${esc(b.id)}">
-        <div class="r1"><span class="rank">${i + 1}</span><span class="c">${esc(App.fr.comp(b.comp))}</span><span class="tm num">${started ? 'commencé' : d.hm(b.ts)}</span></div>
+        <div class="r1"><span class="rank">${i + 1}</span><span class="c">${esc(App.fr.comp(b.comp))}</span><span class="tm num">${started ? 'commencé' : hmJ(b.ts)}</span></div>
         <div class="mt2">${crestOf(x, side)}<span class="nm">${esc(team)}</span><span class="x">contre</span><span class="nm" style="color:var(--muted)">${esc(opp)}</span></div>
         <div class="r3"><div class="pk">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">décisif : marque ou fait une passe décisive</div></div>${tvChip(b.a)}${miniRing(pd(b))}</div>
         ${b.prof ? `<div class="r1"><span class="spb" title="Statistiques de la saison de ce joueur (ESPN)">${esc(b.prof.pos || '')} · ${b.prof.apps} match${b.prof.apps > 1 ? 's' : ''} (${b.prof.start} titulaire${b.prof.start > 1 ? 's' : ''}) · ${b.prof.g} but${b.prof.g > 1 ? 's' : ''} · ${b.prof.a} passe${b.prof.a > 1 ? 's' : ''} décisive${b.prof.a > 1 ? 's' : ''} · ${b.prof.sot} tir${b.prof.sot > 1 ? 's' : ''} cadré${b.prof.sot > 1 ? 's' : ''} sur ${b.prof.sh}${b.prof.inj ? ` · ⚠ ${esc(b.prof.inj)}` : ''}</span></div>` : ''}
@@ -1518,7 +1520,7 @@ ${App.compte.html()}
     const by = k => L.filter(b => b.settle.stat === k.stat && b.settle.min === k.min).sort((a, b) => (a.ts <= now) - (b.ts <= now) || b.p - a.p).slice(0, 12);
     const card = b => { const on = state.played.has(b.id), started = b.ts <= now, P = b.prof || {};
       return `<article class="card bc ${started ? 'past' : ''}" data-sopen="${esc(b.id)}">
-        <div class="r1"><span class="spb">Hockey</span><span class="c">NHL</span><span class="tm num">${started ? 'commencé' : d.hm(b.ts)}</span></div>
+        <div class="r1"><span class="spb">Hockey</span><span class="c">NHL</span><span class="tm num">${started ? 'commencé' : hmJ(b.ts)}</span></div>
         <div class="r3"><div class="pk">${P.img ? `<img class="fimg ph" src="${esc(P.img)}" alt="" onerror="this.remove()">` : ''}${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">${esc(App.fr.label(b.label).replace(b.settle.pn, '').replace(/^\s*:\s*/, '') || '')} · ${esc(b.matchName)}</div></div>${miniRing(b.p)}</div>
         <div class="r1"><span class="spb">${esc(P.pos || '')} · ${P.gp} matchs · ${P.g} buts · ${P.pts} points · ${P.sh} tirs · ${P.toi} min</span></div>
         <div class="r4">Cote mini <span class="chip num">${t.odd(b.p)}</span>${started ? '' : `<button class="pill ${on ? 'on' : ''}" data-play="${esc(b.id)}"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`}</div>
@@ -1567,7 +1569,7 @@ ${App.compte.html()}
     const C = state.result && state.result.combos; if (!C) return;
     const c = [...(C.doubles || []), ...(C.triples || []), ...(C.hard || [])].find(x => x.id === id); if (!c) return;
     const head = `<div class="shhead"><div class="shsub">Combiné · ${c.legs.length} paris</div><div class="shbrief"><div class="shbet"><div><div class="shl">Le combiné</div><div class="shb">Passe environ ${Math.max(1, Math.round(c.p * 10))} fois sur 10</div></div><div class="shn"><b class="num">${t.pct(c.p)}</b><span>cote mini ${t.num(1 / c.p, 2)}</span></div></div></div></div>`;
-    const body = `<p class="why">Cliquez sur un pari pour voir son analyse complète.</p><div class="hlist">${c.legs.map(l => `<div class="hc hrow" data-openbet="${esc(l.id)}"><i class="hs"></i><div class="hb"><div class="ht">${esc(App.fr.label(l.matchName))}</div><div class="hbet">${esc(App.fr.label(l.label))}</div><div class="hm">${esc(SP[l.sport] || '')} · ${esc(App.fr.comp(l.comp || ''))} · ${d.hm(l.ts)}</div><div class="hchips">${wxChip(l)}</div></div><div class="hr"><div class="hp num">${t.pct(l.p)}</div></div></div>`).join('')}</div>`;
+    const body = `<p class="why">Cliquez sur un pari pour voir son analyse complète.</p><div class="hlist">${c.legs.map(l => `<div class="hc hrow" data-openbet="${esc(l.id)}"><i class="hs"></i><div class="hb"><div class="ht">${esc(App.fr.label(l.matchName))}</div><div class="hbet">${esc(App.fr.label(l.label))}</div><div class="hm">${esc(SP[l.sport] || '')} · ${esc(App.fr.comp(l.comp || ''))} · ${hmJ(l.ts)}</div><div class="hchips">${wxChip(l)}</div></div><div class="hr"><div class="hp num">${t.pct(l.p)}</div></div></div>`).join('')}</div>`;
     openSheet({ custom: { head, body } });
   }
   function openSheet(spec) {
