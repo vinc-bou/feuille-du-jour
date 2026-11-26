@@ -34,6 +34,20 @@ App.canaux = (() => {
     return r;
   }
 
+  async function refix(picks) {
+  // paris de canaux déjà joués mais rattachés au mauvais match par une ancienne lecture (« Luis Suarez décisif » sur Lille - Bayern) :
+  // même canal, même jour, même pari, autre match → on le déplace sur le bon match, avant tout résultat
+  try {
+    for (const [k, v] of await App.db.all('history')) {
+      if (v.src !== 'canal' || v.result != null || !v.bet || !v.bet.ref) continue;
+      const p = picks.find(x => x.canal === v.canal && dayKey(x.at) === v.day && x.label === v.bet.label && x.ref && String(x.ref.id) !== String(v.bet.ref.id));
+      if (!p || picks.some(x => x.canal === v.canal && x.label === v.bet.label && x.ref && String(x.ref.id) === String(v.bet.ref.id))) continue;
+      const bet = betOf(p, p.canal); bet.wx = v.bet.wx || bet.wx;
+      await App.db.del('history', k);
+      await addBet(v.day, bet, { src: 'canal', canal: v.canal, played: v.played, mise: v.mise });
+    }
+  } catch (e) { console.warn('Réparation des paris de canaux', e); }
+  }
   async function load() {
     if (cache && Date.now() - cacheAt < 10 * 60e3) return cache;
     const r = await fetch('/api/canaux', { cache: 'no-store' });
@@ -63,18 +77,7 @@ App.canaux = (() => {
       }
     }
     await Promise.all(picks.map(async p => { const r = await settle(p); p.res = r === null ? null : r === 'void' ? 'void' : r ? 'won' : 'lost'; }));
-    // paris de canaux déjà joués mais rattachés au mauvais match par une ancienne lecture (« Luis Suarez décisif » sur Lille - Bayern) :
-    // même canal, même jour, même pari, autre match → on le déplace sur le bon match, avant tout résultat
-    try {
-      for (const [k, v] of await App.db.all('history')) {
-        if (v.src !== 'canal' || v.result != null || !v.bet || !v.bet.ref) continue;
-        const p = picks.find(x => x.canal === v.canal && dayKey(x.at) === v.day && x.label === v.bet.label && x.ref && String(x.ref.id) !== String(v.bet.ref.id));
-        if (!p || picks.some(x => x.canal === v.canal && x.label === v.bet.label && x.ref && String(x.ref.id) === String(v.bet.ref.id))) continue;
-        const bet = betOf(p, p.canal); bet.wx = v.bet.wx || bet.wx;
-        await App.db.del('history', k);
-        await addBet(v.day, bet, { src: 'canal', canal: v.canal, played: v.played, mise: v.mise });
-      }
-    } catch (e) { console.warn('Réparation des paris de canaux', e); }
+    await refix(picks);
     cache = { picks: picks.sort((a, b) => b.at - a.at), nr, nrs: nrs.sort((a, b) => b.at - a.at), n: msgs.length }; cacheAt = Date.now();
     return cache;
   }
@@ -362,6 +365,7 @@ App.canaux = (() => {
   });
   async function render() {
     const c = await load();
+    if (c.picks) await refix(c.picks); // l'historique du compte a pu arriver après la première lecture
     if (c.err) return `<div class="sect"><h3>Canaux</h3><div class="empty">${esc(c.err)}</div></div>`;
     const P = c.picks, canals = [...new Set(P.map(p => p.canal))].sort();
     const H = new Map(await App.db.all('history'));

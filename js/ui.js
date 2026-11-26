@@ -1879,7 +1879,8 @@ ${App.compte.html()}
   });
   // données du compte : récupérées au démarrage puis envoyées à chaque modification
   // après la synchro, on revérifie les paris encore « en cours » (les valeurs du serveur ont pu être plus anciennes), puis on rafraîchit
-  App.backup.sync().then(async n => { if (n) { const s = await App.engine.settleAll().catch(() => 0); if (s) render(); } if (n || state.tab === 'settings' || state.tab === 'home') render(); }).catch(() => {});
+  App.backup.sync().then(async n => { if (n && App.canaux && App.canaux.picks) { App.canaux.reset(); App.canaux.picks().catch(() => {}); } // paris de canaux mal rattachés : remis sur le bon match
+    if (n) { const s = await App.engine.settleAll().catch(() => 0); if (s) render(); } if (n || state.tab === 'settings' || state.tab === 'home') render(); }).catch(() => {});
   setInterval(async () => { if (await App.cotes.load()) { await stampWx().catch(() => {}); if (state.result && !state.q.trim()) render(); } }, 1800000); // cotes Winamax (relevé 5 h 30, nouvel essai 6 h)
   setInterval(() => refreshCompos(false), 120000);
   // Résultats : revérifiés toutes les 15 min et au retour sur l'onglet (page laissée ouverte toute la nuit, source
