@@ -616,7 +616,9 @@
     const deepHtml = !App.deep ? '' : (b.an ? App.deep({ ...b, a: b.an }, dopt) : '') || (live ? App.deep(live, dopt) : '');
     const why = b.why || (live ? App.why(live) : '');
     const factors = (b.factors && b.factors.length) ? b.factors : live ? live.a.factors : [];
-    return `<div style="color:var(--muted);margin-bottom:6px">Pronostic donné le ${esc(longDate(at))} à ${d.hm(at)} · match le ${esc(longDate(b.ts))} à ${d.hm(b.ts)} · ${esc(App.fr.comp(b.comp))} · fiabilité ${t.pct(b.p)} · cote mini ${t.odd(b.p)}</div>
+    const [fh, fa] = b.sport === 'soccer' ? String(b.matchName || '').split(/\s+-\s+/) : [];
+    const faceB = fh && fa && App.fiche && App.fiche.openFace ? `<p><button class="wal-play" data-face="" data-h="${esc(fh)}" data-a="${esc(fa)}" data-ts="${esc(b.ts || '')}">⚖ Face-à-face et compos</button></p>` : '';
+    return faceB + `<div style="color:var(--muted);margin-bottom:6px">Pronostic donné le ${esc(longDate(at))} à ${d.hm(at)} · match le ${esc(longDate(b.ts))} à ${d.hm(b.ts)} · ${esc(App.fr.comp(b.comp))} · fiabilité ${t.pct(b.p)} · cote mini ${t.odd(b.p)}</div>
       ${v.type === 'B' ? brainBox(v) : ''}
       ${v.adj ? `<div class="compobox"><b>Avec la composition officielle</b> (${d.hm(v.adj.at)}) : <strong>${t.pct(v.adj.p)}</strong> au lieu de ${t.pct(v.adj.p0)} la nuit${v.adj.note ? ` · ${esc(v.adj.note)}` : ''}<ul>${(v.adj.why || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       ${v.late ? '<p class="warn" style="margin:6px 0">Pari ajouté après coup (après la journée du match).</p>' : ''}${shotHtml(v)}

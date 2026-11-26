@@ -140,7 +140,7 @@ async function api(req, env, me, path, ctx) {
   }
   if (path === 'api/fm' && req.method === 'GET') { // relais FotMob (fiches équipes et joueurs : classements, xG, statistiques et centiles)
     const u = new URL(req.url).searchParams.get('u') || '';
-    if (!/^data\/(search\/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9})$/.test(u)) return json({ err: 'paramètres' }, 400);
+    if (!/^data\/(search\/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9}|matchDetails\?matchId=\d{1,9})$/.test(u)) return json({ err: 'paramètres' }, 400);
     const r = await fetch(`https://www.fotmob.com/api/${u}`, { headers: { 'User-Agent': 'Mozilla/5.0' }, cf: { cacheTtl: 3600, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=3600', ...SEC } });
   }

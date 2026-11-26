@@ -345,10 +345,32 @@ App.fiche = (() => {
       <p class="muted" style="font-size:12px">Tableau calculé sur leurs ${h.n || 0} et ${a.n || 0} derniers matchs toutes compétitions (minutes des buts : ${h.nd || 0} et ${a.nd || 0} matchs détaillés). En vert : le meilleur des deux. Affichage seulement : ces chiffres ne modifient pas les chances calculées.</p>` : '<p class="why">Pas assez de matchs joués pour le tableau.</p>';
     return `<div class="fcmpw">${col(wh)}${col(wa)}</div><p class="muted" style="font-size:12px">Roues : rang de chaque équipe dans son championnat converti de 0 à 100 (100 = la meilleure). Défense : 100 = encaisse le moins.</p>${tbl}`;
   }
-  async function openFace(hName, aName, ffH, ffA) {
+  /* ---------- FOOT : compos et absents de n'importe quel match (FotMob, 558 championnats) ---------- */
+  const UNAV = { injury: 'blessé', suspension: 'suspendu', international: 'en sélection', internationalDuty: 'en sélection' };
+  const RET = s => String(s).replace(/^Early /, 'début ').replace(/^Mid /, 'mi-').replace(/^Late /, 'fin ').replace('A few days', 'quelques jours').replace('Back in training', 'reprend l’entraînement').replace(/About (\S+) weeks?/, 'environ $1 semaine(s)').replace(/About (\S+) days?/, 'environ $1 jour(s)')
+    .replace(/January|February|March|April|May|June|July|August|September|October|November|December/, m => ({ January: 'janvier', February: 'février', March: 'mars', April: 'avril', May: 'mai', June: 'juin', July: 'juillet', August: 'août', September: 'septembre', October: 'octobre', November: 'novembre', December: 'décembre' })[m]).replace('Unknown', 'inconnu');
+  async function compos(hName, aName, ts, again) {
+    const s = best(await suggest(hName, 'team'), hName); if (!s) return '';
+    const j = await fm(`data/teams?id=${s.id}`), F = (j && j.fixtures && j.fixtures.allFixtures && j.fixtures.allFixtures.fixtures) || [];
+    const ow = NZ(aName).split(' ').filter(w => w.length > 2);
+    const opp = x => { const o = x.home.id === +s.id ? x.away : x.home; return ow.some(w => NZ(o.name).split(' ').includes(w)); };
+    const t0 = ts || Date.now(), m = F.filter(opp).sort((x, y) => Math.abs(Date.parse(x.status.utcTime) - t0) - Math.abs(Date.parse(y.status.utcTime) - t0))[0];
+    if (!m || Math.abs(Date.parse(m.status.utcTime) - t0) > 3 * 86400e3) return again ? '' : compos(aName, hName, ts, true);
+    const d = await fm(`data/matchDetails?matchId=${m.id}`), L = d && d.content && d.content.lineup;
+    if (!L || !L.homeTeam) return '<p class="muted" style="font-size:13px">Compos pas encore publiées sur FotMob.</p>';
+    const off = !['predicted', 'lastStarting11'].includes(L.lineupType) && (L.homeTeam.starters || []).length >= 11, last = L.lineupType === 'lastStarting11';
+    const pl = (p, T) => `${p.shirtNumber ? `<span class="muted">${esc(p.shirtNumber)}</span> ` : ''}${entLink('player', p.name, ` data-team="${esc(T.name)}"`)}${p.performance && p.performance.rating ? ` <span class="muted">${esc(p.performance.rating)}</span>` : ''}`;
+    const un = p => `${entLink('player', p.name, '')} <span class="muted">${esc(UNAV[(p.unavailability || {}).type] || (p.unavailability || {}).type || 'absent')}${(p.unavailability || {}).expectedReturn ? ` · retour ${esc(RET(p.unavailability.expectedReturn))}` : ''}</span>`;
+    const col = T => `<div><div class="fcn">${esc(T.name)}${T.formation ? ` <span class="muted">${esc(T.formation)}</span>` : ''}</div>
+      ${(T.starters || []).length ? `<div class="ftops">${T.starters.map(p => `<div>${pl(p, T)}</div>`).join('')}</div>` : ''}
+      ${(T.unavailable || []).length ? `<div class="shl" style="margin-top:8px">Absents</div><div class="ftops">${T.unavailable.map(p => `<div>${un(p)}</div>`).join('')}</div>` : '<p class="muted" style="font-size:12px">Aucun absent signalé.</p>'}</div>`;
+    return `<div class="shl" style="margin-top:14px">${off ? 'Compositions officielles' : last ? 'Dernier onze aligné' : 'Compositions probables'} · absents</div><div class="fcmpw">${col(L.homeTeam)}${col(L.awayTeam)}</div>
+      <p class="muted" style="font-size:12px">FotMob, match du ${esc(new Date(m.status.utcTime).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}. ${off ? 'Compo officielle.' : `${last ? 'Pas encore la compo du match : onze de leur dernier match (un joueur absent peut y figurer). ' : ''}Compo officielle environ 1 h avant le match.`}</p>`;
+  }
+  async function openFace(hName, aName, ffH, ffA, ts) {
     const hd = `<div class="shhead"><div class="shsub">Face-à-face</div><div class="shtitle">${esc(hName)} – ${esc(aName)}</div></div>`;
     App.ui.sheet(hd, `<div class="fiche">${wait('Chargement des deux équipes…')}</div>`);
-    let html; try { html = await face(hName, aName, ffH, ffA); } catch (e) { html = `<p class="why">Face-à-face indisponible (${esc(e.message)}).</p>`; }
+    let html; try { const [f, c] = await Promise.all([face(hName, aName, ffH, ffA), compos(hName, aName, ts).catch(() => '')]); html = f + c; } catch (e) { html = `<p class="why">Face-à-face indisponible (${esc(e.message)}).</p>`; }
     App.ui.sheet(hd, `<div class="fiche">${html}</div>`);
   }
 
@@ -530,7 +552,7 @@ App.fiche = (() => {
     const b = e.target.closest && e.target.closest('[data-face]'); if (!b) return;
     const r = App.ui.result && App.ui.result(), a = r && (r.analyses || []).find(x => String(x.match.id) === b.dataset.face);
     const d = a && a.dossier;
-    openFace(b.dataset.h, b.dataset.a, d && d.h && d.h.ff, d && d.a && d.a.ff);
+    openFace(b.dataset.h, b.dataset.a, d && d.h && d.h.ff, d && d.a && d.a.ff, +b.dataset.ts || (a && a.match.ts) || 0);
   });
   return { open, wrap, openFace };
 })();

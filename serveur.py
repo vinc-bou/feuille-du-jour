@@ -318,7 +318,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_body(open(path, 'rb').read(), 'text/csv; charset=utf-8')
             if u.path == '/api/fm':  # relais FotMob (fiches équipes et joueurs)
                 path = q.get('u', [''])[0]
-                if not re.fullmatch(r'data/(search/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9})', path):
+                if not re.fullmatch(r'data/(search/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9}|matchDetails\?matchId=\d{1,9})', path):
                     return self.send_body(b'parametres', 'text/plain', 400)
                 term = path.split('term=', 1)
                 url = 'https://www.fotmob.com/api/' + (term[0] + 'term=' + urllib.parse.quote(urllib.parse.unquote(term[1])) if len(term) == 2 else path)
