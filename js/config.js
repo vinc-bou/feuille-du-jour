@@ -26,7 +26,7 @@ App.config = {
     { id: 'bra.1', name: 'Série A', country: 'Brésil', type: 'league', coef: 0.80, on: false },
     { id: 'arg.1', name: 'Liga Profesional', country: 'Argentine', type: 'league', coef: 0.76, on: false },
     { id: 'mex.1', name: 'Liga MX', country: 'Mexique', type: 'league', coef: 0.74, on: false },
-    { id: 'ksa.1', name: 'Saudi Pro League', country: 'Arabie saoudite', type: 'league', coef: 0.70, on: false },
+    { id: 'ksa.1', name: 'Saudi Pro League', country: 'Arabie saoudite', type: 'league', coef: 0.70, on: true },
     { id: 'uefa.champions', name: 'Ligue des champions', country: 'Europe', type: 'euro', on: true },
     { id: 'uefa.europa', name: 'Ligue Europa', country: 'Europe', type: 'euro', on: true },
     { id: 'uefa.europa.conf', name: 'Ligue Conférence', country: 'Europe', type: 'euro', on: true },
