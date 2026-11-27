@@ -78,7 +78,7 @@
   const isStream = c => STREAM.test(String(c));
   // flux officiels (YouTube/Twitch de la ligue ou du club, web-TV du club, streaming du tournoi) : étiquette « streaming » bien visible
   const LIVE = /streaming|youtube|twitch|125live|web ?tv|club ?tv|tv du club|gratuit/i;
-  const chOne = c => LIVE.test(c) ? `<span class="stm" title="Flux officiel en ligne">▶</span> ${esc(c)}${/streaming/i.test(c) ? '' : ' <small class="stm2">streaming</small>'}` : isStream(c) ? `<span class="stm" title="Diffusion via un service en ligne (appli ou site)">▶</span> ${esc(c)}` : esc(c);
+  const chOne = c => LIVE.test(c) ? `<span class="stm" title="Flux officiel en ligne">▶</span> ${esc(c)}${/streaming/i.test(c) ? '' : ' <small class="stm2">streaming</small>'}` : isStream(c) ? `<span class="stm" title="Diffusion via un service en ligne (appli ou site)">▶</span> ${esc(c)}` : `<button class="tvw" data-sf="${esc(c)}" title="Regarder ${esc(c)} dans StreamFlow">${esc(c)}</button>`;
   const chList = l => l.map(chOne).join(', ');
   const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
   const tvChip = (a, big) => {
@@ -1773,7 +1773,26 @@ ${App.compte.html()}
     state.tab = tab; state.open = null; state.hopen = null; clearSearch(); $('#moresheet').hidden = true; render(); window.scrollTo(0, 0);
     if (tab === 'live' || tab === 'scorers') pollLive();
   };
+  // « Regarder cette chaîne » : un clic sur le nom d'une chaîne TV lance la chaîne dans StreamFlow
+  // (appli IPTV locale), via le relais /api/sf/play du serveur local. Échecs parlés, jamais silencieux.
+  async function regardeSf(nom, btn) {
+    if (!nom) return;
+    const ancien = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = ancien + ' <small>…</small>'; }
+    try {
+      const r = await fetch('/api/sf/play?channel=' + encodeURIComponent(nom));
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) toast('▶ ' + (j.channel || nom) + ' lancée dans StreamFlow');
+      else if (r.status === 404) toast('Chaîne introuvable dans StreamFlow : ' + nom + (j.proches && j.proches.length ? ' — vois : ' + j.proches.join(', ') : ''), 6000);
+      else if (r.status === 409) toast('Ouvre StreamFlow et connecte ton profil, puis reclique la chaîne', 6000);
+      else toast('StreamFlow ne répond pas : lance-le, puis reclique la chaîne', 6000);
+    } catch (x) { toast('StreamFlow injoignable : lance-le, puis reclique la chaîne', 6000); }
+    if (btn) { btn.disabled = false; btn.innerHTML = ancien; }
+  }
+
   document.addEventListener('click', e => {
+    const sf = e.target.closest && e.target.closest('[data-sf]');
+    if (sf) { regardeSf(sf.dataset.sf, sf); return; } // avant tout le reste : une chaîne dans une carte ne doit pas rouvrir la carte
     const b = e.target.closest('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]');
     if (b) { goTab(b.dataset.tab); return; }
     if (e.target.closest('#tabbar [data-more]')) { $('#moresheet').hidden = !$('#moresheet').hidden; return; }

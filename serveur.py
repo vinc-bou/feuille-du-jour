@@ -355,6 +355,31 @@ class Handler(SimpleHTTPRequestHandler):
                 req = urllib.request.Request(f'https://www.flashscore.com/x/feed/{feed}', headers={'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo'})
                 with urllib.request.urlopen(req, timeout=40) as r:
                     return self.send_body(r.read(), 'text/plain; charset=utf-8')
+            if u.path == '/api/sf/play':  # « regarder cette chaîne » : relais vers StreamFlow (appli IPTV locale)
+                nom = q.get('channel', [''])[0].strip()[:60]
+                if not nom:
+                    return self.send_body(json.dumps({'ok': False, 'error': "Parametre 'channel' requis"}).encode('utf-8'), 'application/json; charset=utf-8', 400)
+                dd = os.path.join(os.environ.get('FEUILLE_STREAMFLOW_DATA') or os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'StreamFlow'))
+                try:
+                    with open(os.path.join(dd, 'port.txt'), encoding='ascii') as f:
+                        port = int(f.read().strip())
+                    with open(os.path.join(dd, 'token.txt'), encoding='ascii') as f:
+                        token = f.read().strip()
+                    assert 1 <= port <= 65535 and re.fullmatch(r'[0-9a-f]{32}', token or '')
+                except Exception:
+                    return self.send_body(json.dumps({'ok': False, 'error': "StreamFlow introuvable : lance-le une fois (il publie port.txt et token.txt)"}).encode('utf-8'), 'application/json; charset=utf-8', 502)
+                sfq = 'channel=' + urllib.parse.quote(nom) + '&token=' + urllib.parse.quote(token)
+                req = urllib.request.Request(f'http://127.0.0.1:{port}/api/play?{sfq}', headers={'User-Agent': 'analyste-relais'})
+                try:
+                    with urllib.request.urlopen(req, timeout=150) as r:
+                        return self.send_body(r.read(), 'application/json; charset=utf-8')
+                except urllib.error.HTTPError as e2:
+                    try:
+                        return self.send_body(e2.read(), 'application/json; charset=utf-8', e2.code)
+                    except Exception:
+                        return self.send_body(b'{"ok":false}', 'application/json; charset=utf-8', 502)
+                except Exception:
+                    return self.send_body(json.dumps({'ok': False, 'error': 'StreamFlow ne répond pas : lance-le, puis reclique la chaîne'}).encode('utf-8'), 'application/json; charset=utf-8', 502)
             if u.path == '/api/euro':
                 kind, code = q.get('kind', [''])[0], q.get('code', [''])[0]
                 if kind not in ('schedules', 'results') or not re.fullmatch(r'[EU]\d{4}', code):
