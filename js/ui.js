@@ -473,6 +473,21 @@
       <p class="muted" style="margin:0 0 8px">Les ${list.length} matchs où l’app voit le plus de chances que les deux équipes marquent. Chance corrigée avec les résultats réels des 14 derniers jours${C && C.n ? ` (${C.n} matchs contrôlés : ${t.pct(C.prevu)} prévus, ${t.pct(C.reel)} réels ; correction appliquée à ${Math.round(App.calib.weight(C.n) * 100)} %)` : ''}. Joue seulement si la cote Winamax atteint la cote minimum.</p>
       <table class="mini"><tr style="color:var(--muted)"><td>Heure</td><td>Match</td><td class="n">Chance</td><td class="n">Cote juste</td><td class="n">Cote mini</td><td class="n">Winamax</td><td>Verdict</td></tr>${rows}</table></div>`;
   }
+  function oddsCurve(track) {
+    const samples = track.filter(s => Number.isFinite(s.t) && Number.isFinite(s.odd));
+    if (samples.length < 2) return '';
+    const start = samples[0].t, duration = samples[samples.length - 1].t - start;
+    if (duration <= 0) return '';
+    const odds = samples.map(s => s.odd), low = Math.min(...odds), high = Math.max(...odds);
+    const points = samples.map(s => ({
+      x: (4 + 104 * (s.t - start) / duration).toFixed(1),
+      y: (high === low ? 15 : 26 - 22 * (s.odd - low) / (high - low)).toFixed(1)
+    }));
+    const description = esc(samples.map(s => s.lab + ' : ' + t.num(s.odd, 2)).join(' ; '));
+    return `<svg class="odds-curve" viewBox="0 0 112 30" role="img" aria-label="${description}">
+      <title>${description}</title><polyline points="${points.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      ${points.map(p => `<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="currentColor"/>`).join('')}</svg>`;
+  }
   function movesHtml(r) {
     if (!r || r.replay) return '';
     const seen = new Set(), list = [];
@@ -498,7 +513,7 @@
       return `<tr class="hrow" data-openbet="${esc(x.b.id)}"><td class="num" style="width:54px;color:var(--muted)">${hmJ(x.b.ts)}</td>
         <td>${esc(App.fr.label(x.b.label))}<div style="color:var(--muted);font-size:12.5px">${esc(App.fr.label(x.b.matchName))} · ${esc(SP[x.b.sport] || '')} · ${t.pct(x.b.p)}</div></td>
         <td class="n" style="white-space:nowrap">${x.tr.map(z => `<span title="${esc(z.lab)}">${t.num(z.odd, 2)}</span>`).join(' → ')} <b class="${up ? 'res-won' : 'res-lost'}">${up ? '▲' : '▼'} ${t.num(Math.abs(x.ch) * 100, 0)} %</b><div style="color:var(--muted);font-size:11.5px">${x.tr.map(z => esc(z.lab)).join(' → ')}</div></td>
-        <td>${tag}</td></tr>`;
+        <td>${tag}</td><td class="odds-trend ${up ? 'res-won' : 'res-lost'}">${oddsCurve(x.tr)}</td></tr>`;
     };
     return `<div class="sect"><h3>Cotes en mouvement</h3><p class="muted" style="margin:0 0 8px">Vraie cote Winamax relevée à 0 h 30, 5 h 30, 17 h et environ 1 h avant le match (quota gratuit : certains relevés peuvent manquer). Une cote qui monte alors que l’app reste confiante = avantage qui grandit ; une cote qui baisse = le marché a appris quelque chose (blessure, compo…).</p>
       <table class="mini">${list.slice(0, 12).map(row).join('')}</table></div>`;
