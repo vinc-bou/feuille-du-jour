@@ -318,7 +318,7 @@ html:not([data-theme="dark"]) .crest, html:not([data-theme="dark"]) .cr { backgr
 .mk.on { background: var(--gold); border-color: var(--gold); color: #fff; }
 
 /* bilans d'hier : chiffres ouverts */
-.hkpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; padding: 6px 0 6px; border-bottom: 1px solid var(--line); }
+.hkpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; padding: 6px 0 6px; border-bottom: 1px solid var(--line); }
 .hkpis .hk { padding: 18px 0 !important; }
 
 /* rubriques du bas : trois colonnes à filets */

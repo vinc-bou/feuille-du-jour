@@ -1456,19 +1456,16 @@ ${App.compte.html()}
     const y10 = yd.filter(v => v.bet.rank <= 10).sort((a, b) => a.bet.rank - b.bet.rank);
     const yc = entries.filter(v => v.type === 'C' && v.kind !== 'hard' && inY(v) && isDone(v));
     const yh = entries.filter(v => v.type === 'C' && v.kind === 'hard' && inY(v) && isDone(v));
-    const w = appWallet(bets), profit = w.bank - APP_START;
+    const w = appWallet(bets);
     const doneW = w.rows.filter(x => x.v.result === 'won' || x.v.result === 'lost'), wonW = doneW.filter(x => x.v.result === 'won').length;
-    const roiW = w.staked ? profit / w.staked * 100 : null;
     const dayHead = r ? `<section class="dayhead fade"><div><div class="kicker">${esc(new Date(keyDate(r.W.key)).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))}</div>
       <h1>${r.analyses.length} matchs lus,<br><em>${r.top.length} paris retenus.</em></h1></div>
-      <div class="figs"><div class="fig"><div class="l">Solde</div><div class="v num">${euro(w.bank)}</div><div class="s"><span class="${profit >= 0 ? 'res-won' : 'res-lost'}">${profit >= 0 ? '+' : ''}${euro(profit)}</span> depuis le départ</div></div>
-        <div class="fig"><div class="l">ROI</div><div class="v num ${roiW == null ? '' : roiW >= 0 ? 'res-won' : 'res-lost'}">${roiW == null ? '–' : `${roiW >= 0 ? '+' : ''}${t.num(roiW, 1)} %`}</div><div class="s">${w.staked ? `sur ${euro(w.staked)} misés` : 'aucune mise'}</div></div>
-        <div class="fig"><div class="l">Réussite</div><div class="v num">${doneW.length ? t.pct(wonW / doneW.length) : '–'}</div><div class="s">${doneW.length ? `${wonW} sur ${doneW.length}` : 'aucun résultat'}</div></div></div></section>` : '';
+      <div class="figs">
+        <div class="fig"><div class="l">Réussite de l’app</div><div class="v num">${doneW.length ? t.pct(wonW / doneW.length) : '–'}</div><div class="s">${doneW.length ? `${wonW} gagnés sur ${doneW.length}` : 'aucun résultat'}</div></div></div></section>` : '';
     const kpis = `<section class="hkpis pan">
       <div class="card hk fade" data-gohist="yday" style="animation-delay:.06s"><div class="l">Bilan d’hier</div>${yd.length ? `<div class="v num"><span data-count="${Math.round(rateOf(yd) * 100)}">${Math.round(rateOf(yd) * 100)}</span> %</div><div class="s"><span class="res-won">${wonN(yd)}</span> gagnés sur ${yd.length} · annoncé ${t.pct(expOf(yd))}</div>` : '<div class="v">–</div><div class="s">pas encore vérifié</div>'}</div>
       <div class="card hk fade" data-gohist="yday" style="animation-delay:.1s"><div class="l">Top 10 d’hier</div>${y10.length ? `<div class="v num">${wonN(y10)}/${y10.length}</div><div class="dots">${y10.map(v => `<i class="${v.result === 'lost' ? 'l' : ''}" title="${esc(App.fr.label(v.bet.label))}"></i>`).join('')}</div>` : '<div class="v">–</div>'}</div>
       <div class="card hk fade" data-gohist="yday" style="animation-delay:.14s"><div class="l">Combinés d’hier</div>${yc.length ? `<div class="v num">${wonN(yc)}/${yc.length}</div>` : '<div class="v">–</div>'}<div class="s">${yh.length ? `grosses cotes : ${wonN(yh)}/${yh.length}` : ''}</div></div>
-      <div class="card hk fade" data-gotab="wallet" style="animation-delay:.18s"><div class="l">Portefeuille de l’app</div>${w.rows.length ? `<div class="v num"><span data-count="${w.bank.toFixed(2)}" data-dec="2">${t.num(w.bank, 2)}</span> €</div><div class="s"><span class="${profit >= 0 ? 'res-won' : 'res-lost'}">${profit >= 0 ? '+' : ''}${euro(profit)}</span> depuis le départ</div>` : `<div class="v num">${euro(APP_START)}</div><div class="s">pas encore de pari</div>`}</div>
     </section>`;
     if (!r) {
       return `<div class="home"><div class="hcol"><section class="card hero fade"><div><div class="tag">${state.day ? (state.day > 0 ? 'Demain' : 'Test à l’aveugle') : 'Aujourd’hui'}</div>
@@ -1542,10 +1539,6 @@ ${App.compte.html()}
       <div class="cbig"><b class="num">${t.num(1 / hc.p, 2)}</b><span>${hc.legs.length} paris · ${hc.style === 'courte' ? 'version courte' : 'version sûre'}<br>passe environ ${Math.max(1, Math.round(hc.p * 10))} fois sur 10</span></div>
       <div class="legs2">${hc.legs.slice(0, 4).map(l => `<div class="leg" data-openbet="${esc(l.id)}" title="Voir l’analyse de ce pari"><span class="spb">${esc(SP[l.sport] || '')}</span><span>${esc(App.fr.label(l.label))}</span><em>${t.pct(l.p)}</em></div>`).join('')}</div>
       ${hc.legs.length > 4 ? `<div class="more2">+ ${hc.legs.length - 4} autres paris · <span style="color:var(--accent)">voir le combiné</span></div>` : ''}</section>` : '';
-    const todayRows = w.rows.filter(x => x.day === d.window(0).key);
-    const walletCard = `<section class="card wcard fade" data-gotab="wallet" style="animation-delay:.14s"><div class="cardh">Portefeuille de l’app</div>
-      <div class="v num">${euro(w.bank)}</div><div style="color:var(--muted);font-size:13px"><span class="${profit >= 0 ? 'res-won' : 'res-lost'}">${profit >= 0 ? '+' : ''}${t.num(profit / APP_START * 100, 1)} %</span> · ${todayRows.length} pari${todayRows.length > 1 ? 's' : ''} aujourd’hui${w.inPlay ? `, ${euro(w.inPlay)} en jeu` : ''}</div>
-      ${sparkSvg(w.curve)}</section>`;
     const soon = [...up].sort((a, b) => a.ts - b.ts).slice(0, 5);
     const soonHtml = soon.length ? `<section class="card soon fade" style="animation-delay:.2s"><div class="cardh">Ça commence bientôt</div>
       ${soon.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="h num">${hmJ(b.ts)}</span><span>${esc(App.fr.label(b.matchName))}${tvChip(b.a) ? `<br>${tvChip(b.a)}` : ''}</span><em>${t.pct(b.p)}</em></div>`).join('')}</section>` : '';
@@ -1561,7 +1554,7 @@ ${App.compte.html()}
     const news = r.analyses.filter(a => a.compo && a.match.ts > now - 2 * 3600000 && a.compo.why.length).sort((a, b) => a.match.ts - b.match.ts).slice(0, 6);
     const newsHtml = news.length ? `<section class="card x3 fade" style="animation-delay:.22s"><div class="cardh">Actualité des matchs</div>${news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')}</section>` : '';
     const wide = matchMedia('(min-width: 1700px)').matches; // 3e colonne visible : « Mon club » y va
-    return `<div class="h3wrap">${homeAlerts(r)}${dayHead}<div class="h3grid"><div class="h3main">${heroHtml}${listHtml ? `<section class="pan psel">${listHtml}</section>` : ''}${kpis}</div><aside class="h3side">${liveHtml}${walletCard}${comboHtml}${scHtml}${soonHtml}${mineHtml}${newsHtml}${App.club.html()}</aside></div></div>`;
+    return `<div class="h3wrap">${homeAlerts(r)}${dayHead}<div class="h3grid"><div class="h3main">${heroHtml}${listHtml ? `<section class="pan psel">${listHtml}</section>` : ''}${kpis}</div><aside class="h3side">${liveHtml}${comboHtml}${scHtml}${soonHtml}${mineHtml}${newsHtml}${App.club.html()}</aside></div></div>`;
   }
   // animations de l'accueil : anneau qui se remplit, chiffres qui défilent
   function animateHome() {
