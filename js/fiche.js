@@ -554,5 +554,18 @@ App.fiche = (() => {
     const d = a && a.dossier;
     openFace(b.dataset.h, b.dataset.a, d && d.h && d.h.ff, d && d.a && d.a.ff, +b.dataset.ts || (a && a.match.ts) || 0);
   });
+  // roues, tableau, compos et absents affichés directement dans l'analyse d'un match de foot (plus derrière un bouton)
+  async function autoFace(el) {
+    if (el.dataset.done) return; el.dataset.done = '1';
+    const r = App.ui.result && App.ui.result(), an = r && (r.analyses || []).find(x => String(x.match.id) === el.dataset.id), dd = an && an.dossier;
+    const head = '<div class="shl" style="margin-top:14px">Face-à-face des deux équipes</div>';
+    el.innerHTML = head + wait('Chargement des roues…');
+    try {
+      const ts = +el.dataset.ts || (an && an.match.ts) || 0;
+      const [f, c] = await Promise.all([face(el.dataset.h, el.dataset.a, dd && dd.h && dd.h.ff, dd && dd.a && dd.a.ff), compos(el.dataset.h, el.dataset.a, ts).catch(() => '')]);
+      el.innerHTML = head + f + c;
+    } catch (e) { el.innerHTML = head + `<p class="why">Roues indisponibles pour ce match (${esc(e.message)}).</p>`; }
+  }
+  new MutationObserver(() => document.querySelectorAll('[data-faceauto]:not([data-done])').forEach(autoFace)).observe(document.body, { childList: true, subtree: true });
   return { open, wrap, openFace };
 })();

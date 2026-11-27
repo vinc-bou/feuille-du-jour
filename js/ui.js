@@ -254,7 +254,25 @@
   }
   let liveBusy = false;
   // buteurs dont le match a commencé (ou fini depuis moins de 6 h) : suivis seulement dans l'onglet Buteurs
-  const face = pid => pid ? `<img class="pface" src="https://a.espncdn.com/i/headshots/soccer/players/full/${esc(String(pid))}.png" alt="" loading="lazy" onerror="this.remove()">` : '';
+  /* Visage d'un joueur : photo ESPN ; si ESPN n'en a pas, recherche du joueur dans TheSportsDB (photo détourée), gardée en mémoire ;
+     sinon on garde le cercle avec sa silhouette. */
+  const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  const faceCache = (() => { try { return JSON.parse(localStorage.getItem('faces-v1') || '{}'); } catch (e) { return {}; } })();
+  const faceSave = () => { try { const k = Object.keys(faceCache); if (k.length > 600) k.slice(0, 200).forEach(x => delete faceCache[x]); localStorage.setItem('faces-v1', JSON.stringify(faceCache)); } catch (e) {} };
+  const face = (pid, name) => pid ? `<img class="pface" src="https://a.espncdn.com/i/headshots/soccer/players/full/${esc(String(pid))}.png" data-pn="${esc(name || '')}" alt="" loading="lazy" onerror="App.ui.faceFallback(this)">` : '';
+  async function faceFallback(img) {
+    img.onerror = null;
+    const nm = (img.dataset.pn || '').trim();
+    const done = u => { img.src = u || BLANK; };
+    if (!nm) return done();
+    if (nm in faceCache) return done(faceCache[nm]);
+    try {
+      const j = await (await fetch('https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p=' + encodeURIComponent(nm))).json();
+      const p = (j.player || []).find(x => /soccer|football/i.test(x.strSport || '') && (x.strCutout || x.strThumb)) || (j.player || []).find(x => x.strCutout || x.strThumb);
+      faceCache[nm] = p ? (p.strCutout || p.strThumb) : ''; faceSave();
+    } catch (e) { faceCache[nm] = ''; }
+    done(faceCache[nm]);
+  }
   function scorerBets(r) {
     if (!r) return [];
     const now = Date.now(), seen = new Set();
@@ -410,7 +428,7 @@
       <div style="color:var(--muted);font-size:12.5px">Buts attendus : ${t.num(a.lh, 1)} - ${t.num(a.la, 1)} la nuit → ${t.num(a.compo.lh, 1)} - ${t.num(a.compo.la, 1)} ${avec}. L’analyse de la nuit reste gardée pour comparer.${srcs}</div></div>` : '';
     const pBtn = b => b.ts > Date.now() ? `<button class="wal-play ${state.played.has(b.id) ? 'on' : ''}" data-play="${esc(b.id)}">${state.played.has(b.id) ? '✓ Joué' : 'Je le joue'}</button>` : '';
     const top = fb && fb.ts > Date.now() ? `<p style="margin:0 0 10px">${pBtn(fb)}</p>` : '';
-    return `${top}${tvLine(a)}${cmp}${fb ? ((App.deep && App.deep(fb)) || whyHtml(App.why(fb))) : ''}${secondHtml(a, fb)}${App.construits && a.sport === 'soccer' ? App.construits.html(a, [...new Set([...state.result.top, ...state.result.all])]) : ''}${a.sport === 'soccer' && App.fiche && App.fiche.openFace ? `<p><button class="wal-play" data-face="${App.t.esc(a.match.id)}" data-h="${App.t.esc(a.match.h.name)}" data-a="${App.t.esc(a.match.a.name)}">⚖ Face-à-face des deux équipes (roues et tableau)</button></p>` : ''}${App.joueurs ? App.joueurs.html(a) : ''}${App.nhl ? App.nhl.html(a) : ''}<div class="cols">
+    return `${top}${tvLine(a)}${cmp}${fb ? ((App.deep && App.deep(fb)) || whyHtml(App.why(fb))) : ''}${secondHtml(a, fb)}${App.construits && a.sport === 'soccer' ? App.construits.html(a, [...new Set([...state.result.top, ...state.result.all])]) : ''}${a.sport === 'soccer' && App.fiche && App.fiche.openFace ? `<div class="faceauto" data-faceauto data-id="${App.t.esc(a.match.id)}" data-h="${App.t.esc(a.match.h.name)}" data-a="${App.t.esc(a.match.a.name)}" data-ts="${esc(a.match.ts || '')}"></div>` : ''}${App.joueurs ? App.joueurs.html(a) : ''}${App.nhl ? App.nhl.html(a) : ''}<div class="cols">
       <div><h4>Analyse</h4><ul>${a.factors.map(f => `<li>${esc(f)}</li>`).join('') || '<li>Rien de particulier</li>'}</ul>${form ? `<h4 style="margin-top:12px">Forme (du plus récent au plus ancien)</h4>${form}` : ''}${st}</div>
       <div><h4>Autres paris sur ce match</h4><table class="mini">${others.map(b => `<tr><td>${esc(App.fr.label(b.label))}</td><td class="n">${t.pct(b.p)}</td><td class="n">${t.odd(b.p)}</td><td class="n">${pBtn(b)}</td></tr>`).join('')}</table>${sc}</div>
     </div>`;
@@ -620,7 +638,7 @@
     const why = b.why || (live ? App.why(live) : '');
     const factors = (b.factors && b.factors.length) ? b.factors : live ? live.a.factors : [];
     const [fh, fa] = b.sport === 'soccer' ? String(b.matchName || '').split(/\s+-\s+/) : [];
-    const faceB = fh && fa && App.fiche && App.fiche.openFace ? `<p><button class="wal-play" data-face="" data-h="${esc(fh)}" data-a="${esc(fa)}" data-ts="${esc(b.ts || '')}">⚖ Face-à-face et compos</button></p>` : '';
+    const faceB = fh && fa && App.fiche && App.fiche.openFace ? `<div class="faceauto" data-faceauto data-id="" data-h="${esc(fh)}" data-a="${esc(fa)}" data-ts="${esc(b.ts || '')}"></div>` : '';
     return faceB + `<div style="color:var(--muted);margin-bottom:6px">Pronostic donné le ${esc(longDate(at))} à ${d.hm(at)} · match le ${esc(longDate(b.ts))} à ${d.hm(b.ts)} · ${esc(App.fr.comp(b.comp))} · fiabilité ${t.pct(b.p)} · cote mini ${t.odd(b.p)}</div>
       ${v.type === 'B' ? brainBox(v) : ''}
       ${v.adj ? `<div class="compobox"><b>Avec la composition officielle</b> (${d.hm(v.adj.at)}) : <strong>${t.pct(v.adj.p)}</strong> au lieu de ${t.pct(v.adj.p0)} la nuit${v.adj.note ? ` · ${esc(v.adj.note)}` : ''}<ul>${(v.adj.why || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
@@ -1507,7 +1525,7 @@ ${App.compte.html()}
       : '<p class="x3e">Cochez « Je le joue » sur un pari : il sera suivi ici en direct.</p>'}</section>`;
     const seenS = new Set();
     const sc = [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.ts > now && !seenS.has(b.id) && seenS.add(b.id)).sort((a, b) => b.p - a.p).slice(0, 5);
-    const scHtml = sc.length ? `<section class="card x3 fade" style="animation-delay:.16s"><div class="cardh">Buteurs du jour<a class="r" data-gotab="scorers">Tout voir ›</a></div>${sc.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="itf">${face(b.settle && b.settle.pid)}<span><b>${esc((b.settle && b.settle.pn) || b.label)}</b><small>${esc(App.fr.label(b.matchName))} · ${hmJ(b.ts)}</small></span></span><em>${t.pct(b.p)}<small>cote ${t.odd(b.p)}</small></em></div>`).join('')}</section>` : '';
+    const scHtml = sc.length ? `<section class="card x3 fade" style="animation-delay:.16s"><div class="cardh">Buteurs du jour<a class="r" data-gotab="scorers">Tout voir ›</a></div>${sc.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="itf">${face(b.settle && b.settle.pid, b.settle && b.settle.pn)}<span><b>${esc((b.settle && b.settle.pn) || b.label)}</b><small>${esc(App.fr.label(b.matchName))} · ${hmJ(b.ts)}</small></span></span><em>${t.pct(b.p)}<small>cote ${t.odd(b.p)}</small></em></div>`).join('')}</section>` : '';
     const news = r.analyses.filter(a => a.compo && a.match.ts > now - 2 * 3600000 && a.compo.why.length).sort((a, b) => a.match.ts - b.match.ts).slice(0, 6);
     const newsHtml = news.length ? `<section class="card x3 fade" style="animation-delay:.22s"><div class="cardh">Actualité des matchs</div>${news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')}</section>` : '';
     const wide = matchMedia('(min-width: 1700px)').matches; // 3e colonne visible : « Mon club » y va
@@ -1569,7 +1587,7 @@ ${App.compte.html()}
       return `<article class="card bc ${started ? 'past' : ''}" data-sopen="${esc(b.id)}">
         <div class="r1"><span class="rank">${i + 1}</span><span class="c">${esc(App.fr.comp(b.comp))}</span><span class="tm num">${started ? 'commencé' : hmJ(b.ts)}</span></div>
         <div class="mt2">${crestOf(x, side)}<span class="nm">${esc(team)}</span><span class="x">contre</span><span class="nm" style="color:var(--muted)">${esc(opp)}</span></div>
-        <div class="r3"><div class="pk pkface">${face(b.settle.pid)}<div class="pkt">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">décisif : marque ou fait une passe décisive</div></div></div>${tvChip(b.a)}${miniRing(pd(b))}</div>
+        <div class="r3"><div class="pk pkface">${face(b.settle.pid, b.settle.pn)}<div class="pkt">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">décisif : marque ou fait une passe décisive</div></div></div>${tvChip(b.a)}${miniRing(pd(b))}</div>
         ${b.prof ? `<div class="r1"><span class="spb" title="Statistiques de la saison de ce joueur (ESPN)">${esc(b.prof.pos || '')} · ${b.prof.apps} match${b.prof.apps > 1 ? 's' : ''} (${b.prof.start} titulaire${b.prof.start > 1 ? 's' : ''}) · ${b.prof.g} but${b.prof.g > 1 ? 's' : ''} · ${b.prof.a} passe${b.prof.a > 1 ? 's' : ''} décisive${b.prof.a > 1 ? 's' : ''} · ${b.prof.sot} tir${b.prof.sot > 1 ? 's' : ''} cadré${b.prof.sot > 1 ? 's' : ''} sur ${b.prof.sh}${b.prof.inj ? ` · ⚠ ${esc(b.prof.inj)}` : ''}</span></div>` : ''}
         <div class="r1"><span class="spb butmark" title="Chance de marquer lui-même (sans compter les passes) : la mention « buteur », cote Winamax de ce pari quand elle est connue">⚽ Buteur ${t.pct(b.p)}${App.cotes.odd(b) ? ` · Winamax ${t.num(App.cotes.odd(b), 2)}` : ''}</span></div>
         ${(b.notes || []).length || st ? `<div class="r1">${st ? `<span class="spb" style="color:${st === 'Titulaire' ? 'var(--win)' : 'var(--live)'}">${esc(st)}</span>` : ''}${(b.notes || []).map(n => `<span class="spb">${esc(n)}</span>`).join('')}</div>` : ''}
@@ -1658,7 +1676,7 @@ ${App.compte.html()}
   window.addEventListener('popstate', () => { if (state.sheet) closeSheet(true); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sheet) closeSheet(); });
   async function render() { await renderView(); if (state.sheet) renderSheet(); upgradeBadges(); }
-  App.ui = { render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }), result: () => state.result,
+  App.ui = { faceFallback, render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }), result: () => state.result,
     find: id => state.result && !state.result.replay ? state.result.analyses.find(x => String(x.match.id) === String(id)) : null,
     openMatch: id => openSheet({ match: 'm' + id }),
     detail: a => detailHtml(a, null), teams: a => teamsHtml(a) };
