@@ -1780,6 +1780,15 @@ ${App.compte.html()}
     if (!nom) return;
     const ancien = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.innerHTML = ancien + ' <small>…</small>'; }
+    if (location.protocol === 'https:') {
+      // App déployée (workers.dev) : un site public ne peut pas appeler le PC
+      // en fetch. On passe par une navigation directe vers le serveur local,
+      // qui répond une page « chaîne lancée » qui se ferme toute seule.
+      window.open('http://localhost:8766/api/sf/play?channel=' + encodeURIComponent(nom) + '&ui=1', '_blank');
+      toast('Ouverture de StreamFlow sur ton PC…', 4000);
+      if (btn) { btn.disabled = false; btn.innerHTML = ancien; }
+      return;
+    }
     try {
       const r = await fetch('/api/sf/play?channel=' + encodeURIComponent(nom));
       const j = await r.json().catch(() => ({}));

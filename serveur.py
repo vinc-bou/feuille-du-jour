@@ -206,6 +206,15 @@ def nhl_props(h, a):
     return {'home': side(ch, ph, a, h), 'away': side(ca, pa, h, a), 'at': int(time.time() * 1000)}
 
 
+def journal_sf(ligne):
+    """Journal du relais StreamFlow : cache/sf-relais.log (une ligne par clic)."""
+    try:
+        with open(os.path.join(CACHE, 'sf-relais.log'), 'a', encoding='utf-8') as f:
+            f.write(time.strftime('%Y-%m-%d %H:%M:%S') + ' ' + ligne + '\n')
+    except Exception:
+        pass
+
+
 def demarrer_streamflow(delai=45):
     """Lance StreamFlow (vbs) s'il n'est pas joignable, et attend port.txt.
 
@@ -387,8 +396,35 @@ class Handler(SimpleHTTPRequestHandler):
                     return self.send_body(r.read(), 'text/plain; charset=utf-8')
             if u.path == '/api/sf/play':  # « regarder cette chaîne » : relais vers StreamFlow (appli IPTV locale)
                 nom = q.get('channel', [''])[0].strip()[:60]
+                ui = q.get('ui', ['0'])[0] == '1'  # page HTML (ouverture depuis l'app déployée)
+                journal_sf(f"clic canal={nom!r} ui={int(ui)}")
+
+                def envoi(dico, code=200):
+                    if ui:
+                        ok = bool(dico.get('ok'))
+                        msg = dico.get('channel') or dico.get('error') or ''
+                        proches = dico.get('proches') or []
+                        html = ('<!doctype html><html lang="fr"><meta charset="utf-8">'
+                                '<title>StreamFlow</title>'
+                                '<body style="font-family:system-ui,Segoe UI,sans-serif;background:#141518;color:#f2ede3;'
+                                'display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center">'
+                                '<div><div style="font-size:46px">%s</div>'
+                                '<p style="font-size:19px;margin:14px 0 6px">%s</p>%s'
+                                '<p style="opacity:.55;font-size:13px">Cet onglet se ferme tout seul.</p>'
+                                '<script>setTimeout(function(){try{window.close()}catch(e){}},3000)</script></div></body>') % (
+                                    '▶' if ok else '⚠️', msg,
+                                    ('<p style="opacity:.7;font-size:14px">Proches : ' + ', '.join(proches) + '</p>') if proches else '')
+                        return self.send_body(html.encode('utf-8'), 'text/html; charset=utf-8', code)
+                    return self.send_body(json.dumps(dico).encode('utf-8'), 'application/json; charset=utf-8', code)
+
+                def _dejson(corps):
+                    try:
+                        return json.loads(corps.decode('utf-8', 'replace'))
+                    except Exception:
+                        return {'ok': False, 'error': 'Réponse illisible de StreamFlow'}
+
                 if not nom:
-                    return self.send_body(json.dumps({'ok': False, 'error': "Parametre 'channel' requis"}).encode('utf-8'), 'application/json; charset=utf-8', 400)
+                    return envoi({'ok': False, 'error': "Parametre 'channel' requis"}, 400)
                 dd = os.path.join(os.environ.get('FEUILLE_STREAMFLOW_DATA') or os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'StreamFlow'))
                 try:
                     with open(os.path.join(dd, 'port.txt'), encoding='ascii') as f:
@@ -396,24 +432,32 @@ class Handler(SimpleHTTPRequestHandler):
                     with open(os.path.join(dd, 'token.txt'), encoding='ascii') as f:
                         token = f.read().strip()
                     assert 1 <= port <= 65535 and re.fullmatch(r'[0-9a-f]{32}', token or '')
-                except Exception:
+                except Exception as exc:
+                    journal_sf(f"port/token illisible ({type(exc).__name__}) : demarrage auto")
                     if not demarrer_streamflow():
-                        return self.send_body(json.dumps({'ok': False, 'error': "StreamFlow ne démarre pas : lance-le, puis reclique la chaîne"}).encode('utf-8'), 'application/json; charset=utf-8', 502)
+                        journal_sf("demarrage auto echoue")
+                        return envoi({'ok': False, 'error': "StreamFlow ne démarre pas : lance-le, puis reclique la chaîne"}, 502)
+                    journal_sf("demarrage auto ok")
                 sfq = 'channel=' + urllib.parse.quote(nom) + '&token=' + urllib.parse.quote(token)
                 req = urllib.request.Request(f'http://127.0.0.1:{port}/api/play?{sfq}', headers={'User-Agent': 'analyste-relais'})
                 try:
                     with urllib.request.urlopen(req, timeout=150) as r:
-                        return self.send_body(r.read(), 'application/json; charset=utf-8')
+                        corps = r.read()
+                        journal_sf(f"reponse {r.status} port={port} corps={corps[:200]!r}")
+                        return envoi(_dejson(corps))
                 except urllib.error.HTTPError as e2:
                     try:
-                        return self.send_body(e2.read(), 'application/json; charset=utf-8', e2.code)
+                        corps = e2.read()
                     except Exception:
-                        return self.send_body(b'{"ok":false}', 'application/json; charset=utf-8', 502)
-                except Exception:
-                    pass  # StreamFlow ferme (port.txt present mais personne n'ecoute)
-                          # : on le demarre et on retente une fois.
+                        corps = b'{"ok":false}'
+                    journal_sf(f"erreur HTTP {e2.code} port={port} corps={corps[:200]!r}")
+                    return envoi(_dejson(corps), e2.code)
+                except Exception as exc:
+                    journal_sf(f"port {port} muet ({type(exc).__name__}) : demarrage auto")
                 if not demarrer_streamflow():
-                    return self.send_body(json.dumps({'ok': False, 'error': 'StreamFlow ne démarre pas : lance-le, puis reclique la chaîne'}).encode('utf-8'), 'application/json; charset=utf-8', 502)
+                    journal_sf("demarrage auto echoue (2e)")
+                    return envoi({'ok': False, 'error': 'StreamFlow ne démarre pas : lance-le, puis reclique la chaîne'}, 502)
+                journal_sf("demarrage auto ok (2e)")
                 def _relais():
                     with urllib.request.urlopen(req, timeout=150) as r:
                         return r.read(), r.getcode()
@@ -424,7 +468,8 @@ class Handler(SimpleHTTPRequestHandler):
                 for tentative in range(13):
                     try:
                         corps, code = _relais()
-                        return self.send_body(corps, 'application/json; charset=utf-8', code)
+                        journal_sf(f"reponse (apres demarrage) {code} corps={corps[:200]!r}")
+                        return envoi(_dejson(corps), code)
                     except urllib.error.HTTPError as e2:
                         corps = b'{"ok":false}'
                         try:
@@ -434,12 +479,14 @@ class Handler(SimpleHTTPRequestHandler):
                         if e2.code == 409 and tentative < 12:
                             time.sleep(5)
                             continue
-                        return self.send_body(corps, 'application/json; charset=utf-8', e2.code)
-                    except Exception:
+                        journal_sf(f"erreur HTTP (apres demarrage) {e2.code} corps={corps[:200]!r}")
+                        return envoi(_dejson(corps), e2.code)
+                    except Exception as exc:
                         if tentative < 12:
                             time.sleep(5)
                             continue
-                        return self.send_body(json.dumps({'ok': False, 'error': 'StreamFlow ne répond pas après démarrage'}).encode('utf-8'), 'application/json; charset=utf-8', 502)
+                        journal_sf(f"port muet (apres demarrage) : {type(exc).__name__}")
+                        return envoi({'ok': False, 'error': 'StreamFlow ne répond pas après démarrage'}, 502)
             if u.path == '/api/euro':
                 kind, code = q.get('kind', [''])[0], q.get('code', [''])[0]
                 if kind not in ('schedules', 'results') or not re.fullmatch(r'[EU]\d{4}', code):
