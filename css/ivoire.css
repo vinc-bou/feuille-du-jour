@@ -615,3 +615,4 @@ html:not([data-theme="dark"]):has(#tabs [data-tab="top"].on) {
   --rule2: #d6dce2;
   --hover: #edf2f6;
 }
+.h3side .cardh { justify-content: flex-start !important; text-align: left !important; }

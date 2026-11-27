@@ -1458,8 +1458,7 @@ ${App.compte.html()}
     const yh = entries.filter(v => v.type === 'C' && v.kind === 'hard' && inY(v) && isDone(v));
     const w = appWallet(bets);
     const doneW = w.rows.filter(x => x.v.result === 'won' || x.v.result === 'lost'), wonW = doneW.filter(x => x.v.result === 'won').length;
-    const dayHead = r ? `<section class="dayhead fade"><div class="figs">
-        <div class="fig"><div class="l">Réussite de l’app</div><div class="v num">${doneW.length ? t.pct(wonW / doneW.length) : '–'}</div><div class="s">${doneW.length ? `${wonW} gagnés sur ${doneW.length}` : 'aucun résultat'}</div></div></div></section>` : '';
+    const dayHead = '';
     const kpis = `<section class="hkpis pan">
       <div class="card hk fade" data-gohist="yday" style="animation-delay:.06s"><div class="l">Bilan d’hier</div>${yd.length ? `<div class="v num"><span data-count="${Math.round(rateOf(yd) * 100)}">${Math.round(rateOf(yd) * 100)}</span> %</div><div class="s"><span class="res-won">${wonN(yd)}</span> gagnés sur ${yd.length} · annoncé ${t.pct(expOf(yd))}</div>` : '<div class="v">–</div><div class="s">pas encore vérifié</div>'}</div>
       <div class="card hk fade" data-gohist="yday" style="animation-delay:.1s"><div class="l">Top 10 d’hier</div>${y10.length ? `<div class="v num">${wonN(y10)}/${y10.length}</div><div class="dots">${y10.map(v => `<i class="${v.result === 'lost' ? 'l' : ''}" title="${esc(App.fr.label(v.bet.label))}"></i>`).join('')}</div>` : '<div class="v">–</div>'}</div>
@@ -1553,9 +1552,9 @@ ${App.compte.html()}
     const newsHtml = news.length ? `<section class="card x3 fade" style="animation-delay:.22s"><div class="cardh">Actualité des matchs</div>${news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')}</section>` : '';
     const wide = matchMedia('(min-width: 1700px)').matches; // 3e colonne visible : « Mon club » y va
     return `<div class="h3wrap">${homeAlerts(r)}${dayHead}<div class="h3main">
-      <div class="h3grid">${heroHtml}<aside class="h3side">${liveHtml}</aside></div>
+      <div class="h3grid">${heroHtml}<aside class="h3side">${liveHtml}${mineHtml}</aside></div>
       ${listHtml ? `<section class="pan psel">${listHtml}</section>` : ''}${kpis}
-      <div class="h3side home-sections">${comboHtml}${scHtml}${soonHtml}${mineHtml}${newsHtml}</div>
+      <div class="h3side home-sections">${comboHtml}${scHtml}${soonHtml}${newsHtml}</div>
       <div class="h3side home-club">${App.club.html()}</div>
     </div></div>`;
   }
