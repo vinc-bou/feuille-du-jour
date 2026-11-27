@@ -254,6 +254,7 @@
   }
   let liveBusy = false;
   // buteurs dont le match a commencé (ou fini depuis moins de 6 h) : suivis seulement dans l'onglet Buteurs
+  const face = pid => pid ? `<img class="pface" src="https://a.espncdn.com/i/headshots/soccer/players/full/${esc(String(pid))}.png" alt="" loading="lazy" onerror="this.remove()">` : '';
   function scorerBets(r) {
     if (!r) return [];
     const now = Date.now(), seen = new Set();
@@ -568,7 +569,7 @@
     const card = (c, top, odd) => `<div class="hc ccard st-${c.result || 'pending'}${state.played.has(c.id) ? ' is-played' : ''}" data-combo="${esc(c.id)}"><i class="hs"></i>
       <div class="hb">${top ? `<div class="hm tgt">${top}</div>` : ''}${c.legs.map(l => `<div class="cleg" data-openbet="${esc(l.id)}" title="Voir l’analyse de ce pari"><div class="hbet">${esc(App.fr.label(l.label))}</div><div class="hm">${esc(App.fr.label(l.matchName))} · ${esc(SP[l.sport] || '')} · ${hmJ(l.ts)} · ${t.pct(l.p)} ${l.a ? tvChip(l.a) : ''}</div></div>`).join('')}
         <div class="hchips">${playBox(c)}</div></div>
-      <div class="hr"><div class="hp num">${t.pct(c.p)}</div><div class="hm">cote mini <b class="num">${odd}</b></div>${c.wo ? `<div class="hm" title="Cote Winamax vraie (relevé du matin) ou estimée, des paris du combiné multipliées">Winamax ≈ <b class="num">${t.num(c.wo, 2)}</b></div>` : ''}${c.result ? `<div class="hres">${RES[c.result]}</div>` : ''}</div></div>`;
+      <div class="hr"><div class="hp">${miniRing(c.p)}</div><div class="hm">cote mini <b class="num">${odd}</b></div>${c.wo ? `<div class="hm" title="Cote Winamax vraie (relevé du matin) ou estimée, des paris du combiné multipliées">Winamax ≈ <b class="num">${t.num(c.wo, 2)}</b></div>` : ''}${c.result ? `<div class="hres">${RES[c.result]}</div>` : ''}</div></div>`;
     const block = (title, list) => `<h3>${title}</h3>` + (list.length ? `<div class="hlist">${list.map(c => card(c, '', t.odd(c.p))).join('')}</div>` : '<div class="empty">Aucun combiné ne correspond (filtre de cote, ou pas assez de matchs différents).</div>');
     const H = state.result.combos.hard || [];
     const hard = `<h3>Grosses cotes du jour</h3>` + (H.length ? `<div class="hlist">${[5, 10, 15].map(T => H.filter(c => c.target === T).map(c => card(c, `Cote visée ${T} · ${c.style === 'courte' ? 'version courte' : 'version sûre'} · ${c.legs.length} pari${c.legs.length > 1 ? 's' : ''}`, t.num(1 / c.p, 2))).join('')).join('')}</div>
@@ -1445,9 +1446,9 @@ ${App.compte.html()}
         <div class="hteams" data-openbet="${esc(hero.id)}" title="Voir l’analyse du match"><div class="hteam">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><span class="vs">contre</span><div class="hteam">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
         <div class="meta"><span>${esc(SP[hero.sport] || '')} · <b>${esc(App.fr.comp(hero.comp))}</b></span><span>${hero.sport === 'tennis' ? 'Vers' : 'Début à'} <b class="num">${hmJ(hero.ts)}</b></span><span>Confiance <b>${confTxt(hero.conf).toLowerCase()}</b></span></div>
         <div class="hbet"><small>Le pari</small>${esc(App.fr.label(hero.label))}</div>${hero.adj ? `<div class="alchip" style="background:var(--soft-g);color:var(--gold);border-color:transparent">Compo officielle prise en compte : ${t.pct(hero.adj.p0)} → ${t.pct(hero.p)}</div>` : ''}${matchAlert(hero) ? `<div class="alchip">Alerte compo sur ce match${betAlert(hero) ? ' : ce pari est concerné' : ''}</div>` : ''}
-        <div class="facts"><div><div class="l">Fiabilité</div><div class="v num">${t.pct(hero.p)}</div><div class="gauge"><i style="width:${Math.round(hero.p * 100)}%"></i></div></div>
+        <div class="factrow"><div class="rwheel">${bigRing(hero.p)}</div><div class="facts">
           <div><div class="l">Cote minimum</div><div class="v num">${t.odd(hero.p)}</div><div class="s">en dessous, passer</div></div>
-          ${wxi ? `<div><div class="l">Winamax</div><div class="v num" style="color:var(--gold)">${t.num(wxi.odd, 2)}</div><div class="s">cote relevée</div></div>` : ''}</div>
+          ${wxi ? `<div><div class="l">Winamax</div><div class="v num" style="color:var(--gold)">${t.num(wxi.odd, 2)}</div><div class="s">cote relevée</div></div>` : ''}</div></div>
         <div class="hacts"><button class="btn go ${on ? 'on' : ''}" data-play="${esc(hero.id)}">${on ? '✓ Joué' : 'Je le joue'}</button><button class="btn ghost" data-openbet="${esc(hero.id)}">L’analyse complète</button><span class="count">Début dans <b data-cd="${hero.ts}">${untilTxt(hero.ts)}</b></span></div>
       </div><div class="hr2"><p class="why">${esc(shortWhy(App.why(hero)))}</p>${tvChip(hero.a, true)}</div></section>`;
     } else {
@@ -1459,7 +1460,7 @@ ${App.compte.html()}
     const hrow = b => { const x = b.a && b.a.match, on = state.played.has(b.id);
       return `<tr class="hrw" data-openbet="${esc(b.id)}"><td class="pl"><button class="mk ${on ? 'on' : ''}" data-play="${esc(b.id)}" title="${on ? 'Joué : cliquer pour retirer' : 'Je le joue'}">✓</button></td>
         <td class="tm num">${timeHtml(b)}</td><td class="mtd"><div class="mt">${crestOf(x, 0)}${crestOf(x, 1)}<span>${esc(nameOf(x, 0))} – ${esc(nameOf(x, 1))}</span></div><div class="cmp">${esc(SP[b.sport] || '')} · ${esc(App.fr.comp(b.comp))}</div></td>
-        <td class="btd">${esc(App.fr.label(b.label))}${tvChip(b.a)}</td><td class="rel"><span class="num">${t.pct(b.p)}</span><span class="gauge"><i style="width:${Math.round(b.p * 100)}%"></i></span></td>
+        <td class="btd">${esc(App.fr.label(b.label))}${tvChip(b.a)}</td><td class="rel">${miniRing(b.p)}</td>
         <td class="r otd num">${t.odd(b.p)}</td><td class="r wxd">${wxChip(b)}</td></tr>`; };
     const listHtml = cards.length ? `<div class="sh"><h2>La sélection</h2><span class="sub">${up.length} paris pas encore commencés · ${r.analyses.length} matchs analysés</span><a data-gotab="top">Tout voir ›</a></div>
       <table class="hlt"><thead><tr><th></th><th>Heure</th><th>Match</th><th>Pari</th><th>Fiabilité</th><th class="r">Cote min.</th><th class="r">Winamax</th></tr></thead><tbody>${cards.map(hrow).join('')}</tbody></table>` : '';
@@ -1506,7 +1507,7 @@ ${App.compte.html()}
       : '<p class="x3e">Cochez « Je le joue » sur un pari : il sera suivi ici en direct.</p>'}</section>`;
     const seenS = new Set();
     const sc = [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.ts > now && !seenS.has(b.id) && seenS.add(b.id)).sort((a, b) => b.p - a.p).slice(0, 5);
-    const scHtml = sc.length ? `<section class="card x3 fade" style="animation-delay:.16s"><div class="cardh">Buteurs du jour<a class="r" data-gotab="scorers">Tout voir ›</a></div>${sc.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc((b.settle && b.settle.pn) || b.label)}</b><small>${esc(App.fr.label(b.matchName))} · ${hmJ(b.ts)}</small></span><em>${t.pct(b.p)}<small>cote ${t.odd(b.p)}</small></em></div>`).join('')}</section>` : '';
+    const scHtml = sc.length ? `<section class="card x3 fade" style="animation-delay:.16s"><div class="cardh">Buteurs du jour<a class="r" data-gotab="scorers">Tout voir ›</a></div>${sc.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="itf">${face(b.settle && b.settle.pid)}<span><b>${esc((b.settle && b.settle.pn) || b.label)}</b><small>${esc(App.fr.label(b.matchName))} · ${hmJ(b.ts)}</small></span></span><em>${t.pct(b.p)}<small>cote ${t.odd(b.p)}</small></em></div>`).join('')}</section>` : '';
     const news = r.analyses.filter(a => a.compo && a.match.ts > now - 2 * 3600000 && a.compo.why.length).sort((a, b) => a.match.ts - b.match.ts).slice(0, 6);
     const newsHtml = news.length ? `<section class="card x3 fade" style="animation-delay:.22s"><div class="cardh">Actualité des matchs</div>${news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')}</section>` : '';
     const wide = matchMedia('(min-width: 1700px)').matches; // 3e colonne visible : « Mon club » y va
@@ -1568,7 +1569,7 @@ ${App.compte.html()}
       return `<article class="card bc ${started ? 'past' : ''}" data-sopen="${esc(b.id)}">
         <div class="r1"><span class="rank">${i + 1}</span><span class="c">${esc(App.fr.comp(b.comp))}</span><span class="tm num">${started ? 'commencé' : hmJ(b.ts)}</span></div>
         <div class="mt2">${crestOf(x, side)}<span class="nm">${esc(team)}</span><span class="x">contre</span><span class="nm" style="color:var(--muted)">${esc(opp)}</span></div>
-        <div class="r3"><div class="pk">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">décisif : marque ou fait une passe décisive</div></div>${tvChip(b.a)}${miniRing(pd(b))}</div>
+        <div class="r3"><div class="pk pkface">${face(b.settle.pid)}<div class="pkt">${esc(b.settle.pn)}<div style="font:500 12.5px var(--body);color:var(--muted);margin-top:3px">décisif : marque ou fait une passe décisive</div></div></div>${tvChip(b.a)}${miniRing(pd(b))}</div>
         ${b.prof ? `<div class="r1"><span class="spb" title="Statistiques de la saison de ce joueur (ESPN)">${esc(b.prof.pos || '')} · ${b.prof.apps} match${b.prof.apps > 1 ? 's' : ''} (${b.prof.start} titulaire${b.prof.start > 1 ? 's' : ''}) · ${b.prof.g} but${b.prof.g > 1 ? 's' : ''} · ${b.prof.a} passe${b.prof.a > 1 ? 's' : ''} décisive${b.prof.a > 1 ? 's' : ''} · ${b.prof.sot} tir${b.prof.sot > 1 ? 's' : ''} cadré${b.prof.sot > 1 ? 's' : ''} sur ${b.prof.sh}${b.prof.inj ? ` · ⚠ ${esc(b.prof.inj)}` : ''}</span></div>` : ''}
         <div class="r1"><span class="spb butmark" title="Chance de marquer lui-même (sans compter les passes) : la mention « buteur », cote Winamax de ce pari quand elle est connue">⚽ Buteur ${t.pct(b.p)}${App.cotes.odd(b) ? ` · Winamax ${t.num(App.cotes.odd(b), 2)}` : ''}</span></div>
         ${(b.notes || []).length || st ? `<div class="r1">${st ? `<span class="spb" style="color:${st === 'Titulaire' ? 'var(--win)' : 'var(--live)'}">${esc(st)}</span>` : ''}${(b.notes || []).map(n => `<span class="spb">${esc(n)}</span>`).join('')}</div>` : ''}
