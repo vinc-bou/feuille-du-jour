@@ -16,4 +16,21 @@ $bmp = Await ($dec.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.Software
 $lang = [Windows.Globalization.Language, Windows.Foundation, ContentType = WindowsRuntime]::new('fr-FR')
 $eng = if ([Windows.Media.Ocr.OcrEngine]::IsLanguageSupported($lang)) { [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($lang) } else { [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages() }
 $res = Await ($eng.RecognizeAsync($bmp)) ([Windows.Media.Ocr.OcrResult])
-($res.Lines | ForEach-Object { $_.Text }) -join "`n"
+# Windows lit parfois la colonne des cotes après toutes les sélections.
+# Ne rattacher une cote isolée que si un seul marché est aligné à sa gauche.
+$rows = @(foreach ($line in $res.Lines) {
+    $box = @($line.Words[0].BoundingRect)[0]
+    [pscustomobject]@{ Text=$line.Text; X=[double]$box.X; Y=([double]$box.Y + ([double]$box.Height / 2)); H=[double]$box.Height; Odd='' }
+})
+foreach ($price in $rows) {
+    if ($price.Text -notmatch '^\d+[.,]\d{2,3}$') { continue }
+    $market = @($rows | Where-Object {
+        $_.Text -match 'handicap|total de buts' -and $_.X -lt $price.X -and
+        [Math]::Abs($_.Y-$price.Y) -lt [Math]::Max($_.H,$price.H)*0.75
+    })
+    if ($market.Count -eq 1 -and !$market[0].Odd) {
+        $market[0].Odd = ' @' + $price.Text
+        $price.Text = ''
+    }
+}
+($rows | Where-Object Text | ForEach-Object { $_.Text + $_.Odd }) -join "`n"

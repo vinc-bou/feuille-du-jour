@@ -21,9 +21,10 @@
   // cote annoncée dans la ligne brute
   function oddOf(line) {
     // 1 à 3 décimales (Pinnacle donne « 1.367 »)
-    const m = line.match(/(?:@\s*|cote\s*:?\s*|\bx\s?|(?:^|\s)[àa]\s+|\()(\d{1,2}[.,]\d{1,3})\b/i) || line.match(/(\d{1,2}[.,]\d{2,3})\s*\)?\s*[^\w\s]*\s*$/u);
+    const m = line.match(/(?:@\s*|c[oô]te\s*:?\s*@?\s*)(\d+(?:[.,]\d{1,3})?)\b/i) ||
+      line.match(/(?:\bx\s?|(?:^|\s)[àa]\s+|\()(\d{1,2}[.,]\d{1,3})\b/i) || line.match(/(\d{1,2}[.,]\d{2,3})\s*\)?\s*[^\w\s]*\s*$/u);
     const v = m ? parseFloat(m[1].replace(',', '.')) : null;
-    return v && v >= 1.01 && v <= 50 ? { v, rest: line.replace(m[0], ' ') } : { v: null, rest: line };
+    return Number.isFinite(v) && v > 1 ? { v, rest: line.replace(m[0], ' ') } : { v: null, rest: line };
   }
   // noms français ou surnoms des équipes NBA -> noms ESPN (« Philadelphie Sixers » -> Philadelphia 76ers)
   const ALIAS = [[/\bsixers\b/g, '76ers'], [/\bphiladelphie\b/g, 'philadelphia'], [/\bnouvelle orleans\b/g, 'new orleans'], [/\bcavs\b/g, 'cavaliers'],
@@ -78,6 +79,9 @@
       mk(`Victoire ${N.h}`, sum((i, j) => i > j), { k: '1x2', sel: '1' }), mk('Match nul', sum((i, j) => i === j), { k: '1x2', sel: 'X' }), mk(`Victoire ${N.a}`, sum((i, j) => i < j), { k: '1x2', sel: '2' }),
       mk(`${N.h} ou nul`, sum((i, j) => i >= j), { k: 'dc', sel: '1X' }), mk(`Nul ou ${N.a}`, sum((i, j) => i <= j), { k: 'dc', sel: 'X2' })];
     for (const l of [0.5, 1.5, 2.5, 3.5, 4.5]) {
+      for (const who of ['h', 'a']) for (const line of [l, -l]) {
+        out.push(mk(`Handicap ${N[who]} ${line > 0 ? '+' : ''}${line}`, sum((i,j) => (who === 'h' ? i-j : j-i) + line > 0), { k: 'hcp', who, line }));
+      }
       const o = sum((i, j) => i + j > l); out.push(mk(`+${String(l).replace('.', ',')} buts`, o, { k: 'tot', side: 'o', line: l }), mk(`-${String(l).replace('.', ',')} buts`, 1 - o, { k: 'tot', side: 'u', line: l }));
       for (const w of ['h', 'a']) { const t = sum((i, j) => (w === 'h' ? i : j) > l); out.push(mk(`${N[w]} +${String(l).replace('.', ',')} buts`, t, { k: 'team', who: w, side: 'o', line: l }), mk(`${N[w]} -${String(l).replace('.', ',')} buts`, 1 - t, { k: 'team', who: w, side: 'u', line: l })); }
     }
@@ -124,13 +128,30 @@
     }).filter(n => n.a);
     // buteurs connus du jour : nom de famille -> matchs
     const scorers = all.filter(b => b.settle.k === 'scorer').map(b => ({ b, ws: words(b.settle.pn) }));
-    const lines = String(texte).normalize('NFKC').split(/\n+/).map(l => l.trim()).filter(Boolean).slice(0, 80);
+    const source = String(texte).normalize('NFKC');
+    if (/j.ai ceux l[aà] en attente depuis/i.test(source)) return [];
+    const active = source.split(/(?:nos\s+)?pronos?\s+abandonn[ée]s/i)[0];
+    if (!active.trim()) return [];
+    const lines = active.replace(/(handicap[^\n]*)\n\s*(\([+-]\d+[.,]\d+\))/gi, '$1 $2')
+      .split(/\n+/).map(l => l.trim()).filter(Boolean);
     const legs = [];
     let ctxMatch = null, section = '', risky = false, prevLine = '';
-    for (const line of lines) {
+    for (let i = 0; i < lines.length; i++) {
+      let line = lines[i];
+      if (/^\W*(?:notre analyse|confiance|bénéfice potentiel|total de la mise|victoire potentielle)\b/i.test(line)) continue;
+      if (/handicap/i.test(line)) line = line.replace(/(\([+-]\d+[.,])S\)/gi, (_, start) => start + '5)');
+      const teamTotal = /(?:team|[ée]quipe)\s*([12])\s*[-–•]?\s*total de buts/i.exec(line);
+      if (teamTotal && /\s(?:vs?\.?|contre)\s/i.test(lines[i+1] || '')) line += ' · ' + lines[++i];
       // t = ligne sans la cote (sinon « @1,55 » passerait pour une ligne « 1,5 »)
       const { v: odd, rest } = oddOf(line), t = alias(nrm(rest));
+      if (/^(?:combine|combo|aigus|cote)\b/.test(nrm(line)) && odd && !/\bvs\b/.test(t)) {
+        legs.push({ line, odd, v:'nr', sourceOnly:true, why:'Cote publiée pour le ticket entier' });
+        continue;
+      }
       if (!t) continue;
+      if (teamTotal && !/\s(?:vs?\.?|contre)\s/i.test(line)) {
+        legs.push({line, odd, v:'nr', sourceOnly:true, why:'Total d’équipe : affiche absente du texte lu'}); ctxMatch=null; continue;
+      }
       // rubrique : vaut pour les lignes suivantes (« _COTES DE » = grosses cotes, mise réduite)
       if (!odd && t.length < 60) {
         if (/buteur/.test(t)) { section = 'buteur'; risky = false; ctxMatch = null; continue; }
@@ -143,7 +164,7 @@
       const last = legs[legs.length - 1];
       if (!odd && last && last.label && last.conf === 'mise normale' && last.line === prevLine && /confiance|safe|banco|risqu|fun\b|petite mise|\bmise\b/.test(t)) { Object.assign(last, miseOf(line, t, false)); prevLine = line; continue; }
       prevLine = line;
-      const tt = section && !/buteur|marque\b|equipes marquent|btts|ldem|nul|victoire|gagne|plus de|moins de|over|under|handicap|\d[.,]5/.test(t.split(/\s[-–]\s/)[0]) ? `${t} ${section === 'btts' ? 'ldem' : 'buteur'}` : t;
+      const tt = section && !/decisif|buteur|marque\b|equipes marquent|btts|ldem|nul|victoire|gagne|plus de|moins de|over|under|handicap|\d[.,]5/.test(t.split(/\s[-–]\s/)[0]) ? `${t} ${section === 'btts' ? 'ldem' : 'buteur'}` : t;
       const ball = /⚽/.test(line), vsLine = /[a-zà-ÿ]\s+(?:vs?|contre)\s+[a-zà-ÿ]/i.test(line);
       // matchs nommés : le plus de noms, puis analysé aujourd'hui, puis le plus proche dans le temps
       let found = names.map(n => {
@@ -169,7 +190,10 @@
       if (found.length && !intent && !odd) { ctxMatch = found[0]; continue; } // ligne-titre : « Bayern - Cologne »
       // sans match nommé ni cote, une ligne n'est un pari que si elle le dit elle-même (pas seulement par sa rubrique)
       if (!found.length && !player && odd && /\bvs?\b|\s[-–]\s\S.*@|\([^)]{3,}\)/.test(line)) { legs.push({ line, q: tt, odd, v: 'nr', why: 'match non analysé par l’app' }); continue; }
-      if (found.length) ctxMatch = found[0]; else if (!ctxMatch || !(odd || (intent && tt === t))) continue;
+      if (found.length) ctxMatch = found[0]; else if (!ctxMatch || !(odd || (intent && tt === t))) {
+        if (odd && (intent || /@/.test(line))) legs.push({line, odd, v:'nr', why:'Sélection publiée : match à identifier'});
+        continue;
+      }
       const tries = found.length ? found.slice(0, 4) : [ctxMatch];
       const over = /(\+\s*\d|plus de|over|\bo\s?\d)/.test(t), under = /(moins de|under|\bu\s?\d|(^|\s)-\s*\d)/.test(t);
       const lab = b => nrm(b.label);
@@ -189,12 +213,13 @@
         const sideName = k => (M.sides[k] || []);
         let cand = [];
         // buteur nommé sans pari buteur calculé par l'app ce jour-là : réglé comme « décisif » mais sur le seul but
-        const butN = /buteur|marque/.test(tt) && !/equipes marquent/.test(tt) && !mine.some(x => x.settle.k === 'scorer' && words(x.settle.pn).some(w => wre(w).test(t)));
+        const butN = !/decisif/.test(tt) && /buteur|marque/.test(tt) && !/equipes marquent/.test(tt) && !mine.some(x => x.settle.k === 'scorer' && words(x.settle.pn).some(w => wre(w).test(t)));
         if (/decisif/.test(tt) || butN) {
           // « joueur décisif » = but OU passe décisive : l'app ne le calcule pas (pas de chance propre), mais elle sait le VÉRIFIER
           // après le match (ESPN : buteur + passeur). La chance affichée est celle que la cote suppose, sans avantage supposé.
           const nm = (line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i) || []).length ? line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i)[1] : butN ? null : (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+d[ée]cisif/) || [])[1];
-          const pn = nm && nm.trim().replace(/\s+\d.*$/, '').replace(/(^|\s)\S/g, c => c.toUpperCase());
+          const rawName = nm || (butN && line.match(/^\P{L}*([\p{L}’'.-]+(?:\s+[\p{L}’'.-]+){0,2})\s+(?:buteur\b|@)/iu)?.[1]);
+          const pn = rawName && rawName.trim().replace(/\s+\d.*$/, '').replace(/(^|\s)\S/g, c => c.toUpperCase());
           if (!pn) { why = butN ? 'buteur : nom du joueur non trouvé' : 'pari « décisif » : nom du joueur non trouvé'; continue; }
           const own0 = mine[0];
           b = { label: butN ? `${pn} buteur` : `${pn} décisif (but ou passe)`, matchName: own0.matchName, p: odd ? Math.min(0.9, 0.95 / odd) : 0.4, settle: { k: butN ? 'buteurn' : 'decisif', pn }, ref: own0.ref, ts: own0.ts, sport: 'soccer', ai: M.i, gen: true };
@@ -229,6 +254,11 @@
             else if (!hitK.length) { const other = [0, 1].filter(s => sideName(s).some(w => t.includes(w))); if (other.length === 1) k = 1 - other[0]; }
           }
           cand = mine.filter(x => x.settle.k === 'dc' && x.settle.sel !== '12' && (k < 0 || sideName(k).some(w => lab(x).includes(w))));
+        } else if (/handicap|hcp/.test(t)) {
+          const signed = t.match(/([+-])\s*(\d+[.,]\d+)/), k=sideOf();
+          if (signed && k >= 0) cand=mine.filter(x=>x.settle.k==='hcp' && x.settle.who===(k===0?'h':'a') && x.settle.line===Number(signed[1]+signed[2].replace(',','.')));
+        } else if (teamTotal) {
+          cand=mine.filter(x=>x.settle.k==='team' && x.settle.who===(teamTotal[1]==='1'?'h':'a') && x.settle.line===L && x.settle.side===(under?'u':'o'));
         } else if (L != null && (over || under) && !/handicap|hcp/.test(t)) {
           const k = sideOf(), side = over && !under ? 'o' : 'u', one = M.hit.filter(Boolean).length === 1;
           // une seule équipe nommée (« Pau -2,5 buts ») : d'abord les buts de cette équipe, sinon le total du match

@@ -118,9 +118,11 @@ def etat_ecrire(e):
     json.dump(e, open(ETAT, 'w', encoding='utf-8'))
 
 
-def send(name, text, tok, at=None):
+def send(name, text, tok, at=None, message_id=None):
     """Texte brut vers le Worker (le plus robuste) ; 3 essais. at = heure du message (ms) pour un message rattrapé."""
     q = {'canal': name}
+    if message_id:
+        q['message_id'] = str(message_id)
     if at:
         q['at'] = str(int(at))
     url = WORKER + '?' + urllib.parse.urlencode(q)
@@ -210,7 +212,7 @@ async def main():
         if len(text) < 4:  # image seule, autocollant : rien à analyser
             return
         name = ids.get(ev.chat_id) or canal_of(getattr(ev.chat, 'title', ''))
-        st = await asyncio.to_thread(send, name, text[:4000], tok)
+        st = await asyncio.to_thread(send, name, text, tok, ev.message.date.timestamp() * 1000, ev.id)
         log(f'{name} : message transmis ({st}) — {text[:70].replace(chr(10), " ")}')
 
     vus = {}  # texte déjà transmis de chaque message (id) : pour ne renvoyer que les vraies modifications
@@ -227,7 +229,7 @@ async def main():
             return
         name = ids.get(ev.chat_id) or canal_of(getattr(ev.chat, 'title', ''))
         at = ev.message.date.timestamp() * 1000 if ev.message.date else None
-        st = await asyncio.to_thread(send, name, text[:4000], tok, at)
+        st = await asyncio.to_thread(send, name, text, tok, at, ev.id)
         log(f'{name} : message modifié transmis ({st}) — {text[:70].replace(chr(10), " ")}')
 
     # rattrapage : messages publiés pendant que l'écoute était arrêtée (PC éteint, veille), 36 h au plus, 40 par canal
@@ -254,7 +256,7 @@ async def main():
             etat[str(cid)] = max(m.id, etat.get(str(cid), 0))
             if len(text) < 4:
                 continue
-            st = await asyncio.to_thread(send, name, text[:4000], tok, m.date.timestamp() * 1000)
+            st = await asyncio.to_thread(send, name, text, tok, m.date.timestamp() * 1000, m.id)
             n += 1
             log(f'{name} : message rattrapé ({st}) — {text[:60].replace(chr(10), " ")}')
         etat_ecrire(etat)

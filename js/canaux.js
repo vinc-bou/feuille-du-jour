@@ -67,7 +67,7 @@ App.canaux = (() => {
           // gardé à l'écran (avec la raison) pour que rien ne disparaisse ; pas les bilans
           const kk = `${m.canal}|${l.line}`;
           // match hors de l'analyse : cherché sur Flashscore, avec les chances du modèle simple
-          if (!bilan(m.texte) && l.odd && App.universel) {
+          if (!l.sourceOnly && !/handicap|total de buts/i.test(l.line) && !bilan(m.texte) && l.odd && App.universel) {
             const u = await App.universel.lire(l.q || l.line, dayKey(m.at), null, true).catch(() => ({}));
             const x = u.bets && u.bets[0];
             if (x && !seen.has(`${m.canal}|${x.matchName}|${x.label}`)) {
