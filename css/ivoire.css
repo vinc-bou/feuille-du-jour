@@ -623,3 +623,6 @@ html:not([data-theme="dark"]):has(#tabs [data-tab="top"].on) {
 .actog button.on { background: var(--navy); color: #fff; }
 html[data-theme="dark"] .actog button.on { color: #10161c; }
 .actu .it a { color: inherit; text-decoration: none; } .actu .it a:hover { text-decoration: underline; }
+
+.tk-go { cursor: pointer; border-radius: 3px; padding: 0 4px; margin: 0 -4px; }
+.tk-go:hover { background: rgba(255,255,255,.08); color: #fff; }

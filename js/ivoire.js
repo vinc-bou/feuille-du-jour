@@ -33,6 +33,7 @@
   const nf = (x, d = 2) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const up = s => String(s || '').toUpperCase();
   let lastSig = '';
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   function feed() {
     const tr = document.getElementById('ivtr'), st = document.getElementById('ivst');
     if (!tr || !window.App || !App.ui || !App.ui.result) return;
@@ -45,7 +46,7 @@
       const o0 = t[0].odd, o1 = t[t.length - 1].odd, ch = o1 / o0 - 1;
       if (Math.abs(ch) < 0.03) return;
       const lab = App.fr ? App.fr.label(b.label) : b.label, m = App.fr ? App.fr.label(b.matchName) : b.matchName;
-      items.push({ ch, h: `<span>${up(m)} · ${up(lab)} <b>${nf(o1)}</b> <span class="${ch > 0 ? 'u' : 'd'}">${ch > 0 ? '▲' : '▼'} ${nf(Math.abs(ch) * 100, 1)} %</span></span>` });
+      items.push({ ch, h: `<span class="tk-go" data-openbet="${esc(b.id)}" title="Voir l’analyse du match">${up(m)} · ${up(lab)} <b>${nf(o1)}</b> <span class="${ch > 0 ? 'u' : 'd'}">${ch > 0 ? '▲' : '▼'} ${nf(Math.abs(ch) * 100, 1)} %</span></span>` });
     });
     items.sort((a, b) => Math.abs(b.ch) - Math.abs(a.ch));
     const html = items.slice(0, 18).map(x => x.h).join('') || `<span>${r.top ? r.top.length : 0} PARIS ANALYSÉS · AUCUNE COTE N’A ENCORE BOUGÉ AUJOURD’HUI</span>`;
