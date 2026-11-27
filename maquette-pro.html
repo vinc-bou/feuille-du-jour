@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Analyste — maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090c; --bg2:#0c1015; --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --text:#eef1f4; --muted:#8b95a1; --dim:#5b6570;
+  --acc:#22d37f; --acc2:#14b8a6; --gold:#f5b942; --red:#f2555a; --blue:#5b8cff;
+  --glow:0 0 0 1px rgba(34,211,127,.25),0 10px 40px -10px rgba(34,211,127,.35);
+  --r:16px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:
+  radial-gradient(600px 400px at 15% 0%,rgba(34,211,127,.12),transparent 60%),
+  radial-gradient(700px 500px at 90% 10%,rgba(91,140,255,.10),transparent 60%),
+  radial-gradient(600px 500px at 50% 110%,rgba(20,184,166,.08),transparent 60%);
+  animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(2%,3%,0) scale(1.05)}}
+
+/* ---------- structure ---------- */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:22px 14px;border-right:1px solid var(--line);background:rgba(7,9,12,.6);backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em;padding:0 8px 22px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:var(--glow);display:grid;place-items:center;font-style:normal;color:#04110a;font-weight:900}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;color:var(--muted);text-decoration:none;font-weight:500;margin-bottom:2px;transition:.25s var(--ease);position:relative}
+.nav a:hover{background:var(--card2);color:var(--text)}
+.nav a.on{background:linear-gradient(90deg,rgba(34,211,127,.16),rgba(34,211,127,0));color:var(--text)}
+.nav a.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--acc)}
+.nav svg{width:18px;height:18px;opacity:.9}
+.nav .b{margin-left:auto;font-size:11px;background:var(--card2);padding:2px 7px;border-radius:20px}
+.main{padding:26px 34px 60px;max-width:1320px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.03em}
+.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.days{margin-left:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.days button{border:0;background:none;color:var(--muted);padding:7px 13px;border-radius:9px;font:inherit;font-weight:500;cursor:pointer;transition:.2s}
+.days button.on{background:var(--text);color:#0a0c0f}
+.cta{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;color:#04110a;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:var(--glow);cursor:pointer;transition:transform .2s var(--ease)}
+.cta:hover{transform:translateY(-1px) scale(1.02)}
+
+/* ---------- cartes ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,background .35s}
+.card:hover{border-color:var(--line2);background:var(--card2)}
+.lift:hover{transform:translateY(-3px)}
+.lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi .v{font-size:27px;font-weight:700;margin:8px 0 4px}
+.kpi .s{color:var(--muted);font-size:12.5px}
+.up{color:var(--acc)} .dn{color:var(--red)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);border:1px solid var(--line)}
+.chip.g{color:var(--acc);background:rgba(34,211,127,.1);border-color:rgba(34,211,127,.25)}
+.chip.r{color:var(--red);background:rgba(242,85,90,.1);border-color:rgba(242,85,90,.25)}
+.chip.y{color:var(--gold);background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.25)}
+.spark{position:absolute;right:0;bottom:0;width:60%;height:46px;opacity:.9}
+
+/* ---------- héros ---------- */
+.row2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:14px}
+.hero{padding:24px;background:linear-gradient(135deg,rgba(34,211,127,.10),rgba(91,140,255,.06) 60%,transparent),var(--card);border-color:rgba(34,211,127,.22)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%);transform:translateX(-100%);animation:shine 4.5s 1.2s infinite}
+@keyframes shine{40%,100%{transform:translateX(100%)}}
+.teams{display:flex;align-items:center;gap:18px;margin:16px 0 18px}
+.team{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.crest{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--card2);border:1px solid var(--line2)}
+.vs{color:var(--dim);font-weight:600}
+.pick{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pick .bet{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.ring{--p:71;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bgc{stroke:rgba(255,255,255,.07)}
+.ring .fg{stroke:url(#gr);stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset 1.4s var(--ease)}
+.ring b{font-size:19px}
+.hero .acts{display:flex;gap:10px;margin-top:20px}
+.play{border:1px solid rgba(34,211,127,.4);background:rgba(34,211,127,.12);color:var(--acc);padding:10px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;transition:.25s var(--ease)}
+.play:hover{background:rgba(34,211,127,.2)}
+.play.on{background:var(--acc);color:#04110a}
+.ghost{border:1px solid var(--line2);background:none;color:var(--text);padding:10px 16px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(34,211,127,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,211,127,0)}100%{box-shadow:0 0 0 0 rgba(34,211,127,0)}}
+
+/* ---------- rois ---------- */
+.kings li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.kings li:last-child{border:0}
+.kings ol{list-style:none;margin:10px 0 0;padding:0}
+.kings .rk{width:22px;color:var(--dim);font-weight:700}
+.kings .bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.05);overflow:hidden;margin:0 8px}
+.kings .bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width 1.2s var(--ease)}
+.kings .bar i.neg{background:linear-gradient(90deg,var(--red),#ff8a6a)}
+.tabs3{display:flex;gap:4px;background:rgba(255,255,255,.04);padding:3px;border-radius:10px;width:max-content}
+.tabs3 button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:7px;cursor:pointer}
+.tabs3 button.on{background:var(--card2);color:var(--text)}
+
+/* ---------- liste des paris ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.f{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 13px;border-radius:30px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}
+.f.on{border-color:rgba(34,211,127,.5);background:rgba(34,211,127,.12);color:var(--acc)}
+.search{flex:1;min-width:180px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:30px;font:inherit}
+.list{display:flex;flex-direction:column;gap:8px}
+.bet-row{display:grid;grid-template-columns:34px 62px 1.3fr 1.3fr 120px 110px 112px;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:transform .3s var(--ease),background .3s,border-color .3s;cursor:pointer}
+.bet-row:hover{transform:translateX(4px);background:var(--card2);border-color:var(--line2)}
+.bet-row .rk{font-weight:800;color:var(--dim);font-size:15px}
+.bet-row .t{color:var(--muted);font-size:13px}
+.bet-row .m{font-weight:600}
+.bet-row .c{color:var(--dim);font-size:12px;margin-top:2px}
+.bet-row .b{font-weight:600}
+.rel{display:flex;flex-direction:column;gap:5px}
+.rel .bar{height:5px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
+.rel .bar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width 1.1s var(--ease)}
+.odd b{font-size:16px}
+.mini-play{border:1px solid var(--line2);background:none;color:var(--muted);padding:7px 10px;border-radius:10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.25s var(--ease);white-space:nowrap}
+.mini-play:hover{color:var(--acc);border-color:rgba(34,211,127,.5)}
+.mini-play.on{background:var(--acc);border-color:var(--acc);color:#04110a}
+.sect-h{display:flex;align-items:center;gap:10px;margin:26px 0 10px}
+.sect-h h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mv{display:flex;align-items:center;gap:12px}
+.mv .o{margin-left:auto;text-align:right}
+
+/* ---------- apparition ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:#111a14;border:1px solid rgba(34,211,127,.4);color:var(--text);padding:12px 18px;border-radius:14px;box-shadow:0 20px 50px -10px rgba(0,0,0,.6);transition:.45s var(--ease);z-index:20;font-weight:600}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- téléphone ---------- */
+.tabbar{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .main{min-width:0;overflow-x:hidden}
+  .grid4>*,.row2>*{min-width:0}
+  .side{display:none}
+  .main{padding:16px 16px 96px}
+  .top{flex-wrap:wrap}.top h1{font-size:21px}
+  .days{margin-left:0;width:100%}.days button{flex:1}
+  .cta{display:none}
+  .grid4{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi .v{font-size:21px}
+  .row2{grid-template-columns:1fr}
+  .team{font-size:16px}.crest{width:36px;height:36px}
+  .pick .bet{font-size:18px}
+  .moves{grid-template-columns:1fr}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:16px -16px 10px;padding:0 16px;scrollbar-width:none}
+  .search{min-width:150px}
+  .bet-row{grid-template-columns:28px 1fr auto;grid-template-areas:"rk m odd" "rk b pl" "rk rel rel";row-gap:6px;padding:12px}
+  .bet-row:hover{transform:none}
+  .bet-row .rk{grid-area:rk;align-self:start}
+  .bet-row .tm{display:none}
+  .bet-row .mm{grid-area:m}.bet-row .bb{grid-area:b}.bet-row .rel{grid-area:rel}.bet-row .odd{grid-area:odd;text-align:right}.bet-row .pl{grid-area:pl;text-align:right}
+  .tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:10;background:rgba(14,18,23,.85);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:20px;padding:6px;justify-content:space-around}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);text-decoration:none;font-size:10.5px;font-weight:600;padding:6px 10px;border-radius:14px}
+  .tabbar a.on{color:var(--acc);background:rgba(34,211,127,.1)}
+  .tabbar svg{width:20px;height:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#22d37f"/></linearGradient></defs></svg>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><i>A</i>L'Analyste</div>
+    <nav class="nav">
+      <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sélection<span class="b">100</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>En direct<span class="b">3</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/></svg>Portefeuille</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4L3 11l6 2 2 6z"/></svg>Canaux</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Historique</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="top rv">
+      <div><h1>Bonsoir</h1><div class="sub">Vendredi 27 novembre · 151 matchs analysés · mis à jour il y a 4 min</div></div>
+      <div class="days"><button>Hier</button><button class="on">Aujourd'hui</button><button>Demain</button></div>
+      <button class="cta">Analyser</button>
+    </div>
+
+    <div class="grid4">
+      <div class="card kpi lift rv"><div class="lbl">Solde</div><div class="v num" data-count="94.52" data-suf=" €">0</div><div class="s"><span class="dn">−5,48 €</span> depuis le départ</div>
+        <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><path d="M0 30 L20 26 L40 32 L60 22 L80 25 L100 15 L120 20 L140 28 L160 24 L180 30 L200 27" fill="none" stroke="#22d37f" stroke-width="2" stroke-dasharray="400" stroke-dashoffset="400" class="draw"/></svg></div>
+      <div class="card kpi lift rv"><div class="lbl">ROI</div><div class="v num dn" data-count="-5" data-suf=" %" data-dec="1">0</div><div class="s">sur 109,96 € misés</div></div>
+      <div class="card kpi lift rv"><div class="lbl">Réussite</div><div class="v num" data-count="64" data-suf=" %">0</div><div class="s">25 paris gagnés sur 39</div></div>
+      <div class="card kpi lift rv"><div class="lbl">En jeu</div><div class="v num" data-count="8.52" data-suf=" €">0</div><div class="s" style="display:flex;align-items:center;gap:7px"><span class="pulse"></span>3 paris en cours</div></div>
+    </div>
+
+    <div class="row2">
+      <section class="card hero rv">
+        <div style="display:flex;align-items:center;gap:8px"><span class="chip g">★ Pari phare</span><span class="chip">Basket · NBA</span><span class="chip">03:30</span></div>
+        <div class="teams">
+          <div class="team"><span class="crest" style="color:#e03a3e">POR</span>Trail Blazers</div><span class="vs">vs</span>
+          <div class="team"><span class="crest" style="color:#fdb927">GSW</span>Warriors</div>
+        </div>
+        <div class="pick">
+          <div class="ring" data-p="71"><svg viewBox="0 0 84 84"><circle class="bgc" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36"/></svg><b class="num">71%</b></div>
+          <div><div class="lbl">Le pari</div><div class="bet">+101,5 points en 1re mi-temps</div>
+            <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><span class="chip">Cote mini <b class="num">&nbsp;1,41</b></span><span class="chip g">Winamax 1,49 ▲</span><span class="chip">Confiance haute</span></div></div>
+        </div>
+        <div class="acts"><button class="play" data-play>Je le joue</button><button class="ghost">Voir l'analyse</button></div>
+      </section>
+
+      <section class="card kings rv">
+        <div style="display:flex;align-items:center;justify-content:space-between"><div class="lbl">👑 Roi des canaux</div>
+          <div class="tabs3"><button class="on">Semaine</button><button>Mois</button><button>Début</button></div></div>
+        <ol>
+          <li><span class="rk">👑</span><b>PronoVision</b><span class="bar"><i data-w="100"></i></span><span class="chip g num">+21 %</span></li>
+          <li><span class="rk">2</span>Prono World<span class="bar"><i data-w="62"></i></span><span class="chip g num">+33 %</span></li>
+          <li><span class="rk">3</span>ZE NOTORIOUS<span class="bar"><i data-w="30"></i></span><span class="chip g num">+7 %</span></li>
+          <li><span class="rk">4</span>SMART BET<span class="bar"><i class="neg" data-w="28"></i></span><span class="chip r num">−13 %</span></li>
+          <li><span class="rk">5</span>Team SHARP<span class="bar"><i class="neg" data-w="34"></i></span><span class="chip r num">−36 %</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="filters rv">
+      <button class="f on">Tous</button><button class="f">⚽ Foot</button><button class="f">🏀 Basket</button><button class="f">🎾 Tennis</button><button class="f">🏒 Hockey</button><button class="f">Cote ≥ 1,40</button><button class="f">Value</button>
+      <input class="search" placeholder="Rechercher une équipe, un joueur…">
+    </div>
+
+    <div class="list" id="list"></div>
+
+    <div class="sect-h rv"><h2>Cotes en mouvement</h2><span class="chip">Winamax · 4 relevés par jour</span></div>
+    <div class="moves">
+      <div class="card mv lift rv"><div><div class="b" style="font-weight:600">−4,5 buts</div><div class="c" style="color:var(--dim);font-size:12px">Al-Qadisiyah - Al-Fayha · 66 %</div></div><div class="o"><div class="num">1,38 → <b>1,48</b></div><span class="chip g">▲ 7 % · avantage</span></div></div>
+      <div class="card mv lift rv"><div><div style="font-weight:600">−2,5 buts</div><div style="color:var(--dim);font-size:12px">Maritimo - Nacional · 56 %</div></div><div class="o"><div class="num">1,58 → <b>1,47</b></div><span class="chip r">▼ 7 % · le marché y croit</span></div></div>
+      <div class="card mv lift rv"><div><div style="font-weight:600">Lakers +15,5 pts</div><div style="color:var(--dim);font-size:12px">Spurs - Lakers · 76 %</div></div><div class="o"><div class="num">1,15 → <b>1,21</b></div><span class="chip g">▲ 5 %</span></div></div>
+    </div>
+  </main>
+</div>
+
+<nav class="tabbar">
+  <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sélection</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Direct</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/></svg>Portefeuille</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4L3 11l6 2 2 6z"/></svg>Canaux</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const bets=[
+ ['01:30','Pistons - Bucks','Basket · NBA','+103,5 pts 1re mi-temps',71,'1,41','1,46'],
+ ['20:45','OH Leuven - KV Kortrijk','Foot · Pro League','+0,5 but 1re mi-temps',71,'1,40','1,48'],
+ ['22:00','J. Riera - A. Herrero','Tennis · WTA','Riera +4,5 jeux',71,'1,42','1,57'],
+ ['20:45','Brest - Paris FC','Foot · Ligue 1','+2,5 cartons',71,'1,41','1,50'],
+ ['20:30','Wacker - First Vienna','Foot · Autriche 2','+0,5 but 1re mi-temps',71,'1,40','1,49'],
+ ['19:00','AB Copenhague - Vejle','Foot · Danemark','Nul ou Vejle',70,'1,43',''],
+];
+const list=document.getElementById('list');
+list.innerHTML=bets.map((b,i)=>`<div class="bet-row rv" style="transition-delay:${i*60}ms">
+  <span class="rk">${i+2}</span><span class="t num tm">${b[0]}</span>
+  <div class="mm"><div class="m">${b[1]}</div><div class="c">${b[2]} · <span class="num">${b[0]}</span></div></div>
+  <div class="b bb">${b[3]}</div>
+  <div class="rel"><span class="num" style="font-weight:700">${b[4]} %</span><span class="bar"><i data-w="${b[4]}"></i></span></div>
+  <div class="odd"><b class="num">${b[5]}</b>${b[6]?`<div><span class="chip g" style="margin-top:3px">Winamax ${b[6]}</span></div>`:''}</div>
+  <div class="pl"><button class="mini-play" data-play>Je le joue</button></div></div>`).join('');
+
+// apparition au défilement + animations des chiffres, anneaux et barres
+const fr=(x,d)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function count(el){const to=+el.dataset.count,d=el.dataset.dec?+el.dataset.dec:(String(to).includes('.')?2:0),suf=el.dataset.suf||'',t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=(to<0&&k>0?'':'')+fr(to*e,d)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+  el.querySelectorAll('[data-count]').forEach(count);
+  el.querySelectorAll('[data-w]').forEach(i=>setTimeout(()=>i.style.width=i.dataset.w+'%',200));
+  el.querySelectorAll('.ring').forEach(r=>setTimeout(()=>r.querySelector('.fg').style.strokeDashoffset=226*(1-r.dataset.p/100),250));
+  el.querySelectorAll('.draw').forEach(p=>{p.style.transition='stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)';setTimeout(()=>p.style.strokeDashoffset=0,150)});
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{if(!el.style.transitionDelay)el.style.transitionDelay=Math.min(i,6)*70+'ms';io.observe(el)});
+// sécurité : tout s'affiche même si le navigateur ne signale pas le défilement
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*1.2){io.unobserve(el);el.classList.add('in');
+  el.querySelectorAll('[data-count]').forEach(count);el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');
+  el.querySelectorAll('.ring').forEach(r=>r.querySelector('.fg').style.strokeDashoffset=226*(1-r.dataset.p/100));el.querySelectorAll('.draw').forEach(p=>{p.style.transition='stroke-dashoffset 1.6s';p.style.strokeDashoffset=0})}}),600));
+
+const toast=document.getElementById('toast');let tt;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){const on=b.classList.toggle('on');b.textContent=on?'✓ Joué':'Je le joue';
+  toast.textContent=on?'Ajouté à Mon compte':'Retiré de Mon compte';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}
+  const t=e.target.closest('.days button,.tabs3 button,.f');if(t){t.parentElement.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));t.classList.add('on')}});
+</script>
+</body>
+</html>
