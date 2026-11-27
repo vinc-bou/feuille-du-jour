@@ -1552,7 +1552,12 @@ ${App.compte.html()}
     const news = r.analyses.filter(a => a.compo && a.match.ts > now - 2 * 3600000 && a.compo.why.length).sort((a, b) => a.match.ts - b.match.ts).slice(0, 6);
     const newsHtml = news.length ? `<section class="card x3 fade" style="animation-delay:.22s"><div class="cardh">Actualité des matchs</div>${news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')}</section>` : '';
     const wide = matchMedia('(min-width: 1700px)').matches; // 3e colonne visible : « Mon club » y va
-    return `<div class="h3wrap">${homeAlerts(r)}${dayHead}<div class="h3grid"><div class="h3main">${heroHtml}${listHtml ? `<section class="pan psel">${listHtml}</section>` : ''}${kpis}</div><aside class="h3side">${liveHtml}${comboHtml}${scHtml}${soonHtml}${mineHtml}${newsHtml}${App.club.html()}</aside></div></div>`;
+    return `<div class="h3wrap">${homeAlerts(r)}${dayHead}<div class="h3main">
+      <div class="h3grid">${heroHtml}<aside class="h3side">${liveHtml}</aside></div>
+      ${listHtml ? `<section class="pan psel">${listHtml}</section>` : ''}${kpis}
+      <div class="h3side home-sections">${comboHtml}${scHtml}${soonHtml}${mineHtml}${newsHtml}</div>
+      <div class="h3side home-club">${App.club.html()}</div>
+    </div></div>`;
   }
   // animations de l'accueil : anneau qui se remplit, chiffres qui défilent
   function animateHome() {

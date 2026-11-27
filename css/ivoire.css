@@ -591,6 +591,18 @@ html[data-theme="dark"] .pan, html[data-theme="dark"] .h3side > section, html[da
 }
 .wal-selection { min-height: 18px; color: var(--navy); font-size: 12px; line-height: 18px; }
 .odds-trend { width: clamp(54px, 10vw, 128px); }
+.home-sections, .home-club > .clubcards {
+  display: flex; flex-flow: row wrap; gap: 18px; min-width: 0;
+}
+.home-sections > section, .home-club .clubcards > section {
+  flex: 1 1 max(280px, calc((100% - 36px) / 3 - 1px)); min-width: 0;
+}
+.h3side.home-club { display: block; }
+.home-club .clubcards > section { padding: 16px; }
+@media (max-width: 620px) {
+  .home-sections, .home-club > .clubcards { flex-direction: column; }
+  .home-sections > section, .home-club .clubcards > section { flex-basis: auto; }
+}
 .odds-curve { display: block; width: clamp(48px, 9vw, 112px); height: auto; }
 /* Sélection en mode Jour : un fond neutre pour la lecture du tableau. */
 html:not([data-theme="dark"]):has(#tabs [data-tab="top"].on) {
