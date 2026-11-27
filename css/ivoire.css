@@ -448,3 +448,31 @@ main#view { max-width: none !important; }
 .fcn { display: flex; align-items: center; gap: 10px; font: 400 20px var(--serif); margin-bottom: 6px; }
 .fpizza text { fill: var(--text); }
 @media (max-width: 700px) { .faceauto .fcmpw { grid-template-columns: 1fr; } }
+
+/* ================= Réglages, En direct, Canaux : même habit ================= */
+.settings { max-width: none; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 0 64px; align-items: start; }
+.settings fieldset { border: 0 !important; border-top: 1px solid var(--rule2) !important; background: transparent !important; border-radius: 0 !important; margin: 0 0 8px !important; padding: 16px 0 22px !important; min-width: 0; }
+.settings legend { font: 400 23px var(--serif) !important; text-transform: none !important; letter-spacing: 0 !important; padding: 0 12px 0 0 !important; color: var(--text); }
+.settings label { font-size: 14px; }
+.settings input[type="checkbox"], .chk input { accent-color: var(--gold); }
+.settings button, .settings .btn2 { border-radius: 2px !important; }
+.settings .qr, .settings img { background: #fff; }
+@media (max-width: 860px) { .settings { grid-template-columns: 1fr; } }
+
+/* En direct : lignes à filets, score lisible */
+.livelist, .live { width: 100%; }
+.live td, .live .lrow { border-color: var(--line) !important; }
+.lcard .lslides, .lslide { background: transparent !important; }
+.lslide .score { font: 400 26px var(--serif) !important; }
+
+/* Canaux : bilans en chiffres ouverts, tableaux à filets */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 28px; border-bottom: 1px solid var(--line); }
+.kpis .kpi { padding: 16px 0 !important; }
+.kpi .v { font: 400 30px/1.15 var(--serif) !important; }
+.mini { width: 100%; border-collapse: collapse; }
+.mini td, .mini th { border-bottom: 1px solid var(--line); padding: 10px 8px; }
+.mini tr:first-child td { color: var(--muted); font-size: 12px; border-bottom-color: var(--rule2); }
+.sect { margin-bottom: 8px; }
+.recap { color: var(--ink2); font-size: 14px; max-width: 920px; }
+.cmsg { background: var(--soft-n) !important; border-radius: 2px !important; border: 0 !important; }
+.cnr summary { color: var(--muted); cursor: pointer; }
