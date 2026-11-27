@@ -616,3 +616,10 @@ html:not([data-theme="dark"]):has(#tabs [data-tab="top"].on) {
   --hover: #edf2f6;
 }
 .h3side .cardh { justify-content: flex-start !important; text-align: left !important; }
+
+/* rubrique Actualité : choix Matchs du jour / Mon club */
+.actog { margin-left: auto; display: inline-flex; gap: 2px; background: var(--soft-n); border-radius: 20px; padding: 2px; }
+.actog button { border: 0; background: none; font: 500 12px var(--body); color: var(--muted); padding: 4px 10px; border-radius: 20px; cursor: pointer; }
+.actog button.on { background: var(--navy); color: #fff; }
+html[data-theme="dark"] .actog button.on { color: #10161c; }
+.actu .it a { color: inherit; text-decoration: none; } .actu .it a:hover { text-decoration: underline; }

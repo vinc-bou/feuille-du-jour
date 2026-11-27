@@ -1549,7 +1549,11 @@ ${App.compte.html()}
     const sc = [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.ts > now && !seenS.has(b.id) && seenS.add(b.id)).sort((a, b) => b.p - a.p).slice(0, 5);
     const scHtml = sc.length ? `<section class="card x3 fade" style="animation-delay:.16s"><div class="cardh">Buteurs du jour<a class="r" data-gotab="scorers">Tout voir ›</a></div>${sc.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="itf">${face(b.settle && b.settle.pid, b.settle && b.settle.pn)}<span><b>${esc((b.settle && b.settle.pn) || b.label)}</b><small>${esc(App.fr.label(b.matchName))} · ${hmJ(b.ts)}</small></span></span><em>${t.pct(b.p)}<small>cote ${t.odd(b.p)}</small></em></div>`).join('')}</section>` : '';
     const news = r.analyses.filter(a => a.compo && a.match.ts > now - 2 * 3600000 && a.compo.why.length).sort((a, b) => a.match.ts - b.match.ts).slice(0, 6);
-    const newsHtml = news.length ? `<section class="card x3 fade" style="animation-delay:.22s"><div class="cardh">Actualité des matchs</div>${news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')}</section>` : '';
+    const actuSrc = (() => { try { return localStorage.getItem('actu-src') || 'match'; } catch (e) { return 'match'; } })();
+    const actuTog = `<span class="actog"><button data-actu="match" class="${actuSrc === 'match' ? 'on' : ''}">Matchs du jour</button><button data-actu="club" class="${actuSrc === 'club' ? 'on' : ''}">Mon club</button></span>`;
+    const newsHtml = `<section class="card x3 fade actu"><div class="cardh">Actualité${actuTog}</div>${actuSrc === 'club' ? '<div id="clubnews"><p class="x3e">Chargement…</p></div>'
+      : news.length ? news.map(a => `<div class="it" data-shmatch="m${esc(a.match.id)}"><span><b>${esc(pseudoA(a).matchName)}</b><small>${esc(a.compo.why[0].slice(0, 110))}${a.compo.why[0].length > 110 ? '…' : ''}</small></span><em class="${a.compo.src === 'actu' ? 'ia' : ''}">${a.compo.src === 'actu' ? 'IA' : 'compo'}</em></div>`).join('')
+      : '<p class="x3e">Pas encore d’actualité sur les matchs du jour (compos, absents).</p>'}</section>`;
     const wide = matchMedia('(min-width: 1700px)').matches; // 3e colonne visible : « Mon club » y va
     return `<div class="h3wrap">${homeAlerts(r)}${dayHead}<div class="h3main">
       <div class="h3grid">${heroHtml}<aside class="h3side">${liveHtml}${mineHtml}</aside></div>
@@ -1734,7 +1738,7 @@ ${App.compte.html()}
     if (searching) { put(await renderSearch().catch(e => { console.error(e); return `<div class="empty">Erreur de recherche : ${esc(e.message)}</div>`; })); return; }
     if (state.tab === 'history') { put(await renderHistory()); return; }
     if (state.tab === 'canaux') { put('<div class="empty">Relecture des messages des canaux…</div>'); put(await App.canaux.render().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; })); return; }
-    if (state.tab === 'home') { const h = await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); App.club.fill().catch(() => {}); } return; }
+    if (state.tab === 'home') { const h = await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); App.club.fill().catch(() => {}); if (App.club.fillNews) App.club.fillNews().catch(() => {}); } return; }
     if (state.tab === 'wallet') { put(await renderWallet()); return; }
     if (state.tab === 'settings') { view.innerHTML = await renderSettings(); App.compte.fill(); return; }
     if (state.tab === 'matches') {
@@ -1849,6 +1853,8 @@ ${App.compte.html()}
     if (mres) { const [k, res] = mres.dataset.mres.split('|'), v = await App.db.get('history', k); if (v) { v.result = res; await App.db.put('history', k, v); } render(); return; }
     const md = e.target.closest('[data-mdel]');
     if (md) { const v = await App.db.get('history', md.dataset.mdel); if (v && v.src) await App.db.del('history', md.dataset.mdel); render(); return; }
+    const acs = e.target.closest('[data-actu]');
+    if (acs) { try { localStorage.setItem('actu-src', acs.dataset.actu); } catch (x) {} render(); return; }
     const cp = e.target.closest('[data-cplay]');
     if (cp) { await App.canaux.play(+cp.dataset.cplay); render(); return; }
     const pb = e.target.closest('[data-play], [data-playc]');

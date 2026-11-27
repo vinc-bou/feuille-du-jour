@@ -136,6 +136,24 @@ App.club = (() => {
     real.set(e.id, a);
     return a;
   }
+  // actualité du club : affichée dans la rubrique « Actualité » de l'accueil quand l'utilisateur choisit « Mon club »
+  let newsCache = null;
+  function paintNews() {
+    const el = document.getElementById('clubnews'); if (!el) return;
+    if (!profil || !profil.club) { el.innerHTML = '<p class="x3e">Choisissez votre club de cœur dans <a href="#" data-gotab="settings">Réglages › Mon compte</a> pour voir son actualité ici.</p>'; return; }
+    if (!newsCache || newsCache.club !== profil.club.name) { el.innerHTML = '<p class="x3e">Chargement…</p>'; return; }
+    const art = newsCache.art || [];
+    el.innerHTML = art.length ? art.slice(0, 6).map(a => `<div class="it"><span><b><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a></b><small>${esc(a.source || '')}${a.date ? ' · ' + esc(dShort(a.date)) : ''}</small></span></div>`).join('')
+      : `<p class="x3e">Pas d’actualité récente pour ${esc(profil.club.name)}.</p>`;
+  }
+  async function fillNews() {
+    if (!document.getElementById('clubnews')) return;
+    if (!profil || !profil.club) return paintNews();
+    if (newsCache && newsCache.club === profil.club.name && Date.now() - newsCache.at < 30 * 60e3) return paintNews();
+    paintNews();
+    const art = await fetch('/api/actu?q=' + encodeURIComponent(profil.club.name)).then(r => r.ok ? r.json() : []).catch(() => []);
+    newsCache = { at: Date.now(), club: profil.club.name, art: Array.isArray(art) ? art : [] }; paintNews();
+  }
   async function fill() {
     const box = document.getElementById('myclub');
     if (!box || !profil || !profil.club) return;
@@ -190,7 +208,7 @@ App.club = (() => {
       h += `<div class="csub">${esc(euro.name)}<a class="r" href="#" data-club="euro">Tout voir ›</a></div>` + euro.rows.slice(from, from + 5).map((r, k) => `<div class="it cl crow${r.id === C.id ? ' me' : ''}" data-club="euro"><span><b>${r.rank || from + k + 1}. ${esc(r.name)}</b></span><em>${esc(r.pts)}</em></div>`).join('');
     }
     const art = Array.isArray(news) ? news : [];
-    if (art.length) h += '<div class="csub">Actualité</div>' + art.slice(0, 4).map(a => `<div class="it"><span><b><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a></b><small>${esc(a.source || '')}${a.date ? ' · ' + esc(dShort(a.date)) : ''}</small></span></div>`).join('');
+    newsCache = { at: Date.now(), club: profil.club.name, art }; paintNews();
     // un bloc par rubrique, comme les autres cartes de l'accueil
     const parts = h.split('<div class="csub">').filter(Boolean);
     box.innerHTML = parts.length ? parts.map((x, i) => `<section class="card x3 fade" style="animation-delay:${i * 0.06}s"><div class="cardh">${logo()}${i ? '' : esc(profil.club.name) + ' · '}${x}</section>`).join('')
@@ -334,5 +352,5 @@ App.club = (() => {
     try { await App.backup.push(); } catch (err) { /* hors ligne */ }
     location.reload();
   });
-  return { set, get, form, loadTeams, onboard, html, fill };
+  return { set, get, form, loadTeams, onboard, html, fill, fillNews };
 })();
