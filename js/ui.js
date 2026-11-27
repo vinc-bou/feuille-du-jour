@@ -1458,9 +1458,7 @@ ${App.compte.html()}
     const yh = entries.filter(v => v.type === 'C' && v.kind === 'hard' && inY(v) && isDone(v));
     const w = appWallet(bets);
     const doneW = w.rows.filter(x => x.v.result === 'won' || x.v.result === 'lost'), wonW = doneW.filter(x => x.v.result === 'won').length;
-    const dayHead = r ? `<section class="dayhead fade"><div><div class="kicker">${esc(new Date(keyDate(r.W.key)).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))}</div>
-      <h1>${r.analyses.length} matchs lus,<br><em>${r.top.length} paris retenus.</em></h1></div>
-      <div class="figs">
+    const dayHead = r ? `<section class="dayhead fade"><div class="figs">
         <div class="fig"><div class="l">Réussite de l’app</div><div class="v num">${doneW.length ? t.pct(wonW / doneW.length) : '–'}</div><div class="s">${doneW.length ? `${wonW} gagnés sur ${doneW.length}` : 'aucun résultat'}</div></div></div></section>` : '';
     const kpis = `<section class="hkpis pan">
       <div class="card hk fade" data-gohist="yday" style="animation-delay:.06s"><div class="l">Bilan d’hier</div>${yd.length ? `<div class="v num"><span data-count="${Math.round(rateOf(yd) * 100)}">${Math.round(rateOf(yd) * 100)}</span> %</div><div class="s"><span class="res-won">${wonN(yd)}</span> gagnés sur ${yd.length} · annoncé ${t.pct(expOf(yd))}</div>` : '<div class="v">–</div><div class="s">pas encore vérifié</div>'}</div>
