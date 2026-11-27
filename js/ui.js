@@ -1557,6 +1557,7 @@ ${App.compte.html()}
     const wide = matchMedia('(min-width: 1700px)').matches; // 3e colonne visible : « Mon club » y va
     return `<div class="h3wrap">${homeAlerts(r)}${dayHead}<div class="h3main">
       <div class="h3grid">${heroHtml}<aside class="h3side">${liveHtml}${mineHtml}</aside></div>
+      ${(mv => mv ? `<section class="pan moves-home">${mv}</section>` : '')(movesHtml(r))}
       ${listHtml ? `<section class="pan psel">${listHtml}</section>` : ''}${kpis}
       <div class="h3side home-sections">${comboHtml}${scHtml}${soonHtml}${newsHtml}</div>
       <div class="h3side home-club">${App.club.html()}</div>
