@@ -262,7 +262,12 @@ def main():
     ok = [g for g in L['groups'].values() if g.get('ok')]
     pt = {'at': res['at'], 'n': L['n'], 'corr': len(ok), 'gain': round(sum((g['ll0'] - g['ll1']) / g['ll0'] for g in ok) / len(ok), 4) if ok else 0}
     day = lambda h: time.strftime('%Y%m%d', time.gmtime(h['at'] / 1000))
-    res['hist'] = ([h for h in old.get('hist', []) if day(h) != day(pt)] + [pt])[-60:]
+    res['hist'] = ([h for h in old.get('hist', []) if day(h) != day(pt)] + [pt])[-3650:]
+    # premier passage gardé pour toujours (point de comparaison) + archive complète de chaque nuit
+    res['first'] = old.get('first') or {'at': res['at'], 'learn': L}
+    arch = os.path.join(RES, 'calib-archive')
+    os.makedirs(arch, exist_ok=True)
+    json.dump({'at': res['at'], 'learn': L}, open(os.path.join(arch, day(pt) + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f"apprentissage : {L['n']} paris réglés sur {L['days']} jours, {len(ok)} corrections retenues sur {len(L['groups'])} groupes")
     json.dump(res, open(os.path.join(RES, 'calib.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f"calib.json : les deux marquent, {len(rows)} matchs, points {res['btts']['pts']}")
