@@ -384,11 +384,10 @@ App.canaux = (() => {
       const rows = canals.map(cn => { const x = done(P.filter(p => p.canal === cn && +new Date(p.at) >= from)); return { cn, x, g: gain(x), st: x.reduce((s, p) => s + mise(p), 0) }; })
         .filter(r => r.x.length).sort((a, b) => b.g - a.g);
       if (!rows.length) return `<div class="kpi"><div class="l">👑 ${t}</div><div class="v" style="color:var(--muted)">–</div><div class="l">aucun prono réglé</div></div>`;
-      const k = rows[0], last = rows[rows.length - 1];
-      return `<div class="kpi" title="${esc(rows.map((r, i) => `${i + 1}. ${r.cn} ${eur(r.g)} (${wl(r.x)})`).join('\n'))}"><div class="l">👑 ${t}</div><div class="v">${esc(k.cn)}</div>
-        <div class="l"><b class="${k.g >= 0 ? 'res-won' : 'res-lost'}">${eur(k.g)}</b> ${roiChip(k.x)} · ${wl(k.x)} gagnés</div>${rows.length > 1 ? `<div class="l">dernier : ${esc(last.cn)} ${eur(last.g)}</div>` : ''}</div>`;
+      const li = (r, i) => `<tr><td>${i ? i + 1 : '👑'}</td><td>${i ? esc(r.cn) : `<b>${esc(r.cn)}</b>`}</td><td class="n"><b class="${r.g >= 0 ? 'res-won' : 'res-lost'}">${eur(r.g)}</b></td><td class="n">${roiChip(r.x)}</td><td class="n" style="color:var(--muted)">${wl(r.x)}</td></tr>`;
+      return `<div class="kpi" style="min-width:250px;flex:1"><div class="l">👑 ${t}</div><table class="mini" style="margin:4px 0 0;font-size:12px">${rows.map(li).join('')}</table></div>`;
     };
-    return `<div class="kpis">${per.map(box).join('')}</div>`;
+    return `<div class="kpis" style="flex:1;min-width:300px;flex-wrap:wrap">${per.map(box).join('')}</div>`;
   }
   function detail(p) {
     if (!p.texte) return '';
@@ -415,14 +414,13 @@ App.canaux = (() => {
       return `<button class="pill ${on ? 'on' : ''}" data-cplay="${P.indexOf(p)}" style="margin-top:4px"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`; };
     const withOdd = P.filter(p => p.odd);
     let html = `<div class="sect"><h3>Canaux Telegram face à l’Analyste</h3>
-      <p class="recap">Chaque prono reçu de tes canaux est relu et comparé au calcul de l’Analyste du jour. <b>Bonne cote</b> : la cote annoncée par le canal dépasse la cote minimum de l’Analyste. <b>Cote trop basse</b> : elle est en dessous. Ce n’est pas un pronostic de défaite : un pari à cote trop basse peut très bien gagner, mais à force de jouer ce genre de pari on perd plus qu’on ne gagne. Le canal donne la cote de <b>son</b> bookmaker : sur Winamax, prends seulement si la cote est au moins égale à la cote minimum.<br>Bilans en <b>unités</b> (1 u = 1 % de ta bankroll), avec la mise que le canal conseille : 2 u « grosse confiance », 1,5 u « confiance », 1 u normal, 0,75 u avec une réserve (⚠️), 0,5 u « pas une confiance », « fun » ou rubrique grosses cotes ; une mise écrite (« 3 % ») est reprise telle quelle.</p>
-      <div class="kpis">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div class="kpis">
         <div class="kpi"><div class="l">Messages reçus</div><div class="v num">${c.n}</div></div>
         <div class="kpi"><div class="l">Pronos reconnus</div><div class="v num">${P.length}</div><div class="l">${withOdd.length} avec une cote · ${c.nr} non reconnus</div></div>
         <div class="kpi"><div class="l">Tout suivre</div><div class="v num ${gain(done(P)) >= 0 ? 'res-won' : 'res-lost'}">${done(P).length ? eur(gain(done(P))) : '–'}</div><div class="l">${done(P).length ? roiChip(done(P)) + ' · ' : ''}${wl(P)} gagnés</div></div>
         <div class="kpi"><div class="l">Seulement « Bonne cote »</div><div class="v num ${gain(done(P.filter(p => p.v === 'suivre'))) >= 0 ? 'res-won' : 'res-lost'}">${done(P.filter(p => p.v === 'suivre')).length ? eur(gain(done(P.filter(p => p.v === 'suivre')))) : '–'}</div><div class="l">${done(P.filter(p => p.v === 'suivre')).length ? roiChip(done(P.filter(p => p.v === 'suivre'))) + ' · ' : ''}${wl(P.filter(p => p.v === 'suivre'))} gagnés</div></div>
       </div>
-      ${kings(P, canals)}
+      ${kings(P, canals)}</div>
       <table class="mini"><tr style="color:var(--muted)"><td>Canal</td><td class="n">Pronos</td><td class="n">Avec cote</td><td class="n">Tout suivre</td><td class="n">Seulement « Bonne cote »</td><td class="n">Les « Cote trop basse »</td></tr>
       ${canals.map(cn => { const l = P.filter(p => p.canal === cn); return `<tr><td><b>${esc(cn)}</b></td><td class="n">${l.length}</td><td class="n">${l.filter(p => p.odd).length}</td>${cell(l)}${cell(l.filter(p => p.v === 'suivre'))}${cell(l.filter(p => p.v === 'non'))}</tr>`; }).join('')}
       </table>
@@ -447,6 +445,7 @@ App.canaux = (() => {
         </table>${nrHtml(nrDay[day])}</div>`;
     });
     if (!P.length) html += `<div class="sect"><div class="empty">Aucun prono reconnu pour l’instant. L’écoute des canaux (PC ou téléphone) doit tourner.</div></div>`;
+    html += `<div class="sect"><h3>Comment lire cette page</h3><p class="recap">Chaque prono reçu de tes canaux est relu et comparé au calcul de l’Analyste du jour. <b>Bonne cote</b> : la cote annoncée par le canal dépasse la cote minimum de l’Analyste. <b>Cote trop basse</b> : elle est en dessous. Ce n’est pas un pronostic de défaite : un pari à cote trop basse peut très bien gagner, mais à force de jouer ce genre de pari on perd plus qu’on ne gagne. Le canal donne la cote de <b>son</b> bookmaker : sur Winamax, prends seulement si la cote est au moins égale à la cote minimum.<br>Bilans en <b>unités</b> (1 u = 1 % de ta bankroll), avec la mise que le canal conseille : 2 u « grosse confiance », 1,5 u « confiance », 1 u normal, 0,75 u avec une réserve (⚠️), 0,5 u « pas une confiance », « fun » ou rubrique grosses cotes ; une mise écrite (« 3 % ») est reprise telle quelle.</p></div>`;
     return html;
   }
   /* Capture d'écran du pari : choisie avec le bouton, GLISSÉE sur la ligne d'ajout, ou COLLÉE (Ctrl+V) dans le champ du prono.
