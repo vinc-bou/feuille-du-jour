@@ -1019,7 +1019,8 @@
     const all3 = Object.entries(ACCTS).map(([k, a]) => [k, a, a.f(allBets)]);
     let html = `<div class="wal-accts">${all3.map(([k, a, w]) => {
       const pr = w.bank - APP_START, dn = w.rows.filter(x => x.v.result === 'won' || x.v.result === 'lost'), cl = w.rows.length ? (pr >= 0 ? 'res-won' : 'res-lost') : '';
-      return `<button class="wal-acc ${k === acct ? 'on' : ''}" data-acct="${k}"><div class="n">${a.n}</div><div class="b num ${cl}">${euro(w.bank)}</div>
+      return `<button class="wal-acc ${k === acct ? 'on' : ''}" data-acct="${k}" aria-pressed="${k === acct}"><div class="n">${a.n}</div>
+        <div class="wal-selection" aria-hidden="true">${k === acct ? '✓ Sélectionné' : ''}</div><div class="b num ${cl}">${euro(w.bank)}</div>
         <div class="s">${w.rows.length ? `<span class="${cl}">${sgn(pr)}</span> · ${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés` : 'aucun résultat'}${w.staked ? ` · <b class="${cl}" style="border:1px solid currentColor;border-radius:6px;padding:0 5px">ROI ${pr >= 0 ? '+' : ''}${t.num(pr / w.staked * 100, 1)} %</b>` : ''}` : 'pas encore de pari'}</div>
         <div class="d">${a.d}</div></button>`; }).join('')}</div>`;
     if (acct === 'mine') App.canaux.repair().then(async n => { if (n) { await App.engine.settleAll().catch(() => 0); render(); } }).catch(() => {});

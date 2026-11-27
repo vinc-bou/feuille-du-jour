@@ -585,3 +585,8 @@ html[data-theme="dark"] .pan, html[data-theme="dark"] .h3side > section, html[da
 .jp.hi { background: var(--soft-w); color: var(--win); } .jp.md { background: var(--soft-g); color: var(--gold); } .jp.lo { background: var(--soft-n); color: var(--muted); }
 .jc.weak { opacity: .62; }
 .jmore summary { cursor: pointer; color: var(--navy); font-size: 13px; margin: 4px 0; }
+.wal-acc[aria-pressed="true"] {
+  background: var(--panel) !important;
+  box-shadow: inset 0 3px var(--navy) !important;
+}
+.wal-selection { min-height: 18px; color: var(--navy); font-size: 12px; line-height: 18px; }
