@@ -556,6 +556,10 @@
 {
 "country": "Switzerland",
 "ch": "MySports Live (streaming)"
+},
+{
+"country": "Switzerland",
+"ch": "MySports (streaming, live.mysports.ch)"
 }
 ],
 "none": false,
@@ -568,7 +572,7 @@
 "https://www.mysports.ch/de/matches"
 ],
 "at": 1794381592.8670678,
-"stream_at": 1795706131.9455094
+"stream_at": 1795764162.1066313
 },
 "Denmark · Bambusa Kvindeligaen Women": {
 "fr": [],
@@ -639,6 +643,10 @@
 {
 "country": "Germany",
 "ch": "MagentaSport (streaming)"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming officiel, site et app)"
 }
 ],
 "none": false,
@@ -651,7 +659,7 @@
 "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1795706131.9455094
+"stream_at": 1795764162.1066313
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -910,7 +918,7 @@
 "https://www.spl.com.sa/en/broadcasters"
 ],
 "at": 1795159403.5519247,
-"stream_at": 1795706131.9455094
+"stream_at": 1795764162.1066313
 },
 "France · LNB": {
 "fr": [
@@ -1194,6 +1202,14 @@
 {
 "country": "Argentina",
 "ch": "DSports"
+},
+{
+"country": "Argentina",
+"ch": "TyC Sports Play (streaming)"
+},
+{
+"country": "Argentina",
+"ch": "125Live WTA Unlocked (streaming officiel)"
 }
 ],
 "none": false,
@@ -1202,10 +1218,11 @@
 "https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026",
 "https://www.lanacion.com.ar/deportes/tenis/wta-argentina-open-2026-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-nid22112026/",
 "https://prensalibreonline.com.ar/sociedad/wta-argentina-open-2026-arranca-este-lunes-con-diez-tenistas-locales",
-"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live"
+"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live",
+"https://www.radiodos.com.ar/217547-wta-125-argentina-open-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-femenino"
 ],
 "at": 1795504814.1292486,
-"stream_at": 1795706131.9455094
+"stream_at": 1795764162.1066313
 },
 "France · Coupe de France": {
 "fr": [
@@ -1332,5 +1349,142 @@
 ],
 "at": 1795591281.8898308,
 "stream_at": 1795619784.6982024
+},
+"Australia · A-League": {
+"fr": [],
+"other": [
+{
+"country": "Australia",
+"ch": "Paramount+ (streaming officiel)"
+}
+],
+"none": false,
+"sources": [
+"https://aleagues.com.au/more/where-to-watch-aleagues-mens",
+"https://www.fotmob.com/tv-guide/au/paramount%2B"
+],
+"at": 1795764162.1066313,
+"stream_at": 1795764162.1066313
+},
+"Poland · I Liga": {
+"fr": [],
+"other": [
+{
+"country": "Poland",
+"ch": "sport.tvp.pl / TVP Sport (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.meczyki.pl/newsy/pilka-nozna/betclic-1-liga-2026-27-gdzie-ogladac-transmisje-za-darmo-na-zywo/308611",
+"https://hdtvpolska.com/setki-meczow-polskich-lig-za-darmo-tvp-rozpoczyna-wielkie-transmisje/"
+],
+"at": 1795764162.1066313,
+"stream_at": 1795764162.1066313
+},
+"Cyprus · 1. Division": {
+"fr": [],
+"other": [
+{
+"country": "Cyprus",
+"ch": "Cytavision Sports 2"
+},
+{
+"country": "Cyprus",
+"ch": "CytavisionGo (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://gipedo.politis.com.cy/tv/1075353/oi-metadoseis-simera-paraskefi-2711",
+"https://epg.cyta.com.cy",
+"https://www.cyta.com.cy/multiview/en"
+],
+"at": 1795764162.1066313,
+"stream_at": 1795764162.1066313
+},
+"Austria · 2. Liga": {
+"fr": [],
+"other": [
+{
+"country": "Austria",
+"ch": "Laola1 (streaming, abonnement)"
+}
+],
+"none": false,
+"sources": [
+"https://fac.at/en/media/livestream/",
+"https://www.weekend.at/sport/bundesliga-tv-rechte-sky"
+],
+"at": 1795764162.1066313,
+"stream_at": 1795764162.1066313
+},
+"USA · NHL": {
+"fr": [
+"DAZN (NHL.TV)"
+],
+"other": [
+{
+"country": "USA",
+"ch": "Blue Note+ (streaming officiel)"
+},
+{
+"country": "USA",
+"ch": "ESPN app (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/",
+"https://www.nhl.com/blues/fans/where-to-watch"
+],
+"at": 1795764162.1066313,
+"stream_at": 1795764162.1066313
+},
+"NHL": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+}
+],
+"none": false,
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"at": 1795764162.1066313,
+"stream_at": 1795764162.1066313
+},
+"Switzerland · Challenge League": {
+"fr": [],
+"other": [
+{
+"country": "Switzerland",
+"ch": "blue Sport"
+}
+],
+"none": false,
+"sources": [
+"https://www.fotmob.com/en-GB/tv-guide/ch",
+"https://www.blueplus.ch/de/sport"
+],
+"at": 1795764162.1066313,
+"stream_at": 0
 }
 }
