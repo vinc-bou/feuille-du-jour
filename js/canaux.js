@@ -369,7 +369,10 @@ App.canaux = (() => {
   const gain = l => l.reduce((s, p) => s + mise(p) * (p.res === 'won' ? p.odd - 1 : p.res === 'lost' ? -1 : 0), 0);
   const done = l => l.filter(p => p.odd && (p.res === 'won' || p.res === 'lost'));
   const wl = l => { const x = done(l); return x.length ? `${x.filter(p => p.res === 'won').length}/${x.length}` : '–'; };
-  const cell = l => { const x = done(l); if (!x.length) return '<td class="n" style="color:var(--muted)">–</td>'; const g = gain(x); return `<td class="n"><b class="${g >= 0 ? 'res-won' : 'res-lost'}">${eur(g)}</b><div style="color:var(--muted);font-size:11.5px">${wl(x)} gagnés</div></td>`; };
+  // ROI = gain / total misé (pronos avec cote réglés), en petite case colorée
+  const roiOf = x => { const st = x.reduce((s, p) => s + mise(p), 0); return st ? Math.round(gain(x) / st * 100) : 0; };
+  const roiChip = x => { const r = roiOf(x); return `<span title="ROI : gain divisé par le total misé" style="display:inline-block;padding:1px 6px;border-radius:6px;font-size:11.5px;font-weight:700;border:1px solid currentColor" class="${r >= 0 ? 'res-won' : 'res-lost'}">ROI ${r >= 0 ? '+' : ''}${r} %</span>`; };
+  const cell = l => { const x = done(l); if (!x.length) return '<td class="n" style="color:var(--muted)">–</td>'; const g = gain(x); return `<td class="n"><b class="${g >= 0 ? 'res-won' : 'res-lost'}">${eur(g)}</b> ${roiChip(x)}<div style="color:var(--muted);font-size:11.5px">${wl(x)} gagnés</div></td>`; };
   const VERD = { suivre: ['✅ Bonne cote', 'res-won'], non: ['❌ Cote trop basse', 'res-lost'], mini: ['⏳ Cote à vérifier', ''], attendre: ['⏸ Attendre la compo', ''] };
 
   // publication réelle (message complet reçu du canal) : la ligne qui a donné le pari est surlignée
@@ -381,9 +384,9 @@ App.canaux = (() => {
       const rows = canals.map(cn => { const x = done(P.filter(p => p.canal === cn && +new Date(p.at) >= from)); return { cn, x, g: gain(x), st: x.reduce((s, p) => s + mise(p), 0) }; })
         .filter(r => r.x.length).sort((a, b) => b.g - a.g);
       if (!rows.length) return `<div class="kpi"><div class="l">👑 ${t}</div><div class="v" style="color:var(--muted)">–</div><div class="l">aucun prono réglé</div></div>`;
-      const k = rows[0], last = rows[rows.length - 1], roi = k.st ? Math.round(k.g / k.st * 100) : 0;
+      const k = rows[0], last = rows[rows.length - 1];
       return `<div class="kpi" title="${esc(rows.map((r, i) => `${i + 1}. ${r.cn} ${eur(r.g)} (${wl(r.x)})`).join('\n'))}"><div class="l">👑 ${t}</div><div class="v">${esc(k.cn)}</div>
-        <div class="l"><b class="${k.g >= 0 ? 'res-won' : 'res-lost'}">${eur(k.g)}</b> · ${roi >= 0 ? '+' : ''}${roi} % · ${wl(k.x)} gagnés</div>${rows.length > 1 ? `<div class="l">dernier : ${esc(last.cn)} ${eur(last.g)}</div>` : ''}</div>`;
+        <div class="l"><b class="${k.g >= 0 ? 'res-won' : 'res-lost'}">${eur(k.g)}</b> ${roiChip(k.x)} · ${wl(k.x)} gagnés</div>${rows.length > 1 ? `<div class="l">dernier : ${esc(last.cn)} ${eur(last.g)}</div>` : ''}</div>`;
     };
     return `<div class="kpis">${per.map(box).join('')}</div>`;
   }
@@ -416,8 +419,8 @@ App.canaux = (() => {
       <div class="kpis">
         <div class="kpi"><div class="l">Messages reçus</div><div class="v num">${c.n}</div></div>
         <div class="kpi"><div class="l">Pronos reconnus</div><div class="v num">${P.length}</div><div class="l">${withOdd.length} avec une cote · ${c.nr} non reconnus</div></div>
-        <div class="kpi"><div class="l">Tout suivre</div><div class="v num ${gain(done(P)) >= 0 ? 'res-won' : 'res-lost'}">${done(P).length ? eur(gain(done(P))) : '–'}</div><div class="l">${wl(P)} gagnés</div></div>
-        <div class="kpi"><div class="l">Seulement « Bonne cote »</div><div class="v num ${gain(done(P.filter(p => p.v === 'suivre'))) >= 0 ? 'res-won' : 'res-lost'}">${done(P.filter(p => p.v === 'suivre')).length ? eur(gain(done(P.filter(p => p.v === 'suivre')))) : '–'}</div><div class="l">${wl(P.filter(p => p.v === 'suivre'))} gagnés</div></div>
+        <div class="kpi"><div class="l">Tout suivre</div><div class="v num ${gain(done(P)) >= 0 ? 'res-won' : 'res-lost'}">${done(P).length ? eur(gain(done(P))) : '–'}</div><div class="l">${done(P).length ? roiChip(done(P)) + ' · ' : ''}${wl(P)} gagnés</div></div>
+        <div class="kpi"><div class="l">Seulement « Bonne cote »</div><div class="v num ${gain(done(P.filter(p => p.v === 'suivre'))) >= 0 ? 'res-won' : 'res-lost'}">${done(P.filter(p => p.v === 'suivre')).length ? eur(gain(done(P.filter(p => p.v === 'suivre')))) : '–'}</div><div class="l">${done(P.filter(p => p.v === 'suivre')).length ? roiChip(done(P.filter(p => p.v === 'suivre'))) + ' · ' : ''}${wl(P.filter(p => p.v === 'suivre'))} gagnés</div></div>
       </div>
       ${kings(P, canals)}
       <table class="mini"><tr style="color:var(--muted)"><td>Canal</td><td class="n">Pronos</td><td class="n">Avec cote</td><td class="n">Tout suivre</td><td class="n">Seulement « Bonne cote »</td><td class="n">Les « Cote trop basse »</td></tr>
