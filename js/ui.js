@@ -884,9 +884,30 @@
   const appWallet = allBets => runWallet(allBets.filter(v => v.app), appOdd);
   const blindWallet = allBets => runWallet(allBets.filter(v => v.blind && v.type === 'B'), estOdd);
   const mineWallet = allBets => runWallet(allBets.filter(v => v.played && v.type === 'B'), estOdd, true);
+  /* Mise apprise (Kelly prudent) : la mise suit l'avantage du pari (chance × cote) au lieu d'être toujours 3 %.
+     Kelly = (p × cote − 1) / (cote − 1). L'app en joue une fraction K qui APPREND de ses propres résultats passés
+     (jamais des paris pas encore joués) : si ses chances se réalisent moins souvent que prévu, ses mises baissent ; si elles
+     se vérifient sur beaucoup de paris, elles montent un peu. K part de 0,25 (quart de Kelly), entre 0,10 et 0,50 ;
+     mise entre 1 % et 6 % du solde du matin. */
+  const STK = { K0: 0.25, KMIN: 0.10, KMAX: 0.50, MIN: 0.01, MAX: 0.06, PRIOR: 80 };
+  function stakeLearner() {
+    let n = 0, sp = 0, w = 0;
+    const ratio = () => (w + STK.PRIOR) / (sp + STK.PRIOR); // réalisé / prévu, tiré vers 1 tant qu'il y a peu de paris
+    return {
+      frac(p, odd) {
+        const r = ratio(), q = Math.min(0.97, p * r);
+        const kel = odd > 1 ? (q * odd - 1) / (odd - 1) : 0;
+        const K = Math.max(STK.KMIN, Math.min(STK.KMAX, STK.K0 * (1 + 4 * (r - 1)) * (n >= 300 ? 1.4 : n >= 100 ? 1.15 : 1)));
+        return { f: Math.max(STK.MIN, Math.min(STK.MAX, K * kel)), K, r, q, kel };
+      },
+      learn(rows) { rows.forEach(x => { if (x.v.result !== 'won' && x.v.result !== 'lost' || !(x.v.bet.p > 0)) return; n++; sp += x.v.bet.p; w += x.v.result === 'won' ? 1 : 0; }); },
+      state() { return { n, r: ratio() }; }
+    };
+  }
   function runWallet(list, oddOf, own = false) {
     const days = Object.entries(groupBy(list, v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
     let bank = APP_START, staked = 0, inPlay = 0;
+    const L = stakeLearner();
     const curve = [], rows = [];
     days.forEach(([day, l], i) => {
       if (!i) curve.push([keyDate(day).getTime() - 1, bank]);
@@ -894,18 +915,19 @@
       let g = 0;
       l.sort((a, b) => a.bet.ts - b.bet.ts).forEach(v => {
         // mon compte : la mise que j'ai vraiment jouée quand je l'ai indiquée, sinon 3 % du solde du matin
-        const stake = own && v.mise > 0 ? v.mise : Math.max(1, Math.round(start * APP_FRAC * 100) / 100);
-        const odd = oddOf(v);
+        const odd = oddOf(v), sk = L.frac(v.bet.p || 0, odd);
+        const stake = own && v.mise > 0 ? v.mise : Math.max(1, Math.round(start * sk.f * 100) / 100);
         const gain = v.result === 'won' ? stake * (odd - 1) : v.result === 'lost' ? -stake : 0;
         if (v.result === 'won' || v.result === 'lost') staked += stake;
         if (v.result === null) inPlay += stake;
         g += gain;
-        rows.push({ v, stake, odd, gain, day });
+        rows.push({ v, stake, odd, gain, day, sk });
       });
+      L.learn(rows.filter(x => x.day === day)); // le jour terminé sert aux mises des jours suivants
       bank += g;
       curve.push([keyDate(day).getTime() + 18 * 3600000, bank]);
     });
-    return { bank, staked, inPlay, curve, rows, days: days.map(d0 => d0[0]) };
+    return { bank, staked, inPlay, curve, rows, days: days.map(d0 => d0[0]), learn: L.state() };
   }
   // ligne d'un pari de portefeuille (colonnes fixes, identiques pour tous les jours et tous les comptes)
   function appBetRow(x, acct = 'app') {
@@ -925,7 +947,7 @@
       <td><div class="lbl">${esc(App.fr.label(b.label))}</div><div class="sub">${esc(App.fr.label(b.matchName))}${SP[b.sport] && !v.manual ? ` · ${esc(SP[b.sport])}` : ''}${b.comp && !v.src ? ` · ${esc(App.fr.comp(b.comp))}` : ''}</div></td>
       <td class="hk">${kind}</td>
       <td class="n" title="${b.wx ? 'Vraie cote Winamax' : 'Cote Winamax estimée (pas de relevé pour ce pari)'}">${b.wx || acct === 'app' ? '' : '≈ '}${t.num(x.odd, 2)}</td>
-      <td class="n hk">${acct === 'mine' ? `<input class="mise-in num" type="number" inputmode="decimal" min="0" step="0.5" value="${x.stake.toFixed(2)}" data-mise="${esc(v._k)}" title="Ma mise réelle (modifiable)${v.mise > 0 ? '' : ' : par défaut 3 % du solde du matin'}"> €` : euro(x.stake)}</td><td class="n">${res}</td><td class="n">${act}</td></tr>`
+      <td class="n hk">${acct === 'mine' ? `<input class="mise-in num" type="number" inputmode="decimal" min="0" step="0.5" value="${x.stake.toFixed(2)}" data-mise="${esc(v._k)}" title="Ma mise réelle (modifiable)${v.mise > 0 ? '' : ' : par défaut la mise apprise de l’app'}"> €` : `<span title="${x.sk ? `Mise apprise : ${t.num(x.sk.f * 100, 1)} % du solde · avantage ${t.num((x.sk.q * x.odd - 1) * 100, 1)} % · fraction de Kelly ${t.num(x.sk.K, 2)}` : ''}">${euro(x.stake)}</span>`}</td><td class="n">${res}</td><td class="n">${act}</td></tr>`
       + (state.hopen === k && (!v.manual || v.shot) ? `<tr class="hdetail"><td colspan="7">${histDetail(v)}${acct === 'app' && v.app.kind === 'valeur' && v.app.pm ? `<p class="why"><b>Pourquoi l’app le joue</b>Les bookmakers lui donnent ${t.pct(v.app.pm)} de chances, le calcul de l’app ${t.pct(b.p)} : la cote proposée paie plus que le risque réel.</p>` : ''}</td></tr>` : '');
   }
   // « Et si l'app jouait tous ses pronostics ? » : 1 € sur chaque pari de la sélection, à la VRAIE cote Winamax (relevé du matin)
@@ -949,7 +971,7 @@
   const ACCTS = {
     mine: { n: 'Mon compte', f: mineWallet, d: 'Mes paris joués : Analyste, canaux et mes propres pronos',
       empty: 'Aucun pari joué pour l’instant. Cochez « Je le joue » dans la Sélection, le portefeuille ou l’onglet Canaux, ou ajoutez votre prono ci-dessus.',
-      recap: 'Pour comparer à armes égales avec l’app, ce compte part de 100 € et mise 3 % de son solde du matin sur chaque pari, à la vraie cote Winamax (≈ : cote estimée).' },
+      recap: 'Pour comparer à armes égales avec l’app, ce compte part de 100 € et, sauf mise réelle indiquée, mise comme l’app : plus quand l’avantage est grand, moins quand il est mince (de 1 % à 6 % du solde du matin), à la vraie cote Winamax (≈ : cote estimée).' },
     app: { n: 'L’app avec la cote', f: appWallet, d: 'Joue si sa chance × la vraie cote Winamax dépasse 1,05',
       empty: 'L’app n’a encore joué aucun pari. Elle choisit les siens à chaque analyse.',
       recap: 'Au plus 3 « bonnes cotes » et 3 « sûrs » par jour, seulement si sa probabilité multipliée par la <b>vraie cote Winamax</b> du matin dépasse 1,05. Sans avantage, elle ne joue pas. Jamais un match commencé, un match piège ou un match analysé seulement par les cotes.' },
@@ -974,7 +996,7 @@
       <button class="btn go" data-myadd>Ajouter</button></div>
       <p class="muted" style="margin:4px 0 0;font-size:12px">Oublié hier ? Choisis la date du jour où tu l’as joué : le pari est alors marqué « ajouté après coup ». L’analyse de l’app sur le match s’affiche en cliquant sur le pari.</p>${state.myMsg ? `<p class="wal-msg">${esc(state.myMsg)}</p>` : ''}${state.myAsk ? `<div class="wal-ask">${state.myAsk.ask.map((c, i) => `<button class="wal-play" data-mychoix="${i}">${esc(c.n)}${c.team ? ` <span class="muted">(${esc(c.team)})</span>` : ''}</button>`).join('')}<button class="wal-play del" data-mychoix="-1">Aucun</button></div>` : ''}`;
     const s = all3.find(x => x[0] === acct)[2], profit = s.bank - APP_START;
-    html += `<div class="sect"><h3>${A.n}</h3><p class="recap">${s.rows.length ? `Départ ${euro(APP_START)} le ${esc(longDate(keyDate(s.days[0])))}. ` : ''}${A.recap}</p></div>`;
+    html += `<div class="sect"><h3>${A.n}</h3><p class="recap">${s.rows.length ? `Départ ${euro(APP_START)} le ${esc(longDate(keyDate(s.days[0])))}. ` : ''}${A.recap}</p>${s.learn && s.learn.n ? `<p class="recap" style="margin-top:6px"><b>Mises apprises</b> : sur ${s.learn.n} paris terminés, ses chances se sont réalisées à ${t.num(s.learn.r * 100, 0)} % de ce qu’elle prévoyait (tiré vers 100 % tant qu’il y a peu de paris). ${s.learn.r < 0.97 ? 'Elle a donc réduit ses mises.' : s.learn.r > 1.03 ? 'Elle a donc un peu augmenté ses mises.' : 'Ses mises restent prudentes (quart de Kelly).'} La mise grandit avec l’avantage du pari, de 1 % à 6 % du solde.</p>` : ''}</div>`;
     if (!s.rows.length) return html + `<div class="empty">${A.empty}</div>`;
     const done = s.rows.filter(x => x.v.result === 'won' || x.v.result === 'lost'), won = done.filter(x => x.v.result === 'won').length;
     const cl = profit >= 0 ? 'res-won' : 'res-lost';
