@@ -220,8 +220,43 @@ def fit(rows):
     return a, max(0.3, min(1.7, b))
 
 
+# Mémoire qui s'allonge : 14 jours au départ (26/11/2026), puis +1 jour par jour écoulé, jusqu'à 365 jours.
+# Les paris réglés de chaque jour sont rangés (en-ligne/calib-rows/AAAAMMJJ.json) car les analyses de plus de 14 jours sont effacées.
+LEARN_START, LEARN_MAX = '20261126', 365
+
+
+def window_days():
+    t0 = time.mktime(time.strptime(LEARN_START, '%Y%m%d'))
+    return min(LEARN_MAX, 14 + max(0, int((time.time() - t0) // 86400)))
+
+
+def remembered(fresh):
+    d = os.path.join(RES, 'calib-rows')
+    os.makedirs(d, exist_ok=True)
+    by = {}
+    for day, g, p, y in fresh:
+        by.setdefault(day, []).append([g, round(p, 4), y])
+    for day, l in by.items():  # réécrit chaque nuit : les résultats arrivés en retard complètent le jour
+        json.dump(l, open(os.path.join(d, day + '.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    W = window_days()
+    lim = time.strftime('%Y%m%d', time.gmtime(time.time() - W * 86400))
+    rows = list(fresh)
+    for f in sorted(glob.glob(os.path.join(d, '2*.json'))):
+        day = os.path.basename(f)[:8]
+        if day in by:
+            continue
+        if day < lim:
+            os.remove(f)  # au-delà de la mémoire maximale
+            continue
+        try:
+            rows += [(day, g, float(p), int(y)) for g, p, y in json.load(open(f, encoding='utf-8'))]
+        except Exception:
+            pass
+    return rows, W
+
+
 def learn():
-    rows = learn_rows()
+    rows, W = remembered(learn_rows())
     days = sorted({r[0] for r in rows})
     cut = days[int(len(days) * 0.7)] if len(days) >= 4 else None
     groups, out = {}, {}
@@ -245,7 +280,7 @@ def learn():
         else:
             res['why'] = f'trop peu de paris ({n} sur {MIN_N})' if n < MIN_N else 'pas assez de jours'
         out[g] = res
-    return {'n': len(rows), 'days': len(days), 'groups': out}
+    return {'n': len(rows), 'days': len(days), 'window': W, 'groups': out}
 
 
 def main():
@@ -268,7 +303,7 @@ def main():
     arch = os.path.join(RES, 'calib-archive')
     os.makedirs(arch, exist_ok=True)
     json.dump({'at': res['at'], 'learn': L}, open(os.path.join(arch, day(pt) + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(f"apprentissage : {L['n']} paris réglés sur {L['days']} jours, {len(ok)} corrections retenues sur {len(L['groups'])} groupes")
+    print(f"apprentissage : {L['n']} paris réglés sur {L['days']} jours (mémoire {L['window']} j), {len(ok)} corrections retenues sur {len(L['groups'])} groupes")
     json.dump(res, open(os.path.join(RES, 'calib.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f"calib.json : les deux marquent, {len(rows)} matchs, points {res['btts']['pts']}")
 
