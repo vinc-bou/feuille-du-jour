@@ -626,3 +626,6 @@ html[data-theme="dark"] .actog button.on { color: #10161c; }
 
 .tk-go { cursor: pointer; border-radius: 3px; padding: 0 4px; margin: 0 -4px; }
 .tk-go:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+.tape { user-select: none; -webkit-user-select: none; }
+.tk-go { touch-action: manipulation; }

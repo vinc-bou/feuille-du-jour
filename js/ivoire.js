@@ -15,6 +15,9 @@
       <div class="tp-date" id="ivcd"></div><div class="tp-run"><div class="tp-track" id="ivtr"></div></div><div class="tp-st" id="ivst"></div>
       <button class="tp-theme" id="ivth" type="button" title="Changer l’apparence">${root.dataset.theme === 'dark' ? 'Jour' : 'Nuit'}</button></div>`;
     document.body.prepend(el);
+    // cotes qui défilent : ouverture au relâchement de la souris (le texte bouge, le « clic » classique se perd)
+    el.addEventListener('pointerup', e => { const g = e.target.closest && e.target.closest('.tk-go'); if (g && window.App && App.ui && App.ui.open) { e.preventDefault(); App.ui.open(g.dataset.openbet); } });
+    el.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tk-go')) { e.stopPropagation(); e.preventDefault(); } }, true);
     // « Bonjour vinc » (avec l'écusson du club) tout à gauche du bandeau
     const wm = document.querySelector('.top .wordmark'); if (wm) { wm.classList.add('ivgreet'); el.querySelector('.tape-in').prepend(wm); }
     const ck = el.querySelector('#ivck'), cd = el.querySelector('#ivcd'), o = { timeZone: 'Europe/Paris' };

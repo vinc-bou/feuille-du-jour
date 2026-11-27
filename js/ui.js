@@ -1708,7 +1708,7 @@ ${App.compte.html()}
   window.addEventListener('popstate', () => { if (state.sheet) closeSheet(true); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sheet) closeSheet(); });
   async function render() { await renderView(); if (state.sheet) renderSheet(); upgradeBadges(); }
-  App.ui = { faceFallback, render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }), result: () => state.result,
+  App.ui = { open: id => { if (findBet(id)) openSheet({ bet: id }); }, faceFallback, render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }), result: () => state.result,
     find: id => state.result && !state.result.replay ? state.result.analyses.find(x => String(x.match.id) === String(id)) : null,
     openMatch: id => openSheet({ match: 'm' + id }),
     detail: a => detailHtml(a, null), teams: a => teamsHtml(a) };
