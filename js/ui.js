@@ -962,7 +962,7 @@
     let html = `<div class="wal-accts">${all3.map(([k, a, w]) => {
       const pr = w.bank - APP_START, dn = w.rows.filter(x => x.v.result === 'won' || x.v.result === 'lost'), cl = w.rows.length ? (pr >= 0 ? 'res-won' : 'res-lost') : '';
       return `<button class="wal-acc ${k === acct ? 'on' : ''}" data-acct="${k}"><div class="n">${a.n}</div><div class="b num ${cl}">${euro(w.bank)}</div>
-        <div class="s">${w.rows.length ? `<span class="${cl}">${sgn(pr)}</span> · ${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés` : 'aucun résultat'}${w.staked ? ` · ${pr >= 0 ? '+' : ''}${t.num(pr / w.staked * 100, 1)} % des mises` : ''}` : 'pas encore de pari'}</div>
+        <div class="s">${w.rows.length ? `<span class="${cl}">${sgn(pr)}</span> · ${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés` : 'aucun résultat'}${w.staked ? ` · <b class="${cl}" style="border:1px solid currentColor;border-radius:6px;padding:0 5px">ROI ${pr >= 0 ? '+' : ''}${t.num(pr / w.staked * 100, 1)} %</b>` : ''}` : 'pas encore de pari'}</div>
         <div class="d">${a.d}</div></button>`; }).join('')}</div>`;
     if (acct === 'mine') App.canaux.repair().then(async n => { if (n) { await App.engine.settleAll().catch(() => 0); render(); } }).catch(() => {});
     if (acct === 'mine') html += `<div class="wal-add"><textarea id="myp-txt" rows="1" placeholder="Mon prono, comme dans un canal : « Lens gagne @1.85 », « Arsenal - Dortmund +2.5 buts » — ou dépose une capture du pari : je lis le texte pour toi" autocomplete="off"></textarea>
@@ -978,7 +978,8 @@
     const cl = profit >= 0 ? 'res-won' : 'res-lost';
     html += `<div class="wal-top"><div class="wal-stats">
         <div class="wal-stat"><div class="l">Solde</div><div class="v num ${cl}">${euro(s.bank)}</div><div class="x">départ ${euro(APP_START)}</div></div>
-        <div class="wal-stat"><div class="l">Gain / perte</div><div class="v num ${cl}">${sgn(profit)}</div><div class="x">${profit >= 0 ? '+' : ''}${t.num(profit / APP_START * 100, 1)} % du capital${s.staked ? ` · ${profit >= 0 ? '+' : ''}${t.num(profit / s.staked * 100, 1)} % des ${euro(s.staked)} misés` : ''}</div></div>
+        <div class="wal-stat"><div class="l">Gain / perte</div><div class="v num ${cl}">${sgn(profit)}</div><div class="x">${profit >= 0 ? '+' : ''}${t.num(profit / APP_START * 100, 1)} % du capital</div></div>
+        <div class="wal-stat" title="ROI : gain divisé par le total misé"><div class="l">ROI</div><div class="v num ${cl}">${s.staked ? `${profit >= 0 ? '+' : ''}${t.num(profit / s.staked * 100, 1)} %` : '–'}</div><div class="x">${s.staked ? `sur ${euro(s.staked)} misés` : 'aucune mise'}</div></div>
         <div class="wal-stat"><div class="l">Paris gagnés</div><div class="v num">${done.length ? `${won}/${done.length}` : '–'}</div><div class="x">${done.length ? `${t.pct(won / done.length)} de réussite` : 'aucun résultat'}</div></div>
         <div class="wal-stat"><div class="l">En jeu</div><div class="v num">${euro(s.inPlay)}</div><div class="x">${s.rows.filter(x => x.v.result === null).length} pari(s) en attente</div></div>
       </div><div class="wal-curve">${curveSvg(s.curve, APP_START) || '<div class="res-void" style="padding:40px 0;text-align:center">La courbe apparaîtra après le deuxième jour.</div>'}</div></div>`;
