@@ -373,6 +373,20 @@ App.canaux = (() => {
   const VERD = { suivre: ['✅ Bonne cote', 'res-won'], non: ['❌ Cote trop basse', 'res-lost'], mini: ['⏳ Cote à vérifier', ''], attendre: ['⏸ Attendre la compo', ''] };
 
   // publication réelle (message complet reçu du canal) : la ligne qui a donné le pari est surlignée
+  // 👑 Roi des canaux : le plus de gain en unités (pronos avec cote, réglés) sur la période ; rendement et bilan affichés
+  function kings(P, canals) {
+    const now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
+    const per = [['Cette semaine', +mon], ['Ce mois', +new Date(now.getFullYear(), now.getMonth(), 1)], ['Depuis le début', 0]];
+    const box = ([t, from]) => {
+      const rows = canals.map(cn => { const x = done(P.filter(p => p.canal === cn && +new Date(p.at) >= from)); return { cn, x, g: gain(x), st: x.reduce((s, p) => s + mise(p), 0) }; })
+        .filter(r => r.x.length).sort((a, b) => b.g - a.g);
+      if (!rows.length) return `<div class="kpi"><div class="l">👑 ${t}</div><div class="v" style="color:var(--muted)">–</div><div class="l">aucun prono réglé</div></div>`;
+      const k = rows[0], last = rows[rows.length - 1], roi = k.st ? Math.round(k.g / k.st * 100) : 0;
+      return `<div class="kpi" title="${esc(rows.map((r, i) => `${i + 1}. ${r.cn} ${eur(r.g)} (${wl(r.x)})`).join('\n'))}"><div class="l">👑 ${t}</div><div class="v">${esc(k.cn)}</div>
+        <div class="l"><b class="${k.g >= 0 ? 'res-won' : 'res-lost'}">${eur(k.g)}</b> · ${roi >= 0 ? '+' : ''}${roi} % · ${wl(k.x)} gagnés</div>${rows.length > 1 ? `<div class="l">dernier : ${esc(last.cn)} ${eur(last.g)}</div>` : ''}</div>`;
+    };
+    return `<div class="kpis">${per.map(box).join('')}</div>`;
+  }
   function detail(p) {
     if (!p.texte) return '';
     const key = String(p.line || '').trim().slice(0, 60);
@@ -405,6 +419,7 @@ App.canaux = (() => {
         <div class="kpi"><div class="l">Tout suivre</div><div class="v num ${gain(done(P)) >= 0 ? 'res-won' : 'res-lost'}">${done(P).length ? eur(gain(done(P))) : '–'}</div><div class="l">${wl(P)} gagnés</div></div>
         <div class="kpi"><div class="l">Seulement « Bonne cote »</div><div class="v num ${gain(done(P.filter(p => p.v === 'suivre'))) >= 0 ? 'res-won' : 'res-lost'}">${done(P.filter(p => p.v === 'suivre')).length ? eur(gain(done(P.filter(p => p.v === 'suivre')))) : '–'}</div><div class="l">${wl(P.filter(p => p.v === 'suivre'))} gagnés</div></div>
       </div>
+      ${kings(P, canals)}
       <table class="mini"><tr style="color:var(--muted)"><td>Canal</td><td class="n">Pronos</td><td class="n">Avec cote</td><td class="n">Tout suivre</td><td class="n">Seulement « Bonne cote »</td><td class="n">Les « Cote trop basse »</td></tr>
       ${canals.map(cn => { const l = P.filter(p => p.canal === cn); return `<tr><td><b>${esc(cn)}</b></td><td class="n">${l.length}</td><td class="n">${l.filter(p => p.odd).length}</td>${cell(l)}${cell(l.filter(p => p.v === 'suivre'))}${cell(l.filter(p => p.v === 'non'))}</tr>`; }).join('')}
       </table>
