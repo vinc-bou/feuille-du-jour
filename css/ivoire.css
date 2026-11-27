@@ -89,7 +89,7 @@ mark.cl, .spb.butmark { background: var(--soft-g) !important; color: inherit !im
 
 /* ---------- bandeau de cotation (heure, date, cotes qui bougent) ---------- */
 .tape { position: sticky; top: 0; z-index: 60; background: #141518; color: #e9e4d8; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; border-bottom: 1px solid #000; }
-.tape-in { max-width: 1400px; margin: 0 auto; padding: 0 32px; height: 32px; display: flex; align-items: center; gap: 20px; }
+.tape-in { max-width: none; margin: 0; padding: 0 32px; height: 32px; display: flex; align-items: center; gap: 20px; }
 .tp-time { display: flex; align-items: center; gap: 8px; }
 .tp-clock { font-size: 14.5px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
 .tp-tz { color: #8d887d; font-size: 10.5px; }
@@ -124,7 +124,7 @@ mark.cl, .spb.butmark { background: var(--soft-g) !important; color: inherit !im
   #tabs .prosecutor-link { color: var(--gold) !important; }
   .ivbar { position: absolute; left: 0; bottom: 0; height: 1px; background: var(--text); transition: transform .35s var(--ease), width .35s var(--ease); pointer-events: none; }
   .top { position: static !important; background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-bottom: 1px solid var(--line) !important; padding: 12px 32px !important; }
-  main#view { max-width: 1400px; margin: 0 auto; padding: 22px 32px 48px; width: 100%; }
+  main#view { max-width: none; margin: 0; padding: 22px 32px 48px; width: 100%; }
 }
 .top .wordmark { font: 400 22px/1.1 var(--serif) !important; text-transform: none !important; letter-spacing: -.01em !important; }
 .top .clock, .top > .clock { display: none !important; }
@@ -196,3 +196,19 @@ html[data-theme="dark"] .hero .hbg img { opacity: .06 !important; }
   .hero .why { font-size: 15.5px !important; }
   .hero .tvchip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+/* pleine largeur, écussons en couleur et bien rangés */
+.hero .hbg { display: none !important; }
+.hero { grid-template-columns: minmax(0, 1fr) auto !important; }
+.hero .ringbox { max-width: 280px; }
+.hero .ringbox .tvchip, .hero .tvchip { white-space: normal !important; max-width: 280px; }
+.hteams { flex-wrap: nowrap !important; gap: 16px !important; margin: 18px 0 8px !important; }
+.hteam { white-space: nowrap; gap: 12px !important; }
+.hero .crest { width: 54px !important; height: 54px !important; }
+.crest, .crest img, .cr img, img.flag, .hteam img { filter: none !important; opacity: 1 !important; }
+.crest { box-shadow: none !important; }
+.cardh { font: 400 19px var(--serif) !important; text-transform: none !important; letter-spacing: 0 !important; }
+.cardh .r { font: 400 12px var(--body) !important; }
+.sh h2 { font: 400 22px var(--serif) !important; text-transform: none !important; letter-spacing: 0 !important; }
+@media (min-width: 1700px) { .home { grid-template-columns: minmax(0, 1fr) 360px 360px !important; } }
+@media (max-width: 860px) { .hteams { flex-wrap: wrap !important; } .hero .crest { width: 40px !important; height: 40px !important; } .hero .ringbox { max-width: none; } }
