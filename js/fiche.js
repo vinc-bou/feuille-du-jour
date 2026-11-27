@@ -327,7 +327,8 @@ App.fiche = (() => {
     const [wh, wa] = await Promise.all([teamWheel(hName).catch(() => null), teamWheel(aName).catch(() => null)]);
     // duel : une ligne par statistique, barre de l'équipe à domicile à gauche, de l'équipe à l'extérieur à droite (rang converti 0-100)
     const duel = () => {
-      if (!wh && !wa) return '<p class="why">Statistiques des deux équipes indisponibles sur FotMob.</p>';
+      // une équipe absente de FotMob : pas de tableau à moitié vide, on le dit clairement
+      if (!wh || !wa) { const miss = !wh ? hName : aName; return `<p class="why">Statistiques de comparaison indisponibles : ${esc(miss)} n’est pas suivie par FotMob (souvent un championnat secondaire). L’analyse ci-dessous reste valable.</p>`; }
       const labels = TW.map(x => x[1]).filter(t => (wh && wh.items.some(i => i.t === t)) || (wa && wa.items.some(i => i.t === t)));
       const val = (w, t) => { const it = w && w.items.find(i => i.t === t); return it ? Math.round(it.v) : null; };
       const side = (v, o, r) => { const better = v != null && o != null && v > o;
