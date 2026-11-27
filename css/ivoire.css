@@ -2,8 +2,8 @@
    Chargé APRÈS style.css : il ne change que l'apparence (couleurs, polices, filets, barre du haut).
    Jour = ivoire et encre ; Nuit (html[data-theme="dark"]) = encre claire sur anthracite. Un seul signal rare : l'or. */
 :root {
-  --bg: #f7f4ee; --panel: #fbf9f5; --card: #fbf9f5; --card2: #f2eee6;
-  --line: #e2ddd2; --line2: #ebe7de;
+  --bg: #e6e0d4; --panel: #fbf9f5; --card: #fbf9f5; --card2: #f2eee6;
+  --line: #d9d2c4; --line2: #e4ded2;
   --text: #17181b; --muted: #75736d; --dim: #a29e95;
   --accent: #a07c35; --gold: #a07c35; --win: #2f6b4f; --loss: #9b3b32; --live: #b4432f;
   --ink2: #3a3c41; --rule2: #d6d0c3; --hover: #f1ede4;
@@ -248,3 +248,11 @@ html[data-theme="dark"] .hero .hbg img { opacity: .06 !important; }
 }
 @media (min-width: 861px) and (max-width: 1500px) { .logo { font-size: 25px !important; padding: 9px 15px 10px !important; } }
 @media (max-width: 860px) { .tape .ivgreet { font-size: 13.5px !important; padding-right: 10px; } .tape .ivgreet .refresh { display: none; } .top { top: 36px !important; } }
+
+/* jour : fond sable plus soutenu, cases ivoire qui ressortent */
+html:not([data-theme="dark"]) .card, html:not([data-theme="dark"]) .hc, html:not([data-theme="dark"]) .kpis > *, html:not([data-theme="dark"]) .kpi,
+html:not([data-theme="dark"]) .wal-stat, html:not([data-theme="dark"]) .wal-acc, html:not([data-theme="dark"]) .surprises, html:not([data-theme="dark"]) .alerts {
+  box-shadow: 0 1px 2px rgba(40, 32, 18, .06), 0 6px 18px -10px rgba(40, 32, 18, .18) !important; }
+html:not([data-theme="dark"]) .rail { background: #efeae0 !important; }
+/* cartes de paris : la chaîne TV ne vole plus la place du pari */
+.card.bc .tvchip { max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap !important; flex: 0 1 auto; min-width: 0; }
