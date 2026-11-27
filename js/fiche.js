@@ -116,7 +116,7 @@ App.fiche = (() => {
   // roue à parts (« pizza ») : une part par statistique, longueur et couleur = centile face aux joueurs du même poste
   function pizza(items, size = 340) {
     const n = items.length; if (n < 4) return '';
-    const C = size / 2, R0 = 14, R = C - 58, col = v => v >= 80 ? '#1fd082' : v >= 60 ? '#5fca5b' : v >= 40 ? '#a5c93a' : v >= 20 ? '#f0a531' : '#ef5b5b';
+    const C = size / 2, R0 = 14, R = C - 58, col = v => v >= 80 ? '#2f7a57' : v >= 60 ? '#5f9c74' : v >= 40 ? '#c9a45c' : v >= 20 ? '#d08a52' : '#b94e42';
     const pt = (a, r) => [C + Math.cos(a) * r, C + Math.sin(a) * r].map(x => x.toFixed(1));
     const step = 2 * Math.PI / n, a0 = -Math.PI / 2;
     const wedge = (i, r) => { const s0 = a0 + i * step + 0.01, s1 = a0 + (i + 1) * step - 0.01, [x0, y0] = pt(s0, r), [x1, y1] = pt(s1, r), [u0, v0] = pt(s0, R0), [u1, v1] = pt(s1, R0);
@@ -309,7 +309,13 @@ App.fiche = (() => {
     ['touches_in_opp_box_team', 'Ballons dans la surface'], ['possession_percentage_team', 'Possession'], ['accurate_pass_team', 'Passes réussies'], ['poss_won_att_3rd_team', 'Pressing haut'],
     ['_set_piece_goals_team', 'Buts sur coup franc / corner'], ['goals_conceded_team_match', 'Défense (buts encaissés)'], ['expected_goals_conceded_team', 'Défense (xG concédés)'], ['clean_sheet_team', 'Matchs sans encaisser']];
   async function teamWheel(name) {
-    const s = best(await suggest(name, 'team'), name); if (!s) return null;
+    let s = best(await suggest(name, 'team'), name);
+    if (!s) { // « KV Kortrijk », « Çaykur Rizespor » : on réessaie sans le préfixe du club, puis avec le dernier mot
+      const short = String(name).replace(/^(FC|KV|KRC|SC|AC|AS|SV|VfB|VfL|CF|CD|RC|US|SS|SK|FK|NK|HNK|GNK|KAA|KAS|RSC|AZ)\s+/i, '').replace(/\s+(FC|SC|CF|AFC|SK)$/i, '').trim();
+      if (short !== name) s = best(await suggest(short, 'team'), short);
+      if (!s) { const last = short.split(/\s+/).pop(); if (last && last.length > 3) s = (await suggest(last, 'team'))[0]; }
+    }
+    if (!s) return null;
     const j = await fm(`data/teams?id=${s.id}`); if (!j || !j.stats) return null;
     const T = ((j.table || [])[0] || {}).data || {}, tb = T.table || (T.tables && T.tables.find(x => (x.table.all || []).some(r => r.id === +s.id)) || {}).table || {};
     const N = (tb.all || []).length || 20, by = new Map((j.stats.teams || []).map(x => [x.stat, x.participant]));
@@ -319,7 +325,18 @@ App.fiche = (() => {
   const pct0 = v => v == null ? '–' : Math.round(v) + ' %';
   async function face(hName, aName, ffH, ffA) {
     const [wh, wa] = await Promise.all([teamWheel(hName).catch(() => null), teamWheel(aName).catch(() => null)]);
-    const col = w => w ? `<div><div class="fcn">${img(TL(w.id))}${esc(w.name)}</div>${pizza(w.items, 300)}</div>` : `<div><p class="why">Roue indisponible.</p></div>`;
+    // duel : une ligne par statistique, barre de l'équipe à domicile à gauche, de l'équipe à l'extérieur à droite (rang converti 0-100)
+    const duel = () => {
+      if (!wh && !wa) return '<p class="why">Statistiques des deux équipes indisponibles sur FotMob.</p>';
+      const labels = TW.map(x => x[1]).filter(t => (wh && wh.items.some(i => i.t === t)) || (wa && wa.items.some(i => i.t === t)));
+      const val = (w, t) => { const it = w && w.items.find(i => i.t === t); return it ? Math.round(it.v) : null; };
+      const side = (v, o, r) => { const better = v != null && o != null && v > o;
+        return `<div class="dside ${r ? 'r' : ''} ${better ? 'up' : ''}"><b class="num">${v == null ? '–' : v}</b><span class="dbar"><i style="width:${v == null ? 0 : Math.max(3, v)}%"></i></span></div>`; };
+      const head = (w, n) => `<span class="dteam">${w ? img(TL(w.id)) : ''}${esc((w && w.name) || n)}</span>`;
+      return `<div class="duel"><div class="dhead">${head(wh, hName)}<span class="dvs">rang dans son championnat · 100 = le meilleur</span>${head(wa, aName)}</div>
+        ${labels.map(t => { const vh = val(wh, t), va = val(wa, t); return `<div class="drow">${side(vh, va, false)}<div class="dlab">${esc(t)}</div>${side(va, vh, true)}</div>`; }).join('')}
+        ${!wh || !wa ? `<p class="muted" style="font-size:12px;margin-top:8px">${esc(!wh ? hName : aName)} : statistiques introuvables sur FotMob.</p>` : ''}</div>`;
+    };
     // ligne du tableau : [libellé, valeur dom., valeur ext., format, meilleur = 'hi' | 'lo' | '']
     const R = (t, x, y, f = v => n1(v, 2), best = 'hi') => { const ok = x != null && y != null && x !== y && best;
       const gx = ok && (best === 'hi' ? x > y : x < y), gy = ok && !gx;
@@ -343,7 +360,7 @@ App.fiche = (() => {
       ${R('Classement FotMob : note', rank('Note', wh), rank('Note', wa), v => v + 'e', 'lo')}
       <tr><td>Forme (5 derniers)</td><td class="num">${form(h.form)}</td><td class="num">${form(a.form)}</td></tr></table></div>
       <p class="muted" style="font-size:12px">Tableau calculé sur leurs ${h.n || 0} et ${a.n || 0} derniers matchs toutes compétitions (minutes des buts : ${h.nd || 0} et ${a.nd || 0} matchs détaillés). En vert : le meilleur des deux. Affichage seulement : ces chiffres ne modifient pas les chances calculées.</p>` : '<p class="why">Pas assez de matchs joués pour le tableau.</p>';
-    return `<div class="fcmpw">${col(wh)}${col(wa)}</div><p class="muted" style="font-size:12px">Roues : rang de chaque équipe dans son championnat converti de 0 à 100 (100 = la meilleure). Défense : 100 = encaisse le moins.</p>${tbl}`;
+    return `${duel()}<p class="muted" style="font-size:12px">Défense : 100 = encaisse le moins. En gras : la meilleure des deux.</p>${tbl}`;
   }
   /* ---------- FOOT : compos et absents de n'importe quel match (FotMob, 558 championnats) ---------- */
   const UNAV = { injury: 'blessé', suspension: 'suspendu', international: 'en sélection', internationalDuty: 'en sélection' };
@@ -567,5 +584,11 @@ App.fiche = (() => {
     } catch (e) { el.innerHTML = head + `<p class="why">Roues indisponibles pour ce match (${esc(e.message)}).</p>`; }
   }
   new MutationObserver(() => document.querySelectorAll('[data-faceauto]:not([data-done])').forEach(autoFace)).observe(document.body, { childList: true, subtree: true });
-  return { open, wrap, openFace };
+  // photo d'un joueur par FotMob (couvre presque tous les championnats) : recherche par nom, puis image du joueur
+  async function playerPhoto(name) {
+    const sg = await suggest(name, 'player').catch(() => []);
+    const p = best(sg, name) || sg[0];
+    return p && p.id ? PH(p.id) : '';
+  }
+  return { open, wrap, openFace, playerPhoto };
 })();

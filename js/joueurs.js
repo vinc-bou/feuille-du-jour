@@ -141,13 +141,16 @@
   function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
     return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); }
   function nbaHtml(a, S) {
-    const c = q => q ? `${q.weak ? '<span class="muted" title="Peu prévisible : mesuré presque au niveau du hasard">' : '<span>'}plus de ${n1(q.line)} : <b>${pct(q.p)}</b> <span class="muted">(${q.hit}/${q.n} réussis, proj. ${n1(q.pr)}, ≥ ${od(minOdd(q.p))})</span></span>` : '';
-    const tbl = s => !s ? '' : `<h5>${esc(App.fr.team(s.team))}${s.b2b ? ' · 2e match en 2 soirs : minutes −5 %' : ''}${Math.abs(s.f - 1) >= 0.02 ? ` · production ×${n1(s.f)} (points attendus ce soir face à sa moyenne)` : ''}</h5>
-      <table class="mini jt"><tr><th>Joueur</th><th>Points</th><th>Rebonds</th><th>Passes</th><th>Pts+Reb+Pas</th><th>3 points</th></tr>
-      ${s.list.map(p => `<tr><td><span class="ent" data-ent="player" data-sp="basket" data-lg="nba" data-n="${esc(p.n)}" title="Voir la fiche du joueur">${esc(p.n)}</span> <span class="muted">${esc(p.pos)} · ${n1(p.pm)} min proj. (${n1(p.m5)} sur 5, ${n1(p.m10)} sur 10)${p.doubt ? ' · ' + esc(p.doubt) : ''}</span></td><td>${c(p.P.pts)}</td><td>${c(p.P.reb)}</td><td>${c(p.P.ast)}</td><td>${c(p.P.pra)}</td><td>${c(p.P.tpm)}</td></tr>`).join('')}</table>
-      ${s.out.length ? `<p class="muted">Forfaits : ${esc(s.out.join(', '))}.</p>` : ''}`;
-    return `<h4>Joueurs : minutes et lignes</h4>
-      <p class="muted">Minutes projetées (les 5 derniers matchs comptent plus), production par minute (10 derniers matchs + saison), vrai taux de réussite sur la ligne (ex. 7/10), puis recalibrage mesuré sur 9 900 lignes réelles (8 au 24/11) : la chance affichée correspond à la réussite réelle à ±1 point. Les rebonds, passes et 3 points sont les plus prévisibles ; points et Pts+Reb+Pas restent proches du hasard (lignes Winamax souvent justes). Compare la ligne Winamax : si elle est différente, la chance change. Prolongation incluse (règle Winamax).</p>
+    // une case = la ligne, la chance (couleur selon le niveau), puis réussite récente et cote minimum en petit
+    const lvl = p => p >= 0.65 ? 'hi' : p >= 0.57 ? 'md' : 'lo';
+    const c = q => q ? `<div class="jc ${q.weak ? 'weak' : ''}" title="${q.weak ? 'Peu prévisible : mesuré presque au niveau du hasard. ' : ''}Projection ${n1(q.pr)}"><span class="jl num">+${n1(q.line)}</span><span class="jp num ${lvl(q.p)}">${pct(q.p)}</span><small class="num">${q.hit}/${q.n} · cote ≥ ${od(minOdd(q.p))}</small></div>` : '<span class="muted">–</span>';
+    const tbl = s => !s ? '' : `<div class="jth"><b>${esc(App.fr.team(s.team))}</b>${s.b2b ? '<span class="jtag">2e match en 2 soirs · minutes −5 %</span>' : ''}${Math.abs(s.f - 1) >= 0.02 ? `<span class="jtag">production ×${n1(s.f)} ce soir</span>` : ''}</div>
+      <table class="mini jt"><thead><tr><th>Joueur</th><th>Points</th><th>Rebonds</th><th>Passes</th><th>Pts+Reb+Pas</th><th>3 points</th></tr></thead><tbody>
+      ${s.list.map(p => `<tr><td class="jn"><span class="ent" data-ent="player" data-sp="basket" data-lg="nba" data-n="${esc(p.n)}" title="Voir la fiche du joueur">${esc(p.n)}</span><small title="${n1(p.m5)} min sur les 5 derniers matchs, ${n1(p.m10)} sur 10">${esc(p.pos)} · ${n1(p.pm)} min${p.doubt ? ` · <span class="jdoubt">${esc(p.doubt)}</span>` : ''}</small></td><td>${c(p.P.pts)}</td><td>${c(p.P.reb)}</td><td>${c(p.P.ast)}</td><td>${c(p.P.pra)}</td><td>${c(p.P.tpm)}</td></tr>`).join('')}</tbody></table>
+      ${s.out.length ? `<p class="muted" style="font-size:12.5px">Forfaits : ${esc(s.out.join(', '))}.</p>` : ''}`;
+    return `<h4>Joueurs : lignes du soir</h4>
+      <p class="muted" style="font-size:13px">Chaque case : la ligne, la chance qu’elle passe (<span class="jp hi">vert</span> = solide, <span class="jp md">or</span> = correct, gris = proche du hasard), la réussite sur les 10 derniers matchs et la cote Winamax minimum. Prolongation incluse.</p>
+      <details class="jmore"><summary>Comment c’est calculé</summary><p class="muted">Minutes projetées (les 5 derniers matchs comptent plus), production par minute (10 derniers matchs + saison), vrai taux de réussite sur la ligne, puis recalibrage mesuré sur 9 900 lignes réelles : la chance affichée correspond à la réussite réelle à ±1 point. Rebonds, passes et 3 points sont les plus prévisibles ; points et Pts+Reb+Pas restent proches du hasard (lignes Winamax souvent justes). Si la ligne Winamax est différente, la chance change.</p></details>
       ${tbl(S.h)}${tbl(S.a)}`;
   }
 
