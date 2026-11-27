@@ -151,7 +151,7 @@ async function api(req, env, me, path, ctx) {
       { headers: { 'User-Agent': 'L-Analyste/1.0' }, cf: { cacheTtl: 1800, cacheEverything: true } });
     if (!r.ok) return json([]);
     const x = await r.text();
-    const tag = (s, t) => { const m = s.match(new RegExp(`<${t}[^>]*>([\s\S]*?)</${t}>`)); return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;|&gt;/g, '').trim() : ''; };
+    const tag = (s, t) => { const m = s.match(new RegExp(`<${t}[^>]*>([^]*?)</${t}>`)); return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;|&gt;/g, '').trim() : ''; };
     const items = (x.match(/<item>[\s\S]*?<\/item>/g) || []).slice(0, 8).map(it => {
       const src = tag(it, 'source'), title = tag(it, 'title');
       return { title: src && title.endsWith(' - ' + src) ? title.slice(0, -(src.length + 3)) : title, link: tag(it, 'link'), date: Date.parse(tag(it, 'pubDate')) || null, source: src };
