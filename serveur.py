@@ -206,6 +206,36 @@ def nhl_props(h, a):
     return {'home': side(ch, ph, a, h), 'away': side(ca, pa, h, a), 'at': int(time.time() * 1000)}
 
 
+def demarrer_streamflow(delai=45):
+    """Lance StreamFlow (vbs) s'il n'est pas joignable, et attend port.txt.
+
+    Retourne True quand StreamFlow repond (ou repond enfin), False sinon.
+    """
+    import subprocess
+    candidates = [
+        os.path.join(os.path.expanduser('~'), 'Downloads', 'StreamFlow_Desktop_1.0', 'StreamFlow_Desktop', 'LANCER_STREAMFLOW_SANS_CONSOLE.vbs'),
+    ]
+    vbs = next((p for p in candidates if os.path.exists(p)), None)
+    if vbs:
+        try:
+            subprocess.Popen(['wscript.exe', vbs], close_fds=True)
+        except Exception:
+            pass
+    fin = time.time() + delai
+    while time.time() < fin:
+        time.sleep(3)
+        dd = os.path.join(os.environ.get('FEUILLE_STREAMFLOW_DATA') or os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'StreamFlow'))
+        try:
+            with open(os.path.join(dd, 'port.txt'), encoding='ascii') as f:
+                port = int(f.read().strip())
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}/', timeout=5) as r:
+                if r.status == 200:
+                    return True
+        except Exception:
+            continue
+    return False
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=ROOT, **k)
@@ -367,7 +397,8 @@ class Handler(SimpleHTTPRequestHandler):
                         token = f.read().strip()
                     assert 1 <= port <= 65535 and re.fullmatch(r'[0-9a-f]{32}', token or '')
                 except Exception:
-                    return self.send_body(json.dumps({'ok': False, 'error': "StreamFlow introuvable : lance-le une fois (il publie port.txt et token.txt)"}).encode('utf-8'), 'application/json; charset=utf-8', 502)
+                    if not demarrer_streamflow():
+                        return self.send_body(json.dumps({'ok': False, 'error': "StreamFlow ne démarre pas : lance-le, puis reclique la chaîne"}).encode('utf-8'), 'application/json; charset=utf-8', 502)
                 sfq = 'channel=' + urllib.parse.quote(nom) + '&token=' + urllib.parse.quote(token)
                 req = urllib.request.Request(f'http://127.0.0.1:{port}/api/play?{sfq}', headers={'User-Agent': 'analyste-relais'})
                 try:
@@ -379,7 +410,36 @@ class Handler(SimpleHTTPRequestHandler):
                     except Exception:
                         return self.send_body(b'{"ok":false}', 'application/json; charset=utf-8', 502)
                 except Exception:
-                    return self.send_body(json.dumps({'ok': False, 'error': 'StreamFlow ne répond pas : lance-le, puis reclique la chaîne'}).encode('utf-8'), 'application/json; charset=utf-8', 502)
+                    pass  # StreamFlow ferme (port.txt present mais personne n'ecoute)
+                          # : on le demarre et on retente une fois.
+                if not demarrer_streamflow():
+                    return self.send_body(json.dumps({'ok': False, 'error': 'StreamFlow ne démarre pas : lance-le, puis reclique la chaîne'}).encode('utf-8'), 'application/json; charset=utf-8', 502)
+                def _relais():
+                    with urllib.request.urlopen(req, timeout=150) as r:
+                        return r.read(), r.getcode()
+
+                # Le 409 « profil non connecte » est normal juste apres le
+                # demarrage : la page se charge et reconnecte le dernier profil
+                # en tache de fond. On laisse jusqu'a 60 s avant d'abandonner.
+                for tentative in range(13):
+                    try:
+                        corps, code = _relais()
+                        return self.send_body(corps, 'application/json; charset=utf-8', code)
+                    except urllib.error.HTTPError as e2:
+                        corps = b'{"ok":false}'
+                        try:
+                            corps = e2.read()
+                        except Exception:
+                            pass
+                        if e2.code == 409 and tentative < 12:
+                            time.sleep(5)
+                            continue
+                        return self.send_body(corps, 'application/json; charset=utf-8', e2.code)
+                    except Exception:
+                        if tentative < 12:
+                            time.sleep(5)
+                            continue
+                        return self.send_body(json.dumps({'ok': False, 'error': 'StreamFlow ne répond pas après démarrage'}).encode('utf-8'), 'application/json; charset=utf-8', 502)
             if u.path == '/api/euro':
                 kind, code = q.get('kind', [''])[0], q.get('code', [''])[0]
                 if kind not in ('schedules', 'results') or not re.fullmatch(r'[EU]\d{4}', code):
