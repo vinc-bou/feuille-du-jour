@@ -15,6 +15,8 @@
       <div class="tp-date" id="ivcd"></div><div class="tp-run"><div class="tp-track" id="ivtr"></div></div><div class="tp-st" id="ivst"></div>
       <button class="tp-theme" id="ivth" type="button" title="Changer l’apparence">${root.dataset.theme === 'dark' ? 'Jour' : 'Nuit'}</button></div>`;
     document.body.prepend(el);
+    // « Bonjour vinc » (avec l'écusson du club) tout à gauche du bandeau
+    const wm = document.querySelector('.top .wordmark'); if (wm) { wm.classList.add('ivgreet'); el.querySelector('.tape-in').prepend(wm); }
     const ck = el.querySelector('#ivck'), cd = el.querySelector('#ivcd'), o = { timeZone: 'Europe/Paris' };
     const tick = () => { const n = new Date();
       ck.textContent = n.toLocaleTimeString('fr-FR', { ...o, hour: '2-digit', minute: '2-digit', second: '2-digit' });

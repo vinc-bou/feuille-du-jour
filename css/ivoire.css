@@ -232,3 +232,19 @@ html[data-theme="dark"] .hero .hbg img { opacity: .06 !important; }
   .seg button { padding: 5px 9px !important; }
 }
 @media (min-width: 861px) and (max-width: 1420px) { .rail > .top .searchbar { display: none !important; } .logo { font-size: 20px !important; padding: 7px 12px 8px !important; } }
+
+/* salutation dans le bandeau, nom de l'app plus grand */
+.tape .ivgreet { text-transform: none !important; display: flex !important; align-items: center; gap: 8px; font: 400 15px/1 var(--serif) !important; letter-spacing: 0 !important; color: #f3eee3 !important; white-space: nowrap; padding-right: 20px; border-right: 1px solid #2c2d31; }
+.tape .ivgreet .mark { display: none; }
+.tape .ivgreet #avatar { width: 20px; height: 20px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #f3eee3; flex: none; }
+.tape .ivgreet #avatar img { width: 80%; height: 80%; object-fit: contain; }
+.tape .ivgreet #avatar span { color: #141518; font: 600 11px var(--body); }
+.tape .ivgreet .refresh { width: 22px !important; height: 22px !important; margin-left: 2px !important; border-color: #3a3b40 !important; color: #b9b3a6 !important; }
+.tape-in { height: 36px; }
+.rail { top: 36px !important; }
+@media (min-width: 861px) {
+  .logo { font-size: 30px !important; padding: 11px 20px 12px !important; }
+  .logo::after { inset: 4px; }
+}
+@media (min-width: 861px) and (max-width: 1500px) { .logo { font-size: 25px !important; padding: 9px 15px 10px !important; } }
+@media (max-width: 860px) { .tape .ivgreet { font-size: 13.5px !important; padding-right: 10px; } .tape .ivgreet .refresh { display: none; } .top { top: 36px !important; } }
