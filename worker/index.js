@@ -322,7 +322,7 @@ async function canal(req, env, ctx) {
   const key = 'c:' + String(9e15 - at).padStart(16, '0') + ':' + suffix;
   await env.DB.put(key, JSON.stringify({ at, canal: name, texte: txt }), { expirationTtl: 180 * 86400 });
   // message rattrapé de plus de 3 h : verdict enregistré, sans notification (pas d'avalanche d'alertes périmées)
-  if (ctx) ctx.waitUntil(verdict(env, key, { at, canal: name, texte: txt }, { now: at, silent: now - at > 3 * 3600e3 }).catch(() => null));
+  if (ctx) ctx.waitUntil(verdict(env, key, { at, canal: name, texte: txt }, { now: at, silent: q.get('replay') === '1' || now - at > 3 * 3600e3 }).catch(() => null));
   return json({ ok: true });
 }
 
