@@ -1,6 +1,6 @@
 {
 "day": "20261127",
-"made": 1795764162.1066313,
+"made": 1795792722.408596,
 "rec": [
 {
 "match_id": "api:soccer:1593709",
@@ -1092,7 +1092,7 @@
 "match_id": "api:soccer:1559206",
 "match": "KRC Genk II - RSC Anderlecht II",
 "kickoff": 1795806000.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {
 "h": {
@@ -1112,7 +1112,22 @@
 ],
 "sources": [
 "https://www.footaz.net/fr/match/krc-genk-ii-vs-rsc-anderlecht-ii/"
-]
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
 },
 {
 "match_id": "api:soccer:1603088",
@@ -1544,7 +1559,7 @@
 "match_id": "api:soccer:1551899",
 "match": "Jong AZ - FC OSS",
 "kickoff": 1795806000.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {
 "h": {
@@ -1560,13 +1575,22 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"introuvable": {
+"recherches": [
+"Voetbal op Vrijdag ESPN Keuken Kampioen Divisie 27 november 2026 programma uitzending Jong AZ",
+"Keuken Kampioen Divisie speelronde 17 op tv 27 november zender",
+"Vier duels Keuken Kampioen Divisie afgelast 27 november Jong AZ TOP Oss",
+"Jong AZ TOP Oss afgelast weer nieuw speeldatum",
+"Jong AZ TOP Oss waar kijken ESPN"
+]
+}
 },
 {
 "match_id": "api:hockey:431250",
 "match": "Grenoble - Anglet",
 "kickoff": 1795806900.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1576,16 +1600,13 @@
 "fr": [
 "Magnus.TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.magnus.tv/",
-"https://www.lesducsdangers.fr/magnus-tv/",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://www.francetvpro.fr/contenu-de-presse/78711779",
-"https://www.hockeyfrance.com/wp-content/uploads/2025/09/Dossier-Presse-SLM-2025.26-VF.pdf",
-"https://www.francetvpro.fr/contenu-de-presse/79250784"
+"https://www.hockeyfrance.com/programmation-tv-web/",
+"https://guide-ski.fr/ligue-magnus-2026-2027-resultats-classement/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1780,7 +1801,7 @@
 "match_id": "api:soccer:1603618",
 "match": "Omonia 29is Maiou - Omonia Aradippou",
 "kickoff": 1795802400.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {
 "h": {
@@ -1802,6 +1823,15 @@
 "https://match.cy/protathlima-cyta-programma-vayhmologia/",
 "https://omonoia24.com/2026/11/27/me-treis-anametriseis-13/"
 ],
+"introuvable": {
+"recherches": [
+"Omonia 29is Maiou Omonia Aradippou Cytavision live Cyprus First Division 27/11",
+"Omonia 29is Maiou Omonia Aradippou Cytavision Sports ζωντανά Παρασκευή 27 Νοεμβρίου",
+"Cyprus First Division matchday 27 November 2026 Cytavision Sports TV schedule Omonia 29 Maiou",
+"Ομόνοια Αραδίππου Ομόνοια 29ης Μαΐου πρωτάθλημα Cyta ΚΟΠ τηλεοπτική μετάδοση Cytavision Sports αγωνιστική",
+"Cablenet Sports 1 Ομόνοια 29ης Μαΐου Ομόνοια Αραδίππου Παρασκευή 20:00 μετάδοση"
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -2250,7 +2280,7 @@
 "match_id": "api:hockey:431252",
 "match": "Rouen - Bordeaux",
 "kickoff": 1795806000.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2260,23 +2290,20 @@
 "fr": [
 "Magnus.TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.magnus.tv/",
-"https://www.lesducsdangers.fr/magnus-tv/",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://www.francetvpro.fr/contenu-de-presse/78711779",
-"https://www.hockeyfrance.com/wp-content/uploads/2025/09/Dossier-Presse-SLM-2025.26-VF.pdf",
-"https://www.francetvpro.fr/contenu-de-presse/79250784"
+"https://rouenhockeyelite76.com/",
+"https://www.hockeyfrance.com/programmation-tv-web/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1555088",
 "match": "SC Kriens - FC Aarau",
 "kickoff": 1795804200.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {
 "h": {
@@ -2295,24 +2322,30 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://fussballgucken.info/fussball-im-internet",
+"https://www.bluewin.ch/de/sport/challenge-league.html"
+],
 "other": [
 {
 "country": "Switzerland",
 "ch": "blue Sport"
+},
+{
+"country": "Switzerland",
+"ch": "blue Sport (streaming)"
 }
 ],
-"sources": [
-"https://www.fotmob.com/en-GB/tv-guide/ch",
-"https://www.blueplus.ch/de/sport"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1551902",
 "match": "NAC Breda - Den Bosch",
 "kickoff": 1795806000.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {
 "h": {
@@ -2328,13 +2361,28 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.bet-experts.nl/nieuws/keuken-kampioen-divisie-speelronde-17-op-tv-27-november-2026",
+"https://www.ziggo.nl/entertainment/sport/voetbal/keuken-kampioen-divisie/programma"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN"
+}
+],
+"comp": false,
+"match": true
+}
 },
 {
 "match_id": "api:soccer:1555090",
 "match": "FC Winterthur - Rapperswil",
 "kickoff": 1795806900.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {
 "h": {
@@ -2353,17 +2401,23 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://fussballgucken.info/fussball-im-internet",
+"https://www.bluewin.ch/de/sport/challenge-league.html"
+],
 "other": [
 {
 "country": "Switzerland",
 "ch": "blue Sport"
+},
+{
+"country": "Switzerland",
+"ch": "blue Sport (streaming)"
 }
 ],
-"sources": [
-"https://www.fotmob.com/en-GB/tv-guide/ch",
-"https://www.blueplus.ch/de/sport"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2596,7 +2650,7 @@
 "match_id": "186832",
 "match": "Veronika Erjavec - Carole Monnet",
 "kickoff": 1795802400.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2604,11 +2658,11 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://portadadigital.com.ar/arg/875/WTA-125-Argentina-Open-2026-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-femenino",
+"https://www.wtatennis.com/where-to-watch-tennis"
+],
 "other": [
-{
-"country": "Worldwide",
-"ch": "125Live (streaming)"
-},
 {
 "country": "Argentina",
 "ch": "TyC Sports"
@@ -2616,25 +2670,10 @@
 {
 "country": "Argentina",
 "ch": "DSports"
-},
-{
-"country": "Argentina",
-"ch": "TyC Sports Play (streaming)"
-},
-{
-"country": "Argentina",
-"ch": "125Live WTA Unlocked (streaming officiel)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026",
-"https://www.lanacion.com.ar/deportes/tenis/wta-argentina-open-2026-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-nid22112026/",
-"https://prensalibreonline.com.ar/sociedad/wta-argentina-open-2026-arranca-este-lunes-con-diez-tenistas-locales",
-"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live",
-"https://www.radiodos.com.ar/217547-wta-125-argentina-open-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-femenino"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -2937,7 +2976,7 @@
 "match_id": "api:hockey:447253",
 "match": "Black Wings Linz - Vorarlberg",
 "kickoff": 1795803300.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2945,25 +2984,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.kac.at/news/2026/09/streaming-angebote-fuer-2026-27/",
+"https://www.sport.de/eishockey/im-tv-und-stream/"
+],
 "other": [
 {
 "country": "Austria",
 "ch": "Sporteurope.TV (streaming)"
-},
-{
-"country": "Italy",
-"ch": "Sporteurope.TV (streaming)"
 }
 ],
-"sources": [
-"https://www.kac.at/news/2026/09/streaming-angebote-fuer-2026-27/",
-"https://ecvsv.at/365-kaerntner-derby-adler-wollen-vor-heimischer-kulisse-gegen-den-kac-anschreiben",
-"https://sporteurope.tv/olimpija-ljubljana/win2day-ice-hockey-league-olimpija-ljubljana-vs-hc-falkensteiner-pustertal-0",
-"https://aktionen.sporteurope.tv/ice-hockey-league/",
-"https://icehockeyman.com/tag/sporteurope/",
-"https://ecrbs.redbulls.com/en/news/250901-Streaming-auf-SporteuropeTV"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3229,7 +3262,7 @@
 "match_id": "api:hockey:431249",
 "match": "Gap - Amiens",
 "kickoff": 1795806000.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3239,16 +3272,13 @@
 "fr": [
 "Magnus.TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.magnus.tv/",
-"https://www.lesducsdangers.fr/magnus-tv/",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://www.francetvpro.fr/contenu-de-presse/78711779",
-"https://www.hockeyfrance.com/wp-content/uploads/2025/09/Dossier-Presse-SLM-2025.26-VF.pdf",
-"https://www.francetvpro.fr/contenu-de-presse/79250784"
+"https://www.hockeyfrance.com/programmation-tv-web/",
+"https://guide-ski.fr/ligue-magnus-2026-2027-resultats-classement/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3344,7 +3374,7 @@
 "match_id": "186830",
 "match": "Maria Lourdes Carle - Guiomar Maristany Zuleta De Reales",
 "kickoff": 1795807800.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3352,11 +3382,11 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://portadadigital.com.ar/arg/875/WTA-125-Argentina-Open-2026-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-femenino",
+"https://www.wtatennis.com/where-to-watch-tennis"
+],
 "other": [
-{
-"country": "Worldwide",
-"ch": "125Live (streaming)"
-},
 {
 "country": "Argentina",
 "ch": "TyC Sports"
@@ -3364,32 +3394,17 @@
 {
 "country": "Argentina",
 "ch": "DSports"
-},
-{
-"country": "Argentina",
-"ch": "TyC Sports Play (streaming)"
-},
-{
-"country": "Argentina",
-"ch": "125Live WTA Unlocked (streaming officiel)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/tournaments/2052/ieb-argentina-open/2026",
-"https://www.lanacion.com.ar/deportes/tenis/wta-argentina-open-2026-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-nid22112026/",
-"https://prensalibreonline.com.ar/sociedad/wta-argentina-open-2026-arranca-este-lunes-con-diez-tenistas-locales",
-"https://www.wtatennis.com/tournaments/2052/buenos-aires-125/2026/live",
-"https://www.radiodos.com.ar/217547-wta-125-argentina-open-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-femenino"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:197180",
 "match": "Pontault - Frontignan",
 "kickoff": 1795807800.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3399,20 +3414,20 @@
 "fr": [
 "HandballTV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.tv-direct.fr/sport-direct/handball/",
-"https://www.handballtv.fr/player/videos/cd118045-7540-48ee-94a0-05be24a69eff/massy-cherbourg-j25-proligue",
-"https://www.handballtv.fr/player/videos/5ef88396-0723-40cf-be37-955aa64ed16f/massy-saintes-j27-proligue"
+"https://www.graden.fr/event/pontault-frontignan",
+"https://www.lnh.fr/proligue/accueil"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:197182",
 "match": "Saintes - Val d&apos;Oise",
 "kickoff": 1795807800.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3422,20 +3437,19 @@
 "fr": [
 "HandballTV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.tv-direct.fr/sport-direct/handball/",
-"https://www.handballtv.fr/player/videos/cd118045-7540-48ee-94a0-05be24a69eff/massy-cherbourg-j25-proligue",
-"https://www.handballtv.fr/player/videos/5ef88396-0723-40cf-be37-955aa64ed16f/massy-saintes-j27-proligue"
+"https://www.lnh.fr/proligue/accueil"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:handball:197183",
 "match": "Massy Essonne - Istres",
 "kickoff": 1795807800.0,
-"at": 1795764162.1066313,
+"at": 1795792722.408596,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3445,13 +3459,13 @@
 "fr": [
 "HandballTV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.tv-direct.fr/sport-direct/handball/",
-"https://www.handballtv.fr/player/videos/cd118045-7540-48ee-94a0-05be24a69eff/massy-cherbourg-j25-proligue",
-"https://www.handballtv.fr/player/videos/5ef88396-0723-40cf-be37-955aa64ed16f/massy-saintes-j27-proligue"
+"https://istreshandball.com/massy-istres-lavant-match/",
+"https://www.lnh.fr/proligue/accueil"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -5165,6 +5179,360 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401884720",
+"match": "Bremen - Gladbach",
+"kickoff": 1795807800.0,
+"at": 1795792722.408596,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bremen",
+"out": [
+{
+"pn": "Felix Agu",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au mollet",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Samuel Alvero",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au mollet",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Marco Grüll",
+"st": "Absent",
+"share": 0.0869,
+"raison": "blessure au mollet",
+"pos": "F",
+"start": 0.9
+},
+{
+"pn": "Salim Musah",
+"st": "Absent",
+"share": 0,
+"raison": "blessure musculaire",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Jens Stage",
+"st": "Absent",
+"share": 0,
+"raison": "blessure musculaire",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Mohamed N'Diaye",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à l'aine",
+"pos": null,
+"start": null
+},
+{
+"pn": "Keke Topp",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Senne Lynen",
+"st": "Incertain",
+"share": 0,
+"raison": "maladie",
+"pos": "M",
+"start": 0.2
+},
+{
+"pn": "Justin Njinmah",
+"st": "Incertain",
+"share": 0.1071,
+"raison": "problèmes musculaires",
+"pos": "F",
+"start": 0.2
+},
+{
+"pn": "Mitchell Weiser",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure à la cuisse",
+"pos": "D",
+"start": 0.2
+}
+],
+"changes": null
+},
+"a": {
+"team": "Gladbach",
+"out": [
+{
+"pn": "Hugo Bolin",
+"st": "Absent",
+"share": 0,
+"raison": "blessure musculaire",
+"pos": "M",
+"start": 0.7
+},
+{
+"pn": "Tim Kleindienst",
+"st": "Absent",
+"share": 0,
+"raison": "blessure musculaire",
+"pos": "F",
+"start": 0.3
+},
+{
+"pn": "Eliesse Leopold",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Jan Leszczynski",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou",
+"pos": "D",
+"start": 0.2
+},
+{
+"pn": "Daiki Hashioka",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.4
+},
+{
+"pn": "Lukas Ullrich",
+"st": "Absent",
+"share": 0,
+"raison": "clavicule cassée",
+"pos": "D",
+"start": 0.8
+}
+],
+"changes": null
+}
+},
+"players": {
+"Felix Agu": "Absent",
+"Samuel Alvero": "Absent",
+"Marco Grüll": "Absent",
+"Salim Musah": "Absent",
+"Jens Stage": "Absent",
+"Mohamed N'Diaye": "Absent",
+"Keke Topp": "Absent",
+"Senne Lynen": "Incertain",
+"Justin Njinmah": "Incertain",
+"Mitchell Weiser": "Incertain",
+"Hugo Bolin": "Absent",
+"Tim Kleindienst": "Absent",
+"Eliesse Leopold": "Absent",
+"Jan Leszczynski": "Absent",
+"Daiki Hashioka": "Absent",
+"Lukas Ullrich": "Absent"
+},
+"notes": [
+"Brême, 6e avec 18 points, reçoit Gladbach, 18e avec 4 points ; Werder sort d'une victoire 4-0 dans le derby contre Hambourg mais compte de nombreux absents."
+],
+"sources": [
+"https://www.tufutbolero.com/de/nachrichten/werder-bremen-gladbach-werder-reist-mit-sieben-ausfallen-an-fcccf0",
+"https://de.headtopics.com/news/werder-bremen-unsicherheit-vor-gladbach-spiel-wegen-90178888"
+],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-27-11-2026-547176.html",
+"https://matchs.tv/match/werder-breme-monchengladbach-4/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:handball:195030",
+"match": "Bergischer - Kiel",
+"kickoff": 1795806000.0,
+"at": 1795792722.408596,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.dslweb.de/handball-bundesliga-live.php",
+"https://www.opel-hbl.de/en/hbl/content/an-eastern-derby-a-goalkeepers%E2%80%99-duel-and-two-streaks-put-to-the-test-1"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "Dyn"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1559205",
+"match": "Francs Borains - AS Eupen",
+"kickoff": 1795806000.0,
+"at": 1795792722.408596,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Francs Borains",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "AS Eupen",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551897",
+"match": "Dordrecht - Vitesse",
+"kickoff": 1795806000.0,
+"at": 1795792722.408596,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Dordrecht",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Vitesse",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Dordrecht Vitesse waar kijken live ESPN Eerste Divisie vrijdag 27 november",
+"Voetbal op Vrijdag ESPN Keuken Kampioen Divisie 27 november 2026 programma uitzending",
+"Keuken Kampioen Divisie speelronde 17 op tv 27 november zender",
+"Vier duels Keuken Kampioen Divisie afgelast 27 november Dordrecht Vitesse",
+"Dordrecht Vitesse afgelast weer nieuw speeldatum"
+]
+}
+},
+{
+"match_id": "api:soccer:1561974",
+"match": "Grazer AK - SCR Altach",
+"kickoff": 1795804200.0,
+"at": 1795792722.408596,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Grazer AK",
+"out": [
+{
+"pn": "Liam Hermesh",
+"st": "Absent",
+"share": 0,
+"raison": "suspension (carton jaune-rouge)",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "SCR Altach",
+"out": [
+{
+"pn": "Vesel Demaku",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure musculaire",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Liam Hermesh": "Absent",
+"Vesel Demaku": "Incertain"
+},
+"notes": [
+"Le GAK n'a plus gagné en championnat depuis sept matchs ; Altach, vainqueur de Sturm Graz 1-0, n'a pas encore pris de points à l'extérieur cette saison mais avait battu le GAK 4-0 en Coupe il y a un m"
+],
+"sources": [
+"https://www.austria.com/artikel/scr-altach-gastiert-am-freitag-beim-grazer-ak/10039722"
+],
+"ctx": {
+"enjeu": "Le GAK cherche à stopper sa série de sept matchs sans victoire en championnat ; Altach veut enfin s'imposer à l'extérieur."
+},
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sky-angebot.at/sky-sportrechte",
+"https://fussballgucken.info/fussball-im-internet"
+],
+"other": [
+{
+"country": "Austria",
+"ch": "Sky Sport Austria"
+},
+{
+"country": "Austria",
+"ch": "WOW (streaming)"
+},
+{
+"country": "Austria",
+"ch": "Sky Go (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]

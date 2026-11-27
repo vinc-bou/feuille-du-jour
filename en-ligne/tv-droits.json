@@ -572,7 +572,7 @@
 "https://www.mysports.ch/de/matches"
 ],
 "at": 1794381592.8670678,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "Denmark · Bambusa Kvindeligaen Women": {
 "fr": [],
@@ -615,7 +615,7 @@
 "https://ecrbs.redbulls.com/en/news/250901-Streaming-auf-SporteuropeTV"
 ],
 "at": 1794381660.6280649,
-"stream_at": 1795619784.6982024
+"stream_at": 1795792722.408596
 },
 "Germany · DHB Pokal": {
 "fr": [],
@@ -659,7 +659,7 @@
 "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -918,7 +918,7 @@
 "https://www.spl.com.sa/en/broadcasters"
 ],
 "at": 1795159403.5519247,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "France · LNB": {
 "fr": [
@@ -1222,7 +1222,7 @@
 "https://www.radiodos.com.ar/217547-wta-125-argentina-open-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-femenino"
 ],
 "at": 1795504814.1292486,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "France · Coupe de France": {
 "fr": [
@@ -1364,7 +1364,7 @@
 "https://www.fotmob.com/tv-guide/au/paramount%2B"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "Poland · I Liga": {
 "fr": [],
@@ -1380,7 +1380,7 @@
 "https://hdtvpolska.com/setki-meczow-polskich-lig-za-darmo-tvp-rozpoczyna-wielkie-transmisje/"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "Cyprus · 1. Division": {
 "fr": [],
@@ -1401,7 +1401,7 @@
 "https://www.cyta.com.cy/multiview/en"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "Austria · 2. Liga": {
 "fr": [],
@@ -1417,7 +1417,7 @@
 "https://www.weekend.at/sport/bundesliga-tv-rechte-sky"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "USA · NHL": {
 "fr": [
@@ -1441,7 +1441,7 @@
 "https://www.nhl.com/blues/fans/where-to-watch"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "NHL": {
 "fr": [
@@ -1469,7 +1469,7 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795764162.1066313
+"stream_at": 1795792722.408596
 },
 "Switzerland · Challenge League": {
 "fr": [],
@@ -1486,5 +1486,20 @@
 ],
 "at": 1795764162.1066313,
 "stream_at": 0
+},
+"Belgium · Challenger Pro League": {
+"fr": [],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"none": false,
+"sources": [
+"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn"
+],
+"at": 1795792627.1176853,
+"stream_at": 1795792722.408596
 }
 }
