@@ -497,7 +497,6 @@
     let html = r.replay ? replaySummary(r) : renderAlerts(r);
     const nLive = r.replay ? 0 : liveBets(r).length;
     if (nLive) html += `<p class="warn" style="color:var(--text)"><a href="#" data-gotab="live" style="color:var(--accent)">${nLive} match${nLive > 1 ? 's' : ''} de la sélection en cours ou terminé${nLive > 1 ? 's' : ''} : voir l’onglet En direct</a></p>`;
-    html += movesHtml(r);
     html += renderSurprises(r);
     if (r.warnings.length) html += `<p class="warn">${r.warnings.map(esc).join(' · ')}</p>`;
     if (r.extras && !r.extras.ok) html += `<p class="warn">Données ouvertes inactives (xG, arbitres, transferts) : ouvrez l'app avec Lancer.bat pour en profiter.</p>`;
@@ -543,6 +542,7 @@
     if (!main.length) html += `<tr><td colspan="11" class="empty">Aucun pari principal (cote d’au moins ${t.num(SMALL, 2)}) avec ces filtres : voir les paris à petite cote plus bas.</td></tr>`;
     html += `</tbody></table>
       <p class="warn" style="margin-top:14px">Heures du tennis (≈) : indicatives, le match commence à la suite du précédent sur le même court. Fiabilité : probabilité calculée que le pari passe. Cote mini : en dessous de cette cote sur Winamax, le pari ne vaut pas le coup sur la durée. Confiance : quantité de données disponibles (faible = pari déclassé).</p>`;
+    html += movesHtml(r); // cotes en mouvement sous le tableau : compétitions et filtres restent en haut
     if (small.length) html += `<div class="sect"><h3>Paris à petite cote (moins de ${t.num(SMALL, 2)}) <span style="color:var(--muted);font-size:14px">${small.length} pari${small.length > 1 ? 's' : ''}</span></h3>
       <p class="muted" style="margin:0 0 8px">Gardés pour information, mais ce ne sont pas des paris principaux : à une cote si basse, un seul pari perdu efface le gain de plusieurs paris gagnés, et la marge de Winamax mange l’avantage. Cote Winamax relevée quand elle existe, sinon cote juste calculée.</p>
       <table class="grid"><thead><tr><th class="pl">Joué</th><th style="text-align:right">#</th><th>Heure</th><th>Compétition</th><th>Match</th><th>Pari</th><th>Fiabilité</th><th>Cote mini</th><th>Confiance</th><th>À savoir</th>${r.replay ? '<th>Résultat</th>' : ''}</tr></thead><tbody>${small.map(rowOf).join('')}</tbody></table></div>`;
