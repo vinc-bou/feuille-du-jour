@@ -212,3 +212,23 @@ html[data-theme="dark"] .hero .hbg img { opacity: .06 !important; }
 .sh h2 { font: 400 22px var(--serif) !important; text-transform: none !important; letter-spacing: 0 !important; }
 @media (min-width: 1700px) { .home { grid-template-columns: minmax(0, 1fr) 360px 360px !important; } }
 @media (max-width: 860px) { .hteams { flex-wrap: wrap !important; } .hero .crest { width: 40px !important; height: 40px !important; } .hero .ringbox { max-width: none; } }
+
+/* une seule barre : nom · onglets · recherche · jours · Analyser */
+@media (min-width: 861px) {
+  .rail > .top { position: static !important; margin-left: auto; padding: 0 !important; border: 0 !important; background: none !important; gap: 14px !important; flex: 0 1 auto; min-width: 0; }
+  .rail > .top .brand { display: flex; align-items: center; }
+  .rail > .top .wordmark #greet, .rail > .top .wordmark .mark { display: none; }
+  .rail > .top .searchbar { min-width: 160px; max-width: 300px; flex: 1 1 220px; }
+  #tabs { flex: 0 1 auto; min-width: 0; }
+}
+@media (min-width: 861px) and (max-width: 1500px) { .rail > .top .seg button[data-day="-2"] { display: none; } #tabs { gap: 16px !important; } }
+@media (min-width: 861px) and (max-width: 1500px) {
+  .rail { gap: 18px !important; padding: 12px 20px !important; }
+  #tabs button, #tabs .prosecutor-link { font-size: 13.5px !important; }
+  #tabs { gap: 14px !important; }
+  .rail > .top { gap: 8px !important; }
+  .rail > .top .searchbar { flex: 0 1 130px; min-width: 110px; }
+  .rail > .top .refresh { display: none; }
+  .seg button { padding: 5px 9px !important; }
+}
+@media (min-width: 861px) and (max-width: 1420px) { .rail > .top .searchbar { display: none !important; } .logo { font-size: 20px !important; padding: 7px 12px 8px !important; } }

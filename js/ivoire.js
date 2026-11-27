@@ -76,6 +76,15 @@
       view.classList.remove('ivin'); void view.offsetWidth; view.classList.add('ivin'); }).observe(view, { childList: true });
   }
 
-  const start = () => { tape(); bar(); fade(); feed(); setInterval(feed, 30000); };
+  // ordinateur : recherche, jours et « Analyser » sur la même ligne que les onglets (on déplace le bloc, ses boutons gardent leurs actions)
+  function oneLine() {
+    const rail = document.querySelector('.rail'), top = document.querySelector('.top'), main = document.querySelector('.mainc');
+    if (!rail || !top || !main) return;
+    const mq = matchMedia('(min-width: 861px)');
+    const put = () => { if (mq.matches) { if (top.parentElement !== rail) rail.appendChild(top); }
+      else if (top.parentElement !== main) main.prepend(top); };
+    put(); mq.addEventListener('change', put);
+  }
+  const start = () => { tape(); oneLine(); bar(); fade(); feed(); setInterval(feed, 30000); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
