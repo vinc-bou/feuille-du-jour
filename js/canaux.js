@@ -429,7 +429,7 @@ App.canaux = (() => {
     P.forEach(p => (byDay[dayKey(p.at)] = byDay[dayKey(p.at)] || []).push(p));
     (c.nrs || []).forEach(p => { (nrDay[dayKey(p.at)] = nrDay[dayKey(p.at)] || []).push(p); byDay[dayKey(p.at)] = byDay[dayKey(p.at)] || []; });
     // pronos que l'app n'a pas su relier à un pari calculé : affichés quand même, avec la raison
-    const nrHtml = l => !l || !l.length ? '' : `<details class="cnr"><summary>${l.length} prono${l.length > 1 ? 's' : ''} non reconnu${l.length > 1 ? 's' : ''} (pas de chance calculée)</summary>
+    const nrHtml = l => !l || !l.length ? '' : `<details class="cnr" open><summary>${l.length} prono${l.length > 1 ? 's' : ''} non reconnu${l.length > 1 ? 's' : ''} (pas de chance calculée)</summary>
       <table class="mini">${l.map(p => `<tr data-cpick style="cursor:pointer"><td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td><td>${esc(p.canal)}</td><td>« ${esc(String(p.line).slice(0, 110))} »<div style="color:var(--muted);font-size:11.5px">${p.match ? esc(p.match) + ' · ' : ''}${esc(p.why || '')}</div></td><td class="n">${od(p.odd)}</td></tr><tr class="cdet" hidden><td colspan="4"><div class="cmsg">${esc(p.texte)}</div></td></tr>`).join('')}</table></details>`;
     Object.keys(byDay).sort().reverse().forEach(day => {
       const l = byDay[day], dt = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8));
