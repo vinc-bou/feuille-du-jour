@@ -2,7 +2,7 @@
    Chargé APRÈS style.css : il ne change que l'apparence (couleurs, polices, filets, barre du haut).
    Jour = ivoire et encre ; Nuit (html[data-theme="dark"]) = encre claire sur anthracite. Un seul signal rare : l'or. */
 :root {
-  --bg: #e6e0d4; --panel: #fbf9f5; --card: #fbf9f5; --card2: #f2eee6;
+  --bg: #f1ece2; --panel: #fbf9f5; --card: #fbf9f5; --card2: #f2eee6;
   --line: #d9d2c4; --line2: #e4ded2;
   --text: #17181b; --muted: #75736d; --dim: #a29e95;
   --accent: #a07c35; --gold: #a07c35; --win: #2f6b4f; --loss: #9b3b32; --live: #b4432f;
@@ -253,6 +253,37 @@ html[data-theme="dark"] .hero .hbg img { opacity: .06 !important; }
 html:not([data-theme="dark"]) .card, html:not([data-theme="dark"]) .hc, html:not([data-theme="dark"]) .kpis > *, html:not([data-theme="dark"]) .kpi,
 html:not([data-theme="dark"]) .wal-stat, html:not([data-theme="dark"]) .wal-acc, html:not([data-theme="dark"]) .surprises, html:not([data-theme="dark"]) .alerts {
   box-shadow: 0 1px 2px rgba(40, 32, 18, .06), 0 6px 18px -10px rgba(40, 32, 18, .18) !important; }
-html:not([data-theme="dark"]) .rail { background: #efeae0 !important; }
+
 /* cartes de paris : la chaîne TV ne vole plus la place du pari */
 .card.bc .tvchip { max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap !important; flex: 0 1 auto; min-width: 0; }
+
+/* jour : fond presque noir vieilli (ébène chaude), cases ivoire posées dessus.
+   Ce qui est écrit directement sur le fond passe en ivoire. */
+html:not([data-theme="dark"]) body { background: #26221d radial-gradient(1200px 700px at 30% -10%, rgba(160,124,53,.10), transparent 60%) fixed !important; }
+html:not([data-theme="dark"]) .rail { background: #1f1c18 !important; border-bottom-color: #3a342c !important; }
+html:not([data-theme="dark"]) .logo { color: #f3eee3 !important; border-color: #f3eee3 !important; }
+html:not([data-theme="dark"]) .logo::after { border-color: #4a4338 !important; }
+html:not([data-theme="dark"]) #tabs button, html:not([data-theme="dark"]) #tabs .prosecutor-link { color: #a39b8c !important; }
+html:not([data-theme="dark"]) #tabs button:hover, html:not([data-theme="dark"]) #tabs button.on { color: #f3eee3 !important; }
+html:not([data-theme="dark"]) #tabs .prosecutor-link { color: #c9a45c !important; }
+html:not([data-theme="dark"]) .ivbar { background: #f3eee3 !important; }
+html:not([data-theme="dark"]) .rail .seg button { color: #a39b8c !important; }
+html:not([data-theme="dark"]) .rail .seg button.on { background: #f3eee3 !important; color: #1f1c18 !important; }
+html:not([data-theme="dark"]) .rail .run { background: #f3eee3 !important; color: #1f1c18 !important; }
+html:not([data-theme="dark"]) .rail .searchbar { background: #2c2823 !important; border-color: #3a342c !important; color: #f3eee3; }
+html:not([data-theme="dark"]) .rail .searchbar input { background: transparent !important; border: 0 !important; color: #f3eee3 !important; }
+/* titres et textes posés sur le fond sombre */
+html:not([data-theme="dark"]) #view > .sh h2, html:not([data-theme="dark"]) .hcol > .sh h2, html:not([data-theme="dark"]) .sh h2,
+html:not([data-theme="dark"]) #view > h2, html:not([data-theme="dark"]) #view > .sect > h3, html:not([data-theme="dark"]) .combos > h3, html:not([data-theme="dark"]) .mgroup > h3 { color: #f3eee3 !important; border-color: #3a342c !important; }
+html:not([data-theme="dark"]) .sh .sub, html:not([data-theme="dark"]) .foot { color: #a39b8c !important; border-color: #3a342c !important; }
+html:not([data-theme="dark"]) .sh a { color: #c9a45c !important; }
+html:not([data-theme="dark"]) .card, html:not([data-theme="dark"]) .hc, html:not([data-theme="dark"]) .kpi, html:not([data-theme="dark"]) .wal-stat { border-color: #d9d2c4 !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.04), 0 10px 26px -12px rgba(0,0,0,.55) !important; }
+html:not([data-theme="dark"]) .status { color: #a39b8c !important; }
+html:not([data-theme="dark"]) { background: #26221d !important; }
+html:not([data-theme="dark"]) .tabbar { background: rgba(31,28,24,.94) !important; border-top-color: #3a342c !important; }
+html:not([data-theme="dark"]) .tabbar button { color: #a39b8c !important; } html:not([data-theme="dark"]) .tabbar button.on { color: #f3eee3 !important; }
+@media (max-width: 860px) { html:not([data-theme="dark"]) .top { background: #1f1c18 !important; border-bottom-color: #3a342c !important; color: #f3eee3; } }
+.tape .ivgreet #avatar { margin: 0 2px 0 0 !important; border: 0 !important; width: 22px !important; height: 22px !important; }
+.tape .ivgreet .refresh { display: inline-grid !important; place-items: center; margin: 0 0 0 6px !important; background: none !important; padding: 0 !important; }
+.tape .ivgreet .refresh svg { width: 12px; height: 12px; }
