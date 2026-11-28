@@ -1,6 +1,6 @@
 {
 "day": "20261128",
-"made": 1795879190.1617117,
+"made": 1795879390.8250365,
 "rec": [
 {
 "match_id": "401900442",
@@ -1524,7 +1524,7 @@
 "match_id": "api:soccer:1558284",
 "match": "Arka Gdynia - Ruch Chorzów",
 "kickoff": 1795881600.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -1687,7 +1687,8 @@
 "https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
 "https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
 "https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw"
+"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
 ],
 "comp": true
 }
@@ -1696,7 +1697,7 @@
 "match_id": "186842",
 "match": "Julia Riera - Veronika Erjavec",
 "kickoff": 1795885200.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1956,7 +1957,7 @@
 "match_id": "api:soccer:1555091",
 "match": "Neuchatel Xamax FC - Stade Nyonnais",
 "kickoff": 1795885200.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -2002,7 +2003,7 @@
 "match_id": "api:soccer:1555431",
 "match": "Grasshoppers - FC Basel 1893",
 "kickoff": 1795885200.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -2045,7 +2046,7 @@
 "match_id": "api:soccer:1555436",
 "match": "FC Vaduz - FC Zurich",
 "kickoff": 1795885200.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -2091,7 +2092,7 @@
 "match_id": "401878932",
 "match": "Cercle Brugge - KV Mechelen",
 "kickoff": 1795886100.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -2140,7 +2141,7 @@
 "match_id": "401882793",
 "match": "Elche - Atlético",
 "kickoff": 1795887000.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -2243,7 +2244,7 @@
 "match_id": "401875531",
 "match": "PSV - Go Ahead Eagles",
 "kickoff": 1795887900.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -2287,7 +2288,7 @@
 "match_id": "api:soccer:1565313",
 "match": "FCSB - Csikszereda",
 "kickoff": 1795888800.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -2720,7 +2721,7 @@
 "match_id": "api:soccer:1555433",
 "match": "Servette FC - Lausanne",
 "kickoff": 1795894200.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -2765,31 +2766,34 @@
 "match_id": "401874977",
 "match": "Inter Milan - Genoa",
 "kickoff": 1795895100.0,
-"at": 1795850127.5100667,
+"at": 1795879390.8250365,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Inter Milan",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Genoa",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"DAZN",
-"DAZN (streaming)"
-],
-"other": [
-{
-"country": "Italy",
-"ch": "DAZN"
-}
+"DAZN"
 ],
 "sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
 "https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw"
+"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2847,7 +2851,7 @@
 "match_id": "401878933",
 "match": "Royal Charleroi - Waasland-Beveren",
 "kickoff": 1795895100.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -2893,7 +2897,7 @@
 "match_id": "401882789",
 "match": "Real Madrid - Alavés",
 "kickoff": 1795896000.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -3013,7 +3017,7 @@
 "match_id": "401875530",
 "match": "Cambuur - Sparta",
 "kickoff": 1795896000.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -3197,7 +3201,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3207,6 +3212,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3350,7 +3371,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3360,6 +3382,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3377,7 +3415,7 @@
 "match_id": "2026020418",
 "match": "Devils - Jets",
 "kickoff": 1795910400.0,
-"at": 1795850127.5100667,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3385,29 +3423,23 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"NHL.TV sur DAZN"
+],
+"sources": [
+"https://www.nhl.com/devils/team/schedule/broadcast",
+"https://www.sportsmediawatch.com/tv-schedules/nhl-tv-schedule/new-jersey-devils/",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.tv-direct.fr/sport-direct/nhl/"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
 "ch": "MSG Networks"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3424,7 +3456,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3434,6 +3467,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3461,7 +3510,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3471,6 +3521,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3498,7 +3564,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3508,6 +3575,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3535,7 +3618,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3545,6 +3629,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3572,7 +3672,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3582,6 +3683,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3609,7 +3726,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3619,6 +3737,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3762,7 +3896,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3772,6 +3907,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3847,7 +3998,7 @@
 "match_id": "2026020425",
 "match": "Avalanche - Sharks",
 "kickoff": 1795917600.0,
-"at": 1795850127.5100667,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3855,29 +4006,31 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"NHL.TV sur DAZN"
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/nhl-tv-schedule/colorado-avalanche/",
+"https://www.thescore.com/nhl/event/35405",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.tv-direct.fr/sport-direct/nhl/"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
+"ch": "Altitude Sports"
 },
 {
-"country": "USA",
-"ch": "MSG Networks"
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3894,7 +4047,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3904,6 +4058,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3931,7 +4101,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -3941,6 +4112,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "sources": [
@@ -3958,7 +4145,7 @@
 "match_id": "api:soccer:1551154",
 "match": "Cherno More Varna - Botev Plovdiv",
 "kickoff": 1795880700.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4000,7 +4187,7 @@
 "match_id": "api:soccer:1494816",
 "match": "Rosenborg - Molde",
 "kickoff": 1795885200.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4050,7 +4237,7 @@
 "match_id": "401878752",
 "match": "Ipswich - Aston Villa",
 "kickoff": 1795887000.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4108,7 +4295,7 @@
 "match_id": "401878329",
 "match": "Motherwell - Hibernian",
 "kickoff": 1795887900.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4155,7 +4342,7 @@
 "match_id": "401876388",
 "match": "Nice - Troyes",
 "kickoff": 1795895100.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4253,7 +4440,7 @@
 "match_id": "401885385",
 "match": "Vitória  - Estrela",
 "kickoff": 1795897800.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4304,7 +4491,7 @@
 "match_id": "401888368",
 "match": "Gaziantep - Amed SFK",
 "kickoff": 1795881600.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4346,7 +4533,7 @@
 "match_id": "401876387",
 "match": "PSG - Lorient",
 "kickoff": 1795895100.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4425,7 +4612,7 @@
 "match_id": "api:soccer:1505573",
 "match": "Coquimbo Unido - Deportes Limache",
 "kickoff": 1795899600.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4480,7 +4667,7 @@
 "match_id": "api:soccer:1555550",
 "match": "Hapoel Haifa - Ironi Tiberias",
 "kickoff": 1795881600.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4511,7 +4698,7 @@
 "match_id": "401900876",
 "match": "Al Ahli - Al Taawoun",
 "kickoff": 1795887000.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4549,7 +4736,7 @@
 "match_id": "401876394",
 "match": "Angers - Lens",
 "kickoff": 1795882500.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4590,7 +4777,7 @@
 "match_id": "api:soccer:1560082",
 "match": "Hradec Králové - Bohemians 1905",
 "kickoff": 1795885200.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4637,7 +4824,7 @@
 "match_id": "api:soccer:1553923",
 "match": "FK Partizan - Radnicki NIS",
 "kickoff": 1795887000.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4679,7 +4866,7 @@
 "match_id": "401876391",
 "match": "Le Havre AC - Strasbourg",
 "kickoff": 1795895100.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4720,7 +4907,7 @@
 "match_id": "401876390",
 "match": "Le Mans - Lille",
 "kickoff": 1795895100.0,
-"at": 1795879190.1617117,
+"at": 1795879390.8250365,
 "src": "actu",
 "sides": {
 "h": {
@@ -4807,6 +4994,109 @@
 "comp": false,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "401884726",
+"match": "Stuttgart - Frankfurt",
+"kickoff": 1795887000.0,
+"at": 1795879390.8250365,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Stuttgart",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Frankfurt",
+"out": [
+{
+"pn": "Can Uzun",
+"st": "Incertain",
+"share": 0.1204,
+"raison": "maladie",
+"pos": "M",
+"start": 0.7
+}
+],
+"changes": null
+}
+},
+"players": {
+"Can Uzun": "Incertain"
+},
+"notes": [
+"Francfort attend la décision sur la disponibilité de Can Uzun, malade mais revenu à l'entraînement collectif."
+],
+"sources": [
+"https://www.foxsports.com/soccer/bundesliga-vfb-stuttgart-vs-eintracht-fran-nov-28-2026-game-boxscore-912637"
+],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"sources": [
+"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
+"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
+"https://www.maxifoot.fr/football/article-65585.htm"
+],
+"comp": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1553244",
+"match": "Wisla Krakow - Motor Lublin",
+"kickoff": 1795893300.0,
+"at": 1795879390.8250365,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Wisla Krakow",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Motor Lublin",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Wisła Kraków Motor Lublin transmisja TV 28 listopada Canal+ Sport",
+"Wisła Kraków Motor Lublin 28.11.2026 gdzie oglądać transmisja Ekstraklasa",
+"interia Wisła Kraków Motor Lublin transmisja Canal+ Sport 3 mecz Ekstraklasy sobota 20:15",
+"mecze24 Wisła Kraków - Motor Lublin transmisja online",
+"Wisła Kraków Motor Lublin Ekstraklasa 16. kolejka 20:15 Canal+ terminarz transmisje"
+]
+}
+},
+{
+"match_id": "401884722",
+"match": "Hamburg - Bayern",
+"kickoff": 1795876200.0,
+"at": 1795879390.8250365,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"other": [],
+"sources": [
+"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
+"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
+"https://www.maxifoot.fr/football/article-65585.htm"
+],
+"comp": true
 }
 }
 ]

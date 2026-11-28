@@ -999,7 +999,7 @@
 "https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795879190.1617117
+"stream_at": 1795879390.8250365
 },
 "Serie A": {
 "fr": [
@@ -1018,10 +1018,11 @@
 "https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
 "https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
 "https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw"
+"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795360915.3915434
+"stream_at": 1795879390.8250365
 },
 "Pro League": {
 "fr": [
@@ -1063,7 +1064,7 @@
 "https://www.dazn.com/fr-BE/help/articles/16184063399709"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795879190.1617117
+"stream_at": 1795879390.8250365
 },
 "Germany · 3. Liga": {
 "fr": [],
@@ -1113,7 +1114,7 @@
 "https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795879190.1617117
+"stream_at": 1795879390.8250365
 },
 "Switzerland · Super League": {
 "fr": [],
@@ -1141,7 +1142,7 @@
 "https://www.fussball-im-tv.ch/wettbewerbe/super-liga-suiza"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795879190.1617117
+"stream_at": 1795879390.8250365
 },
 "World · AFC Champions League Elite": {
 "fr": [],
@@ -1241,7 +1242,7 @@
 "https://www.radiodos.com.ar/217547-wta-125-argentina-open-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-femenino"
 ],
 "at": 1795504814.1292486,
-"stream_at": 1795879190.1617117
+"stream_at": 1795879390.8250365
 },
 "France · Coupe de France": {
 "fr": [
@@ -1466,7 +1467,8 @@
 "fr": [
 "NHL.TV sur DAZN (streaming)",
 "DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)"
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
@@ -1476,6 +1478,22 @@
 {
 "country": "USA",
 "ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 }
 ],
 "none": false,
@@ -1488,7 +1506,7 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795792722.408596
+"stream_at": 1795879390.8250365
 },
 "Switzerland · Challenge League": {
 "fr": [],
@@ -1510,7 +1528,7 @@
 "https://www.sportcal.com/newsletters/sfl-awards-domestic-media-rights-to-swisscom-srg-ssr"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795879190.1617117
+"stream_at": 1795879390.8250365
 },
 "Belgium · Challenger Pro League": {
 "fr": [],
@@ -1526,5 +1544,19 @@
 ],
 "at": 1795792627.1176853,
 "stream_at": 1795792722.408596
+},
+"Bundesliga": {
+"fr": [
+"beIN Sports"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
+"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
+"https://www.maxifoot.fr/football/article-65585.htm"
+],
+"at": 1795879390.8250365,
+"stream_at": 0
 }
 }
