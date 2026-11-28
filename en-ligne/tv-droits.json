@@ -999,7 +999,7 @@
 "https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795360915.3915434
+"stream_at": 1795879190.1617117
 },
 "Serie A": {
 "fr": [
@@ -1047,6 +1047,10 @@
 {
 "country": "Belgium",
 "ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
 }
 ],
 "none": false,
@@ -1059,7 +1063,7 @@
 "https://www.dazn.com/fr-BE/help/articles/16184063399709"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795360915.3915434
+"stream_at": 1795879190.1617117
 },
 "Germany · 3. Liga": {
 "fr": [],
@@ -1093,6 +1097,10 @@
 {
 "country": "Spain",
 "ch": "M+ LaLiga (Movistar)"
+},
+{
+"country": "Spain",
+"ch": "Movistar LaLiga"
 }
 ],
 "none": false,
@@ -1100,10 +1108,12 @@
 "https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
 "https://www.echosdunet.net/tv/sport/football",
 "https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad"
+"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
+"https://www.cbnews.fr/node/102623",
+"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
 ],
 "at": 1795332153.7939968,
-"stream_at": 0
+"stream_at": 1795879190.1617117
 },
 "Switzerland · Super League": {
 "fr": [],
@@ -1115,6 +1125,10 @@
 {
 "country": "Switzerland",
 "ch": "blue Sport (livestream, blue TV)"
+},
+{
+"country": "Switzerland",
+"ch": "blue Sport (blue TV app, streaming)"
 }
 ],
 "none": false,
@@ -1123,10 +1137,11 @@
 "https://www.livesoccertv.com/competitions/switzerland/super-league/",
 "https://www.fussball-im-tv.ch/sender/blue-sport-f",
 "https://fussballgucken.info/live-fussball-schweiz",
-"https://aarau24.ch/articles/394447-so-streamst-du-die-super-league-und-challenge-league-im-ausland"
+"https://aarau24.ch/articles/394447-so-streamst-du-die-super-league-und-challenge-league-im-ausland",
+"https://www.fussball-im-tv.ch/wettbewerbe/super-liga-suiza"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795360915.3915434
+"stream_at": 1795879190.1617117
 },
 "World · AFC Champions League Elite": {
 "fr": [],
@@ -1210,6 +1225,10 @@
 {
 "country": "Argentina",
 "ch": "125Live WTA Unlocked (streaming officiel)"
+},
+{
+"country": "Argentina",
+"ch": "125Live (streaming officiel WTA)"
 }
 ],
 "none": false,
@@ -1222,7 +1241,7 @@
 "https://www.radiodos.com.ar/217547-wta-125-argentina-open-con-diez-locales-en-el-cuadro-principal-arranca-la-gran-cita-del-tenis-femenino"
 ],
 "at": 1795504814.1292486,
-"stream_at": 1795792722.408596
+"stream_at": 1795879190.1617117
 },
 "France · Coupe de France": {
 "fr": [
@@ -1477,15 +1496,21 @@
 {
 "country": "Switzerland",
 "ch": "blue Sport"
+},
+{
+"country": "Switzerland",
+"ch": "blue TV App (blue Sport, streaming officiel)"
 }
 ],
 "none": false,
 "sources": [
 "https://www.fotmob.com/en-GB/tv-guide/ch",
-"https://www.blueplus.ch/de/sport"
+"https://www.blueplus.ch/de/sport",
+"https://www.bluewin.ch/de/sport/fussball/super-league/blue-sport-sichert-sich-tv-rechte-bis-2030-li.2171920",
+"https://www.sportcal.com/newsletters/sfl-awards-domestic-media-rights-to-swisscom-srg-ssr"
 ],
 "at": 1795764162.1066313,
-"stream_at": 0
+"stream_at": 1795879190.1617117
 },
 "Belgium · Challenger Pro League": {
 "fr": [],
