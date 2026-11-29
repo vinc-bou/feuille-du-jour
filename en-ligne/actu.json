@@ -1,12 +1,12 @@
 {
 "day": "20261129",
-"made": 1795936561.8014536,
+"made": 1795936658.9665895,
 "rec": [
 {
 "match_id": "401875535",
 "match": "Feyenoord - Ajax",
 "kickoff": 1795959000.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -47,7 +47,7 @@
 "match_id": "401876393",
 "match": "Auxerre - Marseille",
 "kickoff": 1795960800.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -84,7 +84,7 @@
 "match_id": "401879229",
 "match": "Everton - Liverpool",
 "kickoff": 1795953600.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -129,7 +129,7 @@
 "match_id": "401875031",
 "match": "Udinese - Fiorentina",
 "kickoff": 1795951800.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -166,7 +166,7 @@
 "match_id": "401874992",
 "match": "Sassuolo - Napoli",
 "kickoff": 1795960800.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -203,7 +203,7 @@
 "match_id": "401884724",
 "match": "Freiburg - RB Leipzig",
 "kickoff": 1795962600.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -620,37 +620,44 @@
 "match_id": "api:soccer:1565540",
 "match": "Kryvbas KR - Veres Rivne",
 "kickoff": 1795950000.0,
-"at": 1795936462.8785694,
+"at": 1795936658.9665895,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Kryvbas KR",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Veres Rivne",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://champion.com.ua/ukr/football/de-divitisya-krivbas-veres-v-13-mu-turi-upl-translyaciya-matchu-1056459",
+"https://www.ua-football.com/ua/ukrainian/high/1795847290-krivbas-veres-de-i-koli-divitisya-onlayn-live-pryamu-videotranslyaciyu-matchu-chempionatu-ukrayini.html"
+],
 "other": [
 {
 "country": "Ukraine",
-"ch": "UPL.TV"
-},
-{
-"country": "Ukraine",
-"ch": "MEGOGO (UPL.TV)"
+"ch": "УПЛ ТБ"
 }
 ],
-"sources": [
-"https://ogo.ua/veres-zigraye-z-bukovynoyu-u-rivnomu-koly-pochatok-matchu-ta-de-dyvytysya-translyacziyu/",
-"https://www.ua-football.com/ua/ukrainian/high/1795244171-veres-bukovina-de-i-koli-divitisya-onlayn-live-pryamu-videotranslyaciyu-matchu-chempionatu-ukrayini.html",
-"https://sport.ua/news/904789-gde-smotret-onlayn-match-chempionata-ukrainy-epitsentr-bukovina"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1576545",
 "match": "Penafiel - Benfica B",
 "kickoff": 1795950000.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -687,7 +694,7 @@
 "match_id": "401875538",
 "match": "ADO Den Haag - FC Utrecht",
 "kickoff": 1795950900.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -724,7 +731,7 @@
 "match_id": "401878926",
 "match": "Sint-Truidense - Genk",
 "kickoff": 1795955400.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -981,9 +988,20 @@
 "match_id": "api:soccer:1551386",
 "match": "Hobro - FC Fredericia",
 "kickoff": 1795957200.0,
-"at": 1795936462.8785694,
+"at": 1795936658.9665895,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Hobro",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Fredericia",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1006,7 +1024,7 @@
 "match_id": "api:soccer:1555432",
 "match": "FC Luzern - FC Lugano",
 "kickoff": 1795957200.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -1072,7 +1090,7 @@
 "match_id": "401875534",
 "match": "Fortuna - Heerenveen",
 "kickoff": 1795959000.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -1193,30 +1211,37 @@
 "match_id": "api:soccer:1576543",
 "match": "Felgueiras 1932 - FC Porto B",
 "kickoff": 1795960800.0,
-"at": 1795936462.8785694,
+"at": 1795936658.9665895,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Felgueiras 1932",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Porto B",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.fcporto.pt/pt/noticias/20261128-pt-reta-final-da-preparacao-para-o-fc-felgueiras-fc-porto-b",
+"https://superportistas.pt/jogos/felgueiras-1932-vs-porto-ii-2/"
+],
 "other": [
 {
 "country": "Portugal",
-"ch": "Sport TV 1"
-},
-{
-"country": "Portugal",
-"ch": "Sport TV Multiscreen"
+"ch": "Sport TV+"
 }
 ],
-"sources": [
-"https://www.abola.pt/noticias/onde-da-a-bola-hoje-pode-ver-em-direto-na-tv-2026110814305007705",
-"https://www.livesoccertv.com/teams/portugal/torreense/",
-"https://www.sporttv.pt/guia"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1264,7 +1289,7 @@
 "match_id": "401878928",
 "match": "Antwerp - Anderlecht",
 "kickoff": 1795964400.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -1580,37 +1605,37 @@
 "match_id": "api:soccer:1555434",
 "match": "FC Sion - BSC Young Boys",
 "kickoff": 1795966200.0,
-"at": 1795936462.8785694,
+"at": 1795936658.9665895,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Sion",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "BSC Young Boys",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://fussballgucken.info/match/194346/super-league-schweiz/fc-sion-bsc-young-boys",
+"https://www.blueplus.ch/de/sport"
+],
 "other": [
 {
 "country": "Switzerland",
 "ch": "blue Sport"
-},
-{
-"country": "Switzerland",
-"ch": "blue Sport (livestream, blue TV)"
-},
-{
-"country": "Switzerland",
-"ch": "blue Sport (blue TV app, streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://www.livesoccertv.com/competitions/switzerland/super-league/",
-"https://www.fussball-im-tv.ch/sender/blue-sport-f",
-"https://fussballgucken.info/live-fussball-schweiz",
-"https://aarau24.ch/articles/394447-so-streamst-du-die-super-league-und-challenge-league-im-ausland",
-"https://www.fussball-im-tv.ch/wettbewerbe/super-liga-suiza"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1686,7 +1711,7 @@
 "match_id": "401875532",
 "match": "PEC Zwolle - AZ Alkmaar",
 "kickoff": 1795967100.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3627,7 +3652,7 @@
 "match_id": "401879231",
 "match": "Brighton - Newcastle",
 "kickoff": 1795961100.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3664,7 +3689,7 @@
 "match_id": "401879230",
 "match": "C Palace - Hull",
 "kickoff": 1795961100.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3701,7 +3726,7 @@
 "match_id": "401879228",
 "match": "Fulham - Bournemouth",
 "kickoff": 1795961100.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3738,7 +3763,7 @@
 "match_id": "401878330",
 "match": "Hearts - Celtic",
 "kickoff": 1795964400.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3775,7 +3800,7 @@
 "match_id": "401880128",
 "match": "Swansea - Cardiff",
 "kickoff": 1795953600.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3816,7 +3841,7 @@
 "match_id": "401888238",
 "match": "Fenerbahce - Erzurum",
 "kickoff": 1795968000.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3853,7 +3878,7 @@
 "match_id": "401888242",
 "match": "Eyupspor - Istanbul BB",
 "kickoff": 1795957200.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3890,7 +3915,7 @@
 "match_id": "401888367",
 "match": "Çorum FK - Kocaelispor",
 "kickoff": 1795948200.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3927,7 +3952,7 @@
 "match_id": "api:soccer:1560086",
 "match": "Slavia Praha - Baník Ostrava",
 "kickoff": 1795953600.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -3964,7 +3989,7 @@
 "match_id": "api:soccer:1560285",
 "match": "Ferencvarosi TC - Zalaegerszegi TE",
 "kickoff": 1795958100.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -4001,7 +4026,7 @@
 "match_id": "api:soccer:1553239",
 "match": "Lech Poznan - Pogon Szczecin",
 "kickoff": 1795959900.0,
-"at": 1795936561.8014536,
+"at": 1795936658.9665895,
 "src": "actu",
 "sides": {
 "h": {
@@ -4028,6 +4053,224 @@
 {
 "country": "Poland",
 "ch": "Canal+ Sport 3"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494346",
+"match": "Djurgardens IF - BK Hacken",
+"kickoff": 1795960800.0,
+"at": 1795936658.9665895,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Djurgardens IF",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "BK Hacken",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvmatchen.nu/sport/fotboll/djurgarden-hacken-29-november-2026/",
+"https://hurbra.se/djurgarden-hacken-tv-29-november-2026/"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Sport Live 4"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494813",
+"match": "Brann - Kristiansund BK",
+"kickoff": 1795968000.0,
+"at": 1795936658.9665895,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Brann",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Kristiansund BK",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:soccer:1548567",
+"match": "HNK Gorica - Dinamo Zagreb",
+"kickoff": 1795960800.0,
+"at": 1795936658.9665895,
+"src": "actu",
+"sides": {
+"h": {
+"team": "HNK Gorica",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dinamo Zagreb",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.lika-express.hr/sport/gorica-dinamo-gdje-gledati-prijenos-29-11-2026",
+"https://www.svijetkladjenja.com/vijesti/gorica-dinamo-gdje-gledati-hrt-maxsport/"
+],
+"other": [
+{
+"country": "Croatia",
+"ch": "HRT 2"
+},
+{
+"country": "Croatia",
+"ch": "MAXSport 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494347",
+"match": "IF Elfsborg - Gais",
+"kickoff": 1795960800.0,
+"at": 1795936658.9665895,
+"src": "actu",
+"sides": {
+"h": {
+"team": "IF Elfsborg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Gais",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:soccer:1494351",
+"match": "Malmo FF - IF Brommapojkarna",
+"kickoff": 1795960800.0,
+"at": 1795936658.9665895,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Malmo FF",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "IF Brommapojkarna",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvmatchen.nu/sport/fotboll/malmo-ff-bp-tv-odds-29-november-2026/",
+"https://hurbra.se/malmo-ff-brommapojkarna-tv-29-november-2026/"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Tennis"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494814",
+"match": "Fredrikstad - Aalesund",
+"kickoff": 1795959000.0,
+"at": 1795936658.9665895,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Fredrikstad",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Aalesund",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:soccer:1560081",
+"match": "Zbrojovka Brno - Plzen",
+"kickoff": 1795960800.0,
+"at": 1795936658.9665895,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Zbrojovka Brno",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Plzen",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://fczbrno.cz/",
+"https://www.oneplay.cz/sport/fotbal/t/ad2a9939-48d1-5e5c-bfef-6b367e1779df/fc-viktoria-plzen"
+],
+"other": [
+{
+"country": "Czech Republic",
+"ch": "Oneplay Sport 1"
 }
 ],
 "comp": false,
