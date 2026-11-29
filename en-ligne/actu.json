@@ -1,12 +1,12 @@
 {
 "day": "20261129",
-"made": 1795936724.295442,
+"made": 1795936781.016865,
 "rec": [
 {
 "match_id": "401875535",
 "match": "Feyenoord - Ajax",
 "kickoff": 1795959000.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -47,7 +47,7 @@
 "match_id": "401876393",
 "match": "Auxerre - Marseille",
 "kickoff": 1795960800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -84,7 +84,7 @@
 "match_id": "401879229",
 "match": "Everton - Liverpool",
 "kickoff": 1795953600.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -129,7 +129,7 @@
 "match_id": "401875031",
 "match": "Udinese - Fiorentina",
 "kickoff": 1795951800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -166,7 +166,7 @@
 "match_id": "401874992",
 "match": "Sassuolo - Napoli",
 "kickoff": 1795960800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -203,7 +203,7 @@
 "match_id": "401884724",
 "match": "Freiburg - RB Leipzig",
 "kickoff": 1795962600.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -620,7 +620,7 @@
 "match_id": "api:soccer:1565540",
 "match": "Kryvbas KR - Veres Rivne",
 "kickoff": 1795950000.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -657,7 +657,7 @@
 "match_id": "api:soccer:1576545",
 "match": "Penafiel - Benfica B",
 "kickoff": 1795950000.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -694,7 +694,7 @@
 "match_id": "401875538",
 "match": "ADO Den Haag - FC Utrecht",
 "kickoff": 1795950900.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -731,7 +731,7 @@
 "match_id": "401878926",
 "match": "Sint-Truidense - Genk",
 "kickoff": 1795955400.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -800,7 +800,7 @@
 "match_id": "401882787",
 "match": "Valencia - Osasuna",
 "kickoff": 1795957200.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -989,7 +989,7 @@
 "match_id": "api:soccer:1551386",
 "match": "Hobro - FC Fredericia",
 "kickoff": 1795957200.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -1026,7 +1026,7 @@
 "match_id": "api:soccer:1555432",
 "match": "FC Luzern - FC Lugano",
 "kickoff": 1795957200.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -1092,7 +1092,7 @@
 "match_id": "401875534",
 "match": "Fortuna - Heerenveen",
 "kickoff": 1795959000.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -1129,7 +1129,7 @@
 "match_id": "api:soccer:1558287",
 "match": "ŁKS Łódź - Lechia Gdansk",
 "kickoff": 1795959000.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -1229,7 +1229,7 @@
 "match_id": "api:soccer:1576543",
 "match": "Felgueiras 1932 - FC Porto B",
 "kickoff": 1795960800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -1307,7 +1307,7 @@
 "match_id": "401878928",
 "match": "Antwerp - Anderlecht",
 "kickoff": 1795964400.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -1450,7 +1450,7 @@
 "match_id": "401882794",
 "match": "Deportivo - Barcelona",
 "kickoff": 1795965300.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -1624,7 +1624,7 @@
 "match_id": "api:soccer:1555434",
 "match": "FC Sion - BSC Young Boys",
 "kickoff": 1795966200.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -1661,7 +1661,7 @@
 "match_id": "api:soccer:1555435",
 "match": "FC Thun - FC ST. Gallen",
 "kickoff": 1795966200.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -1730,7 +1730,7 @@
 "match_id": "401875532",
 "match": "PEC Zwolle - AZ Alkmaar",
 "kickoff": 1795967100.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -3671,7 +3671,7 @@
 "match_id": "401879231",
 "match": "Brighton - Newcastle",
 "kickoff": 1795961100.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -3708,7 +3708,7 @@
 "match_id": "401879230",
 "match": "C Palace - Hull",
 "kickoff": 1795961100.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -3745,7 +3745,7 @@
 "match_id": "401879228",
 "match": "Fulham - Bournemouth",
 "kickoff": 1795961100.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -3782,7 +3782,7 @@
 "match_id": "401878330",
 "match": "Hearts - Celtic",
 "kickoff": 1795964400.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -3819,7 +3819,7 @@
 "match_id": "401880128",
 "match": "Swansea - Cardiff",
 "kickoff": 1795953600.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -3860,7 +3860,7 @@
 "match_id": "401888238",
 "match": "Fenerbahce - Erzurum",
 "kickoff": 1795968000.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -3897,7 +3897,7 @@
 "match_id": "401888242",
 "match": "Eyupspor - Istanbul BB",
 "kickoff": 1795957200.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -3934,7 +3934,7 @@
 "match_id": "401888367",
 "match": "Çorum FK - Kocaelispor",
 "kickoff": 1795948200.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -3971,7 +3971,7 @@
 "match_id": "api:soccer:1560086",
 "match": "Slavia Praha - Baník Ostrava",
 "kickoff": 1795953600.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4008,7 +4008,7 @@
 "match_id": "api:soccer:1560285",
 "match": "Ferencvarosi TC - Zalaegerszegi TE",
 "kickoff": 1795958100.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4045,7 +4045,7 @@
 "match_id": "api:soccer:1553239",
 "match": "Lech Poznan - Pogon Szczecin",
 "kickoff": 1795959900.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4082,7 +4082,7 @@
 "match_id": "api:soccer:1494346",
 "match": "Djurgardens IF - BK Hacken",
 "kickoff": 1795960800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4119,7 +4119,7 @@
 "match_id": "api:soccer:1494813",
 "match": "Brann - Kristiansund BK",
 "kickoff": 1795968000.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4156,7 +4156,7 @@
 "match_id": "api:soccer:1548567",
 "match": "HNK Gorica - Dinamo Zagreb",
 "kickoff": 1795960800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4197,7 +4197,7 @@
 "match_id": "api:soccer:1494347",
 "match": "IF Elfsborg - Gais",
 "kickoff": 1795960800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4234,7 +4234,7 @@
 "match_id": "api:soccer:1494351",
 "match": "Malmo FF - IF Brommapojkarna",
 "kickoff": 1795960800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4271,7 +4271,7 @@
 "match_id": "api:soccer:1494814",
 "match": "Fredrikstad - Aalesund",
 "kickoff": 1795959000.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4308,7 +4308,7 @@
 "match_id": "api:soccer:1560081",
 "match": "Zbrojovka Brno - Plzen",
 "kickoff": 1795960800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4345,7 +4345,7 @@
 "match_id": "401879224",
 "match": "Sunderland - Spurs",
 "kickoff": 1795961100.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4382,7 +4382,7 @@
 "match_id": "api:soccer:1551152",
 "match": "Arda Kardzhali - CSKA 1948",
 "kickoff": 1795951800.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4419,7 +4419,7 @@
 "match_id": "api:soccer:1647676",
 "match": "Simba - Orlando Pirates",
 "kickoff": 1795957200.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4456,7 +4456,7 @@
 "match_id": "api:soccer:1651537",
 "match": "Stabaek - ODD Ballklubb",
 "kickoff": 1795959000.0,
-"at": 1795936724.295442,
+"at": 1795936781.016865,
 "src": "actu",
 "sides": {
 "h": {
@@ -4483,6 +4483,302 @@
 {
 "country": "Norway",
 "ch": "TV 2 Sport 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494348",
+"match": "IFK Goteborg - Sirius",
+"kickoff": 1795960800.0,
+"at": 1795936781.016865,
+"src": "actu",
+"sides": {
+"h": {
+"team": "IFK Goteborg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sirius",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://hurbra.se/allsvenskan-29-november-2026/",
+"https://www.tvmatchen.nu/sport/fotboll/sport-pa-tv-vecka-48-2026/"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Play"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494349",
+"match": "Halmstad - Mjallby AIF",
+"kickoff": 1795960800.0,
+"at": 1795936781.016865,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Halmstad",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Mjallby AIF",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://hurbra.se/allsvenskan-29-november-2026/",
+"https://www.tvmatchen.nu/sport/fotboll/sport-pa-tv-vecka-48-2026/"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Play"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494350",
+"match": "Kalmar FF - AIK Stockholm",
+"kickoff": 1795960800.0,
+"at": 1795936781.016865,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kalmar FF",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "AIK Stockholm",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://hurbra.se/allsvenskan-29-november-2026/",
+"https://www.tvmatchen.nu/sport/fotboll/sport-pa-tv-vecka-48-2026/"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Play"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494352",
+"match": "Vasteras SK FK - Hammarby FF",
+"kickoff": 1795960800.0,
+"at": 1795936781.016865,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Vasteras SK FK",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hammarby FF",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://hurbra.se/allsvenskan-29-november-2026/",
+"https://www.tvmatchen.nu/sport/fotboll/sport-pa-tv-vecka-48-2026/"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Play"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494817",
+"match": "Sandefjord - Tromso",
+"kickoff": 1795968000.0,
+"at": 1795936781.016865,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sandefjord",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Tromso",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.altibox.no/privat/tv/eliteserien/",
+"https://www.eliteserien.no/"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1494818",
+"match": "Start - Sarpsborg 08 FF",
+"kickoff": 1795968000.0,
+"at": 1795936781.016865,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Start",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sarpsborg 08 FF",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.altibox.no/privat/tv/eliteserien/",
+"https://www.eliteserien.no/"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1553922",
+"match": "Novi Pazar - FK Crvena Zvezda",
+"kickoff": 1795962600.0,
+"at": 1795936781.016865,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Novi Pazar",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FK Crvena Zvezda",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://sportissimo.republika.rs/fudbal/fk-crvena-zvezda/118046/novi-pazar-crvena-zvezda-kad-se-igra-ko-prenosi",
+"https://www.novosti.rs/sport/fudbal/1675713/evo-gde-mozete-gledate-uzivo-prenos-meca-novi-pazar-crvena-zvezda"
+],
+"other": [
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1553925",
+"match": "Železničar Pančevo - OFK Beograd",
+"kickoff": 1795968000.0,
+"at": 1795936781.016865,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Železničar Pančevo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "OFK Beograd",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://naslovi.net/2026-11-29/telegraf/evo-gde-mozete-da-gledate-uzivo-tv-prenos-meca-zeleznicar-ofk-beograd-u-17-kolu-superlige-srbije/42669132",
+"https://www.sportmagazin.rs/fudbal/zeleznicar-docekuje-ofk-beograd-u-17-kolu-superlige-srbije"
+],
+"other": [
+{
+"country": "Serbia",
+"ch": "Arena Sport 2 Premium"
 }
 ],
 "comp": false,
