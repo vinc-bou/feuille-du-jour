@@ -1,6 +1,6 @@
 {
 "day": "20261129",
-"made": 1795936914.3249207,
+"made": 1795965347.298084,
 "rec": [
 {
 "match_id": "401875535",
@@ -1995,23 +1995,33 @@
 "match_id": "401884725",
 "match": "Hoffenheim - Augsburg",
 "kickoff": 1795969800.0,
-"at": 1795936462.8785694,
+"at": 1795965347.298084,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Hoffenheim",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Augsburg",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max 4"
 ],
-"other": [],
 "sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2084,32 +2094,35 @@
 "match_id": "401874769",
 "match": "AS Roma - Monza",
 "kickoff": 1795971600.0,
-"at": 1795936462.8785694,
+"at": 1795965347.298084,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "AS Roma",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Monza",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"DAZN",
-"DAZN (streaming)"
-],
-"other": [
-{
-"country": "Italy",
-"ch": "DAZN"
-}
+"DAZN"
 ],
 "sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui",
+"https://www.matchaujourdhui.fr/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2267,36 +2280,34 @@
 "match_id": "401882795",
 "match": "Celta Vigo - Villarreal",
 "kickoff": 1795973400.0,
-"at": 1795936462.8785694,
+"at": 1795965347.298084,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Celta Vigo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Villarreal",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"DAZN",
-"Disney+"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-}
+"DAZN"
 ],
 "sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2583,23 +2594,34 @@
 "match_id": "401884727",
 "match": "Dortmund - Leverkusen",
 "kickoff": 1795977000.0,
-"at": 1795936462.8785694,
+"at": 1795965347.298084,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Dortmund",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Leverkusen",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max 4"
 ],
-"other": [],
 "sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui",
+"https://www.matchaujourdhui.fr/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2824,36 +2846,35 @@
 "match_id": "401882788",
 "match": "Real Sociedad - Sevilla",
 "kickoff": 1795982400.0,
-"at": 1795936462.8785694,
+"at": 1795965347.298084,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Real Sociedad",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sevilla",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"DAZN",
-"Disney+"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-}
+"DAZN"
 ],
 "sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui",
+"https://www.matchaujourdhui.fr/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -4915,6 +4936,344 @@
 {
 "country": "Slovakia",
 "ch": "Voyo"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401876386",
+"match": "Toulouse - Rennes",
+"kickoff": 1795968900.0,
+"at": 1795965347.298084,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Toulouse",
+"out": [
+{
+"pn": "Rafik Messali",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.55
+}
+],
+"changes": null
+},
+"a": {
+"team": "Rennes",
+"out": [
+{
+"pn": "Adrien Thomasson",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "M",
+"start": 0.73
+}
+],
+"changes": null
+}
+},
+"players": {
+"Rafik Messali": "Absent",
+"Adrien Thomasson": "Absent"
+},
+"notes": [
+"12e journée de Ligue 1 au Stadium de Toulouse ; Thomasson suspendu côté Rennes."
+],
+"sources": [
+"https://sporticos.com/fr/match/toulouse-vs-rennes"
+],
+"tv": {
+"fr": [
+"Ligue 1+",
+"DAZN"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui",
+"https://www.matchaujourdhui.fr/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1552836",
+"match": "Toulouse - Rennes",
+"kickoff": 1795968900.0,
+"at": 1795965347.298084,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Toulouse",
+"out": [
+{
+"pn": "Rafik Messali",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Rennes",
+"out": [
+{
+"pn": "Adrien Thomasson",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Rafik Messali": "Absent",
+"Adrien Thomasson": "Absent"
+},
+"notes": [
+"12e journée de Ligue 1 au Stadium de Toulouse ; Thomasson suspendu côté Rennes."
+],
+"sources": [
+"https://sporticos.com/fr/match/toulouse-vs-rennes"
+],
+"tv": {
+"fr": [
+"Ligue 1+",
+"DAZN"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui",
+"https://www.matchaujourdhui.fr/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401878753",
+"match": "Arsenal - Man City",
+"kickoff": 1795969800.0,
+"at": 1795965347.298084,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Arsenal",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Man City",
+"out": [
+{
+"pn": "Antoine Semenyo",
+"st": "Absent",
+"share": 0.0894,
+"raison": "blessure",
+"pos": "F",
+"start": 0.55
+}
+],
+"changes": null
+}
+},
+"players": {
+"Antoine Semenyo": "Absent"
+},
+"notes": [
+"Choc au sommet à l'Emirates ; Raya pourrait revenir dans le but d'Arsenal, Maresca dispose d'un effectif presque complet."
+],
+"sources": [
+"https://fourfourtwo.com/competition/watch-arsenal-vs-manchester-city-premier-league-2026-27-free"
+],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui",
+"https://www.matchaujourdhui.fr/",
+"https://www.tvguide.co.uk/sport/football/fixtures/arsenal-vs-manchester-city-20261129-ce3b5616f3",
+"https://fourfourtwo.com/competition/watch-arsenal-vs-manchester-city-premier-league-2026-27-free"
+],
+"comp": false,
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Premier League"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401885390",
+"match": "Gil Vicente - Estoril",
+"kickoff": 1795975200.0,
+"at": 1795965347.298084,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Gil Vicente",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Estoril",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports Max 9"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885387",
+"match": "FC Porto - Sporting",
+"kickoff": 1795984200.0,
+"at": 1795965347.298084,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Porto",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sporting",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports Max 4"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui",
+"https://www.matchaujourdhui.fr/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876389",
+"match": "Lyon - Monaco",
+"kickoff": 1795981500.0,
+"at": 1795965347.298084,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lyon",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Monaco",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-29-11-2026-547404.html",
+"https://www.programmefoot.com/aujourdhui",
+"https://www.matchaujourdhui.fr/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1553240",
+"match": "Legia Warszawa - Wieczysta Kraków",
+"kickoff": 1795969800.0,
+"at": 1795965347.298084,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Legia Warszawa",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Wieczysta Kraków",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"16e journée d'Ekstraklasse : le promu Wieczysta Kraków se déplace à Varsovie."
+],
+"sources": [
+"https://www.meczyki.pl/newsy/pilka-nozna/legia-warszawa-wieczysta-krakow-gdzie-ogladac-stream-online-i-transmisja-na-zywo-w-tv-29-11-2026/319254"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://legia.com/en/articles/transmisja-meczu-legia-warszawa-wieczysta-krakow-w-canal-sport-3-i-tvp-sport",
+"https://www.meczyki.pl/newsy/pilka-nozna/legia-warszawa-wieczysta-krakow-gdzie-ogladac-stream-online-i-transmisja-na-zywo-w-tv-29-11-2026/319254"
+],
+"other": [
+{
+"country": "Poland",
+"ch": "Canal+ Sport 3"
+},
+{
+"country": "Poland",
+"ch": "TVP Sport"
+},
+{
+"country": "Poland",
+"ch": "TVP Sport (streaming gratuit)"
+},
+{
+"country": "Poland",
+"ch": "Canal+ Online"
 }
 ],
 "comp": false,
