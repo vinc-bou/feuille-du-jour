@@ -1494,6 +1494,18 @@
 {
 "country": "United States",
 "ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
 }
 ],
 "none": false,
@@ -1506,7 +1518,7 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795879390.8250365
+"stream_at": 1795965623.0596094
 },
 "Switzerland · Challenge League": {
 "fr": [],

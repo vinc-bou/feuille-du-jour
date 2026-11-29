@@ -1,6 +1,6 @@
 {
 "day": "20261129",
-"made": 1795965496.2155402,
+"made": 1795965623.0596094,
 "rec": [
 {
 "match_id": "401875535",
@@ -1995,7 +1995,7 @@
 "match_id": "401884725",
 "match": "Hoffenheim - Augsburg",
 "kickoff": 1795969800.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -2094,7 +2094,7 @@
 "match_id": "401874769",
 "match": "AS Roma - Monza",
 "kickoff": 1795971600.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -2280,7 +2280,7 @@
 "match_id": "401882795",
 "match": "Celta Vigo - Villarreal",
 "kickoff": 1795973400.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -2314,51 +2314,57 @@
 "match_id": "401878927",
 "match": "Standard Liege - Club Brugge",
 "kickoff": 1795973400.0,
-"at": 1795936462.8785694,
+"at": 1795965623.0596094,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Standard Liege",
+"out": [
+{
+"pn": "Joel Ordonez",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Club Brugge",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Joel Ordonez": "Absent"
+},
+"notes": [
+"Le 7e (Standard) reçoit le 2e du classement, Club Bruges, invaincu depuis 11 matchs."
+],
+"sources": [
+"https://sporticos.com/fr/match/standard-liege-vs-club-brugge"
+],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.dhnet.be/sports/omnisports/2026/11/29/ou-regarder-standard-fc-bruges-union-la-gantoise-et-tchequie-belgique-en-live-les-directs-sport-de-ce-dimanche-29-novembre-en-belgique-5QOHKCXYVFA73OK",
+"https://www.walfoot.be/news/2026-11-29/dazn-marque-le-coup-les-supporters-belges-vont-etre-gates-ce-dimanche"
 ],
 "other": [
 {
 "country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
+"ch": "DAZN"
 },
 {
 "country": "Belgium",
 "ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-},
-{
-"country": "Belgium",
-"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2490,111 +2496,173 @@
 "match_id": "api:soccer:1565312",
 "match": "Rapid - FC Botosani",
 "kickoff": 1795975200.0,
-"at": 1795936462.8785694,
+"at": 1795965623.0596094,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Rapid",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Botosani",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Botoșani, sans victoire à l'extérieur depuis un an, joue son premier match sous la direction de Felip Ortiz, qui remplace Marius Croitoru."
+],
+"sources": [
+"https://www.fanatik.ro/rapid-fc-botosani-live-in-superliga-etapa-17-ortiz-debuteaza-impotriva-formatiei-lui-daniel-pancu-21603324",
+"https://lpf.ro/noutati/rapid-fc-botosani-repriza-a-doua-e-a-lui-pancu/6920"
+],
+"ctx": {
+"a": {
+"coach": {
+"nom": "Felip Ortiz",
+"depuis": "",
+"matchs": 0
+}
+}
+},
 "tv": {
 "fr": [],
+"sources": [
+"https://lpf.ro/noutati/rapid-fc-botosani-repriza-a-doua-e-a-lui-pancu/6920",
+"https://www.fanatik.ro/rapid-fc-botosani-live-in-superliga-etapa-17-ortiz-debuteaza-impotriva-formatiei-lui-daniel-pancu-21603324"
+],
 "other": [
 {
 "country": "Romania",
-"ch": "Digi Sport"
+"ch": "Digi Sport 1"
 },
 {
 "country": "Romania",
-"ch": "Prima Sport"
+"ch": "Prima Sport 1"
 }
 ],
-"sources": [
-"https://infocons.ro/incepe-superliga-2026-2027-programul-complet-al-meciurilor-echipele-si-cele-mai-asteptate-derby-uri/",
-"https://newsweek.ro/sport/unde-se-vad-meciurile-de-fotbal-din-liga-1-de-anul-viitor-s-au-platit-peste-100-milioane-eur"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401878925",
 "match": "Union SG - KAA Gent",
 "kickoff": 1795976100.0,
-"at": 1795936462.8785694,
+"at": 1795965623.0596094,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Union SG",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "KAA Gent",
+"out": [
+{
+"pn": "Christian Burgess",
+"st": "Absent",
+"share": 0.059,
+"raison": "fracture de la cheville",
+"pos": "D",
+"start": 0.75
+}
+],
+"changes": null
+}
+},
+"players": {
+"Christian Burgess": "Absent"
+},
+"notes": [
+"Choc entre le leader Union (32 pts) et Gand, 4e (28 pts)."
+],
+"sources": [
+"https://sporza.be/nl/sport/voetbal/~3340097/"
+],
+"ctx": {
+"a": {
+"anciens": [
+{
+"nom": "Christian Burgess",
+"info": "ancien joueur clé de l'Union, arrivé à Gand cet été, blessé"
+}
+]
+},
+"emotion": "Retour de l'ancien Unioniste Christian Burgess, blessé, qui suivra le match des tribunes."
+},
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.dhnet.be/sports/omnisports/2026/11/29/ou-regarder-standard-fc-bruges-union-la-gantoise-et-tchequie-belgique-en-live-les-directs-sport-de-ce-dimanche-29-novembre-en-belgique-5QOHKCXYVFA73OK",
+"https://www.walfoot.be/news/2026-11-29/dazn-marque-le-coup-les-supporters-belges-vont-etre-gates-ce-dimanche"
 ],
 "other": [
 {
 "country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
+"ch": "DAZN"
 },
 {
 "country": "Belgium",
 "ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-},
-{
-"country": "Belgium",
-"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1559207",
 "match": "Sporting Hasselt - Liège",
 "kickoff": 1795976100.0,
-"at": 1795936462.8785694,
+"at": 1795965623.0596094,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sporting Hasselt",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Liège",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.dhnet.be/sports/omnisports/2026/11/29/ou-regarder-standard-fc-bruges-union-la-gantoise-et-tchequie-belgique-en-live-les-directs-sport-de-ce-dimanche-29-novembre-en-belgique-5QOHKCXYVFA73OK",
+"https://www.walfoot.be/news/2026-11-29/dazn-marque-le-coup-les-supporters-belges-vont-etre-gates-ce-dimanche",
+"https://www.lalibre.be/dernieres-depeches/2026/08/06/challenger-pro-league-tous-les-matches-seront-diffuses-sur-lapplication-dazn-jusquen-2030-ILHZWIYCXRE5VN3AM4F5KYXF4Y/"
+],
 "other": [
 {
 "country": "Belgium",
 "ch": "DAZN"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401884727",
 "match": "Dortmund - Leverkusen",
 "kickoff": 1795977000.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -2628,7 +2696,7 @@
 "match_id": "api:soccer:1584086",
 "match": "FC Ingolstadt 04 - SSV Jahn Regensburg",
 "kickoff": 1795977000.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -2670,7 +2738,7 @@
 "match_id": "401875533",
 "match": "NEC - FC Twente",
 "kickoff": 1795978800.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -2772,7 +2840,7 @@
 "match_id": "2026020428",
 "match": "Blackhawks - Wild",
 "kickoff": 1795978800.0,
-"at": 1795936462.8785694,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2780,46 +2848,30 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"NHL.TV sur DAZN",
+"NHL.TV sur DAZN (streaming)"
 ],
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/news/minnesota-wild-chicago-blackhawks-game-preview-november-29-2026"
+],
+"comp": true,
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
+"ch": "CHSN"
 },
 {
 "country": "United States",
-"ch": "MSG Networks"
+"ch": "Wild+"
 },
 {
 "country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
+"ch": "NHL Network"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2858,7 +2910,7 @@
 "match_id": "401882788",
 "match": "Real Sociedad - Sevilla",
 "kickoff": 1795982400.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -3361,6 +3413,18 @@
 {
 "country": "United States",
 "ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
 }
 ],
 "sources": [
@@ -4959,7 +5023,7 @@
 "match_id": "401876386",
 "match": "Toulouse - Rennes",
 "kickoff": 1795968900.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5020,7 +5084,7 @@
 "match_id": "api:soccer:1552836",
 "match": "Toulouse - Rennes",
 "kickoff": 1795968900.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5081,7 +5145,7 @@
 "match_id": "401878753",
 "match": "Arsenal - Man City",
 "kickoff": 1795969800.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5142,7 +5206,7 @@
 "match_id": "401885390",
 "match": "Gil Vicente - Estoril",
 "kickoff": 1795975200.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5175,7 +5239,7 @@
 "match_id": "401885387",
 "match": "FC Porto - Sporting",
 "kickoff": 1795984200.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5209,7 +5273,7 @@
 "match_id": "401876389",
 "match": "Lyon - Monaco",
 "kickoff": 1795981500.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5243,7 +5307,7 @@
 "match_id": "api:soccer:1553240",
 "match": "Legia Warszawa - Wieczysta Kraków",
 "kickoff": 1795969800.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5297,7 +5361,7 @@
 "match_id": "api:soccer:1492474",
 "match": "Coritiba - Flamengo",
 "kickoff": 1795978800.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5339,7 +5403,7 @@
 "match_id": "api:soccer:1492479",
 "match": "Vitoria - Santos",
 "kickoff": 1795978800.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5447,7 +5511,7 @@
 "match_id": "api:soccer:1492470",
 "match": "Atletico-MG - Vasco DA Gama",
 "kickoff": 1795991400.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5489,7 +5553,7 @@
 "match_id": "api:soccer:1651628",
 "match": "Sport Huancayo - Universitario",
 "kickoff": 1795982400.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5530,7 +5594,7 @@
 "match_id": "api:soccer:1505577",
 "match": "U. Catolica - Huachipato",
 "kickoff": 1795986000.0,
-"at": 1795965496.2155402,
+"at": 1795965623.0596094,
 "src": "actu",
 "sides": {
 "h": {
@@ -5603,6 +5667,48 @@
 {
 "country": "Chile",
 "ch": "HBO Max (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551610",
+"match": "Spartak Trnava - AS Trencin",
+"kickoff": 1795971600.0,
+"at": 1795965623.0596094,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Spartak Trnava",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "AS Trencin",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"16e journée de la Niké liga, dimanche 18 h à Trnava."
+],
+"sources": [
+"https://www.futbalspravy.sk/rubriky/slovensko/trnava/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://7sport.sk/futbal/spartak-trnava-live",
+"https://www.futbalspravy.sk/rubriky/slovensko/trnava/"
+],
+"other": [
+{
+"country": "Slovakia",
+"ch": "Voyo (streaming)"
 }
 ],
 "comp": false,
