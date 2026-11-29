@@ -1,12 +1,12 @@
 {
 "day": "20261129",
-"made": 1795936462.8785694,
+"made": 1795936561.8014536,
 "rec": [
 {
 "match_id": "401875535",
 "match": "Feyenoord - Ajax",
 "kickoff": 1795959000.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
 "sides": {
 "h": {
@@ -47,7 +47,7 @@
 "match_id": "401876393",
 "match": "Auxerre - Marseille",
 "kickoff": 1795960800.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
 "sides": {
 "h": {
@@ -84,7 +84,7 @@
 "match_id": "401879229",
 "match": "Everton - Liverpool",
 "kickoff": 1795953600.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
 "sides": {
 "h": {
@@ -129,7 +129,7 @@
 "match_id": "401875031",
 "match": "Udinese - Fiorentina",
 "kickoff": 1795951800.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
 "sides": {
 "h": {
@@ -166,7 +166,7 @@
 "match_id": "401874992",
 "match": "Sassuolo - Napoli",
 "kickoff": 1795960800.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
 "sides": {
 "h": {
@@ -203,7 +203,7 @@
 "match_id": "401884724",
 "match": "Freiburg - RB Leipzig",
 "kickoff": 1795962600.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
 "sides": {
 "h": {
@@ -650,121 +650,111 @@
 "match_id": "api:soccer:1576545",
 "match": "Penafiel - Benfica B",
 "kickoff": 1795950000.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Penafiel",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Benfica B",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sporttv.pt/jogos/mg:sportevent:idfqsz4lzd2x/fc-penafiel-vs-sl-benfica-b",
+"https://diadejogo.pt/noticias/penafiel-benfica-b-a-que-horas-onde-ver-2026-11-29"
+],
 "other": [
 {
 "country": "Portugal",
 "ch": "Sport TV 1"
-},
-{
-"country": "Portugal",
-"ch": "Sport TV Multiscreen"
 }
 ],
-"sources": [
-"https://www.abola.pt/noticias/onde-da-a-bola-hoje-pode-ver-em-direto-na-tv-2026110814305007705",
-"https://www.livesoccertv.com/teams/portugal/torreense/",
-"https://www.sporttv.pt/guia"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401875538",
 "match": "ADO Den Haag - FC Utrecht",
 "kickoff": 1795950900.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "ADO Den Haag",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Utrecht",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://eredivisie.tv/club/ado-den-haag",
+"https://www.beloud.com/news/149740170"
 ],
 "other": [
-{
-"country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
 {
 "country": "Netherlands",
 "ch": "ESPN 1"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401878926",
 "match": "Sint-Truidense - Genk",
 "kickoff": 1795955400.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sint-Truidense",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Genk",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/4679935/sint-truiden-vs-genk/",
+"https://www.voetbalprimeur.be/nieuws/2163966/jupiler-pro-league-dit-weekend-gratis-kijken-bij-dazn.html"
 ],
 "other": [
-{
-"country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
-},
-{
-"country": "Belgium",
-"ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-},
 {
 "country": "Belgium",
 "ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1016,37 +1006,37 @@
 "match_id": "api:soccer:1555432",
 "match": "FC Luzern - FC Lugano",
 "kickoff": 1795957200.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Luzern",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Lugano",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://fussballgucken.info/match/194344/super-league-schweiz/fc-luzern-fc-lugano",
+"https://www.fussball-im-tv.ch/team/fc-luzern"
+],
 "other": [
 {
 "country": "Switzerland",
 "ch": "blue Sport"
-},
-{
-"country": "Switzerland",
-"ch": "blue Sport (livestream, blue TV)"
-},
-{
-"country": "Switzerland",
-"ch": "blue Sport (blue TV app, streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://www.livesoccertv.com/competitions/switzerland/super-league/",
-"https://www.fussball-im-tv.ch/sender/blue-sport-f",
-"https://fussballgucken.info/live-fussball-schweiz",
-"https://aarau24.ch/articles/394447-so-streamst-du-die-super-league-und-challenge-league-im-ausland",
-"https://www.fussball-im-tv.ch/wettbewerbe/super-liga-suiza"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1082,40 +1072,37 @@
 "match_id": "401875534",
 "match": "Fortuna - Heerenveen",
 "kickoff": 1795959000.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Fortuna",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Heerenveen",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://eredivisie.tv/duel/fortuna-heerenveen",
+"https://www.beloud.com/news/149740198"
 ],
 "other": [
 {
 "country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
+"ch": "ESPN 2"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1277,51 +1264,37 @@
 "match_id": "401878928",
 "match": "Antwerp - Anderlecht",
 "kickoff": 1795964400.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Antwerp",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Anderlecht",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/anderlecht-vs-antwerp/d294p",
+"https://www.voetbalprimeur.be/nieuws/2163966/jupiler-pro-league-dit-weekend-gratis-kijken-bij-dazn.html"
 ],
 "other": [
-{
-"country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
-},
-{
-"country": "Belgium",
-"ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-},
 {
 "country": "Belgium",
 "ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1713,40 +1686,37 @@
 "match_id": "401875532",
 "match": "PEC Zwolle - AZ Alkmaar",
 "kickoff": 1795967100.0,
-"at": 1795936462.8785694,
+"at": 1795936561.8014536,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "PEC Zwolle",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "AZ Alkmaar",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://azfanpage.nl/voorbeschouwing-pec-zwolle-az-2026-2027",
+"https://www.beloud.com/news/149753256"
 ],
 "other": [
 {
 "country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
+"ch": "ESPN 2"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -3651,6 +3621,417 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401879231",
+"match": "Brighton - Newcastle",
+"kickoff": 1795961100.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Brighton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Newcastle",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://readnewcastle.com/2026/11/28/brighton-newcastle-how-to-watch-tv-kick-off-time/",
+"https://dave.sport/news/how-to-watch-brighton-vs-newcastle/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Premier League"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879230",
+"match": "C Palace - Hull",
+"kickoff": 1795961100.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "C Palace",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hull",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://southlondonnews.co.uk/sports/crystal-palace-fc/crystal-palace-vs-hull-city-live-stream-and-tv-in-south-london-2026/",
+"https://dave.sport/news/how-to-watch-crystal-palace-vs-hull/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879228",
+"match": "Fulham - Bournemouth",
+"kickoff": 1795961100.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Fulham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bournemouth",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvguide.co.uk/sport/football/fixtures/fulham-vs-bournemouth-20261129-d8ace1d3ff",
+"https://www.match-table.com/match/fulham-vs-afc-bournemouth-2026-11-29"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878330",
+"match": "Hearts - Celtic",
+"kickoff": 1795964400.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hearts",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Celtic",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livescore.com/en/news/football/scottish-premiership/how-to-watch-hearts-vs-celtic-in-the-uk-ireland-usa-and-around-the-world-the-celtic-bhoys/",
+"https://www.glasgowworld.com/sport/football/celtic/how-to-watch-hearts-vs-celtic-tv-channel-live-stream-team-news-referee-and-var-for-capital-grudge-match-9378852"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Football"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880128",
+"match": "Swansea - Cardiff",
+"kickoff": 1795953600.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Swansea",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Cardiff",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/swansea-city-on-tv.html",
+"https://www.goal.com/en-ca/news/swansea-city-vs-cardiff-city-live-stream-tv-channel-kick-off-time-where-to-watch/blt25b71fff1bc950b8"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Football"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888238",
+"match": "Fenerbahce - Erzurum",
+"kickoff": 1795968000.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Fenerbahce",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Erzurum",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.fotomac.com.tr/superlig/2026/11/29/fenerbahce-erzurumspor-fk-maci-saat-kacta-hangi-kanalda",
+"https://www.milligazete.com.tr/fenerbahce-erzurumspor-maci-nereden-izlenir-hangi-kanalda-sifresiz-mi-kadikoyde-besinci-lig-randevusu"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888242",
+"match": "Eyupspor - Istanbul BB",
+"kickoff": 1795957200.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Eyupspor",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Istanbul BB",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.aspor.com.tr/spor-toto-super-lig/2026/11/29/eyupspor-istanbul-basaksehir-maci-saat-kacta-hangi-kanalda",
+"https://www.sporekrani.com/home/match/497152/2026/11/29/eyupspor-istanbul-basaksehir-trendyol-super-lig-hangi-kanalda"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888367",
+"match": "Çorum FK - Kocaelispor",
+"kickoff": 1795948200.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Çorum FK",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Kocaelispor",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.fotomac.com.tr/superlig/2026/11/29/arca-corum-fk-kocaelispor-maci-saat-kacta-hangi-kanalda",
+"https://www.aspor.com.tr/spor-toto-super-lig/2026/11/29/arca-corum-fk-kocaelispor-maci-saat-kacta-hangi-kanalda"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1560086",
+"match": "Slavia Praha - Baník Ostrava",
+"kickoff": 1795953600.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Slavia Praha",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Baník Ostrava",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.oneplay.cz/sport/fotbal/t/07402bcd-c09b-5695-a53a-8f4020965058/fc-banik-ostrava",
+"https://www.fotbalzpravy.cz/rubriky/cesko/chance-liga-preview-2026-11-29_5253.html"
+],
+"other": [
+{
+"country": "Czech Republic",
+"ch": "Oneplay Sport 3"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1560285",
+"match": "Ferencvarosi TC - Zalaegerszegi TE",
+"kickoff": 1795958100.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ferencvarosi TC",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Zalaegerszegi TE",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://meccsma.hu/csapat/ferencvaros",
+"https://remedia.hu/csatorna/fradi-elo-kozvetites-hol-lehet-nezni-a-ferencvaros-meccseit-online-es-a-teveben/"
+],
+"other": [
+{
+"country": "Hungary",
+"ch": "M4 Sport"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1553239",
+"match": "Lech Poznan - Pogon Szczecin",
+"kickoff": 1795959900.0,
+"at": 1795936561.8014536,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lech Poznan",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Pogon Szczecin",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://sport.interia.pl/pilka-nozna/ekstraklasa/news-lech-poznan-pogon-szczecin-o-ktorej-i-gdzie-ogladac-transmis,nId,23579284",
+"https://www.mecze24.pl/transmisje/lech-poznan-pogon-szczecin-gdzie-obejrzec-transmisja-tv-online-kiedy-mecz-29-11-2026"
+],
+"other": [
+{
+"country": "Poland",
+"ch": "Canal+ Sport 3"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
