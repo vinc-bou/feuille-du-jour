@@ -1,6 +1,6 @@
 {
 "day": "20261129",
-"made": 1795965347.298084,
+"made": 1795965496.2155402,
 "rec": [
 {
 "match_id": "401875535",
@@ -1995,7 +1995,7 @@
 "match_id": "401884725",
 "match": "Hoffenheim - Augsburg",
 "kickoff": 1795969800.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -2094,7 +2094,7 @@
 "match_id": "401874769",
 "match": "AS Roma - Monza",
 "kickoff": 1795971600.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -2280,7 +2280,7 @@
 "match_id": "401882795",
 "match": "Celta Vigo - Villarreal",
 "kickoff": 1795973400.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -2594,7 +2594,7 @@
 "match_id": "401884727",
 "match": "Dortmund - Leverkusen",
 "kickoff": 1795977000.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -2628,14 +2628,29 @@
 "match_id": "api:soccer:1584086",
 "match": "FC Ingolstadt 04 - SSV Jahn Regensburg",
 "kickoff": 1795977000.0,
-"at": 1795936462.8785694,
+"at": 1795965496.2155402,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Ingolstadt 04",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "SSV Jahn Regensburg",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvmovie.de/tv/fussball-3-liga-epg-236458985",
+"https://www.news.de/sport/860225518/fc-ingolstadt-04-ssv-jahn-regensburg-heute-im-live-stream-tv-uebertragung-vorbericht-und-tabelle-am-29-11-2026-in-der-3-liga-26-27/1/"
+],
 "other": [
 {
 "country": "Germany",
@@ -2643,57 +2658,54 @@
 },
 {
 "country": "Germany",
-"ch": "MagentaSport (app et streaming)"
+"ch": "MagentaSport (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-22-11-2026-546587.html",
-"https://www.magentasport.de/",
-"https://fussballgucken.info/team/1-fc-saarbruecken",
-"https://presseportal.de/pm/147981/6395100"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401875533",
 "match": "NEC - FC Twente",
 "kickoff": 1795978800.0,
-"at": 1795936462.8785694,
+"at": 1795965496.2155402,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "NEC",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Twente",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.tvvoetbal.com/wedstrijd/nec-vs-fc-twente-2026-11-29",
+"https://www.twenteinsite.nl/fc-twente-nieuws/op-deze-zender-kijk-je-live-naar-nec-fc-twente"
 ],
 "other": [
 {
 "country": "Netherlands",
-"ch": "ESPN 3"
+"ch": "ESPN 1"
 },
 {
 "country": "Netherlands",
 "ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2846,7 +2858,7 @@
 "match_id": "401882788",
 "match": "Real Sociedad - Sevilla",
 "kickoff": 1795982400.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -4947,7 +4959,7 @@
 "match_id": "401876386",
 "match": "Toulouse - Rennes",
 "kickoff": 1795968900.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -5008,7 +5020,7 @@
 "match_id": "api:soccer:1552836",
 "match": "Toulouse - Rennes",
 "kickoff": 1795968900.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -5069,7 +5081,7 @@
 "match_id": "401878753",
 "match": "Arsenal - Man City",
 "kickoff": 1795969800.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -5130,7 +5142,7 @@
 "match_id": "401885390",
 "match": "Gil Vicente - Estoril",
 "kickoff": 1795975200.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -5163,7 +5175,7 @@
 "match_id": "401885387",
 "match": "FC Porto - Sporting",
 "kickoff": 1795984200.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -5197,7 +5209,7 @@
 "match_id": "401876389",
 "match": "Lyon - Monaco",
 "kickoff": 1795981500.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -5231,7 +5243,7 @@
 "match_id": "api:soccer:1553240",
 "match": "Legia Warszawa - Wieczysta Kraków",
 "kickoff": 1795969800.0,
-"at": 1795965347.298084,
+"at": 1795965496.2155402,
 "src": "actu",
 "sides": {
 "h": {
@@ -5274,6 +5286,323 @@
 {
 "country": "Poland",
 "ch": "Canal+ Online"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1492474",
+"match": "Coritiba - Flamengo",
+"kickoff": 1795978800.0,
+"at": 1795965496.2155402,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Coritiba",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Flamengo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://maquinadoesporte.com.br/?p=248028",
+"https://ohoje.com/2026/11/29/domingo-de-decisoes-brasileirao-tera-seis-partidas-confira-horarios-e-onde-assistir/",
+"https://explosaotricolor.com.br/jogos-de-hoje-29-11-2026-brasileirao-ligas-europeias-onde-assistir/"
+],
+"other": [
+{
+"country": "Brazil",
+"ch": "TV Globo"
+},
+{
+"country": "Brazil",
+"ch": "Premiere"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1492479",
+"match": "Vitoria - Santos",
+"kickoff": 1795978800.0,
+"at": 1795965496.2155402,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Vitoria",
+"out": [
+{
+"pn": "Dudu",
+"st": "Absent",
+"share": 0,
+"raison": "problème physique",
+"pos": null,
+"start": null
+},
+{
+"pn": "Nathan Mendes",
+"st": "Absent",
+"share": 0,
+"raison": "problème physique",
+"pos": null,
+"start": null
+},
+{
+"pn": "Fabiano",
+"st": "Absent",
+"share": 0,
+"raison": "problème physique",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Santos",
+"out": [
+{
+"pn": "Gabriel Brazão",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Álvaro Barreal",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Vinícius Lira",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Dudu": "Absent",
+"Nathan Mendes": "Absent",
+"Fabiano": "Absent",
+"Gabriel Brazão": "Absent",
+"Álvaro Barreal": "Absent",
+"Vinícius Lira": "Absent"
+},
+"notes": [
+"37e journée du Brasileirão au Barradão ; Gustavo Henrique revient de suspension côté Santos."
+],
+"sources": [
+"https://www.gazetaesportiva.com/times/santos/vitoria-x-santos-onde-assistir-ao-vivo-brasileirao-2026/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://ohoje.com/2026/11/29/domingo-de-decisoes-brasileirao-tera-seis-partidas-confira-horarios-e-onde-assistir/",
+"https://explosaotricolor.com.br/jogos-de-hoje-29-11-2026-brasileirao-ligas-europeias-onde-assistir/",
+"https://www.gazetaesportiva.com/times/santos/vitoria-x-santos-onde-assistir-ao-vivo-brasileirao-2026/"
+],
+"other": [
+{
+"country": "Brazil",
+"ch": "TV Globo"
+},
+{
+"country": "Brazil",
+"ch": "Premiere"
+},
+{
+"country": "Brazil",
+"ch": "ge tv (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1492470",
+"match": "Atletico-MG - Vasco DA Gama",
+"kickoff": 1795991400.0,
+"at": 1795965496.2155402,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Atletico-MG",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Vasco DA Gama",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://maquinadoesporte.com.br/?p=248076",
+"https://ohoje.com/2026/11/29/domingo-de-decisoes-brasileirao-tera-seis-partidas-confira-horarios-e-onde-assistir/",
+"https://explosaotricolor.com.br/jogos-de-hoje-29-11-2026-brasileirao-ligas-europeias-onde-assistir/"
+],
+"other": [
+{
+"country": "Brazil",
+"ch": "SporTV"
+},
+{
+"country": "Brazil",
+"ch": "Premiere"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1651628",
+"match": "Sport Huancayo - Universitario",
+"kickoff": 1795982400.0,
+"at": 1795965496.2155402,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sport Huancayo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Universitario",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Demi-finale aller de la Liga 1 péruvienne ; Huancayo a battu Universitario 4-1 le 22 novembre en finale du Clausura."
+],
+"sources": [
+"https://larepublica.pe/deportes/2026/11/29/sport-huancayo-vs-universitario-en-vivo-hoy-a-que-hora-y-donde-ver-semifinal-liga-1-2026-del-futbol-peruano-598108"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://rpp.pe/futbol/descentralizado/universitario-vs-sport-huancayo-en-vivo-a-que-hora-juegan-y-donde-ver-canal-tv-semifinal-ida-liga1-2026-via-l1-max-partidos-de-hoy-noticia-1720104",
+"https://larepublica.pe/deportes/2026/11/29/sport-huancayo-vs-universitario-en-vivo-hoy-a-que-hora-y-donde-ver-semifinal-liga-1-2026-del-futbol-peruano-598108"
+],
+"other": [
+{
+"country": "Peru",
+"ch": "L1 Max"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1505577",
+"match": "U. Catolica - Huachipato",
+"kickoff": 1795986000.0,
+"at": 1795965496.2155402,
+"src": "actu",
+"sides": {
+"h": {
+"team": "U. Catolica",
+"out": [
+{
+"pn": "Bernardo Cerezo",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Sebastián Arancibia",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Eugenio Mena",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Justo Giani",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Huachipato",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Bernardo Cerezo": "Absent",
+"Sebastián Arancibia": "Absent",
+"Eugenio Mena": "Absent",
+"Justo Giani": "Absent"
+},
+"notes": [
+"Match diffusé uniquement en ligne sur HBO Max, pas sur la chaîne câblée TNT Sports Premium."
+],
+"sources": [
+"https://www.alairelibre.cl/futbol/campeonato-nacional/universidad-catolica-vs-huachipato-horario-donde-ver-liga-de-primera-2026/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.pauta.cl/deportes/2026/11/29/universidad-catolica-vs-huachipato-donde-ver-online-en-vivo-la-liga-de-primera.html",
+"https://www.alairelibre.cl/futbol/campeonato-nacional/universidad-catolica-vs-huachipato-horario-donde-ver-liga-de-primera-2026/"
+],
+"other": [
+{
+"country": "Chile",
+"ch": "HBO Max (streaming)"
+},
+{
+"country": "Chile",
+"ch": "HBO Max (streaming)"
 }
 ],
 "comp": false,
