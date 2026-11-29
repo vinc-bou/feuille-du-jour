@@ -1,12 +1,12 @@
 {
 "day": "20261129",
-"made": 1795936658.9665895,
+"made": 1795936724.295442,
 "rec": [
 {
 "match_id": "401875535",
 "match": "Feyenoord - Ajax",
 "kickoff": 1795959000.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -47,7 +47,7 @@
 "match_id": "401876393",
 "match": "Auxerre - Marseille",
 "kickoff": 1795960800.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -84,7 +84,7 @@
 "match_id": "401879229",
 "match": "Everton - Liverpool",
 "kickoff": 1795953600.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -129,7 +129,7 @@
 "match_id": "401875031",
 "match": "Udinese - Fiorentina",
 "kickoff": 1795951800.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -166,7 +166,7 @@
 "match_id": "401874992",
 "match": "Sassuolo - Napoli",
 "kickoff": 1795960800.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -203,7 +203,7 @@
 "match_id": "401884724",
 "match": "Freiburg - RB Leipzig",
 "kickoff": 1795962600.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -620,7 +620,7 @@
 "match_id": "api:soccer:1565540",
 "match": "Kryvbas KR - Veres Rivne",
 "kickoff": 1795950000.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -657,7 +657,7 @@
 "match_id": "api:soccer:1576545",
 "match": "Penafiel - Benfica B",
 "kickoff": 1795950000.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -694,7 +694,7 @@
 "match_id": "401875538",
 "match": "ADO Den Haag - FC Utrecht",
 "kickoff": 1795950900.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -731,7 +731,7 @@
 "match_id": "401878926",
 "match": "Sint-Truidense - Genk",
 "kickoff": 1795955400.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -800,36 +800,37 @@
 "match_id": "401882787",
 "match": "Valencia - Osasuna",
 "kickoff": 1795957200.0,
-"at": 1795936462.8785694,
+"at": 1795936724.295442,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Valencia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Osasuna",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"Disney+"
+"fr": [],
+"sources": [
+"https://rpp.pe/futbol/futbol-mundial/partidos-de-hoy-domingo-29-de-noviembre-horarios-y-canales-de-tv-para-ver-en-vivo-liga-1-y-laliga-noticia-1720354",
+"https://bolavip.com/mx/futbol-internacional/valencia-vs-osasuna-en-vivo-donde-ver-por-tv-y-streaming-online-por-la-jornada-14-de-la-laliga"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
+"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -988,7 +989,7 @@
 "match_id": "api:soccer:1551386",
 "match": "Hobro - FC Fredericia",
 "kickoff": 1795957200.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -1007,24 +1008,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvsporten.dk/program/hobro-ik-fc-fredericia-1901323",
+"https://clubnews.dk/kampprogram?klub=fc-fredericia"
+],
 "other": [
 {
 "country": "Denmark",
 "ch": "Viaplay"
 }
 ],
-"sources": [
-"https://www.svgeurope.org/blog/news-roundup/viaplay-group-extends-danish-3f-superliga-football-rights-to-2030/",
-"https://www.sportbusiness.com/news/nent-to-stream-all-danish-1st-division-matches-on-viaplay/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1555432",
 "match": "FC Luzern - FC Lugano",
 "kickoff": 1795957200.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -1090,7 +1092,7 @@
 "match_id": "401875534",
 "match": "Fortuna - Heerenveen",
 "kickoff": 1795959000.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -1127,25 +1129,41 @@
 "match_id": "api:soccer:1558287",
 "match": "ŁKS Łódź - Lechia Gdansk",
 "kickoff": 1795959000.0,
-"at": 1795936462.8785694,
+"at": 1795936724.295442,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "ŁKS Łódź",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lechia Gdansk",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://lodz.tvp.pl/lks-lodz-lechia-gdansk-kiedy-mecz-i-gdzie-ogladac-transmisje-na-zywo,96720355",
+"https://dziennikbaltycki.pl/lks-lodz-lechia-gdansk-na-zywo-29-11-2026-r-gdzie-ogladac-transmisje-tv-i-stream-wynik-meczu-online-relacja-sklady-druzyn/ar/c2p2-29551947"
+],
 "other": [
 {
 "country": "Poland",
-"ch": "sport.tvp.pl / TVP Sport (streaming)"
+"ch": "TVP Sport"
+},
+{
+"country": "Poland",
+"ch": "TVP Polonia"
 }
 ],
-"sources": [
-"https://www.meczyki.pl/newsy/pilka-nozna/betclic-1-liga-2026-27-gdzie-ogladac-transmisje-za-darmo-na-zywo/308611",
-"https://hdtvpolska.com/setki-meczow-polskich-lig-za-darmo-tvp-rozpoczyna-wielkie-transmisje/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1211,7 +1229,7 @@
 "match_id": "api:soccer:1576543",
 "match": "Felgueiras 1932 - FC Porto B",
 "kickoff": 1795960800.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -1289,7 +1307,7 @@
 "match_id": "401878928",
 "match": "Antwerp - Anderlecht",
 "kickoff": 1795964400.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -1432,36 +1450,37 @@
 "match_id": "401882794",
 "match": "Deportivo - Barcelona",
 "kickoff": 1795965300.0,
-"at": 1795936462.8785694,
+"at": 1795936724.295442,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Deportivo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Barcelona",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"Disney+"
+"fr": [],
+"sources": [
+"https://www.elnacional.cat/es/deportes/deportivo-barcelona-horario-donde-ver-tv-partido-14-jornada-laliga-ea-sports_1731896_102.html",
+"https://minutonoventa.com/deportivo-barcelona-horario-cuando-y-donde-ver-el-partido-de-laliga-en-directo/"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
+"ch": "DAZN LaLiga"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1605,7 +1624,7 @@
 "match_id": "api:soccer:1555434",
 "match": "FC Sion - BSC Young Boys",
 "kickoff": 1795966200.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -1642,37 +1661,37 @@
 "match_id": "api:soccer:1555435",
 "match": "FC Thun - FC ST. Gallen",
 "kickoff": 1795966200.0,
-"at": 1795936462.8785694,
+"at": 1795936724.295442,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Thun",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC ST. Gallen",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/teams/switzerland/thun/",
+"https://www.blueplus.ch/de/sport"
+],
 "other": [
 {
 "country": "Switzerland",
 "ch": "blue Sport"
-},
-{
-"country": "Switzerland",
-"ch": "blue Sport (livestream, blue TV)"
-},
-{
-"country": "Switzerland",
-"ch": "blue Sport (blue TV app, streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://www.livesoccertv.com/competitions/switzerland/super-league/",
-"https://www.fussball-im-tv.ch/sender/blue-sport-f",
-"https://fussballgucken.info/live-fussball-schweiz",
-"https://aarau24.ch/articles/394447-so-streamst-du-die-super-league-und-challenge-league-im-ausland",
-"https://www.fussball-im-tv.ch/wettbewerbe/super-liga-suiza"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1711,7 +1730,7 @@
 "match_id": "401875532",
 "match": "PEC Zwolle - AZ Alkmaar",
 "kickoff": 1795967100.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3652,7 +3671,7 @@
 "match_id": "401879231",
 "match": "Brighton - Newcastle",
 "kickoff": 1795961100.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3689,7 +3708,7 @@
 "match_id": "401879230",
 "match": "C Palace - Hull",
 "kickoff": 1795961100.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3726,7 +3745,7 @@
 "match_id": "401879228",
 "match": "Fulham - Bournemouth",
 "kickoff": 1795961100.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3763,7 +3782,7 @@
 "match_id": "401878330",
 "match": "Hearts - Celtic",
 "kickoff": 1795964400.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3800,7 +3819,7 @@
 "match_id": "401880128",
 "match": "Swansea - Cardiff",
 "kickoff": 1795953600.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3841,7 +3860,7 @@
 "match_id": "401888238",
 "match": "Fenerbahce - Erzurum",
 "kickoff": 1795968000.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3878,7 +3897,7 @@
 "match_id": "401888242",
 "match": "Eyupspor - Istanbul BB",
 "kickoff": 1795957200.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3915,7 +3934,7 @@
 "match_id": "401888367",
 "match": "Çorum FK - Kocaelispor",
 "kickoff": 1795948200.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3952,7 +3971,7 @@
 "match_id": "api:soccer:1560086",
 "match": "Slavia Praha - Baník Ostrava",
 "kickoff": 1795953600.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -3989,7 +4008,7 @@
 "match_id": "api:soccer:1560285",
 "match": "Ferencvarosi TC - Zalaegerszegi TE",
 "kickoff": 1795958100.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -4026,7 +4045,7 @@
 "match_id": "api:soccer:1553239",
 "match": "Lech Poznan - Pogon Szczecin",
 "kickoff": 1795959900.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -4063,7 +4082,7 @@
 "match_id": "api:soccer:1494346",
 "match": "Djurgardens IF - BK Hacken",
 "kickoff": 1795960800.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -4100,7 +4119,7 @@
 "match_id": "api:soccer:1494813",
 "match": "Brann - Kristiansund BK",
 "kickoff": 1795968000.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -4116,13 +4135,28 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.eliteserien.no/terminliste",
+"https://www.altibox.no/privat/tv/eliteserien/"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play"
+}
+],
+"comp": false,
+"match": true
+}
 },
 {
 "match_id": "api:soccer:1548567",
 "match": "HNK Gorica - Dinamo Zagreb",
 "kickoff": 1795960800.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -4163,7 +4197,7 @@
 "match_id": "api:soccer:1494347",
 "match": "IF Elfsborg - Gais",
 "kickoff": 1795960800.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -4179,13 +4213,28 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvmatchen.nu/match/if-elfsborg-gais-1835897",
+"https://www.fotboll.com/match/elfsborg-gais-19635812"
+],
+"other": [
+{
+"country": "Sweden",
+"ch": "TV4 Play"
+}
+],
+"comp": false,
+"match": true
+}
 },
 {
 "match_id": "api:soccer:1494351",
 "match": "Malmo FF - IF Brommapojkarna",
 "kickoff": 1795960800.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -4222,7 +4271,7 @@
 "match_id": "api:soccer:1494814",
 "match": "Fredrikstad - Aalesund",
 "kickoff": 1795959000.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -4238,13 +4287,28 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.eliteserien.no/",
+"https://info.tv2.no/info/artikkel/sendeskjema"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play"
+}
+],
+"comp": false,
+"match": true
+}
 },
 {
 "match_id": "api:soccer:1560081",
 "match": "Zbrojovka Brno - Plzen",
 "kickoff": 1795960800.0,
-"at": 1795936658.9665895,
+"at": 1795936724.295442,
 "src": "actu",
 "sides": {
 "h": {
@@ -4271,6 +4335,154 @@
 {
 "country": "Czech Republic",
 "ch": "Oneplay Sport 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879224",
+"match": "Sunderland - Spurs",
+"kickoff": 1795961100.0,
+"at": 1795936724.295442,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sunderland",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Spurs",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://tothelaneandback.com/2026/11/24/sunderland-vs-tottenham-how-to-watch-kick-off-tv-team-news/",
+"https://www.onlyfootballfan.com/blog/sunderland-vs-tottenham-tv-channel-kick-off-time"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551152",
+"match": "Arda Kardzhali - CSKA 1948",
+"kickoff": 1795951800.0,
+"at": 1795936724.295442,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Arda Kardzhali",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "CSKA 1948",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://novinata.bg/sport/arda-posrestha-cska-1948/",
+"https://www.tribunasofia.bg/%D0%BC%D0%B0%D1%87%D0%BE%D0%B2%D0%B5%D1%82%D0%B5-%D0%BF%D0%BE-%D1%82%D0%B2-%D0%B4%D0%BD%D0%B5%D1%81-29-%D0%BD%D0%BE%D0%B5%D0%BC%D0%B2%D1%80%D0%B8-2026-%D0%B3%D0%BE%D0%B4%D0"
+],
+"other": [
+{
+"country": "Bulgaria",
+"ch": "Diema Sport"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1647676",
+"match": "Simba - Orlando Pirates",
+"kickoff": 1795957200.0,
+"at": 1795936724.295442,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Simba",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Orlando Pirates",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.afrik-foot.com/en-za/where-to-watch-chiefs-pirates-downs-26-11",
+"https://www.goal.com/en-za/lists/simba-vs-orlando-pirates-caf-champions-league-match-preview-how-to-watch-kick-off-venue-squad-news-current-form-and-prediction/blt0cd74f9cd6da87d4"
+],
+"other": [
+{
+"country": "South Africa",
+"ch": "SABC 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1651537",
+"match": "Stabaek - ODD Ballklubb",
+"kickoff": 1795959000.0,
+"at": 1795936724.295442,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Stabaek",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "ODD Ballklubb",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tv2.no/livesport/fotball/kamper/stabaek-vs-odd/6a73d1b0-d769-519b-bdca-843c93188994/oversikt",
+"https://www.tvkampen.com/kamp/stabk-odd-2001703"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Sport 1"
 }
 ],
 "comp": false,
