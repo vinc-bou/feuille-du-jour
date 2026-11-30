@@ -21,6 +21,7 @@ App.compte = (() => {
     h += `<details${App.club.get() ? '' : ' open'}><summary>Ma fiche${App.club.get() ? ` (${esc(App.club.get().pseudo)})` : ' — à compléter'}</summary>${App.club.form(App.club.get())}</details>`;
     if (!me.admin) h += `<p class="muted" style="margin:0 0 8px">Vos paris « Joué » sont visibles par l’administrateur (statistiques du groupe).</p>`;
     h += `<details><summary>Définir un nouveau mot de passe</summary><p class="muted">L’ancien mot de passe n’est jamais affiché. Saisissez-le pour en choisir un nouveau.</p><div class="acct-form">
+      <input type="text" name="username" autocomplete="username" value="${esc(me.id)}" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
       <input type="password" id="pw-old" placeholder="Mot de passe actuel" autocomplete="current-password">
       <input type="password" id="pw-new" placeholder="Nouveau (8 caractères au moins)" autocomplete="new-password">
       <button class="btn2" data-acct="pw">Enregistrer le nouveau mot de passe</button></div></details>`;

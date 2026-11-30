@@ -1871,6 +1871,9 @@ ${App.compte.html()}
   const clearSearch = () => { state.q = ''; sInput.value = ''; };
   let sTimer;
   sInput.addEventListener('input', () => {
+    // remplissage automatique du navigateur (identifiant « vinc » glissé ici quand Réglages montre un champ mot de passe) :
+    // seule une saisie dans la barre de recherche, curseur dedans, lance une recherche
+    if (document.activeElement !== sInput) { sInput.value = state.q; return; }
     clearTimeout(sTimer);
     sTimer = setTimeout(() => { state.q = sInput.value; state.open = null; state.hopen = null; render(); }, 250);
   });
@@ -1947,6 +1950,8 @@ ${App.compte.html()}
     if (md) { const v = await App.db.get('history', md.dataset.mdel); if (v && v.src) await App.db.del('history', md.dataset.mdel); render(); return; }
     const acs = e.target.closest('[data-actu]');
     if (acs) { try { localStorage.setItem('actu-src', acs.dataset.actu); } catch (x) {} render(); return; }
+    const cn = e.target.closest('[data-canal]');
+    if (cn) { App.canaux.openCanal(cn.dataset.canal); render(); return; }
     const cp = e.target.closest('[data-cplay]');
     if (cp) { await App.canaux.play(+cp.dataset.cplay); render(); return; }
     const pb = e.target.closest('[data-play], [data-playc]');
