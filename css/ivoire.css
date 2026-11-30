@@ -464,6 +464,17 @@ main#view { max-width: none !important; }
 .live td, .live .lrow { border-color: var(--line) !important; }
 .lcard .lslides, .lslide { background: transparent !important; }
 .lslide .score { font: 400 26px var(--serif) !important; }
+.lcard, .lcard .lslide { min-width: 0; }
+.lcard .lslides { grid-template-columns: minmax(0, 1fr); }
+.lcard .lm { grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); }
+.lcard .lm .score { white-space: normal; }
+.lcard .lm .t, .lcard .lm .ent, .lcard .lcomp, .lcard .lpick > span {
+  min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere;
+}
+.lcard .lcomp { display: grid; justify-items: end; gap: 3px; }
+.lcard .lcomp .tvchip { margin-left: 0; flex-wrap: wrap; white-space: normal; }
+.lcard .lpick { flex-wrap: wrap; align-items: baseline; }
+.lcard .lpick > :last-child { margin-left: auto; }
 
 /* Canaux : bilans en chiffres ouverts, tableaux à filets */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 28px; border-bottom: 1px solid var(--line); }
