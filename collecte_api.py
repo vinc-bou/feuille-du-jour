@@ -41,16 +41,11 @@ PRIO = {
 }
 BOOK_W = {'Pinnacle': 3.0}
 # Championnats déjà analysés en détail par l'app (ESPN) : cotes match par match en dernier
-ESPN_LEAGUES = {39, 61, 140, 135, 78, 94, 88, 144, 203, 179, 62, 40, 2, 3, 848, 45, 48, 66, 143, 137, 81,
+ESPN_LEAGUES = {113, 103, 244, 39, 61, 140, 135, 78, 94, 88, 144, 203, 179, 62, 40, 2, 3, 848, 45, 48, 66, 143, 137, 81,
                 141, 136, 79, 197, 218, 119, 253, 71, 128, 262, 307}
 # Ordre des pays pour choisir les matchs dont on demande les cotes (quota : ~80 matchs par jour)
-COUNTRIES = ['France', 'England', 'Spain', 'Italy', 'Germany', 'Portugal', 'Netherlands', 'Belgium', 'Turkey',
-             'Scotland', 'Switzerland', 'Austria', 'Ukraine', 'Greece', 'Denmark', 'Sweden', 'Norway', 'Poland',
-             'Czech-Republic', 'Croatia', 'Serbia', 'Romania', 'Israel', 'Cyprus', 'Bulgaria', 'Hungary',
-             'Slovakia', 'Slovenia', 'Ireland', 'Wales', 'Northern-Ireland', 'Finland', 'Iceland', 'World',
-             'Brazil', 'Argentina', 'USA', 'Mexico', 'Colombia', 'Chile', 'Uruguay', 'Paraguay', 'Peru', 'Ecuador',
-             'Japan', 'South-Korea', 'Saudi-Arabia', 'Qatar', 'United-Arab-Emirates', 'Australia', 'China', 'Morocco',
-             'Egypt', 'Algeria', 'Tunisia']
+# 30/11 : Croatie, Algérie, Maroc, Tunisie, Suède, Norvège, Finlande demandés par l'utilisateur -> placés juste après les grands championnats
+COUNTRIES = ['France', 'England', 'Spain', 'Italy', 'Germany', 'Portugal', 'Netherlands', 'Belgium', 'Turkey', 'Croatia', 'Algeria', 'Morocco', 'Tunisia', 'Sweden', 'Norway', 'Finland', 'Scotland', 'Switzerland', 'Austria', 'Ukraine', 'Greece', 'Denmark', 'Poland', 'Czech-Republic', 'Serbia', 'Romania', 'Israel', 'Cyprus', 'Bulgaria', 'Hungary', 'Slovakia', 'Slovenia', 'Ireland', 'Wales', 'Northern-Ireland', 'Iceland', 'World', 'Brazil', 'Argentina', 'USA', 'Mexico', 'Colombia', 'Chile', 'Uruguay', 'Paraguay', 'Peru', 'Ecuador', 'Japan', 'South-Korea', 'Saudi-Arabia', 'Qatar', 'United-Arab-Emirates', 'Australia', 'China', 'Egypt']
 # Jamais proposé par Winamax (ANJ) : compétitions russes et biélorusses (depuis 2022), équipes de jeunes et réserves
 BANNED = ('russia', 'belarus')
 YOUTH = re.compile(r'\bu ?-?(1[5-9]|2[0-3])\b|youth|junior|juvenil|reserve|primavera|\bsub-?(1[5-9]|2[0-3])\b', re.I)
