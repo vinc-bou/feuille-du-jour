@@ -140,6 +140,8 @@
       let line = lines[i];
       if (/^\W*(?:notre analyse|confiance|bénéfice potentiel|total de la mise|victoire potentielle)\b/i.test(line)) continue;
       if (/handicap/i.test(line)) line = line.replace(/(\([+-]\d+[.,])S\)/gi, (_, start) => start + '5)');
+      // « Joueur décisif » seul sur sa ligne, le nom juste dessous (« Antonio Nusa ») : on les réunit
+      if (/^\W*(?:joueur\s+)?(?:d[ée]cisif|buteur)\W*$/i.test(line.trim()) && /^\s*\p{Lu}[\p{L}'’.-]+(?:\s+\p{Lu}[\p{L}'’.-]+){0,2}\s*$/u.test(lines[i+1] || '')) line = `${line.trim()} ${lines[++i].trim()}`;
       const teamTotal = /(?:team|[ée]quipe)\s*([12])\s*[-–•]?\s*total de buts/i.exec(line);
       if (teamTotal && /\s(?:vs?\.?|contre)\s/i.test(lines[i+1] || '')) line += ' · ' + lines[++i];
       // t = ligne sans la cote (sinon « @1,55 » passerait pour une ligne « 1,5 »)

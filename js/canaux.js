@@ -13,6 +13,18 @@ App.canaux = (() => {
   const dayKey = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
   const files = new Map(), results = new Map();
   let cache = null, cacheAt = 0;
+  let openedCanal = null; // canal dont on voit les 30 derniers jours (clic sur son nom)
+  const nrKey = p => `${p.canal}|${p.line}|${p.at}`;
+  // corbeille : un prono non reconnu retiré de la liste (mémorisé, il ne revient pas)
+  document.addEventListener('click', async e => {
+    const del = e.target.closest && e.target.closest('[data-nrdel]');
+    if (!del) return;
+    const k = del.dataset.nrdel, l = (await App.db.get('kv', 'canaux-ignores')) || [];
+    if (!l.includes(k)) l.push(k);
+    await App.db.put('kv', 'canaux-ignores', l);
+    const tr = del.closest('tr');
+    if (tr) { if (tr.nextElementSibling && tr.nextElementSibling.classList.contains('cdet')) tr.nextElementSibling.remove(); tr.remove(); }
+  });
 
   async function analyse(day) {
     if (!files.has(day)) files.set(day, (async () => {
@@ -375,6 +387,7 @@ App.canaux = (() => {
   // ROI = gain / total misé (pronos avec cote réglés), en petite case colorée
   const roiOf = x => { const st = x.reduce((s, p) => s + mise(p), 0); return st ? Math.round(gain(x) / st * 100) : 0; };
   const roiChip = x => { const r = roiOf(x); return `<span title="ROI : gain divisé par le total misé" style="display:inline-block;padding:1px 6px;border-radius:6px;font-size:11.5px;font-weight:700;border:1px solid currentColor" class="${r >= 0 ? 'res-won' : 'res-lost'}">ROI ${r >= 0 ? '+' : ''}${r} %</span>`; };
+  const cellOf = l => { const x = done(l); if (!x.length) return '<span style="color:var(--muted)">–</span>'; const g = gain(x); return `<b class="${g >= 0 ? 'res-won' : 'res-lost'}">${eur(g)}</b> ${roiChip(x)}<div style="color:var(--muted);font-size:11.5px">${wl(x)} gagnés</div>`; };
   const cell = l => { const x = done(l); if (!x.length) return '<td class="n" style="color:var(--muted)">–</td>'; const g = gain(x); return `<td class="n"><b class="${g >= 0 ? 'res-won' : 'res-lost'}">${eur(g)}</b> ${roiChip(x)}<div style="color:var(--muted);font-size:11.5px">${wl(x)} gagnés</div></td>`; };
   const VERD = { suivre: ['✅ Bonne cote', 'res-won'], non: ['❌ Cote trop basse', 'res-lost'], mini: ['⏳ Cote à vérifier', ''], attendre: ['⏸ Attendre la compo', ''] };
 
@@ -407,12 +420,28 @@ App.canaux = (() => {
     const d = tr.nextElementSibling;
     if (d && d.classList.contains('cdet')) d.hidden = !d.hidden;
   });
+  // Un canal : ses pronos des 30 derniers jours, gain et réussite (clic sur son nom dans le tableau)
+  function monthHtml(cn, P, W, wxOf) {
+    const from = Date.now() - 30 * 86400e3;
+    const l = P.filter(p => p.canal === cn && +new Date(p.at) >= from).sort((a, b) => +new Date(b.at) - +new Date(a.at));
+    const lw = W.filter(p => p.canal === cn && +new Date(p.at) >= from);
+    return `<div class="sect"><h3>${esc(cn)} · 30 derniers jours <span style="color:var(--muted);font-size:14px">${l.length} prono${l.length > 1 ? 's' : ''} · <button class="linkb" data-canal="${esc(cn)}" style="all:unset;cursor:pointer;color:var(--accent)">fermer</button></span></h3>
+      <div class="kpis"><div class="kpi"><div class="l">Tout suivre</div><div class="v num">${cellOf(l) }</div></div>
+      <div class="kpi"><div class="l">Avec cotes Winamax</div><div class="v num">${cellOf(lw)}</div></div></div>
+      <table class="mini"><tr style="color:var(--muted)"><td>Date</td><td>Pari</td><td class="n">Cote canal</td><td class="n">Cote Winamax</td><td>Verdict</td><td class="n">Résultat</td></tr>
+      ${l.map(p => { const [vt, vc] = VERD[p.v] || [p.v, '']; const wx = wxOf(p); return `<tr><td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</td><td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match || '')}</div></td><td class="n">${od(p.odd)}</td><td class="n">${od(wx)}</td><td class="${vc}" style="white-space:nowrap">${vt}</td><td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : '<span style="color:var(--muted)">en attente</span>'}</td></tr>`; }).join('') || '<tr><td colspan="6" class="muted">Aucun prono sur 30 jours.</td></tr>'}</table></div>`;
+  }
   async function render() {
     const c = await load();
     if (c.picks) await refix(c.picks); // l'historique du compte a pu arriver après la première lecture
     if (c.err) return `<div class="sect"><h3>Canaux</h3><div class="empty">${esc(c.err)}</div></div>`;
     const P = c.picks, canals = [...new Set(P.map(p => p.canal))].sort();
     const H = new Map(await App.db.all('history'));
+    const ign = new Set((await App.db.get('kv', 'canaux-ignores')) || []);
+    c.nrs = (c.nrs || []).filter(p => !ign.has(nrKey(p)));
+    // cote réelle chez Winamax (relevée le matin, dans l'historique de l'app) : sert à la colonne « Avec cotes Winamax »
+    const wxOf = p => { const h = H.get(mineKey(dayKey(p.at), betOf(p, p.canal).id)); return h && h.bet && h.bet.wx ? h.bet.wx : null; };
+    const W = P.filter(p => wxOf(p)).map(p => ({ ...p, odd: wxOf(p) }));
     const playBtn = p => { if (!p.ref || p.ts <= Date.now()) return ''; const on = !!(H.get(mineKey(dayKey(p.at), betOf(p).id)) || {}).played;
       return `<button class="pill ${on ? 'on' : ''}" data-cplay="${P.indexOf(p)}" style="margin-top:4px"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`; };
     const withOdd = P.filter(p => p.odd);
@@ -424,16 +453,17 @@ App.canaux = (() => {
         <div class="kpi"><div class="l">Seulement « Bonne cote »</div><div class="v num ${gain(done(P.filter(p => p.v === 'suivre'))) >= 0 ? 'res-won' : 'res-lost'}">${done(P.filter(p => p.v === 'suivre')).length ? eur(gain(done(P.filter(p => p.v === 'suivre')))) : '–'}</div><div class="l">${done(P.filter(p => p.v === 'suivre')).length ? roiChip(done(P.filter(p => p.v === 'suivre'))) + ' · ' : ''}${wl(P.filter(p => p.v === 'suivre'))} gagnés</div></div>
       </div>
       ${kings(P, canals)}</div>
-      <table class="mini"><tr style="color:var(--muted)"><td>Canal</td><td class="n">Pronos</td><td class="n">Avec cote</td><td class="n">Tout suivre</td><td class="n">Seulement « Bonne cote »</td><td class="n">Les « Cote trop basse »</td></tr>
-      ${canals.map(cn => { const l = P.filter(p => p.canal === cn); return `<tr><td><b>${esc(cn)}</b></td><td class="n">${l.length}</td><td class="n">${l.filter(p => p.odd).length}</td>${cell(l)}${cell(l.filter(p => p.v === 'suivre'))}${cell(l.filter(p => p.v === 'non'))}</tr>`; }).join('')}
+      <table class="mini"><tr style="color:var(--muted)"><td>Canal</td><td class="n">Pronos</td><td class="n">Avec cote</td><td class="n">Tout suivre</td><td class="n">Seulement « Bonne cote »</td><td class="n" title="Pronos dont la cote réelle chez Winamax est connue : gain calculé avec cette cote">Avec cotes Winamax</td><td class="n">Les « Cote trop basse »</td></tr>
+      ${canals.map(cn => { const l = P.filter(p => p.canal === cn); return `<tr><td><button class="linkb" data-canal="${esc(cn)}" title="Voir ses paris des 30 derniers jours" style="all:unset;cursor:pointer;font-weight:700;color:var(--accent);text-decoration:underline dotted">${esc(cn)}</button></td><td class="n">${l.length}</td><td class="n">${l.filter(p => p.odd).length}</td>${cell(l)}${cell(l.filter(p => p.v === 'suivre'))}<td class="n">${cellOf(W.filter(p => p.canal === cn))}</td>${cell(l.filter(p => p.v === 'non'))}</tr>`; }).join('')}
       </table>
+      ${openedCanal ? monthHtml(openedCanal, P, W, wxOf) : ''}
       <p class="muted" style="margin:8px 0 0">Peu de pronos pour l’instant : un bilan sur quelques jours ne prouve rien. Il devient parlant à partir de plusieurs centaines de pronos par canal.</p></div>`;
     const byDay = {}, nrDay = {};
     P.forEach(p => (byDay[dayKey(p.at)] = byDay[dayKey(p.at)] || []).push(p));
     (c.nrs || []).forEach(p => { (nrDay[dayKey(p.at)] = nrDay[dayKey(p.at)] || []).push(p); byDay[dayKey(p.at)] = byDay[dayKey(p.at)] || []; });
     // pronos que l'app n'a pas su relier à un pari calculé : affichés quand même, avec la raison
     const nrHtml = l => !l || !l.length ? '' : `<details class="cnr" open><summary>${l.length} prono${l.length > 1 ? 's' : ''} non reconnu${l.length > 1 ? 's' : ''} (pas de chance calculée)</summary>
-      <table class="mini">${l.map(p => `<tr data-cpick style="cursor:pointer"><td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td><td>${esc(p.canal)}</td><td>« ${esc(String(p.line).slice(0, 110))} »<div style="color:var(--muted);font-size:11.5px">${p.match ? esc(p.match) + ' · ' : ''}${esc(p.why || '')}</div></td><td class="n">${od(p.odd)}</td></tr><tr class="cdet" hidden><td colspan="4"><div class="cmsg">${esc(p.texte)}</div></td></tr>`).join('')}</table></details>`;
+      <table class="mini">${l.map(p => `<tr data-cpick style="cursor:pointer"><td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td><td>${esc(p.canal)}</td><td>« ${esc(String(p.line).slice(0, 110))} »<div style="color:var(--muted);font-size:11.5px">${p.match ? esc(p.match) + ' · ' : ''}${esc(p.why || '')}</div></td><td class="n">${od(p.odd)}</td><td class="n"><button class="pill" data-nrdel="${esc(nrKey(p))}" title="Retirer ce message de la liste">🗑</button></td></tr><tr class="cdet" hidden><td colspan="5"><div class="cmsg">${esc(p.texte)}</div></td></tr>`).join('')}</table></details>`;
     Object.keys(byDay).sort().reverse().forEach(day => {
       const l = byDay[day], dt = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8));
       html += `<div class="sect"><h3>${esc(dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))} <span style="color:var(--muted);font-size:14px">${l.length} prono${l.length > 1 ? 's' : ''}</span></h3>
@@ -508,6 +538,6 @@ App.canaux = (() => {
     const f = [...(e.clipboardData && e.clipboardData.items || [])].map(i => i.kind === 'file' ? i.getAsFile() : null).find(isImg);
     if (f) { e.preventDefault(); setShot(f); }
   });
-  return { avecEquipe, quelleEquipe, repair, shotPending: () => pend, shotClear: clearShot, prevHtml, render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
+  return { openCanal: n => { openedCanal = openedCanal === n ? null : n; }, avecEquipe, quelleEquipe, repair, shotPending: () => pend, shotClear: clearShot, prevHtml, render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
 })();
 App.lecteur = (d, texte, at) => globalThis.Lecteur.lireMessage(d, texte, at);
