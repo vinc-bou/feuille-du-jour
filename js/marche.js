@@ -188,7 +188,7 @@ App.marche = (() => {
   const STAGE = { 12: '1re mi-temps', 13: '2e mi-temps', 38: 'mi-temps', 7: 'prolongation', 8: 'prolongation', 9: 'tirs au but' };
   async function live(bet) {
     const sport = bet.ref.apiSport, sp = FS[sport], now = Date.now();
-    if (!sp || bet.ts > now + 10 * 60e3 || bet.ts < now - 6 * 3600e3) return null;
+    if (!sp || bet.ts > now + 10 * 60e3 || bet.ts < now - 24 * 3600e3) return null;
     const [hn, an] = String(bet.matchName || '').split(/\s+-\s+/);
     if (!hn || !an) return null;
     const day0 = new Date(); day0.setHours(0, 0, 0, 0);

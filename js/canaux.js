@@ -451,21 +451,22 @@ App.canaux = (() => {
     if (c.picks) await refix(c.picks); // l'historique du compte a pu arriver après la première lecture
     if (c.err) return `<div class="sect"><h3>Canaux</h3><div class="empty">${esc(c.err)}</div></div>`;
     const P = c.picks, canals = [...new Set(P.map(p => p.canal))].sort();
-    await Promise.all(P.filter(p => !p.res && p.sport === 'soccer' && p.ts <= Date.now() && p.ts > Date.now() - 6 * 3600e3).map(async p => {
+    await Promise.all(P.filter(p => !p.res && p.ts <= Date.now() && p.ts > Date.now() - 24 * 3600e3).map(async p => {
       if (p.liveAt && Date.now() - p.liveAt < 50000) return;
       p.liveAt = Date.now();
       const b = betOf(p, p.canal);
-      const l = p.ref?.src === 'fs' ? {x: await App.universel.live(b).catch(() => null)} : await App.engine.live(b).catch(() => null);
+      const l = await App.engine.live(b).catch(() => null);
       const x = l?.x;
-      if (!x || !['post','in'].includes(x.st) || x.h?.g == null || x.a?.g == null) { p.liveTxt = ''; return; }
-      if (x.st === 'post') {
+      if (!x || !['post','in'].includes(x.st)) { p.liveTxt = x?.st === 'pre' ? 'À venir' : 'Score indisponible'; return; }
+      if (l.result) p.res = l.result;
+      if (x.st === 'post' && !p.res) {
         const res = await App.engine.settleBet(b, new Map()).catch(() => null);
         if (res === true || res === false || res === 'void') p.res = res === true ? 'won' : res === false ? 'lost' : res;
       }
-      const s = p.settle, kind = s.kind || s.k, goals = kind === 'tot' ? +x.h.g + +x.a.g : s.who === 'a' ? +x.a.g : +x.h.g;
-      const crossed = ['team','tot'].includes(kind) && !s.half && goals > s.line;
-      const status = x.st === 'post' ? 'terminé' : crossed && s.side === 'o' ? 'condition remplie' : crossed && s.side === 'u' ? 'seuil dépassé' : 'en cours';
-      p.liveTxt = `${x.h.g}–${x.a.g} · ${status}`;
+      const s = p.settle, kind = s.kind || s.k, goals = kind === 'tot' ? Number(x.h?.g) + Number(x.a?.g) : s.who === 'a' ? x.a?.g : x.h?.g;
+      const crossed = p.sport === 'soccer' && ['team','tot'].includes(kind) && !s.half && goals > s.line;
+      const status = x.st === 'post' ? 'terminé' : l.met ? 'condition remplie' : crossed && s.side === 'u' ? 'seuil dépassé' : x.detail || 'en cours';
+      p.liveTxt = [App.engine.liveScore(x),status].filter(Boolean).join(' · ');
     }));
     const H = new Map(await App.db.all('history'));
     const ign = new Set((await App.db.get('kv', 'canaux-ignores')) || []);

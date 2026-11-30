@@ -130,6 +130,7 @@
   }
 
   App.sports = {
+    load,
     mount(root, offset) {
       if (!root) return;
       const day = new Date(dateFormat.format(new Date()) + 'T12:00:00Z');

@@ -70,5 +70,13 @@ App.nhl = (() => {
     return `<h4>Joueurs : buteur, points, tirs</h4><p class="muted">Chances calculées sur la saison de chaque joueur (lissée vers la saison passée) et la défense adverse, puis recalibrées sur 11 544 matchs-joueur de cette saison. Sous chaque chance : la cote à partir de laquelle le pari vaut le coup. Joueur absent de la feuille de match = pari remboursé.</p>
       ${tbl(a.match.h.name, a.nhl.home)}${tbl(a.match.a.name, a.nhl.away)}`;
   }
-  return { analyses, settle, html };
+  async function live(b) {
+    const date = PAR.format(new Date(b.ts));
+    const games = await App.sports.load('/api/nhl/matches?date=' + date);
+    const g = games.matches.find(x => String(x.id) === String(b.ref.id));
+    if (!g || g.home.score == null || g.away.score == null) return null;
+    const st = ['OFF','FINAL'].includes(g.status) ? 'post' : ['LIVE','CRIT'].includes(g.status) ? 'in' : 'pre';
+    return {sp:'hockey', st, h:{g:g.home.score}, a:{g:g.away.score}};
+  }
+  return { analyses, settle, html, live };
 })();
