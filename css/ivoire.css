@@ -629,3 +629,19 @@ html[data-theme="dark"] .actog button.on { color: #10161c; }
 
 .tape { user-select: none; -webkit-user-select: none; }
 .tk-go { touch-action: manipulation; }
+
+/* ===== Ordinateur : titres et barres en bandeau saumon (demande 30/11, capture annotée) ===== */
+:root { --band: #f9cdbf; --band-line: #ef9f88; --band-ink: #3b1f17; }
+html[data-theme="dark"] { --band: rgba(239, 140, 112, .16); --band-line: rgba(239, 140, 112, .55); --band-ink: #f3d6cc; }
+@media (min-width: 861px) {
+  .sect h3, .combos h3, .mgroup h3 { background: var(--band); color: var(--band-ink) !important; border: 0 !important;
+    border-left: 4px solid var(--band-line) !important; border-radius: 4px; padding: 9px 16px 10px !important; margin: 26px 0 10px !important; }
+  .sect h3 small, .sect h3 .n, .sect h3 span { color: color-mix(in srgb, var(--band-ink) 65%, transparent) !important; }
+  #view .filters { background: var(--band); border-radius: 6px; padding: 10px 12px; }
+  #view .filters select, #view .filters input { background: var(--panel) !important; border-color: var(--band-line) !important; }
+  .searchbar input { background: var(--band) !important; border-color: var(--band-line) !important; }
+  .searchbar input::placeholder { color: color-mix(in srgb, var(--band-ink) 60%, transparent); }
+  #tabs { gap: 0 !important; }
+  #tabs > button, #tabs > .prosecutor-link { padding-left: 12px !important; padding-right: 12px !important; border-right: 2px solid var(--band-line) !important; }
+  #tabs > :last-child { border-right: 0 !important; }
+}
