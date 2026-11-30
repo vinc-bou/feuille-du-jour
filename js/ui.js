@@ -344,6 +344,7 @@
     document.querySelectorAll('[data-match-score]').forEach(el => { el.textContent = liveLabel(liveByMatch.get(el.dataset.matchScore)) + (isMet(el.dataset.scoreBet) ? ' · Condition remplie' : ''); });
     if (changed && ['live','home','scorers','wallet','history'].includes(state.tab) && !state.q.trim() && !document.activeElement?.matches('input,textarea,select')) render(); else if (changed) liveBadge();
   }
+  const expandedLiveMatches = new Set();
   function renderLive(r) {
     let list = liveBets(r);
     const mine = list.filter(b => state.played.has(b.id)).length;
@@ -366,17 +367,24 @@
     const groups = [];
     list.forEach(b => { const k = mk(b); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, bets: [] }); g.bets.push(b); });
     const nm = groups.length;
+    const app = appIds();
     return bar + `<div class="sect live"><h3>En direct <span class="sub">${nm} match${nm > 1 ? 's' : ''} commencé${nm > 1 ? 's' : ''} · ${list.length} pronostic${list.length > 1 ? 's' : ''} · mis à jour chaque minute</span></h3>
       <div class="lvlist">${groups.map(g => {
         const b0 = g.bets.find(b => (state.live[b.id] || {}).score) || g.bets[0], l = state.live[b0.id] || {}, x = b0.a && b0.a.match;
         const sit = g.bets.map(b => (state.live[b.id] || {}).sit).find(Boolean);
+        const key = matchKey(b0.ref) || String(g.k);
+        const expanded = expandedLiveMatches.has(key);
+        const priority = b => state.played.has(b.id) ? 2 : app.has(b.id) ? 1 : 0;
+        const ordered = g.bets.sort((a, b) => priority(b) - priority(a) || b.p - a.p);
+        const visible = expanded ? ordered : ordered.slice(0, 1);
         return `<section class="lvm">
           <div class="lvh"><span class="lvt num">${hmJ(b0.ts)}</span><span class="lvc">${esc(SP[b0.sport] || '')} · ${esc(App.fr.comp(b0.comp))}</span>${tvChip(b0.a)}</div>
           <div class="lvs"><div class="lvteam">${crestOf(x, 0)}<span>${esc(nameOf(x, 0))}</span></div>
             <div class="lvscore num">${esc(l.score || '–')}<small>${esc(l.st === 'in' ? l.detail || 'en cours' : l.st === 'post' ? 'terminé' : '')}</small></div>
             <div class="lvteam r"><span>${esc(nameOf(x, 1))}</span>${crestOf(x, 1)}</div></div>
           ${sit ? `<div class="lvsit">⚡ ${esc(sit)}</div>` : ''}
-          <div class="lvbets">${g.bets.map(b => `<div class="lvb" data-openbet="${esc(b.id)}"><span class="lbl">${state.played.has(b.id) ? '<span class="mine">Joué</span>' : ''}${appIds().has(b.id) ? '<span class="mine appb">App</span>' : ''}${esc(App.fr.label(b.label))}</span><span class="num p">${t.pct(b.p)}</span><span class="st">${status(b)}</span></div>`).join('')}</div>
+          <div class="lvbets">${visible.map(b => `<div class="lvb" data-openbet="${esc(b.id)}"><span class="lbl">${state.played.has(b.id) ? '<span class="mine">Joué</span>' : ''}${app.has(b.id) ? '<span class="mine appb">App</span>' : ''}${esc(App.fr.label(b.label))}</span><span class="num p">${t.pct(b.p)}</span><span class="st">${status(b)}</span></div>`).join('')}</div>
+          ${ordered.length > 1 ? `<button type="button" class="pill" data-live-expand="${esc(key)}" aria-expanded="${expanded}">${expanded ? 'Réduire' : 'Voir les ' + ordered.length + ' pronostics'}</button>` : ''}
         </section>`; }).join('')}</div></div>`;
   }
 
@@ -1983,6 +1991,14 @@ ${App.compte.html()}
   });
   sheetEl.addEventListener('click', e => { if (e.target.closest('[data-shclose]')) { e.stopImmediatePropagation(); closeSheet(); } });
   const onViewClick = async e => {
+    const expand = e.target.closest('[data-live-expand]');
+    if (expand) {
+      const key = expand.dataset.liveExpand;
+      if (expandedLiveMatches.has(key)) expandedLiveMatches.delete(key); else expandedLiveMatches.add(key);
+      await render();
+      Array.from(view.querySelectorAll('[data-live-expand]')).find(el => el.dataset.liveExpand === key)?.focus({preventScroll:true});
+      return;
+    }
     const ac = e.target.closest('[data-acct]');
     // tuile de compétition (Sélection) : un clic ne garde que ses matchs ; un 2e clic revient à tout voir
     const sp = e.target.closest('[data-surp]');
