@@ -1441,7 +1441,8 @@
 },
 "USA · NHL": {
 "fr": [
-"DAZN (NHL.TV)"
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)"
 ],
 "other": [
 {
@@ -1458,10 +1459,11 @@
 "https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
 "https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/",
-"https://www.nhl.com/blues/fans/where-to-watch"
+"https://www.nhl.com/blues/fans/where-to-watch",
+"https://www.dazn.com/en-GB/news/ice-hockey/nhl-tv-schedule-start-time-dazn-tv-schedule/atjy5xmzmvlp1nc8vc9z3ueo2"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795792722.408596
+"stream_at": 1796022941.6120913
 },
 "NHL": {
 "fr": [
@@ -1518,7 +1520,7 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1795965671.355107
+"stream_at": 1796022941.6120913
 },
 "Switzerland · Challenge League": {
 "fr": [],
