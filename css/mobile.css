@@ -1,0 +1,148 @@
+/* ================= Téléphone : allure d'application moderne =================
+   Chargé en DERNIER (après ivoire.css). Ne touche qu'aux écrans ≤ 860 px.
+   Cartes arrondies, en-tête compact givré, barre d'onglets en pilule, listes en cartes,
+   menu « Plus » en feuille qui monte du bas, zones tactiles ≥ 44 px. */
+@media (max-width: 860px) {
+  :root { --m-r: 18px; --m-gap: 12px; --m-shadow: 0 1px 2px rgba(20, 20, 20, .05), 0 6px 20px rgba(20, 20, 20, .06); --m-card: #fffdf9; --m-bg: #f1ede4; }
+  html[data-theme="dark"] { --m-card: #1b1b1a; --m-bg: #0e0e0e; --m-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 6px 24px rgba(0, 0, 0, .45); }
+
+  html, body { background: var(--m-bg) !important; }
+  body { font-size: 15px; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+  button, a, input[type="checkbox"], [data-openbet], [data-tab] { touch-action: manipulation; }
+  button:active, .tabbar button:active, .moresheet button:active { transform: scale(.97); }
+
+  /* ---------- en-tête : bandeau sombre + recherche, une seule barre givrée ---------- */
+  .tape { padding-top: env(safe-area-inset-top); background: #141518 !important; border: 0 !important; }
+  .tape-in { height: 44px !important; padding: 0 16px !important; gap: 10px !important; }
+  .tape .ivgreet { font-size: 17px !important; font-weight: 500; }
+  .tp-theme { padding: 5px 12px !important; font-size: 12px !important; }
+  .top { top: calc(44px + env(safe-area-inset-top)) !important; padding: 8px 16px 10px !important;
+    background: color-mix(in srgb, var(--m-bg) 86%, transparent) !important;
+    backdrop-filter: saturate(1.6) blur(18px) !important; -webkit-backdrop-filter: saturate(1.6) blur(18px) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent) !important; }
+  .searchbar { margin: 0 !important; }
+  .searchbar input { height: 42px; border-radius: 14px !important; border: 0 !important; font-size: 16px !important; /* 16 px : pas de zoom iPhone */
+    background: color-mix(in srgb, var(--text) 7%, transparent) !important; box-shadow: none !important; padding-left: 40px !important; }
+  .searchbar input::placeholder { color: var(--muted); }
+
+  /* ---------- contenu ---------- */
+  main, #view { padding: 14px 12px calc(100px + env(safe-area-inset-bottom)) !important; }
+  .foot { padding: 0 16px calc(96px + env(safe-area-inset-bottom)) !important; font-size: 12px; }
+  .status { margin: 0 12px !important; border-radius: 12px; }
+  h1, h2, .sh h2 { overflow-wrap: anywhere; }
+
+  /* toutes les « boîtes » deviennent des cartes */
+  .pan, .h3side > section, .hero, .hero2, .card, .panel, section.box, .wal-acc, .kpi, .hk, .lvm, .settings > section {
+    background: var(--m-card) !important; border: 0 !important; border-radius: var(--m-r) !important; box-shadow: var(--m-shadow) !important; }
+  .pan, .h3side > section { padding: 18px 16px !important; }
+  .h3side, .h3main, .h3grid { gap: var(--m-gap) !important; }
+  .h3wrap .hero2, .hero { padding: 20px 18px !important; }
+
+  /* boutons : hauteur tactile, coins doux */
+  .btn, button.pbtn, .hero2 .acts button, .hero2 .acts a, .run, .ftoggle { min-height: 44px; border-radius: 12px !important; font-size: 15px !important; }
+
+  /* ---------- pari phare ---------- */
+  .hero2 .hteams { gap: 10px !important; margin: 12px 0 6px !important; }
+  .hero2 .hteam { font-size: 26px !important; gap: 10px !important; white-space: normal; }
+  .hero .crest, .hero2 .crest { width: 44px !important; height: 44px !important; }
+  .hero2 .ringbox { display: flex !important; align-items: center; gap: 18px; max-width: none !important; }
+  .hero2 .ringbox .ring, .hero2 .bigring { width: 112px !important; height: 112px !important; flex: none; }
+  .hero2 .why { font-size: 15.5px !important; line-height: 1.5; }
+
+  /* ---------- liste de paris de l'accueil (.hlt) : cartes compactes ---------- */
+  .hlt .hrw { grid-template-columns: auto minmax(0, 1fr) auto !important;
+    grid-template-areas: "x m o" "x b p" !important; column-gap: 12px; align-items: center;
+    padding: 12px 0 !important; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent) !important; }
+  .hlt .hrw:last-child { border-bottom: 0 !important; }
+  .hlt td.rel { grid-area: x !important; margin: 0 !important; display: block !important; width: 44px !important; }
+  .hlt td.rel svg, .hlt td.rel .mring, .hlt td.rel .ring { width: 44px !important; height: 44px !important; }
+  .hlt td.rel .gauge { display: none; }
+  .hlt td.mtd { font-size: 14.5px; }
+  .hlt td.mtd img { width: 18px; height: 18px; }
+  .hlt td.btd { font-weight: 600; font-size: 15px; }
+  .hlt td.otd { font: 600 19px var(--body) !important; }
+  .hlt td.pl { grid-area: p !important; margin: 0 !important; justify-self: end; }
+  .hlt td.pl:empty { display: none; }
+
+  /* ---------- Sélection (.grid) : chaque pari = une carte ---------- */
+  .grid { border: 0 !important; background: none !important; }
+  .grid tbody { display: flex !important; flex-direction: column; gap: 10px; }
+  .grid tr.row { background: var(--m-card) !important; border: 0 !important; border-radius: 16px; box-shadow: var(--m-shadow);
+    padding: 12px 14px !important; column-gap: 12px !important; row-gap: 4px;
+    grid-template-columns: 26px minmax(0, 1fr) auto !important;
+    grid-template-areas: "rk match rel" "pl bet bet" "pl odd odd" "pl conf conf" "pl notes notes" !important; align-items: center; }
+  .grid tr.row td { background: none !important; }
+  .grid td.rk { font: 600 13px var(--body) !important; color: var(--muted); align-self: start; padding-top: 2px !important; }
+  .grid td.pl { align-self: start; }
+  .grid td.mt .teams { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; line-height: 1.3; }
+  .grid td.mt img { width: 18px; height: 18px; }
+  .grid td.bet { font-size: 16px !important; font-weight: 600; line-height: 1.3; }
+  .grid td.rel .v { font: 700 17px var(--body) !important; }
+  .grid td.odd { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 8px; text-align: left !important; }
+  .grid td.odd .oddv { font: 600 18px var(--body); }
+  .grid td.odd .wxc { font-size: 11px !important; white-space: nowrap; border-radius: 8px; }
+  .grid td.conf { font-size: 12px; color: var(--muted); text-align: left !important; }  .grid td.notes { grid-area: notes; font-size: 12.5px; color: var(--muted); }
+  .grid td.notes:empty { display: none !important; }
+  .grid tr:not(.row) td { display: block; border: 0 !important; }
+
+  /* cases à cocher « Je le joue » : grosses et rondes */
+  input[type="checkbox"][data-play] { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--muted) 60%, transparent); background: transparent; display: grid; place-content: center; cursor: pointer; }
+  input[type="checkbox"][data-play]:checked { background: var(--win); border-color: var(--win); }
+  input[type="checkbox"][data-play]:checked::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+
+  /* bandeaux qui défilent à l'horizontale (compétitions, KPI) : glisser au doigt */
+  .surprises, .kpis, .hseg, .seg, .chips { scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .surprises::-webkit-scrollbar, .kpis::-webkit-scrollbar, .hseg::-webkit-scrollbar { display: none; }
+  .surprises .s, .kpi { scroll-snap-align: start; border-radius: 14px !important; }
+  .surprises { gap: 10px !important; border: 0 !important; padding-bottom: 4px; }
+  .surprises .s { background: var(--m-card) !important; box-shadow: var(--m-shadow); border: 0 !important; padding: 12px 14px !important; }
+  .hseg { flex-wrap: nowrap !important; overflow-x: auto; }
+  .hseg button, .seg button { flex: none; border-radius: 20px !important; }
+  .filters { background: var(--m-card); border-radius: 16px; padding: 12px; box-shadow: var(--m-shadow); }
+  .filters select, .filters input { min-height: 42px; border-radius: 10px !important; font-size: 16px !important; }
+  .ftoggle { background: var(--m-card) !important; border: 0 !important; box-shadow: var(--m-shadow); }
+
+  /* tableaux restants : défilement horizontal DANS leur carte, jamais la page entière
+     (un tableau trop large faisait dézoomer toute l'appli sur le téléphone) */
+  html, body { overflow-x: clip; max-width: 100%; }
+  .app, .mainc, main, #view { min-width: 0; max-width: 100vw; }
+  .sect, .tblwrap, .wal-tw, .hist-t { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  table.mini, .sect > table:not(.grid) { display: block; overflow-x: auto; max-width: 100%; white-space: nowrap; }
+  .tp-run { min-width: 0; overflow: hidden; }
+  #view button, #view .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .card.bc .r1 { flex-wrap: wrap; } .card.bc .spb { flex: 1 1 100%; min-width: 0; }
+  .hlt td.mtd, .hlt td.btd { min-width: 0; overflow-wrap: anywhere; }
+  /* en-tête : on garde la place pour le bandeau des cotes qui bougent */
+  .tape .ivgreet, .tp-tz { display: none !important; }
+
+  /* ---------- barre d'onglets du bas : givrée, pastille sur l'onglet actif ---------- */
+  .tabbar { padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important;
+    background: color-mix(in srgb, var(--m-card) 82%, transparent) !important;
+    backdrop-filter: saturate(1.8) blur(20px) !important; -webkit-backdrop-filter: saturate(1.8) blur(20px) !important;
+    border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent) !important; box-shadow: 0 -4px 24px rgba(0, 0, 0, .06); }
+  .tabbar button { min-height: 52px; gap: 4px !important; font-size: 11px !important; font-weight: 500; transition: color .2s; }
+  .tabbar .ic { width: 24px !important; height: 24px !important; padding: 4px 18px; box-sizing: content-box; border-radius: 16px; transition: background .25s var(--ease); }
+  .tabbar button.on { color: var(--text) !important; font-weight: 600; }
+  .tabbar button.on .ic { background: var(--soft-g); color: var(--gold); }
+  .tabbar .badge { top: 0 !important; left: calc(50% + 8px) !important; }
+
+  /* ---------- menu « Plus » : feuille qui monte du bas ---------- */
+  .moresheet:not([hidden]) { left: 0 !important; right: 0 !important; bottom: 0 !important; min-width: 0 !important;
+    border-radius: 22px 22px 0 0 !important; border: 0 !important; padding: 10px 12px calc(84px + env(safe-area-inset-bottom)) !important;
+    background: var(--m-card) !important; box-shadow: 0 -10px 40px rgba(0, 0, 0, .22) !important; z-index: 39 !important;
+    display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; animation: m-up .28s var(--ease); max-height: 78vh; overflow-y: auto; }
+  .moresheet:not([hidden])::before { content: ""; grid-column: 1 / -1; justify-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 0 8px; }
+  .moresheet button, .moresheet a { min-height: 52px; border-radius: 14px !important; padding: 12px !important; font-size: 15px !important;
+    background: color-mix(in srgb, var(--text) 4%, transparent) !important; display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+  .moresheet button.on { background: var(--soft-g) !important; color: var(--gold) !important; }
+
+  /* fenêtres (analyse d'un pari, détail) : plein écran façon appli */
+  .shpanel { border-radius: 22px 22px 0 0 !important; }
+
+  /* toast « Vérification des résultats… » au-dessus de la barre d'onglets */
+  .toast, #toast { bottom: calc(84px + env(safe-area-inset-bottom)) !important; border-radius: 14px !important; }
+}
+@keyframes m-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) { .moresheet:not([hidden]) { animation: none; } button:active { transform: none; } }
+@media (max-width: 380px) { .tape .ivgreet { display: none; } .tabbar .ic { padding: 4px 12px; } }
