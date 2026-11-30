@@ -1057,7 +1057,7 @@
       : `<span class="akind fiable">${t.pct(b.p)}</span>`;
     const canPlay = acct !== 'mine' && b.ts > now && findBet(b.id), on = state.played.has(b.id);
     const act = canPlay ? `<button class="wal-play ${on ? 'on' : ''}" data-play="${esc(b.id)}">${on ? '✓ Joué' : 'Je le joue'}</button>`
-      : acct === 'mine' && v.src && v.result == null ? `<button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">Retirer</button>` : '';
+      : acct === 'mine' && v.src && v.result == null ? `${v.src === 'perso' && b.sport === 'soccer' && b.settle?.k === '1x2' ? `<button class="wal-play" data-cscore="${esc(v._k)}">Corriger le score exact</button> ` : ''}<button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">Retirer</button>` : '';
     const when = (d.ymd(new Date(b.ts)) !== d.ymd(new Date(keyDate(v.day))) ? new Date(b.ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' : '') + hmJ(b.ts);
     return `<tr class="hrow" data-h="${esc(k)}"><td class="num" style="color:var(--muted)">${v.manual ? '–' : when}</td>
       <td><div class="lbl">${esc(App.fr.label(b.label))}</div><div class="sub">${esc(App.fr.label(b.matchName))}${SP[b.sport] && !v.manual ? ` · ${esc(SP[b.sport])}` : ''}${b.comp && !v.src ? ` · ${esc(App.fr.comp(b.comp))}` : ''}</div></td>
@@ -1983,6 +1983,19 @@ ${App.compte.html()}
     if (e.target.closest('[data-mise]')) return; // champ de mise : ne pas ouvrir le détail du pari
     const mres = e.target.closest('[data-mres]');
     if (mres) { const [k, res] = mres.dataset.mres.split('|'), v = await App.db.get('history', k); if (v) { v.result = res; await App.db.put('history', k, v); } render(); return; }
+    const cs = e.target.closest('[data-cscore]');
+    if (cs) {
+      const key = cs.dataset.cscore, row = await App.db.get('history', key);
+      if (!row || row.result != null || row.src !== 'perso') return;
+      const bet = row.bet, input = prompt(`Score exact pour ${bet.matchName}, dans cet ordre (ex. 0-2)`);
+      if (input == null) return;
+      const score = input.trim().match(/^(\d{1,2})\s*[-:.]\s*(\d{1,2})$/);
+      if (!score) { toast('Saisis deux scores, par exemple 0-2.'); return; }
+      const h = +score[1], a = +score[2], label = `Score exact ${h}-${a}`, id = `m:${bet.ref.id}:${label}`;
+      if (await App.db.get('history', row.day + '|B|' + id)) { toast('Ce score exact figure déjà dans ton portefeuille.'); return; }
+      await App.db.correctBet(key, bet.id, { id, label, settle: { k: 'cs', h, a }, p: bet.wx > 1 ? 0.95 / bet.wx : null });
+      render(); return;
+    }
     const md = e.target.closest('[data-mdel]');
     if (md) { const v = await App.db.get('history', md.dataset.mdel); if (v && v.src) await App.db.del('history', md.dataset.mdel); render(); return; }
     const acs = e.target.closest('[data-actu]');

@@ -38,6 +38,8 @@ App.backup = (() => {
   let me = null, timer = null, busy = false;
   const raw = { put: App.db.put, del: App.db.del };
   // toute écriture dans l'historique ou les réglages programme un envoi
+  const correctBet = App.db.correctBet;
+  App.db.correctBet = async (...args) => { await correctBet(...args); mark(); };
   App.db.put = async (s, k, v) => { const r = await raw.put(s, k, v); if (STORES.includes(s) && !(s === 'kv' && LOCAL.has(k))) mark(); return r; };
   App.db.del = async (s, k) => { const r = await raw.del(s, k); if (STORES.includes(s) && !(s === 'kv' && LOCAL.has(k))) mark(); return r; };
   function mark() {

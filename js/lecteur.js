@@ -206,6 +206,19 @@
         M = TM;
         const mine = betsOf(M.i);
         if (!mine.length) continue;
+        const exact = /\bscore\s+exacte?\b/i.test(rest);
+        const pair = rest.match(/(?:^|\s)(\d{1,2})\s*[-–:]\s*(\d{1,2})(?=\s|$)/) ||
+          ((exact || /(?:^|\s)0\.\d(?=\s|$)/.test(rest)) && rest.match(/(?:^|\s)(\d)\.(\d)(?=\s|$)/));
+        if (exact || (pair && M.a.sport === 'soccer' && !/handicap|mi-temps|total|buts? de/i.test(rest))) {
+          if (!pair || M.a.sport !== 'soccer' || /mi-temps/i.test(rest)) { why = 'score exact à préciser'; continue; }
+          const reverse = M.pos[1] >= 0 && M.pos[0] > M.pos[1];
+          const h = +pair[reverse ? 2 : 1], a = +pair[reverse ? 1 : 2];
+          const pmf = (lambda, n) => { let p = Math.exp(-lambda); for (let i = 1; i <= n; i++) p *= lambda / i; return p; };
+          const p = M.a.lh && M.a.la ? pmf(M.a.lh, h) * pmf(M.a.la, a) : odd && 0.95 / odd;
+          if (!p) { why = 'score exact : cote nécessaire'; continue; }
+          b = { ...mine[0], label: `Score exact ${h}-${a}`, p, settle: { k: 'cs', h, a }, gen: true };
+          break;
+        }
         // côté visé : celui nommé, ou le premier nommé quand les deux le sont (« Zverev à 1,47 contre Medvedev »)
         const sideOf = () => {
           const h = M.hit.map((x, k) => x ? k : -1).filter(k => k >= 0); if (h.length !== 2) return h.length === 1 ? h[0] : -1;

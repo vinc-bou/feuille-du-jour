@@ -33,6 +33,21 @@ App.db = (() => {
     get: (store, key) => tx(store, 'readonly', s => s.get(key)),
     put: (store, key, val) => tx(store, 'readwrite', s => { s.put(val, key); }),
     del: (store, key) => tx(store, 'readwrite', s => { s.delete(key); }),
+    correctBet: (key, id, fields) => tx('history', 'readwrite', s => {
+      const read = s.get(key);
+      read.onsuccess = () => {
+        const row = read.result;
+        if (!row || row.src !== 'perso' || row.bet.id !== id || row.bet.settle?.k !== '1x2') return;
+        const bet = { ...row.bet, ...fields };
+        const next = row.day + '|B|' + bet.id;
+        const check = s.getKey(next);
+        check.onsuccess = () => {
+          if (check.result !== undefined) return;
+          s.put({ ...row, bet, result: null }, next);
+          s.delete(key);
+        };
+      };
+    }),
     all: async (store) => {
       const d = await open();
       return new Promise((res, rej) => {

@@ -347,7 +347,21 @@ App.canaux = (() => {
     repairing = true;
     let n = 0;
     try {
-      const list = (await App.db.all('history')).filter(([k, v]) => v.src === 'perso' && v.manual && v.result == null && v.reread !== REPAIR_VER);
+      const history = await App.db.all('history');
+      for (const [k, v] of history) {
+        if (v.src !== 'perso' || v.bet?.settle?.k !== '1x2' || v.bet.sport !== 'soccer' || !v.txt ||
+            !/(score\s+exact|\b\d{1,2}\s*[-–:]\s*\d{1,2}\b|\b0\.\d\b)/i.test(v.txt)) continue;
+        const data = await analyse(v.day);
+        if (!data) continue;
+        const legs = App.lecteur(data, v.txt, v.bet.ts - 60000);
+        const l = legs.length === 1 && legs[0];
+        if (l?.settle?.k !== 'cs' || String(l.ref?.id) !== String(v.bet.ref.id)) continue;
+        const id = betOf(l).id;
+        if (await App.db.get('history', mineKey(v.day, id))) continue;
+        await App.db.correctBet(k, v.bet.id, { id, label: l.label, settle: l.settle, p: l.p });
+        n++;
+      }
+      const list = history.filter(([k, v]) => v.src === 'perso' && v.manual && v.result == null && v.reread !== REPAIR_VER);
       for (const [k, v] of list) {
         const keep = async () => { v.reread = REPAIR_VER; await App.db.put('history', k, v); };
         try {
