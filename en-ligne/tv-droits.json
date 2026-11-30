@@ -1010,6 +1010,18 @@
 {
 "country": "Italy",
 "ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "DAZN 1 (Sky 214, Zona DAZN)"
+},
+{
+"country": "Italy",
+"ch": "DAZN (app et site)"
+},
+{
+"country": "Italy",
+"ch": "DAZN (app)"
 }
 ],
 "none": false,
@@ -1022,7 +1034,7 @@
 "https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795879390.8250365
+"stream_at": 1796023346.2316356
 },
 "Pro League": {
 "fr": [
@@ -1463,7 +1475,7 @@
 "https://www.dazn.com/en-GB/news/ice-hockey/nhl-tv-schedule-start-time-dazn-tv-schedule/atjy5xmzmvlp1nc8vc9z3ueo2"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1796022941.6120913
+"stream_at": 1796023346.2316356
 },
 "NHL": {
 "fr": [
@@ -1520,7 +1532,7 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1796022941.6120913
+"stream_at": 1796023346.2316356
 },
 "Switzerland · Challenge League": {
 "fr": [],
@@ -1572,5 +1584,37 @@
 ],
 "at": 1795879390.8250365,
 "stream_at": 0
+},
+"WTA · Open Angers Loire Trélazé": {
+"fr": [],
+"other": [
+{
+"country": "Worldwide",
+"ch": "WTA Unlocked (125Live)"
+}
+],
+"none": false,
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/where-to-watch-tennis"
+],
+"at": 1796023346.2316356,
+"stream_at": 1796023346.2316356
+},
+"WTA · Quito Open": {
+"fr": [],
+"other": [
+{
+"country": "Worldwide",
+"ch": "WTA Unlocked (125Live)"
+}
+],
+"none": false,
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/where-to-watch-tennis"
+],
+"at": 1796023346.2316356,
+"stream_at": 1796023346.2316356
 }
 }
