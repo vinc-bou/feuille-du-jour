@@ -30,6 +30,13 @@
     conf: ['Confiance', 'haute d’abord', 'faible d’abord', (a, b) => b.conf - a.conf],
     res: ['Résultat', 'gagnés d’abord', 'perdus d’abord', (a, b) => (RESO[a.result] ?? 3) - (RESO[b.result] ?? 3)],
   };
+  // Classement par défaut (Sélection et Accueil) : AVANTAGE (chance × cote Winamax − 1) + bonus aux paris simples
+  // (victoire, double chance, ±2,5 buts, les deux marquent) ; moins d'une chance sur deux : après les autres.
+  // La fiabilité seule ne départage plus rien : le seuil de cote 1,40 met presque tout à ~71 %.
+  const SIMPLE_K = new Set(['1x2', 'win', 'dc', 'btts']);
+  const isSimple = b => SIMPLE_K.has(b.settle && b.settle.k) || (b.settle && b.settle.k === 'tot' && b.sport === 'soccer' && Math.abs((b.settle.line || 0) - 2.5) < 0.01);
+  const selScore = b => { const v = App.valeur.evaluate(b); const e = v && v.edge !== undefined ? v.edge : -0.04; return e + (isSimple(b) ? 0.03 : 0) + b.p * 0.01 - (b.p < 0.5 ? 1 : 0); };
+  const onePerMatch = l => { const seen = new Set(); return l.filter(b => { const k = (b.ref && b.ref.id) || b.matchName; if (seen.has(k)) return false; seen.add(k); return true; }); };
   const sorter = () => { const f = (SORTS[state.sort] || SORTS.rel)[3], k = state.rev ? -1 : 1; return (a, b) => (k * f(a, b)) || a.vr - b.vr; };
   const ODDS = [1.01, 1.03, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.40, 1.50, 1.60, 1.75, 2, 2.5, 3, 4, 5];
   const oddOk = (p, f) => { const o = 1 / p; return (!f.oddMin || o >= +f.oddMin - 1e-9) && (!f.oddMax || o <= +f.oddMax + 1e-9); };
@@ -540,6 +547,7 @@
       appB.forEach(b => { b.notes = b.notes || []; b.a.tags = b.a.tags || []; });
       main = [...main, ...appB];
       if (appB.length) main.sort(sorter()); // les paris de l'app s'insèrent à leur place dans le tri choisi (heure, fiabilité…), pas en fin de liste
+      if (state.sort === 'rel' && !state.rev) { main.forEach(b => { b.score = selScore(b); }); main = onePerMatch(main.sort((a, b) => b.score - a.score)); }
       main.forEach((b, i) => { b.vr = i + 1; });
       small.forEach(b => { b.vr = '·'; });
     }
@@ -1532,7 +1540,7 @@ ${App.compte.html()}
     const bigOdd = b => { const v = App.valeur.evaluate(b); return (v && v.status === 'ok' && v.odd ? v.odd : 1 / b.p) >= 1.40 - 1e-9; };
     const upAll = r.top.filter(b => b.ts > now);
     const up = [...new Set([...r.top, ...(r.all || [])])].filter(b => b.ts > now && 1 / b.p >= 1.40 - 1e-9 && 1 / b.p >= App.config.settings.minOdd - 0.005 && bigOdd(b))
-      .sort((a, b) => (b.score ?? b.p) - (a.score ?? a.p));
+      .map(b => { b.score = selScore(b); return b; }).sort((a, b) => b.score - a.score);
     const hero = up[0];
     let heroHtml;
     if (!hero && upAll.length) {
@@ -1557,7 +1565,7 @@ ${App.compte.html()}
         <p class="why">Les ${r.top.length} paris de la sélection sont en cours ou terminés. Les résultats arrivent au fil de la journée, et le bilan complet sera prêt demain matin.</p>
         <div class="hacts"><button class="btn go" data-gotab="live">En direct</button><button class="btn ghost" data-gohist="today">Bilan du jour</button></div></div></section>`;
     }
-    const cards = up.slice(1, 13);
+    const cards = onePerMatch(up).filter(b => b !== hero && !((b.ref && hero && hero.ref) && b.ref.id === hero.ref.id)).slice(0, 12);
     const hrow = b => { const x = b.a && b.a.match, on = state.played.has(b.id);
       return `<tr class="hrw" data-openbet="${esc(b.id)}"><td class="pl"><button class="mk ${on ? 'on' : ''}" data-play="${esc(b.id)}" title="${on ? 'Joué : cliquer pour retirer' : 'Je le joue'}">✓</button></td>
         <td class="tm num">${timeHtml(b)}</td><td class="mtd"><div class="mt">${crestOf(x, 0)}${crestOf(x, 1)}<span>${esc(nameOf(x, 0))} – ${esc(nameOf(x, 1))}</span></div><div class="cmp"><i class="sdot s-${esc(b.sport)}"></i>${esc(SP[b.sport] || '')} · ${esc(App.fr.comp(b.comp))}</div></td>
