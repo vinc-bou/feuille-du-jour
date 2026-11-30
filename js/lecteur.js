@@ -145,11 +145,13 @@
       // « Joueur décisif » seul sur sa ligne, le nom juste dessous (« Antonio Nusa ») : on les réunit
       if (/^\W*(?:joueur\s+)?(?:d[ée]cisif|buteur)\W*$/i.test(line.trim()) && /^\s*\p{Lu}[\p{L}'’.-]+(?:\s+\p{Lu}[\p{L}'’.-]+){0,2}\s*$/u.test(lines[i+1] || '')) line = `${line.trim()} ${lines[++i].trim()}`;
       const teamTotal = /(?:team|[ée]quipe)\s*([12])\s*[-–•]?\s*total de buts/i.exec(line);
-      if (teamTotal && /\s(?:vs?\.?|contre)\s/i.test(lines[i+1] || '')) line += ' · ' + lines[++i];
+      const ticketTotal = /^total de buts\s*[•:]/i.test(line);
+      if ((teamTotal || ticketTotal) && /\s(?:vs?\.?|contre)\s/i.test(lines[i+1] || '')) line += ' · ' + lines[++i];
+      if (/handicap/i.test(line) && /^[\p{L} .’'-]{1,60}\s*\([+-]\d+[.,]\d+\)$/u.test(lines[i+1] || '')) line += ' ' + lines[++i];
       // t = ligne sans la cote (sinon « @1,55 » passerait pour une ligne « 1,5 »)
-      const { v: odd, rest } = oddOf(line), t = alias(nrm(rest));
+      const { v: odd, rest } = oddOf(line), t = alias(nrm(rest)).replace(/\bnea salamina\b/g, 'nea salamis');
       if (/^(?:combine|combo|aigus|cote)\b/.test(nrm(line)) && odd && !/\bvs\b/.test(t)) {
-        legs.push({ line, odd, v:'nr', sourceOnly:true, why:'Cote publiée pour le ticket entier' });
+        if (!lines.some(l => /(?:total de buts|handicap de buts)/i.test(l) && oddOf(l).v)) legs.push({ line, odd, v:'nr', sourceOnly:true, why:'Cote publiée pour le ticket entier' });
         continue;
       }
       if (!t) continue;
@@ -190,6 +192,11 @@
         if (sc.length) { player = sc; if (!found.length) { const ai = new Set(sc.map(s => s.b.ai)); found = names.filter(n => ai.has(n.i)).map(n => ({ ...n, hit: [false, false], pos: [-1, -1], sc: 0 })); } }
       }
       const num = (t.match(/(\d+[.,]5)/) || [])[1]; const L = num ? parseFloat(num.replace(',', '.')) : null;
+      if (!found.length && ticketTotal && vsLine) {
+        legs.push({line, q: rest, fixtureTotal: true, odd, v: 'nr', why: 'Affiche à rechercher dans les résultats sportifs'});
+        ctxMatch = null;
+        continue;
+      }
       const intent = /\b1x\b|\bx2\b|buteur|marque|score|equipes|btts|ldem|nul|draw|double chance|victoire|gagne|vainqueur|win|plus de|moins de|over|under|handicap|decisif|\d[.,]5/.test(tt);
       if (found.length && !intent && !odd) { ctxMatch = found[0]; continue; } // ligne-titre : « Bayern - Cologne »
       // sans match nommé ni cote, une ligne n'est un pari que si elle le dit elle-même (pas seulement par sa rubrique)

@@ -120,6 +120,7 @@ App.universel = (() => {
     let cs = await candidates(text, day);
     // messages de canaux (strict) : les deux équipes nommées, ou une équipe + un vrai mot de pari ; jamais de question
     if (strict) cs = cs.filter(c => (c.h && c.a) || /gagne|victoire|vainqueur|\bnul\b|buts?\b|corner|carton|handicap|marquent|buteur|decisif|marque|plus de|moins de|over|under/.test(N(text)));
+    if (strict && /^total de buts\s*[•:]/i.test(text) && /\s(?:vs?\.?|contre)\s/i.test(text)) cs = cs.filter(c => c.h && c.a);
     if (!cs.length) return {};
     if (choix && (choix.kind === 'fsm' || choix.kind === 'fsb')) cs = cs.filter(c => c.f.AA === choix.id);
     else {
