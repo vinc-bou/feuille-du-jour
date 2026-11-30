@@ -1808,11 +1808,13 @@ ${App.compte.html()}
     const tok = ++renderTok;
     const put = html => { if (tok === renderTok) view.innerHTML = html; };
     if (searching) { put(await renderSearch().catch(e => { console.error(e); return `<div class="empty">Erreur de recherche : ${esc(e.message)}</div>`; })); return; }
-    if (state.tab === 'history') { put(await renderHistory()); return; }
+    // une erreur dans un onglet s'affiche (avec sa cause) au lieu de laisser une page blanche
+    const oops = (what, e) => { console.error(e); return `<div class="empty"><b>Erreur dans ${what}</b> : ${esc(e && e.message || e)}<br><small style="color:var(--muted)">${esc(String(e && e.stack || '').split(String.fromCharCode(10)).slice(1, 3).join(' · '))}</small></div>`; };
+    if (state.tab === 'history') { put('<div class="empty">Chargement de l’historique…</div>'); put(await renderHistory().catch(e => oops('l’historique', e))); return; }
     if (state.tab === 'canaux') { put('<div class="empty">Relecture des messages des canaux…</div>'); put(await App.canaux.render().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; })); return; }
     if (state.tab === 'home') { const h = await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); App.club.fill().catch(() => {}); if (App.club.fillNews) App.club.fillNews().catch(() => {}); } return; }
-    if (state.tab === 'wallet') { put(await renderWallet()); return; }
-    if (state.tab === 'settings') { view.innerHTML = await renderSettings(); App.compte.fill(); return; }
+    if (state.tab === 'wallet') { put(await renderWallet().catch(e => oops('le portefeuille', e))); return; }
+    if (state.tab === 'settings') { const h = await renderSettings().catch(e => oops('les réglages', e)); if (tok === renderTok) { view.innerHTML = h; App.compte.fill(); } return; }
     if (state.tab === 'matches') {
       put('<div id="sports-matches"></div>' + (state.result ? renderMatches() : ''));
       App.sports.mount(view.querySelector('#sports-matches'), state.day);
