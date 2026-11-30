@@ -1606,10 +1606,14 @@ ${App.compte.html()}
     const soonHtml = soon.length ? `<section class="card soon fade" style="animation-delay:.2s"><div class="cardh">Ça commence bientôt</div>
       ${soon.map(b => `<div class="it" data-openbet="${esc(b.id)}"><span class="h num">${hmJ(b.ts)}</span><span>${esc(App.fr.label(b.matchName))}${tvChip(b.a) ? `<br>${tvChip(b.a)}` : ''}</span><em>${t.pct(b.p)}</em></div>`).join('')}</section>` : '';
     // 3e colonne (grands écrans) : mes paris du jour, buteurs du jour, actualité des matchs
-    const mine = r.top.filter(b => state.played.has(b.id)).sort((a, b) => a.ts - b.ts);
+    // paris joués du jour : ceux de la sélection, plus ceux de « Mon compte » (mes pronos, canaux, paris hors sélection)
+    const mine = r.top.filter(b => state.played.has(b.id));
+    const ids = new Set(mine.map(b => b.id));
+    (await App.db.all('history')).forEach(([, v]) => { if (v.type === 'B' && v.played && v.bet && v.day === r.W.key && !ids.has(v.bet.id)) { ids.add(v.bet.id); mine.push({ ...v.bet, own: v }); } });
+    mine.sort((a, b) => a.ts - b.ts);
     const mineHtml = `<section class="card x3 fade" style="animation-delay:.1s"><div class="cardh">Mes paris du jour</div>${mine.length ? mine.map(b => {
-      const l = state.live[b.id] || {}, st = l.result ? `<em class="res-${l.result}">${RES[l.result]}</em>` : l.st === 'in' ? `<em style="color:var(--live)">${esc(l.score || 'en cours')}</em>` : `<em>${hmJ(b.ts)}</em>`;
-      return `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc(App.fr.label(b.matchName))}</b><small>${esc(App.fr.label(b.label))} · ${t.pct(b.p)}</small>${tvChip(b.a)}</span>${st}</div>`; }).join('')
+      const res = b.own && b.own.result, l = res ? { result: res } : state.live[b.id] || {}, st = l.result ? `<em class="res-${l.result}">${RES[l.result] || l.result}</em>` : l.st === 'in' ? `<em style="color:var(--live)">${esc(l.score || 'en cours')}</em>` : `<em>${hmJ(b.ts)}</em>`;
+      return `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc(App.fr.label(b.matchName))}</b><small>${esc(App.fr.label(b.label))}${b.own ? ` · ${b.own.src === 'perso' ? 'Mon prono' : esc(b.own.canal || 'Mon compte')}${b.wx ? ` · cote ${t.num(b.wx, 2)}` : ''}` : ` · ${t.pct(b.p)}`}</small>${b.a ? tvChip(b.a) : ''}</span>${st}</div>`; }).join('')
       : '<p class="x3e">Cochez « Je le joue » sur un pari : il sera suivi ici en direct.</p>'}</section>`;
     const seenS = new Set();
     const sc = [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.ts > now && !seenS.has(b.id) && seenS.add(b.id)).sort((a, b) => b.p - a.p).slice(0, 5);
