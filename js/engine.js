@@ -21,6 +21,8 @@ App.engine = (() => {
       maxPerMatch: 1, // un seul pari par match (le 2e avis est dans l'analyse du match)
       minOdd: Math.max(saved.minOdd || 0, cfg.settings.minOdd), // jamais sous 1,15
       topN: cfg.settings.topN,
+      // martingale (Réglages) : cote mini / maxi des paris choisis et nombre de paris au plus par jour
+      mart: { min: (saved.mart && saved.mart.min) || 1.40, max: (saved.mart && saved.mart.max) || 99, n: (saved.mart && saved.mart.n) || 4 },
       raw: saved,
     };
   }
@@ -181,7 +183,7 @@ App.engine = (() => {
         c.result = rs.includes('lost') ? 'lost' : rs.every(r => r === 'void') ? 'void' : 'won';
       });
       analyses.forEach(a => { a.real = orig.get(a.match.id); });
-    } else { app = appPicks(all); await saveHistory(W.key, top, combos, Date.now(), app); }
+    } else { app = appPicks(all); await saveHistory(W.key, top, combos, Date.now(), app, all); }
     analyses.sort((a, b) => a.match.ts - b.match.ts);
     return { W, analyses, top, all, combos, app, surprises, warnings, extras: extrasInfo, replay, horsWinamax: horsWx, ranAt: Date.now() };
   }
@@ -410,7 +412,7 @@ App.engine = (() => {
 
   // 3e compte « l'app sans regarder la cote » : chaque jour ses BLIND_N paris les plus fiables (un par match),
   // choisis sur sa seule analyse ; la cote Winamax ne sert qu'après coup, pour compter le gain
-  const BLIND_N = 5;
+  const BLIND_N = 0; // compte retiré le 30/11 (remplacé par la martingale, calculée dans ui.js)
   function blindPicks(top, now, already) {
     const ok = b => b.ts > now + 5 * 60000 && b.conf >= 0.6 && !(b.notes || []).includes('Match piège') && b.a && b.a.analysisType !== 'marche';
     const seen = new Set();
@@ -418,7 +420,21 @@ App.engine = (() => {
       .filter(b => !seen.has(b.ref.id) && seen.add(b.ref.id)).slice(0, Math.max(0, BLIND_N - already));
   }
 
-  async function saveHistory(dayKey, top, combos, at, app) {
+  // Martingale (ui.js martWallet) : ses candidats viennent de TOUS les paris analysés, comme les paris principaux de la
+  // Sélection (cote entre le mini et le maxi des Réglages, Winamax relevée sinon cote juste), confiance haute, un par match ; gardés dans l'historique
+  // avant le coup d'envoi (drapeau mart) pour que le choix soit fait sans connaître le résultat.
+  function martPicks(all, now, M) {
+    M = M || { min: 1.40, max: 99 };
+    // cote réellement payée : Winamax relevée, sinon estimation prudente (même calcul que le portefeuille, ui.estOdd)
+    const odd = b => b.wx || (App.cotes.factor('safe', b.settle && b.settle.k) || SAFE_F) / b.p;
+    const best = new Map();
+    (all || []).filter(b => b && b.a && b.p > 0 && b.ts > now + 5 * 60000 && (b.conf || 0) >= 0.7 && odd(b) >= M.min - 1e-9 && odd(b) <= M.max + 1e-9
+      && b.a.analysisType !== 'marche' && !(b.notes || []).includes('Match piège') && App.winamax.betOk(b))
+      .forEach(b => { const k = b.ref && b.ref.id; const o = best.get(k); if (!o || b.p > o.p) best.set(k, b); });
+    return [...best.values()];
+  }
+
+  async function saveHistory(dayKey, top, combos, at, app, all) {
     const H = combos.hard || [];
     app = app || [];
     const now = Date.now();
@@ -427,6 +443,8 @@ App.engine = (() => {
     const blindIds = new Set(blindPicks(top, now, startedBlind).map(b => b.id));
     const keep = new Set();
     top.forEach(b => keep.add(`${dayKey}|B|${b.id}`));
+    const mart = martPicks(all, now, (await settings()).mart);
+    mart.forEach(b => keep.add(`${dayKey}|B|${b.id}`));
     app.forEach(x => keep.add(`${dayKey}|B|${x.id}`));
     [...combos.doubles, ...combos.triples, ...H].forEach(c => keep.add(`${dayKey}|C|${c.id}`));
     // On retire les anciens pronostics de matchs pas encore commencés qui ne sont plus dans la sélection
@@ -441,6 +459,15 @@ App.engine = (() => {
       if (prev && b.ts <= now) continue; // match commencé : on garde le pronostic d'origine
       await App.db.put('history', k, { type: 'B', day: dayKey, bet: slim(b), result: prev ? prev.result : null, savedAt: now, at: at || now, played: !!(prev && prev.played),
         blind: blindIds.has(b.id) ? { at: at || now } : undefined });
+    }
+    // candidats de la martingale (pas encore commencés) ; un pari déjà gardé ne change plus après le coup d'envoi
+    const topIds0 = new Set(top.map(b => b.id));
+    for (const b of mart) {
+      const k = `${dayKey}|B|${b.id}`;
+      const prev = await App.db.get('history', k);
+      const v = prev || { type: 'B', day: dayKey, bet: slim(b), result: null, savedAt: now, at: at || now, extra: !topIds0.has(b.id) };
+      v.mart = { at: (prev && prev.mart && prev.mart.at) || at || now };
+      await App.db.put('history', k, v);
     }
     // paris de l'app (le choix d'un match commencé n'est jamais modifié)
     const topIds = new Set(top.map(b => b.id));
@@ -458,7 +485,7 @@ App.engine = (() => {
       if (!v.app || appIds.has(k) || v.type !== 'B' || v.bet.ts <= now || v.result !== null) continue;
       delete v.app;
       v.blind = blindIds.has(v.bet.id) ? { at: at || now } : undefined;
-      if (v.extra && !v.played) await App.db.del('history', k); else await App.db.put('history', k, v);
+      if (v.extra && !v.played && !v.mart) await App.db.del('history', k); else await App.db.put('history', k, v);
     }
     for (const c of [...combos.doubles, ...combos.triples, ...H]) {
       const k = `${dayKey}|C|${c.id}`;
@@ -694,7 +721,7 @@ App.engine = (() => {
       // Les vieilles archives sans portefeuille restent transparentes : on n'invente aucun pari.
       const app = r.app || [];
       const appIds = new Set(existing.filter(v => v.app).map(v => v.bet && v.bet.id));
-      if (!existing.length || app.some(x => !appIds.has(x.id))) { await saveHistory(key, r.top, r.combos, r.ranAt, app); n++; }
+      if (!existing.length || app.some(x => !appIds.has(x.id))) { await saveHistory(key, r.top, r.combos, r.ranAt, app, r.all); n++; }
     }
     return n;
   }
@@ -723,7 +750,7 @@ App.engine = (() => {
       : { type: 'B', day: dayKey, bet: slim(item), result: null, savedAt: Date.now(), at: Date.now(), extra: true };
     v.played = !v.played;
     v.playedAt = v.played ? Date.now() : undefined;
-    if (!v.played && v.extra) await App.db.del('history', k); else await App.db.put('history', k, v);
+    if (!v.played && v.extra && !v.mart) await App.db.del('history', k); else await App.db.put('history', k, v);
     return v.played;
   }
 
