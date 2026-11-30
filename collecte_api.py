@@ -34,7 +34,7 @@ SPORTS = {
 # Compétitions prioritaires pour les cotes des autres sports (les plus proposées par les bookmakers français)
 PRIO = {
     'basketball': ['euroleague', 'eurocup', 'lnb', 'pro a', 'betclic', 'acb', 'lega a', 'bbl', 'bsl', 'super league', 'nba', 'champions league', 'pro b', 'aba', 'nbl', 'lkl'],
-    'hockey': ['nhl', 'shl', 'liiga', 'del', 'national league', 'ligue magnus', 'extraliga', 'ice hockey league', 'champions hockey league', 'ahl'],
+    'hockey': ['nhl', 'khl', 'shl', 'liiga', 'del', 'national league', 'ligue magnus', 'extraliga', 'ice hockey league', 'champions hockey league', 'ahl'],
     'handball': ['starligue', 'lidl', 'champions league', 'bundesliga', 'liga asobal', 'ehf', 'proligue'],
     'volleyball': ['ligue a', 'marmara', 'superlega', 'plusliga', 'champions league', 'cev', 'serie a1', 'bundesliga'],
     'rugby': ['top 14', 'pro d2', 'premiership', 'united rugby', 'champions cup', 'challenge cup', 'super rugby', 'six nations', 'rugby championship'],
@@ -44,8 +44,8 @@ BOOK_W = {'Pinnacle': 3.0}
 ESPN_LEAGUES = {113, 103, 244, 39, 61, 140, 135, 78, 94, 88, 144, 203, 179, 62, 40, 2, 3, 848, 45, 48, 66, 143, 137, 81,
                 141, 136, 79, 197, 218, 119, 253, 71, 128, 262, 307}
 # Ordre des pays pour choisir les matchs dont on demande les cotes (quota : ~80 matchs par jour)
-# 30/11 : Croatie, Algérie, Maroc, Tunisie, Suède, Norvège, Finlande demandés par l'utilisateur -> placés juste après les grands championnats
-COUNTRIES = ['France', 'England', 'Spain', 'Italy', 'Germany', 'Portugal', 'Netherlands', 'Belgium', 'Turkey', 'Croatia', 'Algeria', 'Morocco', 'Tunisia', 'Sweden', 'Norway', 'Finland', 'Scotland', 'Switzerland', 'Austria', 'Ukraine', 'Greece', 'Denmark', 'Poland', 'Czech-Republic', 'Serbia', 'Romania', 'Israel', 'Cyprus', 'Bulgaria', 'Hungary', 'Slovakia', 'Slovenia', 'Ireland', 'Wales', 'Northern-Ireland', 'Iceland', 'World', 'Brazil', 'Argentina', 'USA', 'Mexico', 'Colombia', 'Chile', 'Uruguay', 'Paraguay', 'Peru', 'Ecuador', 'Japan', 'South-Korea', 'Saudi-Arabia', 'Qatar', 'United-Arab-Emirates', 'Australia', 'China', 'Egypt']
+# 30/11 : Croatie, Algérie, Maroc, Tunisie, Suède, Norvège, Finlande, Géorgie demandés par l'utilisateur -> placés juste après les grands championnats
+COUNTRIES = ['France', 'England', 'Spain', 'Italy', 'Germany', 'Portugal', 'Netherlands', 'Belgium', 'Turkey', 'Croatia', 'Algeria', 'Morocco', 'Tunisia', 'Sweden', 'Norway', 'Finland', 'Georgia', 'Scotland', 'Switzerland', 'Austria', 'Ukraine', 'Greece', 'Denmark', 'Poland', 'Czech-Republic', 'Serbia', 'Romania', 'Israel', 'Cyprus', 'Bulgaria', 'Hungary', 'Slovakia', 'Slovenia', 'Bosnia-and-Herzegovina', 'Ireland', 'Wales', 'Northern-Ireland', 'Iceland', 'World', 'Brazil', 'Argentina', 'USA', 'Mexico', 'Colombia', 'Chile', 'Uruguay', 'Paraguay', 'Peru', 'Ecuador', 'Japan', 'South-Korea', 'Saudi-Arabia', 'Qatar', 'United-Arab-Emirates', 'Australia', 'China', 'Egypt']
 # Jamais proposé par Winamax (ANJ) : compétitions russes et biélorusses (depuis 2022), équipes de jeunes et réserves
 BANNED = ('russia', 'belarus')
 YOUTH = re.compile(r'\bu ?-?(1[5-9]|2[0-3])\b|youth|junior|juvenil|reserve|primavera|\bsub-?(1[5-9]|2[0-3])\b', re.I)
@@ -67,7 +67,8 @@ WX_SPORT = {'soccer': 'soccer', 'basketball': 'basket', 'hockey': 'hockey', 'rug
 
 def hors_winamax(m, sport='soccer'):
     lg = m['league']
-    if (lg.get('country') or '').lower() in BANNED:
+    # exception : la KHL est proposée par Winamax (vérifié par l'utilisateur le 30/11)
+    if (lg.get('country') or '').lower() in BANNED and not re.search(r'khl', lg.get('name') or '', re.I):
         return True
     if YOUTH.search(' '.join(str(x or '') for x in (lg.get('name'), m['h'].get('name'), m['a'].get('name')))):
         return True

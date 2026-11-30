@@ -133,7 +133,7 @@ async function api(req, env, me, path, ctx) {
   }
   if (path === 'api/fs' && req.method === 'GET') { // relais des résultats publiés par Flashscore (tous sports), pour régler les paris sans attendre
     const q = new URL(req.url).searchParams, sp = q.get('sp') || '', off = q.get('off') || '0', st = q.get('st') || '', hh = q.get('hh') || '', su = q.get('su') || '';
-    if (!/^(1|3|4|7|8|12)$/.test(sp) || !/^-?[0-7]$/.test(off) || (st && !/^[A-Za-z0-9]{8}$/.test(st)) || (hh && !/^[A-Za-z0-9]{8}$/.test(hh)) || (su && !/^[A-Za-z0-9]{8}$/.test(su))) return json({ err: 'paramètres' }, 400);
+    if (!/^(1|3|4|7|8|12|15)$/.test(sp) || !/^-?[0-7]$/.test(off) || (st && !/^[A-Za-z0-9]{8}$/.test(st)) || (hh && !/^[A-Za-z0-9]{8}$/.test(hh)) || (su && !/^[A-Za-z0-9]{8}$/.test(su))) return json({ err: 'paramètres' }, 400);
     // st = statistiques d'un match (corners, cartons) pour régler les paris de n'importe quel championnat
     const r = await fetch(`https://www.flashscore.com/x/feed/${su ? `df_sui_${sp}_${su}` : st ? `df_st_${sp}_${st}` : hh ? `df_hh_${sp}_${hh}` : `f_${sp}_${off}_1_en_1`}`, { headers: { 'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo' }, cf: { cacheTtl: 120, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'private, max-age=120', ...SEC } });

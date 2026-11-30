@@ -163,6 +163,11 @@ App.engine = (() => {
       if (extra.length) extrasInfo = { ...(extrasInfo || {}), marche: extra.length };
     }
 
+    // Snooker : matchs du jour (Flashscore) et modèle simple de forme (js/snooker.js)
+    if (!replay && App.snooker) {
+      onStep('Snooker : forme des joueurs');
+      try { analyses.push(...await App.snooker.analyses(W)); } catch (e) { warnings.push('Snooker : matchs indisponibles'); }
+    }
     // NHL : pronos joueurs (buteur, point, tirs) des matchs de la nuit
     if (!replay && App.nhl) {
       onStep('Hockey : pronos joueurs NHL');

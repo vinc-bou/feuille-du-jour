@@ -388,7 +388,7 @@ class Handler(SimpleHTTPRequestHandler):
                 hh, su = q.get('hh', [''])[0], q.get('su', [''])[0]
                 if su and not re.fullmatch(r'[A-Za-z0-9]{8}', su):
                     return self.send_body(b'parametres', 'text/plain', 400)
-                if not re.fullmatch(r'1|3|4|7|8|12', sp) or not re.fullmatch(r'-?[0-7]', off) or (st and not re.fullmatch(r'[A-Za-z0-9]{8}', st)) or (hh and not re.fullmatch(r'[A-Za-z0-9]{8}', hh)):
+                if not re.fullmatch(r'1|3|4|7|8|12|15', sp) or not re.fullmatch(r'-?[0-7]', off) or (st and not re.fullmatch(r'[A-Za-z0-9]{8}', st)) or (hh and not re.fullmatch(r'[A-Za-z0-9]{8}', hh)):
                     return self.send_body(b'parametres', 'text/plain', 400)
                 feed = f'df_sui_{sp}_{su}' if su else f'df_st_{sp}_{st}' if st else f'df_hh_{sp}_{hh}' if hh else f'f_{sp}_{off}_1_en_1'  # hh = derniers matchs des deux équipes  # st = statistiques d'un match (corners, cartons)
                 req = urllib.request.Request(f'https://www.flashscore.com/x/feed/{feed}', headers={'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo'})

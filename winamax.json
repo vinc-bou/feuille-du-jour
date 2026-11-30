@@ -25,7 +25,14 @@
     "hungary": "^(nb i|otp bank liga|magyar kupa|cup)$",
     "romania": "^(liga i|superliga|cupa romaniei|cup)$",
     "croatia": "^(hnl|1\\. hnl|cup)$",
-    "algeria": "^(ligue 1|ligue professionnelle 1|ligue 2|cup)$",
+    "georgia": "^((crystalbet )?erovnuli liga( 2)?|cup)$",
+    "bosnia and herzegovina": ".*",
+    "ecuador": ".*",
+    "paraguay": ".*",
+    "wales": ".*",
+    "northern ireland": ".*",
+    "slovenia": ".*",
+    "algeria":"^(ligue 1|ligue professionnelle 1|ligue 2|cup)$",
     "morocco": "^(botola pro|botola pro 1|botola 1|botola 2|cup|coupe du trone)$",
     "tunisia": "^(ligue 1|ligue professionnelle 1|ligue 2|cup)$",
     "serbia": "^(super liga|superliga|cup)$",
@@ -72,7 +79,11 @@
     "finland": "^(liiga)$",
     "germany": "^(del)$",
     "switzerland": "^(national league|swiss league)$",
-    "austria": "^(ice hockey league|ebel)$"
+    "austria": "^(ice hockey league|ebel)$",
+    "russia": "^(khl)$",
+    "czech republic": ".*",
+    "norway": ".*",
+    "slovakia": ".*"
   },
   "rugby": {
     "france": "^(top 14|pro d2)$",
@@ -94,7 +105,9 @@
     "europe": "^(cev champions league.*|champions league.*|cev cup.*)$",
     "france": "^(ligue a|ligue af|ligue a women|coupe de france)$",
     "italy": "^(superlega|serie a1|serie a1 women)$",
-    "poland": "^(plusliga)$"
+    "poland": "^(plusliga|tauron liga.*)$",
+    "brazil": ".*",
+    "turkey": ".*"
   },
   "bets": {
     "_info": "Paris que Winamax ne propose pas : retirés de l'app.",

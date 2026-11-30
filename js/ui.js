@@ -13,7 +13,7 @@
   };
   window.addEventListener('error', e => errBar(`${e.message} — ${String(e.filename || '').split('/').pop()}:${e.lineno}:${e.colno}`));
   window.addEventListener('unhandledrejection', e => errBar(e.reason && (e.reason.stack || e.reason.message) || e.reason));
-  const SP = { soccer: 'Foot', tennis: 'Tennis', basket: 'Basket', hockey: 'Hockey', handball: 'Handball', volley: 'Volley', rugby: 'Rugby' };
+  const SP = { soccer: 'Foot', tennis: 'Tennis', basket: 'Basket', hockey: 'Hockey', handball: 'Handball', volley: 'Volley', rugby: 'Rugby', snooker: 'Snooker' };
   const state = { tab: 'home', day: 0, result: null, running: false, alerts: [], filters: { sport: '', comp: '', group: '', time: '', q: '', oddMin: '', oddMax: '', mine: '', value: '' }, open: null,
     sort: 'rel', rev: false, hv: { per: 'yday', day: null, cal: null }, live: {}, played: new Set(), liveMine: false, q: '', hopen: null, cfilters: { oddMin: '', oddMax: '', sort: 'rel' } };
   // Tri (Sélection) : [nom, ordre normal, ordre inversé, comparaison dans l'ordre normal]
