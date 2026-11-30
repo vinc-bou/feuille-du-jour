@@ -251,6 +251,9 @@
     : hmJ(b.ts);
 
   /* ---------- En direct : pronostics dont le match a commencé ---------- */
+  // « condition remplie » : le pari est déjà gagné sur le terrain (ex. un set gagné pour « gagne au moins un set ») mais le match n'est pas fini
+  const MET = '<span class="met" title="La condition du pari est déjà remplie ; le règlement officiel arrive à la fin du match">✓ Condition remplie</span>';
+  const isMet = id => !!(state.live[id] || {}).met;
   const scoreOf = x => !x ? '' : x.sp === 'tennis' ? x.players[0].sets.map((v, i) => `${v}-${x.players[1].sets[i]}`).join(' ')
     : x.sp === 'basket' ? `${x.h.pts}-${x.a.pts}` : `${x.h.g}-${x.a.g}`;
   const appIds = () => new Set(((state.result && state.result.app) || []).map(x => x.id));
@@ -288,7 +291,9 @@
     return [...r.top, ...r.all].filter(b => b.group === 'Buteur' && b.settle && b.settle.k === 'scorer' && b.ts <= now && (r.replay || b.ts > now - 6 * 3600000) && !seen.has(b.id) && seen.add(b.id));
   }
   async function pollLive() {
-    const seenL = new Set(), list = [...liveBets(state.result), ...(state.tab === 'scorers' ? scorerBets(state.result) : [])].filter(b => !seenL.has(b.id) && seenL.add(b.id));
+    // paris joués (Mon compte, canaux, portefeuille) en cours de match : suivis aussi, même hors de la sélection du jour
+    const histLive = (await App.db.all('history').catch(() => [])).filter(([, v]) => v.type === 'B' && v.played && v.result === null && v.bet && v.bet.ref && v.bet.ts <= Date.now() && v.bet.ts > Date.now() - 6 * 3600000).map(([, v]) => v.bet);
+    const seenL = new Set(), list = [...liveBets(state.result), ...histLive, ...(state.tab === 'scorers' ? scorerBets(state.result) : [])].filter(b => !seenL.has(b.id) && seenL.add(b.id));
     if (!list.length || liveBusy || document.hidden) return;
     liveBusy = true;
     let changed = false;
@@ -297,14 +302,14 @@
       if (old && old.result) continue; // déjà terminé
       const l = await App.engine.live(b).catch(() => null);
       let sit = null; try { sit = l && App.direct && b.a ? App.direct.situation(b.a, App.direct.fromApp(b.a, l.x)) : null; } catch (e) { sit = null; } // É9 : situation en direct
-      const v = l ? { st: l.x.st, score: scoreOf(l.x), detail: l.x.detail || '', result: l.result, sit: sit && sit.txt } : { st: 'na' };
+      const v = l ? { st: l.x.st, score: scoreOf(l.x), detail: l.x.detail || '', result: l.result, sit: sit && sit.txt, met: !!l.met } : { st: 'na' };
       // buteur : minutes de ses buts (hors csc), lues dans le détail du match
       if (l && b.settle && b.settle.k === 'scorer' && Array.isArray(l.x.goals)) v.g = l.x.goals.filter(g => !g.og && g.pid === b.settle.pid).map(g => g.min);
       if (l && b.settle && b.settle.k === 'scorer') { const di = await App.engine.decisifInfo(b).catch(() => null); if (di) v.dec = di; } // buts ET passes décisives
       if (JSON.stringify(v) !== JSON.stringify(old)) { state.live[b.id] = v; changed = true; }
     }
     liveBusy = false;
-    if (changed && (state.tab === 'live' || state.tab === 'home' || state.tab === 'scorers') && !state.q.trim()) render(); else if (changed) liveBadge();
+    if (changed && (state.tab === 'live' || state.tab === 'home' || state.tab === 'scorers' || state.tab === 'wallet') && !state.q.trim()) render(); else if (changed) liveBadge();
   }
   function renderLive(r) {
     let list = liveBets(r);
@@ -319,6 +324,7 @@
       if (!l) return '<span style="color:var(--muted)">chargement…</span>';
       if (l.st === 'na') return '<span style="color:var(--muted)">score non suivi</span>';
       if (l.result) return `<span class="res-${l.result}">${RES[l.result]}</span>`;
+      if (l.met) return `${MET} <small style="color:var(--muted)">règlement à la fin du match</small>`;
       if (l.st === 'pre') return `<span style="color:var(--muted)">pas encore commencé${b.sport === 'tennis' ? ' (après le match précédent sur le court)' : ''}</span>`;
       return '<span style="color:var(--accent)">en cours</span>';
     };
@@ -1039,7 +1045,7 @@
     const res = v.result === 'won' ? `<b class="res-won">+${euro(x.gain)}</b>` : v.result === 'lost' ? `<b class="res-lost">${euro(x.gain)}</b>`
       : v.result === 'void' ? '<span class="res-void">remboursé</span>'
       : v.manual && b.ts <= now ? `<span class="wal-mres"><button data-mres="${esc(v._k)}|won" title="Gagné">✓</button><button data-mres="${esc(v._k)}|lost" title="Perdu">✗</button><button data-mres="${esc(v._k)}|void" title="Remboursé">↺</button></span>`
-      : b.ts <= now - 6 * 3600000 ? '<span class="res-void" title="Le résultat n’a pas encore pu être vérifié">à vérifier</span>' : b.ts <= now ? '<span style="color:var(--accent)">en cours</span>' : '<span class="res-void">à venir</span>';
+      : b.ts <= now - 6 * 3600000 ? '<span class="res-void" title="Le résultat n’a pas encore pu être vérifié">à vérifier</span>' : b.ts <= now ? (isMet(b.id) ? MET : '<span style="color:var(--accent)">en cours</span>') : '<span class="res-void">à venir</span>';
     const kind = acct === 'app' ? `<span class="akind ${v.app.kind}">${v.app.kind === 'valeur' ? 'Bonne cote' : 'Sûr'}</span>`
       : acct === 'mine' ? `<span class="akind">${esc(v.src === 'canal' ? v.canal || 'Canal' : v.src === 'perso' ? 'Mon prono' : 'Analyste')}</span>${v.shot ? ` <img class="shotmini" src="${esc(v.shot)}" alt="Capture" title="Capture d’écran enregistrée : cliquez sur le pari pour l’agrandir">` : ''}${v.late ? ` <span class="shotmark" title="Ajouté après coup">⏱</span>` : ''}`
       : acct === 'mart' ? `<span class="akind fiable" title="Fiabilité ${t.pct(b.p)}">Pari ${x.step}/${MART.MAXN}</span>`
@@ -1596,7 +1602,7 @@ ${App.compte.html()}
       const cur = (state.liveIdx || 0) % slides.length;
       const slide = (b, i) => {
         const l = state.live[b.id] || {}, x = b.a && b.a.match;
-        const st = l.result ? `<span class="res-${l.result}">${RES[l.result]}</span>` : l.st === 'in' ? '<span style="color:var(--live)">en cours</span>' : '<span>bientôt</span>';
+        const st = l.result ? `<span class="res-${l.result}">${RES[l.result]}</span>` : l.met ? MET : l.st === 'in' ? '<span style="color:var(--live)">en cours</span>' : '<span>bientôt</span>';
         return `<div class="lslide${i === cur ? ' on' : ''}" data-openbet="${esc(b.id)}" title="Voir l’analyse du match"><div class="lcomp">${esc(App.fr.comp(b.comp))} ${tvChip(b.a)}</div>
           <div class="lm"><div class="t">${crestOf(x, 0)}${esc(nameOf(x, 0))}</div><div class="score num">${esc(l.score || '–')}<small>${esc(l.st === 'in' ? l.detail || '' : '')}</small></div><div class="t">${crestOf(x, 1)}${esc(nameOf(x, 1))}</div></div>
           <div class="lpick"><span>${esc(App.fr.label(b.label))} · <b>${t.pct(b.p)}</b></span>${st}</div></div>`;
@@ -1624,7 +1630,7 @@ ${App.compte.html()}
     (await App.db.all('history')).forEach(([, v]) => { if (v.type === 'B' && v.played && v.bet && v.day === r.W.key && !ids.has(v.bet.id)) { ids.add(v.bet.id); mine.push({ ...v.bet, own: v }); } });
     mine.sort((a, b) => a.ts - b.ts);
     const mineHtml = `<section class="card x3 fade" style="animation-delay:.1s"><div class="cardh">Mes paris du jour</div>${mine.length ? mine.map(b => {
-      const res = b.own && b.own.result, l = res ? { result: res } : state.live[b.id] || {}, st = l.result ? `<em class="res-${l.result}">${RES[l.result] || l.result}</em>` : l.st === 'in' ? `<em style="color:var(--live)">${esc(l.score || 'en cours')}</em>` : `<em>${hmJ(b.ts)}</em>`;
+      const res = b.own && b.own.result, l = res ? { result: res } : state.live[b.id] || {}, st = l.result ? `<em class="res-${l.result}">${RES[l.result] || l.result}</em>` : l.met ? `<em>${MET}</em>` : l.st === 'in' ? `<em style="color:var(--live)">${esc(l.score || 'en cours')}</em>` : `<em>${hmJ(b.ts)}</em>`;
       return `<div class="it" data-openbet="${esc(b.id)}"><span><b>${esc(App.fr.label(b.matchName))}</b><small>${esc(App.fr.label(b.label))}${b.own ? ` · ${b.own.src === 'perso' ? 'Mon prono' : esc(b.own.canal || 'Mon compte')}${b.wx ? ` · cote ${t.num(b.wx, 2)}` : ''}` : ` · ${t.pct(b.p)}`}</small>${b.a ? tvChip(b.a) : ''}</span>${st}</div>`; }).join('')
       : '<p class="x3e">Cochez « Je le joue » sur un pari : il sera suivi ici en direct.</p>'}</section>`;
     const seenS = new Set();
@@ -1791,7 +1797,7 @@ ${App.compte.html()}
   window.addEventListener('popstate', () => { if (state.sheet) closeSheet(true); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sheet) closeSheet(); });
   async function render() { await renderView(); if (state.sheet) renderSheet(); upgradeBadges(); }
-  App.ui = { open: id => { if (findBet(id)) openSheet({ bet: id }); }, faceFallback, render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }), result: () => state.result,
+  App.ui = { met: isMet, MET, open: id => { if (findBet(id)) openSheet({ bet: id }); }, faceFallback, render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }), result: () => state.result,
     find: id => state.result && !state.result.replay ? state.result.analyses.find(x => String(x.match.id) === String(id)) : null,
     openMatch: id => openSheet({ match: 'm' + id }),
     detail: a => detailHtml(a, null), teams: a => teamsHtml(a) };

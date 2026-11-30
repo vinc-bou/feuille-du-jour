@@ -474,7 +474,7 @@ App.canaux = (() => {
           <td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match)} · « ${esc(p.line.slice(0, 90))} »${p.gen ? ' · chance recalculée' : ''}</div>${playBtn(p)}</td>
           <td class="n">${od(p.odd)}</td><td class="n" title="${esc(p.conf || '')}">${String(mise(p)).replace('.', ',')} u</td><td class="n">${Math.round(p.p * 100)} %</td><td class="n">${od(p.min)}</td>
           <td class="${vc}" style="white-space:nowrap">${vt}</td>
-          <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : '<span style="color:var(--muted)">en attente</span>'}</td></tr>${detail(p)}`; }).join('')}
+          <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : (App.ui && App.ui.met && App.ui.met(betOf(p, p.canal).id)) ? App.ui.MET : '<span style="color:var(--muted)">en attente</span>'}</td></tr>${detail(p)}`; }).join('')}
         </table>${nrHtml(nrDay[day])}</div>`;
     });
     if (!P.length) html += `<div class="sect"><div class="empty">Aucun prono reconnu pour l’instant. L’écoute des canaux (PC ou téléphone) doit tourner.</div></div>`;

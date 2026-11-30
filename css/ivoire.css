@@ -667,3 +667,6 @@ html[data-theme="dark"] { --band: rgba(239, 140, 112, .16); --band-line: rgba(23
 .hcombo .legs { padding: 4px 8px 12px 100px; font-size: 13px; }
 .hcombo .legs div { padding: 3px 0; }
 @media (max-width: 860px) { .hcombo summary { grid-template-columns: 1fr auto; } .hcombo summary .hcx { display: none; } .hcombo .legs { padding-left: 8px; } }
+
+/* « Condition remplie » : pari déjà gagné sur le terrain, règlement officiel à la fin du match */
+.met { display: inline-block; font-weight: 600; font-size: .92em; color: var(--win); background: var(--soft-w); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }

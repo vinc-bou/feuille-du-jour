@@ -266,5 +266,27 @@ App.tennis = (() => {
     return null;
   }
 
-  return { build, analyzeMatch, settle };
+  /* Suivi en direct : la condition d'un pari est-elle DÉJÀ remplie, même si le match continue ? (le règlement officiel reste
+     « en attente » jusqu'à la fin du match). Un set est terminé s'il n'est pas le dernier de la liste (le suivant a commencé) ou si
+     son score est acquis : 6-0..6-4, 7-5, 7-6 (ou 5-7, 6-7…), super tie-break 10-x avec 2 points d'écart.
+     Seulement « gagne au moins un set » (oneSet) et « gagne le 1er set » (set1) : les autres pronostics ne sont pas
+     tranchés avant la fin du match. Renvoie true (remplie), false (pas encore) ou null (ce pari ne se juge pas ainsi). */
+  const setOver = (a, b) => { const hi = Math.max(a, b), lo = Math.min(a, b); return (hi >= 6 && hi - lo >= 2) || (hi === 7 && lo >= 5) || (hi >= 10 && hi - lo >= 2); };
+  function doneSets(x) {
+    const [A, B] = x.players, n = Math.max(A.sets.length, B.sets.length), out = [];
+    for (let i = 0; i < n; i++) {
+      const a = A.sets[i] || 0, b = B.sets[i] || 0;
+      if (i < n - 1 || x.st === 'post' || setOver(a, b)) out.push([a, b]);
+    }
+    return out;
+  }
+  function progress(s, x) {
+    if (!x || !s || !x.players || x.st === 'pre') return null;
+    if (s.k !== 'oneSet' && s.k !== 'set1') return null;
+    const sets = doneSets(x);
+    if (s.k === 'oneSet') return sets.some(([a, b]) => (s.who === 0 ? a > b : b > a));
+    return sets.length >= 1 && (s.who === 0 ? sets[0][0] > sets[0][1] : sets[0][1] > sets[0][0]);
+  }
+
+  return { build, analyzeMatch, settle, progress, setOver };
 })();

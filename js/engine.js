@@ -735,18 +735,24 @@ App.engine = (() => {
   }
 
   // Score en direct d'un match de la sélection (rafraîchi toutes les minutes au plus)
+  // « condition remplie » en direct (tennis : un set déjà gagné) : dernier état connu de chaque match suivi, lu par tous les onglets
+  const metCache = new Map();
+  const metNow = (b, x) => (b.sport === 'tennis' && App.tennis && App.tennis.progress && b.settle) ? App.tennis.progress(b.settle, x) : null;
+  const metOf = b => { const h = b && b.ref && metCache.get(String(b.ref.id) + '|' + JSON.stringify(b.settle)); return !!(h && h.met && Date.now() - h.t < 15 * 60e3); };
   async function live(b) {
     if (b.ref.src === 'api') return null;
     const x = await findMatch(b.ref, 55000).catch(() => null);
     if (!x) return null;
     let result = null;
-    if (paused(x)) return { x: { ...x, st: 'in', detail: /POSTPON/i.test(`${x.stName} ${x.detail}`) ? 'reporté' : 'suspendu' }, result };
+    const met = metNow(b, x);
+    if (b.ref && b.settle) metCache.set(String(b.ref.id) + '|' + JSON.stringify(b.settle), { met: met === true, t: Date.now() });
+    if (paused(x)) return { x: { ...x, st: 'in', detail: /POSTPON/i.test(`${x.stName} ${x.detail}`) ? 'reporté' : 'suspendu' }, result, met: met === true };
     if (x.st === 'post') {
       const mod = b.sport === 'soccer' ? App.soccer : b.sport === 'tennis' ? App.tennis : App.basket;
       const r = mod.settle(b.settle, x);
       result = r === 'void' ? 'void' : r === true ? 'won' : r === false ? 'lost' : null;
     }
-    return { x, result };
+    return { x, result, met: met === true && !result };
   }
 
   // Case « je joue ce pari » : enregistré dans l'historique (créé s'il n'y était pas : pari hors top 100)
@@ -762,5 +768,5 @@ App.engine = (() => {
     return v.played;
   }
 
-  return { pDecisif, decisifInfo, run, loadDay, catchUp, fillOdds, snap, buildCombos, serialize, deserialize, settleAll, settleBet, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, appPicks, SAFE_F, VALUE_F, valueOf };
+  return { pDecisif, decisifInfo, run, loadDay, catchUp, fillOdds, snap, buildCombos, serialize, deserialize, settleAll, settleBet, settings, saveHistory, saveRemote, loadRemote, live, togglePlayed, metOf, appPicks, SAFE_F, VALUE_F, valueOf };
 })();
