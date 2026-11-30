@@ -85,13 +85,18 @@
   const isStream = c => STREAM.test(String(c));
   // flux officiels (YouTube/Twitch de la ligue ou du club, web-TV du club, streaming du tournoi) : étiquette « streaming » bien visible
   const LIVE = /streaming|youtube|twitch|125live|web ?tv|club ?tv|tv du club|gratuit/i;
-  const chOne = c => LIVE.test(c) ? `<span class="stm" title="Flux officiel en ligne">▶</span> ${esc(c)}${/streaming/i.test(c) ? '' : ' <small class="stm2">streaming</small>'}` : isStream(c) ? `<span class="stm" title="Diffusion via un service en ligne (appli ou site)">▶</span> ${esc(c)}` : `<button class="tvw" data-sf="${esc(c)}" title="Regarder ${esc(c)} dans StreamFlow">${esc(c)}</button>`;
+  function channelQuery(name, country) {
+    // Libellé exact de beIN Sports 2 Turquie dans le catalogue StreamFlow.
+    if (/^(Turkey|Türkiye|Turquie|TR)$/i.test(country) && /^bein sports? 2$/i.test(name.trim())) return 'TR | ⓑ  ⓘ ⓝ SPORTS 2 FHD';
+    return name;
+  }
+  const chOne = (c, country) => LIVE.test(c) ? `<span class="stm" title="Flux officiel en ligne">▶</span> ${esc(c)}${/streaming/i.test(c) ? '' : ' <small class="stm2">streaming</small>'}` : isStream(c) ? `<span class="stm" title="Diffusion via un service en ligne (appli ou site)">▶</span> ${esc(c)}` : `<button class="tvw" data-sf="${esc(channelQuery(c, country))}" title="Regarder ${esc(c)} dans StreamFlow">${esc(c)}</button>`;
   const chList = l => l.map(chOne).join(', ');
   const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
   const tvChip = (a, big) => {
     const v = tvOf(a); if (!v) return '';
     const o = (v.other || [])[0];
-    const abroad = o ? `${o.ch} (${App.fr.pays(o.country)})` : '', abroadH = o ? (v.other || []).slice(0, 3).map(x => chOne(x.ch)).join(', ') + ` (${esc(App.fr.pays(o.country))})` : '';
+    const abroad = o ? `${o.ch} (${App.fr.pays(o.country)})` : '', abroadH = o ? (v.other || []).slice(0, 3).map(x => `${chOne(x.ch, x.country)} (${esc(App.fr.pays(x.country))})`).join(', ') : '';
     const txt = v.fr && v.fr.length ? v.fr.join(', ') : v.frp ? v.frp : abroad ? abroad : v.none ? 'Pas de diffusion en France' : '';
     if (!txt) return '';
     if (!(v.fr && v.fr.length) && !v.frp && abroad) return `<span class="tvchip prob${big ? ' big' : ''}" title="Pas de chaîne connue en France : diffusé à l’étranger"><svg class="ic"><use href="#i-tv"/></svg>${abroadH}</span>`;
@@ -99,7 +104,7 @@
   };
   const tvLine = a => {
     const v = tvOf(a); if (!v) return '';
-    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${chList(v.fr)}${v.verified ? ` <span class="tvok" title="Vérifié sur ${v.tvsrc.length} sources">✓ vérifié</span>` : ''}`] : [v.verified && v.none ? '<b>France</b> pas de diffusion (vérifié)' : v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${chOne(o.ch)}`)];
+    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${chList(v.fr)}${v.verified ? ` <span class="tvok" title="Vérifié sur ${v.tvsrc.length} sources">✓ vérifié</span>` : ''}`] : [v.verified && v.none ? '<b>France</b> pas de diffusion (vérifié)' : v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${chOne(o.ch, o.country)}`)];
     return `<div class="tvline"><svg class="ic"><use href="#i-tv"/></svg>${parts.join(' · ')}</div>`;
   };
   // Vraie cote Winamax (relevé de 5 h 30, js/cotes.js)
