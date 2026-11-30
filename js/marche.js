@@ -144,9 +144,9 @@ App.marche = (() => {
   const fsSame = (a, b) => { const A = fsToks(a), B = fsToks(b); if (!A.size || !B.size) return 0; const c = [...A].filter(w => B.has(w)).length;
     return c ? c / Math.min(A.size, B.size) : [...A].some(x => x.length >= 5 && [...B].some(y => y.length >= 5 && x.slice(0, 5) === y.slice(0, 5))) ? 0.6 : 0; };
   const fsFeeds = new Map();
-  async function fsFeed(sp, off) {
+  async function fsFeed(sp, off, maxAge = 3 * 60e3) {
     const k = `${sp}|${off}`, hit = fsFeeds.get(k);
-    if (hit && Date.now() - hit.t < 3 * 60e3) return hit.rows;
+    if (hit && Date.now() - hit.t < maxAge) return hit.rows;
     const r = await fetch(`/api/fs?sp=${sp}&off=${off}`, { cache: 'no-store' }).catch(() => null);
     const txt = r && r.ok ? await r.text() : '', rows = [];
     let lg = '';
@@ -182,6 +182,28 @@ App.marche = (() => {
     }
     return e;
   }
+  /* Score EN DIRECT d'un match hors ESPN (API-Football / marché, snooker…), lu sur Flashscore (liste du jour, rafraîchie chaque minute).
+     Même rapprochement que fsScore (noms d'équipe + heure), mais on accepte les matchs en cours (AB 2) et pas seulement terminés (AB 3).
+     Renvoie le même format que ESPN pour l'onglet En direct : { st: 'pre' | 'in' | 'post', h: {g, pts}, a: {g, pts}, detail }. */
+  const STAGE = { 12: '1re mi-temps', 13: '2e mi-temps', 38: 'mi-temps', 7: 'prolongation', 8: 'prolongation', 9: 'tirs au but' };
+  async function live(bet) {
+    const sport = bet.ref.apiSport, sp = FS[sport], now = Date.now();
+    if (!sp || bet.ts > now + 10 * 60e3 || bet.ts < now - 6 * 3600e3) return null;
+    const [hn, an] = String(bet.matchName || '').split(/\s+-\s+/);
+    if (!hn || !an) return null;
+    const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+    const bd = new Date(bet.ts); bd.setHours(0, 0, 0, 0);
+    const off = Math.round((bd - day0) / d.DAY), ts = bet.ts / 1000;
+    let best = null, bs = 0;
+    (await fsFeed(sp, off, 50e3)).filter(f => f.AE && f.AF && ['1', '2', '3'].includes(f.AB)).forEach(f => {
+      const dt = Math.abs(+f.AD - ts); if (dt > 3 * 3600) return;
+      const sh = fsSame(hn, f.AE), sa = fsSame(an, f.AF), sc = sh + sa - dt / 36000;
+      if (((sh >= 0.5 && sa >= 0.5) || (Math.max(sh, sa) >= 1 && dt <= 900)) && sc > bs) { best = f; bs = sc; }
+    });
+    if (!best || !/^\d+$/.test(best.AG) || !/^\d+$/.test(best.AH)) return null;
+    const g = k => Number(best[k]), st = best.AB === '3' ? 'post' : best.AB === '2' ? 'in' : 'pre';
+    return { id: bet.ref.id, sp: sport, st, detail: st === 'in' ? (sport === 'soccer' && STAGE[best.AC]) || 'en cours' : '', h: { g: g('AG'), pts: g('AG') }, a: { g: g('AH'), pts: g('AH') }, src: 'flashscore' };
+  }
   async function settle(bet) {
     const sc = await scores();
     let e = sc[`${bet.ref.apiSport}|${bet.ref.apiId}`];
@@ -207,5 +229,5 @@ App.marche = (() => {
   // pour les analyses déjà enregistrées (analyse « marché » d'un match jamais proposé par Winamax)
   const exclu = a => a.analysisType === 'marche' && a.match && a.match.h &&
     (horsWinamax({ league: { country: a.country, name: a.comp }, h: a.match.h, a: a.match.a }) || !App.winamax.compOk(a));
-  return { load, build, marketFor, settle, exclu, SPORT, resetScores };
+  return { load, build, marketFor, settle, live, exclu, SPORT, resetScores };
 })();

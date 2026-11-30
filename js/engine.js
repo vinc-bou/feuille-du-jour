@@ -740,7 +740,13 @@ App.engine = (() => {
   const metNow = (b, x) => (b.sport === 'tennis' && App.tennis && App.tennis.progress && b.settle) ? App.tennis.progress(b.settle, x) : null;
   const metOf = b => { const h = b && b.ref && metCache.get(String(b.ref.id) + '|' + JSON.stringify(b.settle)); return !!(h && h.met && Date.now() - h.t < 15 * 60e3); };
   async function live(b) {
-    if (b.ref.src === 'api') return null;
+    if (b.ref.src === 'api') { // match hors ESPN : score en direct lu sur Flashscore, règlement par le même chemin que d'habitude
+      const x = await App.marche.live(b).catch(() => null);
+      if (!x) return null;
+      let result = null;
+      if (x.st === 'post') { const r = await App.marche.settle(b).catch(() => undefined); result = r === 'void' ? 'void' : r === true ? 'won' : r === false ? 'lost' : null; }
+      return { x, result, met: false };
+    }
     const x = await findMatch(b.ref, 55000).catch(() => null);
     if (!x) return null;
     let result = null;
