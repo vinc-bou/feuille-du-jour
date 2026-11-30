@@ -560,14 +560,17 @@ App.engine = (() => {
     if (!j || !Array.isArray(j.keyEvents)) return null;
     const nz = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const want = nz(b.settle.pn).split(/[^a-z]+/).filter(w => w.length >= 3);
-    if (!want.length) return null;
+    // pas de nom exploitable : impossible à régler, remboursé (plutôt qu'en attente pour toujours)
+    if (!want.length) return 'void';
     const isMe = p => { const n = nz(p && p.athlete && p.athlete.displayName); return want.every(w => n.includes(w)); };
     // Règlement Winamax : « le joueur sera décisif : il marquera au moins un but ou fera au moins une passe décisive (hors
     // prolongations et TAB). Le pari est annulé si le joueur ne joue pas. » -> remboursé si le joueur n'est ni titulaire ni entré.
     const roster = (j.rosters || []).flatMap(r => r.roster || []);
     if (roster.length) {
-      const me = roster.find(isMe);
-      if (!me) return null; // joueur introuvable dans les effectifs (nom différent) : on ne devine pas
+      // le match est fini et le joueur n'est dans aucun effectif : il n'a pas joué -> pari annulé (règle Winamax)
+      const last = want[want.length - 1];
+      const me = roster.find(isMe) || roster.find(p => nz(p && p.athlete && p.athlete.displayName).split(/[^a-z]+/).includes(last));
+      if (!me) return 'void';
       const apps = ((me.stats || []).find(s => s.name === 'appearances') || {}).value;
       if (!(me.starter || me.subbedIn || apps > 0)) return 'void';
     }

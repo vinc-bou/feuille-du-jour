@@ -55,6 +55,7 @@ App.canaux = (() => {
     if (!r.ok) return { err: `Messages des canaux indisponibles (erreur ${r.status}).` };
     const msgs = ((await r.json()).messages || []).filter(m => m && m.texte);
     const picks = [], seen = new Map(), nrs = [], nrSeen = new Set();
+    const PICK = /victoire|gagne|gagnant|d[ée]cisif|buteur|marque|plus de|moins de|over|under|handicap|nul|buts?|double|combo|vs?|\s[-–]\s/i;
     let nr = 0;
     // message de bilan (« ✅ », « validé ») : il rappelle des pronos déjà reçus, ce n'en sont pas de nouveaux
     const bilan = t => /✅|✖|❌|valid[ée]|dans la poche|gagn[ée]/i.test(t);
@@ -63,6 +64,8 @@ App.canaux = (() => {
       if (!d) continue;
       for (const l of App.lecteur(d, m.texte, m.at)) {
         if (l.v === 'nr') {
+          // pub, alerte, « bonne soirée » : ni cote ni pari, ce n'est pas un prono à reconnaître
+          if (!l.odd && !PICK.test(l.line || '')) continue;
           if (l.odd) nr++;
           // gardé à l'écran (avec la raison) pour que rien ne disparaisse ; pas les bilans
           const kk = `${m.canal}|${l.line}`;

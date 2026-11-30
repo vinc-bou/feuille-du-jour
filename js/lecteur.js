@@ -217,9 +217,11 @@
         if (/decisif/.test(tt) || butN) {
           // « joueur décisif » = but OU passe décisive : l'app ne le calcule pas (pas de chance propre), mais elle sait le VÉRIFIER
           // après le match (ESPN : buteur + passeur). La chance affichée est celle que la cote suppose, sans avantage supposé.
-          const nm = (line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i) || []).length ? line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i)[1] : butN ? null : (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+d[ée]cisif/) || [])[1];
+          const nm = (line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i) || []).length ? line.match(/: ((?:[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ýa-zà-ÿ][\wÀ-ÿ'’.-]*)\s+(?:d[ée]cisif|buteur|marque)/i)[1] : butN ? null : (line.match(/d[ée]cisif\s*:?\s*(?:de\s+)?((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s*){1,3})/) || line.match(/((?:[A-ZÀ-Ý][\wÀ-ÿ'’.-]*\s+){0,2}[A-ZÀ-Ý][\wÀ-ÿ'’.-]*)\s+[dD][ÉéEe][cC][iI][sS][iI][fF]/) || [])[1];
           const rawName = nm || (butN && line.match(/^\P{L}*([\p{L}’'.-]+(?:\s+[\p{L}’'.-]+){0,2})\s+(?:buteur\b|@)/iu)?.[1]);
-          const pn = rawName && rawName.trim().replace(/\s+\d.*$/, '').replace(/(^|\s)\S/g, c => c.toUpperCase());
+          let pn = rawName && rawName.trim().replace(/\s+\d.*$/, '').replace(/(^|\s)\S/g, c => c.toUpperCase());
+          // « Joueur décisif » : « Joueur » n'est pas un nom (ni buteur, passe, etc.) : sans vrai nom, le pari n'est pas reconnu
+          if (pn && GENERIC.test(nrm(pn))) pn = '';
           if (!pn) { why = butN ? 'buteur : nom du joueur non trouvé' : 'pari « décisif » : nom du joueur non trouvé'; continue; }
           const own0 = mine[0];
           b = { label: butN ? `${pn} buteur` : `${pn} décisif (but ou passe)`, matchName: own0.matchName, p: odd ? Math.min(0.9, 0.95 / odd) : 0.4, settle: { k: butN ? 'buteurn' : 'decisif', pn }, ref: own0.ref, ts: own0.ts, sport: 'soccer', ai: M.i, gen: true };
@@ -289,5 +291,6 @@
     if (!legs.length && /(@|cote|\d[.,]\d{2})/i.test(texte)) legs.push({ line: String(texte).split('\n')[0].slice(0, 80), v: 'nr', why: 'match introuvable dans l’analyse du jour' });
     return legs;
   }
+  const GENERIC = /^(joueur|player|buteur|decisif|marque|passe|pari|prono|un|une|le|la|les|nouveau|team|equipe|match)$/;
   globalThis.Lecteur = { nrm, words, oddOf, poisBets, lireMessage, miseOf, ERRK, odx };
 })();
