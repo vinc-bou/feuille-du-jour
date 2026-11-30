@@ -52,7 +52,7 @@
       items.push({ ch, h: `<span class="tk-go" data-openbet="${esc(b.id)}" title="Voir l’analyse du match">${up(m)} · ${up(lab)} <b>${nf(o1)}</b> <span class="${ch > 0 ? 'u' : 'd'}">${ch > 0 ? '▲' : '▼'} ${nf(Math.abs(ch) * 100, 1)} %</span></span>` });
     });
     items.sort((a, b) => Math.abs(b.ch) - Math.abs(a.ch));
-    const html = items.slice(0, 18).map(x => x.h).join('') || `<span>${r.top ? r.top.length : 0} PARIS ANALYSÉS · AUCUNE COTE N’A ENCORE BOUGÉ AUJOURD’HUI</span>`;
+    const html = items.slice(0, 18).map(x => x.h).join('') || `<span>${(r.analyses || []).length} MATCHS ANALYSÉS · ${r.all ? r.all.length : (r.top || []).length} PARIS CALCULÉS · ${App.cotes && App.cotes.meta && (App.cotes.meta() || {}).n > 40 ? 'AUCUNE COTE N’A ENCORE BOUGÉ AUJOURD’HUI' : `SEULEMENT ${(App.cotes && App.cotes.meta && (App.cotes.meta() || {}).n) || 0} COTES WINAMAX RELEVÉES AUJOURD’HUI (QUOTA DU MOIS PRESQUE ÉPUISÉ)`}</span>`;
     if (html !== lastSig) { lastSig = html; tr.innerHTML = html + html; tr.style.animationDuration = Math.max(40, items.length * 9) + 's'; }
     const live = (r.top || []).filter(b => b.ts <= now && b.ts > now - 2.5 * 3600e3).length;
     const next = (r.top || []).filter(b => b.ts > now).sort((a, b) => a.ts - b.ts)[0];
