@@ -650,3 +650,20 @@ html[data-theme="dark"] { --band: rgba(239, 140, 112, .16); --band-line: rgba(23
 .surprises .s.surp { cursor: pointer; transition: background .15s; }
 .surprises .s.surp:hover { background: var(--hover); }
 .surprises .s.surp.on { background: var(--soft-g); box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* tableaux : tri au clic (⇅) et petit « ? » d'explication (js/tri.js) */
+.srt { cursor: pointer; user-select: none; white-space: nowrap; }
+.srt::after { content: " ⇅"; font-size: 10px; color: var(--dim); }
+.srt[data-dir="desc"]::after { content: " ▼"; color: var(--accent); }
+.srt[data-dir="asc"]::after { content: " ▲"; color: var(--accent); }
+.qm { display: inline-grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; font: 600 9px/1 var(--body); color: var(--muted);
+  border: 1px solid currentColor; cursor: help; vertical-align: 1px; margin-left: 2px; opacity: .75; text-transform: none; letter-spacing: 0; }
+.qm:hover, .qm:focus { opacity: 1; color: var(--accent); outline: none; }
+/* Historique : combinés dépliables */
+.hcombo { border-bottom: 1px solid var(--line); }
+.hcombo summary { display: grid; grid-template-columns: 90px 1fr 90px 70px 90px; gap: 10px; padding: 9px 4px; cursor: pointer; list-style: none; align-items: center; }
+.hcombo summary::-webkit-details-marker { display: none; }
+.hcombo summary:hover { background: var(--hover); }
+.hcombo .legs { padding: 4px 8px 12px 100px; font-size: 13px; }
+.hcombo .legs div { padding: 3px 0; }
+@media (max-width: 860px) { .hcombo summary { grid-template-columns: 1fr auto; } .hcombo summary .hcx { display: none; } .hcombo .legs { padding-left: 8px; } }

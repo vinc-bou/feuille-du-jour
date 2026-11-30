@@ -1280,6 +1280,18 @@
         <p class="warn">Chaque part = nombre de paris. Le pourcentage à droite = réussite réelle (vert si au niveau annoncé, rouge sinon). Cliquez sur une part ou une ligne pour voir ses paris.</p>
         ${pies.map(([id, ti, g]) => pieDetail(id, g, ti)).join('')}`;
     }
+    // combinés et grosses cotes de la période : un clic déplie les matchs du combiné
+    const cl = [...combos, ...hards].sort((a, b) => b.day.localeCompare(a.day) || (b.p || 0) - (a.p || 0));
+    if (cl.length) {
+      const KIND = { double: 'Double', triple: 'Triple', hard: 'Grosse cote' };
+      const rs = r => r === 'won' ? '<b class="res-won">gagné</b>' : r === 'lost' ? '<b class="res-lost">perdu</b>' : r === 'void' ? 'remboursé' : '<span class="res-void">en attente</span>';
+      const odd = c => (c.legs || []).reduce((m, l) => m * (l.wx || (l.p > 0 ? 1 / l.p : 1)), 1);
+      html += `<div class="sect"><h3>Combinés ${esc(label)} <span style="color:var(--muted);font-size:14px">${cl.length} · cliquer pour revoir les matchs</span></h3>${cl.map(c => `<details class="hcombo"><summary>
+          <span class="num" style="color:var(--muted)">${esc(longDate(keyDate(c.day)).replace(/ \d{4}$/, ''))}</span>
+          <span><b>${KIND[c.kind] || (c.legs && c.legs.length === 3 ? 'Triple' : 'Double')}</b> · ${(c.legs || []).length} matchs${c.played ? ' · <span style="color:var(--accent)">joué</span>' : ''}</span>
+          <span class="n hcx">${t.pct(c.p || 0)}</span><span class="n hcx">≈ ${t.num(odd(c), 2)}</span><span class="n">${rs(c.result)}</span></summary>
+          <div class="legs">${(c.legs || []).map(l => `<div>${esc(App.fr.label(l.matchName || ''))} · <b>${esc(App.fr.label(l.label || ''))}</b> <span style="color:var(--muted)">${t.pct(l.p || 0)}</span>${l.result ? ' · ' + rs(l.result) : ''}</div>`).join('')}</div></details>`).join('')}</div>`;
+    }
     if (done.length) {
       const byDay = Object.entries(groupBy(done, v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
       if (byDay.length > 1) html += `<div class="sect"><h3>Jour par jour</h3>${daysSvg(byDay.map(([k, l]) => [k, rateOf(l), l.length]))}</div>`;
