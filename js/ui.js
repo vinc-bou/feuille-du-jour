@@ -397,7 +397,7 @@
   function renderSurprises(r) {
     if (!r.surprises.length) return '';
     return `<div class="surprises">${r.surprises.sort((a, b) => b.n - a.n).map(s => `
-      <div class="s"><div class="c">${esc(App.fr.comp(s.comp))}</div>
+      <div class="s surp ${state.filters.comp === s.comp ? 'on' : ''}" data-surp="${esc(s.comp)}" role="button" tabindex="0" aria-pressed="${state.filters.comp === s.comp}" title="Cliquer : voir seulement les matchs de cette compétition"><div class="c">${esc(App.fr.comp(s.comp))}</div>
         <div class="v">${s.n} match${s.n > 1 ? 's' : ''} · ${s.expected >= 0.5 ? `≈ ${Math.max(1, Math.round(s.expected))} surprise${Math.round(s.expected) > 1 ? 's' : ''} attendue${Math.round(s.expected) > 1 ? 's' : ''}` : 'peu de surprise attendue'}</div>
         ${s.traps.length ? `<div class="p">Piège : ${s.traps.map(esc).join(', ')}</div>` : ''}
       </div>`).join('')}</div>`;
@@ -1910,6 +1910,9 @@ ${App.compte.html()}
   sheetEl.addEventListener('click', e => { if (e.target.closest('[data-shclose]')) { e.stopImmediatePropagation(); closeSheet(); } });
   const onViewClick = async e => {
     const ac = e.target.closest('[data-acct]');
+    // tuile de compétition (Sélection) : un clic ne garde que ses matchs ; un 2e clic revient à tout voir
+    const sp = e.target.closest('[data-surp]');
+    if (sp) { const c = sp.dataset.surp; state.filters.comp = state.filters.comp === c ? '' : c; render(); return; }
     if (ac) { state.acct = ac.dataset.acct; state.hopen = null; state.myMsg = ''; state.myAsk = null; render(); return; }
     // « Mon compte » : ajouter mon prono, résultat à la main d'un prono non reconnu, retirer un pari ajouté
     const shotEl = e.target.closest('[data-shot]');
