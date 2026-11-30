@@ -2163,6 +2163,7 @@ ${App.compte.html()}
   setInterval(resettle, 900000); // puis toutes les 15 min
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resettle(); });
   setInterval(pollLive, 60000);
+  setInterval(() => { if (!document.hidden && state.tab === 'canaux' && !state.sheet) render(); }, 60000);
 
   dateline();
   render();

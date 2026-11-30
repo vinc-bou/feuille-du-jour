@@ -22,9 +22,9 @@ App.universel = (() => {
 
   // matchs d'une journée (décalage en jours par rapport à aujourd'hui) pour un sport
   const feeds = new Map();
-  async function feed(sp, off) {
+  async function feed(sp, off, maxAge = 3 * 60e3) {
     const k = `${sp}|${off}`, hit = feeds.get(k);
-    if (hit && Date.now() - hit.t < 3 * 60e3) return hit.rows;
+    if (hit && Date.now() - hit.t < maxAge) return hit.rows;
     const r = await fetch(`/api/fs?sp=${sp}&off=${off}`, { cache: 'no-store' }).catch(() => null);
     const txt = r && r.ok ? await r.text() : '', rows = [];
     let lg = '', ct = '';
@@ -281,5 +281,10 @@ App.universel = (() => {
     }
     return null;
   }
-  return { lire, settle, candidates, readBet, modelOf, pOf };
+  async function live(b) {
+    const f = (await feed(b.ref.sp, offOf(b.ts), 50000)).find(x => x.AA === b.ref.fsId);
+    if (!f || !['2','3'].includes(f.AB) || !/^\d+$/.test(f.AG) || !/^\d+$/.test(f.AH)) return null;
+    return { st: f.AB === '3' ? 'post' : 'in', h: {g: +f.AG}, a: {g: +f.AH} };
+  }
+  return { lire, settle, live, candidates, readBet, modelOf, pOf };
 })();

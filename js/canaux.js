@@ -444,13 +444,29 @@ App.canaux = (() => {
       <div class="kpis"><div class="kpi"><div class="l">Tout suivre</div><div class="v num">${cellOf(l) }</div></div>
       <div class="kpi"><div class="l">Avec cotes Winamax</div><div class="v num">${cellOf(lw)}</div></div></div>
       <table class="mini"><tr style="color:var(--muted)"><td>Date</td><td>Pari</td><td class="n">Cote canal</td><td class="n">Cote Winamax</td><td>Verdict</td><td class="n">Résultat</td></tr>
-      ${l.map(p => { const [vt, vc] = VERD[p.v] || [p.v, '']; const wx = wxOf(p); return `<tr><td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</td><td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match || '')}</div></td><td class="n">${od(p.odd)}</td><td class="n">${od(wx)}</td><td class="${vc}" style="white-space:nowrap">${vt}</td><td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : '<span style="color:var(--muted)">en attente</span>'}</td></tr>`; }).join('') || '<tr><td colspan="6" class="muted">Aucun prono sur 30 jours.</td></tr>'}</table></div>`;
+      ${l.map(p => { const [vt, vc] = VERD[p.v] || [p.v, '']; const wx = wxOf(p); return `<tr><td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</td><td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match || '')}</div></td><td class="n">${od(p.odd)}</td><td class="n">${od(wx)}</td><td class="${vc}" style="white-space:nowrap">${vt}</td><td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : esc(p.liveTxt || (p.ts > Date.now() ? 'à venir' : 'en attente'))}</td></tr>`; }).join('') || '<tr><td colspan="6" class="muted">Aucun prono sur 30 jours.</td></tr>'}</table></div>`;
   }
   async function render() {
     const c = await load();
     if (c.picks) await refix(c.picks); // l'historique du compte a pu arriver après la première lecture
     if (c.err) return `<div class="sect"><h3>Canaux</h3><div class="empty">${esc(c.err)}</div></div>`;
     const P = c.picks, canals = [...new Set(P.map(p => p.canal))].sort();
+    await Promise.all(P.filter(p => !p.res && p.sport === 'soccer' && p.ts <= Date.now() && p.ts > Date.now() - 6 * 3600e3).map(async p => {
+      if (p.liveAt && Date.now() - p.liveAt < 50000) return;
+      p.liveAt = Date.now();
+      const b = betOf(p, p.canal);
+      const l = p.ref?.src === 'fs' ? {x: await App.universel.live(b).catch(() => null)} : await App.engine.live(b).catch(() => null);
+      const x = l?.x;
+      if (!x || !['post','in'].includes(x.st) || x.h?.g == null || x.a?.g == null) { p.liveTxt = ''; return; }
+      if (x.st === 'post') {
+        const res = await App.engine.settleBet(b, new Map()).catch(() => null);
+        if (res === true || res === false || res === 'void') p.res = res === true ? 'won' : res === false ? 'lost' : res;
+      }
+      const s = p.settle, kind = s.kind || s.k, goals = kind === 'tot' ? +x.h.g + +x.a.g : s.who === 'a' ? +x.a.g : +x.h.g;
+      const crossed = ['team','tot'].includes(kind) && !s.half && goals > s.line;
+      const status = x.st === 'post' ? 'terminé' : crossed && s.side === 'o' ? 'condition remplie' : crossed && s.side === 'u' ? 'seuil dépassé' : 'en cours';
+      p.liveTxt = `${x.h.g}–${x.a.g} · ${status}`;
+    }));
     const H = new Map(await App.db.all('history'));
     const ign = new Set((await App.db.get('kv', 'canaux-ignores')) || []);
     c.nrs = (c.nrs || []).filter(p => !ign.has(nrKey(p)));
@@ -489,7 +505,7 @@ App.canaux = (() => {
           <td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match)} · « ${esc(p.line.slice(0, 90))} »${p.gen ? ' · chance recalculée' : ''}</div>${playBtn(p)}</td>
           <td class="n">${od(p.odd)}</td><td class="n" title="${esc(p.conf || '')}">${String(mise(p)).replace('.', ',')} u</td><td class="n">${Math.round(p.p * 100)} %</td><td class="n">${od(p.min)}</td>
           <td class="${vc}" style="white-space:nowrap">${vt}</td>
-          <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : (App.ui && App.ui.met && App.ui.met(betOf(p, p.canal).id)) ? App.ui.MET : '<span style="color:var(--muted)">en attente</span>'}</td></tr>${detail(p)}`; }).join('')}
+          <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : (App.ui && App.ui.met && App.ui.met(betOf(p, p.canal).id)) ? App.ui.MET : esc(p.liveTxt || (p.ts > Date.now() ? 'à venir' : 'en attente'))}</td></tr>${detail(p)}`; }).join('')}
         </table>${nrHtml(nrDay[day])}</div>`;
     });
     if (!P.length) html += `<div class="sect"><div class="empty">Aucun prono reconnu pour l’instant. L’écoute des canaux (PC ou téléphone) doit tourner.</div></div>`;

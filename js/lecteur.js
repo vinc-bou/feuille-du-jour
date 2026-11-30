@@ -211,6 +211,10 @@
       let b = null, M = tries[0], why = '';
       for (const TM of tries) {
         M = TM;
+        if (/(?:decisif|buteur|marque un but)/.test(tt) && M.a.sport !== 'soccer') {
+          why = 'Match de football du joueur à identifier';
+          continue;
+        }
         const mine = betsOf(M.i);
         if (!mine.length) continue;
         const exact = /\bscore\s+exacte?\b/i.test(rest);
@@ -301,6 +305,7 @@
         if (b) break;
       }
       const mName = M.a.match && (M.a.match.players ? M.a.match.players.map(p => p.name).join(' - ') : M.a.match.h ? `${M.a.match.h.short} - ${M.a.match.a.short}` : '');
+      if (!b && why === 'Match de football du joueur à identifier') { legs.push({ line, odd, v: 'nr', sourceOnly: true, why }); ctxMatch = null; continue; }
       if (!b && !tries.some(TM => byAi.has(TM.i))) { legs.push({ line, q: tt, odd, v: 'nr', match: mName, why: 'match déjà commencé ou non analysé par l’app' }); continue; }
       if (!b) { legs.push({ line, q: tt, odd, v: 'nr', match: mName, why: why || (player ? 'buteur non calculé pour ce match' : 'pari non reconnu ou non calculé') }); continue; }
       // buteurs : chances vérifiées sur 612 paris réels (23/11 : prévu ≈ réel) → petite marge seulement
