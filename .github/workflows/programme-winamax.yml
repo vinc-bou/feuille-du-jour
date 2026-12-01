@@ -1,8 +1,8 @@
 name: Programme Winamax
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 */3 * * *'
+  # Relevé fait depuis le téléphone (Termux, adresse française) : GitHub est vu depuis les États-Unis et ne reçoit pas le programme.
+  # Lancement manuel seulement.
 permissions:
   contents: write
 concurrency: programme-winamax
