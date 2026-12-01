@@ -79,6 +79,16 @@ jobs:
         continue-on-error: true
         run: timeout 600 python snooker_elo.py
 
+      - name: Football américain - notes Elo NFL et NCAA (scores ESPN)
+        if: steps.heure.outputs.go == '1'
+        continue-on-error: true
+        run: timeout 900 python nfl_elo.py nfl && timeout 900 python nfl_elo.py ncaa
+
+      - name: Fléchettes - base de résultats et notes Elo (Flashscore)
+        if: steps.heure.outputs.go == '1'
+        continue-on-error: true
+        run: timeout 600 python darts_elo.py
+
       - name: Navigateur disponible ? (diagnostic rapide)
         if: steps.heure.outputs.go == '1'
         continue-on-error: true

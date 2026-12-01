@@ -138,7 +138,7 @@ App.marche = (() => {
   /* Résultats publiés sur le web (Flashscore, gratuit, tous sports), lus par le relais /api/fs : un match fini depuis 1 h 45 et encore
      sans score est cherché tout de suite, sans attendre le relevé automatique. Même rapprochement que collecte_api.py (vérifié :
      89 matchs sur 90 retrouvés, scores identiques à API-Football). */
-  const FS = { soccer: 1, basketball: 3, hockey: 4, handball: 7, volleyball: 12, rugby: 8, snooker: 15 };
+  const FS = { soccer: 1, basketball: 3, hockey: 4, handball: 7, volleyball: 12, rugby: 8, snooker: 15, americanfootball: 5, darts: 14 };
   const FSTOP = new Set(['fc', 'cf', 'sc', 'ac', 'as', 'cd', 'club', 'de', 'la', 'le', 'the', 'fk', 'sk', 'bc', 'hc', 'vc', 'rc', 'ud', 'sv', 'if', 'bk', 'women', 'utd', 'united', 'city', 'real', 'sporting', 'athletic', 'atletico', 'deportivo']);
   const fsToks = n => new Set(String(n || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length >= 3 && !FSTOP.has(w)));
   const fsSame = (a, b) => { const A = fsToks(a), B = fsToks(b); if (!A.size || !B.size) return 0; const c = [...A].filter(w => B.has(w)).length;

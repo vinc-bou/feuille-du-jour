@@ -168,6 +168,16 @@ App.engine = (() => {
       onStep('Snooker : forme des joueurs');
       try { analyses.push(...await App.snooker.analyses(W)); } catch (e) { warnings.push('Snooker : matchs indisponibles'); }
     }
+    // Fléchettes : notes Elo (js/darts.js)
+    if (!replay && App.darts) {
+      onStep('Fléchettes : notes Elo');
+      try { analyses.push(...await App.darts.analyses(W)); } catch (e) { warnings.push('Fléchettes : matchs indisponibles'); }
+    }
+    // Football américain (NFL, NCAA) : notes Elo avec écart de points (js/usfoot.js)
+    if (!replay && App.usfoot) {
+      onStep('Football américain : notes Elo');
+      try { analyses.push(...await App.usfoot.analyses(W)); } catch (e) { warnings.push('Football américain : matchs indisponibles'); }
+    }
     // NHL : pronos joueurs (buteur, point, tirs) des matchs de la nuit
     if (!replay && App.nhl) {
       onStep('Hockey : pronos joueurs NHL');
