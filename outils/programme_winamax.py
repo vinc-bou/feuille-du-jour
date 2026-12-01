@@ -1,6 +1,7 @@
 """Relevé des rencontres affichées par sport. Journée de l'app : 6 h à 6 h, Paris."""
 import json
 import re
+import shutil
 import subprocess
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -13,8 +14,11 @@ DEST = Path(__file__).resolve().parents[1] / "en-ligne" / "programme-winamax.jso
 def page(sport):
     url = f"https://www.winamax.fr/paris-sportifs/sports/{int(sport)}"
     # La même requête publique que celle vérifiée avec Invoke-WebRequest.
-    command = f"[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); (Invoke-WebRequest -ErrorAction Stop -TimeoutSec 20 '{url}').Content"
-    body = subprocess.check_output(["pwsh", "-NoProfile", "-Command", command], encoding="utf-8", timeout=35)
+    if shutil.which("pwsh"):
+        command = f"[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); (Invoke-WebRequest -ErrorAction Stop -TimeoutSec 20 '{url}').Content"
+        body = subprocess.check_output(["pwsh", "-NoProfile", "-Command", command], encoding="utf-8", timeout=35)
+    else:  # téléphone (Termux) : curl avec le même identifiant de navigateur
+        body = subprocess.check_output(["curl", "-s", "-f", "-m", "25", "-A", "Mozilla/5.0", url], encoding="utf-8", timeout=35)
     marker = re.search(r"\bvar\s+PRELOADED_STATE\s*=\s*", body)
     if not marker:
         raise ValueError("programme introuvable")
