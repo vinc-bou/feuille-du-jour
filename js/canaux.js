@@ -75,6 +75,7 @@ App.canaux = (() => {
       const d = await analyse(dayKey(m.at));
       if (!d) continue;
       for (const l of App.lecteur(d, m.texte, m.at)) {
+        if (l.v === 'combo') continue; // « Combiné @x » vérifié par le lecteur : pas un pari de plus (les pronos du bloc portent la mention)
         if (l.v === 'nr') {
           // pub, alerte, « bonne soirée » : ni cote ni pari, ce n'est pas un prono à reconnaître
           if (!l.odd && !PICK.test(l.line || '')) continue;
@@ -427,7 +428,7 @@ App.canaux = (() => {
     const when = new Date(p.at).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
     return `<tr class="cdet" hidden><td colspan="9"><div style="color:var(--muted);font-size:12px">Publication de <b>${esc(p.canal)}</b> reçue le ${esc(when)}</div>
       <div class="cmsg">${body}</div>
-      <div style="color:var(--muted);font-size:12px">Lu par l’app : <b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b> · ${esc(p.match || '')}${p.odd ? ` · cote du canal ${od(p.odd)}` : ' · pas de cote donnée'}${p.why ? ` · ${esc(p.why)}` : ''}</div></td></tr>`;
+      <div style="color:var(--muted);font-size:12px">Lu par l’app : <b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b> · ${esc(p.match || '')}${p.odd ? ` · cote du canal ${od(p.odd)}` : ' · pas de cote donnée'}${p.why ? ` · ${esc(p.why)}` : ''}${p.combo ? ` · dans un combiné @${String(p.combo.odd).replace('.', ',')}` : ''}</div></td></tr>`;
   }
   document.addEventListener('click', e => {
     const tr = e.target.closest && e.target.closest('tr[data-cpick]');
@@ -503,7 +504,7 @@ App.canaux = (() => {
         ${l.map(p => { const [vt, vc] = VERD[p.v] || [p.v, '']; return `<tr data-cpick title="Cliquer pour lire la publication complète" style="cursor:pointer">
           <td class="num" style="color:var(--muted);white-space:nowrap">${new Date(p.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td>
           <td>${esc(p.canal)}</td>
-          <td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match)} · « ${esc(p.line.slice(0, 90))} »${p.gen ? ' · chance recalculée' : ''}</div>${playBtn(p)}</td>
+          <td><b>${esc(App.fr ? App.fr.label(p.label) : p.label)}</b><div style="color:var(--muted);font-size:11.5px">${esc(p.match)} · « ${esc(p.line.slice(0, 90))} »${p.gen ? ' · chance recalculée' : ''}${p.combo ? ` · dans un combiné @${String(p.combo.odd).replace('.', ',')}` : ''}</div>${playBtn(p)}</td>
           <td class="n">${od(p.odd)}</td><td class="n" title="${esc(p.conf || '')}">${String(mise(p)).replace('.', ',')} u</td><td class="n">${Math.round(p.p * 100)} %</td><td class="n">${od(p.min)}</td>
           <td class="${vc}" style="white-space:nowrap">${vt}</td>
           <td class="n">${p.res === 'won' ? '<b class="res-won">gagné</b>' : p.res === 'lost' ? '<b class="res-lost">perdu</b>' : p.res === 'void' ? 'remboursé' : p.ts > Date.now() ? '<span style="color:var(--muted)">à venir</span>' : (App.ui && App.ui.met && App.ui.met(betOf(p, p.canal).id)) ? App.ui.MET : esc(p.liveTxt || (p.ts > Date.now() ? 'à venir' : 'en attente'))}</td></tr>${detail(p)}`; }).join('')}

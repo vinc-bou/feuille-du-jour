@@ -135,7 +135,7 @@
     const lines = active.replace(/(handicap[^\n]*)\n\s*(\([+-]\d+[.,]\d+\))/gi, '$1 $2')
       .split(/\n+/).map(l => l.trim()).filter(Boolean);
     const legs = [];
-    let ctxMatch = null, section = '', risky = false, prevLine = '';
+    let ctxMatch = null, section = '', risky = false, prevLine = '', cut = 0; // cut = début du bloc de pronos que « Combiné @x » additionne
     for (let i = 0; i < lines.length; i++) {
       let line = lines[i];
       if (/^\W*(?:notre analyse|confiance|bénéfice potentiel|total de la mise|victoire potentielle)\b/i.test(line)) continue;
@@ -151,7 +151,16 @@
       // t = ligne sans la cote (sinon « @1,55 » passerait pour une ligne « 1,5 »)
       const { v: odd, rest } = oddOf(line), t = alias(nrm(rest)).replace(/\bnea salamina\b/g, 'nea salamis');
       if (/^(?:combine|combo|aigus|cote)\b/.test(nrm(line)) && odd && !/\bvs\b/.test(t)) {
-        if (!lines.some(l => /(?:total de buts|handicap de buts)/i.test(l) && oddOf(l).v)) legs.push({ line, odd, v:'nr', sourceOnly:true, why:'Cote publiée pour le ticket entier' });
+        // « Combiné @3,55 » = les pronos du bloc multipliés : on le vérifie (1,85 × 1,90 = 3,52) au lieu de le prendre pour un pari inconnu
+        const bloc = legs.slice(cut).filter(l => l.odd && l.v !== 'combo'), prod = bloc.reduce((x, l) => x * l.odd, 1);
+        const combine = /^(?:combine|combo|aigus)\b/.test(nrm(line));
+        if (bloc.length >= (combine ? 2 : 1) && Math.abs(prod / odd - 1) <= 0.08) {
+          bloc.forEach(l => { if (l.label) l.combo = { odd, n: bloc.length }; });
+          legs.push({ line, odd, v: 'combo', n: bloc.length, prod });
+        } else if (!lines.some(l => /(?:total de buts|handicap de buts)/i.test(l) && oddOf(l).v)) {
+          legs.push({ line, odd, v:'nr', sourceOnly:true, why: bloc.length >= 2 ? `Combiné annoncé à ${odx(odd)} : ne correspond pas aux ${bloc.length} pronos juste au-dessus (leur produit fait ${odx(prod)})` : 'Cote publiée pour le ticket entier' });
+        }
+        cut = legs.length;
         continue;
       }
       if (!t) continue;
@@ -160,9 +169,9 @@
       }
       // rubrique : vaut pour les lignes suivantes (« _COTES DE » = grosses cotes, mise réduite)
       if (!odd && t.length < 60) {
-        if (/buteur/.test(t)) { section = 'buteur'; risky = false; ctxMatch = null; continue; }
-        if (/(deux|2) equipes marquent|btts|ldem/.test(t) && !names.some(n => n.sides.some(ws => ws.some(w => wre(w).test(t))))) { section = 'btts'; risky = false; ctxMatch = null; continue; }
-        if (/^_|^cotes? de|^nos selections|^tennis|^basket/.test(t)) { section = /tennis|basket/.test(t) ? '' : section; risky = /cotes? de|fun|folie|outsider|risque/.test(t); ctxMatch = null; continue; }
+        if (/buteur/.test(t)) { section = 'buteur'; risky = false; ctxMatch = null; cut = legs.length; continue; }
+        if (/(deux|2) equipes marquent|btts|ldem/.test(t) && !names.some(n => n.sides.some(ws => ws.some(w => wre(w).test(t))))) { section = 'btts'; risky = false; ctxMatch = null; cut = legs.length; continue; }
+        if (/^_|^cotes? de|^nos selections|^tennis|^basket/.test(t)) { section = /tennis|basket/.test(t) ? '' : section; risky = /cotes? de|fun|folie|outsider|risque/.test(t); ctxMatch = null; cut = legs.length; continue; }
       }
       if (!odd && t.length > 140) continue; // longue phrase d'analyse sans cote (« on l'a déjà joué et gagné… ») : un commentaire, pas un prono
       if (/combine|combo/.test(t)) continue; // « Combiné @3,00 » : la cote du combiné, pas un pari de plus
