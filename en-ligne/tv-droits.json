@@ -1616,5 +1616,29 @@
 ],
 "at": 1796023346.2316356,
 "stream_at": 1796023346.2316356
+},
+"Netherlands · KNVB Beker": {
+"fr": [],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport / ESPN (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.sport-flash.com/sports/football/nl/events/knvb-beker-2026-2027/rkc-waalwijk-cambuur",
+"https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/kijken",
+"https://www.sport-flash.com/sports/football/nl/events/knvb-beker-2026-2027/willem-ii-excelsior",
+"https://www.sport-flash.com/sports/football/nl/events/knvb-beker-2026-2027/afc-purmersteijn",
+"https://www.sport-flash.com/sports/football/nl/events/knvb-beker-2026-2027/almere-city-vvsb",
+"https://www.sport-flash.com/sports/football/nl/events/knvb-beker-2026-2027/nac-breda-sc-genemuiden"
+],
+"at": 1796138196.6816256,
+"stream_at": 1796138196.6816256
 }
 }
