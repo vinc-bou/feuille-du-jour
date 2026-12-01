@@ -2032,7 +2032,18 @@ ${App.compte.html()}
     }
     if (e.target.closest('[data-mise]')) return; // champ de mise : ne pas ouvrir le détail du pari
     const mres = e.target.closest('[data-mres]');
-    if (mres) { const [k, res] = mres.dataset.mres.split('|'), v = await App.db.get('history', k); if (v) { v.result = res; await App.db.put('history', k, v); } render(); return; }
+    if (mres) {
+      const value = mres.dataset.mres, sep = value.lastIndexOf('|');
+      const k = value.slice(0, sep), result = value.slice(sep + 1);
+      if (sep < 1 || !['won', 'lost', 'void'].includes(result)) return;
+      try {
+        const v = await App.db.get('history', k);
+        if (!v) { toast('Pari introuvable. Actualise le portefeuille.'); return; }
+        v.result = result;
+        await App.db.put('history', k, v);
+      } catch (err) { toast('Impossible d’enregistrer le résultat. Réessaie.'); return; }
+      render(); return;
+    }
     const cs = e.target.closest('[data-cscore]');
     if (cs) {
       const key = cs.dataset.cscore, row = await App.db.get('history', key);
