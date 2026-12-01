@@ -140,6 +140,28 @@ def send(name, text, tok, at=None, message_id=None):
     return None
 
 
+def send_ia(name, text, tok, at, message_id):
+    """OBSERVATION : l'IA locale (Ollama) étiquette chaque ligne du message déjà transmis ; l'étiquette est jointe au message côté
+    Worker (?ia_seul=1) et sert seulement à comparer avec la lecture par règles. Ollama éteint ou lent : rien n'est envoyé."""
+    if not message_id or not at:
+        return
+    try:
+        sys.path.insert(0, HERE)
+        import canaux_ia
+        et = canaux_ia.etiqueter(text)
+    except Exception:
+        return
+    if not et:
+        return
+    q = {'canal': name, 'message_id': str(message_id), 'at': str(int(at)), 'ia_seul': '1'}
+    try:
+        req = urllib.request.Request(WORKER + '?' + urllib.parse.urlencode(q), data=json.dumps({'texte': text, 'ia': et}).encode('utf-8'), method='POST',
+                                     headers={'Content-Type': 'application/json; charset=utf-8', 'X-Canal-Token': tok, 'User-Agent': 'analyste-canaux-pc'})
+        urllib.request.urlopen(req, timeout=20).read()
+    except Exception as e:
+        log(f'étiquettes IA non envoyées ({name}) : {e}')
+
+
 async def texte_de(m):
     """Texte du message + texte lu dans l'image (capture de pronos) avec la reconnaissance intégrée à Windows."""
     text = (m.raw_text or '').strip()
@@ -214,6 +236,7 @@ async def main():
         name = ids.get(ev.chat_id) or canal_of(getattr(ev.chat, 'title', ''))
         st = await asyncio.to_thread(send, name, text, tok, ev.message.date.timestamp() * 1000, ev.id)
         log(f'{name} : message transmis ({st}) — {text[:70].replace(chr(10), " ")}')
+        asyncio.create_task(asyncio.to_thread(send_ia, name, text, tok, ev.message.date.timestamp() * 1000, ev.id))
 
     vus = {}  # texte déjà transmis de chaque message (id) : pour ne renvoyer que les vraies modifications
 
@@ -231,6 +254,8 @@ async def main():
         at = ev.message.date.timestamp() * 1000 if ev.message.date else None
         st = await asyncio.to_thread(send, name, text, tok, at, ev.id)
         log(f'{name} : message modifié transmis ({st}) — {text[:70].replace(chr(10), " ")}')
+        if at:
+            asyncio.create_task(asyncio.to_thread(send_ia, name, text, tok, at, ev.id))
 
     # rattrapage : messages publiés pendant que l'écoute était arrêtée (PC éteint, veille), 36 h au plus, 40 par canal
     depuis = time.time() - 36 * 3600

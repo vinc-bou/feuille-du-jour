@@ -400,6 +400,13 @@ async function canal(req, env, ctx) {
   const now = Date.now(), atq = +q.get('at'), at = atq > now - 3 * 864e5 && atq <= now ? atq : now;
   const suffix = identified ? encodeURIComponent(name) + ':' + messageId : hex(crypto.getRandomValues(new Uint8Array(3)));
   const key = 'c:' + String(9e15 - at).padStart(16, '0') + ':' + suffix;
+  if (q.get('ia_seul') === '1') { // OBSERVATION : étiquettes de l'IA locale (PC) jointes à un message déjà reçu ; aucun nouveau verdict ni notification
+    const ia = b && Array.isArray(b.ia) ? b.ia.slice(0, 40).map(x => ({ l: String((x && x.l) || '').slice(0, 60), t: String((x && x.t) || '').slice(0, 12) })) : null;
+    const old = identified ? await env.DB.get(key, 'json') : null;
+    if (!old || !ia) return json({ ok: true, ignore: true });
+    await env.DB.put(key, JSON.stringify({ ...old, ia }), { expirationTtl: 180 * 86400 });
+    return json({ ok: true, ia: ia.length });
+  }
   await env.DB.put(key, JSON.stringify({ at, canal: name, texte: txt }), { expirationTtl: 180 * 86400 });
   // message rattrapé de plus de 3 h : verdict enregistré, sans notification (pas d'avalanche d'alertes périmées)
   if (ctx) ctx.waitUntil(verdict(env, key, { at, canal: name, texte: txt }, { now: at, silent: q.get('replay') === '1' || now - at > 3 * 3600e3 }).catch(() => null));
@@ -419,11 +426,12 @@ async function verdict(env, key, rec, opt = {}) {
   const d = opt.d || await analyseDu(env, opt.day);
   if (!d) return null;
   const legs = lireMessage(d, rec.texte, opt.now || Date.now());
-  if (!legs.length) { if (opt.save !== false && opt.relire) await env.DB.put(key, JSON.stringify({ at: rec.at, canal: rec.canal, texte: rec.texte }), { expirationTtl: 180 * 86400 }); return legs; }
+  const cur = opt.save !== false ? await env.DB.get(key, 'json') : null, keepIa = cur && cur.ia ? { ia: cur.ia } : {}; // étiquettes de l'IA locale déjà jointes : on les garde
+  if (!legs.length) { if (opt.save !== false && opt.relire) await env.DB.put(key, JSON.stringify({ at: rec.at, canal: rec.canal, texte: rec.texte, ...keepIa }), { expirationTtl: 180 * 86400 }); return legs; }
   const ICON = { suivre: '✅ Suivre', non: '❌ Ne pas suivre', mini: '⏳ Prendre à', attendre: '⏸ Attendre', nr: '❔ Non reconnu' };
   const msg = legs.map(l => l.v === 'nr' ? `❔ ${l.line.slice(0, 80)} : ${l.why}` : `${ICON[l.v]}${l.v === 'mini' ? '' : ' :'} ${l.label} (${l.match}) — l’app ${Math.round(l.p * 100)} %, ${l.why}${l.edge ? `, avantage ${Math.round(l.edge * 100)} %` : ''}`).join('\n');
   const main = legs.some(l => l.v === 'suivre') ? 'Suivre' : legs.some(l => l.v === 'non') ? 'Ne pas suivre' : legs.some(l => l.v === 'mini' || l.v === 'attendre') ? 'À surveiller' : 'Non reconnu';
-  if (opt.save !== false) await env.DB.put(key, JSON.stringify({ at: rec.at, canal: rec.canal, texte: rec.texte, verdict: main, legs }), { expirationTtl: 180 * 86400 });
+  if (opt.save !== false) await env.DB.put(key, JSON.stringify({ at: rec.at, canal: rec.canal, texte: rec.texte, verdict: main, legs, ...keepIa }), { expirationTtl: 180 * 86400 });
   // téléphone : seulement les très gros coups (cote du canal nettement au-dessus de la cote mini, avantage affiché ≥ 12 %
   // et < 25 %, cote ≥ 1,40, pas de buteur). Tout le reste est visible dans l'onglet Canaux, sans notification.
   const gros = legs.filter(l => l.v === 'suivre' && l.odd >= 1.40 && l.settle && !['scorer', 'player'].includes(l.settle.k) && l.p * l.odd - 1 >= 0.12 && l.p * l.odd - 1 < 0.25);

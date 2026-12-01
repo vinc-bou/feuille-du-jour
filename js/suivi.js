@@ -52,7 +52,18 @@ App.suivi = (() => {
     }
     h += `<p class="why">Log-loss : plus c’est bas, mieux c’est. La clôture Betfair est le juge (le marché le mieux informé, juste avant le match). Source : football-data.co.uk.</p></section>`;
     h += `<section class="card clvbox"><h4>Santé des sources</h4><table class="mini">${S.map(x => `<tr><td>${x.ok ? '✅' : x.grave ? '⛔' : '⚠️'} ${esc(x.lab)}</td><td>${esc(x.txt)}</td></tr>`).join('')}</table></section>`;
+    h += await iaHtml();
     return h;
+  }
+  // l'IA locale du PC lit les canaux en OBSERVATION : on montre ses écarts avec la lecture par règles (elle ne change aucun prono)
+  async function iaHtml() {
+    const I = App.canaux && App.canaux.iaBilan ? await App.canaux.iaBilan().catch(() => null) : null;
+    let h = '<section class="card clvbox"><h4>Lecture des canaux par l’IA locale (observation)</h4>';
+    if (!I || !I.messages) return h + '<div class="clvn">Aucun message étiqueté pour l’instant : il faut que le programme d’écoute (canaux_pc.py) et Ollama tournent sur le PC. L’IA ne change aucun prono ; ses étiquettes sont seulement comparées à la lecture par règles, pendant au moins 3 semaines.</div></section>';
+    const jours = Math.floor((Date.now() - I.depuis) / 864e5), n = I.accord + I.ecarts.length;
+    h += `<div class="clvn"><b>${I.messages} messages</b>, ${I.lignes} lignes · d’accord avec les règles sur <b>${I.accord}</b> lignes comparables, <b>${I.lignes - I.accord - I.neutre}</b> écarts, ${I.neutre} sans avis des règles · observé depuis ${jours} jour(s) <span style="color:var(--muted)">— ${jours < 21 ? 'trop tôt pour juger (3 semaines minimum)' : 'assez de recul pour décider'}</span></div>`;
+    if (I.ecarts.length) h += `<table class="mini"><tr><th>Quand</th><th>Ligne</th><th>IA</th><th>Règles</th></tr>${I.ecarts.map(e => `<tr><td>${esc(new Date(e.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }))}</td><td>${esc(e.ligne)}</td><td>${esc(e.ia)}</td><td>${esc(e.regles)}</td></tr>`).join('')}</table>`;
+    return h + '</section>';
   }
   // une ligne d'alerte pour l'Accueil, seulement si une source importante est en panne
   async function alerte() {

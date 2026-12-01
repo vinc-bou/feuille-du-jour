@@ -107,8 +107,31 @@ App.canaux = (() => {
     }
     await Promise.all(picks.map(async p => { const r = await settle(p); p.res = r === null ? null : r === 'void' ? 'void' : r ? 'won' : 'lost'; }));
     await refix(picks);
-    cache = { picks: picks.sort((a, b) => b.at - a.at), nr, nrs: nrs.sort((a, b) => b.at - a.at), n: msgs.length }; cacheAt = Date.now();
+    cache = { picks: picks.sort((a, b) => b.at - a.at), nr, nrs: nrs.sort((a, b) => b.at - a.at), n: msgs.length, raw: msgs }; cacheAt = Date.now();
     return cache;
+  }
+
+  /* ---- OBSERVATION : l'IA locale du PC (canaux_ia.py) étiquette chaque ligne ; on compare avec la lecture par règles, sans rien changer aux pronos ---- */
+  async function iaBilan() {
+    const c = await load(); if (c.err) return null;
+    const out = { messages: 0, lignes: 0, accord: 0, neutre: 0, depuis: null, ecarts: [] };
+    const cl = s => String(s || '').replace(/\s+/g, '').slice(0, 36).toLowerCase();
+    for (const m of (c.raw || []).filter(x => Array.isArray(x.ia) && x.ia.length)) {
+      const d = await analyse(dayKey(m.at)); if (!d) continue;
+      const legs = App.lecteur(d, m.texte, m.at);
+      out.messages++; out.depuis = Math.min(out.depuis || m.at, m.at);
+      for (const x of m.ia) {
+        if (x.t === 'titre') continue;
+        out.lignes++;
+        const rg = legs.find(l => cl(l.line) === cl(x.l));
+        const rules = !rg ? 'rien' : rg.v === 'combo' ? 'combine' : ['non', 'mini', 'suivre', 'attendre'].includes(rg.v) ? 'prono' : 'inconnu';
+        const ok = rules === 'inconnu' ? null : rules === 'rien' ? x.t !== 'prono' && x.t !== 'combine' : x.t === rules;
+        if (ok === null) out.neutre++; else if (ok) out.accord++;
+        else out.ecarts.push({ at: m.at, canal: m.canal, ligne: x.l, ia: x.t, regles: rules });
+      }
+    }
+    out.ecarts.sort((a, b) => b.at - a.at); out.ecarts = out.ecarts.slice(0, 12);
+    return out;
   }
 
   /* ---- « Mon compte » : pronos des canaux que je joue + mes propres pronos (historique, joué) ---- */
@@ -571,6 +594,6 @@ App.canaux = (() => {
     const f = [...(e.clipboardData && e.clipboardData.items || [])].map(i => i.kind === 'file' ? i.getAsFile() : null).find(isImg);
     if (f) { e.preventDefault(); setShot(f); }
   });
-  return { openCanal: n => { openedCanal = openedCanal === n ? null : n; }, avecEquipe, quelleEquipe, repair, shotPending: () => pend, shotClear: clearShot, prevHtml, render, play, addOwn, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
+  return { openCanal: n => { openedCanal = openedCanal === n ? null : n; }, avecEquipe, quelleEquipe, repair, shotPending: () => pend, shotClear: clearShot, prevHtml, render, play, addOwn, iaBilan, picks: async () => { const c = await load(); return c.err ? null : c.picks; }, reset: () => { cache = null; } };
 })();
 App.lecteur = (d, texte, at) => globalThis.Lecteur.lireMessage(d, texte, at);

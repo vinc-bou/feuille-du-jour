@@ -15,3 +15,7 @@ cle-api-football.txt
 cle-*.txt
 *.session
 .env
+
+outils/rejeu_regles.json
+outils/rejeu_ia_rapport.json
+outils/rejeu_ia_lignes_rapport.json
