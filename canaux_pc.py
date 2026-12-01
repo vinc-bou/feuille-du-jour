@@ -269,6 +269,7 @@ async def main():
         except Exception:
             pass
     n = 0
+    file_ia = []  # messages rattrapés à étiqueter par l'IA locale, un par un en arrière-plan (Ollama traite une demande à la fois)
     for cid, name in ids.items():
         last = etat.get(str(cid), 0)
         msgs = []
@@ -283,10 +284,18 @@ async def main():
                 continue
             st = await asyncio.to_thread(send, name, text, tok, m.date.timestamp() * 1000, m.id)
             n += 1
+            file_ia.append((name, text, tok, m.date.timestamp() * 1000, m.id))
             log(f'{name} : message rattrapé ({st}) — {text[:60].replace(chr(10), " ")}')
         etat_ecrire(etat)
     if n:
         log(f'{n} message(s) rattrapé(s).')
+
+    async def ia_file(items):
+        for it in items:
+            await asyncio.to_thread(send_ia, *it)
+    if file_ia:
+        asyncio.create_task(ia_file(file_ia))
+        log(f'{len(file_ia)} message(s) rattrapé(s) à étiqueter par l’IA locale (en arrière-plan).')
 
     log('Écoute en cours (lecture seule). Pour arrêter : « Arreter canaux PC.bat ».')
     await client.run_until_disconnected()
