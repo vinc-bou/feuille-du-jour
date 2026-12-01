@@ -38,8 +38,10 @@ def main(target_day=None):
     failed = []
     sports = first.get("sportIds") or list((first.get("sports") or {}).keys())
     if not sports:
+        diag = {k: str(first.get(k))[:300] for k in ("cc", "terms", "notifications", "browser")}
+        diag["events"] = type(first.get("events")).__name__ + ":" + str(len(first.get("events") or []))
         raise RuntimeError("Réponse Winamax sans catalogue de sports (champs : "
-                           + ", ".join(sorted(first)[:40]) + ").")
+                           + ", ".join(sorted(first)[:40]) + "). Détail : " + json.dumps(diag, ensure_ascii=False))
     for sport in map(int, sports):
         try:
             data = first if sport == 1 else page(sport)
