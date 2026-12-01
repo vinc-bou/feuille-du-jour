@@ -736,7 +736,7 @@ App.soccer = (() => {
     try { dos = buildDossier(fx, all, now, global, LH, LA, TH, TA); } catch (e) { console.warn('Dossier du match', e); }
     return {
       dossier: dos,
-      match: fx, sport: 'soccer', comp: lgCfg.name, compId: fx.lg, country: lgCfg.country,
+      match: fx, sport: 'soccer', comp: lgCfg.name, compId: fx.lg, country: lgCfg.country, fem: !!lgCfg.fem,
       lh, la, fh: fhS, p1, pX, p2, conf, bets, market: marketInfo, pure, keyPlayers, factors, tags: [...new Set(tags)], scorers: scorerInfo,
       forms, standings: { h: TH && TH.row, a: TA && TA.row },
       ha: { h: TH && TH.home ? { rank: TH.home.rank, of: TH.home.of, pts: TH.home.pts, gp: TH.home.gp } : null,

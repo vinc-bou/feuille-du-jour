@@ -201,13 +201,14 @@
       // ligne qui n'est QUE « Équipe A - Équipe B » (« CAGLIARI - MILAN AC ») : les deux équipes doivent être celles du match (sinon Milan AC tombait sur Inter Milan - Genoa)
       const dashLine = /^[\p{L}][\p{L}.'’ ]{2,}\s[-–]\s[\p{L}][\p{L}.'’ ]{2,}$/u.test(line.trim());
       // matchs nommés : le plus de noms, puis analysé aujourd'hui, puis le plus proche dans le temps
+      const femMsg = /f[ée]min|women|femmes|\(f\)|\bwsl\b|nwsl|lyonnes|\bliga f\b|premiere ligue|a league women/.test(t), fem = n => (n.a && n.a.fem && !femMsg) ? 1 : 0; // à noms égaux, le match masculin d'abord
       let found = names.map(n => {
         const pos = n.sides.map(ws => { let p = -1; ws.forEach(w => { const m = t.match(wre(w)); if (m && (p < 0 || m.index < p)) p = m.index; }); return p; });
         const hit = pos.map(p => p >= 0), nw = n.sides.reduce((c, ws) => c + ws.filter(w => wre(w).test(t)).length, 0);
         const foot = /buteur|marque|decisif/.test(t) && n.a && n.a.match && n.a.match.sp === 'soccer' ? 1 : 0;
         return { ...n, hit, pos, sc: hit.filter(Boolean).length, nw, foot };
       // ⚽ = match de foot ; « A vs B » = les deux équipes doivent être celles du match (Fribourg vs Twente ≠ Fribourg - Zug en hockey)
-      }).filter(n => n.sc && !(ball && n.a && n.a.match && n.a.match.sp && n.a.match.sp !== 'soccer') && !((vsLine || dashLine) && n.sc < 2)).sort((x, y) => y.sc - x.sc || y.foot - x.foot || y.nw - x.nw || byAi.has(y.i) - byAi.has(x.i) || Math.abs((x.a.match || {}).ts - now) - Math.abs((y.a.match || {}).ts - now));
+      }).filter(n => n.sc && !(ball && n.a && n.a.match && n.a.match.sp && n.a.match.sp !== 'soccer') && !((vsLine || dashLine) && n.sc < 2)).sort((x, y) => y.sc - x.sc || (fem(x) - fem(y)) || y.foot - x.foot || y.nw - x.nw || byAi.has(y.i) - byAi.has(x.i) || Math.abs((x.a.match || {}).ts - now) - Math.abs((y.a.match || {}).ts - now));
       // pas d'équipe nommée : un buteur du jour ? (« Schick @1,55 », « Jackson @2,20 (Aston Villa) »)
       let player = null;
       if (!found.length || /buteur|marque|decisif/.test(tt)) {

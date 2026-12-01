@@ -33,6 +33,13 @@ App.config = {
     { id: 'uefa.champions', name: 'Ligue des champions', country: 'Europe', type: 'euro', on: true },
     { id: 'uefa.europa', name: 'Ligue Europa', country: 'Europe', type: 'euro', on: true },
     { id: 'uefa.europa.conf', name: 'Ligue Conférence', country: 'Europe', type: 'euro', on: true },
+    // Football féminin (proposé par Winamax). fem : les clubs portent le même nom que chez les hommes (Arsenal, Lyon…) -> jamais confondus avec un match masculin
+    { id: 'eng.w.1', name: 'Women’s Super League', country: 'Angleterre', type: 'league', coef: 0.62, fem: true, on: true },
+    { id: 'esp.w.1', name: 'Liga F', country: 'Espagne', type: 'league', coef: 0.60, fem: true, on: true },
+    { id: 'fra.w.1', name: 'Première Ligue', country: 'France', type: 'league', coef: 0.55, fem: true, on: true },
+    { id: 'usa.nwsl', name: 'NWSL', country: 'États-Unis', type: 'league', coef: 0.60, fem: true, on: true },
+    { id: 'aus.w.1', name: 'A-League Women', country: 'Australie', type: 'league', coef: 0.40, fem: true, on: true },
+    { id: 'uefa.wchampions', name: 'Ligue des champions féminine', country: 'Europe', type: 'euro', fem: true, on: true },
     { id: 'fra.coupe_de_france', name: 'Coupe de France', country: 'France', type: 'cup', on: true },
     { id: 'eng.fa', name: 'FA Cup', country: 'Angleterre', type: 'cup', on: true },
     { id: 'eng.league_cup', name: 'League Cup', country: 'Angleterre', type: 'cup', on: true },
