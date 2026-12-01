@@ -208,7 +208,11 @@
         ctxMatch = null;
         continue;
       }
-      const intent = /\b1x\b|\bx2\b|buteur|marque|score|equipes|btts|ldem|nul|draw|double chance|victoire|gagne|vainqueur|win|plus de|moins de|over|under|handicap|decisif|\d[.,]5/.test(tt);
+      const intent = /\b1x\b|\bx2\b|buteur|marque|score|equipes|btts|ldem|nul|draw|double chance|victoire|gagne|vainqueur|\bwin\b|plus de|moins de|over|under|handicap|decisif|\d[.,]5/.test(tt);
+      // commentaire, rappel de résultat ou pub SANS cote : ce n'est pas un pari (« Shelton a gagné en 2 sets, ce qui implique… », « LIEN D'INSCRIPTION »)
+      if (/\b(?:1xbet|betwinner|melbet|stake|linebet|1win|sportybet)\b|as giving/.test(t)) continue; // publicités de bookmakers
+      if (!odd && (/inscription|bonus|code promo|parrain|rejoin|\blien\b|abonn|notre objectif|play and|gagner du temps|valide|bravo|dommage|felicit|\ba gagne\b|\bont gagne\b|\ba perdu\b|\bperdu\b/.test(t)
+        || (t.split(' ').length > 7 && !/^\W*(?:victoire|plus de|moins de|over|under|handicap|nul|double chance|les deux|btts)\b/.test(t)))) { continue; }
       if (found.length && !intent && !odd) { ctxMatch = found[0]; continue; } // ligne-titre : « Bayern - Cologne »
       // sans match nommé ni cote, une ligne n'est un pari que si elle le dit elle-même (pas seulement par sa rubrique)
       if (!found.length && !player && odd && /\bvs?\b|\s[-–]\s\S.*@|\([^)]{3,}\)/.test(line)) { legs.push({ line, q: tt, odd, v: 'nr', why: 'match non analysé par l’app' }); continue; }
@@ -328,7 +332,7 @@
       else { leg.v = 'non'; leg.why = b.p * odd - 1 > 0 ? `avantage trop mince : il faudrait ${odx(mo)}` : `l’app ne voit pas de valeur (juste ${odx(fair)})`; }
       legs.push(leg);
     }
-    if (!legs.length && /(@|cote|\d[.,]\d{2})/i.test(texte)) legs.push({ line: String(texte).split('\n')[0].slice(0, 80), v: 'nr', why: 'match introuvable dans l’analyse du jour' });
+    if (!legs.length && /(@|cote|\d[.,]\d{2})/i.test(texte) && !/1xbet|betwinner|melbet|stake|linebet|1win|sportybet|code promo|inscription/i.test(texte)) legs.push({ line: String(texte).split('\n')[0].slice(0, 80), v: 'nr', why: 'match introuvable dans l’analyse du jour' });
     return legs;
   }
   const GENERIC = /^(joueur|player|buteur|decisif|marque|passe|pari|prono|un|une|le|la|les|nouveau|team|equipe|match)$/;
