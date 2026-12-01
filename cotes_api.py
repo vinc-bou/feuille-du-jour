@@ -164,7 +164,8 @@ PS_MONTH, PS_RESERVE = 500, 12          # 500 requêtes par mois, on garde une p
 OA_RESERVE = 6
 # sport de l'app -> sport PulseScore
 PS_SPORT = {'soccer': 'soccer', 'basket': 'basketball', 'tennis': 'tennis', 'hockey': 'ice-hockey',
-            'rugby': 'rugby-union', 'handball': 'handball', 'volley': 'volleyball'}
+            'rugby': 'rugby-union', 'handball': 'handball', 'volley': 'volleyball',
+            'snooker': 'snooker', 'nfl': 'american-football', 'ncaa': 'american-football'}  # NFL et NCAA : même flux, séparés par le nom de la ligue (lab_sport)
 # ligue de l'app (ESPN) -> championnat The Odds API (complément pour les matchs que PulseScore n'a pas)
 OA_LG = {'fra.1': 'soccer_france_ligue_one', 'fra.2': 'soccer_france_ligue_two', 'eng.1': 'soccer_epl', 'eng.2': 'soccer_efl_champ',
          'esp.1': 'soccer_spain_la_liga', 'ita.1': 'soccer_italy_serie_a', 'ger.1': 'soccer_germany_bundesliga',
@@ -227,6 +228,28 @@ def person_sim(a, b):
     if a[-1] != b[-1] and difflib.SequenceMatcher(None, a[-1], b[-1]).ratio() < 0.85:
         return 0
     return 1 if a[0][0] == b[0][0] else 0.7
+
+
+def lab_sport(sp, e):
+    """Le flux « football américain » mélange NFL et NCAA : on les sépare d'après le nom de la ligue."""
+    if sp in ('nfl', 'ncaa'):
+        return 'ncaa' if 'ncaa' in norm(str(e.get('league') or '')).replace(' ', '') or 'college' in norm(str(e.get('league') or '')) else 'nfl'
+    return sp
+
+
+def snooker_sim(a, b):
+    """Flashscore écrit « Allen M. » / « Zhao X. » ; Winamax « Mark Allen » / « Zhao Xintong » : nom de famille présent + initiale d'un autre mot."""
+    A, B = norm(a).split(), norm(b).split()
+    if not A or not B:
+        return 0
+    ini = [w for w in A if len(w) == 1]
+    fam = [w for w in A if len(w) > 1]
+    if not fam:
+        return 0
+    if not all(any(w == x or difflib.SequenceMatcher(None, w, x).ratio() >= 0.85 for x in B) for w in fam):
+        return 0
+    rest = [x for x in B if not any(x == w for w in fam)]
+    return 1 if (not ini or any(x[0] == ini[0] for x in rest)) else 0.3
 
 
 def fl(x):
@@ -378,7 +401,9 @@ def associate(d, events):
         for i, e in enumerate(events):
             if e['s'] != a['sport'] or abs(e['t'] - ts) > tol:
                 continue
-            f = person_sim if person else sim
+            f = snooker_sim if a['sport'] == 'snooker' else person_sim if person else sim
+            if a['sport'] == 'snooker':
+                person = True
             sh, sa = f(h, e['h']), f(aw, e['a'])
             swap = False
             if person:  # tennis : l'ordre des joueurs peut être inversé
@@ -427,6 +452,8 @@ def releve(force=False):
     else:
         print('Analyse de la nuit absente : relevé de tous les sports.')
         need = {s: end.timestamp() * 1000 for s in PS_SPORT}
+    if 'ncaa' in need:  # NCAA et NFL sont relevés ensemble (un seul flux)
+        need['nfl'] = max(need.get('nfl', 0), need.pop('ncaa'))
     q = month_quota(now)
     events, log, complete = [], [], True
     done = set(old.get('done', [])) if old.get('day') == day and not force else set()
@@ -442,7 +469,7 @@ def releve(force=False):
     try:
       if key:
         H = {'X-Secret': key}
-        order = [s for s in ('tennis', 'hockey', 'rugby', 'handball', 'volley', 'basket', 'soccer') if s in need]
+        order = [s for s in ('tennis', 'hockey', 'rugby', 'handball', 'volley', 'basket', 'snooker', 'nfl', 'soccer') if s in need]
         order = order[:-1] + ['soccer'] if 'soccer' in order else order
         for sp in order:
             if sp in done:
@@ -476,7 +503,7 @@ def releve(force=False):
                     if max(t0 - 3600000, time.time() * 1000) <= t < t1 and e.get('home') and e.get('away') and not e.get('live'):
                         o = ps_keys(sp, e)
                         if o:
-                            events.append({'s': sp, 'h': e['home'], 'a': e['away'], 't': int(t), 'lg': e.get('league'),
+                            events.append({'s': lab_sport(sp, e), 'h': e['home'], 'a': e['away'], 't': int(t), 'lg': e.get('league'),
                                            'c': e.get('country'), 'src': 'ps', 'o': o})
                   except Exception as x:  # un match mal formé ne fait pas perdre les autres
                     log.append(f'PulseScore {sp} : match ignoré ({x})')
@@ -532,7 +559,7 @@ def releve(force=False):
                 o = oa_keys(sp, e, bk)
                 if o:
                     t = datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')).timestamp() * 1000
-                    events.append({'s': sp, 'h': e['home_team'], 'a': e['away_team'], 't': int(t), 'lg': lg, 'src': 'oa', 'o': o})
+                    events.append({'s': lab_sport(sp, e), 'h': e['home_team'], 'a': e['away_team'], 't': int(t), 'lg': lg, 'src': 'oa', 'o': o})
         ids = associate(d, events)
     log.append(f"The Odds API : {oa_used} crédits, reste {q.get('oa_left')}")
     json.dump(q, open(QUOTA, 'w', encoding='utf-8'))
@@ -769,10 +796,11 @@ def cloture():
     if not key or spare < 1 or today_close >= CLOSE_MAX_DAY:
         print(f'Relevé de clôture sauté (budget : reste {spare}, déjà {today_close} aujourd\'hui).')
         return
-    sports = sorted({b['sport'] for b in soon})
+    fam = lambda s: 'nfl' if s == 'ncaa' else s  # NFL et NCAA : un seul flux
+    sports = sorted({fam(b['sport']) for b in soon})
     events, used = [], 0
     for sp in sports:
-        last = max(b['ts'] for b in soon if b['sport'] == sp)
+        last = max(b['ts'] for b in soon if fam(b['sport']) == sp)
         for page in (1, 2):
             if used >= min(spare, CLOSE_MAX_DAY - today_close):
                 break
@@ -788,7 +816,7 @@ def cloture():
                 if not e.get('live') and e.get('home'):
                     o = ps_keys(sp, e)
                     if o:
-                        events.append({'s': sp, 'h': e['home'], 'a': e['away'], 't': int(t), 'src': 'ps', 'o': o})
+                        events.append({'s': lab_sport(sp, e), 'h': e['home'], 'a': e['away'], 't': int(t), 'src': 'ps', 'o': o})
             lt = max((datetime.fromisoformat(e['startTime'].replace('Z', '+00:00')).timestamp() * 1000 for e in ev), default=0)
             if lt >= last or not j.get('hasNextPage'):
                 break
@@ -869,7 +897,7 @@ def suivi():
         for b in d.get('top', []) + [x['bet'] for x in d.get('app') or []]:
             if b['ts'] > ms + 30 * 60000:
                 cnt[b['sport']] = cnt.get(b['sport'], 0) + 1
-        order = [sp for sp, _ in sorted(cnt.items(), key=lambda x: -x[1]) if sp in PS_SPORT]
+        order = list(dict.fromkeys('nfl' if sp == 'ncaa' else sp for sp, _ in sorted(cnt.items(), key=lambda x: -x[1]) if sp in PS_SPORT))
     else:
         order = ['soccer', 'basket', 'tennis']
     t0, t1 = max(start.timestamp() * 1000 - 3600000, ms), end.timestamp() * 1000
@@ -889,7 +917,7 @@ def suivi():
                 if t0 <= t < t1 and e.get('home') and e.get('away') and not e.get('live'):
                     o = ps_keys(sp, e)
                     if o:
-                        events.append({'s': sp, 'h': e['home'], 'a': e['away'], 't': int(t), 'lg': e.get('league'), 'c': e.get('country'), 'src': 'ps', 'o': o})
+                        events.append({'s': lab_sport(sp, e), 'h': e['home'], 'a': e['away'], 't': int(t), 'lg': e.get('league'), 'c': e.get('country'), 'src': 'ps', 'o': o})
             if not j.get('hasNextPage'):
                 break
     q['ps'] += used
