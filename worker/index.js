@@ -243,6 +243,17 @@ async function api(req, env, me, path, ctx) {
     await putUser(env, me.id, u);
     return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json', ...SEC, 'Set-Cookie': await cookieFor(env, me.id, u.v) } });
   }
+  if (path === 'api/erreurs' && me.admin) { // journal d'erreurs : lecture, et nettoyage (?reglees=1 : seulement les réglées)
+    const ks = (await env.DB.list({ prefix: 'e:', limit: 500 })).keys, out = [];
+    for (const k of ks) { const v = await env.DB.get(k.name, 'json'); if (v) out.push(v); }
+    if (req.method === 'DELETE') {
+      const seul = new URL(req.url).searchParams.get('reglees') === '1';
+      for (const v of out) if (!seul || v.resolu) await env.DB.delete(v.id);
+      return json({ ok: true });
+    }
+    out.sort((a, b) => (b.dernier || 0) - (a.dernier || 0));
+    return json({ erreurs: out });
+  }
   if (path === 'api/canaux' && me.admin && req.method === 'GET') { // derniers messages reçus des canaux (plus récents d'abord)
     const ks = (await env.DB.list({ prefix: 'c:', limit: 1000 })).keys;
     const out = [];
@@ -369,6 +380,35 @@ async function matchSoon(env) {
     const a = d.analyses[i];
     return a && ['soccer', 'tennis'].includes(a.sport) && a.match.ts - 80 * 60e3 <= now && now <= a.match.ts + 20 * 60e3;
   });
+}
+
+/* Journal d'erreurs (Réglages, administrateur). Chaque source (téléphone, PC, GitHub, Worker) signale ses pannes ici :
+   POST /erreur avec le jeton CANAL_TOKEN et {source, titre, detail} ; {source, ok:true} marque les pannes de cette source comme réglées.
+   Une même panne répétée n'ajoute pas de ligne : elle compte (n) et garde la première et la dernière date. Conservé 60 jours. */
+async function trace(env, source, titre, detail) {
+  if (!env.DB) return;
+  source = String(source || '?').slice(0, 40); titre = String(titre || '').slice(0, 160); detail = String(detail || '').slice(0, 600);
+  const id = 'e:' + hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(source + '\n' + titre)))).slice(0, 16);
+  const cur = await env.DB.get(id, 'json'), now = Date.now();
+  const ouvert = cur && !cur.resolu;
+  await env.DB.put(id, JSON.stringify({ id, source, titre, detail, premier: ouvert ? cur.premier : now, dernier: now, n: ouvert ? cur.n + 1 : 1, resolu: null }), { expirationTtl: 60 * 864e2 });
+}
+async function erreur(req, env) {
+  const tok = req.headers.get('X-Canal-Token') || '';
+  if (!env.CANAL_TOKEN || !env.DB || !same(tok, env.CANAL_TOKEN)) return json({ err: 'refusé' }, 403);
+  let b = null;
+  try { b = JSON.parse(await req.text()); } catch (e) { return json({ err: 'JSON attendu' }, 400); }
+  if (!b || !b.source) return json({ err: 'source manquante' }, 400);
+  if (b.ok) { // la source fonctionne de nouveau : ses pannes ouvertes sont marquées réglées
+    let n = 0;
+    for (const k of (await env.DB.list({ prefix: 'e:', limit: 500 })).keys) {
+      const v = await env.DB.get(k.name, 'json');
+      if (v && !v.resolu && v.source === String(b.source).slice(0, 40)) { v.resolu = Date.now(); await env.DB.put(k.name, JSON.stringify(v), { expirationTtl: 30 * 864e2 }); n++; }
+    }
+    return json({ ok: true, reglees: n });
+  }
+  await trace(env, b.source, b.titre, b.detail);
+  return json({ ok: true });
 }
 
 /* Cerveau É11 : réception des messages des canaux Telegram envoyés par le téléphone Android (MacroDroid lit la
@@ -579,11 +619,12 @@ export default {
       Object.entries(SEC).forEach(([k, v]) => out.headers.set(k, v));
       return out;
     }
+    if (url.pathname === '/erreur' && req.method === 'POST') return erreur(req, env); // PC, téléphone, GitHub -> journal d'erreurs
     if (url.pathname === '/canal' && req.method === 'POST') return canal(req, env, ctx); // téléphone (MacroDroid) -> pronos des canaux
     if (url.pathname === '/invitation') return invitation(req, env, url);
     const me = await session(req, env).catch(() => null);
     if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
-    if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1), ctx).catch(e => { console.error(e); return json({ err: 'Erreur du serveur, réessayez.' }, 500); });
+    if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1), ctx).catch(e => { console.error(e); ctx.waitUntil(trace(env, 'serveur', url.pathname + ' : ' + (e && e.message || e), String(e && e.stack || '')).catch(() => {})); return json({ err: 'Erreur du serveur, réessayez.' }, 500); });
     let path;
     try { path = decodeURIComponent(url.pathname).replace(/^\/+/, ''); } catch (e) { return new Response('Adresse invalide', { status: 400, headers: SEC }); }
     if (path === '') path = 'index.html';

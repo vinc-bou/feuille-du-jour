@@ -103,6 +103,17 @@ def token():
     return open(p, encoding='utf-8').read().strip()
 
 
+def signaler(titre, detail=''):
+    """Journal d'erreurs de l'app (Réglages, administrateur) : ne doit jamais gêner l'écoute."""
+    try:
+        req = urllib.request.Request(WORKER.rsplit('/', 1)[0] + '/erreur', method='POST',
+                                     data=json.dumps({'source': 'canaux-pc', 'titre': titre[:160], 'detail': detail[:500]}).encode('utf-8'),
+                                     headers={'X-Canal-Token': token(), 'Content-Type': 'application/json'})
+        urllib.request.urlopen(req, timeout=10).read()
+    except BaseException:
+        pass
+
+
 ETAT = os.path.join(HERE, 'resultats', 'canaux-pc-etat.json')  # dernier message transmis de chaque canal
 
 
@@ -322,6 +333,7 @@ if __name__ == '__main__':
             raise
         except Exception as e:
             log(f'Erreur : {e!r}')
+            signaler('Écoute des canaux interrompue', repr(e))
         if one_shot:
             break
         # la connexion a lâché (veille, coupure) : on relance l'écoute au lieu de s'arrêter
