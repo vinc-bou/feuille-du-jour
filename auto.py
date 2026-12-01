@@ -121,9 +121,10 @@ def main():
             importer_programme(jour)
     except Exception as exc:
         log(f'Import Winamax du {jour} impossible : {exc}')
-        if not programme_du_jour():
-            raise RuntimeError(f'Aucun programme Winamax disponible pour le {jour}') from exc
-        log(f'Analyse avec le programme Winamax du {jour} déjà importé.')
+        if programme_du_jour():
+            log(f'Analyse avec le programme Winamax du {jour} déjà importé.')
+        else:
+            log(f'Programme public indisponible pour le {jour} ; analyse avec les sources sportives habituelles.')
     profile = os.path.join(ROOT, 'profil-auto')
     # base du navigateur invisible remise à zéro à chaque analyse : l'historique accumulé dans ce profil (jamais lu par personne)
     # finissait par bloquer l'analyse (journée du 14/11 : 3 tentatives sans résultat, alors qu'un profil neuf met 35 s)

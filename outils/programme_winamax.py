@@ -36,7 +36,11 @@ def main(target_day=None):
     rows = {e["id"]: e for e in previous.get("ev", []) if previous.get("day") == day}
     first = page(1)
     failed = []
-    for sport in first["sportIds"]:
+    sports = first.get("sportIds") or list((first.get("sports") or {}).keys())
+    if not sports:
+        raise RuntimeError("Réponse Winamax sans catalogue de sports (champs : "
+                           + ", ".join(sorted(first)[:40]) + ").")
+    for sport in map(int, sports):
         try:
             data = first if sport == 1 else page(sport)
             for m in data["matches"].values():
