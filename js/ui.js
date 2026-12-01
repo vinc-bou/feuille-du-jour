@@ -204,22 +204,22 @@
   function homeAlerts(r) {
     const list = alertsFor(r).filter(al => al.kickoff * 1000 > Date.now() - 2 * 3600000); // match pas encore fini
     if (!list.length) return '';
-    return list.map(al => {
+    const rows = list.map(al => {
       const concerned = r.top.filter(b => sameMatch(al, b) && (al.bets || []).includes(b.label));
       const others = r.top.filter(b => sameMatch(al, b) && !concerned.includes(b));
-      return `<section class="card alcard fade" data-almatch="${alMatch(al, r)}" title="Voir le match"><div class="cardh"><span class="aldot">!</span>Alerte compo<span class="r">${d.hm(al.kickoff * 1000)} · ${esc(al.match)} › </span></div>
-        <p>${esc(al.text)}</p>
-        ${concerned.length ? `<div class="alb">Paris de la sélection concernés : ${concerned.map(b => `<button class="pill on" data-openbet="${esc(b.id)}">${esc(App.fr.label(b.label))} · ${t.pct(b.p)} ›</button>`).join('')}</div>` : (al.bets || []).length ? `<div class="alb">Paris visés par l’alerte : ${al.bets.map(esc).join(' · ')}</div>` : ''}
-        ${!concerned.length && others.length ? `<div class="alb" style="margin-top:8px">Sur ce match dans la sélection : ${others.map(b => `<button class="pill" data-openbet="${esc(b.id)}">${esc(App.fr.label(b.label))} · ${t.pct(b.p)} ›</button>`).join('')}</div>` : ''}
-        <div class="alw">À vérifier avant de jouer : la fiabilité a été calculée avec l’équipe habituelle.</div></section>`;
+      const pills = (concerned.length ? concerned : others).map(b => `<button class="pill${concerned.length ? ' on' : ''}" data-openbet="${esc(b.id)}">${esc(App.fr.label(b.label))} · ${t.pct(b.p)} ›</button>`).join('');
+      const cible = !concerned.length && (al.bets || []).length ? `<span class="alcible">vise : ${al.bets.map(esc).join(' · ')}</span>` : '';
+      return `<div class="alrow" data-almatch="${alMatch(al, r)}" title="Voir le match"><span class="alh"><b>${d.hm(al.kickoff * 1000)}</b> ${esc(al.match)}</span> <span class="alt">${esc(al.text)}</span> ${cible}${pills ? `<span class="alp">${concerned.length ? 'Sélection concernée :' : 'Dans la sélection :'} ${pills}</span>` : ''}</div>`;
     }).join('');
+    const nb = list.filter(al => r.top.some(b => sameMatch(al, b) && (al.bets || []).includes(b.label))).length;
+    return `<section class="card alsum fade"><details${list.length <= 2 ? ' open' : ''}><summary><span class="aldot">!</span><b>${list.length} alerte${list.length > 1 ? 's' : ''} de composition</b>${nb ? ` <span class="alnb">dont ${nb} touchant la sélection</span>` : ''}<span class="alhint"> · à vérifier avant de jouer</span></summary>${rows}</details></section>`;
   }
   async function pollAlerts() {
     try {
       let res = await fetch('/api/alerts', { cache: 'no-store' }).catch(() => null);
       if (!res || !res.ok || !(res.headers.get('content-type') || '').includes('json')) res = await fetch('en-ligne/alertes.json', { cache: 'no-store' });
       if (!res.ok) return;
-      const list = await res.json();
+      const vu = new Set(), list = (await res.json()).filter(al => { const k = (al.match_id || al.match) + '|' + al.text; return vu.has(k) ? false : (vu.add(k), true); }); // la même alerte n'est montrée qu'une fois
       if (JSON.stringify(list) !== JSON.stringify(state.alerts)) { state.alerts = list; if ((state.tab === 'top' || state.tab === 'home') && state.result) render(); }
     } catch (e) { /* serveur local absent */ }
   }
