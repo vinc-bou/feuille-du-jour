@@ -440,14 +440,21 @@ App.engine = (() => {
   // Martingale (ui.js martWallet) : ses candidats viennent de TOUS les paris analysés, comme les paris principaux de la
   // Sélection (cote entre le mini et le maxi des Réglages, Winamax relevée sinon cote juste), confiance haute, un par match ; gardés dans l'historique
   // avant le coup d'envoi (drapeau mart) pour que le choix soit fait sans connaître le résultat.
+  const MART_FIRST_MIN = 1.05; // cote plancher du premier pari de la martingale
   function martPicks(all, now, M) {
     M = M || { min: 1.40, max: 99 };
     // cote réellement payée : Winamax relevée, sinon estimation prudente (même calcul que le portefeuille, ui.estOdd)
     const odd = b => b.wx || (App.cotes.factor('safe', b.settle && b.settle.k) || SAFE_F) / b.p;
     const best = new Map();
-    (all || []).filter(b => b && b.a && b.p > 0 && b.ts > now + 5 * 60000 && (b.conf || 0) >= 0.7 && odd(b) >= M.min - 1e-9 && odd(b) <= M.max + 1e-9
-      && b.a.analysisType !== 'marche' && !(b.notes || []).includes('Match piège') && App.winamax.betOk(b))
-      .forEach(b => { const k = b.ref && b.ref.id; const o = best.get(k); if (!o || b.p > o.p) best.set(k, b); });
+    // le PREMIER pari de la journée est le plus tôt, même sous la cote mini (plancher 1,05) : plus il est tôt, plus il reste de paris
+    // pour la suite de la martingale. Les paris sous la cote mini ne sont gardés que s'ils passent avant le premier pari ordinaire.
+    const base = b => b && b.a && b.p > 0 && b.ts > now + 5 * 60000 && (b.conf || 0) >= 0.7 && odd(b) <= M.max + 1e-9
+      && b.a.analysisType !== 'marche' && !(b.notes || []).includes('Match piège') && App.winamax.betOk(b);
+    const pool = (all || []).filter(b => base(b) && odd(b) >= MART_FIRST_MIN - 1e-9);
+    const reg = pool.filter(b => odd(b) >= M.min - 1e-9), low = pool.filter(b => odd(b) < M.min - 1e-9);
+    const firstReg = reg.reduce((m, b) => Math.min(m, b.ts), Infinity);
+    const early = low.filter(b => b.ts < firstReg).sort((a, b) => a.ts - b.ts || b.p - a.p).slice(0, 6);
+    reg.concat(early).forEach(b => { const k = b.ref && b.ref.id; const o = best.get(k); if (!o || b.p > o.p) best.set(k, b); });
     return [...best.values()];
   }
 

@@ -1002,11 +1002,11 @@
   /* Martingale : objectif +1 % du solde du matin chaque jour. Premier pari = le plus tôt de la journée parmi la
      Sélection (confiance haute, cote ≥ 1,40) ; s'il perd, pari suivant commençant après la fin du match perdu (2 h 30),
      mise = (objectif + pertes du jour) / (cote − 1), jamais plus que le solde ; au plus 4 paris par jour. */
-  const MART = { GOAL: 0.01, MAXN: 4, MINODD: 1.40, MAXODD: 99, GAP: 2.5 * 3600000 }; // cotes et nombre de paris : Réglages (martCfg)
+  const MART = { GOAL: 0.01, FIRST_MIN: 1.05, MAXN: 4, MINODD: 1.40, MAXODD: 99, GAP: 2.5 * 3600000 }; // cotes et nombre de paris : Réglages (martCfg)
   const martOdds = () => MART.MAXODD < 50 ? `cote entre ${t.num(MART.MINODD, 2)} et ${t.num(MART.MAXODD, 2)}` : `cote ≥ ${t.num(MART.MINODD, 2)}`;
   const martCfg = c => { if (c) { MART.MINODD = c.min; MART.MAXODD = c.max; MART.MAXN = c.n; } };
   function martWallet(allBets) {
-    const ok = v => v.type === 'B' && v.bet && (v.mart || !v.extra) && !v.manual && !v.src && (v.bet.conf || 0) >= 0.7 && estOdd(v) >= MART.MINODD - 1e-9 && estOdd(v) <= MART.MAXODD + 1e-9;
+    const ok = v => v.type === 'B' && v.bet && (v.mart || !v.extra) && !v.manual && !v.src && (v.bet.conf || 0) >= 0.7 && estOdd(v) >= MART.FIRST_MIN - 1e-9 && estOdd(v) <= MART.MAXODD + 1e-9;
     const days = Object.entries(groupBy(allBets.filter(ok), v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
     const now = Date.now(), today = d.window(0).key, r2 = x => Math.round(x * 100) / 100;
     let bank = APP_START, staked = 0, inPlay = 0, note = '';
@@ -1017,6 +1017,7 @@
       let g = 0, losses = 0, n = 0, after = -Infinity, end = '';
       for (const v of l.sort((a, b) => a.bet.ts - b.bet.ts || b.bet.p - a.bet.p)) {
         if (v.bet.ts < after) continue;
+        if (n === 0 && !losses ? false : estOdd(v) < MART.MINODD - 1e-9) continue; // sous la cote mini : seulement pour le premier pari
         if (n >= MART.MAXN) { end = 'max'; break; }
         const odd = estOdd(v), avail = start + g;
         if (avail < 1) { end = 'vide'; break; }
@@ -1143,7 +1144,7 @@
       recap: 'Au plus 3 « bonnes cotes » et 3 « sûrs » par jour, seulement si sa probabilité multipliée par la <b>vraie cote Winamax</b> du matin dépasse 1,05. Sans avantage, elle ne joue pas. Jamais un match commencé, un match piège ou un match analysé seulement par les cotes.' },
     mart: { n: 'Martingale', f: martWallet, get d() { return `Vise +1 % par jour, jusqu’à ${MART.MAXN} pari${MART.MAXN > 1 ? 's' : ''} pour y arriver`; },
       get empty() { return `La martingale démarre dès qu’un pari est éligible (confiance haute, ${martOdds()}).`; },
-      get recap() { return `Chaque jour, objectif <b>+1 % du solde du matin</b>. Premier pari : le <b>plus tôt de la journée</b> dans la Sélection (confiance haute, ${martOdds()}). S’il perd, l’app prend le pari suivant qui commence après la fin du match perdu et mise de quoi <b>effacer la perte et gagner le 1 %</b> : mise = (objectif + pertes du jour) ÷ (cote − 1), jamais plus que le solde. Dès qu’un pari gagne, la journée s’arrête ; après <b>${MART.MAXN} pari${MART.MAXN > 1 ? 's' : ''} perdu${MART.MAXN > 1 ? 's' : ''}</b>, la journée est perdue et tout repart de zéro le lendemain. Simulation : ce n’est pas un conseil de jeu (≈ : cote estimée). Cotes et nombre de paris : <b>Réglages &gt; Martingale</b>.`; } }
+      get recap() { return `Chaque jour, objectif <b>+1 % du solde du matin</b>. Premier pari : le <b>plus tôt de la journée</b> (confiance haute, cote ≥ ${t.num(MART.FIRST_MIN, 2)} : sa cote peut être sous le minimum). Les suivants : ${martOdds()}. S’il perd, l’app prend le pari suivant qui commence après la fin du match perdu et mise de quoi <b>effacer la perte et gagner le 1 %</b> : mise = (objectif + pertes du jour) ÷ (cote − 1), jamais plus que le solde. Dès qu’un pari gagne, la journée s’arrête ; après <b>${MART.MAXN} pari${MART.MAXN > 1 ? 's' : ''} perdu${MART.MAXN > 1 ? 's' : ''}</b>, la journée est perdue et tout repart de zéro le lendemain. Simulation : ce n’est pas un conseil de jeu (≈ : cote estimée). Cotes et nombre de paris : <b>Réglages &gt; Martingale</b>.`; } }
   };
   const sgn = x => (x >= 0 ? '+' : '') + euro(x);
   function walletHtml(allBets) {
