@@ -275,12 +275,19 @@
   const isMet = id => !!(state.live[id] || {}).met;
   const scoreOf = x => App.engine.liveScore(x);
   const appIds = () => new Set(((state.result && state.result.app) || []).map(x => x.id));
-  function liveBets(r) {
+  function startedBets(r) {
     if (!r || r.replay) return [];
     const now = Date.now(), seen = new Set();
     return [...r.top, ...(r.started || []), ...(r.app || []).map(x => x.b), ...r.all].filter(b => b && b.ts <= now && b.ts > now - 24 * 3600000 && !seen.has(b.id) && seen.add(b.id));
   }
   let liveBusy = false;
+  function liveBets(r) {
+    return startedBets(r).filter(b => {
+      const match = liveByMatch.get(matchKey(b.ref));
+      const bet = state.live[b.id];
+      return bet?.st !== 'post' && (match?.st ?? bet?.st) === 'in';
+    });
+  }
   // buteurs dont le match a commencé (ou fini depuis moins de 6 h) : suivis seulement dans l'onglet Buteurs
   /* Visage d'un joueur : photo ESPN ; si ESPN n'en a pas, recherche du joueur dans TheSportsDB (photo détourée), gardée en mémoire ;
      sinon on garde le cercle avec sa silhouette. */
@@ -311,7 +318,7 @@
   async function pollLive() {
     // paris joués (Mon compte, canaux, portefeuille) en cours de match : suivis aussi, même hors de la sélection du jour
     const histLive = (await App.db.all('history').catch(() => [])).flatMap(([, v]) => v.type === 'B' ? [v.bet] : v.legs || []).filter(b => b?.ref && b.ts <= Date.now() && b.ts > Date.now() - 24 * 3600000);
-    const bets = liveBets(state.result), covered = new Set(bets.map(b => matchKey(b.ref)));
+    const bets = startedBets(state.result), covered = new Set(bets.map(b => matchKey(b.ref)));
     const fixtures = (state.result?.replay ? [] : state.result?.analyses || []).filter(a => a?.match && !covered.has(matchKey(a.match)) && a.match.ts <= Date.now() && a.match.ts > Date.now() - 86400000).map(a => ({id:'fixture:'+matchKey(a.match),ref:a.match,ts:a.match.ts,sport:a.sport,matchName:[a.match.h?.name,a.match.a?.name].join(' - ')}));
     const seenL = new Set(), list = [...bets,...histLive,...fixtures].filter(b => !seenL.has(b.id) && seenL.add(b.id));
     if (!list.length || liveBusy || document.hidden) return;
@@ -350,7 +357,7 @@
     const mine = list.filter(b => state.played.has(b.id)).length;
     if (state.liveMine) list = list.filter(b => state.played.has(b.id));
     const bar = `<div class="filters"><label class="chk"><input type="checkbox" id="liveMine" ${state.liveMine ? 'checked' : ''}> Seulement mes paris joués (${mine})</label></div>`;
-    if (!list.length) return bar + `<div class="empty">${state.liveMine ? 'Aucun de vos paris joués n’a commencé.' : 'Aucun match de la sélection n’a encore commencé.'}<br>Les pronostics apparaissent ici dès le coup d’envoi, avec le score mis à jour chaque minute.</div>`;
+    if (!list.length) return bar + `<div class="empty">${state.liveMine ? 'Aucun de vos paris joués n’est en cours.' : 'Aucun match de la sélection en cours.'}<br>Les scores sont actualisés chaque minute.</div>`;
     const rank = b => { const l = state.live[b.id]; return !l ? 1 : l.st === 'in' ? 0 : l.result ? 2 : 1; };
     list.sort((a, b) => rank(a) - rank(b) || a.ts - b.ts);
     const status = b => {
@@ -599,8 +606,8 @@
       small.forEach(b => { b.vr = '·'; });
     }
     let html = r.replay ? replaySummary(r) : renderAlerts(r);
-    const nLive = r.replay ? 0 : liveBets(r).length;
-    if (nLive) html += `<p class="warn" style="color:var(--text)"><a href="#" data-gotab="live" style="color:var(--accent)">${nLive} match${nLive > 1 ? 's' : ''} de la sélection en cours ou terminé${nLive > 1 ? 's' : ''} : voir l’onglet En direct</a></p>`;
+    const nLive = new Set(liveBets(r).map(b => matchKey(b.ref) || b.matchName)).size;
+    if (nLive) html += `<p class="warn" style="color:var(--text)"><a href="#" data-gotab="live" style="color:var(--accent)">${nLive} match${nLive > 1 ? 's' : ''} de la sélection en cours : voir l’onglet En direct</a></p>`;
     html += renderSurprises(r);
     if (r.warnings.length) html += `<p class="warn">${r.warnings.map(esc).join(' · ')}</p>`;
     if (r.extras && !r.extras.ok) html += `<p class="warn">Données ouvertes inactives (xG, arbitres, transferts) : ouvrez l'app avec Lancer.bat pour en profiter.</p>`;
