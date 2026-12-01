@@ -1294,8 +1294,7 @@
     let html = `<div class="seg hseg">${PERIODS.map(([k, l]) => `<button data-hper="${k}" class="${per === k || (per === 'day' && k === 'cal') ? 'on' : ''}">${l}</button>`).join('')}</div>`;
     if (per === 'wallet') return html + walletHtml(allBets) + allInHtml(allBets);
     if (per === 'cal') return html + calendarHtml(allBets.filter(v => !v.extra));
-    html += await clvHtml();
-    html += await labHtml();
+    // « cote du matin contre cote finale », « ce que l'app a appris », laboratoire : suivi interne -> Réglages, administrateur seulement
 
     const [from, to, label] = periodRange(per);
     const inP = v => v.day >= from && v.day <= to;
@@ -1485,7 +1484,7 @@ ${App.compte.html()}
           <select data-mart="n">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}" ${n === S.mart.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <div class="muted" style="margin-top:4px">Les cotes s’appliquent aux paris gardés à partir de la prochaine analyse ; le nombre de paris recalcule tout le compte. Une cote basse rend les mises de rattrapage très grosses.</div>
       </fieldset>
-      ${App.suivi && App.suivi.admin() ? `<fieldset class="suivi-admin" style="grid-column:1/-1"><legend>Suivi de l’app (visible par l’administrateur seulement)</legend>${await App.suivi.html().catch(() => '')}</fieldset>` : ''}
+      ${App.suivi && App.suivi.admin() ? `<fieldset class="suivi-admin" style="grid-column:1/-1"><legend>Suivi de l’app (visible par l’administrateur seulement)</legend>${await App.suivi.html().catch(() => '')}${await clvHtml().catch(() => '')}${await labHtml().catch(() => '')}</fieldset>` : ''}
       <fieldset><legend>Winamax</legend>
         <div>L’app ne garde que les compétitions et les types de paris proposés par Winamax (liste du 8 novembre, fichier winamax.json). Les grands championnats suivis en détail sont toujours gardés.</div>
         ${state.result && (state.result.horsWinamax || []).length ? `<div class="muted" style="margin-top:8px">Écartées pour ce jour (pas sur Winamax) : ${state.result.horsWinamax.map(esc).join(' · ')}</div><div class="muted" style="margin-top:6px">Une compétition proposée par Winamax se trouve dans cette liste ? Dites-le, elle sera ajoutée.</div>` : ''}
