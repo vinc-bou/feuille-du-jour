@@ -2,6 +2,7 @@
 # Programme Winamax depuis le téléphone (adresse française) : relève, puis publie sur GitHub.
 # Jeton GitHub (limité à ce dépôt, Contents : lecture/écriture) dans ~/.fdj_token
 set -u
+python3 -c "import tzdata" 2>/dev/null || pip install -q tzdata
 REPO="vinc-bou/feuille-du-jour"
 API="https://api.github.com/repos/$REPO/contents"
 TOK="$(cat "$HOME/.fdj_token" 2>/dev/null)"
