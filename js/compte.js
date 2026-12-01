@@ -30,14 +30,19 @@ App.compte = (() => {
       try { list = await call('/api/comptes', 'GET'); } catch (e) { /* rien */ }
       h += `<p class="muted" style="margin:10px 0 6px">Comptes (${list.length}) :</p>` + (list.length ? list.map(u => `<div class="acct-row"><b>${esc(u.id)}</b>${u.profil ? ` <span>${esc(u.profil.pseudo)} · ${esc(u.profil.age)} ans · ${esc(u.profil.region || '')}${u.profil.club ? ' · ' + esc(u.profil.club.name) : ''}${u.profil.mail ? ' · ' + esc(u.profil.mail) : ''}</span>` : ' <span class="muted">fiche non remplie</span>'}
         <span class="muted">dernière connexion : ${day(u.last)}</span>
+        <button class="btn2" data-acct="partages" data-id="${esc(u.id)}">Partages</button>
         <button class="btn2" data-acct="reset" data-id="${esc(u.id)}">Nouveau mot de passe</button>
         <button class="btn2" data-acct="del" data-id="${esc(u.id)}">Supprimer</button></div>`).join('') : '<p class="muted">Aucun compte pour l’instant.</p>')
-        + `<details style="margin-top:8px"><summary>Créer un compte</summary><div class="acct-form">
+        + `<div class="acct-form" style="margin-top:8px"><input id="inv-id" placeholder="Identifiant de l’invité (ex. : paul)" autocapitalize="none" autocomplete="off">
+        <button class="btn2" data-acct="invite">Créer l’invitation (lien + QR)</button></div>
+        <div id="inv-box"></div><div id="partages-box"></div>
+        <details style="margin-top:8px"><summary>Mot de passe direct (sans invitation)</summary><div class="acct-form">
         <input id="nu-id" placeholder="Identifiant (ex. : paul)" autocapitalize="none" autocomplete="off">
         <input id="nu-pw" placeholder="Mot de passe (8 caractères au moins)" autocomplete="off">
         <button class="btn2" data-acct="new">Créer</button></div></details>
         <p style="margin:10px 0 0"><button class="btn2" data-acct="joues">Paris joués des adhérents</button></p><div id="joues"></div>`;
     }
+    if (!me.admin) h += await partagesMoi();
     h += `<p style="margin:10px 0 0"><a class="btn2" href="/deconnexion">Se déconnecter</a> <a class="btn2" href="/cgu" target="_blank">Conditions d’utilisation</a> <span id="acct-msg" class="muted"></span></p>
       <p class="muted" style="margin:8px 0 0">Jouer comporte des risques. Aide : Joueurs Info Service 09 74 75 13 13.</p>`;
     box.innerHTML = h;
@@ -69,6 +74,51 @@ App.compte = (() => {
     }
     return h;
   }
+  // ---- partages (administrateur) : la liste des paris vient de SON historique ; rien n'est coché par défaut ----
+  const SOURCES = [['analyse', 'Analyse approfondie des matchs'], ['actu', 'Actualité et compositions'], ['tv', 'Chaînes TV du jour']];
+  async function mesParis() {
+    const H = await App.db.all('history');
+    const seen = new Map();
+    H.forEach(([, v]) => { if (v && v.type === 'B' && v.bet && v.bet.id) seen.set(v.bet.id, { id: v.bet.id, label: v.bet.label, match: v.bet.matchName, day: v.day }); });
+    return [...seen.values()].sort((a, b) => String(b.day).localeCompare(String(a.day))).slice(0, 300);
+  }
+  async function mesCanaux() {
+    const H = await App.db.all('history');
+    return [...new Set(H.map(([, v]) => v && v.canal).filter(Boolean))].sort();
+  }
+  async function partagesForm(id) {
+    const cur = await call('/api/partages', 'GET').then(l => (l.find(x => x.id === id) || {}).partages || {}).catch(() => ({}));
+    const sel = { paris: cur.paris || [], canaux: cur.canaux || [], sources: cur.sources || [], installSf: !!cur.installSf, iptv: !!cur.iptv };
+    const paris = await mesParis(), canaux = await mesCanaux();
+    const chk = (name, val, lab, on) => `<label style="display:block"><input type="checkbox" data-pk="${name}" value="${esc(val)}" ${on ? 'checked' : ''}> ${esc(lab)}</label>`;
+    return `<div class="acct-form" style="margin-top:8px"><b>Partages pour « ${esc(id)} »</b> <span class="muted">(rien n’est partagé tant que vous ne cochez pas)</span>
+      <p class="muted">Paris (${paris.length} récents)</p><div style="max-height:220px;overflow:auto">${paris.map(p => chk('paris', p.id, `${p.day} · ${p.label} · ${p.match || ''}`, sel.paris.includes(p.id))).join('') || '<span class="muted">Aucun pari dans votre historique.</span>'}</div>
+      <p class="muted">Canaux</p>${canaux.map(c => chk('canaux', c, c, sel.canaux.includes(c))).join('') || '<span class="muted">Aucun canal.</span>'}
+      <p class="muted">Sources</p>${SOURCES.map(([v, l]) => chk('sources', v, l, sel.sources.includes(v))).join('')}
+      <p class="muted">Autorisations (deux choix distincts)</p>
+      <label style="display:block"><input type="checkbox" data-pk="installSf" ${sel.installSf ? 'checked' : ''}> Autoriser l’installation de StreamFlow</label>
+      <label style="display:block"><input type="checkbox" data-pk="iptv" ${sel.iptv ? 'checked' : ''}> Autoriser l’accès à mon code IPTV (utilisé côté serveur, jamais affiché)</label>
+      <p><button class="btn2" data-acct="partages-save" data-id="${esc(id)}">Enregistrer les partages</button></p></div>`;
+  }
+  // ---- invitation : lien à usage unique + QR code (bibliothèque chargée seulement à ce moment-là) ----
+  async function qrSvg(text) {
+    if (!window.qrcode) await new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+    const q = window.qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ scalable: true, margin: 2 });
+  }
+  async function partagesMoi() {
+    const d = await call('/api/partages/moi', 'GET').catch(() => null);
+    if (!d) return '';
+    const li = x => `<li>${esc(x.day || '')} · ${esc(x.label || '')} · ${esc(x.matchName || '')}${x.result ? ` · ${esc(x.result)}` : ''}</li>`;
+    return `<fieldset style="margin-top:12px"><legend>Partagés avec moi (lecture seule)</legend>
+      <p class="muted">Ce qui vous a été partagé. Vos propres ajouts restent dans « Mon compte ».</p>
+      <p><b>Paris (${d.paris.length})</b></p>${d.paris.length ? `<ul>${d.paris.map(li).join('')}</ul>` : '<p class="muted">Aucun pari partagé.</p>'}
+      <p><b>Canaux</b> : ${d.canaux.length ? d.canaux.map(esc).join(', ') : '<span class="muted">aucun</span>'}</p>
+      <p><b>Sources</b> : ${d.sources.length ? d.sources.map(v => esc((SOURCES.find(x => x[0] === v) || [v, v])[1])).join(', ') : '<span class="muted">aucune</span>'}</p>
+      ${d.installSf ? '<p>StreamFlow : installation autorisée (les instructions vous seront données par l’administrateur).</p>' : ''}
+      ${d.iptv ? '<p>Accès IPTV : autorisé. Votre code n’est jamais affiché ; il est utilisé par le serveur.</p>' : ''}
+    </fieldset>`;
+  }
+
   document.addEventListener('click', async e => {
     const b = e.target.closest('[data-acct]');
     if (!b) return;
@@ -82,6 +132,23 @@ App.compte = (() => {
       } else if (a === 'pw') {
         await call('/api/mdp', 'POST', { ancien: document.getElementById('pw-old').value, nouveau: document.getElementById('pw-new').value });
         await fill(); msg('Mot de passe changé ✓');
+      } else if (a === 'invite') {
+        const id = document.getElementById('inv-id').value.trim().toLowerCase();
+        const r = await call('/api/invitation', 'POST', { id });
+        const lien = location.origin + r.lien, svg = await qrSvg(lien).catch(() => '');
+        document.getElementById('inv-box').innerHTML = `<div class="acct-form" style="margin-top:8px"><b>Invitation pour « ${esc(id)} »</b>
+          <p class="muted">Lien à usage unique, valable ${r.expire_dans_jours} jours. Il ne contient ni mot de passe ni code IPTV.</p>
+          <div style="max-width:200px">${svg}</div><p style="word-break:break-all">${esc(lien)}</p></div>`;
+        msg('Invitation créée ✓');
+      } else if (a === 'partages') {
+        const box = document.getElementById('partages-box'); box.innerHTML = '<p class="muted">Chargement…</p>';
+        box.innerHTML = await partagesForm(b.dataset.id);
+      } else if (a === 'partages-save') {
+        const box = document.getElementById('partages-box'), get = n => [...box.querySelectorAll(`[data-pk="${n}"]`)];
+        const body = { id: b.dataset.id, paris: get('paris').filter(x => x.checked).map(x => x.value), canaux: get('canaux').filter(x => x.checked).map(x => x.value),
+          sources: get('sources').filter(x => x.checked).map(x => x.value), installSf: !!get('installSf')[0]?.checked, iptv: !!get('iptv')[0]?.checked };
+        await call('/api/partages', 'POST', body);
+        msg(`Partages de « ${b.dataset.id} » enregistrés ✓ (effet immédiat, sans nouveau lien)`);
       } else if (a === 'new') {
         const id = document.getElementById('nu-id').value.trim().toLowerCase(), mdp = document.getElementById('nu-pw').value;
         const r = await call('/api/comptes', 'POST', { id, mdp });

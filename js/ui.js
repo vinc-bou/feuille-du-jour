@@ -1999,7 +1999,7 @@ ${App.compte.html()}
       Array.from(view.querySelectorAll('[data-live-expand]')).find(el => el.dataset.liveExpand === key)?.focus({preventScroll:true});
       return;
     }
-    const ac = e.target.closest('[data-acct]');
+    const ac = e.target.closest('.wal-acc[data-acct]');
     // tuile de compétition (Sélection) : un clic ne garde que ses matchs ; un 2e clic revient à tout voir
     const sp = e.target.closest('[data-surp]');
     if (sp) { const c = sp.dataset.surp; state.filters.comp = state.filters.comp === c ? '' : c; render(); return; }
