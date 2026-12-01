@@ -26,6 +26,8 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=
 const enc = new TextEncoder();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const ADMIN = env => (env.ADMIN_ID || 'vinc').toLowerCase();
+// version des conditions générales : tout compte invité doit avoir accepté CETTE version pour ouvrir une session et télécharger l'app
+const CGU_V = '2026-12-01';
 const DAY = 86400e3, LIFE = 180;
 async function hmac(env, msg) {
   // secret dédié aux sessions (SESSION_SECRET) : le changer déconnecte tout le monde sans toucher au mot de passe ; à défaut, l'ancien
@@ -52,6 +54,40 @@ async function getUser(env, id) {
   return u;
 }
 async function putUser(env, id, u) { await env.DB.put('u:' + id, JSON.stringify(u)); users.set(id, { u, t: Date.now() }); }
+const SHARE0 = { paris: [], canaux: [], sources: [], installSf: false, iptv: false };
+const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const cleanIds = (v, fallback) => Array.isArray(v) ? [...new Set(v.map(x => String(x).slice(0, 200)))].slice(0, 2000) : fallback;
+
+// activation d'un compte invité : lien à usage unique, mot de passe choisi par l'invité, CGU acceptées
+async function invitation(req, env, url) {
+  const tok = url.searchParams.get('t') || '';
+  const pageErr = (m, c) => html(`<!doctype html><meta charset="utf-8"><title>Invitation</title><body style="font-family:system-ui;background:#0f1115;color:#eee;padding:24px"><p>${m}</p></body>`, c);
+  if (!/^[A-Za-z0-9_-]{30,80}$/.test(tok)) return pageErr('Lien invalide.', 400);
+  const h = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(tok))));
+  const inv = await env.DB.get('inv:' + h, 'json');
+  if (!inv || inv.used || inv.exp < Date.now()) return pageErr('Ce lien a déjà été utilisé ou a expiré. Demandez un nouveau lien à l\'administrateur.', 410);
+  if (req.method === 'GET') {
+    return html(`<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Activer mon compte – L'Analyste</title>
+<body style="font-family:system-ui;background:#0f1115;color:#eee;margin:0;padding:24px;max-width:460px">
+<h1 style="font-size:22px">Activer mon compte</h1>
+<p>Identifiant : <b>${inv.id}</b></p>
+<form method="POST" action="/invitation?t=${tok}">
+<p><label>Mot de passe (8 caractères au moins)<br><input name="mdp" type="password" minlength="8" required style="width:100%;padding:8px"></label></p>
+<p><label><input type="checkbox" name="cgu" required> J'ai lu et j'accepte les <a href="/cgu" target="_blank">conditions générales d'utilisation</a>, y compris le point sur les paris visibles par l'administrateur (article 6).</label></p>
+<p><button style="padding:10px 16px">Activer</button></p></form></body></html>`);
+  }
+  const f = await req.formData().catch(() => null);
+  const mdp = String((f && f.get('mdp')) || '');
+  if (!f || !f.get('cgu')) return pageErr('Vous devez accepter les conditions générales pour activer le compte.', 400);
+  if (mdp.length < 8) return pageErr('Mot de passe trop court (8 caractères au moins).', 400);
+  if (await getUser(env, inv.id)) return pageErr('Ce compte existe déjà.', 409);
+  // marquer utilisé AVANT de créer, pour qu'un double envoi ne crée rien deux fois
+  await env.DB.put('inv:' + h, JSON.stringify({ ...inv, used: true }), { expirationTtl: 86400 });
+  const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  await putUser(env, inv.id, { salt, hash: await pbkdf2(mdp, salt), v: 1, created: Date.now(), last: null, cgu: { v: CGU_V, at: Date.now() } });
+  return pageErr(`Compte activé. Vous pouvez vous connecter à <a href="/" style="color:#7cc4ff">L'Analyste</a> avec l'identifiant <b>${inv.id}</b>.`, 200);
+}
+
 async function delUser(env, id) { await env.DB.delete('u:' + id); await env.DB.delete('d:' + id); await env.DB.delete('p:' + id); users.delete(id); }
 async function adminUser(env) { return env.DB ? await env.DB.get('u:__admin__', 'json') : null; }
 
@@ -66,7 +102,8 @@ async function session(req, env) {
     return (u ? String(u.v) === v : v === '0') ? { id, admin: true } : null;
   }
   const u = await getUser(env, id);
-  return u && String(u.v) === v ? { id, admin: false } : null;
+  // CGU : un compte qui n'a pas accepté la version en vigueur ne reçoit plus de session (donc plus d'application ni de fichiers)
+  return u && String(u.v) === v && u.cgu && u.cgu.v === CGU_V ? { id, admin: false } : null;
 }
 async function cookieFor(env, id, v) {
   const exp = String(Date.now() + LIFE * DAY);
@@ -100,7 +137,8 @@ async function login(req, env) {
       const u = await getUser(env, id);
       if (u && same(await pbkdf2(p, u.salt), u.hash)) {
         v = u.v;
-        if (!u.cgu || !u.last || Date.now() - u.last > 6 * 3600e3) { u.last = Date.now(); u.cgu = { v: '2026-11-09', at: Date.now() }; await putUser(env, id, u); }
+        // acceptation de la version en vigueur, horodatée, à chaque connexion où la case est cochée
+        u.last = Date.now(); u.cgu = { v: CGU_V, at: Date.now() }; await putUser(env, id, u);
       }
     }
   }
@@ -225,6 +263,47 @@ async function api(req, env, me, path, ctx) {
       out.push({ id, sync: d ? d.at : null, bets });
     }
     return json(out);
+  }
+  // ---- partages : l'administrateur choisit ce que chaque invité voit (par défaut : rien) ----
+  if (path === 'api/partages' && me.admin) {
+    if (req.method === 'GET') { // liste des invités et de leurs partages
+      const out = [];
+      for (const k of (await env.DB.list({ prefix: 'u:' })).keys) {
+        const id = k.name.slice(2); if (id === ADMIN(env)) continue;
+        out.push({ id, partages: (await env.DB.get('sh:' + id, 'json')) || SHARE0 });
+      }
+      return json(out);
+    }
+    const b = await req.json().catch(() => ({}));
+    const id = String(b.id || '').trim().toLowerCase();
+    if (!(await getUser(env, id))) return json({ err: 'compte introuvable' }, 404);
+    const cur = (await env.DB.get('sh:' + id, 'json')) || SHARE0;
+    const nw = { ...cur, paris: cleanIds(b.paris, cur.paris), canaux: cleanIds(b.canaux, cur.canaux), sources: cleanIds(b.sources, cur.sources),
+      installSf: b.installSf === undefined ? cur.installSf : !!b.installSf, iptv: b.iptv === undefined ? cur.iptv : !!b.iptv, at: Date.now() };
+    await env.DB.put('sh:' + id, JSON.stringify(nw));
+    return json({ ok: true, partages: nw }); // effet immédiat : vérifié à chaque lecture
+  }
+  if (path === 'api/invitation' && me.admin && req.method === 'POST') { // lien d'activation à usage unique
+    const b = await req.json().catch(() => ({}));
+    const id = String(b.id || '').trim().toLowerCase();
+    if (!okId(id) || id === ADMIN(env)) return json({ err: 'Identifiant invalide.' }, 400);
+    if (await getUser(env, id)) return json({ err: 'Ce compte existe déjà.' }, 409);
+    const tok = b64u(crypto.getRandomValues(new Uint8Array(32)));
+    const h = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(tok))));
+    await env.DB.put('inv:' + h, JSON.stringify({ id, exp: Date.now() + 15 * 86400e3, used: false, created: Date.now() }), { expirationTtl: 15 * 86400 });
+    await env.DB.put('sh:' + id, JSON.stringify({ ...SHARE0, at: Date.now() })); // rien partagé à la création
+    return json({ ok: true, lien: `/invitation?t=${tok}`, expire_dans_jours: 15 });
+  }
+  // ---- espace de l'invité : lecture seule de ce qui lui est partagé ----
+  if (path === 'api/partages/moi' && req.method === 'GET') {
+    if (me.admin) return json({ err: 'réservé aux invités' }, 403);
+    const sh = (await env.DB.get('sh:' + me.id, 'json')) || SHARE0;
+    // paris de l'administrateur : seulement ceux cochés, et seulement les champs utiles (jamais le reste de l'historique)
+    const adm = (await env.DB.get('d:' + ADMIN(env), 'json')) || {};
+    const hist = (adm.data && Array.isArray(adm.data.history)) ? adm.data.history : [];
+    const pick = hist.map(([, v]) => v).filter(v => v && v.bet && sh.paris.includes(String(v.bet.id)))
+      .map(v => ({ id: v.bet.id, label: v.bet.label, matchName: v.bet.matchName, comp: v.bet.comp, sport: v.bet.sport, ts: v.bet.ts, wx: v.bet.wx || null, day: v.day, result: v.result || null }));
+    return json({ paris: pick, canaux: sh.canaux, sources: sh.sources, installSf: sh.installSf, iptv: sh.iptv });
   }
   if (path === 'api/comptes' && me.admin) {
     if (req.method === 'GET') {
@@ -493,6 +572,7 @@ export default {
       return out;
     }
     if (url.pathname === '/canal' && req.method === 'POST') return canal(req, env, ctx); // téléphone (MacroDroid) -> pronos des canaux
+    if (url.pathname === '/invitation') return invitation(req, env, url);
     const me = await session(req, env).catch(() => null);
     if (!me) return url.pathname.startsWith('/api/') ? json({ err: 'connexion' }, 401) : html(LOGIN(false), 401);
     if (url.pathname.startsWith('/api/')) return api(req, env, me, url.pathname.slice(1), ctx).catch(e => { console.error(e); return json({ err: 'Erreur du serveur, réessayez.' }, 500); });
