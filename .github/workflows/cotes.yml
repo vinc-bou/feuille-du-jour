@@ -15,7 +15,7 @@ on:
       mode:
         description: 'releve = relevé du jour ; test = vérifier les clés ; echantillon = structure des paris'
         type: choice
-        options: [releve, auto, suivi, test, echantillon, noms]
+        options: [releve, auto, suivi, test, echantillon, noms, sports]
         default: releve
 
 permissions:

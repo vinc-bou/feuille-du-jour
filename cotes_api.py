@@ -939,7 +939,33 @@ def noms(key):
         print(v, k)
 
 
+def sports(key):
+    """Quels sports Winamax PulseScore connaît-il ? 1 requête par sport candidat (404 = sport inconnu). À lancer rarement : ~25 requêtes sur 500/mois."""
+    if not key:
+        print('Clé PULSESCORE_KEY absente.')
+        return
+    cand = ['squash', 'badminton', 'table-tennis', 'darts', 'snooker', 'cricket', 'baseball', 'american-football', 'aussie-rules', 'boxing',
+            'mma', 'futsal', 'beach-volleyball', 'water-polo', 'golf', 'cycling', 'motorsport', 'formula-1', 'esports', 'floorball',
+            'bandy', 'rugby-league', 'netball', 'lacrosse', 'handball', 'rugby-union']
+    for s in cand:
+        st, h, body, _ = call(f'{PS}/{s}/events?limit=3&page=1', {'X-Secret': key})
+        time.sleep(1.2)
+        info = ''
+        if st == 200:
+            try:
+                j = json.loads(body)
+                ev = j.get('events') or []
+                info = f"total={j.get('total')} ex: " + '; '.join(f"{e.get('home')} - {e.get('away')} ({e.get('league')})" for e in ev[:2])
+            except ValueError:
+                info = 'réponse illisible'
+        else:
+            info = body[:80].replace('\n', ' ')
+        print(f'{s:20} HTTP {st}  {info}')
+
+
 if __name__ == '__main__':
+    if '--sports' in sys.argv:
+        sports(os.environ.get('PULSESCORE_KEY', '').strip())
     if '--releve' in sys.argv:
         releve(force='--force' in sys.argv)
     if '--cloture' in sys.argv:
