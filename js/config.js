@@ -39,6 +39,7 @@ App.config = {
     { id: 'fra.w.1', name: 'Première Ligue', country: 'France', type: 'league', coef: 0.55, fem: true, on: true },
     { id: 'usa.nwsl', name: 'NWSL', country: 'États-Unis', type: 'league', coef: 0.60, fem: true, on: true },
     { id: 'aus.w.1', name: 'A-League Women', country: 'Australie', type: 'league', coef: 0.40, fem: true, on: true },
+    { id: 'fifa.friendly.w', name: 'Amicaux de sélections féminines', country: 'International', type: 'league', coef: 0.50, fem: true, on: true }, // peu de matchs par sélection : confiance basse
     { id: 'uefa.wchampions', name: 'Ligue des champions féminine', country: 'Europe', type: 'euro', fem: true, on: true },
     { id: 'fra.coupe_de_france', name: 'Coupe de France', country: 'France', type: 'cup', on: true },
     { id: 'eng.fa', name: 'FA Cup', country: 'Angleterre', type: 'cup', on: true },
