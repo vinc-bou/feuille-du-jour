@@ -74,6 +74,11 @@ jobs:
           APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
         run: python collecte_api.py
 
+      - name: Snooker - notes Elo par manche (SnookerDB, tout l'historique pro)
+        if: steps.heure.outputs.go == '1'
+        continue-on-error: true
+        run: timeout 600 python snooker_elo.py
+
       - name: Navigateur disponible ? (diagnostic rapide)
         if: steps.heure.outputs.go == '1'
         continue-on-error: true
