@@ -1296,7 +1296,6 @@
     if (per === 'cal') return html + calendarHtml(allBets.filter(v => !v.extra));
     html += await clvHtml();
     html += await labHtml();
-    if (App.suivi) html += await App.suivi.html().catch(() => '');
 
     const [from, to, label] = periodRange(per);
     const inP = v => v.day >= from && v.day <= to;
@@ -1486,6 +1485,7 @@ ${App.compte.html()}
           <select data-mart="n">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}" ${n === S.mart.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <div class="muted" style="margin-top:4px">Les cotes s’appliquent aux paris gardés à partir de la prochaine analyse ; le nombre de paris recalcule tout le compte. Une cote basse rend les mises de rattrapage très grosses.</div>
       </fieldset>
+      ${App.suivi && App.suivi.admin() ? `<fieldset class="suivi-admin" style="grid-column:1/-1"><legend>Suivi de l’app (visible par l’administrateur seulement)</legend>${await App.suivi.html().catch(() => '')}</fieldset>` : ''}
       <fieldset><legend>Winamax</legend>
         <div>L’app ne garde que les compétitions et les types de paris proposés par Winamax (liste du 8 novembre, fichier winamax.json). Les grands championnats suivis en détail sont toujours gardés.</div>
         ${state.result && (state.result.horsWinamax || []).length ? `<div class="muted" style="margin-top:8px">Écartées pour ce jour (pas sur Winamax) : ${state.result.horsWinamax.map(esc).join(' · ')}</div><div class="muted" style="margin-top:6px">Une compétition proposée par Winamax se trouve dans cette liste ? Dites-le, elle sera ajoutée.</div>` : ''}
@@ -1878,7 +1878,7 @@ ${App.compte.html()}
     const oops = (what, e) => { console.error(e); return `<div class="empty"><b>Erreur dans ${what}</b> : ${esc(e && e.message || e)}<br><small style="color:var(--muted)">${esc(String(e && e.stack || '').split(String.fromCharCode(10)).slice(1, 3).join(' · '))}</small></div>`; };
     if (state.tab === 'history') { put('<div class="empty">Chargement de l’historique…</div>'); put(await renderHistory().catch(e => oops('l’historique', e))); return; }
     if (state.tab === 'canaux') { put('<div class="empty">Relecture des messages des canaux…</div>'); put(await App.canaux.render().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; })); return; }
-    if (state.tab === 'home') { const al = App.suivi ? await App.suivi.alerte().catch(() => '') : ''; const h = al + await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); App.club.fill().catch(() => {}); if (App.club.fillNews) App.club.fillNews().catch(() => {}); } return; }
+    if (state.tab === 'home') { const al = App.suivi && App.suivi.admin() ? await App.suivi.alerte().catch(() => '') : ''; const h = al + await renderHome().catch(e => { console.error(e); return `<div class="empty">Erreur : ${esc(e.message)}</div>`; }); if (tok === renderTok) { view.innerHTML = h; animateHome(); App.club.fill().catch(() => {}); if (App.club.fillNews) App.club.fillNews().catch(() => {}); } return; }
     if (state.tab === 'wallet') { put(await renderWallet().catch(e => oops('le portefeuille', e))); return; }
     if (state.tab === 'settings') { const h = await renderSettings().catch(e => oops('les réglages', e)); if (tok === renderTok) { view.innerHTML = h; App.compte.fill(); } return; }
     if (state.tab === 'matches') {

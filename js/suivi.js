@@ -57,7 +57,9 @@ App.suivi = (() => {
   // une ligne d'alerte pour l'Accueil, seulement si une source importante est en panne
   async function alerte() {
     const bad = (await sante()).filter(x => !x.ok && x.grave);
-    return bad.length ? `<p class="warn">⛔ ${bad.map(x => `${esc(x.lab)} : ${esc(x.txt)}`).join(' · ')} — détail dans l’Historique.</p>` : '';
+    return bad.length ? `<p class="warn">⛔ ${bad.map(x => `${esc(x.lab)} : ${esc(x.txt)}`).join(' · ')} — détail dans Réglages.</p>` : '';
   }
-  return { ready, html, alerte };
+  // réservé au propriétaire : compte administrateur, ou version locale sans compte (c'est alors forcément le propriétaire)
+  const admin = () => { const me = App.backup && App.backup.who ? App.backup.who() : null; return !me || !!me.admin; };
+  return { ready, html, alerte, admin };
 })();

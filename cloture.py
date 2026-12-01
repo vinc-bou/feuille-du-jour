@@ -6,7 +6,7 @@
 2. Tous les 14 jours : football-data.co.uk (saison en cours, 16 championnats) donne le résultat, la moyenne des cotes à
    l'ouverture et la clôture Betfair Exchange (la référence ; Pinnacle n'est plus fiable depuis juillet 2025).
    Mesures : log-loss app / bookmakers / clôture, par période ; CLV des « paris de valeur » de l'app contre « toujours le favori ».
-   -> en-ligne/cloture.json (carte dans l'Historique).
+   -> en-ligne/cloture.json (carte dans Réglages (admin)).
 3. Poids des bookmakers dans le foot (MKW, 0,7 aujourd'hui) : appris sur les 2/3 les plus anciens des matchs où l'app a gardé sa
    part « modèle seul », puis VÉRIFIÉ sur le tiers le plus récent ; adopté seulement s'il y fait mieux, avec au moins 300 matchs
    de vérification. Sinon on garde 0,7. -> en-ligne/poids.json (lu par js/poids.js).
