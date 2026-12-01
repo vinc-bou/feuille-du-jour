@@ -104,6 +104,14 @@
     if (/⚠/.test(line)) return { mise: 0.75, conf: 'avec une réserve' };
     return { mise: 1, conf: 'mise normale' };
   }
+  // dates écrites dans un message (« 30/11/2026 », « LUN 30NOVEMBRE2026 », « 30 novembre ») -> ['20261130', …] ; l'année du message par défaut
+  const MOIS = { janvier: 1, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6, juillet: 7, aout: 8, septembre: 9, octobre: 10, novembre: 11, decembre: 12 };
+  function datesOf(texte, annee) {
+    const s = nrm(texte), out = [], P = n => String(n).padStart(2, '0');
+    for (const m of String(texte).matchAll(/(?<![\d/])(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4}|\d{2})(?!\d)/g)) { const y = m[3].length === 2 ? '20' + m[3] : m[3]; if (+m[1] >= 1 && +m[1] <= 31 && +m[2] >= 1 && +m[2] <= 12) out.push(y + P(m[2]) + P(m[1])); }
+    for (const m of s.matchAll(/(?<!\d)(\d{1,2})\s*(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s*(\d{4})?/g)) if (+m[1] >= 1 && +m[1] <= 31) out.push((m[3] || annee) + P(MOIS[m[2]]) + P(m[1]));
+    return out;
+  }
   /* d = analyse du jour, texte = message, now = heure du message. Renvoie les lignes de verdict. */
   function lireMessage(d, texte, now) {
     const all = [...(d.top || []), ...(d.others || [])].filter(b => b && b.settle && b.ts > now - 3 * 3600e3);
@@ -132,6 +140,15 @@
     if (/j.ai ceux l[aà] en attente depuis/i.test(source)) return [];
     const active = source.split(/(?:nos\s+)?pronos?\s+abandonn[ée]s/i)[0];
     if (!active.trim()) return [];
+    // ticket (capture, rappel) dont TOUTES les dates écrites sont avant le jour du message : match déjà joué, pas un pronostic du jour.
+    // (Sinon « CAGLIARI - MILAN AC 30/11/2026 » posté le 1/12 se rattachait à un match d'aujourd'hui.) Messages longs : on ne tranche pas.
+    const aujourdhui = new Date(now).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
+    const dts = datesOf(active, aujourdhui.slice(0, 4)), nbl = active.split('\n').filter(x => x.trim()).length;
+    if (dts.length && dts.every(x => x < aujourdhui) && nbl <= 14 && !/✅|valid[ée]/i.test(active)) {
+      const j = [...new Set(dts)].sort().pop(), cote = active.split('\n').map(l => oddOf(l).v).find(Boolean);
+      return [{ line: active.split('\n').find(x => /\p{L}{2,}\s+[-–]\s+\p{L}{2,}/u.test(x)) || active.split('\n').find(x => /\p{L}{3}/u.test(x) && !/^\W*(?:pari|lun|mar|mer|jeu|ven|sam|dim)/i.test(x.trim())) || active.slice(0, 80), odd: cote || null, v: 'nr', sourceOnly: true,
+        why: `ticket daté du ${j.slice(6)}/${j.slice(4, 6)}/${j.slice(0, 4)} : match déjà joué, pas un pronostic du jour` }];
+    }
     const lines = active.replace(/(handicap[^\n]*)\n\s*(\([+-]\d+[.,]\d+\))/gi, '$1 $2')
       .split(/\n+/).map(l => l.trim()).filter(Boolean);
     const legs = [];
