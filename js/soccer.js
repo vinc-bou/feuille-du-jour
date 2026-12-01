@@ -500,12 +500,14 @@ App.soccer = (() => {
     let mk = ctx.market || (X && X.ok ? App.extras.market(X, fx) : null);
     let mkSrc = 'Bookmakers (moyenne)';
     if (!mk && fx.odds && !ctx.noEspnOdds) { mk = App.extras.implied(fx.odds); mkSrc = `Cotes ${fx.odds.book}`; }
-    let marketInfo = null;
+    let marketInfo = null, pure = null;
     if (mk && mk.p1 !== undefined) {
       const fit = App.extras.fitLambdas(mk);
       if (fit) {
         const w = App.soccer.MKW;
         const model = { lh, la };
+        // gardé dans l'analyse : part « modèle seul » et part « bookmakers », pour que la nuit puisse apprendre le bon dosage (cloture.py)
+        pure = { lh: +lh.toFixed(4), la: +la.toFixed(4), mlh: +fit.lh.toFixed(4), mla: +fit.la.toFixed(4), w };
         lh = Math.exp((1 - w) * Math.log(lh) + w * Math.log(fit.lh));
         la = Math.exp((1 - w) * Math.log(la) + w * Math.log(fit.la));
         marketInfo = mk;
@@ -735,7 +737,7 @@ App.soccer = (() => {
     return {
       dossier: dos,
       match: fx, sport: 'soccer', comp: lgCfg.name, compId: fx.lg, country: lgCfg.country,
-      lh, la, fh: fhS, p1, pX, p2, conf, bets, market: marketInfo, keyPlayers, factors, tags: [...new Set(tags)], scorers: scorerInfo,
+      lh, la, fh: fhS, p1, pX, p2, conf, bets, market: marketInfo, pure, keyPlayers, factors, tags: [...new Set(tags)], scorers: scorerInfo,
       forms, standings: { h: TH && TH.row, a: TA && TA.row },
       ha: { h: TH && TH.home ? { rank: TH.home.rank, of: TH.home.of, pts: TH.home.pts, gp: TH.home.gp } : null,
         a: TA && TA.away ? { rank: TA.away.rank, of: TA.away.of, pts: TA.away.pts, gp: TA.away.gp } : null },

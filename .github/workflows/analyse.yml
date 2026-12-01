@@ -133,6 +133,11 @@ jobs:
         continue-on-error: true
         run: timeout 1500 python calib.py
 
+      - name: L'app contre la clôture (mesure tous les 14 jours, poids des bookmakers appris)
+        if: steps.heure.outputs.go == '1'
+        continue-on-error: true
+        run: timeout 600 python cloture.py
+
       - name: Publication de la sélection
         if: steps.heure.outputs.go == '1'
         run: |

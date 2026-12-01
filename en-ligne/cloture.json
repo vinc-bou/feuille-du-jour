@@ -1,0 +1,49 @@
+{
+ "made": 1796120418,
+ "n": 301,
+ "debut_methode": "2026-11-18",
+ "periodes": [
+  {
+   "lab": "Depuis le changement de méthode",
+   "n": 200,
+   "du": "2026-11-20",
+   "au": "2026-11-30",
+   "app": 0.9729,
+   "ouverture": 0.9732,
+   "cloture": 0.9651
+  },
+  {
+   "lab": "Depuis le début",
+   "n": 301,
+   "du": "2026-11-06",
+   "au": "2026-11-30",
+   "app": 0.9509,
+   "ouverture": 0.9486,
+   "cloture": 0.9383
+  }
+ ],
+ "source": "football-data.co.uk, clôture Betfair Exchange",
+ "valeur": {
+  "n": 61,
+  "clv": -0.088,
+  "ic": [
+   -0.1104,
+   -0.0664
+  ]
+ },
+ "favori": {
+  "n": 200,
+  "clv": -0.0499,
+  "ic": [
+   -0.0582,
+   -0.0416
+  ]
+ },
+ "assez": false,
+ "verdict": "pas encore assez de matchs (au moins 3 semaines et 150 matchs)",
+ "poids": {
+  "n": 0,
+  "actuel": 0.7,
+  "decision": "pas encore assez de matchs avec la part « modèle seul » (0 sur 450)"
+ }
+}
