@@ -89,6 +89,11 @@ jobs:
         continue-on-error: true
         run: timeout 600 python darts_elo.py
 
+      - name: Petits championnats - notes Elo hockey, handball, volley, basket (Flashscore)
+        if: steps.heure.outputs.go == '1'
+        continue-on-error: true
+        run: timeout 1200 python teams_elo.py
+
       - name: Navigateur disponible ? (diagnostic rapide)
         if: steps.heure.outputs.go == '1'
         continue-on-error: true

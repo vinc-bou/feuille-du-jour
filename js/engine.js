@@ -160,6 +160,8 @@ App.engine = (() => {
       const extra = App.marche.build(MK, W, analyses);
       horsWx = [...new Set(extra.filter(a => App.marche.exclu(a)).map(a => a.comp))];
       analyses.push(...extra.filter(a => !App.marche.exclu(a)));
+      // avis propre de l'app (notes Elo des équipes) AJOUTÉ à côté de celui des bookmakers, sans rien remplacer
+      if (App.avisApp) { onStep('Petits championnats : avis de l’app'); await App.avisApp.annotate(analyses).catch(() => 0); }
       if (extra.length) extrasInfo = { ...(extrasInfo || {}), marche: extra.length };
     }
 
