@@ -8,7 +8,7 @@ App.recherche = (() => {
   const norm = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const pct = p => `${Math.round(p * 100)} %`, od = x => x ? x.toFixed(2).replace('.', ',') : '–';
   const ymd = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }).replace(/-/g, '');
-  let found = [], msg = '', busy = false;
+  let found = [], catalogue = [], msg = '', busy = false;
   const done = new Map(); // id du match -> analyse
 
   async function search(q) {
@@ -62,8 +62,9 @@ App.recherche = (() => {
       <div id="rqres" style="margin-top:10px">${resHtml()}</div></div>`;
   }
   function resHtml() {
-    if (busy) return '<div class="muted">Recherche dans tous les championnats…</div>';
-    let h = msg ? `<div class="muted">${esc(msg)}</div>` : '';
+    let h = catalogue.length ? '<h4>Programme Winamax</h4><table class="mini">' + catalogue.map(e => `<tr><td>${esc(e.h)} – ${esc(e.a)}</td><td>${esc(e.lg)} · ${new Date(e.t).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit' })}</td></tr>`).join('') + '</table>' : '';
+    if (busy) return h + '<div class="muted">Recherche dans les championnats de football…</div>';
+    if (msg && !catalogue.length) h += `<div class="muted">${esc(msg)}</div>`;
     if (found.length) h += `<table class="mini">${found.map((f, i) => `<tr><td>${esc(f.x.h.name)} - ${esc(f.x.a.name)}<div style="color:var(--muted);font-size:11.5px">${esc(f.cfg.name)}${f.cfg.country ? ` (${esc(f.cfg.country)})` : ''} · ${new Date(f.x.ts).toLocaleString('fr-FR', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}</div></td><td class="n"><button class="btn2" data-rqa="${i}">Analyser</button></td></tr>`).join('')}</table>`;
     return h + `<div id="rqcard"></div>`;
   }
@@ -71,6 +72,9 @@ App.recherche = (() => {
 
   async function go() {
     const q = (document.getElementById('rq') || {}).value || '';
+    const words = norm(q).trim().split(/\s+/).filter(Boolean);
+    catalogue = words.length ? App.cotes.programme(App.d.window(0).key)
+      .filter(e => words.every(w => norm([e.h, e.a, e.lg].join(' ')).includes(w))) : [];
     busy = true; found = []; msg = ''; put();
     try { const r = await search(q); found = r.list; msg = r.msg; } catch (e) { msg = 'Recherche impossible : ' + e.message; }
     busy = false; put();

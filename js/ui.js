@@ -695,6 +695,8 @@
     const groups = {};
     r.analyses.forEach(a => { const k = SP[a.sport] + ' · ' + App.fr.comp(a.comp); (groups[k] = groups[k] || []).push(a); });
     let html = !r.replay && App.recherche ? App.recherche.html() : '';
+    const programme = App.cotes.programme(r.W.key);
+    if (programme.length) html += `<details class="sect"><summary>Programme Winamax · ${programme.length} rencontres relevées</summary>${programmeHtml(programme)}</details>`;
     Object.entries(groups).sort().forEach(([g, list]) => {
       html += `<div class="mgroup"><h3>${esc(g)}</h3><div class="hlist">`;
       list.forEach(a => {
@@ -1400,6 +1402,9 @@
     return { key: date ? d.ymd(date) : null, date, rest: rest.split(/\s+/).filter(Boolean) };
   }
   const hasAll = (txt, words) => { const n = t.norm(txt); return words.every(w => n.includes(w)); };
+  function programmeHtml(events) {
+    return '<table class="mini">' + events.map(e => `<tr><td>${hmJ(e.t)}</td><td>${esc(e.h)} – ${esc(e.a)}</td><td>${esc(SP[e.s] || e.s)} · ${esc(e.lg || '')}</td></tr>`).join('') + '</table>';
+  }
   async function renderSearch() {
     const qn = t.norm(state.q.trim());
     const { key, date, rest } = parseDate(qn);
@@ -1430,6 +1435,12 @@
           }
         });
       }
+    }
+    const programme = App.cotes.programme(key || r?.W?.key || d.window(0).key)
+      .filter(e => hasAll([e.h, e.a, e.lg, e.s, SP[e.s]].join(' '), rest));
+    if (programme.length) {
+      found += programme.length;
+      html += '<h3>Programme Winamax</h3>' + programmeHtml(programme);
     }
     // 2. Historique
     const hist = (await App.db.all('history')).map(([k, v]) => { v._k = k; return v; }).filter(v => v.type === 'B')

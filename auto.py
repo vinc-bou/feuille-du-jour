@@ -107,6 +107,23 @@ def main():
     if not browser:
         log('Aucun navigateur Edge/Chrome trouvé.')
         return
+    from outils.programme_winamax import main as importer_programme
+    jour = day_key()
+    def programme_du_jour():
+        try:
+            with open(os.path.join(ROOT, 'en-ligne', 'programme-winamax.json'), encoding='utf-8') as f:
+                dernier = json.load(f)
+            return dernier.get('day') == jour and bool(dernier.get('ev'))
+        except (OSError, ValueError):
+            return False
+    try:
+        if '--programme-si-absent' not in sys.argv or not programme_du_jour():
+            importer_programme(jour)
+    except Exception as exc:
+        log(f'Import Winamax du {jour} impossible : {exc}')
+        if not programme_du_jour():
+            raise RuntimeError(f'Aucun programme Winamax disponible pour le {jour}') from exc
+        log(f'Analyse avec le programme Winamax du {jour} déjà importé.')
     profile = os.path.join(ROOT, 'profil-auto')
     # base du navigateur invisible remise à zéro à chaque analyse : l'historique accumulé dans ce profil (jamais lu par personne)
     # finissait par bloquer l'analyse (journée du 14/11 : 3 tentatives sans résultat, alors qu'un profil neuf met 35 s)

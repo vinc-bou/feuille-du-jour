@@ -922,7 +922,9 @@ def suivi():
                 break
     q['ps'] += used
     json.dump(q, open(QUOTA, 'w', encoding='utf-8'))
-    snap = {'lab': lab, 't': time.time()}
+    snap = {'lab': lab, 't': time.time(), 'programme': [
+        {k: e[k] for k in ('s', 'h', 'a', 't', 'lg')} for e in events
+    ]}
     if d:
         snap['ids'], snap['ev'] = prune(associate(d, events), events)
     else:

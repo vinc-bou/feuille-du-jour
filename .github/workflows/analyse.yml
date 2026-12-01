@@ -46,6 +46,8 @@ jobs:
           jour=$(date +%Y%m%d)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "go=1" >> "$GITHUB_OUTPUT"
+          elif [ "$h" = "23" ]; then
+            echo "Il est encore 23 h à Paris ; le relevé du lendemain attend minuit."
           elif [ -f "en-ligne/$jour.json" ]; then
             echo "Analyse du $jour déjà publiée, rien à faire."
           else
@@ -57,6 +59,11 @@ jobs:
         if: steps.heure.outputs.go == '1'
         with:
           python-version: '3.12'
+
+      - name: Importer le programme Winamax dès le démarrage de 00 h 10 (Paris)
+        if: steps.heure.outputs.go == '1'
+        run: python -c "from auto import day_key; from outils.programme_winamax import main; main(day_key())"
+        continue-on-error: true
 
       - name: Données déjà téléchargées les nuits précédentes
         if: steps.heure.outputs.go == '1'
@@ -106,7 +113,7 @@ jobs:
         if: steps.heure.outputs.go == '1'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python auto.py --quitter-serveur && cat en-ligne/auto.log | tail -3
+        run: python auto.py --programme-si-absent --quitter-serveur && cat en-ligne/auto.log | tail -3
 
       - name: Journal du navigateur (diagnostic)
         if: always() && steps.heure.outputs.go == '1'

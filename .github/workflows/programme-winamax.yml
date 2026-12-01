@@ -1,0 +1,26 @@
+name: Programme Winamax
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+permissions:
+  contents: write
+concurrency: programme-winamax
+jobs:
+  programme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python outils/programme_winamax.py
+      - name: Publier le programme du jour
+        run: |
+          git config user.name feuille-du-jour
+          git config user.email feuille-du-jour@users.noreply.github.com
+          git add en-ligne/programme-winamax.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser le programme Winamax"
+          git pull --rebase && git push

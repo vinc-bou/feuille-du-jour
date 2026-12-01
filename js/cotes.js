@@ -1,13 +1,25 @@
 /* Vraies cotes Winamax du jour (en-ligne/cotes.json), relevées vers 5 h 30 par des API de cotes
    (PulseScore, The Odds API) — jamais en lisant winamax.fr. cotes_api.py relie chaque match de l'analyse à sa cote. */
 App.cotes = (() => {
-  let C = null, F = null;
+  let C = null, F = null, programmeDirect = null;
   // facteurs de marge appris (en-ligne/marge.json, 30 jours de vraies cotes) : cote Winamax ≈ cote juste × facteur
   fetch('en-ligne/marge.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { F = j && j.fac; }).catch(() => {});
   const factor = (kind, k) => { const g = F && F[kind]; const x = g && (g[k] || g['*']); return x ? x.f : null; };
-  const load = () => fetch('en-ligne/cotes.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+  const loadCotes = () => fetch('en-ligne/cotes.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
     .then(j => { const ch = JSON.stringify(j && [j.made, j.ids]) !== JSON.stringify(C && [C.made, C.ids]); C = j; return ch; })
     .catch(() => false);
+  async function loadProgramme() {
+    try {
+      const r = await fetch('en-ligne/programme-winamax.json', { cache: 'no-store' });
+      if (!r.ok) return false;
+      const j = await r.json();
+      if (!j.day || !Array.isArray(j.ev) || !j.ev.length) return false;
+      const changed = JSON.stringify(programmeDirect) !== JSON.stringify(j);
+      programmeDirect = j;
+      return changed;
+    } catch { return false; }
+  }
+  const load = async () => (await Promise.all([loadCotes(), loadProgramme()])).some(Boolean);
   // on n'attend jamais plus de 4 s (sans cotes, l'app marche comme avant)
   const ready = Promise.race([load(), new Promise(r => setTimeout(r, 4000))]);
   const L = x => String(Math.round(+x * 100) / 100);
@@ -96,5 +108,27 @@ App.cotes = (() => {
     return out.sort((x, y2) => x.t - y2.t);
   }
   const meta = () => C ? { day: C.day, made: C.made, n: Object.keys(C.ids || {}).length, src: C.src } : null;
-  return { ready, load, info, odd, meta, factor, track };
+  function programme(day) {
+    const matches = new Map();
+    const direct = programmeDirect && programmeDirect.day === day ? programmeDirect.ev : [];
+    const sportCodes = { 'Football': 'soccer', 'Basketball': 'basket', 'Hockey sur glace': 'hockey', 'Volley-ball': 'volley', 'Tennis': 'tennis', 'Handball': 'handball', 'Snooker': 'snooker', 'Rugby à XV': 'rugby' };
+    const teams = e => [e.h, e.a].map(x => x.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()).sort().join('|');
+    const directTimes = new Map();
+    for (const e of direct) {
+      const key = (sportCodes[e.s] || e.s) + '|' + teams(e);
+      if (!directTimes.has(key)) directTimes.set(key, []);
+      directTimes.get(key).push(e.t);
+    }
+    const add = e => {
+      if (!e?.h || !e.a || !Number.isFinite(e.t)) return;
+      const times = directTimes.get(e.s + '|' + teams(e));
+      if (times?.some(ts => Math.abs(ts - e.t) <= 30 * 60000)) return;
+      const key = JSON.stringify([e.s, e.h.trim().toLowerCase(), e.a.trim().toLowerCase(), e.t]);
+      if (!matches.has(key)) matches.set(key, e);
+    };
+    if (C?.day === day) (C.ev || []).forEach(add);
+    if (S?.day === day) (S.snaps || []).forEach(s => (s.programme || s.ev || []).forEach(add));
+    return [...direct, ...matches.values()].sort((a, b) => a.t - b.t);
+  }
+  return { ready, load, info, odd, meta, factor, track, programme };
 })();
