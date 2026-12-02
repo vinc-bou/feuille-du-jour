@@ -368,6 +368,20 @@ async function dispatch(env, workflow, inputs) {
   });
   return r.status;
 }
+// GitHub saute parfois TOUS ses déclenchements planifiés de la nuit (vu le 2 décembre) : le serveur, ponctuel, vérifie que
+// l'analyse du jour existe à 0 h 30, 1 h 30, 3 h et 6 h (Paris) et la lance sinon. Créneaux espacés : jamais deux en parallèle.
+async function analyseManquante(env, when) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(new Date(when)).map(x => [x.type, x.value]));
+  if (!['00:30', '01:30', '03:00', '06:00'].includes(`${p.hour}:${p.minute}`)) return;
+  const jour = p.year + p.month + p.day;
+  const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/${jour}.json?ref=main`, {
+    method: 'HEAD', headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'L-Analyste-worker' },
+  });
+  if (r.status !== 404) return;
+  const s = await dispatch(env, 'analyse.yml');
+  await trace(env, 'serveur', 'Analyse du jour absente : relancée par le serveur', `${jour} à ${p.hour}:${p.minute} (réponse GitHub ${s})`);
+}
 // un match de la sélection (foot ou tennis) commence dans 80 min ou a commencé il y a moins de 20 min ?
 async function matchSoon(env) {
   const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/dernier.json?ref=main`, {
@@ -638,6 +652,7 @@ export default {
   async scheduled(event, env, ctx) {
     if (event.cron === '*/5 * * * *') { ctx.waitUntil(liveCheck(env).catch(() => null)); return; } // situations en direct
     if (event.cron === '*/30 * * * *') {
+      ctx.waitUntil(analyseManquante(env, event.scheduledTime).catch(() => null));
       if (await matchSoon(env).catch(() => false)) ctx.waitUntil(dispatch(env, 'compos.yml'));
     } else {
       // relevé des cotes : le script vérifie lui-même l'heure de Paris et ne refait rien s'il est complet
