@@ -1050,7 +1050,42 @@
     if (!note && !days.some(x => x[0] === today)) note = `Aucun pari éligible aujourd’hui pour l’instant (confiance haute, ${martOdds()}) : il apparaîtra à la prochaine analyse.`;
     return { bank, staked, inPlay, curve, rows, days: days.map(x => x[0]), learn: null, note };
   }
-  const mineWallet = allBets => runWallet(allBets.filter(v => v.played && v.type === 'B'), estOdd, true);
+  const mineWallet = allBets => runWallet(allBets.filter(v => v.played && v.type === 'B' && !v.mm), estOdd, true);
+  /* MA martingale : seulement les paris que l'utilisateur y ajoute, même calcul de mise que celle de l'app (objectif +1 % du
+     matin, mise = (objectif + pertes) / (cote − 1)). Aucun filtre de cote ni d'horaire : c'est son choix. */
+  function myMartWallet(allBets) {
+    const days = Object.entries(groupBy(allBets.filter(v => v.mm && v.type === 'B' && v.bet), v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
+    const r2 = x => Math.round(x * 100) / 100, today = d.window(0).key;
+    let bank = APP_START, staked = 0, inPlay = 0, note = '';
+    const curve = [], rows = [];
+    days.forEach(([day, l], i) => {
+      if (!i) curve.push([keyDate(day).getTime() - 1, bank]);
+      const start = bank, goal = r2(start * MART.GOAL);
+      let g = 0, losses = 0, n = 0, end = '', pending = 0;
+      l.sort((a, b) => a.bet.ts - b.bet.ts || (a.savedAt || 0) - (b.savedAt || 0)).forEach(v => {
+        const odd = estOdd(v), avail = Math.max(0, start + g);
+        const out = end === 'ok' || n >= MART.MAXN; // objectif déjà atteint ou série épuisée : mise 0, sauf mise indiquée
+        const calc = out || odd <= 1 ? 0 : r2(Math.min((goal + losses) / (odd - 1), avail));
+        const stake = v.mise > 0 ? v.mise : calc;
+        if (!out && v.result !== 'void') n++;
+        const gain = v.result === 'won' ? r2(stake * (odd - 1)) : v.result === 'lost' ? -stake : 0;
+        rows.push({ v, stake, odd, gain, day, step: out ? 0 : n });
+        if (v.result === 'won' || v.result === 'lost') staked += stake;
+        g += gain;
+        if (v.result === 'won' && g >= goal - 0.01) end = 'ok';
+        else if (v.result === 'lost') losses = r2(losses + stake);
+        else if (v.result === null) { inPlay += stake; pending++; }
+      });
+      if (day === today) note = end === 'ok' ? `<b>Objectif du jour atteint</b> (${sgn(g)}, objectif ${euro(goal)}).`
+        : n >= MART.MAXN && !pending ? `<b>Série terminée</b> : ${MART.MAXN} paris joués (${sgn(g)}). Elle repart de zéro demain.`
+        : pending ? `<b>Pari en cours</b> : attends son résultat avant d’ajouter le suivant, la mise en dépend.`
+        : `<b>Pari ${n + 1}/${MART.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (à gagner : ${euro(goal)}${losses ? `, pertes à effacer : ${euro(losses)}` : ''}).`;
+      bank = r2(bank + g);
+      curve.push([keyDate(day).getTime() + 18 * 3600000, bank]);
+    });
+    if (!note) note = `<b>Pari 1/${MART.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (objectif ${euro(r2(bank * MART.GOAL))}).`;
+    return { bank, staked, inPlay, curve, rows, days: days.map(x => x[0]), learn: null, note };
+  }
   /* Mise apprise (Kelly prudent) : la mise suit l'avantage du pari (chance × cote) au lieu d'être toujours 3 %.
      Kelly = (p × cote − 1) / (cote − 1). L'app en joue une fraction K qui APPREND de ses propres résultats passés
      (jamais des paris pas encore joués) : si ses chances se réalisent moins souvent que prévu, ses mises baissent ; si elles
@@ -1098,6 +1133,7 @@
   }
   // ligne d'un pari de portefeuille (colonnes fixes, identiques pour tous les jours et tous les comptes)
   function appBetRow(x, acct = 'app') {
+    const own = acct === 'mine' || acct === 'mymart';
     const v = x.v, b = v.bet, now = Date.now(), k = v._k + acct;
     const res = v.result === 'won' ? `<b class="res-won">+${euro(x.gain)}</b>` : v.result === 'lost' ? `<b class="res-lost">${euro(x.gain)}</b>`
       : v.result === 'void' ? '<span class="res-void">remboursé</span>'
@@ -1105,19 +1141,20 @@
       : (v.manual || (v.legs && !v.complet)) && b.ts <= now ? `<span class="wal-mres"><button data-mres="${esc(v._k)}|won" title="Gagné">✓</button><button data-mres="${esc(v._k)}|lost" title="Perdu">✗</button><button data-mres="${esc(v._k)}|void" title="Remboursé">↺</button></span>`
       : b.ts <= now - 6 * 3600000 ? '<span class="res-void" title="Le résultat n’a pas encore pu être vérifié">à vérifier</span>' : b.ts <= now ? (isMet(b.id) ? MET : '<span style="color:var(--accent)">en cours</span>') : '<span class="res-void">à venir</span>';
     const kind = acct === 'app' ? `<span class="akind ${v.app.kind}">${v.app.kind === 'valeur' ? 'Bonne cote' : 'Sûr'}</span>`
+      : acct === 'mymart' ? `<span class="akind fiable">${x.step ? `Pari ${x.step}/${MART.MAXN}` : 'Hors série'}</span>`
       : acct === 'mine' ? `<span class="akind">${esc(v.src === 'canal' ? v.canal || 'Canal' : v.src === 'perso' ? 'Mon prono' : 'Analyste')}</span>${v.shot ? ` <img class="shotmini" src="${esc(v.shot)}" alt="Capture" title="Capture d’écran enregistrée : cliquez sur le pari pour l’agrandir">` : ''}${v.late ? ` <span class="shotmark" title="Ajouté après coup">⏱</span>` : ''}`
       : acct === 'mart' ? `<span class="akind fiable" title="Fiabilité ${t.pct(b.p)}">Pari ${x.step}/${MART.MAXN}</span>`
       : `<span class="akind fiable">${t.pct(b.p)}</span>`;
-    const canPlay = acct !== 'mine' && b.ts > now && findBet(b.id), on = state.played.has(b.id);
+    const canPlay = !own && b.ts > now && findBet(b.id), on = state.played.has(b.id);
     const act = canPlay ? `<button class="wal-play ${on ? 'on' : ''}" data-play="${esc(b.id)}">${on ? '✓ Joué' : 'Je le joue'}</button>`
-      : acct === 'mine' && v.src ? `${v.result == null && v.src === 'perso' && b.sport === 'soccer' && b.settle?.k === '1x2' ? `<button class="wal-play" data-cscore="${esc(v._k)}">Corriger le score exact</button> ` : ''}<button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">Retirer</button>` : '';
+      : own && v.src ? `${v.result == null && v.src === 'perso' && b.sport === 'soccer' && b.settle?.k === '1x2' ? `<button class="wal-play" data-cscore="${esc(v._k)}">Corriger le score exact</button> ` : ''}<button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">Retirer</button>` : '';
     const when = (d.ymd(new Date(b.ts)) !== d.ymd(new Date(keyDate(v.day))) ? new Date(b.ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' : '') + hmJ(b.ts);
     return `<tr class="hrow" data-h="${esc(k)}"><td class="num" style="color:var(--muted)">${v.manual ? '–' : when}${scoreSlot(b)}</td>
       <td><div class="lbl">${esc(App.fr.label(b.label))}</div><div class="sub">${esc(App.fr.label(b.matchName))}${SP[b.sport] && !v.manual ? ` · ${esc(SP[b.sport])}` : ''}${b.comp && !v.src ? ` · ${esc(App.fr.comp(b.comp))}` : ''}</div></td>
       <td class="hk">${kind}</td>
       <td class="n" title="${b.wx ? 'Vraie cote Winamax' : 'Cote Winamax estimée (pas de relevé pour ce pari)'}">${b.wx || acct === 'app' ? '' : '≈ '}${t.num(x.odd, 2)}</td>
-      <td class="n hk">${acct === 'mine' ? `<input class="mise-in num" type="number" inputmode="decimal" min="0" step="0.5" value="${x.stake.toFixed(2)}" data-mise="${esc(v._k)}" title="Ma mise réelle (modifiable)${v.mise > 0 ? '' : ' : par défaut la mise apprise de l’app'}"> €` : `<span title="${x.sk ? `Mise apprise : ${t.num(x.sk.f * 100, 1)} % du solde · avantage ${t.num((x.sk.q * x.odd - 1) * 100, 1)} % · fraction de Kelly ${t.num(x.sk.K, 2)}` : ''}">${euro(x.stake)}</span>`}</td><td class="n">${res}</td><td class="n">${act}</td></tr>`
-      + (state.hopen === k && (!v.manual || v.shot || (acct === 'mine' && v.src)) ? `<tr class="hdetail"><td colspan="7">${acct === 'mine' && v.src ? `<p style="margin:0 0 8px"><button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">🗑 Retirer ce pari</button></p>` : ''}${histDetail(v)}${acct === 'app' && v.app.kind === 'valeur' && v.app.pm ? `<p class="why"><b>Pourquoi l’app le joue</b>Les bookmakers lui donnent ${t.pct(v.app.pm)} de chances, le calcul de l’app ${t.pct(b.p)} : la cote proposée paie plus que le risque réel.</p>` : ''}</td></tr>` : '');
+      <td class="n hk">${own ? `<input class="mise-in num" type="number" inputmode="decimal" min="0" step="0.5" value="${x.stake.toFixed(2)}" data-mise="${esc(v._k)}" title="Ma mise réelle (modifiable)${v.mise > 0 ? '' : ' : par défaut la mise apprise de l’app'}"> €` : `<span title="${x.sk ? `Mise apprise : ${t.num(x.sk.f * 100, 1)} % du solde · avantage ${t.num((x.sk.q * x.odd - 1) * 100, 1)} % · fraction de Kelly ${t.num(x.sk.K, 2)}` : ''}">${euro(x.stake)}</span>`}</td><td class="n">${res}</td><td class="n">${act}</td></tr>`
+      + (state.hopen === k && (!v.manual || v.shot || (own && v.src)) ? `<tr class="hdetail"><td colspan="7">${own && v.src ? `<p style="margin:0 0 8px"><button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">🗑 Retirer ce pari</button></p>` : ''}${histDetail(v)}${acct === 'app' && v.app.kind === 'valeur' && v.app.pm ? `<p class="why"><b>Pourquoi l’app le joue</b>Les bookmakers lui donnent ${t.pct(v.app.pm)} de chances, le calcul de l’app ${t.pct(b.p)} : la cote proposée paie plus que le risque réel.</p>` : ''}</td></tr>` : '');
   }
   // « Et si l'app jouait tous ses pronostics ? » : 1 € sur chaque pari de la sélection, à la VRAIE cote Winamax (relevé du matin)
   function allInHtml(allBets) {
@@ -1146,7 +1183,10 @@
       recap: 'Au plus 3 « bonnes cotes » et 3 « sûrs » par jour, seulement si sa probabilité multipliée par la <b>vraie cote Winamax</b> du matin dépasse 1,05. Sans avantage, elle ne joue pas. Jamais un match commencé, un match piège ou un match analysé seulement par les cotes.' },
     mart: { n: 'Martingale', f: martWallet, get d() { return `Vise +1 % par jour, jusqu’à ${MART.MAXN} pari${MART.MAXN > 1 ? 's' : ''} pour y arriver`; },
       get empty() { return `La martingale démarre dès qu’un pari est éligible (confiance haute, ${martOdds()}).`; },
-      get recap() { return `Chaque jour, objectif <b>+1 % du solde du matin</b>. Premier pari : le <b>plus tôt de la journée</b> (confiance haute, cote ≥ ${t.num(MART.FIRST_MIN, 2)} : sa cote peut être sous le minimum). Les suivants : ${martOdds()}. S’il perd, l’app prend le pari suivant qui commence après la fin du match perdu et mise de quoi <b>effacer la perte et gagner le 1 %</b> : mise = (objectif + pertes du jour) ÷ (cote − 1), jamais plus que le solde. Dès qu’un pari gagne, la journée s’arrête ; après <b>${MART.MAXN} pari${MART.MAXN > 1 ? 's' : ''} perdu${MART.MAXN > 1 ? 's' : ''}</b>, la journée est perdue et tout repart de zéro le lendemain. Simulation : ce n’est pas un conseil de jeu (≈ : cote estimée). Cotes et nombre de paris : <b>Réglages &gt; Martingale</b>.`; } }
+      get recap() { return `Chaque jour, objectif <b>+1 % du solde du matin</b>. Premier pari : le <b>plus tôt de la journée</b> (confiance haute, cote ≥ ${t.num(MART.FIRST_MIN, 2)} : sa cote peut être sous le minimum). Les suivants : ${martOdds()}. S’il perd, l’app prend le pari suivant qui commence après la fin du match perdu et mise de quoi <b>effacer la perte et gagner le 1 %</b> : mise = (objectif + pertes du jour) ÷ (cote − 1), jamais plus que le solde. Dès qu’un pari gagne, la journée s’arrête ; après <b>${MART.MAXN} pari${MART.MAXN > 1 ? 's' : ''} perdu${MART.MAXN > 1 ? 's' : ''}</b>, la journée est perdue et tout repart de zéro le lendemain. Simulation : ce n’est pas un conseil de jeu (≈ : cote estimée). Cotes et nombre de paris : <b>Réglages &gt; Martingale</b>.`; } },
+    mymart: { n: 'Ma martingale', f: myMartWallet, d: 'Mes paris à moi, avec la mise calculée comme la martingale',
+      empty: 'Aucun pari dans ta martingale. Ajoute le premier ci-dessus, avec sa cote.',
+      get recap() { return `Seuls les paris que tu ajoutes ici comptent. Objectif <b>+1 % du solde du matin</b>, mise = (objectif + pertes du jour) ÷ (cote − 1), jamais plus que le solde, au plus ${MART.MAXN} paris par jour. La mise reste modifiable dans la ligne. Ces paris ne figurent pas dans « Mon compte ». Simulation : ce n’est pas un conseil de jeu.`; } }
   };
   const sgn = x => (x >= 0 ? '+' : '') + euro(x);
   function walletHtml(allBets) {
@@ -1159,7 +1199,7 @@
         <div class="s">${w.rows.length ? `<span class="${cl}">${sgn(pr)}</span> · ${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés` : 'aucun résultat'}${w.staked ? ` · <b class="${cl}" style="border:1px solid currentColor;border-radius:6px;padding:0 5px">ROI ${pr >= 0 ? '+' : ''}${t.num(pr / w.staked * 100, 1)} %</b>` : ''}` : 'pas encore de pari'}</div>
         <div class="d">${a.d}</div></button>`; }).join('')}</div>`;
     if (acct === 'mine') App.canaux.repair().then(async n => { if (n) { await App.engine.settleAll().catch(() => 0); render(); } }).catch(() => {});
-    if (acct === 'mine') html += `<div class="wal-add"><textarea id="myp-txt" rows="1" placeholder="Mon prono, comme dans un canal : « Lens gagne @1.85 », « Arsenal - Dortmund +2.5 buts » — ou dépose une capture du pari : je lis le texte pour toi" autocomplete="off"></textarea>
+    if (acct === 'mine' || acct === 'mymart') html += `<div class="wal-add"><textarea id="myp-txt" rows="1" placeholder="Mon prono, comme dans un canal : « Lens gagne @1.85 », « Arsenal - Dortmund +2.5 buts » — ou dépose une capture du pari : je lis le texte pour toi" autocomplete="off"></textarea>
       <input id="myp-odd" placeholder="Cote" inputmode="decimal">
       <input id="myp-day" type="date" value="${esc(new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" max="${esc(new Date(Date.now() + 86400e3).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" title="Date du pari (par défaut aujourd’hui) : si tu as oublié de l’ajouter, choisis le jour où tu l’as joué">
       <label class="btn2" for="myp-shot" data-shotlbl title="Capture d’écran du pari (facultatif) : bouton, glisser-déposer ou Ctrl+V dans le champ">${App.canaux.shotPending() ? '📷 Changer' : '📷 Capture (ou glisser une image ici)'}</label><input type="file" id="myp-shot" accept="image/*" hidden><span id="myp-prev">${App.canaux.prevHtml()}</span>
@@ -1179,7 +1219,7 @@
       </div><div class="wal-curve">${curveSvg(s.curve, APP_START) || '<div class="res-void" style="padding:40px 0;text-align:center">La courbe apparaîtra après le deuxième jour.</div>'}</div></div>`;
     const byDay = groupBy(s.rows, x => x.day), today = d.window(0).key;
     html += `<table class="wal-t"><colgroup><col class="c-h"><col><col class="c-k hk"><col class="c-o"><col class="c-m hk"><col class="c-r"><col class="c-p"></colgroup>
-      <thead><tr><th>Heure</th><th>Pari</th><th class="hk">${acct === 'app' ? 'Type' : acct === 'mine' ? 'Source' : acct === 'mart' ? 'Étape' : 'Fiabilité'}</th><th class="n">Cote</th><th class="n hk">Mise</th><th class="n">Résultat</th><th></th></tr></thead><tbody>`;
+      <thead><tr><th>Heure</th><th>Pari</th><th class="hk">${acct === 'app' ? 'Type' : acct === 'mine' ? 'Source' : acct === 'mart' || acct === 'mymart' ? 'Étape' : 'Fiabilité'}</th><th class="n">Cote</th><th class="n hk">Mise</th><th class="n">Résultat</th><th></th></tr></thead><tbody>`;
     Object.keys(byDay).sort().reverse().forEach(day => {
       const l = byDay[day], g = l.reduce((a, x) => a + x.gain, 0), dn = l.filter(x => x.v.result === 'won' || x.v.result === 'lost');
       html += `<tr class="day"><td colspan="7">${day === today ? 'Aujourd’hui · ' : ''}${esc(longDate(keyDate(day)))}<span class="ds">${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés · <b class="${g >= 0 ? 'res-won' : 'res-lost'}">${sgn(g)}</b>` : 'en attente'}</span></td></tr>`
@@ -1311,7 +1351,7 @@
     const [from, to, label] = periodRange(per);
     const inP = v => v.day >= from && v.day <= to;
     const bets = allBets.filter(v => !v.extra && inP(v));
-    const mine = allBets.filter(v => v.played && inP(v));
+    const mine = allBets.filter(v => v.played && !v.mm && inP(v));
     const combos = entries.filter(v => v.type === 'C' && v.kind !== 'hard' && !v.extra && inP(v));
     const hards = entries.filter(v => v.type === 'C' && v.kind === 'hard' && !v.extra && inP(v));
     const done = bets.filter(isDone), pending = bets.filter(v => v.result === null);
@@ -2031,12 +2071,12 @@ ${App.compte.html()}
     if (e.target.closest('[data-myadd]')) {
       const tx = document.getElementById('myp-txt'), od = document.getElementById('myp-odd');
       const dy = document.getElementById('myp-day'), img = App.canaux.shotPending();
-      const args = [tx && tx.value, od && od.value, dy && dy.value];
+      const args = [tx && tx.value, od && od.value, dy && dy.value], mm = state.acct === 'mymart';
       // la recherche (effectifs, matchs, web) peut prendre quelques secondes : on le montre tout de suite
       const btn = e.target.closest('[data-myadd]'); btn.disabled = true; btn.textContent = 'Recherche…';
-      const res = await App.canaux.addOwn(...args, img).catch(err => 'Erreur : ' + err.message);
+      const res = await App.canaux.addOwn(...args, img, { mm }).catch(err => 'Erreur : ' + err.message);
       // l'app hésite entre plusieurs noms : elle pose la question (et retiendra la réponse)
-      if (res && res.ask) { state.myAsk = { args, ask: res.ask }; state.myMsg = res.q; render(); return; }
+      if (res && res.ask) { state.myAsk = { args, mm, ask: res.ask }; state.myMsg = res.q; render(); return; }
       state.myAsk = null; state.myMsg = res;
       if (/^(Ajouté|Pari non reconnu)/.test(state.myMsg)) { App.canaux.shotClear(); await App.engine.settleAll().catch(() => 0); } // résultat tout de suite si le match est déjà fini
       render(); return;
@@ -2045,8 +2085,8 @@ ${App.compte.html()}
     if (ch && state.myAsk) {
       const i = +ch.dataset.mychoix, A = state.myAsk, choix = i >= 0 ? A.ask[i] : { kind: 'aucun' };
       state.myMsg = 'Je retiens ta réponse…'; state.myAsk = null; render();
-      const res = await App.canaux.addOwn(...A.args, App.canaux.shotPending(), { choix }).catch(err => 'Erreur : ' + err.message);
-      if (res && res.ask) { state.myAsk = { args: A.args, ask: res.ask }; state.myMsg = res.q; render(); return; }
+      const res = await App.canaux.addOwn(...A.args, App.canaux.shotPending(), { choix, mm: A.mm }).catch(err => 'Erreur : ' + err.message);
+      if (res && res.ask) { state.myAsk = { args: A.args, mm: A.mm, ask: res.ask }; state.myMsg = res.q; render(); return; }
       state.myMsg = res;
       if (/^(Ajouté|Pari non reconnu)/.test(state.myMsg)) { App.canaux.shotClear(); await App.engine.settleAll().catch(() => 0); }
       render(); return;

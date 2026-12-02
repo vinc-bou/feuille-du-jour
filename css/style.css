@@ -890,7 +890,7 @@ body { background: radial-gradient(1100px 620px at 78% -8%, rgba(52, 211, 153, .
 .sitrow td{padding-top:0;color:var(--accent);font-size:12.5px}
 
 /* ---------- Portefeuille : 3 comptes ---------- */
-.wal-accts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 18px; }
+.wal-accts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 4px 0 18px; }
 .wal-acc { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; cursor: pointer; text-align: left; color: var(--text); font: inherit; transition: border-color .15s, background .15s; }
 .wal-acc:hover { border-color: var(--muted); }
 .wal-acc.on { border-color: var(--accent); background: var(--card2); box-shadow: inset 0 0 0 1px var(--accent); }

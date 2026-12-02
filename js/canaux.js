@@ -139,6 +139,7 @@ App.canaux = (() => {
   const betOf = (l, src) => ({ id: `m:${l.ref ? l.ref.id : 'x'}:${l.label}`, label: l.label, matchName: l.match, p: l.p, conf: 0.6, settle: l.settle, ref: l.ref,
     ts: l.ts, sport: l.sport || 'soccer', comp: src, wx: l.odd || null, notes: [] });
   async function addBet(day, bet, extra) {
+    if (extra && extra.mm) bet = { ...bet, id: `mm:${bet.id}` }; // « Ma martingale » : rangé à part de Mon compte
     const k = mineKey(day, bet.id);
     let v = await App.db.get('history', k);
     if (v) { v.played = true; if (bet.wx && !v.bet.wx) v.bet.wx = bet.wx; }
@@ -176,7 +177,7 @@ App.canaux = (() => {
   // mon propre prono, écrit comme un message de canal (« PSG gagne @1.85 ») : lu par le lecteur commun.
   // « jour » = AAAA-MM-JJ choisi dans le calendrier (par défaut aujourd'hui) ; « file » = capture facultative
   // ticket combiné : UNE ligne avec ses matchs ; réglée toute seule quand tous sont retrouvés, sinon à la main
-  async function addCombo(k, odd, jour, file) {
+  async function addCombo(k, odd, jour, file, opts = {}) {
     odd = parseFloat(String(odd || k.odd || '').replace(',', '.')) || null;
     if (!odd) return 'Indique la cote totale du combiné.';
     const now = Date.now(), today = dayKey(now), day = /^\d{4}-\d{2}-\d{2}$/.test(jour || '') ? jour.replace(/-/g, '') : today;
@@ -189,11 +190,11 @@ App.canaux = (() => {
     const shot = await shrink(file).catch(() => null);
     await addBet(day, { id: `m:combo:${now}`, label: `Combiné de ${legs.length} matchs`, matchName: legs.map(l => l.matchName.split(' - ')[0]).join(', '), p: Math.min(0.97, 0.95 / odd), conf: 0.6,
       settle: { k: 'combo' }, ref: { src: 'combo', id: `combo${now}`, ts }, ts, sport: 'soccer', comp: 'Mon prono', wx: odd, notes: [] },
-      { src: 'perso', legs, odd0: odd, complet: !!k.complet && suivis === legs.length, anTried: true, ...(shot ? { shot } : {}), ...(day < today ? { late: true } : {}) });
+      { src: 'perso', ...(opts.mm ? { mm: true } : {}), legs, odd0: odd, complet: !!k.complet && suivis === legs.length, anTried: true, ...(shot ? { shot } : {}), ...(day < today ? { late: true } : {}) });
     return `Ajouté : combiné de ${legs.length} matchs @${String(odd).replace('.', ',')} · ${suivis === legs.length && k.complet ? 'tous les matchs sont suivis, résultat automatique' : `${suivis} match(s) suivi(s) sur ${legs.length}${k.complet ? '' : ', et la cote totale ne retombe pas sur les cotes lues (vérifie avec la capture)'} : tu indiqueras le résultat toi-même s’il n’est pas perdu avant`}. Indique ta mise dans la ligne.`;
   }
   async function addOwn(text, odd, jour, file, opts = {}) {
-    if (file && lu && lu.f === file && lu.r.kind === 'combine') return addCombo(lu.r, odd, jour, file);
+    if (file && lu && lu.f === file && lu.r.kind === 'combine') return addCombo(lu.r, odd, jour, file, opts);
     text = String(text || '').trim(); odd = parseFloat(String(odd || '').replace(',', '.')) || null;
     if (!text) return file
       ? (ocrBusy ? 'Lecture de la capture en cours : patiente quelques secondes, puis clique sur Ajouter.' : 'Je n’ai pas pu lire de texte sur la capture. Écris le prono, par exemple « Lens gagne @1.85 » : la capture sera gardée avec.')
@@ -204,7 +205,7 @@ App.canaux = (() => {
     // début de la journée choisie (avant tous ses matchs) : le lecteur ne prend pas ses matchs pour « déjà commencés »
     const t0 = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8), 3).getTime();
     const shot = await shrink(file).catch(() => null);
-    const extra = { src: 'perso', txt: String(text).slice(0, 300),...(shot ? { shot } : {}), ...(past ? { late: true } : {}), ...(opts.reread ? { reread: REPAIR_VER } : {}) };
+    const extra = { src: 'perso', ...(opts.mm ? { mm: true } : {}), txt: String(text).slice(0, 300),...(shot ? { shot } : {}), ...(past ? { late: true } : {}), ...(opts.reread ? { reread: REPAIR_VER } : {}) };
     const d = await analyse(day);
     // noms des joueurs : effectifs du jour, mémoire, recherche web ; question seulement en cas de vraie hésitation
     const rj = await avecEquipe(d, text, opts.choix);
@@ -404,7 +405,7 @@ App.canaux = (() => {
         await App.db.correctBet(k, v.bet.id, { id, label: l.label, settle: l.settle, p: l.p });
         n++;
       }
-      const list = history.filter(([k, v]) => v.src === 'perso' && v.manual && v.result == null && v.reread !== REPAIR_VER);
+      const list = history.filter(([k, v]) => v.src === 'perso' && !v.mm && v.manual && v.result == null && v.reread !== REPAIR_VER);
       for (const [k, v] of list) {
         const keep = async () => { v.reread = REPAIR_VER; await App.db.put('history', k, v); };
         try {
