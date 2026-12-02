@@ -154,6 +154,13 @@ App.universel = (() => {
     return x ? { label: x.label, matchName: `${c.f.AE} - ${c.f.AF}`, settle: { ...x.settle, fsId: c.f.AA, sp: c.sp }, ref: { src: 'fs', id: `fs:${c.f.AA}`, fsId: c.f.AA, sp: c.sp, ts: c.ts }, ts: c.ts, sport: c.sport } : null;
   }
 
+  /* Face-à-face (Flashscore) : les derniers matchs des deux équipes et leurs confrontations, avant le match demandé */
+  async function faceAFace(hName, aName, ts) {
+    const d = new Date(ts || Date.now()), day = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    const c = (await candidates(`${hName} - ${aName}`, day)).filter(x => x.sport === 'soccer' && x.h && x.a)[0];
+    return c ? form(c) : null;
+  }
+
   /* ---------- Modèle simple pour n'importe quel match : 10 derniers matchs de chaque équipe (Flashscore) ----------
      Foot, hockey : buts attendus (Poisson) = attaque de l'un × défense de l'autre, au niveau du championnat (moyenne des matchs lus),
      lissés vers cette moyenne quand une équipe a peu joué. Basket, handball, rugby : points attendus et écart (loi normale).
@@ -170,7 +177,7 @@ App.universel = (() => {
       if (f.KC && sec >= 0 && sec < 3 && +f.KC < +c.f.AD - 3600 && f.KP !== c.f.AA) { // seulement les matchs AVANT celui-ci (jamais son propre résultat)
         const reg = /^\d+$/.test(f.KX || '') && /^\d+$/.test(f.KY || ''), H = +(reg && c.sport !== 'basket' ? f.KX : f.KU), A = +(reg && c.sport !== 'basket' ? f.KY : f.KT);
         if (!isFinite(H) || !isFinite(A) || f.KU === undefined) return;
-        const away = f.KS === 'away'; if (lists[sec].length < 10) lists[sec].push({ lg: f.KF || '', ts: +f.KC * 1000, gf: away ? A : H, ga: away ? H : A, home: !away, hS: H, aS: A, w: /^w/.test(f.WIS || '') });
+        const away = f.KS === 'away'; if (lists[sec].length < 10) lists[sec].push({ n: [f.KJ, f.KK].map(x => String(x || '').replace(/^\*/, '')), lg: f.KF || '', ts: +f.KC * 1000, gf: away ? A : H, ga: away ? H : A, home: !away, hS: H, aS: A, w: /^w/.test(f.WIS || '') });
       } });
     return lists.length >= 2 ? { h: lists[0] || [], a: lists[1] || [], h2h: lists[2] || [] } : null;
   }
@@ -300,5 +307,5 @@ App.universel = (() => {
     if (!f || !['2','3'].includes(f.AB) || !/^\d+$/.test(f.AG) || !/^\d+$/.test(f.AH)) return null;
     return { st: f.AB === '3' ? 'post' : 'in', h: {g: +f.AG}, a: {g: +f.AH} };
   }
-  return { jambe, lire, settle, live, candidates, readBet, modelOf, pOf };
+  return { faceAFace, jambe, lire, settle, live, candidates, readBet, modelOf, pOf };
 })();

@@ -322,13 +322,32 @@ App.fiche = (() => {
     const items = TW.filter(([k]) => by.has(k)).map(([k, t]) => { const p = by.get(k); return { t, v: Math.max(0, Math.min(100, 100 * (N - p.rank) / (N - 1))), rank: p.rank, val: p.value }; });
     return { id: s.id, name: (j.details && j.details.name) || name, N, items, league: T.leagueName || '' };
   }
+  // FotMob indisponible : forme et confrontations d'après Flashscore
+  function fsFace(S, hName, aName) {
+    const day = x => new Date(x.ts).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: '2-digit' });
+    const res = x => x.gf > x.ga ? 'V' : x.gf < x.ga ? 'D' : 'N';
+    const pastille = r => `<span class="fform ${r === 'V' ? 'w' : r === 'D' ? 'l' : 'd'}">${r}</span>`;
+    const moy = (l, f) => l.length ? n1(l.reduce((s, x) => s + f(x), 0) / l.length, 1) : '–';
+    const part = (l, f) => l.length ? `${l.filter(f).length}/${l.length}` : '–';
+    const ligne = (t, f) => `<tr><td>${t}</td><td class="num">${f(S.h)}</td><td class="num">${f(S.a)}</td></tr>`;
+    const matchs = (l, pour) => `<table class="mini">${l.map(x => `<tr><td>${day(x)}</td><td>${esc(x.n[0])} <b>${x.hS} - ${x.aS}</b> ${esc(x.n[1])}</td><td>${pour ? pastille(res(x)) : ''}</td></tr>`).join('')}</table>`;
+    return `<table class="mini"><tr><th></th><th class="num">${esc(hName)}</th><th class="num">${esc(aName)}</th></tr>
+      ${ligne('Forme (le plus récent à gauche)', l => l.slice(0, 5).map(x => pastille(res(x))).join(''))}
+      ${ligne('Buts marqués par match', l => moy(l, x => x.gf))}${ligne('Buts encaissés par match', l => moy(l, x => x.ga))}
+      ${ligne('Matchs sans encaisser', l => part(l, x => x.ga === 0))}${ligne('Matchs à plus de 2,5 buts', l => part(l, x => x.gf + x.ga > 2.5))}</table>
+      <p class="muted" style="font-size:12px">${S.h.length} et ${S.a.length} derniers matchs, toutes compétitions (source Flashscore). Les adversaires ne sont pas du même niveau : à lire avec prudence.</p>
+      <details><summary>Derniers matchs de ${esc(hName)}</summary>${matchs(S.h.slice(0, 6), true)}</details>
+      <details><summary>Derniers matchs de ${esc(aName)}</summary>${matchs(S.a.slice(0, 6), true)}</details>
+      ${S.h2h.length ? `<details open><summary>Confrontations directes</summary>${matchs(S.h2h.slice(0, 5), false)}</details>` : '<p class="muted" style="font-size:12px">Aucune confrontation récente.</p>'}`;
+  }
   const pct0 = v => v == null ? '–' : Math.round(v) + ' %';
-  async function face(hName, aName, ffH, ffA) {
+  async function face(hName, aName, ffH, ffA, ts) {
     const [wh, wa] = await Promise.all([teamWheel(hName).catch(() => null), teamWheel(aName).catch(() => null)]);
+    const secours = (!wh || !wa) && App.universel ? await App.universel.faceAFace(hName, aName, ts).catch(() => null) : null;
     // duel : une ligne par statistique, barre de l'équipe à domicile à gauche, de l'équipe à l'extérieur à droite (rang converti 0-100)
     const duel = () => {
       // une équipe absente de FotMob : pas de tableau à moitié vide, on le dit clairement
-      if (!wh || !wa) { const miss = !wh ? hName : aName; return `<p class="why">Statistiques de comparaison indisponibles : ${esc(miss)} n’est pas suivie par FotMob (souvent un championnat secondaire). L’analyse ci-dessous reste valable.</p>`; }
+      if (!wh || !wa) return secours ? fsFace(secours, hName, aName) : '<p class="why">Comparaison indisponible : FotMob ne répond pas et Flashscore n’a pas ce match (trop ancien ou introuvable). L’analyse ci-dessous reste valable.</p>';
       const labels = TW.map(x => x[1]).filter(t => (wh && wh.items.some(i => i.t === t)) || (wa && wa.items.some(i => i.t === t)));
       const val = (w, t) => { const it = w && w.items.find(i => i.t === t); return it ? Math.round(it.v) : null; };
       const side = (v, o, r) => { const better = v != null && o != null && v > o;
@@ -361,6 +380,7 @@ App.fiche = (() => {
       ${R('Classement FotMob : note', rank('Note', wh), rank('Note', wa), v => v + 'e', 'lo')}
       <tr><td>Forme (5 derniers)</td><td class="num">${form(h.form)}</td><td class="num">${form(a.form)}</td></tr></table></div>
       <p class="muted" style="font-size:12px">Tableau calculé sur leurs ${h.n || 0} et ${a.n || 0} derniers matchs toutes compétitions (minutes des buts : ${h.nd || 0} et ${a.nd || 0} matchs détaillés). En vert : le meilleur des deux. Affichage seulement : ces chiffres ne modifient pas les chances calculées.</p>` : '<p class="why">Pas assez de matchs joués pour le tableau.</p>';
+    if (secours) return duel() + (ffH || ffA ? tbl : ''); // comparaison Flashscore : ni la légende FotMob, ni un « pas assez de matchs » trompeur
     return `${duel()}<p class="muted" style="font-size:12px">Défense : 100 = encaisse le moins. En gras : la meilleure des deux.</p>${tbl}`;
   }
   /* ---------- FOOT : compos et absents de n'importe quel match (FotMob, 558 championnats) ---------- */
@@ -388,7 +408,7 @@ App.fiche = (() => {
   async function openFace(hName, aName, ffH, ffA, ts) {
     const hd = `<div class="shhead"><div class="shsub">Face-à-face</div><div class="shtitle">${esc(hName)} – ${esc(aName)}</div></div>`;
     App.ui.sheet(hd, `<div class="fiche">${wait('Chargement des deux équipes…')}</div>`);
-    let html; try { const [f, c] = await Promise.all([face(hName, aName, ffH, ffA), compos(hName, aName, ts).catch(() => '')]); html = f + c; } catch (e) { html = `<p class="why">Face-à-face indisponible (${esc(e.message)}).</p>`; }
+    let html; try { const [f, c] = await Promise.all([face(hName, aName, ffH, ffA, ts), compos(hName, aName, ts).catch(() => '')]); html = f + c; } catch (e) { html = `<p class="why">Face-à-face indisponible (${esc(e.message)}).</p>`; }
     App.ui.sheet(hd, `<div class="fiche">${html}</div>`);
   }
 
@@ -580,7 +600,7 @@ App.fiche = (() => {
     el.innerHTML = head + wait('Chargement des roues…');
     try {
       const ts = +el.dataset.ts || (an && an.match.ts) || 0;
-      const [f, c] = await Promise.all([face(el.dataset.h, el.dataset.a, dd && dd.h && dd.h.ff, dd && dd.a && dd.a.ff), compos(el.dataset.h, el.dataset.a, ts).catch(() => '')]);
+      const [f, c] = await Promise.all([face(el.dataset.h, el.dataset.a, dd && dd.h && dd.h.ff, dd && dd.a && dd.a.ff, ts), compos(el.dataset.h, el.dataset.a, ts).catch(() => '')]);
       el.innerHTML = head + f + c;
     } catch (e) { el.innerHTML = head + `<p class="why">Roues indisponibles pour ce match (${esc(e.message)}).</p>`; }
   }
