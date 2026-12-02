@@ -140,6 +140,20 @@ App.universel = (() => {
       ts: c.ts, sport: c.sport, comp: `${c.sn} · ${c.f.lg.split(':').pop().trim()}` }] };
   }
 
+  /* Une ligne d'un ticket combiné : le match est donné (« A - B »), la sélection dit quelle équipe. -> pari suivi, ou null */
+  async function jambe(match, label, sel, pari, day) {
+    const [eh, ea] = String(match).split(/\s+-\s+/); if (!ea) return null;
+    const cs = (await candidates(match, day)).filter(c => c.h && c.a);
+    if (!cs.length || (cs[1] && cs[1].sc >= cs[0].sc - 0.3)) return null; // introuvable ou douteux : résultat mis à la main
+    const c = cs[0], hits = name => { const n = toks(name).flatMap(withFr); return toks(sel).flatMap(withFr).filter(w => n.some(x => x === w || (w.length >= 5 && x.startsWith(w)) || (x.length >= 5 && w.startsWith(x)))).length; };
+    const h = Math.max(hits(c.f.AE), hits(eh)), a = Math.max(hits(c.f.AF), hits(ea));
+    const marche1 = /r[ée]sultat|vainqueur|1n2/i.test(label);
+    const texte = marche1 ? `${/nul/i.test(sel) ? 'match nul' : 'victoire'} ${/vainqueur/i.test(label) ? 'vainqueur' : 'reglementaire'}` : pari;
+    if (marche1 && !/nul/i.test(sel) && h === a) return null;
+    const x = readBet(texte, { ...c, h: h > a ? 1 : 0, a: a > h ? 1 : 0 })[0];
+    return x ? { label: x.label, matchName: `${c.f.AE} - ${c.f.AF}`, settle: { ...x.settle, fsId: c.f.AA, sp: c.sp }, ref: { src: 'fs', id: `fs:${c.f.AA}`, fsId: c.f.AA, sp: c.sp, ts: c.ts }, ts: c.ts, sport: c.sport } : null;
+  }
+
   /* ---------- Modèle simple pour n'importe quel match : 10 derniers matchs de chaque équipe (Flashscore) ----------
      Foot, hockey : buts attendus (Poisson) = attaque de l'un × défense de l'autre, au niveau du championnat (moyenne des matchs lus),
      lissés vers cette moyenne quand une équipe a peu joué. Basket, handball, rugby : points attendus et écart (loi normale).
@@ -286,5 +300,5 @@ App.universel = (() => {
     if (!f || !['2','3'].includes(f.AB) || !/^\d+$/.test(f.AG) || !/^\d+$/.test(f.AH)) return null;
     return { st: f.AB === '3' ? 'post' : 'in', h: {g: +f.AG}, a: {g: +f.AH} };
   }
-  return { lire, settle, live, candidates, readBet, modelOf, pOf };
+  return { jambe, lire, settle, live, candidates, readBet, modelOf, pOf };
 })();

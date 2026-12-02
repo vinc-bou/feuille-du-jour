@@ -175,7 +175,25 @@ App.canaux = (() => {
   }
   // mon propre prono, écrit comme un message de canal (« PSG gagne @1.85 ») : lu par le lecteur commun.
   // « jour » = AAAA-MM-JJ choisi dans le calendrier (par défaut aujourd'hui) ; « file » = capture facultative
+  // ticket combiné : UNE ligne avec ses matchs ; réglée toute seule quand tous sont retrouvés, sinon à la main
+  async function addCombo(k, odd, jour, file) {
+    odd = parseFloat(String(odd || k.odd || '').replace(',', '.')) || null;
+    if (!odd) return 'Indique la cote totale du combiné.';
+    const now = Date.now(), today = dayKey(now), day = /^\d{4}-\d{2}-\d{2}$/.test(jour || '') ? jour.replace(/-/g, '') : today;
+    const legs = [];
+    for (const l of k.legs) {
+      const x = App.universel ? await App.universel.jambe(l.match, l.label, l.sel, l.pari, (l.date || '').replace(/-/g, '') || day).catch(() => null) : null;
+      legs.push({ ...(x || { label: `${l.label} : ${l.sel}`, matchName: l.match, settle: null, ref: null, ts: null }), odd: l.odd });
+    }
+    const suivis = legs.filter(l => l.settle).length, ts = Math.max(...legs.map(l => l.ts || 0)) || now;
+    const shot = await shrink(file).catch(() => null);
+    await addBet(day, { id: `m:combo:${now}`, label: `Combiné de ${legs.length} matchs`, matchName: legs.map(l => l.matchName.split(' - ')[0]).join(', '), p: Math.min(0.97, 0.95 / odd), conf: 0.6,
+      settle: { k: 'combo' }, ref: { src: 'combo', id: `combo${now}`, ts }, ts, sport: 'soccer', comp: 'Mon prono', wx: odd, notes: [] },
+      { src: 'perso', legs, odd0: odd, complet: !!k.complet && suivis === legs.length, anTried: true, ...(shot ? { shot } : {}), ...(day < today ? { late: true } : {}) });
+    return `Ajouté : combiné de ${legs.length} matchs @${String(odd).replace('.', ',')} · ${suivis === legs.length && k.complet ? 'tous les matchs sont suivis, résultat automatique' : `${suivis} match(s) suivi(s) sur ${legs.length}${k.complet ? '' : ', et la cote totale ne retombe pas sur les cotes lues (vérifie avec la capture)'} : tu indiqueras le résultat toi-même s’il n’est pas perdu avant`}. Indique ta mise dans la ligne.`;
+  }
   async function addOwn(text, odd, jour, file, opts = {}) {
+    if (file && lu && lu.f === file && lu.r.kind === 'combine') return addCombo(lu.r, odd, jour, file);
     text = String(text || '').trim(); odd = parseFloat(String(odd || '').replace(',', '.')) || null;
     if (!text) return file
       ? (ocrBusy ? 'Lecture de la capture en cours : patiente quelques secondes, puis clique sur Ajouter.' : 'Je n’ai pas pu lire de texte sur la capture. Écris le prono, par exemple « Lens gagne @1.85 » : la capture sera gardée avec.')
@@ -539,7 +557,7 @@ App.canaux = (() => {
   }
   /* Capture d'écran du pari : choisie avec le bouton, GLISSÉE sur la ligne d'ajout, ou COLLÉE (Ctrl+V) dans le champ du prono.
      L'image reste en attente (avec un aperçu) jusqu'au clic sur « Ajouter ». */
-  let pend = null, pendUrl = '', ocrMsg = '', ocrBusy = false;
+  let pend = null, pendUrl = '', ocrMsg = '', ocrBusy = false, lu = null; // lu : dernier ticket lu (pour les combinés)
   const isImg = f => f && /^image\//.test(f.type || '');
   function prevHtml() {
     return pend ? `<span class="shotprev"><img src="${pendUrl}" alt="Capture en attente"><b>${esc(ocrMsg || 'Capture prête')}</b><button type="button" data-shotclear title="Retirer la capture">✕</button></span>` : '';
@@ -552,6 +570,7 @@ App.canaux = (() => {
     try {
       const r = await App.ocr.read(f, p => { if (pend === f) { ocrMsg = `Lecture de la capture… ${p} %`; paint(); } });
       if (pend !== f) return;
+      lu = { f, r };
       const tx2 = document.getElementById('myp-txt'), od2 = document.getElementById('myp-odd');
       if (r.text && tx2 && !tx2.value.trim()) tx2.value = r.text;
       if (r.odd && od2 && !od2.value.trim()) od2.value = r.odd.replace('.', ',');
@@ -559,7 +578,7 @@ App.canaux = (() => {
       const dy = document.getElementById('myp-day');
       if (r.date && dy && r.date <= dy.max && r.date >= '2026-01-01') dy.value = r.date;
       const RES = { won: ' (ticket GAGNÉ)', lost: ' (ticket PERDU)', void: ' (ticket annulé)' };
-      ocrMsg = r.text ? `Ticket lu${RES[r.res] || ''} : vérifie puis Ajouter` : 'Rien de lisible : écris le prono';
+      ocrMsg = r.kind === 'combine' ? `Combiné lu : ${r.legs.length} matchs${r.complet ? '' : ' (incomplet ?)'} : vérifie puis Ajouter` : r.text ? `Ticket lu${RES[r.res] || ''} : vérifie puis Ajouter` : 'Rien de lisible : écris le prono';
     } catch (e) { ocrMsg = 'Lecture impossible : écris le prono'; }
     ocrBusy = false; if (pend === f) paint();
   }

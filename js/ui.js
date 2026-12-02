@@ -317,7 +317,7 @@
   }
   async function pollLive() {
     // paris joués (Mon compte, canaux, portefeuille) en cours de match : suivis aussi, même hors de la sélection du jour
-    const histLive = (await App.db.all('history').catch(() => [])).flatMap(([, v]) => v.type === 'B' ? [v.bet] : v.legs || []).filter(b => b?.ref && b.ts <= Date.now() && b.ts > Date.now() - 24 * 3600000);
+    const histLive = (await App.db.all('history').catch(() => [])).flatMap(([, v]) => v.type === 'B' ? (v.legs ? [] : [v.bet]) : v.legs || []).filter(b => b?.ref && b.ts <= Date.now() && b.ts > Date.now() - 24 * 3600000);
     const bets = startedBets(state.result), covered = new Set(bets.map(b => matchKey(b.ref)));
     const fixtures = (state.result?.replay ? [] : state.result?.analyses || []).filter(a => a?.match && !covered.has(matchKey(a.match)) && a.match.ts <= Date.now() && a.match.ts > Date.now() - 86400000).map(a => ({id:'fixture:'+matchKey(a.match),ref:a.match,ts:a.match.ts,sport:a.sport,matchName:[a.match.h?.name,a.match.a?.name].join(' - ')}));
     const seenL = new Set(), list = [...bets,...histLive,...fixtures].filter(b => !seenL.has(b.id) && seenL.add(b.id));
@@ -727,6 +727,8 @@
   }
   function histDetail(v) {
     const b = v.bet;
+    if (v.type === 'B' && v.legs) return `<div style="color:var(--muted);margin-bottom:6px">${esc(b.label)} · cote totale ${t.num(v.odd0 || b.wx || 0, 2)}${v.late ? ' · <b>ajouté après coup</b>' : ''}</div>
+      <table class="mini">${v.legs.map(l => `<tr><td>${{ won: '✅', lost: '⛔', void: '↺' }[l.result] || (l.settle ? '⏳' : '✋')}</td><td>${esc(l.matchName)}</td><td>${esc(l.label)}</td><td class="n">${l.odd ? t.num(l.odd, 2) : '–'}</td><td>${l.ts ? esc(`${longDate(l.ts)} ${d.hm(l.ts)}`) : 'non suivi : à vérifier toi-même'}</td></tr>`).join('')}</table>${shotHtml(v)}`;
     if (v.manual) return `<div style="color:var(--muted);margin-bottom:6px">Mon prono${v.late ? ' · <b>ajouté après coup</b>' : ''} · ${esc(b.label)} · cote ${t.num(b.wx || 0, 2)}</div>${shotHtml(v)}`;
     const at = v.at || v.savedAt;
     // pronostics enregistrés avant cette version : on retrouve l'analyse si elle est encore chargée
@@ -1100,7 +1102,7 @@
     const res = v.result === 'won' ? `<b class="res-won">+${euro(x.gain)}</b>` : v.result === 'lost' ? `<b class="res-lost">${euro(x.gain)}</b>`
       : v.result === 'void' ? '<span class="res-void">remboursé</span>'
       : state.live[b.id]?.st === 'post' ? esc(RESTXT(v)) : isMet(b.id) ? MET
-      : v.manual && b.ts <= now ? `<span class="wal-mres"><button data-mres="${esc(v._k)}|won" title="Gagné">✓</button><button data-mres="${esc(v._k)}|lost" title="Perdu">✗</button><button data-mres="${esc(v._k)}|void" title="Remboursé">↺</button></span>`
+      : (v.manual || (v.legs && !v.complet)) && b.ts <= now ? `<span class="wal-mres"><button data-mres="${esc(v._k)}|won" title="Gagné">✓</button><button data-mres="${esc(v._k)}|lost" title="Perdu">✗</button><button data-mres="${esc(v._k)}|void" title="Remboursé">↺</button></span>`
       : b.ts <= now - 6 * 3600000 ? '<span class="res-void" title="Le résultat n’a pas encore pu être vérifié">à vérifier</span>' : b.ts <= now ? (isMet(b.id) ? MET : '<span style="color:var(--accent)">en cours</span>') : '<span class="res-void">à venir</span>';
     const kind = acct === 'app' ? `<span class="akind ${v.app.kind}">${v.app.kind === 'valeur' ? 'Bonne cote' : 'Sûr'}</span>`
       : acct === 'mine' ? `<span class="akind">${esc(v.src === 'canal' ? v.canal || 'Canal' : v.src === 'perso' ? 'Mon prono' : 'Analyste')}</span>${v.shot ? ` <img class="shotmini" src="${esc(v.shot)}" alt="Capture" title="Capture d’écran enregistrée : cliquez sur le pari pour l’agrandir">` : ''}${v.late ? ` <span class="shotmark" title="Ajouté après coup">⏱</span>` : ''}`
@@ -1115,7 +1117,7 @@
       <td class="hk">${kind}</td>
       <td class="n" title="${b.wx ? 'Vraie cote Winamax' : 'Cote Winamax estimée (pas de relevé pour ce pari)'}">${b.wx || acct === 'app' ? '' : '≈ '}${t.num(x.odd, 2)}</td>
       <td class="n hk">${acct === 'mine' ? `<input class="mise-in num" type="number" inputmode="decimal" min="0" step="0.5" value="${x.stake.toFixed(2)}" data-mise="${esc(v._k)}" title="Ma mise réelle (modifiable)${v.mise > 0 ? '' : ' : par défaut la mise apprise de l’app'}"> €` : `<span title="${x.sk ? `Mise apprise : ${t.num(x.sk.f * 100, 1)} % du solde · avantage ${t.num((x.sk.q * x.odd - 1) * 100, 1)} % · fraction de Kelly ${t.num(x.sk.K, 2)}` : ''}">${euro(x.stake)}</span>`}</td><td class="n">${res}</td><td class="n">${act}</td></tr>`
-      + (state.hopen === k && (!v.manual || v.shot) ? `<tr class="hdetail"><td colspan="7">${histDetail(v)}${acct === 'app' && v.app.kind === 'valeur' && v.app.pm ? `<p class="why"><b>Pourquoi l’app le joue</b>Les bookmakers lui donnent ${t.pct(v.app.pm)} de chances, le calcul de l’app ${t.pct(b.p)} : la cote proposée paie plus que le risque réel.</p>` : ''}</td></tr>` : '');
+      + (state.hopen === k && (!v.manual || v.shot || (acct === 'mine' && v.src)) ? `<tr class="hdetail"><td colspan="7">${acct === 'mine' && v.src ? `<p style="margin:0 0 8px"><button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">🗑 Retirer ce pari</button></p>` : ''}${histDetail(v)}${acct === 'app' && v.app.kind === 'valeur' && v.app.pm ? `<p class="why"><b>Pourquoi l’app le joue</b>Les bookmakers lui donnent ${t.pct(v.app.pm)} de chances, le calcul de l’app ${t.pct(b.p)} : la cote proposée paie plus que le risque réel.</p>` : ''}</td></tr>` : '');
   }
   // « Et si l'app jouait tous ses pronostics ? » : 1 € sur chaque pari de la sélection, à la VRAIE cote Winamax (relevé du matin)
   function allInHtml(allBets) {
@@ -1693,7 +1695,7 @@ ${App.compte.html()}
     // paris joués du jour : ceux de la sélection, plus ceux de « Mon compte » (mes pronos, canaux, paris hors sélection)
     const mine = r.top.filter(b => state.played.has(b.id));
     const ids = new Set(mine.map(b => b.id));
-    (await App.db.all('history')).forEach(([, v]) => { if (v.type === 'B' && v.played && v.bet && v.day === r.W.key && !ids.has(v.bet.id)) { ids.add(v.bet.id); mine.push({ ...v.bet, own: v }); } });
+    (await App.db.all('history')).forEach(([, v]) => { if (v.type === 'B' && !v.legs && v.played && v.bet && v.day === r.W.key && !ids.has(v.bet.id)) { ids.add(v.bet.id); mine.push({ ...v.bet, own: v }); } });
     mine.sort((a, b) => a.ts - b.ts);
     const mineHtml = `<section class="card x3 fade" style="animation-delay:.1s"><div class="cardh">Mes paris du jour</div>${mine.length ? mine.map(b => {
       const res = b.own && b.own.result, l = res ? { result: res } : state.live[b.id] || {}, st = l.result ? `<em class="res-${l.result}">${RES[l.result] || l.result}</em>` : l.met ? `<em>${MET}</em>` : l.st === 'in' ? `<em style="color:var(--live)">${esc(l.score || 'en cours')}</em>` : `<em>${hmJ(b.ts)}</em>`;

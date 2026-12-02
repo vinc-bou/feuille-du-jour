@@ -91,12 +91,52 @@ App.ocr = (() => {
     return { text: keep.join('\n'), odd: odd ? odd.replace(',', '.') : null, date: null, res: null };
   }
 
+  /* Ticket COMBINÉ : une suite de blocs « MATCH / date / marché : sélection / cote ». -> null s'il y a moins de 2 matchs.
+     « complet » : le produit des cotes lues retombe sur la cote totale du ticket (sinon des matchs ont été mal lus). */
+  function combine(raw, haut, colonne = '') {
+    const L = ln(raw), legs = [];
+    const isMatch = l => /\S\s+[-–—]\s+\S/.test(l) && /[A-Za-zÀ-ÿ]{3}/.test(l) && !/\d{2}\/\d{2}\/\d{4}/.test(l) && !/[:：]/.test(l);
+    let cur = null, entete = [];
+    for (const l of L) {
+      if (isMatch(l)) {
+        cur = { match: titre(l.replace(/^([^A-Za-zÀ-ÿ]+|\S\s+)+/, '').replace(/\s+\d{1,2}[.,]\d{2}\s*$/, '').replace(/\s+[-–—]\s+/, ' - ')), date: null, label: '', sel: '', odd: null };
+        legs.push(cur); continue;
+      }
+      if (!cur) { entete.push(l); continue; }
+      const dm = l.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (dm) { cur.date = `${dm[3]}-${dm[2]}-${dm[1]}`; continue; }
+      const odd = num(l), mk = l.match(/^(.*?)[:：](.*)$/);
+      if (mk && !cur.sel) { cur.label = mk[1].replace(/^[^A-Za-zÀ-ÿ]+(\S\s+)?/, '').trim(); cur.sel = mk[2].replace(/\s*\d{1,2}[.,]\d{2}\s*$/, '').trim(); }
+      if (odd && !cur.odd && +odd >= 1.01) cur.odd = +odd;
+    }
+    const ok = legs.filter(x => x.sel && x.date); // un ticket date chaque match (un message de canal, non)
+    if (ok.length < 2) return null;
+    const col = ln(colonne).map(num).filter(x => +x >= 1.01).map(Number);
+    if (col.length === ok.length) ok.forEach((x, i) => { x.odd = x.odd || col[i]; });
+    ok.forEach(x => { x.pari = marche(x.label, x.sel, x.match); });
+    const prod = ok.reduce((m, x) => m * (x.odd || 0), 1);
+    const tete = [...entete, ...ln(haut)].map(l => (l.match(/(\d{1,4})\s*[.,]\s*(\d{2})(?!\d)/) || []).slice(1, 3).join('.')).filter(x => +x > 1.01).map(Number);
+    const total = tete.find(x => prod && Math.abs(prod / x - 1) <= 0.05) || tete[0] || (prod ? Math.round(prod * 100) / 100 : null);
+    const complet = !!(prod && total && Math.abs(prod / total - 1) <= 0.05);
+    return { kind: 'combine', legs: ok, complet, text: `Combiné de ${ok.length} matchs : ${ok.map(x => x.sel).join(', ')}`, odd: total ? String(total) : null, date: ok.map(x => x.date).filter(Boolean).sort()[0] || null, res: null, sport: '' };
+  }
+
   async function read(file, onProgress) {
     const [T, im] = await Promise.all([load(), loadImage(file)]);
     const w = await T.createWorker('fra+eng', 1, { logger: m => { if (onProgress && m.status === 'recognizing text') onProgress(Math.round(m.progress * 100)); } });
     try {
       // carte Winamax (portrait) : zones utiles seulement
       if (im.height / im.width > 1.25) {
+        // d'abord un combiné ? (plusieurs matchs les uns sous les autres) : image entière, texte clair seulement
+        await w.setParameters({ tessedit_pageseg_mode: '6' });
+        const tout = (await w.recognize(crop(im, 0, 0.2, 1, 1, 3, true))).data.text;
+        const entete = (await w.recognize(crop(im, 0, 0, 0.6, 0.3, 3, true))).data.text;
+        let k = combine(tout, entete);
+        if (k && !k.complet) {
+          const col = (await w.recognize(crop(im, 0.78, 0.2, 1, 1, 4, true))).data.text;
+          k = combine(tout, entete, col);
+        }
+        if (k) return k;
         await w.setParameters({ tessedit_pageseg_mode: '6' });
         const bas = (await w.recognize(crop(im, 0, 0.775, 1, 0.935, 3, true))).data.text;
         await w.setParameters({ tessedit_pageseg_mode: '7' });
@@ -111,5 +151,5 @@ App.ocr = (() => {
       return brut((await w.recognize(crop(im, 0, 0, 1, 1, 1.5))).data.text);
     } finally { try { await w.terminate(); } catch (e) { /* déjà fermé */ } }
   }
-  return { read, carte, brut, marche };
+  return { read, carte, combine, brut, marche };
 })();

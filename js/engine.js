@@ -631,7 +631,20 @@ App.engine = (() => {
     const wait = b => (b && b.ref && b.ref.src === 'api' ? 2.5 * 3600000 : 100 * 60000);
     for (const [k, v] of entries) {
       if (v.manual || (v.type === 'B' && (!v.bet.ref || !v.bet.settle))) continue; // mon prono non reconnu : résultat mis à la main
-      if (v.type === 'B') {
+      if (v.type === 'B' && v.legs) { // mon combiné : perdu dès qu'une ligne l'est ; gagné seulement si TOUTES les lignes sont suivies et passées
+        let ch = false;
+        for (const l of v.legs) {
+          if (l.result || !l.settle || l.ts > now - wait(l)) continue;
+          try { const r = await settleBet(l, cache); if (r !== null) { l.result = r === 'void' ? 'void' : r ? 'won' : 'lost'; ch = true; } } catch (e) { console.warn('Vérification impossible', k, e); }
+        }
+        if (v.legs.some(l => l.result === 'lost')) v.result = 'lost';
+        else if (v.complet && v.legs.every(l => l.result)) {
+          // une ligne annulée compte pour une cote de 1 (règle Winamax)
+          v.result = v.legs.every(l => l.result === 'void') ? 'void' : 'won';
+          v.bet.wx = Math.round(v.legs.reduce((o, l) => l.result === 'void' && l.odd ? o / l.odd : o, v.odd0) * 100) / 100;
+        }
+        if (ch || v.result) { await App.db.put('history', k, v); if (v.result) n++; }
+      } else if (v.type === 'B') {
         if (v.bet.ts > now - wait(v.bet)) continue;
         let r = null;
         try { r = await settleBet(v.bet, cache); } catch (e) { console.warn('Vérification impossible', k, e); continue; } // une erreur ne bloque pas les autres paris
