@@ -1108,7 +1108,7 @@
       : `<span class="akind fiable">${t.pct(b.p)}</span>`;
     const canPlay = acct !== 'mine' && b.ts > now && findBet(b.id), on = state.played.has(b.id);
     const act = canPlay ? `<button class="wal-play ${on ? 'on' : ''}" data-play="${esc(b.id)}">${on ? '✓ Joué' : 'Je le joue'}</button>`
-      : acct === 'mine' && v.src && v.result == null ? `${v.src === 'perso' && b.sport === 'soccer' && b.settle?.k === '1x2' ? `<button class="wal-play" data-cscore="${esc(v._k)}">Corriger le score exact</button> ` : ''}<button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">Retirer</button>` : '';
+      : acct === 'mine' && v.src ? `${v.result == null && v.src === 'perso' && b.sport === 'soccer' && b.settle?.k === '1x2' ? `<button class="wal-play" data-cscore="${esc(v._k)}">Corriger le score exact</button> ` : ''}<button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">Retirer</button>` : '';
     const when = (d.ymd(new Date(b.ts)) !== d.ymd(new Date(keyDate(v.day))) ? new Date(b.ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' : '') + hmJ(b.ts);
     return `<tr class="hrow" data-h="${esc(k)}"><td class="num" style="color:var(--muted)">${v.manual ? '–' : when}${scoreSlot(b)}</td>
       <td><div class="lbl">${esc(App.fr.label(b.label))}</div><div class="sub">${esc(App.fr.label(b.matchName))}${SP[b.sport] && !v.manual ? ` · ${esc(SP[b.sport])}` : ''}${b.comp && !v.src ? ` · ${esc(App.fr.comp(b.comp))}` : ''}</div></td>
@@ -2077,7 +2077,7 @@ ${App.compte.html()}
       render(); return;
     }
     const md = e.target.closest('[data-mdel]');
-    if (md) { const v = await App.db.get('history', md.dataset.mdel); if (v && v.src) await App.db.del('history', md.dataset.mdel); render(); return; }
+    if (md) { const v = await App.db.get('history', md.dataset.mdel); if (v && v.src && (v.result == null || confirm('Ce pari est terminé : le retirer de ton compte ? Le solde sera recalculé, et c’est définitif.'))) await App.db.del('history', md.dataset.mdel); render(); return; }
     const acs = e.target.closest('[data-actu]');
     if (acs) { try { localStorage.setItem('actu-src', acs.dataset.actu); } catch (x) {} render(); return; }
     const cn = e.target.closest('[data-canal]');
