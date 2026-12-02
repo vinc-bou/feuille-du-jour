@@ -815,6 +815,19 @@ App.engine = (() => {
   async function togglePlayed(dayKey, item, isCombo) {
     const k = `${dayKey}|${isCombo ? 'C' : 'B'}|${item.id}`;
     let v = await App.db.get('history', k);
+    if (!isCombo) { // « Ma martingale » : on demande sur quel portefeuille ; un second clic retire le pari d'où il est
+      const km = `${dayKey}|B|mm:${item.id}`, m = await App.db.get('history', km);
+      if (m) { await App.db.del('history', km); if (!(v && v.played)) return false; }
+      else if (!(v && v.played)) {
+        const dest = App.choisirPortefeuille ? await App.choisirPortefeuille() : 'mine';
+        if (!dest) return false;
+        if (dest === 'mm') {
+          const b = slim(item);
+          await App.db.put('history', km, { type: 'B', day: dayKey, bet: { ...b, id: `mm:${item.id}` }, result: null, savedAt: Date.now(), at: Date.now(), extra: true, played: true, playedAt: Date.now(), mm: true, src: 'joue' });
+          return true;
+        }
+      }
+    }
     if (!v) v = isCombo
       ? { type: 'C', day: dayKey, p: item.p, legs: item.legs.map(slim), kind: item.kind || '', target: item.target, result: null, savedAt: Date.now(), at: Date.now(), extra: true }
       : { type: 'B', day: dayKey, bet: slim(item), result: null, savedAt: Date.now(), at: Date.now(), extra: true };

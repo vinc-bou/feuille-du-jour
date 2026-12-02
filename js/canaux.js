@@ -151,11 +151,14 @@ App.canaux = (() => {
     const p = cache && cache.picks[i];
     if (!p || !p.ref) return;
     const day = dayKey(p.at), bet = betOf(p, p.canal), k = mineKey(day, bet.id), v = await App.db.get('history', k);
-    if (v && v.played) await App.db.del('history', k);
+    const km = mineKey(day, `mm:${bet.id}`), m = await App.db.get('history', km);
+    if (m || (v && v.played)) { if (m) await App.db.del('history', km); if (v && v.played) await App.db.del('history', k); }
     else {
+      const dest = App.choisirPortefeuille ? await App.choisirPortefeuille() : 'mine';
+      if (!dest) return;
       const d = await analyse(day); // photo de l'analyse du match : l'analyse approfondie reste visible dans le détail du pari
       if (d && p.ai != null && d.analyses[p.ai]) bet.an = App.engine.snap(d.analyses[p.ai]);
-      await addBet(day, bet, { src: 'canal', canal: p.canal });
+      await addBet(day, bet, { src: 'canal', canal: p.canal, ...(dest === 'mm' ? { mm: true } : {}) });
     }
   }
   // capture d'écran du pari : réduite (1000 px, JPEG) pour rester légère dans l'historique synchronisé
@@ -517,7 +520,7 @@ App.canaux = (() => {
     // cote réelle chez Winamax (relevée le matin, dans l'historique de l'app) : sert à la colonne « Avec cotes Winamax »
     const wxOf = p => { const h = H.get(mineKey(dayKey(p.at), betOf(p, p.canal).id)); return h && h.bet && h.bet.wx ? h.bet.wx : null; };
     const W = P.filter(p => wxOf(p)).map(p => ({ ...p, odd: wxOf(p) }));
-    const playBtn = p => { if (!p.ref || p.ts <= Date.now()) return ''; const on = !!(H.get(mineKey(dayKey(p.at), betOf(p).id)) || {}).played;
+    const playBtn = p => { if (!p.ref || p.ts <= Date.now()) return ''; const on = !!(H.get(mineKey(dayKey(p.at), betOf(p).id)) || {}).played || H.has(mineKey(dayKey(p.at), `mm:${betOf(p).id}`));
       return `<button class="pill ${on ? 'on' : ''}" data-cplay="${P.indexOf(p)}" style="margin-top:4px"><i>${on ? '✓' : ''}</i>${on ? 'Joué' : 'Je le joue'}</button>`; };
     const withOdd = P.filter(p => p.odd);
     let html = `<div class="sect"><h3>Canaux Telegram face à l’Analyste</h3>

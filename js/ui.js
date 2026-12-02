@@ -1188,6 +1188,25 @@
       empty: 'Aucun pari dans ta martingale. Ajoute le premier ci-dessus, avec sa cote.',
       get recap() { return `Seuls les paris que tu ajoutes ici comptent. Objectif <b>+1 % du solde du matin</b>, mise = (objectif + pertes du jour) ÷ (cote − 1), jamais plus que le solde, au plus ${MART.MAXN} paris par jour. La mise reste modifiable dans la ligne. Ces paris ne figurent pas dans « Mon compte ». Simulation : ce n’est pas un conseil de jeu.`; } }
   };
+  /* « Je le joue » : dès que « Ma martingale » sert (un pari dedans, ou onglet déjà ouvert), l'app demande sur quel portefeuille. */
+  App.choisirPortefeuille = async () => {
+    const sert = (await App.db.get('kv', 'mm-actif')) || (await App.db.all('history')).some(([, v]) => v.mm);
+    if (!sert) return 'mine';
+    return new Promise(res => {
+      const o = document.createElement('div');
+      o.id = 'choix-pf';
+      o.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px';
+      o.innerHTML = `<div class="card" role="dialog" aria-label="Choisir le portefeuille" style="max-width:340px;width:100%;margin:0;text-align:center"><h4>Sur quel portefeuille le joues-tu ?</h4>
+        <p style="display:flex;flex-direction:column;gap:10px;margin:12px 0 0"><button class="btn go" data-pf="mine">Mon compte</button><button class="btn go" data-pf="mm">Ma martingale</button><button class="btn ghost" data-pf="">Annuler</button></p></div>`;
+      o.addEventListener('click', ev => {
+        ev.stopPropagation();
+        const b = ev.target.closest('[data-pf]');
+        if (!b && ev.target !== o) return;
+        o.remove(); res(b ? b.dataset.pf || null : null);
+      });
+      document.body.appendChild(o);
+    });
+  };
   const sgn = x => (x >= 0 ? '+' : '') + euro(x);
   function walletHtml(allBets) {
     const acct = ACCTS[state.acct] ? state.acct : 'app', A = ACCTS[acct];
@@ -1735,7 +1754,7 @@ ${App.compte.html()}
     // paris joués du jour : ceux de la sélection, plus ceux de « Mon compte » (mes pronos, canaux, paris hors sélection)
     const mine = r.top.filter(b => state.played.has(b.id));
     const ids = new Set(mine.map(b => b.id));
-    (await App.db.all('history')).forEach(([, v]) => { if (v.type === 'B' && !v.legs && v.played && v.bet && v.day === r.W.key && !ids.has(v.bet.id)) { ids.add(v.bet.id); mine.push({ ...v.bet, own: v }); } });
+    (await App.db.all('history')).forEach(([, v]) => { if (v.type === 'B' && !v.legs && v.played && v.bet && v.day === r.W.key) { const id = v.bet.id.replace(/^mm:/, ''); if (!ids.has(id)) { ids.add(id); mine.push({ ...v.bet, id, own: v }); } } });
     mine.sort((a, b) => a.ts - b.ts);
     const mineHtml = `<section class="card x3 fade" style="animation-delay:.1s"><div class="cardh">Mes paris du jour</div>${mine.length ? mine.map(b => {
       const res = b.own && b.own.result, l = res ? { result: res } : state.live[b.id] || {}, st = l.result ? `<em class="res-${l.result}">${RES[l.result] || l.result}</em>` : l.met ? `<em>${MET}</em>` : l.st === 'in' ? `<em style="color:var(--live)">${esc(l.score || 'en cours')}</em>` : `<em>${hmJ(b.ts)}</em>`;
@@ -2064,6 +2083,7 @@ ${App.compte.html()}
     // tuile de compétition (Sélection) : un clic ne garde que ses matchs ; un 2e clic revient à tout voir
     const sp = e.target.closest('[data-surp]');
     if (sp) { const c = sp.dataset.surp; state.filters.comp = state.filters.comp === c ? '' : c; render(); return; }
+    if (ac && ac.dataset.acct === 'mymart') App.db.put('kv', 'mm-actif', true);
     if (ac) { state.acct = ac.dataset.acct; state.hopen = null; state.myMsg = ''; state.myAsk = null; render(); return; }
     // « Mon compte » : ajouter mon prono, résultat à la main d'un prono non reconnu, retirer un pari ajouté
     const shotEl = e.target.closest('[data-shot]');
@@ -2119,7 +2139,7 @@ ${App.compte.html()}
       render(); return;
     }
     const md = e.target.closest('[data-mdel]');
-    if (md) { const v = await App.db.get('history', md.dataset.mdel); if (v && v.src && (v.result == null || confirm('Ce pari est terminé : le retirer de ton compte ? Le solde sera recalculé, et c’est définitif.'))) await App.db.del('history', md.dataset.mdel); render(); return; }
+    if (md) { const v = await App.db.get('history', md.dataset.mdel); if (v && v.src && (v.result == null || confirm('Ce pari est terminé : le retirer de ton compte ? Le solde sera recalculé, et c’est définitif.'))) { await App.db.del('history', md.dataset.mdel); if (v.bet) state.played.delete(v.bet.id.replace(/^mm:/, '')); } render(); return; }
     const acs = e.target.closest('[data-actu]');
     if (acs) { try { localStorage.setItem('actu-src', acs.dataset.actu); } catch (x) {} render(); return; }
     const cn = e.target.closest('[data-canal]');
@@ -2242,7 +2262,7 @@ ${App.compte.html()}
     resettle();
   })();
   // Paris cochés « je joue » (gardés sur cet appareil, dans l'historique)
-  App.db.all('history').then(list => { list.forEach(([k, v]) => { if (v.played) state.played.add(v.type === 'B' ? v.bet.id : k.split('|').slice(2).join('|')); }); if (state.played.size && state.result) render(); });
+  App.db.all('history').then(list => { list.forEach(([k, v]) => { if (v.played) state.played.add(v.type === 'B' ? v.bet.id.replace(/^mm:/, '') : k.split('|').slice(2).join('|')); }); if (state.played.size && state.result) render(); });
   // Nouvelle version publiée ? On recharge tout seul (au retour sur l'app et toutes les 10 minutes)
   const myVer = (document.querySelector('script[src*="ui.js"]').getAttribute('src').match(/v=(\d+)/) || [])[1];
   async function checkVersion() {
