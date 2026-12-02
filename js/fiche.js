@@ -8,10 +8,20 @@ App.fiche = (() => {
   const n1 = (x, k = 1) => x == null || isNaN(x) ? '–' : (+x).toFixed(k).replace('.', ',').replace(/,0+$/, '');
   const NZ = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const mem = new Map();
+  // données contenues dans une page publique FotMob (même forme que l'ancienne API)
+  function pageData(path, html) {
+    const i = html.indexOf('id="__NEXT_DATA__"'); if (i < 0) return null;
+    try {
+      const pp = JSON.parse(html.slice(html.indexOf('>', i) + 1, html.indexOf('</script>', i))).props.pageProps;
+      const m = path.match(/^data\/(\w+)\?\w+=(\d+)$/), F = pp.fallback || {};
+      const j = m[1] === 'teams' ? F[`team-${m[2]}`] : m[1] === 'playerData' ? F[`player:${m[2]}`] || pp.data : pp;
+      return j || null;
+    } catch (e) { return null; }
+  }
   async function fm(path) { // FotMob par le relais (cache 1 h dans la page)
     const hit = mem.get(path); if (hit && Date.now() - hit.t < 3600e3) return hit.j;
     const r = await fetch(`/api/fm?u=${encodeURIComponent(path)}`, { cache: 'no-store' }).catch(() => null);
-    const j = r && r.ok ? await r.json().catch(() => null) : null;
+    const j = !r || !r.ok ? null : /search\/suggest/.test(path) ? await r.json().catch(() => null) : pageData(path, await r.text().catch(() => ''));
     if (j) mem.set(path, { t: Date.now(), j });
     return j;
   }
@@ -343,11 +353,13 @@ App.fiche = (() => {
   const pct0 = v => v == null ? '–' : Math.round(v) + ' %';
   async function face(hName, aName, ffH, ffA, ts) {
     const [wh, wa] = await Promise.all([teamWheel(hName).catch(() => null), teamWheel(aName).catch(() => null)]);
-    const secours = (!wh || !wa) && App.universel ? await App.universel.faceAFace(hName, aName, ts).catch(() => null) : null;
+    const maigre = !wh || !wa || wh.items.length < 4 || wa.items.length < 4; // club amateur : tableau presque vide, Flashscore parle mieux
+    const secours = maigre && App.universel ? await App.universel.faceAFace(hName, aName, ts).catch(() => null) : null;
     // duel : une ligne par statistique, barre de l'équipe à domicile à gauche, de l'équipe à l'extérieur à droite (rang converti 0-100)
     const duel = () => {
       // une équipe absente de FotMob : pas de tableau à moitié vide, on le dit clairement
-      if (!wh || !wa) return secours ? fsFace(secours, hName, aName) : '<p class="why">Comparaison indisponible : FotMob ne répond pas et Flashscore n’a pas ce match (trop ancien ou introuvable). L’analyse ci-dessous reste valable.</p>';
+      if (secours) return fsFace(secours, hName, aName);
+      if (!wh || !wa) return '<p class="why">Comparaison indisponible : FotMob ne répond pas et Flashscore n’a pas ce match (trop ancien ou introuvable). L’analyse ci-dessous reste valable.</p>';
       const labels = TW.map(x => x[1]).filter(t => (wh && wh.items.some(i => i.t === t)) || (wa && wa.items.some(i => i.t === t)));
       const val = (w, t) => { const it = w && w.items.find(i => i.t === t); return it ? Math.round(it.v) : null; };
       const side = (v, o, r) => { const better = v != null && o != null && v > o;

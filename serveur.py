@@ -359,11 +359,18 @@ class Handler(SimpleHTTPRequestHandler):
                 path = q.get('u', [''])[0]
                 if not re.fullmatch(r'data/(search/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9}|matchDetails\?matchId=\d{1,9})', path):
                     return self.send_body(b'parametres', 'text/plain', 400)
+                # FotMob a fermé son API (401, interdite aux programmes par son robots.txt) : on lit ses PAGES publiques,
+                # rendues telles quelles en texte ; l'app en tire les données. Seule la recherche passe encore par l'API.
                 term = path.split('term=', 1)
-                url = 'https://www.fotmob.com/api/' + (term[0] + 'term=' + urllib.parse.quote(urllib.parse.unquote(term[1])) if len(term) == 2 else path)
+                if len(term) == 2:
+                    url, kind = 'https://www.fotmob.com/api/' + term[0] + 'term=' + urllib.parse.quote(urllib.parse.unquote(term[1])), 'application/json; charset=utf-8'
+                else:
+                    m = re.fullmatch(r'data/(\w+)\?\w+=(\d+)', path)
+                    page = {'playerData': 'players/{}/x', 'teams': 'teams/{}/overview/x', 'leagues': 'leagues/{}/overview/x', 'matchDetails': 'match/{}'}[m.group(1)]
+                    url, kind = 'https://www.fotmob.com/' + page.format(m.group(2)), 'text/plain; charset=utf-8'
                 req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
                 with urllib.request.urlopen(req, timeout=40) as r:
-                    return self.send_body(r.read(), 'application/json; charset=utf-8')
+                    return self.send_body(r.read(), kind)
             if u.path in ('/api/nhl/matches', '/api/nhl/boxscore', '/api/nhl/props'):
                 if u.path == '/api/nhl/matches':
                     dt = q.get('date', [''])[0]
