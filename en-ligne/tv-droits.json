@@ -460,7 +460,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1796282133.4263244
+"stream_at": 1796311064.4268336
 },
 "Australia · NBL": {
 "fr": [],
@@ -1520,6 +1520,30 @@
 {
 "country": "United States",
 "ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
 }
 ],
 "none": false,
@@ -1532,7 +1556,7 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "at": 1795764162.1066313,
-"stream_at": 1796023346.2316356
+"stream_at": 1796311064.4268336
 },
 "Switzerland · Challenge League": {
 "fr": [],
