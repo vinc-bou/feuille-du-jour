@@ -29,7 +29,7 @@ App.compo = (() => {
   const pct = x => `${Math.round(x * 100)} %`;
   // Effet de la compo sur les deux équipes : attaque (buts marqués) et défense (buts encaissés)
   function effect(rec, an) {
-    const f = { h: { att: 1, def: 1 }, a: { att: 1, def: 1 } }, why = [], perte = { h: 0, a: 0 };
+    const f = { h: { att: 1, def: 1 }, a: { att: 1, def: 1 } }, why = [], perte = { h: 0, a: 0 }, tit = { h: [], a: [] };
     ['h', 'a'].forEach(s => {
       const S = rec.sides && rec.sides[s];
       if (!S) return;
@@ -56,6 +56,7 @@ App.compo = (() => {
         else if (o.pos === 'D') dDef *= 1 + 0.035 * w;
         else if (o.pos === 'M') { dAtt *= 1 - 0.015 * w; dDef *= 1 + 0.015 * w; }
         else if (o.pos === 'F' && !(o.share > 0.005)) dAtt *= 1 - 0.025 * w;
+        tit[s].push(o.pos);
         regs.push(`${o.pn} (${{ G: 'gardien', D: 'défenseur', M: 'milieu', F: 'attaquant' }[o.pos] || o.pos}, titulaire ${pct(o.start)} des matchs)`);
       });
       if (regs.length) {
@@ -79,7 +80,7 @@ App.compo = (() => {
     // « bookmakers » (70 % quand il y a des cotes) intègre déjà ces nouvelles : les compter deux fois avait dégradé les prévisions.
     const K = rec.src === 'blessures' ? (an && an.pure && an.pure.w != null ? 1 - an.pure.w : 1) : 0;
     ['h', 'a'].forEach(s => { f[s].att = 1 + (f[s].att - 1) * K; f[s].def = 1 + (f[s].def - 1) * K; });
-    return { f, why, perte };
+    return { f, why, perte, tit };
   }
   const same = (rec, a) => String(rec.match_id) === String(a.match.id)
     || (rec.match && Math.abs(rec.kickoff * 1000 - a.match.ts) < 3 * 3600000 && a.match.h && String(rec.match || '').split(' - ').every(p => t.norm(`${a.match.h.short} ${a.match.a.short}`).includes(t.norm(p.trim()))));
@@ -91,9 +92,9 @@ App.compo = (() => {
     r.analyses.filter(a => a.sport === 'soccer' && a.lh && a.la).forEach(a => {
       const rec = compos.find(c => same(c, a));
       if (!rec) return;
-      const { f, why, perte } = effect(rec, a);
+      const { f, why, perte, tit } = effect(rec, a);
       const lh2 = a.lh * f.h.att * f.a.def, la2 = a.la * f.a.att * f.h.def;
-      a.compo = { at: rec.at * 1000, why, perte, lh: lh2, la: la2, players: rec.players || {}, src: rec.src || 'compo', sources: rec.sources || [], ctx: rec.ctx || null };
+      a.compo = { at: rec.at * 1000, why, perte, tit, lh: lh2, la: la2, players: rec.players || {}, src: rec.src || 'compo', sources: rec.sources || [], ctx: rec.ctx || null };
       bets.filter(b => b.a === a).forEach(b => {
         if (b.p0 === undefined) b.p0 = b.p;
         let p = b.p0, note = '';
@@ -132,6 +133,17 @@ App.compo = (() => {
   }
   // part des buts qui manque à l'équipe sur laquelle le pari mise (0 si aucune)
   const perteDu = b => { const w = equipeDu(b), p = b && b.a && b.a.compo && b.a.compo.perte; return w && p ? p[w] || 0 : 0; };
+  /* Avertissement sur l'équipe soutenue par un pari : buteurs absents (part des buts), gardien titulaire absent, titulaires
+     habituels absents. grave = jamais en pari phare. null : rien à signaler. */
+  function alerteDu(b) {
+    const w = equipeDu(b), c = b && b.a && b.a.compo; if (!w || !c) return null;
+    const p = (c.perte || {})[w] || 0, T = (c.tit || {})[w] || [], g = T.includes('G'), n = T.length, eq = w === 'h' ? b.a.match.h.short : b.a.match.a.short;
+    const bits = [];
+    if (p >= 0.15) bits.push(`${Math.round(p * 100)} % des buts absents`);
+    if (g) bits.push('gardien titulaire absent');
+    if (n >= 2) bits.push(`${n} titulaires habituels absents`);
+    return bits.length ? { txt: `${eq} : ${bits.join(', ')}`, court: bits[0], grave: p >= 0.3 || g || n >= 3 } : null;
+  }
   async function load() {
     const all = {};
     // actualité lue par l'IA (8 h, 16 h) : remplacée par la compo officielle dès qu'elle est connue
@@ -188,5 +200,5 @@ App.compo = (() => {
     const p = Math.min(b1.p, b2.p, b1.p * b2.p * (r12 / (r1 * r2)));
     return { p, nested: r12 >= 0.985 * Math.min(r1, r2) };
   }
-  return { perteDu, apply, load, effect, joint };
+  return { alerteDu, perteDu, apply, load, effect, joint };
 })();

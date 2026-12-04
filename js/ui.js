@@ -124,7 +124,7 @@
   };
   const LV = { Confiance: 'l1', Sélection: 'l2', 'Grosse cote': 'l3', 'Value pure': 'l4', 'À vérifier': 'l5' };
   const LVR = { Confiance: 0, Sélection: 1, 'Grosse cote': 2, 'Value pure': 3, 'À vérifier': 4 };
-  const perteTag = b => App.compo.perteDu && App.compo.perteDu(b) >= 0.15 ? ` <span class="vbadge red" title="Blessés et suspendus : part des buts de la saison de l’équipe sur laquelle mise ce pari">⚠ ${t.pct(App.compo.perteDu(b))} des buts absents</span>` : '';
+  const perteTag = b => { const x = App.compo.alerteDu && App.compo.alerteDu(b); return x ? ` <span class="vbadge red" title="${esc(x.txt)} (blessés et suspendus connus)">⚠ ${esc(x.court)}</span>` : ''; };
   const adjTag = b => perteTag(b) + (b.adj && Math.abs(b.p - b.adj.p0) >= 0.005 ? ` <s class="p0" title="Valeur de la nuit, avant la compo officielle ou l’actualité">${t.pct(b.adj.p0)}</s>` : '');
 
   function teamsHtml(a) {
@@ -1685,7 +1685,7 @@ ${App.compte.html()}
     // pari phare : jamais un pari à petite cote (moins de 1,40, cote Winamax relevée sinon cote juste)
     const bigOdd = b => { const v = App.valeur.evaluate(b); return (v && v.status === 'ok' && v.odd ? v.odd : 1 / b.p) >= 1.40 - 1e-9; };
     const upAll = r.top.filter(b => b.ts > now);
-    const up = [...new Set([...r.top, ...(r.all || [])])].filter(b => b.ts > now && !(App.compo.perteDu && App.compo.perteDu(b) >= 0.3) && 1 / b.p >= 1.40 - 1e-9 && 1 / b.p >= App.config.settings.minOdd - 0.005 && bigOdd(b))
+    const up = [...new Set([...r.top, ...(r.all || [])])].filter(b => b.ts > now && !((App.compo.alerteDu && App.compo.alerteDu(b)) || {}).grave && 1 / b.p >= 1.40 - 1e-9 && 1 / b.p >= App.config.settings.minOdd - 0.005 && bigOdd(b))
       .map(b => { b.score = selScore(b); return b; }).sort((a, b) => b.score - a.score);
     const hero = up[0];
     let heroHtml;
