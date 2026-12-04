@@ -795,13 +795,16 @@ App.engine = (() => {
     const s = b.settle || {}, k = s.kind || s.k;
     const n = k === 'tot' ? (x.h?.g != null && x.a?.g != null ? Number(x.h.g) + Number(x.a.g) : null) : (s.who === 'a' ? x.a?.g : x.h?.g);
     const metGoal = b.sport === 'soccer' && x.st === 'in' && !s.half && ['team','tot'].includes(k) && s.side === 'o' && n != null && n > s.line;
+    // « les deux équipes marquent : oui » : dès que les deux ont marqué, c'est acquis (un but ne s'annule plus après coup)
+    const hg = Number(x.h?.g), ag = Number(x.a?.g);
+    const metBtts = b.sport === 'soccer' && x.st === 'in' && !s.half && k === 'btts' && (s.sel === true || s.yes === true) && hg > 0 && ag > 0;
     if (['api','fs','nhl'].includes(ref.src)) {
       let result = null;
       if (x.st === 'post' && b.settle) { const r = await settleBet(b,new Map()).catch(() => undefined); result = r === 'void' ? 'void' : r === true ? 'won' : r === false ? 'lost' : null; }
-      return { x, result, met: metGoal };
+      return { x, result, met: metGoal || metBtts };
     }
     let result = null;
-    const met = metGoal || metNow(b, x);
+    const met = metGoal || metBtts || metNow(b, x);
     if (b.ref && b.settle) metCache.set(String(b.ref.id) + '|' + JSON.stringify(b.settle), { met: met === true, t: Date.now() });
     if (paused(x)) return { x: { ...x, st: 'in', detail: /POSTPON/i.test(`${x.stName} ${x.detail}`) ? 'reporté' : 'suspendu' }, result, met: met === true };
     if (x.st === 'post' && b.settle) {
