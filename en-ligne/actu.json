@@ -1,12 +1,12 @@
 {
 "day": "20261204",
-"made": 1796368648.4627411,
+"made": 1796368819.4992945,
 "rec": [
 {
 "match_id": "401888231",
 "match": "Galatasaray - Caykur Rizespor",
 "kickoff": 1796403600.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -70,7 +70,7 @@
 "match_id": "401900441",
 "match": "Al Nassr - Al Qadsiah",
 "kickoff": 1796405400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -80,24 +80,55 @@
 },
 "a": {
 "team": "Al Qadsiah",
-"out": [],
+"out": [
+{
+"pn": "Christopher Bonsu Baah",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.92
+},
+{
+"pn": "Nahitan Nández",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.31
+}
+],
 "changes": null
 }
 },
-"players": {},
-"notes": [],
+"players": {
+"Christopher Bonsu Baah": "Absent",
+"Nahitan Nández": "Absent"
+},
+"notes": [
+"Choc entre Al Nassr (3e) et Al Qadsiah (2e), à égalité à 31 points derrière Al Hilal ; Brendan Rodgers doit composer sans Bonsu Baah et Nández."
+],
 "sources": [
-"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-al-nassr-fc-v-al-qadsiah/bltffa60c89a00d7691"
+"https://ysscores.com/en/news/14110764/bonsu-baah-and-n%C3%A1ndez-to-miss-al-qadsiah-clash-against-al-nassr"
 ],
 "tv": {
 "fr": [
-"DAZN"
+"DAZN",
+"DAZN (streaming)"
 ],
 "sources": [
 "https://www.livesoccertv.com/match/al-quadisiya-vs-al-nassr/absar",
-"https://www.dazn.com/fr-FR/competition/Competition:ea0h6cf3bhl698hkxhpulh2zz"
+"https://madeinfoot.ouest-france.fr/emissions/programme-tele-foot-arabie-saoudite.php",
+"https://www.ysscores.com/en/match/5970210/Al-Nassr-FC-vs-Al-Qadsiah-FC"
 ],
 "comp": false,
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah 1"
+}
+],
+"stream_ok": true,
 "match": true
 }
 },
@@ -105,7 +136,7 @@
 "match_id": "api:soccer:1603093",
 "match": "Al-Nassr - Al-Qadisiyah FC",
 "kickoff": 1796405400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -115,24 +146,55 @@
 },
 "a": {
 "team": "Al-Qadisiyah FC",
-"out": [],
+"out": [
+{
+"pn": "Christopher Bonsu Baah",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Nahitan Nández",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
 "changes": null
 }
 },
-"players": {},
-"notes": [],
+"players": {
+"Christopher Bonsu Baah": "Absent",
+"Nahitan Nández": "Absent"
+},
+"notes": [
+"Choc entre Al Nassr (3e) et Al Qadsiah (2e), à égalité à 31 points derrière Al Hilal ; Brendan Rodgers doit composer sans Bonsu Baah et Nández."
+],
 "sources": [
-"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-al-nassr-fc-v-al-qadsiah/bltffa60c89a00d7691"
+"https://ysscores.com/en/news/14110764/bonsu-baah-and-n%C3%A1ndez-to-miss-al-qadsiah-clash-against-al-nassr"
 ],
 "tv": {
 "fr": [
-"DAZN"
+"DAZN",
+"DAZN (streaming)"
 ],
 "sources": [
 "https://www.livesoccertv.com/match/al-quadisiya-vs-al-nassr/absar",
-"https://www.dazn.com/fr-FR/competition/Competition:ea0h6cf3bhl698hkxhpulh2zz"
+"https://madeinfoot.ouest-france.fr/emissions/programme-tele-foot-arabie-saoudite.php",
+"https://www.ysscores.com/en/match/5970210/Al-Nassr-FC-vs-Al-Qadsiah-FC"
 ],
 "comp": false,
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah 1"
+}
+],
+"stream_ok": true,
 "match": true
 }
 },
@@ -140,7 +202,7 @@
 "match_id": "api:soccer:1556171",
 "match": "FC Tokyo - Kawasaki Frontale",
 "kickoff": 1796376600.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -193,7 +255,7 @@
 "match_id": "api:soccer:1565551",
 "match": "Shakhtar Donetsk - Kryvbas KR",
 "kickoff": 1796400000.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -254,29 +316,25 @@
 ],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/teams/ukraine/shakhtar-donetsk/",
+"https://upl.ua/en"
+],
 "other": [
 {
 "country": "Ukraine",
 "ch": "UPL.TV"
-},
-{
-"country": "Ukraine",
-"ch": "MEGOGO (UPL.TV)"
 }
 ],
-"sources": [
-"https://ogo.ua/veres-zigraye-z-bukovynoyu-u-rivnomu-koly-pochatok-matchu-ta-de-dyvytysya-translyacziyu/",
-"https://www.ua-football.com/ua/ukrainian/high/1795244171-veres-bukovina-de-i-koli-divitisya-onlayn-live-pryamu-videotranslyaciyu-matchu-chempionatu-ukrayini.html",
-"https://sport.ua/news/904789-gde-smotret-onlayn-match-chempionata-ukrainy-epitsentr-bukovina"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "186877",
 "match": "Zhang Shuai - Mina Hodzic",
 "kickoff": 1796387400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -307,7 +365,7 @@
 "match_id": "186878",
 "match": "Elena Pridankina - Aliona Falei",
 "kickoff": 1796396400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -338,7 +396,7 @@
 "match_id": "186901",
 "match": "Anastasia Zolotareva - Valeriya Strakhova",
 "kickoff": 1796396400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -369,7 +427,7 @@
 "match_id": "186915",
 "match": "Darja Semenistaja - Diletta Cherubini",
 "kickoff": 1796396400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -400,7 +458,7 @@
 "match_id": "186916",
 "match": "Ipek Oz - Julia Riera",
 "kickoff": 1796401800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -431,7 +489,7 @@
 "match_id": "186880",
 "match": "Clara Burel - Sonay Kartal",
 "kickoff": 1796405400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -462,7 +520,7 @@
 "match_id": "186879",
 "match": "Teodora Kostovic - Weronika Falkowska",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -493,7 +551,7 @@
 "match_id": "api:hockey:435880",
 "match": "Michalovce - Zvolen",
 "kickoff": 1796401800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -513,7 +571,7 @@
 "match_id": "api:hockey:435882",
 "match": "Zilina - Presov",
 "kickoff": 1796401800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -533,7 +591,7 @@
 "match_id": "api:hockey:426429",
 "match": "Mountfield HK - Mlada Boleslav",
 "kickoff": 1796403600.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -559,7 +617,7 @@
 "match_id": "api:soccer:1553251",
 "match": "Wieczysta Kraków - Korona Kielce",
 "kickoff": 1796403600.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -606,7 +664,7 @@
 "match_id": "api:soccer:1558295",
 "match": "Pogoń Siedlce - Miedz Legnica",
 "kickoff": 1796403600.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -649,7 +707,7 @@
 "match_id": "api:soccer:1567977",
 "match": "FC Liefering - SKU Amstetten",
 "kickoff": 1796405400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -686,7 +744,7 @@
 "match_id": "api:soccer:1567978",
 "match": "SKN ST. Polten - Sturm Graz II",
 "kickoff": 1796405400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -723,7 +781,7 @@
 "match_id": "api:soccer:1565322",
 "match": "Farul Constanta - FCSB",
 "kickoff": 1796407200.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -852,7 +910,7 @@
 "match_id": "api:soccer:1561978",
 "match": "SCR Altach - Red Bull Salzburg",
 "kickoff": 1796409000.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -897,7 +955,7 @@
 "match_id": "api:soccer:1558054",
 "match": "Aluminij - Mura",
 "kickoff": 1796392800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -934,7 +992,7 @@
 "match_id": "api:soccer:1560090",
 "match": "Pardubice - Slavia Praha",
 "kickoff": 1796400000.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -980,7 +1038,7 @@
 "match_id": "api:hockey:426427",
 "match": "Pardubice - Olomouc",
 "kickoff": 1796405400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1006,7 +1064,7 @@
 "match_id": "api:soccer:1576251",
 "match": "Arminia Bielefeld - Dynamo Dresden",
 "kickoff": 1796405400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1133,7 +1191,7 @@
 "match_id": "api:soccer:1576252",
 "match": "Energie Cottbus - VfL Osnabrück",
 "kickoff": 1796405400.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1221,7 +1279,7 @@
 "match_id": "401843502",
 "match": "Molde - Viking FK",
 "kickoff": 1796407200.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1268,7 +1326,7 @@
 "match_id": "api:soccer:1551389",
 "match": "Aarhus Fremad - AB Copenhagen",
 "kickoff": 1796407200.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1310,7 +1368,7 @@
 "match_id": "api:soccer:1551392",
 "match": "Kolding IF - Esbjerg",
 "kickoff": 1796407200.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1431,7 +1489,7 @@
 "match_id": "api:soccer:1576552",
 "match": "Leixoes - Feirense",
 "kickoff": 1796407200.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1468,7 +1526,7 @@
 "match_id": "api:soccer:1584095",
 "match": "MSV Duisburg - Waldhof Mannheim",
 "kickoff": 1796407200.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1561,7 +1619,7 @@
 "match_id": "api:hockey:433761",
 "match": "Adler Mannheim - Grizzly Wolfsburg",
 "kickoff": 1796409000.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1592,7 +1650,7 @@
 "match_id": "api:hockey:433762",
 "match": "Bremerhaven - Krefeld Pinguine",
 "kickoff": 1796409000.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1624,7 +1682,7 @@
 "match_id": "api:hockey:433763",
 "match": "ERC Ingolstadt - Iserlohn Roosters",
 "kickoff": 1796409000.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1655,7 +1713,7 @@
 "match_id": "api:hockey:433764",
 "match": "Frankfurt Lowen - Kolner",
 "kickoff": 1796409000.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1686,7 +1744,7 @@
 "match_id": "api:hockey:433765",
 "match": "Munchen - Schwenninger",
 "kickoff": 1796409000.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1717,7 +1775,7 @@
 "match_id": "api:hockey:433766",
 "match": "Nurnberg Ice Tigers - Eisbaren Berlin",
 "kickoff": 1796409000.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1748,7 +1806,7 @@
 "match_id": "401875522",
 "match": "Telstar - FC Groningen",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1834,7 +1892,7 @@
 "match_id": "api:soccer:1551908",
 "match": "Helmond Sport - Jong Utrecht",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1877,7 +1935,7 @@
 "match_id": "401876682",
 "match": "Annecy - Stade Laval",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1915,7 +1973,7 @@
 "match_id": "401876681",
 "match": "Boulogne - Pau",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1951,7 +2009,7 @@
 "match_id": "401876680",
 "match": "Clermont Foot - Metz",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -1989,7 +2047,7 @@
 "match_id": "401876679",
 "match": "Dijon FCO - Sochaux",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -2027,7 +2085,7 @@
 "match_id": "401876677",
 "match": "Grenoble - Guingamp",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -2065,7 +2123,7 @@
 "match_id": "401876676",
 "match": "Montpellier - Nantes",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {
 "h": {
@@ -2105,7 +2163,7 @@
 "match_id": "api:handball:197715",
 "match": "Chartres - Nantes",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796368819.4992945,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4177,6 +4235,571 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401900863",
+"match": "Neom SC - Al Kholood",
+"kickoff": 1796388000.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Neom SC",
+"out": [
+{
+"pn": "Saïd Benrahma",
+"st": "Incertain",
+"share": 0.198,
+"raison": "blessure",
+"pos": "F",
+"start": 0.54
+}
+],
+"changes": null
+},
+"a": {
+"team": "Al Kholood",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Saïd Benrahma": "Incertain"
+},
+"notes": [
+"Neom (battu 1-0 par Al Ittihad) reçoit Al Kholood ; Galtier avait laissé Lacazette sur le banc face à Al Ittihad et Benrahma, gêné avant ce match, est annoncé prêt mais dépend de l'entraînement."
+],
+"sources": [
+"https://www.ysscores.com/en/news/14111830/galtier-we-do-not-look-at-al-kholoods-ranking-and-aim-for-victory"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/al-kholood-vs-neom/juybvd",
+"https://www.ysscores.com/en/match/5970214/NEOM-SC-vs-Al-Kholood-Club"
+],
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah 2"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401900866",
+"match": "Al Khaleej - Al Ittihad",
+"kickoff": 1796388900.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Al Khaleej",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Ittihad",
+"out": [
+{
+"pn": "Mukhtar Ali",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.58
+},
+{
+"pn": "Richard Ríos",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.42
+},
+{
+"pn": "Hamed Al-Ghamdi",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Steven Bergwijn",
+"st": "Incertain",
+"share": 0.1395,
+"raison": "blessure",
+"pos": "F",
+"start": 0.92
+}
+],
+"changes": null
+}
+},
+"players": {
+"Mukhtar Ali": "Absent",
+"Richard Ríos": "Absent",
+"Hamed Al-Ghamdi": "Absent",
+"Steven Bergwijn": "Incertain"
+},
+"notes": [
+"Al Ittihad (5e, 27 points) se déplace à Dammam chez Al Khaleej avec plusieurs absents au milieu ; Aouar est de retour à l'entraînement collectif."
+],
+"sources": [
+"https://www.ysscores.com/en/news/14111148/aouars-return-strengthens-al-ittihad-ahead-of-clash-with-al-khaleej"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/al-ittihad-vs-al-khaleej/15muf2",
+"https://www.ysscores.com/en/match/5970209/Al-Khaleej-FC-vs-Al-Ittihad-Club"
+],
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401900869",
+"match": "Al Ahli - Al Faisaly",
+"kickoff": 1796397300.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Al Ahli",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Faisaly",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footaz.net/match/al-ahli-jeddah-vs-al-faisaly-fc/"
+],
+"tv": {
+"fr": [
+"DAZN"
+],
+"sources": [
+"https://www.livesoccertv.com/match/al-ahli-vs-al-faisaly/aanfd",
+"https://www.footaz.net/match/al-ahli-jeddah-vs-al-faisaly-fc/",
+"https://www.ysscores.com/en/match/5970206/Al-Ahli-SFC-vs-Al-Faisaly-FC"
+],
+"comp": false,
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah 2"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1509233",
+"match": "Dila - Spaeri",
+"kickoff": 1796376600.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Dila",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Spaeri",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Dila Gori (6e) reçoit Spaeri (8e) en Erovnuli Liga à Gori."
+],
+"sources": [
+"https://erovnuliliga.ge/en"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/match/dila-vs-spaeri/457n44",
+"https://erovnuliliga.ge/en"
+],
+"other": [
+{
+"country": "Georgia",
+"ch": "YouTube Erovnuli Liga (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401934221",
+"match": "China - Malawi",
+"kickoff": 1796384100.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "China",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Malawi",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Troisième match de la Yongchuan International Women's Football Tournament pour la Chine, déjà victorieuse 1-0 de l'Albanie."
+],
+"sources": [
+"https://www.sohu.com/a/1109759930_121984731"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://m.dongqiudi.com/zhibo/pingtai/cctv",
+"https://www.zhibo8.com/index.html"
+],
+"other": [
+{
+"country": "China",
+"ch": "CCTV16"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1643071",
+"match": "Ajman - Dubai United",
+"kickoff": 1796388300.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ajman",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dubai United",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.livesoccertv.com/match/ajman-vs-dubai-united/6o9fne"
+],
+"introuvable": {
+"recherches": [
+"Ajman Dubai United 4 December 2026 TV",
+"ysscores Ajman vs Dubai United TV channels",
+"livesoccertv Ajman vs Dubai United",
+"UAE Pro League matchweek 10 broadcast Abu Dhabi Sports",
+"Ajman Dubai United Abu Dhabi Sports 1 STARZPLAY"
+]
+}
+},
+{
+"match_id": "api:soccer:1643072",
+"match": "Al Nasr - Shabab Al Ahli Dubai",
+"kickoff": 1796397900.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Al Nasr",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Shabab Al Ahli Dubai",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.livesoccertv.com/match/shabab-al-ahli-vs-al-nasr/3y85q"
+],
+"introuvable": {
+"recherches": [
+"Al Nasr Shabab Al Ahli Dubai 4 December 2026 TV channel",
+"ysscores Al-Nasr vs Shabab Al-Ahli TV channels",
+"livesoccertv Al Nasr Shabab Al Ahli",
+"UAE Pro League matchweek 10 broadcast",
+"Al Nasr Shabab Al Ahli STARZPLAY Abu Dhabi Sports 1"
+]
+}
+},
+{
+"match_id": "api:soccer:1611468",
+"match": "US Biskra - Khenchela",
+"kickoff": 1796394600.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "US Biskra",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Khenchela",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"US Biskra, lanterne rouge (6 points, sans victoire), reçoit Khenchela (14e, 8 points) dans un duel crucial pour le maintien."
+],
+"sources": [
+"https://lecourrier-dalgerie.com/ligue-1-mobilis-12e-journee-le-leader-sous-pression-duel-crucial-pour-le-maintien-a-biskra"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/channels/entv/",
+"https://oddspedia.com/football/us-biskra-usm-khenchela-1053858"
+],
+"other": [
+{
+"country": "Algeria",
+"ch": "ENTV"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1611469",
+"match": "ES Setif - JS El Biar",
+"kickoff": 1796402700.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "ES Setif",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "JS El Biar",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"ES Sétif (9e, 11 points) veut une victoire à domicile pour s'éloigner de la zone dangereuse face à JS El Biar, promu en bonne forme (7 points sur les 3 derniers matchs)."
+],
+"sources": [
+"https://lecourrier-dalgerie.com/ligue-1-mobilis-12e-journee-le-leader-sous-pression-duel-crucial-pour-le-maintien-a-biskra"
+],
+"introuvable": {
+"recherches": [
+"ES Sétif JS El Biar 4 décembre 2026 chaîne TV Ligue 1 Algérie",
+"ENTV en direct vendredi 4 décembre Ligue 1 Mobilis Sétif El Biar",
+"برنامج مباريات الجمعة 4 ديسمبر 2026 الرابطة المحترفة الأولى سطيف الأبيار القناة الناقلة",
+"footaz ES Setif vs JS El Biar",
+"livesoccertv ENTV 4 décembre 2026 (une seule source : ENTV listé par livesoccertv uniquement)"
+]
+}
+},
+{
+"match_id": "api:soccer:1611473",
+"match": "MB Rouisset - CS Constantine",
+"kickoff": 1796402700.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "MB Rouisset",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "CS Constantine",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"MB Rouissat (3e, 19 points) veut se rapprocher du leader JS Kabylie face à CS Constantine (12e), qui reste sur une victoire 1-0 après cinq défaites."
+],
+"sources": [
+"https://lecourrier-dalgerie.com/ligue-1-mobilis-12e-journee-le-leader-sous-pression-duel-crucial-pour-le-maintien-a-biskra"
+],
+"introuvable": {
+"recherches": [
+"MB Rouisset CS Constantine 4 décembre 2026 chaîne TV",
+"ENTV en direct vendredi 4 décembre Ligue 1 Mobilis Rouissat CS Constantine",
+"برنامج مباريات الجمعة 4 ديسمبر 2026 مستقبل الرويسات شباب قسنطينة القناة",
+"livesoccertv MB Rouisset",
+"livesoccertv ENTV 4 décembre 2026 (une seule source : ENTV listé par livesoccertv uniquement)"
+]
+}
+},
+{
+"match_id": "api:soccer:1653325",
+"match": "Azazga - Teleghma",
+"kickoff": 1796392800.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Azazga",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Teleghma",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Ligue 2 amateur Centre-Est (11e journée) : JS Azazga reçoit NRB Teleghma."
+],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Ligue 2 Algérie 4 décembre 2026 Azazga - Teleghma chaîne diffusion",
+"livesoccertv Algeria Ligue 2 4 December 2026",
+"Ligue 2 amateur 11e journée direct streaming chaîne",
+"lecourrier-dalgerie Ligue 2 amateur 11e journée diffusion",
+"برنامج الرابطة الثانية هواة 4 ديسمبر 2026 القناة الناقلة"
+]
+}
+},
+{
+"match_id": "api:soccer:1653327",
+"match": "MO Bejaia - NC Magra",
+"kickoff": 1796392800.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "MO Bejaia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "NC Magra",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Choc entre deux poursuivants du leader, MO Béjaïa et NC Magra étant à égalité à 17 points."
+],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Ligue 2 Algérie 4 décembre 2026 MO Bejaia - NC Magra chaîne diffusion",
+"livesoccertv Algeria Ligue 2 4 December 2026",
+"Ligue 2 amateur 11e journée direct streaming chaîne",
+"lecourrier-dalgerie Ligue 2 amateur 11e journée diffusion",
+"برنامج الرابطة الثانية هواة 4 ديسمبر 2026 القناة الناقلة"
+]
+}
+},
+{
+"match_id": "api:soccer:1653328",
+"match": "MO Constantine - CA Batna",
+"kickoff": 1796392800.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "MO Constantine",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "CA Batna",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"MO Constantine (11e, 13 points) reçoit CA Batna (12e, 12 points)."
+],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Ligue 2 Algérie 4 décembre 2026 MO Constantine - CA Batna chaîne diffusion",
+"livesoccertv Algeria Ligue 2 4 December 2026",
+"Ligue 2 amateur 11e journée direct streaming chaîne",
+"lecourrier-dalgerie Ligue 2 amateur 11e journée diffusion",
+"برنامج الرابطة الثانية هواة 4 ديسمبر 2026 القناة الناقلة"
+]
+}
+},
+{
+"match_id": "api:soccer:1653330",
+"match": "JSM Skikda - USM Annaba",
+"kickoff": 1796392800.0,
+"at": 1796368819.4992945,
+"src": "actu",
+"sides": {
+"h": {
+"team": "JSM Skikda",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "USM Annaba",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Le leader USM Annaba (18 points) se déplace à Skikda (7e, 16 points) pour un test périlleux."
+],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Ligue 2 Algérie 4 décembre 2026 JSM Skikda - USM Annaba chaîne diffusion",
+"livesoccertv Algeria Ligue 2 4 December 2026",
+"Ligue 2 amateur 11e journée direct streaming chaîne",
+"lecourrier-dalgerie Ligue 2 amateur 11e journée diffusion",
+"برنامج الرابطة الثانية هواة 4 ديسمبر 2026 القناة الناقلة"
+]
 }
 }
 ]
