@@ -38,7 +38,7 @@ App.tel = (() => {
     const shown = tel.more ? list : list.slice(0, 15);
     h += `<section class="tl-card"><div class="tl-head">${kicker(`La sélection · ${list.length}`)}<span>fiab. · Winamax</span></div>
       ${shown.map(b => { const o = oddOf(b); return `<button class="tl-li" data-tdet="${esc(b.id)}"><span class="tl-t">${hm(b.ts)}</span>
-        <span class="tl-m"><b>${lab(b.label)}${played.has(b.id) ? ' <em>· Joué</em>' : ''}</b><small>${lab(b.matchName)}${tel.sp ? '' : ' · ' + esc(c.SP[b.sport] || '')}</small></span>
+        <span class="tl-m"><b>${lab(b.label)}${played.has(b.id) ? ' <em>· Joué</em>' : ''}${b.adj && (b.adj.why || []).length ? ' <em class="tl-ab">· absents</em>' : ''}</b><small>${lab(b.matchName)}${tel.sp ? '' : ' · ' + esc(c.SP[b.sport] || '')}</small></span>
         <span class="tl-o"><small>${pc(b.p)}</small><b>${o.odd ? n2(o.odd) : '<i title="pas de cote Winamax relevée">–</i>'}</b></span></button>`; }).join('') || '<p class="tl-txt tl-pad">Plus aucun pari à venir aujourd’hui.</p>'}
       ${list.length > shown.length ? `<button class="tl-more" data-tmore>Voir les ${list.length - shown.length} autres paris →</button>` : ''}</section>`;
     const started = r.top.filter(b => b.ts <= now && (!tel.sp || b.sport === tel.sp)).length;
@@ -61,6 +61,7 @@ App.tel = (() => {
       ${kicker('Le pari')}<h2 class="tl-h2">${lab(b.label)}</h2>
       <div class="tl-3"><span><small>Fiabilité</small><b>${pc(b.p)}</b></span><span><small>Cote mini</small><b>${n2(mini)}</b></span><span><small>Winamax</small><b class="${o.odd && o.odd >= mini ? 'up' : ''}">${o.odd ? (o.est ? '≈ ' : '') + n2(o.odd) : '–'}</b></span></div>
       <p class="tl-verdict">${verdict}</p>
+      ${b.adj && (b.adj.why || []).length ? `<div class="tl-absent"><b>${b.adj.src === 'blessures' ? 'Absents connus' : b.adj.src === 'actu' ? 'Actualité' : 'Composition officielle'}</b> : fiabilité ${pc(b.adj.p0)} → <b>${pc(b.p)}</b><ul>${b.adj.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       ${notes.length ? `<ul class="tl-notes">${notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <div data-src-bet="${esc(b.id)}"></div>
       <nav class="tl-links"><a href="#" data-openbet="${esc(b.id)}">L’analyse complète <span>→</span></a></nav>

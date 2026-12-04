@@ -50,7 +50,7 @@
     const r = state.result; if (!r || r.replay) return;
     for (const b of list) {
       const k = `${r.W.key}|B|${b.id}`, v = await App.db.get('history', k);
-      if (v && v.result === null && b.adj) { v.adj = { p: b.p, p0: b.adj.p0, at: b.adj.at, why: b.adj.why, note: b.adj.note }; await App.db.put('history', k, v); }
+      if (v && v.result === null && b.adj) { v.adj = { p: b.p, p0: b.adj.p0, at: b.adj.at, why: b.adj.why, note: b.adj.note, src: b.adj.src }; await App.db.put('history', k, v); }
     }
   }
   async function refreshCompos(force) {
@@ -496,9 +496,9 @@
     }
     const st = a.standings && (a.standings.h || a.standings.a) ? `<div style="margin-top:6px;color:var(--muted)">Classement : ${a.standings.h ? `${esc(a.match.h.short)} ${a.standings.h.rank}e (${a.standings.h.pts} pts)` : ''}${a.standings.h && a.standings.a ? ' · ' : ''}${a.standings.a ? `${esc(a.match.a.short)} ${a.standings.a.rank}e (${a.standings.a.pts} pts)` : ''}${a.ha && a.ha.h && a.ha.a ? `<br>À domicile : ${esc(a.match.h.short)} ${a.ha.h.rank}e · à l’extérieur : ${esc(a.match.a.short)} ${a.ha.a.rank}e` : ''}${a.poss && a.poss.h && a.poss.a ? `<br>Possession moyenne : ${esc(a.match.h.short)} ${a.poss.h} % · ${esc(a.match.a.short)} ${a.poss.a} %` : ''}</div>` : '';
     const sc = a.scorers && a.scorers.length ? `<h4 style="margin-top:12px">Buteurs</h4><table class="mini">${a.scorers.map(s => `<tr><td>${esc(s.name)} <span style="color:var(--dim)">${esc(s.team)}</span>${s.rev ? ' <span style="color:var(--accent)">revenant</span>' : ''}</td><td class="n">${s.g} but${s.g > 1 ? 's' : ''}</td><td class="n">${s.rank ? s.rank + 'e du championnat' : ''}</td></tr>`).join('')}</table>` : '';
-    const isActu = a.compo && a.compo.src === 'actu', avec = isActu ? 'avec l’actualité' : 'avec la compo';
+    const isActu = a.compo && a.compo.src === 'actu', isBl = a.compo && a.compo.src === 'blessures', avec = isBl ? 'avec les absents' : isActu ? 'avec l’actualité' : 'avec la compo';
     const srcs = isActu && a.compo.sources.length ? ` · Sources : ${a.compo.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i + 1}</a>`).join(', ')}` : '';
-    const cmp = a.compo ? `<div class="compobox"><b>${isActu ? 'Analyse avec l’actualité (lue par l’IA, avant la compo officielle)' : 'Analyse avec la composition officielle'}</b> <span style="color:var(--muted)">(${d.hm(a.compo.at)})</span>
+    const cmp = a.compo ? `<div class="compobox"><b>${isBl ? 'Analyse avec les blessés et suspendus connus (Transfermarkt, Sportsgambler, Premier League), avant la compo' : isActu ? 'Analyse avec l’actualité (lue par l’IA, avant la compo officielle)' : 'Analyse avec la composition officielle'}</b> <span style="color:var(--muted)">(${d.hm(a.compo.at)})</span>
       ${fb && fb.adj ? `<div class="cmpv">Ce pari : <span>${t.pct(fb.adj.p0)}</span> la nuit → <strong>${t.pct(fb.p)}</strong> ${avec}${fb.adj.note ? ` · ${esc(fb.adj.note)}` : ''}</div>` : ''}
       <ul>${a.compo.why.map(w => `<li>${esc(w)}</li>`).join('') || `<li>${isActu ? 'Pas d’absent ni de rotation annoncés.' : 'Compositions habituelles : rien ne change.'}</li>`}</ul>
       <div style="color:var(--muted);font-size:12.5px">Buts attendus : ${t.num(a.lh, 1)} - ${t.num(a.la, 1)} la nuit → ${t.num(a.compo.lh, 1)} - ${t.num(a.compo.la, 1)} ${avec}. L’analyse de la nuit reste gardée pour comparer.${srcs}</div></div>` : '';
@@ -741,7 +741,7 @@
     const faceB = fh && fa && App.fiche && App.fiche.openFace ? `<div class="faceauto" data-faceauto data-id="" data-h="${esc(fh)}" data-a="${esc(fa)}" data-ts="${esc(b.ts || '')}"></div>` : '';
     return faceB + `<div style="color:var(--muted);margin-bottom:6px">Pronostic donné le ${esc(longDate(at))} à ${d.hm(at)} · match le ${esc(longDate(b.ts))} à ${d.hm(b.ts)} · ${esc(App.fr.comp(b.comp))} · fiabilité ${t.pct(b.p)} · cote mini ${t.odd(b.p)}</div>
       ${v.type === 'B' ? brainBox(v) : ''}
-      ${v.adj ? `<div class="compobox"><b>Avec la composition officielle</b> (${d.hm(v.adj.at)}) : <strong>${t.pct(v.adj.p)}</strong> au lieu de ${t.pct(v.adj.p0)} la nuit${v.adj.note ? ` · ${esc(v.adj.note)}` : ''}<ul>${(v.adj.why || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
+      ${v.adj ? `<div class="compobox"><b>${v.adj.src === 'blessures' ? 'Avec les blessés et suspendus connus' : v.adj.src === 'actu' ? 'Avec l’actualité' : 'Avec la composition officielle'}</b> (${d.hm(v.adj.at)}) : <strong>${t.pct(v.adj.p)}</strong> au lieu de ${t.pct(v.adj.p0)} la nuit${v.adj.note ? ` · ${esc(v.adj.note)}` : ''}<ul>${(v.adj.why || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       ${v.late ? '<p class="warn" style="margin:6px 0">Pari ajouté après coup (après la journée du match).</p>' : ''}${shotHtml(v)}
       ${deepHtml || (why ? whyHtml(why) : '<p class="why">Analyse détaillée non enregistrée pour ce pronostic (donné avant la mise à jour du 6 novembre).</p>')}
       ${!deepHtml && factors.length ? `<h4>Analyse</h4><ul>${factors.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}`;
@@ -1884,7 +1884,7 @@ ${App.compte.html()}
     }
     if (a && a.sport === 'soccer' && a.p1 !== undefined) brief += `<div class="shline">${esc(App.fr.team(x.h.short))} <b>${t.pct(a.p1)}</b> · nul <b>${t.pct(a.pX)}</b> · ${esc(App.fr.team(x.a.short))} <b>${t.pct(a.p2)}</b>${a.lh ? ` · buts attendus <b>${t.num(a.lh, 1)} - ${t.num(a.la, 1)}</b>` : ''}</div>`;
     else if (a && a.fav) brief += `<div class="shline">Favori : <b>${esc(a.fav.name)}</b> ${t.pct(a.fav.pWin)}</div>`;
-    if (a && a.compo) brief += `<div class="shline sha">${a.compo.src === 'actu' ? 'Actualité lue par l’IA' : 'Compo officielle'} : ${esc((a.compo.why[0] || 'rien de particulier').slice(0, 140))}${a.compo.why.length > 1 ? '…' : ''}</div>`;
+    if (a && a.compo) brief += `<div class="shline sha">${a.compo.src === 'blessures' ? 'Absents connus' : a.compo.src === 'actu' ? 'Actualité lue par l’IA' : 'Compo officielle'} : ${esc((a.compo.why[0] || 'rien de particulier').slice(0, 140))}${a.compo.why.length > 1 ? '…' : ''}</div>`;
     return `<div class="shhead"><div class="shsub">${sub}${scoreSlot(b || a)}</div><div class="shteams">${teams}${a ? tvChip(a, true) : b && b.ref ? tvChip({ match: { id: b.ref.id } }, true) : ''}</div>${brief ? `<div class="shbrief"><div class="shl">En bref</div>${brief}</div>` : ''}</div>`;
   }
   function renderSheet() {

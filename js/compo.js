@@ -28,7 +28,7 @@ App.compo = (() => {
   }
   const pct = x => `${Math.round(x * 100)} %`;
   // Effet de la compo sur les deux équipes : attaque (buts marqués) et défense (buts encaissés)
-  function effect(rec) {
+  function effect(rec, an) {
     const f = { h: { att: 1, def: 1 }, a: { att: 1, def: 1 } }, why = [];
     ['h', 'a'].forEach(s => {
       const S = rec.sides && rec.sides[s];
@@ -74,12 +74,14 @@ App.compo = (() => {
        Buteurs absents et rotation en cause ; l'effet par poste ne s'appliquait jamais (poste absent des relevés). Les bookmakers
        intègrent déjà ces nouvelles. -> effet sur les probabilités coupé (K = 0), absences toujours affichées. À re-tester avec
        plus de matchs avant de le remettre. */
-    const K = 0;
+    // Blessés et suspendus connus avant la compo (js/sources.js) : appliqués à la SEULE part « modèle » du calcul. La part
+    // « bookmakers » (70 % quand il y a des cotes) intègre déjà ces nouvelles : les compter deux fois avait dégradé les prévisions.
+    const K = rec.src === 'blessures' ? (an && an.pure && an.pure.w != null ? 1 - an.pure.w : 1) : 0;
     ['h', 'a'].forEach(s => { f[s].att = 1 + (f[s].att - 1) * K; f[s].def = 1 + (f[s].def - 1) * K; });
     return { f, why };
   }
   const same = (rec, a) => String(rec.match_id) === String(a.match.id)
-    || (Math.abs(rec.kickoff * 1000 - a.match.ts) < 3 * 3600000 && a.match.h && String(rec.match || '').split(' - ').every(p => t.norm(`${a.match.h.short} ${a.match.a.short}`).includes(t.norm(p.trim()))));
+    || (rec.match && Math.abs(rec.kickoff * 1000 - a.match.ts) < 3 * 3600000 && a.match.h && String(rec.match || '').split(' - ').every(p => t.norm(`${a.match.h.short} ${a.match.a.short}`).includes(t.norm(p.trim()))));
   // Applique toutes les compos connues à une analyse chargée (r). Toujours recalculé à partir de la valeur de la nuit.
   function apply(r, compos) {
     if (!r || !compos || !compos.length) return [];
@@ -88,7 +90,7 @@ App.compo = (() => {
     r.analyses.filter(a => a.sport === 'soccer' && a.lh && a.la).forEach(a => {
       const rec = compos.find(c => same(c, a));
       if (!rec) return;
-      const { f, why } = effect(rec);
+      const { f, why } = effect(rec, a);
       const lh2 = a.lh * f.h.att * f.a.def, la2 = a.la * f.a.att * f.h.def;
       a.compo = { at: rec.at * 1000, why, lh: lh2, la: la2, players: rec.players || {}, src: rec.src || 'compo', sources: rec.sources || [], ctx: rec.ctx || null };
       bets.filter(b => b.a === a).forEach(b => {
@@ -137,6 +139,14 @@ App.compo = (() => {
           });
         }
       } catch (e) { /* source suivante */ }
+    }
+    // pas encore de compo ni d'actualité pour un match : blessés et suspendus connus (Transfermarkt, Sportsgambler, Premier League)
+    const r = App.ui && App.ui.result && App.ui.result();
+    if (r && !r.replay && App.sources && App.sources.recBlessures) {
+      for (const a of r.analyses.filter(a => a.sport === 'soccer' && a.match && a.match.ts > Date.now() - 2 * 3600e3 && !all[a.match.id])) {
+        const rec = await App.sources.recBlessures(a).catch(() => null);
+        if (rec) all[a.match.id] = rec;
+      }
     }
     return Object.values(all);
   }

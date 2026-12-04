@@ -15,7 +15,7 @@ App.sources = (() => {
   };
   // pour les absents : tous les mots distinctifs doivent concorder (« Slavia Sofia » n'est pas « Slavia Prague »)
   const strict = (a, b) => {
-    const res = x => /\b(ii|b|jong|u1\d|u2\d|w|women|reserves?|youth)\b/.test(NZ(x)); if (res(a) !== res(b)) return false; // équipe réserve ou féminine : jamais l'équipe première
+    const res = x => /\b(ii|b|jong|univ\w*|university|u1\d|u2\d|w|women|reserves?|youth)\b/.test(NZ(x)); if (res(a) !== res(b)) return false; // équipe réserve ou féminine : jamais l'équipe première
     const A = toks(ALIAS[NZ(a)] || a), B = toks(ALIAS[NZ(b)] || b); if (!A.length || !B.length) return false;
     const hit = x => B.some(y => x === y || (x.length >= 5 && y.length >= 5 && (x.startsWith(y.slice(0, 5)) || y.startsWith(x.slice(0, 5)))));
     return A.filter(hit).length >= Math.min(A.length, B.length, 2);
@@ -87,6 +87,49 @@ App.sources = (() => {
     return [[s[0], D.nfl.filter(x => x.eq === ab(s[2]))], [s[1], D.nfl.filter(x => x.eq === ab(s[3]))]].filter(x => x[1].length);
   }
 
+  /* ---------- Absents pour le CALCUL (js/compo.js) ----------
+     Un enregistrement au format des compos : joueurs absents ou incertains de chaque équipe, avec leur part des buts
+     (buteurs connus de l'analyse, ou Fantasy Premier League), leur poste et leur part de titularisations. */
+  let fplP = null;
+  const fpl = () => fplP || (fplP = fetch('/api/fpl', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null));
+  const FPLN = { 'man city': 'manchester city', 'man utd': 'manchester united', spurs: 'tottenham', "nott'm forest": 'nottingham forest' };
+  const POS = p => { const x = NZ(p); return /^g$|gard|goal/.test(x) ? 'G' : /^d$|defen|arriere|back/.test(x) ? 'D' : /^m$|milieu|mid/.test(x) ? 'M' : /^(f|a)$|ailier|avant|attaq|forw|wing|striker/.test(x) ? 'F' : ''; };
+  async function recBlessures(a) {
+    if (!a || a.sport !== 'soccer' || !a.match || !a.match.h) return null;
+    const [A, F, D0] = await Promise.all([absents(a), fpl(), load('blesses')]);
+    const side = (k, team, list) => {
+      const out = [];
+      const sc = (a.scorers || []).filter(x => x.team === team.short);
+      const sgTeam = ((D0 && D0.sg) || []).filter(x => strict(x.eq, team.name));
+      const maxM = Math.max(1, ...sgTeam.map(x => +x.matchs || 0));
+      const shareOf = n => { const t = NZ(n).split(' ').pop(); const s = sc.find(x => NZ(x.name).split(' ').pop() === t); return s ? +s.share || 0 : 0; };
+      (list || []).forEach(x => {
+        const st = /incertain/.test(x.etat) ? 'Incertain' : 'Absent';
+        out.push({ pn: x.j, st, share: shareOf(x.j), pos: POS(x.poste), start: x.matchs && +x.matchs ? Math.min(1, +x.matchs / maxM) : null, raison: x.quoi || '' });
+      });
+      // Premier League : état officiel (Fantasy Premier League), avec buts et titularisations de la saison
+      if (F && F.teams && F.elements) {
+        const n = NZ(team.name).replace(/\b(fc|afc|hotspur|and|albion|wanderers)\b/g, ' ').replace(/\s+/g, ' ').trim();
+        const T = F.teams.find(t => { const f = NZ(FPLN[t.name.toLowerCase()] || t.name); return f === n || n.startsWith(f + ' ') || f.startsWith(n + ' '); });
+        if (T) {
+          const mates = F.elements.filter(p => p.team === T.id), tg = Math.max(1, mates.reduce((s, p) => s + (p.goals_scored || 0), 0)), ms = Math.max(1, ...mates.map(p => p.starts || 0));
+          mates.filter(p => ['i', 's', 'd'].includes(p.status) && !(p.status === 'd' && (p.chance_of_playing_next_round || 0) >= 75)).forEach(p => {
+            const nm = `${p.first_name} ${p.second_name}`, dup = out.find(o => NZ(o.pn).split(' ').pop() === NZ(p.second_name).split(' ').pop());
+            const rec = { pn: p.web_name, st: p.status === 'd' ? 'Incertain' : 'Absent', share: (p.goals_scored || 0) / tg || shareOf(nm), pos: { 1: 'G', 2: 'D', 3: 'M', 4: 'F' }[p.element_type], start: (p.starts || 0) / ms, raison: p.news || '' };
+            if (dup) Object.assign(dup, rec); else out.push(rec);
+          });
+        }
+      }
+      // seuls comptent les joueurs qui pèsent : buteurs ou titulaires habituels
+      return { team: team.short, out: out.filter(o => o.share > 0.005 || (o.pos && o.start >= 0.4)) };
+    };
+    const L = new Map((A || []).map(([n, l]) => [n, l]));
+    const s = sides(a);
+    const h = side('h', a.match.h, L.get(s[0])), w = side('a', a.match.a, L.get(s[1]));
+    if (!h.out.length && !w.out.length) return null;
+    return { match_id: a.match.id, match: `${a.match.h.short} - ${a.match.a.short}`, kickoff: Math.round(a.match.ts / 1000), at: Math.round(((D0 && D0.made) || Date.now() / 1000)), src: 'blessures', sides: { h, a: w } };
+  }
+
   async function html(a, b) {
     if (!a || !a.match) return '';
     const [P, K, A, T, H, N] = await Promise.all([pinnacle(a), kalshi(a), absents(a), tennis(a), hockey(a), nfl(a)].map(p => p.catch(() => null)));
@@ -122,5 +165,5 @@ App.sources = (() => {
     if (el.isConnected) el.innerHTML = h;
   }
   new MutationObserver(() => document.querySelectorAll('[data-src-bet]:not([data-src-done]), [data-src-match]:not([data-src-done])').forEach(fill)).observe(document.body, { childList: true, subtree: true });
-  return { html, load };
+  return { html, load, recBlessures };
 })();
