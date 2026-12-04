@@ -118,6 +118,15 @@ App.backup = (() => {
   async function sync() {
     try {
       const r = await fetch('/api/moi', { cache: 'no-store' });
+      // version locale du PC (localhost) : pas de compte, donc rien de partagé avec le téléphone. On le dit clairement.
+      if (!r.ok && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        const b = document.createElement('div');
+        b.className = 'localwarn';
+        b.innerHTML = 'Version locale du PC : tes paris ici ne sont <b>pas</b> partagés avec le téléphone. Pour tout retrouver partout, ouvre <a href="https://analyste.igo-famille-relais.workers.dev/">la version en ligne</a>.';
+        b.style.cssText = 'background:#b4493d;color:#fff;padding:8px 14px;font-size:13.5px;text-align:center';
+        b.querySelector('a').style.color = '#fff';
+        document.body.prepend(b);
+      }
       if (!r.ok) return 0;
       me = await r.json();
       App.club.set(me.profil);

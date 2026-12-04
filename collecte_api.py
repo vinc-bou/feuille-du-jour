@@ -68,7 +68,7 @@ WX_SPORT = {'soccer': 'soccer', 'basketball': 'basket', 'hockey': 'hockey', 'rug
 def hors_winamax(m, sport='soccer'):
     lg = m['league']
     # exception : la KHL est proposée par Winamax (vérifié par l'utilisateur le 30/11)
-    if (lg.get('country') or '').lower() in BANNED and not re.search(r'khl', lg.get('name') or '', re.I):
+    if (lg.get('country') or '').lower() in BANNED and not re.search(r'\bkhl\b', lg.get('name') or '', re.I):
         return True
     if YOUTH.search(' '.join(str(x or '') for x in (lg.get('name'), m['h'].get('name'), m['a'].get('name')))):
         return True
