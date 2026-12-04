@@ -1,6 +1,6 @@
 {
 "day": "20261204",
-"made": 1796397316.7816377,
+"made": 1796397422.7644603,
 "rec": [
 {
 "match_id": "401888231",
@@ -3218,48 +3218,82 @@
 "match_id": "api:soccer:1559215",
 "match": "KAA Gent II - Excelsior Virton",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796397422.7644603,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "KAA Gent II",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Excelsior Virton",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.dazn.com/en-BE/competition/Competition:af79lqrc0ntom74zq13ccjslo"
+],
 "other": [
 {
 "country": "Belgium",
 "ch": "DAZN"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1559217",
 "match": "Liège - Lokeren-Temse",
 "kickoff": 1796410800.0,
-"at": 1796368648.4627411,
+"at": 1796397422.7644603,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Liège",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lokeren-Temse",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.dazn.com/en-BE/competition/Competition:af79lqrc0ntom74zq13ccjslo"
+],
 "other": [
 {
 "country": "Belgium",
 "ch": "DAZN"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3364,54 +3398,162 @@
 "match_id": "api:soccer:1555095",
 "match": "Stade Nyonnais - SC Kriens",
 "kickoff": 1796411700.0,
-"at": 1796368648.4627411,
+"at": 1796397422.7644603,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Stade Nyonnais",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "SC Kriens",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://sfl.ch/articles/la-sfl-fixe-la-16e-journee-de-dieci-challenge-league"
+],
 "other": [
 {
 "country": "Switzerland",
-"ch": "blue Sport"
+"ch": "blue Sport (blue Zoom)"
 },
 {
 "country": "Switzerland",
-"ch": "blue TV App (blue Sport, streaming officiel)"
+"ch": "blue Zoom (streaming gratuit)"
 }
 ],
-"sources": [
-"https://www.fotmob.com/en-GB/tv-guide/ch",
-"https://www.blueplus.ch/de/sport",
-"https://www.bluewin.ch/de/sport/fussball/super-league/blue-sport-sichert-sich-tv-rechte-bis-2030-li.2171920",
-"https://www.sportcal.com/newsletters/sfl-awards-domestic-media-rights-to-swisscom-srg-ssr"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401884718",
 "match": "Bayern - Paderborn",
 "kickoff": 1796412600.0,
-"at": 1796368648.4627411,
+"at": 1796397422.7644603,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Bayern",
+"out": [
+{
+"pn": "Joshua Kimmich",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "M",
+"start": 0.82
+},
+{
+"pn": "Harry Kane",
+"st": "Absent",
+"share": 0.2257,
+"raison": "blessure",
+"pos": "F",
+"start": 0.82
+},
+{
+"pn": "Laimer",
+"st": "Absent",
+"share": 0,
+"raison": "opération à la cheville",
+"pos": null,
+"start": null
+},
+{
+"pn": "Dayot Upamecano",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure au genou",
+"pos": "D",
+"start": 0.91
+},
+{
+"pn": "Alphonso Davies",
+"st": "Incertain",
+"share": 0,
+"raison": "retour espéré",
+"pos": "D",
+"start": 0.45
+},
+{
+"pn": "Serge Gnabry",
+"st": "Incertain",
+"share": 0,
+"raison": "retour espéré",
+"pos": "F",
+"start": 0.18
+}
+],
+"changes": null
+},
+"a": {
+"team": "Paderborn",
+"out": [
+{
+"pn": "Gayret",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Awortwie-Grant",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Hoffmeier",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Joshua Kimmich": "Absent",
+"Harry Kane": "Absent",
+"Laimer": "Absent",
+"Dayot Upamecano": "Incertain",
+"Alphonso Davies": "Incertain",
+"Serge Gnabry": "Incertain",
+"Gayret": "Absent",
+"Awortwie-Grant": "Absent",
+"Hoffmeier": "Absent"
+},
+"notes": [
+"Le Bayern, invaincu en Bundesliga et 2e, reste sur trois matchs sans victoire ; Paderborn, 11e, n'a pas encore gagné à l'extérieur."
+],
+"sources": [
+"https://www.befoot.net/bayern-munich-paderborn-compos-probables-chaine-tv-heure/"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports 3"
 ],
-"other": [],
 "sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://www.befoot.net/bayern-munich-paderborn-compos-probables-chaine-tv-heure/",
+"https://tv-sports.fr/vendredi-4-decembre-2026"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -3547,7 +3689,7 @@
 "match_id": "api:hockey:431269",
 "match": "Anglet - Nice",
 "kickoff": 1796412600.0,
-"at": 1796368648.4627411,
+"at": 1796397422.7644603,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3555,18 +3697,15 @@
 "sources": [],
 "tv": {
 "fr": [
+"Sport en France",
 "Magnus.TV (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.magnus.tv/",
-"https://www.lesducsdangers.fr/magnus-tv/",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://www.francetvpro.fr/contenu-de-presse/78711779",
-"https://www.hockeyfrance.com/wp-content/uploads/2025/09/Dossier-Presse-SLM-2025.26-VF.pdf",
-"https://www.francetvpro.fr/contenu-de-presse/79250784"
+"https://liguemagnus.com/2026/12/03/j21-reports-un-choc-au-sommet/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3606,37 +3745,78 @@
 "match_id": "api:soccer:1558301",
 "match": "Stal Mielec - Arka Gdynia",
 "kickoff": 1796412600.0,
-"at": 1796368648.4627411,
+"at": 1796397422.7644603,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Stal Mielec",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Arka Gdynia",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://sport.tvp.pl/96403756/stal-mielec-arka-gdynia-betclic-1-liga-17-kolejka-transmisja-na-zywo-online-live-stream-4122026",
+"https://pilkanozna.pl/mecze-dzisiaj-w-tv-zaglebie-lubin-wisla-krakow-bayern-monachium-paderborn-gdzie-ogladac-4-12-2026/"
+],
 "other": [
 {
 "country": "Poland",
-"ch": "sport.tvp.pl / TVP Sport (streaming)"
+"ch": "TVP Sport"
+},
+{
+"country": "Poland",
+"ch": "TVP Sport (streaming)"
 }
 ],
-"sources": [
-"https://www.meczyki.pl/newsy/pilka-nozna/betclic-1-liga-2026-27-gdzie-ogladac-transmisje-za-darmo-na-zywo/308611",
-"https://hdtvpolska.com/setki-meczow-polskich-lig-za-darmo-tvp-rozpoczyna-wielkie-transmisje/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1567976",
 "match": "SV Kapfenberg - First Vienna",
 "kickoff": 1796412600.0,
-"at": 1796368648.4627411,
+"at": 1796397422.7644603,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "SV Kapfenberg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "First Vienna",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Match annulé en raison de l'état de la pelouse (LAOLA1), nouvelle date non fixée."
+],
+"sources": [
+"https://laola1.at/de/red/fussball/2--liga/news/wegen-der-platzverhaeltnisse--spielabsage-in-ligazwa"
+],
+"introuvable": {
+"recherches": [
+"Kapfenberg First Vienna 4. Dezember 2026 Live Stream Laola1 2. Liga wo sehen",
+"Admiral 2. Liga Kapfenberg First Vienna Freitag 20.30 Übertragung Sport",
+"laola1 Spielabsage LigaZwa Kapfenberg First Vienna Platzverhältnisse",
+"abseits.at TV-Übersicht KW 49/50 2026 2. Liga",
+"ORF ON Fußball 2. Liga Kapfenberg First Vienna Livestream"
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -4806,7 +4986,7 @@
 "match_id": "api:soccer:1551910",
 "match": "MVV - Dordrecht",
 "kickoff": 1796410800.0,
-"at": 1796397316.7816377,
+"at": 1796397422.7644603,
 "src": "actu",
 "sides": {
 "h": {
@@ -4849,7 +5029,7 @@
 "match_id": "api:soccer:1551911",
 "match": "FC OSS - Almere City FC",
 "kickoff": 1796410800.0,
-"at": 1796397316.7816377,
+"at": 1796397422.7644603,
 "src": "actu",
 "sides": {
 "h": {
@@ -4892,7 +5072,7 @@
 "match_id": "api:soccer:1551912",
 "match": "Waalwijk - Jong AZ",
 "kickoff": 1796410800.0,
-"at": 1796397316.7816377,
+"at": 1796397422.7644603,
 "src": "actu",
 "sides": {
 "h": {
@@ -4935,7 +5115,7 @@
 "match_id": "api:soccer:1551913",
 "match": "Vitesse - VVV Venlo",
 "kickoff": 1796410800.0,
-"at": 1796397316.7816377,
+"at": 1796397422.7644603,
 "src": "actu",
 "sides": {
 "h": {
@@ -4978,7 +5158,7 @@
 "match_id": "api:soccer:1646679",
 "match": "Club Brugge KV - SK Beveren",
 "kickoff": 1796412600.0,
-"at": 1796397316.7816377,
+"at": 1796397422.7644603,
 "src": "actu",
 "sides": {
 "h": {
@@ -5019,7 +5199,7 @@
 "match_id": "api:soccer:1647683",
 "match": "MC Alger - Zamalek SC",
 "kickoff": 1796410800.0,
-"at": 1796397316.7816377,
+"at": 1796397422.7644603,
 "src": "actu",
 "sides": {
 "h": {
@@ -5038,8 +5218,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"none": true,
 "sources": [
 "https://www.afrik-foot.com/mc-alger-zamalek-chaine-et-heure-du-match-de-ligue-des-champions-caf",
+"https://tv-sports.fr/vendredi-4-decembre-2026",
 "https://maghreb-foot.com/fr/ligue-des-champions-de-la-caf-mc-alger-zamalek-a-quelle-heure-et-sur-quelle-chaine-suivre-la-rencontre/"
 ],
 "other": [
@@ -5056,7 +5238,7 @@
 "match_id": "api:soccer:1556906",
 "match": "Livingston - Raith Rovers",
 "kickoff": 1796412600.0,
-"at": 1796397316.7816377,
+"at": 1796397422.7644603,
 "src": "actu",
 "sides": {
 "h": {
@@ -5098,7 +5280,7 @@
 "match_id": "fs14:zwM6eC7T",
 "match": "Lawrie M. - Fullwell N.",
 "kickoff": 1796410800.0,
-"at": 1796397316.7816377,
+"at": 1796397422.7644603,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -5123,6 +5305,110 @@
 "comp": false,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "api:soccer:1553253",
+"match": "Zaglebie Lubin - Wisla Krakow",
+"kickoff": 1796412600.0,
+"at": 1796397422.7644603,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Zaglebie Lubin",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Wisla Krakow",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://pilkanozna.pl/mecze-dzisiaj-w-tv-zaglebie-lubin-wisla-krakow-bayern-monachium-paderborn-gdzie-ogladac-4-12-2026/",
+"https://www.sport-flash.com/sports/football/pl/events/ekstraklasa-2026-2027/zagebie-lubin-wisa-krakow"
+],
+"other": [
+{
+"country": "Poland",
+"ch": "Canal+ Sport 3"
+},
+{
+"country": "Poland",
+"ch": "Canal+ Online (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1580816",
+"match": "Newport City - Cardiff Draconians",
+"kickoff": 1796412600.0,
+"at": 1796397422.7644603,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Newport City",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Cardiff Draconians",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Newport City Cardiff Draconians FAW Championship 4 December live stream",
+"sporticos Newport City Cardiff Draconians TV channels",
+"Cymru Football FAW Championship 2026-27 live streams YouTube club TV Newport City",
+"Newport City AFC Cymru Championship South live stream YouTube Newport City v Cardiff Draconians Friday",
+"Novira Cymru Leagues games to watch 4-5 December stream"
+]
+}
+},
+{
+"match_id": "api:soccer:1580817",
+"match": "Pontypridd Town - Baglan Dragons",
+"kickoff": 1796412600.0,
+"at": 1796397422.7644603,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Pontypridd Town",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Baglan Dragons",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Pontypridd Town Baglan Dragons FAW Championship 4 December 2026 live stream",
+"sporticos Pontypridd Town Baglan Dragons TV live streams",
+"Pontypridd Town AFC Baglan Dragons Friday night kick-off live stream",
+"Cymru Football FAW Championship 2026-27 live streams Pontypridd Town",
+"Novira Cymru Leagues games to watch 4-5 December Pontypridd Town Baglan Dragons"
+]
 }
 }
 ]
