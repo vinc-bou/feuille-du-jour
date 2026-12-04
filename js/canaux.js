@@ -28,7 +28,7 @@ App.canaux = (() => {
 
   async function analyse(day) {
     if (!files.has(day)) files.set(day, (async () => {
-      const r = await fetch(`en-ligne/${day}.json`, { cache: 'no-store' });
+      const r = await fetch(`en-ligne/${day}.json`, { cache: day < dayKey(Date.now()) ? 'force-cache' : 'no-store' }); // un jour passé ne change plus
       if (r.ok) return r.json();
       if (day === dayKey(Date.now())) { const r2 = await fetch('en-ligne/dernier.json', { cache: 'no-store' }); if (r2.ok) return r2.json(); }
       return null;

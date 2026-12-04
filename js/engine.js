@@ -738,7 +738,9 @@ App.engine = (() => {
   async function loadDay(key) {
     await Promise.all([App.winamax.ready, App.cotes.ready, App.calib ? App.calib.ready : null, App.suivi ? App.suivi.ready : null]);
     try {
-      const res = await fetch(`en-ligne/${key}.json`, { cache: 'no-store' });
+      // une journée passée ne change plus : le navigateur peut garder sa copie (2 à 4 Mo chacune)
+      const passe = key < d.window(0).key;
+      const res = await fetch(`en-ligne/${key}.json`, { cache: passe ? 'force-cache' : 'no-store' });
       if (!res.ok || !(res.headers.get('content-type') || '').includes('json')) return null;
       return deserialize(await res.json());
     } catch (e) { return null; }
@@ -756,7 +758,12 @@ App.engine = (() => {
     let n = 0;
     for (const key of keys) {
       const existing = have.get(key) || [];
+      // jour déjà rattrapé (ou déjà complet, portefeuille de l'app compris) : on ne retélécharge pas son archive à chaque ouverture
+      const fait = `rattrape|${key}`;
+      if (await App.db.get('kv', fait)) continue;
+      if (existing.some(v => v.app)) { await App.db.put('kv', fait, 1); continue; }
       const r = await loadDay(key);
+      if (r) await App.db.put('kv', fait, 1);
       if (!r || !r.top || !r.top.length) continue;
       // Les vieilles archives sans portefeuille restent transparentes : on n'invente aucun pari.
       const app = r.app || [];
