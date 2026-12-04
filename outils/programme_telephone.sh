@@ -21,7 +21,8 @@ curl -sf "${H[@]}" "$API/outils/programme_winamax.py" -o "$W/outils/programme_wi
 curl -sf "${H[@]}" "$API/en-ligne/programme-winamax.json" -o "$W/en-ligne/programme-winamax.json" || rm -f "$W/en-ligne/programme-winamax.json"
 cp "$W/en-ligne/programme-winamax.json" "$W/avant.json" 2>/dev/null
 python3 "$W/outils/programme_winamax.py" || { echo "relevé en échec"; signaler "Relevé Winamax en échec" "le programme n'a pas pu lire Winamax (voir ~/pw.log)"; exit 1; }
-cmp -s "$W/avant.json" "$W/en-ligne/programme-winamax.json" && { echo "inchangé"; signaler; exit 0; }
+if cmp -s "$W/avant.json" "$W/en-ligne/programme-winamax.json"; then echo "inchangé"; signaler
+else
 SHA=$(curl -sf -H "Authorization: Bearer $TOK" "$API/en-ligne/programme-winamax.json" | python3 -c "import sys,json;print(json.load(sys.stdin)['sha'])")
 python3 - "$SHA" <<'PY' > "$W/put.json"
 import sys, json, base64, os
@@ -29,3 +30,20 @@ d = open(os.path.expanduser("~/fdj/en-ligne/programme-winamax.json"), "rb").read
 print(json.dumps({"message": "Programme Winamax (téléphone)", "content": base64.b64encode(d).decode(), "sha": sys.argv[1]}))
 PY
 curl -sf -X PUT -H "Authorization: Bearer $TOK" -d @"$W/put.json" "$API/en-ligne/programme-winamax.json" -o /dev/null && { echo "publié"; signaler; } || { echo "publication refusée"; signaler "Publication sur GitHub refusée" "jeton sans droit d'écriture ou expiré ?"; exit 1; }
+fi
+# --- blessés Transfermarkt (refusés à GitHub, acceptés depuis le téléphone) ---
+if curl -sf "${H[@]}" "$API/outils/sources.py" -o "$W/outils/sources.py"; then
+  if python3 "$W/outils/sources.py" --tm >/dev/null; then
+    SHA2=$(curl -sf -H "Authorization: Bearer $TOK" "$API/en-ligne/blesses-tm.json" | python3 -c "import sys,json;print(json.load(sys.stdin)['sha'])" 2>/dev/null)
+    python3 - "$SHA2" <<'PY' > "$W/put2.json"
+import sys, json, base64, os
+d = open(os.path.expanduser("~/fdj/en-ligne/blesses-tm.json"), "rb").read()
+o = {"message": "Blessés Transfermarkt (téléphone)", "content": base64.b64encode(d).decode()}
+if sys.argv[1]: o["sha"] = sys.argv[1]
+print(json.dumps(o))
+PY
+    curl -sf -X PUT -H "Authorization: Bearer $TOK" -d @"$W/put2.json" "$API/en-ligne/blesses-tm.json" -o /dev/null && echo "blessés publiés" || echo "blessés : publication refusée"
+  else echo "blessés : Transfermarkt n'a pas répondu"; fi
+fi
+# le script se met à jour tout seul pour la prochaine fois
+curl -sf "${H[@]}" "$API/outils/programme_telephone.sh" -o "$HOME/pw.sh.new" && mv "$HOME/pw.sh.new" "$HOME/pw.sh"

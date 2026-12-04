@@ -27,7 +27,7 @@ App.suivi = (() => {
     const q = await get('en-ligne/cotes-quota.json');
     if (q && q.ps != null) add(q.ps < 450, 'Quota des cotes (mois)', `${q.ps} requêtes sur 500 utilisées`, false);
     // sources complémentaires (tâche GitHub toutes les 3 h)
-    for (const [f, lab] of [['marche', 'Cotes Pinnacle'], ['blesses', 'Blessés et suspendus'], ['tennis-ta', 'Elo Tennis Abstract'], ['moneypuck', 'xG NHL (MoneyPuck)']]) {
+    for (const [f, lab] of [['marche', 'Cotes Pinnacle'], ['blesses', 'Blessés et suspendus'], ['blesses-tm', 'Blessés Transfermarkt (téléphone)'], ['tennis-ta', 'Elo Tennis Abstract'], ['moneypuck', 'xG NHL (MoneyPuck)']]) {
       const j = await get(`en-ligne/${f}.json`), age = j && j.made ? (now / 1000 - j.made) / 3600 : null;
       add(age != null && age < 8, lab, age == null ? 'pas encore relevé' : `relevé il y a ${Math.round(age)} h`, false);
     }

@@ -47,7 +47,8 @@ App.sources = (() => {
   }
   async function absents(a) {
     if (a.sport !== 'soccer') return null;
-    const D = await load('blesses'), s = sides(a); if (!D || !s) return null;
+    const [D0, TMf] = await Promise.all([load('blesses'), load('blesses-tm')]), s = sides(a); if ((!D0 && !TMf) || !s) return null;
+    const D = { ...(D0 || {}), tm: (TMf && TMf.tm) || [] };
     const pour = nom => {
       const out = new Map();
       (D.tm || []).filter(x => strict(x.eq, nom)).forEach(x => out.set(NZ(x.j), { j: x.j, etat: 'blessé', quoi: x.quoi, retour: x.retour, val: x.val, poste: x.poste, src: 'Transfermarkt' }));

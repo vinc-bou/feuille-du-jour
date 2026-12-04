@@ -232,13 +232,22 @@ def moneypuck():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    # Transfermarkt refuse les serveurs de GitHub : le téléphone (adresse française) lance « --tm » et publie blesses-tm.json
+    if '--tm' in sys.argv:
+        tm = transfermarkt()
+        if not tm:
+            print('PANNES : Transfermarkt'); sys.exit(2)
+        ecrire('blesses-tm.json', {'tm': tm}); return
     ev = pinnacle()
     if ev:
         ecrire('marche.json', {'ev': ev, 'kalshi': kalshi()})
     else:
         pannes.append('Pinnacle')
-    b = {'tm': transfermarkt(), 'sg': sportsgambler(), 'nfl': nfl()}
-    if b['tm'] or b['sg']:
+    b = {'sg': sportsgambler(), 'nfl': nfl()}
+    tm = transfermarkt()
+    if tm:  # rarement depuis GitHub (bloqué) ; sinon c'est le téléphone qui s'en charge
+        ecrire('blesses-tm.json', {'tm': tm})
+    if b['sg']:
         ecrire('blesses.json', b)
     else:
         pannes.append('Blessés (Transfermarkt et Sportsgambler)')
