@@ -1208,6 +1208,12 @@
     });
   };
   const sgn = x => (x >= 0 ? '+' : '') + euro(x);
+  const addForm = () => `<div class="wal-add"><textarea id="myp-txt" rows="1" placeholder="Mon prono, comme dans un canal : « Lens gagne @1.85 », « Arsenal - Dortmund +2.5 buts » — ou dépose une capture du pari : je lis le texte pour toi" autocomplete="off"></textarea>
+      <input id="myp-odd" placeholder="Cote" inputmode="decimal">
+      <input id="myp-day" type="date" value="${esc(new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" max="${esc(new Date(Date.now() + 86400e3).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" title="Date du pari (par défaut aujourd’hui) : si tu as oublié de l’ajouter, choisis le jour où tu l’as joué">
+      <label class="btn2" for="myp-shot" data-shotlbl title="Capture d’écran du pari (facultatif) : bouton, glisser-déposer ou Ctrl+V dans le champ">${App.canaux.shotPending() ? '📷 Changer' : '📷 Capture (ou glisser une image ici)'}</label><input type="file" id="myp-shot" accept="image/*" hidden><span id="myp-prev">${App.canaux.prevHtml()}</span>
+      <button class="btn go" data-myadd>Ajouter</button></div>
+      <p class="muted" style="margin:4px 0 0;font-size:12px">Oublié hier ? Choisis la date du jour où tu l’as joué : le pari est alors marqué « ajouté après coup ». L’analyse de l’app sur le match s’affiche en cliquant sur le pari.</p>${state.myMsg ? `<p class="wal-msg">${esc(state.myMsg)}</p>` : ''}${state.myAsk ? `<div class="wal-ask">${state.myAsk.ask.map((c, i) => `<button class="wal-play" data-mychoix="${i}">${esc(c.n)}${c.team ? ` <span class="muted">(${esc(c.team)})</span>` : ''}</button>`).join('')}<button class="wal-play del" data-mychoix="-1">Aucun</button></div>` : ''}`;
   function walletHtml(allBets) {
     const acct = ACCTS[state.acct] ? state.acct : 'app', A = ACCTS[acct];
     const all3 = Object.entries(ACCTS).map(([k, a]) => [k, a, a.f(allBets)]);
@@ -1218,12 +1224,7 @@
         <div class="s">${w.rows.length ? `<span class="${cl}">${sgn(pr)}</span> · ${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés` : 'aucun résultat'}${w.staked ? ` · <b class="${cl}" style="border:1px solid currentColor;border-radius:6px;padding:0 5px">ROI ${pr >= 0 ? '+' : ''}${t.num(pr / w.staked * 100, 1)} %</b>` : ''}` : 'pas encore de pari'}</div>
         <div class="d">${a.d}</div></button>`; }).join('')}</div>`;
     if (acct === 'mine') App.canaux.repair().then(async n => { if (n) { await App.engine.settleAll().catch(() => 0); render(); } }).catch(() => {});
-    if (acct === 'mine' || acct === 'mymart') html += `<div class="wal-add"><textarea id="myp-txt" rows="1" placeholder="Mon prono, comme dans un canal : « Lens gagne @1.85 », « Arsenal - Dortmund +2.5 buts » — ou dépose une capture du pari : je lis le texte pour toi" autocomplete="off"></textarea>
-      <input id="myp-odd" placeholder="Cote" inputmode="decimal">
-      <input id="myp-day" type="date" value="${esc(new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" max="${esc(new Date(Date.now() + 86400e3).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }))}" title="Date du pari (par défaut aujourd’hui) : si tu as oublié de l’ajouter, choisis le jour où tu l’as joué">
-      <label class="btn2" for="myp-shot" data-shotlbl title="Capture d’écran du pari (facultatif) : bouton, glisser-déposer ou Ctrl+V dans le champ">${App.canaux.shotPending() ? '📷 Changer' : '📷 Capture (ou glisser une image ici)'}</label><input type="file" id="myp-shot" accept="image/*" hidden><span id="myp-prev">${App.canaux.prevHtml()}</span>
-      <button class="btn go" data-myadd>Ajouter</button></div>
-      <p class="muted" style="margin:4px 0 0;font-size:12px">Oublié hier ? Choisis la date du jour où tu l’as joué : le pari est alors marqué « ajouté après coup ». L’analyse de l’app sur le match s’affiche en cliquant sur le pari.</p>${state.myMsg ? `<p class="wal-msg">${esc(state.myMsg)}</p>` : ''}${state.myAsk ? `<div class="wal-ask">${state.myAsk.ask.map((c, i) => `<button class="wal-play" data-mychoix="${i}">${esc(c.n)}${c.team ? ` <span class="muted">(${esc(c.team)})</span>` : ''}</button>`).join('')}<button class="wal-play del" data-mychoix="-1">Aucun</button></div>` : ''}`;
+    if (acct === 'mine' || acct === 'mymart') html += addForm();
     const s = all3.find(x => x[0] === acct)[2], profit = s.bank - APP_START;
     html += `<div class="sect"><h3>${A.n}</h3>${s.note ? `<p class="recap" style="margin-bottom:6px">${s.note}</p>` : ''}<p class="recap">${s.rows.length ? `Départ ${euro(APP_START)} le ${esc(longDate(keyDate(s.days[0])))}. ` : ''}${A.recap}</p>${s.learn && s.learn.n ? `<p class="recap" style="margin-top:6px"><b>Mises apprises</b> : sur ${s.learn.n} paris terminés, ses chances se sont réalisées à ${t.num(s.learn.r * 100, 0)} % de ce qu’elle prévoyait (tiré vers 100 % tant qu’il y a peu de paris). ${s.learn.r < 0.97 ? 'Elle a donc réduit ses mises.' : s.learn.r > 1.03 ? 'Elle a donc un peu augmenté ses mises.' : 'Ses mises restent prudentes (quart de Kelly).'} La mise grandit avec l’avantage du pari, de 1 % à 6 % du solde.</p>` : ''}</div>`;
     if (!s.rows.length) return html + `<div class="empty">${A.empty}</div>`;
@@ -1927,7 +1928,9 @@ ${App.compte.html()}
   App.ui = { met: isMet, MET, open: id => { if (findBet(id)) openSheet({ bet: id }); }, faceFallback, render: () => render(), sheet: (head, body) => openSheet({ custom: { head, body } }), result: () => state.result,
     find: id => state.result && !state.result.replay ? state.result.analyses.find(x => String(x.match.id) === String(id)) : null,
     openMatch: id => openSheet({ match: 'm' + id }),
-    detail: a => detailHtml(a, null), teams: a => teamsHtml(a) };
+    detail: a => detailHtml(a, null), teams: a => teamsHtml(a),
+    // version téléphone (js/tel.js) : accès en lecture aux données de l'écran
+    ctx: () => ({ state, findBet, isMet, liveByMatch, matchKey, liveLabel, liveBets, euro, sgn, ACCTS, APP_START, martCfg, selScore, isDone, addForm, SP, close: closeSheet }) };
   function showLive(i) {
     const sl = view.querySelectorAll('.lcard .lslide'); if (sl.length < 2) return;
     state.liveIdx = ((i % sl.length) + sl.length) % sl.length;
@@ -1947,11 +1950,12 @@ ${App.compte.html()}
   async function renderView() {
     const searching = !!state.q.trim();
     document.querySelectorAll('#tabs [data-tab], #tabbar [data-tab], #moresheet [data-tab]').forEach(b => b.classList.toggle('on', !searching && b.dataset.tab === state.tab));
-    const more = $('#tabbar [data-more]'); if (more) more.classList.toggle('on', !searching && ['scorers', 'matches', 'history', 'canaux', 'wallet', 'settings'].includes(state.tab));
+    const more = $('#tabbar [data-more]'); if (more) more.classList.toggle('on', !searching && ['scorers', 'matches', 'history', 'canaux', 'settings', 'combos', 'top'].includes(state.tab));
     liveBadge();
     // une seule mise à jour gagne si plusieurs rendus se chevauchent (frappe rapide dans la recherche)
     const tok = ++renderTok;
     const put = html => { if (tok === renderTok) view.innerHTML = html; };
+    if (!searching && App.tel && App.tel.on() && ['home', 'live', 'wallet'].includes(state.tab)) { put('<div class="empty">Chargement…</div>'); put(await App.tel.view(state.tab).catch(e => { console.error(e); return `<div class="empty"><b>Erreur</b> : ${esc(e && e.message || e)}</div>`; })); return; }
     if (searching) { put(await renderSearch().catch(e => { console.error(e); return `<div class="empty">Erreur de recherche : ${esc(e.message)}</div>`; })); return; }
     // une erreur dans un onglet s'affiche (avec sa cause) au lieu de laisser une page blanche
     const oops = (what, e) => { console.error(e); return `<div class="empty"><b>Erreur dans ${what}</b> : ${esc(e && e.message || e)}<br><small style="color:var(--muted)">${esc(String(e && e.stack || '').split(String.fromCharCode(10)).slice(1, 3).join(' · '))}</small></div>`; };
