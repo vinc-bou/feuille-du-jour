@@ -5,6 +5,17 @@ App.soccer = (() => {
   const { m, d, t } = App;
   const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const fmtLine = l => t.num(l, 1);
+  const pl0 = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+  // Tireurs de penalty officiels d'une équipe de Premier League (Fantasy Premier League : penalties_order 1, 2…)
+  const FPLN = { 'man city': 'manchester city', 'man utd': 'manchester united', spurs: 'tottenham', "nott'm forest": 'nottingham forest', wolves: 'wolverhampton' };
+  const nz = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  function fplTakers(F, teamName) {
+    if (!F || !F.teams || !F.elements) return null;
+    const n = nz(teamName).replace(/\b(fc|afc|hotspur|and|albion|wanderers)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    const T = F.teams.find(x => { const f = nz(FPLN[x.name.toLowerCase()] || x.name); return f === n || n.startsWith(f + ' ') || f.startsWith(n + ' '); });
+    if (!T) return null;
+    return F.elements.filter(p => p.team === T.id && p.penalties_order).map(p => ({ n: `${p.first_name} ${p.second_name}`, w: p.web_name, o: p.penalties_order }));
+  }
 
   /* ---------- Modèle d'un championnat ---------- */
   function buildLeague(lgCfg, matches, now) {
@@ -124,7 +135,7 @@ App.soccer = (() => {
     cur.forEach(x => {
       [x.h, x.a].forEach(s => { (teamSeq[s.id] = teamSeq[s.id] || []).push(x.id); teamGoals[s.id] = (teamGoals[s.id] || 0) + s.g; });
     });
-    const allScorers = {};
+    const allScorers = {}, penFor = {}, penAg = {};
     done.forEach(x => {
       const isCur = x.season === L.season, isPrev = x.season === prevSeason;
       if (!isCur && !isPrev) return;
@@ -132,10 +143,14 @@ App.soccer = (() => {
       x.goals.forEach(g => {
         if (g.og || !g.pid || !g.t) return;
         const k = g.t + '|' + g.pid;
-        const s = allScorers[k] || (allScorers[k] = { pid: g.pid, pn: g.pn, t: g.t, g: 0, gPrev: 0, pen: 0, matches: [] });
-        if (isCur) { s.g++; if (g.pen) s.pen++; s.matches.push(x.id); } else s.gPrev++;
+        const s = allScorers[k] || (allScorers[k] = { pid: g.pid, pn: g.pn, t: g.t, g: 0, gPrev: 0, pen: 0, penPrev: 0, matches: [] });
+        if (isCur) { s.g++; if (g.pen) s.pen++; s.matches.push(x.id); } else { s.gPrev++; if (g.pen) s.penPrev++; }
+        // penaltys marqués par équipe (pour) et encaissés par l'adversaire (contre), saison en cours : obtient-elle souvent des penaltys ?
+        if (g.pen && isCur) { const opp = g.t === x.h.id ? x.a.id : x.h.id; penFor[g.t] = (penFor[g.t] || 0) + 1; penAg[opp] = (penAg[opp] || 0) + 1; }
       });
     });
+    const curPens = Object.values(penFor).reduce((a, n) => a + n, 0);
+    L.pens = { for: penFor, ag: penAg, avg: cur.length ? curPens / (2 * cur.length) : 0, n: curPens };
     Object.values(allScorers).forEach(s => {
       (L.scorers[s.t] = L.scorers[s.t] || []).push(s);
       const seq = teamSeq[s.t] || [];
@@ -666,7 +681,19 @@ App.soccer = (() => {
       const RS = ctx.rosterStats && ctx.rosterStats[team.id];
       const fiche = sc => RS && RS.find(p => App.extras.sameName(p.n, sc.pn));
       const TGr = RS ? RS.reduce((a, p) => a + p.g, 0) : 0, TAr = RS ? RS.reduce((a, p) => a + p.a, 0) : 0, Mr = RS ? Math.max(1, ...RS.map(p => p.apps)) : 1;
-      const TPen = list.reduce((a, x) => a + (x.pen || 0), 0);
+      const TPen = list.reduce((a, x) => a + (x.pen || 0), 0), TPenP = list.reduce((a, x) => a + (x.penPrev || 0), 0);
+      // Penaltys de CE match : l'équipe en obtient-elle souvent, l'adversaire en concède-t-il souvent ? (saison en cours, lissé vers
+      // la moyenne du championnat sur 40 matchs fictifs ; borné de ×0,75 à ×1,4). Sans relevé des penaltys dans le championnat : ×1.
+      const PN = L.pens, nT = (L.teamSeq[team.id] || []).length, nO = (L.teamSeq[opp.id] || []).length;
+      let penF = 1, penTxt = '';
+      if (PN && PN.n >= 10 && PN.avg > 0) {
+        // un penalty est rare (≈ 1 match sur 10) : lissage fort (40 matchs fictifs), sinon 2 penaltys en 11 matchs suffiraient à doubler l'effet
+        const rf = ((PN.for[team.id] || 0) + 40 * PN.avg) / (nT + 40) / PN.avg, ra = ((PN.ag[opp.id] || 0) + 40 * PN.avg) / (nO + 40) / PN.avg;
+        penF = Math.min(1.4, Math.max(0.75, rf * ra));
+        penTxt = `${team.short} a marqué ${pl0(PN.for[team.id] || 0, 'penalty')} en ${nT} matchs, ${opp.short} en a concédé ${PN.ag[opp.id] || 0} en ${nO} (moyenne du championnat : ${String((PN.avg * 10).toFixed(1)).replace('.', ',')} pour 10 matchs)`;
+      }
+      // Tireur officiel (Fantasy Premier League : ordre des tireurs désigné par le club), Premier League seulement
+      const fplT = fplTakers(ctx.fpl, team.name);
       const cands = list.filter(sc => { const f = fiche(sc); return !(f && /^(out|injur|suspend)/.test(f.inj)); }).map(sc => {
         // part des buts de l'équipe, lissée vers 8 % (≈ 10 buts d'équipe fictifs) : 3 buts sur 10 en début de saison ne font
         // pas d'un milieu un buteur à 30 %. Contrôle 06-20/11 (76 paris buteurs réglés) : prévu 22 %, réel 13 % sans lissage.
@@ -686,10 +713,19 @@ App.soccer = (() => {
         // × part des penalties de l'équipe tirés par ce joueur). Appliqué seulement aux TIREURS DÉSIGNÉS (au moins 2 penaltys marqués et 60 % de ceux
         // de l'équipe) : contrôle sur 732 buteurs réglés (19-24/11), prévu 25,9 % sans correction, 32,5 % avec, réel 32,7 % ; pour les autres joueurs
         // la correction ne changeait rien (ou surestimait : 19,3 % prévu pour 15,0 % réel), donc on garde l'ancien calcul.
-        const taker = TPen >= 2 && (sc.pen || 0) >= 2 && sc.pen / TPen >= 0.6;
+        // Tireur désigné : (1) au moins 2 penaltys marqués et 60 % de ceux de l'équipe cette saison (règle mesurée) ; (2) même règle
+        // en comptant aussi la saison passée (dans le même club) ; (3) premier tireur officiel en Premier League (FPL).
+        const fo = fplT && fplT.find(x => App.extras.sameName(x.n, sc.pn));
+        const pen2 = (sc.pen || 0) + (sc.penPrev || 0), T2 = TPen + TPenP;
+        const taker1 = TPen >= 2 && (sc.pen || 0) >= 2 && sc.pen / TPen >= 0.6;
+        const taker = taker1 || (pen2 >= 2 && T2 >= 2 && pen2 / T2 >= 0.6 && (sc.pen || 0) / Math.max(TPen, 1) >= 0.5) || (fo && fo.o === 1);
         let p = pOld;
         if (taker) {
-          const lamPen = 0.24, tk = ((sc.pen || 0) + 0.3) / (TPen + 0.6);
+          // 0,24 : mesuré sur les tireurs de la règle (1), dont les équipes obtiennent plus de penaltys que la moyenne. Pour les tireurs
+          // reconnus autrement (saison passée, tireur officiel), base prudente de 0,15 (≈ penaltys marqués par équipe et par match en Europe).
+          const lamPen = (taker1 ? 0.24 : 0.15) * penF;
+          let tk = ((sc.pen || 0) + 0.5 * (sc.penPrev || 0) + 0.3) / (TPen + 0.5 * TPenP + 0.6);
+          if (fo && fo.o === 1) tk = Math.max(tk, 0.85); // premier tireur officiel : tire ≈ 85 % des penaltys de son équipe
           const shareNP = (Math.max(0, sc.g - (sc.pen || 0)) + 0.5 * sc.gPrev + K * PRIOR) / (Math.max(TG - TPen, 0) + 0.5 * TGp + K);
           p = 1 - Math.exp(-(Math.max(0, lam - lamPen) * shareNP * mod + lamPen * tk * 0.95));
         }
@@ -700,10 +736,12 @@ App.soccer = (() => {
           const shareA = (f.a + 10 * 0.06) / (TAr + 10);
           pd = 1 - Math.exp(-(-Math.log(1 - p) + lam * ratio * shareA * 0.88 * (f && start < 0.3 ? 0.7 : 1)));
         }
-        return { sc, p, pOld, share, f, start, pd, taker };
+        return { sc, p, pOld, share, f, start, pd, taker, fo };
       }).sort((a, b) => b.p - a.p);
       const top = cands.slice(0, 3);
       cands.filter(c => c.sc._rev && !top.includes(c)).forEach(c => top.push(c));
+      const tireur = cands.find(c => c.taker);
+      if (tireur) factors.push(`${tireur.sc.pn} tire les penaltys de ${team.short}${tireur.fo && tireur.fo.o === 1 ? ' (tireur officiel)' : ''} : ${pl0(tireur.sc.pen || 0, 'penalty')} marqué${(tireur.sc.pen || 0) > 1 ? 's' : ''} cette saison sur ${TPen}${tireur.sc.penPrev ? `, ${tireur.sc.penPrev} la saison passée` : ''}${penTxt ? `. ${penTxt}` : ''}${penF >= 1.12 ? ' : match à penaltys, sa chance de marquer monte' : penF <= 0.9 ? ' : peu de penaltys à attendre' : ''}`);
       top.forEach(({ sc, p, pOld, share, f, start, pd, taker }) => {
         const notes = [];
         if (sc._rev) notes.push(sc._rev.decisive ? 'Revenant décisif' : 'Revenant');

@@ -94,7 +94,10 @@ App.engine = (() => {
       // statistiques de la SAISON dans le championnat du club (en coupe d'Europe, ESPN ne donne que 3-4 matchs de la compétition)
       const rosterStats = {};
       await Promise.all(fixtures.flatMap(fx => [fx.h, fx.a].map(async s => { rosterStats[s.id] = await D.soccerRosterStats(teamLeague[s.id] || fx.lg, s.id).catch(() => null); })));
-      const ctxBase = { leagues, global, all, teamLeague, X, rosters, rosterStats };
+      // Tireurs de penalty officiels de Premier League (Fantasy Premier League) : seulement si un match anglais est au programme
+      let fpl = null;
+      if (!replay && fixtures.some(fx => /^eng\./.test(fx.lg))) fpl = await fetch('/api/fpl', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      const ctxBase = { leagues, global, all, teamLeague, X, rosters, rosterStats, fpl };
       const byLg = {};
       fixtures.forEach(fx => {
         const cfg = S.soccer.find(c => c.id === fx.lg);
