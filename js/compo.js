@@ -29,7 +29,7 @@ App.compo = (() => {
   const pct = x => `${Math.round(x * 100)} %`;
   // Effet de la compo sur les deux équipes : attaque (buts marqués) et défense (buts encaissés)
   function effect(rec, an) {
-    const f = { h: { att: 1, def: 1 }, a: { att: 1, def: 1 } }, why = [];
+    const f = { h: { att: 1, def: 1 }, a: { att: 1, def: 1 } }, why = [], perte = { h: 0, a: 0 };
     ['h', 'a'].forEach(s => {
       const S = rec.sides && rec.sides[s];
       if (!S) return;
@@ -38,6 +38,7 @@ App.compo = (() => {
       // poids : absent 1, remplaçant 0,7 (il peut entrer), incertain 0,4 (actualité lue par l'IA, avant la compo)
       const W = { Absent: 1, 'Remplaçant': 0.7, Incertain: 0.4 };
       const lost = out.reduce((acc, o) => acc + (o.share || 0) * (W[o.st] ?? 0.7), 0);
+      perte[s] = lost; // part des buts de l'équipe qui manque (avertissement, pari phare)
       const lab = o => `${o.pn} ${o.st === 'Absent' ? 'absent' : o.st === 'Incertain' ? 'incertain' : 'remplaçant'}${o.raison ? ` (${o.raison})` : ''}`;
       if (lost > 0.005) {
         f[s].att *= 1 - Math.min(0.3, lost * 0.6);
@@ -78,7 +79,7 @@ App.compo = (() => {
     // « bookmakers » (70 % quand il y a des cotes) intègre déjà ces nouvelles : les compter deux fois avait dégradé les prévisions.
     const K = rec.src === 'blessures' ? (an && an.pure && an.pure.w != null ? 1 - an.pure.w : 1) : 0;
     ['h', 'a'].forEach(s => { f[s].att = 1 + (f[s].att - 1) * K; f[s].def = 1 + (f[s].def - 1) * K; });
-    return { f, why };
+    return { f, why, perte };
   }
   const same = (rec, a) => String(rec.match_id) === String(a.match.id)
     || (rec.match && Math.abs(rec.kickoff * 1000 - a.match.ts) < 3 * 3600000 && a.match.h && String(rec.match || '').split(' - ').every(p => t.norm(`${a.match.h.short} ${a.match.a.short}`).includes(t.norm(p.trim()))));
@@ -90,9 +91,9 @@ App.compo = (() => {
     r.analyses.filter(a => a.sport === 'soccer' && a.lh && a.la).forEach(a => {
       const rec = compos.find(c => same(c, a));
       if (!rec) return;
-      const { f, why } = effect(rec, a);
+      const { f, why, perte } = effect(rec, a);
       const lh2 = a.lh * f.h.att * f.a.def, la2 = a.la * f.a.att * f.h.def;
-      a.compo = { at: rec.at * 1000, why, lh: lh2, la: la2, players: rec.players || {}, src: rec.src || 'compo', sources: rec.sources || [], ctx: rec.ctx || null };
+      a.compo = { at: rec.at * 1000, why, perte, lh: lh2, la: la2, players: rec.players || {}, src: rec.src || 'compo', sources: rec.sources || [], ctx: rec.ctx || null };
       bets.filter(b => b.a === a).forEach(b => {
         if (b.p0 === undefined) b.p0 = b.p;
         let p = b.p0, note = '';
@@ -121,6 +122,16 @@ App.compo = (() => {
     r.top.forEach((b, i) => { b.rank = i + 1; });
     return changed;
   }
+  // équipe sur laquelle mise un pari (null : le pari ne mise pas sur une équipe, ex. total de buts)
+  function equipeDu(b) {
+    const s = (b && b.settle) || {};
+    if (s.k === '1x2' || s.k === 'ht1x2') return s.sel === '1' ? 'h' : s.sel === '2' ? 'a' : null;
+    if (s.k === 'dc') return s.sel === '1X' ? 'h' : s.sel === 'X2' ? 'a' : null;
+    if (['team', 'hcp', 'nil'].includes(s.k)) return s.side === 'u' && s.k === 'team' ? null : s.who || null;
+    return null;
+  }
+  // part des buts qui manque à l'équipe sur laquelle le pari mise (0 si aucune)
+  const perteDu = b => { const w = equipeDu(b), p = b && b.a && b.a.compo && b.a.compo.perte; return w && p ? p[w] || 0 : 0; };
   async function load() {
     const all = {};
     // actualité lue par l'IA (8 h, 16 h) : remplacée par la compo officielle dès qu'elle est connue
@@ -177,5 +188,5 @@ App.compo = (() => {
     const p = Math.min(b1.p, b2.p, b1.p * b2.p * (r12 / (r1 * r2)));
     return { p, nested: r12 >= 0.985 * Math.min(r1, r2) };
   }
-  return { apply, load, effect, joint };
+  return { perteDu, apply, load, effect, joint };
 })();
