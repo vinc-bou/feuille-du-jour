@@ -85,7 +85,7 @@ App.marche = (() => {
   const BANNED = ['russia', 'belarus'];
   const YOUTH = /\bu ?-?(1[5-9]|2[0-3])\b|youth|junior|juvenil|reserve|primavera|\bsub-?(1[5-9]|2[0-3])\b/i;
   // exception : la KHL est proposée par Winamax (vérifié par l'utilisateur le 30/11, Sibir - Metallurg à 5,20)
-  const KHL = x => /khl/i.test(String(x.league.name || ''));
+  const KHL = x => /\bkhl\b/i.test(String(x.league.name || ''));
   const horsWinamax = x => (BANNED.includes(t.norm(x.league.country || '')) && !KHL(x)) || YOUTH.test(`${x.league.name} ${x.h.name} ${x.a.name}`);
 
   /* ---------- Construction des analyses « marché » ---------- */

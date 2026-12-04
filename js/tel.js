@@ -62,6 +62,7 @@ App.tel = (() => {
       <div class="tl-3"><span><small>Fiabilité</small><b>${pc(b.p)}</b></span><span><small>Cote mini</small><b>${n2(mini)}</b></span><span><small>Winamax</small><b class="${o.odd && o.odd >= mini ? 'up' : ''}">${o.odd ? (o.est ? '≈ ' : '') + n2(o.odd) : '–'}</b></span></div>
       <p class="tl-verdict">${verdict}</p>
       ${notes.length ? `<ul class="tl-notes">${notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <div data-src-bet="${esc(b.id)}"></div>
       <nav class="tl-links"><a href="#" data-openbet="${esc(b.id)}">L’analyse complète <span>→</span></a></nav>
       ${b.ts > Date.now() ? `<div class="tl-foot"><label>Mise<input id="tl-mise" inputmode="decimal" placeholder="5,00 €"></label>
         <button class="tl-btn" data-tplay="${esc(b.id)}">${on ? '✓ Joué · retirer' : 'Je le joue'}</button></div>` : '<p class="tl-note">Match commencé : suivi dans En direct.</p>'}</div>`;

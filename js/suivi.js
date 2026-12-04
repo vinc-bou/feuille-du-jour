@@ -26,6 +26,11 @@ App.suivi = (() => {
     add(okC, 'Cotes Winamax du matin', m ? `${m.n} cotes relevées${m.day !== day ? ' (relevé d’un autre jour)' : ''}` : 'aucun relevé', true);
     const q = await get('en-ligne/cotes-quota.json');
     if (q && q.ps != null) add(q.ps < 450, 'Quota des cotes (mois)', `${q.ps} requêtes sur 500 utilisées`, false);
+    // sources complémentaires (tâche GitHub toutes les 3 h)
+    for (const [f, lab] of [['marche', 'Cotes Pinnacle'], ['blesses', 'Blessés et suspendus'], ['tennis-ta', 'Elo Tennis Abstract'], ['moneypuck', 'xG NHL (MoneyPuck)']]) {
+      const j = await get(`en-ligne/${f}.json`), age = j && j.made ? (now / 1000 - j.made) / 3600 : null;
+      add(age != null && age < 8, lab, age == null ? 'pas encore relevé' : `relevé il y a ${Math.round(age)} h`, false);
+    }
     for (const [f, lab] of [['snooker-elo', 'Notes snooker'], ['darts-elo', 'Notes fléchettes'], ['nfl-elo', 'Notes NFL'], ['hockey-elo', 'Notes petits championnats']]) {
       const j = await get(`en-ligne/${f}.json`);
       const age = j && j.made ? (now / 1000 - j.made) / 3600 : null;

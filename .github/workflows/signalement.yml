@@ -3,7 +3,7 @@
 name: Signalement des échecs
 on:
   workflow_run:
-    workflows: ["Analyse du jour", "Compositions", "Cotes Winamax (API)", "Cloudflare (déploiement)"]
+    workflows: ["Analyse du jour", "Compositions", "Cotes Winamax (API)", "Cloudflare (déploiement)", "Sources complémentaires"]
     types: [completed]
 permissions: {}
 jobs:

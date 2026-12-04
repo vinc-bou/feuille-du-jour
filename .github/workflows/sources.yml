@@ -1,0 +1,41 @@
+# Sources complémentaires (outils/sources.py) : cotes Pinnacle et Kalshi, blessés et suspendus (Transfermarkt, Sportsgambler,
+# nflverse), Elo tennis (Tennis Abstract), xG NHL (MoneyPuck). Toutes les 3 heures. Affichage seulement : aucune chance modifiée.
+name: Sources complémentaires
+
+on:
+  schedule:
+    - cron: '50 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TZ: Europe/Paris
+
+concurrency:
+  group: sources
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Relevé
+        # code 2 = une source en panne (les autres sont quand même publiées) : la tâche est marquée en échec pour le journal
+        run: python outils/sources.py || echo "PANNE=1" >> "$GITHUB_ENV"
+      - name: Publier
+        run: |
+          git config user.name "feuille-du-jour"
+          git config user.email "feuille-du-jour@users.noreply.github.com"
+          git add en-ligne/marche.json en-ligne/blesses.json en-ligne/tennis-ta.json en-ligne/moneypuck.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Sources complémentaires $(date +%H:%M)"
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null; sleep $((i * 5)); done
+          fi
+          [ -z "$PANNE" ] || exit 1
