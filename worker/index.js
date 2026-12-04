@@ -177,6 +177,10 @@ async function api(req, env, me, path, ctx) {
     const r = await fetch(`https://www.flashscore.com/x/feed/${su ? `df_sui_${sp}_${su}` : st ? `df_st_${sp}_${st}` : hh ? `df_hh_${sp}_${hh}` : `f_${sp}_${off}_1_en_1`}`, { headers: { 'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo' }, cf: { cacheTtl: 55, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'private, max-age=55', ...SEC } });
   }
+  if (path === 'api/fpl' && req.method === 'GET') { // état des joueurs de Premier League (Fantasy Premier League, officiel et public)
+    const r = await fetch('https://fantasy.premierleague.com/api/bootstrap-static/', { headers: { 'User-Agent': 'Mozilla/5.0' }, cf: { cacheTtl: 1800, cacheEverything: true } });
+    return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=1800', ...SEC } });
+  }
   if (path === 'api/fm' && req.method === 'GET') { // relais FotMob (fiches équipes et joueurs : classements, xG, statistiques et centiles)
     const u = new URL(req.url).searchParams.get('u') || '';
     if (!/^data\/(search\/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9}|matchDetails\?matchId=\d{1,9})$/.test(u)) return json({ err: 'paramètres' }, 400);

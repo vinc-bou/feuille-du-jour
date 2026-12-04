@@ -350,6 +350,31 @@ App.fiche = (() => {
       <details><summary>Derniers matchs de ${esc(aName)}</summary>${matchs(S.a.slice(0, 6), true)}</details>
       ${S.h2h.length ? `<details open><summary>Confrontations directes</summary>${matchs(S.h2h.slice(0, 5), false)}</details>` : '<p class="muted" style="font-size:12px">Aucune confrontation récente.</p>'}`;
   }
+  /* Infirmerie officielle de Premier League (Fantasy Premier League : mise à jour par la ligue après les conférences de presse,
+     souvent avant les compos). OBSERVATION : affichée seulement, elle ne change aucune chance calculée. */
+  let fplMem = null;
+  const fplData = () => { if (!fplMem || Date.now() - fplMem.t > 30 * 60e3) fplMem = { t: Date.now(), p: fetch('/api/fpl', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) }; return fplMem.p; };
+  const FPLN = { 'man city': 'manchester city', 'man utd': 'manchester united', spurs: 'tottenham', "nott'm forest": 'nottingham forest', wolves: 'wolverhampton' };
+  const fplTeam = (teams, name) => {
+    const n = NZ(name).replace(/\b(fc|afc|hotspur|and|albion|wanderers)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    return teams.find(t => { const f = NZ(FPLN[t.name.toLowerCase()] || t.name); return f === n || n.startsWith(f + ' ') || f.startsWith(n + ' ') || NZ(t.name) === n; }); // « Leeds United » = Leeds ; jamais Manchester United = Man City
+  };
+  async function infirmerie(hName, aName) {
+    const D = await fplData(); if (!D || !D.teams || !D.elements) return '';
+    const th = fplTeam(D.teams, hName), ta = fplTeam(D.teams, aName); if (!th || !ta || th === ta) return '';
+    const POS = { 1: 'gardien', 2: 'défenseur', 3: 'milieu', 4: 'attaquant' };
+    const ST = { i: 'blessé', s: 'suspendu', d: 'incertain', u: 'indisponible', n: 'non qualifié' };
+    const max = Math.max(1, ...D.elements.filter(p => p.team === th.id || p.team === ta.id).map(p => p.starts || 0));
+    const list = t => D.elements.filter(p => p.team === t.id && !['a', 'u'].includes(p.status)).sort((a, b) => (b.starts || 0) - (a.starts || 0) || (b.minutes || 0) - (a.minutes || 0)).slice(0, 8);
+    const quand = s => s ? new Date(s).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+    const row = p => { const cle = (p.starts || 0) >= max * 0.5;
+      return `<tr><td>${cle ? '<b>' : ''}${esc(p.web_name)}${cle ? '</b>' : ''} <span class="muted">${POS[p.element_type] || ''}${cle ? ' · titulaire habituel' : ''}</span></td>
+        <td>${esc(ST[p.status] || p.status)}${p.chance_of_playing_next_round != null && p.status === 'd' ? ` · ${p.chance_of_playing_next_round} %` : ''}</td>
+        <td class="muted" style="white-space:normal">${esc(p.news || '')}${p.news_added ? ` · ${esc(quand(p.news_added))}` : ''}</td></tr>`; };
+    const bloc = t => { const l = list(t); return `<h5 style="margin:10px 0 4px">${esc(t.name)} · ${l.length ? `${l.length} absent${l.length > 1 ? 's' : ''} ou incertain${l.length > 1 ? 's' : ''}` : 'aucun absent signalé'}</h5>${l.length ? `<table class="mini">${l.map(row).join('')}</table>` : ''}`; };
+    return `<div class="shl" style="margin-top:14px">Infirmerie officielle de la Premier League</div>${bloc(th)}${bloc(ta)}
+      <p class="muted" style="font-size:12px">Source : Fantasy Premier League, mise à jour par la ligue après les conférences de presse (texte d’origine en anglais). En observation : ces absences ne changent pas encore les chances calculées.</p>`;
+  }
   const pct0 = v => v == null ? '–' : Math.round(v) + ' %';
   async function face(hName, aName, ffH, ffA, ts) {
     const [wh, wa] = await Promise.all([teamWheel(hName).catch(() => null), teamWheel(aName).catch(() => null)]);
@@ -420,7 +445,7 @@ App.fiche = (() => {
   async function openFace(hName, aName, ffH, ffA, ts) {
     const hd = `<div class="shhead"><div class="shsub">Face-à-face</div><div class="shtitle">${esc(hName)} – ${esc(aName)}</div></div>`;
     App.ui.sheet(hd, `<div class="fiche">${wait('Chargement des deux équipes…')}</div>`);
-    let html; try { const [f, c] = await Promise.all([face(hName, aName, ffH, ffA, ts), compos(hName, aName, ts).catch(() => '')]); html = f + c; } catch (e) { html = `<p class="why">Face-à-face indisponible (${esc(e.message)}).</p>`; }
+    let html; try { const [f, c, i] = await Promise.all([face(hName, aName, ffH, ffA, ts), compos(hName, aName, ts).catch(() => ''), infirmerie(hName, aName).catch(() => '')]); html = f + i + c; } catch (e) { html = `<p class="why">Face-à-face indisponible (${esc(e.message)}).</p>`; }
     App.ui.sheet(hd, `<div class="fiche">${html}</div>`);
   }
 
@@ -612,8 +637,8 @@ App.fiche = (() => {
     el.innerHTML = head + wait('Chargement des roues…');
     try {
       const ts = +el.dataset.ts || (an && an.match.ts) || 0;
-      const [f, c] = await Promise.all([face(el.dataset.h, el.dataset.a, dd && dd.h && dd.h.ff, dd && dd.a && dd.a.ff, ts), compos(el.dataset.h, el.dataset.a, ts).catch(() => '')]);
-      el.innerHTML = head + f + c;
+      const [f, c, i] = await Promise.all([face(el.dataset.h, el.dataset.a, dd && dd.h && dd.h.ff, dd && dd.a && dd.a.ff, ts), compos(el.dataset.h, el.dataset.a, ts).catch(() => ''), infirmerie(el.dataset.h, el.dataset.a).catch(() => '')]);
+      el.innerHTML = head + f + i + c;
     } catch (e) { el.innerHTML = head + `<p class="why">Roues indisponibles pour ce match (${esc(e.message)}).</p>`; }
   }
   new MutationObserver(() => document.querySelectorAll('[data-faceauto]:not([data-done])').forEach(autoFace)).observe(document.body, { childList: true, subtree: true });
@@ -623,5 +648,5 @@ App.fiche = (() => {
     const p = best(sg, name) || sg[0];
     return p && p.id ? PH(p.id) : '';
   }
-  return { open, wrap, openFace, playerPhoto };
+  return { open, wrap, openFace, playerPhoto, infirmerie };
 })();

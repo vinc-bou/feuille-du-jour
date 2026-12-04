@@ -355,6 +355,10 @@ class Handler(SimpleHTTPRequestHandler):
                 ttl = 6 * 3600 if season == cur else None
                 path = download(f'{FD}/mmz4281/{season}/{code}.csv', os.path.join(CACHE, f'fd_{code}_{season}.csv'), ttl)
                 return self.send_body(open(path, 'rb').read(), 'text/csv; charset=utf-8')
+            if u.path == '/api/fpl':  # état des joueurs de Premier League (Fantasy Premier League)
+                req = urllib.request.Request('https://fantasy.premierleague.com/api/bootstrap-static/', headers={'User-Agent': 'Mozilla/5.0'})
+                with urllib.request.urlopen(req, timeout=40) as r:
+                    return self.send_body(r.read(), 'application/json; charset=utf-8')
             if u.path == '/api/fm':  # relais FotMob (fiches équipes et joueurs)
                 path = q.get('u', [''])[0]
                 if not re.fullmatch(r'data/(search/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9}|matchDetails\?matchId=\d{1,9})', path):
