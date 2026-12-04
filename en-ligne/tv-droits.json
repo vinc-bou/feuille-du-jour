@@ -659,7 +659,7 @@
 "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2022/05/magentasport-telekom-sichert-sich-del-medienrechte-bis-2027-28"
 ],
 "at": 1794468277.6055691,
-"stream_at": 1795792722.408596
+"stream_at": 1796368648.4627411
 },
 "USA · NBA - G League": {
 "fr": [],
@@ -987,6 +987,10 @@
 {
 "country": "Netherlands",
 "ch": "ESPN 1"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN 2"
 }
 ],
 "none": false,
@@ -999,7 +1003,7 @@
 "https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795879390.8250365
+"stream_at": 1796368648.4627411
 },
 "Serie A": {
 "fr": [
@@ -1096,10 +1100,11 @@
 "https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-22-11-2026-546587.html",
 "https://www.magentasport.de/",
 "https://fussballgucken.info/team/1-fc-saarbruecken",
-"https://presseportal.de/pm/147981/6395100"
+"https://presseportal.de/pm/147981/6395100",
+"https://www.msv-duisburg.de/aktuelles/artikel/msvsvw-flutlicht-freitag-wedau-spielverein"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1795360915.3915434
+"stream_at": 1796368648.4627411
 },
 "LaLiga": {
 "fr": [
@@ -1674,5 +1679,25 @@
 ],
 "at": 1796138196.6816256,
 "stream_at": 1796138305.5563526
+},
+"Czech-Republic · Czech Liga": {
+"fr": [],
+"other": [
+{
+"country": "Czech Republic",
+"ch": "Oneplay Sport 1"
+},
+{
+"country": "Czech Republic",
+"ch": "Oneplay (streaming, abonnement)"
+}
+],
+"none": false,
+"sources": [
+"https://www.footballclub.cz/slavia/fotbal-v-televizi-v-patek-ladte-slavii-v-pardubicich-nebo-soucka",
+"https://www.o2.cz/osobni/oneplay/chance-liga"
+],
+"at": 1796368648.4627411,
+"stream_at": 1796368648.4627411
 }
 }
