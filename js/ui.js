@@ -2277,6 +2277,12 @@ ${App.compte.html()}
     // Vérifie en arrière-plan les résultats des jours précédents (historique), y compris sur téléphone
     resettle();
   })();
+  // un autre appareil a envoyé des paris (téléphone pendant que le PC est ouvert) : on recharge les « Joué » et on réaffiche
+  document.addEventListener('donnees-synchro', async () => {
+    state.played.clear();
+    (await App.db.all('history')).forEach(([k, v]) => { if (v.played) state.played.add(v.type === 'B' ? v.bet.id.replace(/^mm:/, '') : k.split('|').slice(2).join('|')); });
+    if (!document.activeElement?.matches('input,textarea,select')) render();
+  });
   // Paris cochés « je joue » (gardés sur cet appareil, dans l'historique)
   App.db.all('history').then(list => { list.forEach(([k, v]) => { if (v.played) state.played.add(v.type === 'B' ? v.bet.id.replace(/^mm:/, '') : k.split('|').slice(2).join('|')); }); if (state.played.size && state.result) render(); });
   // Nouvelle version publiée ? On recharge tout seul (au retour sur l'app et toutes les 10 minutes)

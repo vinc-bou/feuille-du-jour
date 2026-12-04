@@ -33,31 +33,88 @@ App.backup = (() => {
   }
   async function fromFile(file) { const n = await load(JSON.parse(await file.text())); mark(); return n; }
 
-  /* ---------- Synchronisation avec le compte ---------- */
+  /* ---------- Synchronisation avec le compte ----------
+     Le serveur garde UNE copie par compte : celui qui envoie remplace tout. Pour ne jamais effacer ce qu'un autre appareil a
+     ajouté entre-temps (pari joué sur le téléphone pendant que le PC est ouvert), chaque appareil FUSIONNE la copie du serveur
+     avec la sienne avant d'envoyer, et relit le serveur toutes les 2 minutes et au retour sur l'app.
+     Fusion : un pari absent ici est ajouté ; présent des deux côtés, on garde la version modifiée le plus récemment (_m) ;
+     un pari retiré sur un appareil est noté dans « supprimes » (synchronisé) et retiré partout. */
   const H = { 'Content-Type': 'application/json', 'X-Analyste': '1' };
   let me = null, timer = null, busy = false;
   const raw = { put: App.db.put, del: App.db.del };
-  // toute écriture dans l'historique ou les réglages programme un envoi
   const correctBet = App.db.correctBet;
   App.db.correctBet = async (...args) => { await correctBet(...args); mark(); };
-  App.db.put = async (s, k, v) => { const r = await raw.put(s, k, v); if (STORES.includes(s) && !(s === 'kv' && LOCAL.has(k))) mark(); return r; };
-  App.db.del = async (s, k) => { const r = await raw.del(s, k); if (STORES.includes(s) && !(s === 'kv' && LOCAL.has(k))) mark(); return r; };
+  App.db.put = async (s, k, v) => {
+    if (s === 'history' && v && typeof v === 'object') v._m = Date.now(); // date de modification : arbitre de la fusion
+    const r = await raw.put(s, k, v); if (STORES.includes(s) && !(s === 'kv' && LOCAL.has(k))) mark(); return r;
+  };
+  App.db.del = async (s, k) => {
+    const r = await raw.del(s, k);
+    if (s === 'history') { const t = (await App.db.get('kv', 'supprimes')) || {}; t[k] = Date.now(); await raw.put('kv', 'supprimes', t); }
+    if (STORES.includes(s) && !(s === 'kv' && LOCAL.has(k))) mark(); return r;
+  };
   function mark() {
     if (!me) return;
     raw.put('kv', 'sync-dirty', 1);
     clearTimeout(timer);
-    timer = setTimeout(push, 60e3);
+    timer = setTimeout(push, 20e3);
+  }
+  // fusionne la copie du serveur dans cet appareil ; renvoie le nombre d'éléments changés ici
+  async function mergeIn(srv) {
+    let n = 0;
+    const dirty = await App.db.get('kv', 'sync-dirty');
+    const tombs = { ...((srv.data.kv || []).find(([k]) => k === 'supprimes') || [0, {}])[1], ...((await App.db.get('kv', 'supprimes')) || {}) };
+    const lim = Date.now() - 60 * 864e5; for (const k in tombs) if (tombs[k] < lim) delete tombs[k];
+    await raw.put('kv', 'supprimes', tombs);
+    for (const [k, v] of srv.data.history || []) {
+      if (tombs[k]) continue;
+      const loc = await App.db.get('history', k);
+      // un résultat déjà vérifié ici n'est jamais remplacé par une copie où le pari est encore « en cours »
+      if (loc && loc.result && !v.result) continue;
+      if (!loc || (v._m || 0) > (loc._m || 0) || (!loc.result && v.result)) { await raw.put('history', k, v); n++; }
+    }
+    for (const k of Object.keys(tombs)) if (await App.db.get('history', k)) { await raw.del('history', k); n++; }
+    for (const [k, v] of srv.data.kv || []) {
+      if (LOCAL.has(k) || k === 'supprimes') continue;
+      const loc = await App.db.get('kv', k);
+      if (loc === undefined || loc === null || (!dirty && JSON.stringify(loc) !== JSON.stringify(v))) { await raw.put('kv', k, v); n++; }
+    }
+    return n;
+  }
+  // relit le serveur : s'il a changé depuis notre dernier passage, on fusionne
+  async function pull() {
+    const srv = await (await fetch('/api/donnees', { cache: 'no-store' })).json();
+    const seen = (await App.db.get('kv', 'sync-at')) || 0;
+    let n = 0;
+    if (srv.data && srv.at > seen) { n = await mergeIn(srv); await raw.put('kv', 'sync-at', srv.at); }
+    return { srv, n };
   }
   async function push() {
     if (!me || busy) return;
     busy = true;
     try {
+      const { n } = await pull(); // d'abord ce que les autres appareils ont envoyé, pour ne rien effacer
       const r = await fetch('/api/donnees', { method: 'PUT', headers: H, body: JSON.stringify(await dump()), keepalive: false });
       if (r.ok) { const j = await r.json(); await raw.put('kv', 'sync-at', j.at); await raw.del('kv', 'sync-dirty'); }
+      if (n) document.dispatchEvent(new CustomEvent('donnees-synchro', { detail: n }));
     } catch (e) { /* hors ligne : on réessaiera */ }
     busy = false;
   }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer) { clearTimeout(timer); timer = null; push(); } });
+  async function refresh() { // relecture régulière (autre appareil)
+    if (!me || busy || document.hidden) return;
+    busy = true;
+    try {
+      const { n } = await pull();
+      if (n) document.dispatchEvent(new CustomEvent('donnees-synchro', { detail: n }));
+      if (await App.db.get('kv', 'sync-dirty')) { busy = false; return push(); }
+    } catch (e) { /* hors ligne */ }
+    busy = false;
+  }
+  setInterval(refresh, 120e3);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && timer) { clearTimeout(timer); timer = null; push(); }
+    else if (document.visibilityState === 'visible') refresh();
+  });
   async function sync() {
     try {
       const r = await fetch('/api/moi', { cache: 'no-store' });
@@ -68,21 +125,9 @@ App.backup = (() => {
     } catch (e) { return 0; }
     let n = 0;
     try {
-      const srv = await (await fetch('/api/donnees', { cache: 'no-store' })).json();
-      const seen = (await App.db.get('kv', 'sync-at')) || 0;
-      if (srv.data && srv.at > seen) {
-        let kept = 0;
-        for (const s of STORES) for (const [k, v] of srv.data[s] || []) {
-          if (s === 'kv' && LOCAL.has(k)) continue;
-          // un résultat déjà vérifié ici ne doit jamais être remplacé par une copie plus ancienne où le pari est encore « en cours »
-          if (s === 'history') { const loc = await App.db.get(s, k); if (loc && loc.result && !v.result) { kept++; continue; } }
-          await raw.put(s, k, v); n++;
-        }
-        if (kept) await raw.put('kv', 'sync-dirty', 1);
-        await raw.put('kv', 'sync-at', srv.at);
-      }
-      // première synchro (rien sur le serveur) ou modifications locales en attente : on envoie
-      if (!srv.data || await App.db.get('kv', 'sync-dirty')) await push();
+      const { srv, n: m } = await pull(); n = m;
+      // première synchro (rien sur le serveur), modifications locales en attente, ou éléments d'ici absents du serveur : on envoie
+      if (!srv.data || await App.db.get('kv', 'sync-dirty') || n) await push();
     } catch (e) { /* hors ligne */ }
     return n;
   }
