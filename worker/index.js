@@ -371,19 +371,40 @@ async function dispatch(env, workflow, inputs) {
   });
   return r.status;
 }
+const ABSENTE = 'Analyse du jour absente : relancée par le serveur', MUET = 'Aucun programme du jour reçu du téléphone';
+// un téléphone arrêté ne peut pas signaler sa propre panne : le serveur regarde le matin et à midi si le programme est du jour
+async function telephoneMuet(env, jour, h) {
+  const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/programme-winamax.json?ref=main`, {
+    headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'L-Analyste-worker' },
+  });
+  if (!r.ok) return;
+  const d = await r.json();
+  if (String(d.day) === jour) return regler(env, 'programme-winamax', MUET);
+  await trace(env, 'programme-winamax', MUET, `à ${h} le ${jour}, le dernier reçu date du ${d.day} : rouvrir Termux et relancer « crond »`);
+}
+// marque réglée UNE panne précise (sans toucher aux autres de la même source)
+async function regler(env, source, titre) {
+  if (!env.DB) return;
+  const id = await idPanne(source, titre), v = await env.DB.get(id, 'json');
+  if (v && !v.resolu) { v.resolu = Date.now(); await env.DB.put(id, JSON.stringify(v), { expirationTtl: 30 * 864e2 }); }
+}
+const idPanne = async (source, titre) => 'e:' + hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(source + '\n' + titre)))).slice(0, 16);
 // GitHub saute parfois TOUS ses déclenchements planifiés de la nuit (vu le 2 décembre) : le serveur, ponctuel, vérifie que
 // l'analyse du jour existe à 0 h 30, 1 h 30, 3 h et 6 h (Paris) et la lance sinon. Créneaux espacés : jamais deux en parallèle.
 async function analyseManquante(env, when) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
     .formatToParts(new Date(when)).map(x => [x.type, x.value]));
-  if (!['00:30', '01:30', '03:00', '06:00'].includes(`${p.hour}:${p.minute}`)) return;
+  const h = `${p.hour}:${p.minute}`;
+  if (['07:00', '12:00'].includes(h)) return telephoneMuet(env, p.year + p.month + p.day, h);
+  if (!['00:30', '01:30', '03:00', '06:00'].includes(h)) return;
   const jour = p.year + p.month + p.day;
   const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/${jour}.json?ref=main`, {
     method: 'HEAD', headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'L-Analyste-worker' },
   });
+  if (r.status === 200) return regler(env, 'serveur', ABSENTE); // l'analyse est là : la relance a réussi
   if (r.status !== 404) return;
   const s = await dispatch(env, 'analyse.yml');
-  await trace(env, 'serveur', 'Analyse du jour absente : relancée par le serveur', `${jour} à ${p.hour}:${p.minute} (réponse GitHub ${s})`);
+  await trace(env, 'serveur', ABSENTE, `${jour} à ${p.hour}:${p.minute} (réponse GitHub ${s})`);
 }
 // un match de la sélection (foot ou tennis) commence dans 80 min ou a commencé il y a moins de 20 min ?
 async function matchSoon(env) {
@@ -405,7 +426,7 @@ async function matchSoon(env) {
 async function trace(env, source, titre, detail) {
   if (!env.DB) return;
   source = String(source || '?').slice(0, 40); titre = String(titre || '').slice(0, 160); detail = String(detail || '').slice(0, 600);
-  const id = 'e:' + hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(source + '\n' + titre)))).slice(0, 16);
+  const id = await idPanne(source, titre);
   const cur = await env.DB.get(id, 'json'), now = Date.now();
   const ouvert = cur && !cur.resolu;
   await env.DB.put(id, JSON.stringify({ id, source, titre, detail, premier: ouvert ? cur.premier : now, dernier: now, n: ouvert ? cur.n + 1 : 1, resolu: null }), { expirationTtl: 60 * 864e2 });
