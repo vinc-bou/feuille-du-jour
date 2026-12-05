@@ -1,12 +1,12 @@
 {
 "day": "20261205",
-"made": 1796454871.7570372,
+"made": 1796455012.5455787,
 "rec": [
 {
 "match_id": "401879213",
 "match": "Chelsea - Liverpool",
 "kickoff": 1796473800.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "401880124",
 "match": "Bolton - Blackburn",
 "kickoff": 1796473800.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "401882780",
 "match": "Racing - Deportivo",
 "kickoff": 1796475600.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -106,7 +106,7 @@
 "match_id": "401874975",
 "match": "Monza - Como",
 "kickoff": 1796479200.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -139,7 +139,7 @@
 "match_id": "401884712",
 "match": "Union Berlin - Hamburg",
 "kickoff": 1796481000.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -172,7 +172,7 @@
 "match_id": "401884716",
 "match": "Leverkusen - Gladbach",
 "kickoff": 1796481000.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -205,7 +205,7 @@
 "match_id": "401884713",
 "match": "Augsburg - Cologne",
 "kickoff": 1796481000.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -238,7 +238,7 @@
 "match_id": "401884717",
 "match": "RB Leipzig - Mainz",
 "kickoff": 1796481000.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -271,7 +271,7 @@
 "match_id": "401884715",
 "match": "Freiburg - Hoffenheim",
 "kickoff": 1796481000.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -304,7 +304,7 @@
 "match_id": "401879216",
 "match": "Bournemouth - Hull",
 "kickoff": 1796482800.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -337,7 +337,7 @@
 "match_id": "401879215",
 "match": "Aston Villa - C Palace",
 "kickoff": 1796482800.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -370,7 +370,7 @@
 "match_id": "401879211",
 "match": "Leeds - Ipswich",
 "kickoff": 1796482800.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -403,7 +403,7 @@
 "match_id": "401879210",
 "match": "Man Utd - Coventry",
 "kickoff": 1796482800.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -436,7 +436,7 @@
 "match_id": "401882779",
 "match": "Rayo - Levante",
 "kickoff": 1796483700.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -470,7 +470,7 @@
 "match_id": "401875521",
 "match": "Willem II - Feyenoord",
 "kickoff": 1796484600.0,
-"at": 1796454871.7570372,
+"at": 1796455012.5455787,
 "src": "actu",
 "sides": {
 "h": {
@@ -3665,6 +3665,374 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401888232",
+"match": "Konyaspor - Gaziantep",
+"kickoff": 1796466600.0,
+"at": 1796455012.5455787,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Konyaspor",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Gaziantep",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.aspor.com.tr/spor-toto-super-lig/2026/12/05/tumosan-konyaspor-gaziantep-fk-maci-hangi-kanalda-saat-kacta",
+"https://12punto.com.tr/spor/konyaspor-gaziantep-fk-maci-ne-zaman-saat-kacta-hangi-kanalda-muhtemel-11ler-ve-eksikler-161226"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888234",
+"match": "Istanbul BB - Fenerbahce",
+"kickoff": 1796486400.0,
+"at": 1796455012.5455787,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Istanbul BB",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Fenerbahce",
+"out": [
+{
+"pn": "Marco Asensio",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.23
+}
+],
+"changes": null
+}
+},
+"players": {
+"Marco Asensio": "Absent"
+},
+"notes": [
+"Les deux équipes comptent 23 points ; Başakşehir (Nuri Şahin) reste sur quatre victoires de rang en championnat, Fenerbahçe est devant à la différence de buts."
+],
+"sources": [
+"https://www.fotomac.com.tr/fenerbahce/2026/12/05/basaksehir-fenerbahce-maci-ne-zaman-hangi-kanalda-saat-kacta"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.fotomac.com.tr/fenerbahce/2026/12/05/basaksehir-fenerbahce-maci-ne-zaman-hangi-kanalda-saat-kacta",
+"https://www.aspor.com.tr/haberler/2026/12/05/basaksehir-fenerbahce-maci-saat-kacta-hangi-kanalda-nereden-izlenir"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888365",
+"match": "Amed SFK - Alanyaspor",
+"kickoff": 1796475600.0,
+"at": 1796455012.5455787,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Amed SFK",
+"out": [
+{
+"pn": "Dilhan",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Dellova",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Krasniqi",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Ali Turap",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Ballet",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Alanyaspor",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Dilhan": "Absent",
+"Dellova": "Absent",
+"Krasniqi": "Absent",
+"Ali Turap": "Absent",
+"Ballet": "Absent"
+},
+"notes": [
+"Match de Süper Lig à Diyarbakır ; Alanyaspor se présente sans absent signalé."
+],
+"sources": [
+"https://ajansspor.com/haber/amedspor-alanyaspor-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740018"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.aspor.com.tr/spor-toto-super-lig/2026/12/05/amed-sportif-faaliyetler-corendon-alanyaspor-maci-saat-kacta-hangi-kanalda",
+"https://ajansspor.com/haber/amedspor-alanyaspor-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740018"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885379",
+"match": "Nacional - Benfica",
+"kickoff": 1796484600.0,
+"at": 1796455012.5455787,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nacional",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Benfica",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Bein Sports 3"
+],
+"sources": [
+"https://www.footaz.pt/jogo/nacional-vs-benfica/",
+"https://www.footao.tv/",
+"https://www.livesoccertv.com/channels/sport-tv-live/"
+],
+"comp": false,
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401843506",
+"match": "Aalesund - Bodo/Glimt",
+"kickoff": 1796482800.0,
+"at": 1796455012.5455787,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Aalesund",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bodo/Glimt",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvkampen.com/sport/fotball/aalesund-bodo-glimt-tv-5desember/",
+"https://www.eliteserien.no/terminliste"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1553245",
+"match": "Cracovia Krakow - Widzew Łódź",
+"kickoff": 1796478300.0,
+"at": 1796455012.5455787,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Cracovia Krakow",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Widzew Łódź",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.mecze24.pl/transmisje/cracovia-widzew-lodz-gdzie-obejrzec-transmisja-tv-stream-online-kiedy-mecz-05-12-2026",
+"https://taksiegra.pl/cracovia-widzew-lodz-gdzie-obejrzec-kiedy-transmisja-meczu-05-12-2026"
+],
+"other": [
+{
+"country": "Poland",
+"ch": "Canal+ Sport 3"
+},
+{
+"country": "Poland",
+"ch": "Canal+ Sport 4"
+},
+{
+"country": "Poland",
+"ch": "Canal+ Online (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880113",
+"match": "Wolves - Southampton",
+"kickoff": 1796482800.0,
+"at": 1796455012.5455787,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Wolves",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Southampton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Wolves TV (streaming)"
+],
+"sources": [
+"https://www.wolves.co.uk/news/mens-first-team/20261203-how-to-watch-wolves-vs-southampton/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401878319",
+"match": "Celtic - St Johnstone",
+"kickoff": 1796482800.0,
+"at": 1796455012.5455787,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Celtic",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "St Johnstone",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"CelticPlayer (streaming)"
+],
+"sources": [
+"https://britbrief.co.uk/sports/football/celtic-vs-st-johnstone-tv-stream-kick-off.html",
+"https://www.celticnewsnow.com/news/watch-celtic-v-st-johnstone-live-on-celticplayer/749089/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
