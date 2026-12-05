@@ -1,6 +1,6 @@
 {
 "day": "20261205",
-"made": 1796455155.3456376,
+"made": 1796483719.8510292,
 "rec": [
 {
 "match_id": "401879213",
@@ -2044,44 +2044,36 @@
 "match_id": "401875523",
 "match": "Sparta - NEC",
 "kickoff": 1796492700.0,
-"at": 1796454871.7570372,
+"at": 1796483719.8510292,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sparta",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "NEC",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://eredivisie.nl/competitie/live/"
 ],
 "other": [
 {
 "country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 2"
+"ch": "ESPN"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -2397,6 +2389,10 @@
 {
 "country": "Netherlands",
 "ch": "ESPN 2"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN"
 }
 ],
 "sources": [
@@ -2703,6 +2699,10 @@
 {
 "country": "Netherlands",
 "ch": "ESPN 2"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN"
 }
 ],
 "sources": [
@@ -4135,6 +4135,291 @@
 "country": "Slovenia",
 "ch": "Šport TV 1"
 }
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876384",
+"match": "Lille - Auxerre",
+"kickoff": 1796487300.0,
+"at": 1796483719.8510292,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lille",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Auxerre",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-05-12-2026-547997.html",
+"https://matchs.tv/competition/ligue-1/",
+"https://www.foot01.com/ligue1/l1-programme-tv-et-resultats-de-la-13e-journee-332628"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876382",
+"match": "Monaco - Angers",
+"kickoff": 1796499900.0,
+"at": 1796483719.8510292,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Monaco",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Angers",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-05-12-2026-547997.html",
+"https://matchs.tv/competition/ligue-1/",
+"https://www.foot01.com/ligue1/l1-programme-tv-et-resultats-de-la-13e-journee-332628"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876385",
+"match": "Lens - Le Havre AC",
+"kickoff": 1796499900.0,
+"at": 1796483719.8510292,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lens",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Le Havre AC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-05-12-2026-547997.html",
+"https://matchs.tv/competition/ligue-1/",
+"https://www.foot01.com/ligue1/l1-programme-tv-et-resultats-de-la-13e-journee-332628"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876381",
+"match": "Paris FC - Le Mans",
+"kickoff": 1796499900.0,
+"at": 1796483719.8510292,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Paris FC",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Le Mans",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-05-12-2026-547997.html",
+"https://matchs.tv/competition/ligue-1/",
+"https://www.foot01.com/ligue1/l1-programme-tv-et-resultats-de-la-13e-journee-332628"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876379",
+"match": "Strasbourg - Lorient",
+"kickoff": 1796499900.0,
+"at": 1796483719.8510292,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Strasbourg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lorient",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-05-12-2026-547997.html",
+"https://matchs.tv/competition/ligue-1/",
+"https://www.foot01.com/ligue1/l1-programme-tv-et-resultats-de-la-13e-journee-332628"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878747",
+"match": "Nottm Forest - Brighton",
+"kickoff": 1796491800.0,
+"at": 1796483719.8510292,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nottm Forest",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Brighton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.racingpost.com/sport/football-tips/premier-league/premier-league-match-predictions-odds-tips-atVXb1x4xTIO/",
+"https://worldinsport.com/premier-league-weekend-preview-5-6-december-2026/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Premier League"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879214",
+"match": "Brentford - Man City",
+"kickoff": 1796500800.0,
+"at": 1796483719.8510292,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Brentford",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Man City",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.racingpost.com/sport/football-tips/premier-league/premier-league-match-predictions-odds-tips-atVXb1x4xTIO/",
+"https://worldinsport.com/premier-league-weekend-preview-5-6-december-2026/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Premier League"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885382",
+"match": "Braga - Arouca",
+"kickoff": 1796502600.0,
+"at": 1796483719.8510292,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Braga",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Arouca",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports 2"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-05-12-2026-547997.html",
+"https://sporticos.com/pt-br/match/braga-vs-arouca"
 ],
 "comp": false,
 "match": true
