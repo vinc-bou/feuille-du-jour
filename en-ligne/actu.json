@@ -1,6 +1,6 @@
 {
 "day": "20261205",
-"made": 1796483719.8510292,
+"made": 1796483781.8331912,
 "rec": [
 {
 "match_id": "401879213",
@@ -2044,7 +2044,7 @@
 "match_id": "401875523",
 "match": "Sparta - NEC",
 "kickoff": 1796492700.0,
-"at": 1796483719.8510292,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {
 "h": {
@@ -2749,90 +2749,30 @@
 "match_id": "2026020467",
 "match": "Penguins - Devils",
 "kickoff": 1796500800.0,
-"at": 1796454871.7570372,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.nhl.com/devils/team/schedule/broadcast"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
 "ch": "MSG Networks"
 },
 {
 "country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
+"ch": "MSG+ via DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -4144,7 +4084,7 @@
 "match_id": "401876384",
 "match": "Lille - Auxerre",
 "kickoff": 1796487300.0,
-"at": 1796483719.8510292,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {
 "h": {
@@ -4178,7 +4118,7 @@
 "match_id": "401876382",
 "match": "Monaco - Angers",
 "kickoff": 1796499900.0,
-"at": 1796483719.8510292,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {
 "h": {
@@ -4212,7 +4152,7 @@
 "match_id": "401876385",
 "match": "Lens - Le Havre AC",
 "kickoff": 1796499900.0,
-"at": 1796483719.8510292,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {
 "h": {
@@ -4246,7 +4186,7 @@
 "match_id": "401876381",
 "match": "Paris FC - Le Mans",
 "kickoff": 1796499900.0,
-"at": 1796483719.8510292,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {
 "h": {
@@ -4280,7 +4220,7 @@
 "match_id": "401876379",
 "match": "Strasbourg - Lorient",
 "kickoff": 1796499900.0,
-"at": 1796483719.8510292,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {
 "h": {
@@ -4314,7 +4254,7 @@
 "match_id": "401878747",
 "match": "Nottm Forest - Brighton",
 "kickoff": 1796491800.0,
-"at": 1796483719.8510292,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {
 "h": {
@@ -4355,7 +4295,7 @@
 "match_id": "401879214",
 "match": "Brentford - Man City",
 "kickoff": 1796500800.0,
-"at": 1796483719.8510292,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {
 "h": {
@@ -4396,7 +4336,7 @@
 "match_id": "401885382",
 "match": "Braga - Arouca",
 "kickoff": 1796502600.0,
-"at": 1796483719.8510292,
+"at": 1796483781.8331912,
 "src": "actu",
 "sides": {
 "h": {
