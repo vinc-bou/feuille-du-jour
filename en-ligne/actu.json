@@ -1,12 +1,12 @@
 {
 "day": "20261205",
-"made": 1796455012.5455787,
+"made": 1796455155.3456376,
 "rec": [
 {
 "match_id": "401879213",
 "match": "Chelsea - Liverpool",
 "kickoff": 1796473800.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -39,7 +39,7 @@
 "match_id": "401880124",
 "match": "Bolton - Blackburn",
 "kickoff": 1796473800.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -72,7 +72,7 @@
 "match_id": "401882780",
 "match": "Racing - Deportivo",
 "kickoff": 1796475600.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -106,7 +106,7 @@
 "match_id": "401874975",
 "match": "Monza - Como",
 "kickoff": 1796479200.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -139,7 +139,7 @@
 "match_id": "401884712",
 "match": "Union Berlin - Hamburg",
 "kickoff": 1796481000.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -172,7 +172,7 @@
 "match_id": "401884716",
 "match": "Leverkusen - Gladbach",
 "kickoff": 1796481000.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -205,7 +205,7 @@
 "match_id": "401884713",
 "match": "Augsburg - Cologne",
 "kickoff": 1796481000.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -238,7 +238,7 @@
 "match_id": "401884717",
 "match": "RB Leipzig - Mainz",
 "kickoff": 1796481000.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -271,7 +271,7 @@
 "match_id": "401884715",
 "match": "Freiburg - Hoffenheim",
 "kickoff": 1796481000.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -304,7 +304,7 @@
 "match_id": "401879216",
 "match": "Bournemouth - Hull",
 "kickoff": 1796482800.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -337,7 +337,7 @@
 "match_id": "401879215",
 "match": "Aston Villa - C Palace",
 "kickoff": 1796482800.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -370,7 +370,7 @@
 "match_id": "401879211",
 "match": "Leeds - Ipswich",
 "kickoff": 1796482800.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -403,7 +403,7 @@
 "match_id": "401879210",
 "match": "Man Utd - Coventry",
 "kickoff": 1796482800.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -436,7 +436,7 @@
 "match_id": "401882779",
 "match": "Rayo - Levante",
 "kickoff": 1796483700.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -470,7 +470,7 @@
 "match_id": "401875521",
 "match": "Willem II - Feyenoord",
 "kickoff": 1796484600.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -775,25 +775,38 @@
 "match_id": "api:soccer:1551391",
 "match": "Hillerød - HB Koge",
 "kickoff": 1796472000.0,
-"at": 1796454871.7570372,
+"at": 1796455155.3456376,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Hillerød",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "HB Koge",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvsporten.dk/program/hillerd-hb-kge-1901328",
+"https://clubnews.dk/kamp/5764486"
+],
 "other": [
 {
 "country": "Denmark",
-"ch": "Viaplay"
+"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://www.svgeurope.org/blog/news-roundup/viaplay-group-extends-danish-3f-superliga-football-rights-to-2030/",
-"https://www.sportbusiness.com/news/nent-to-stream-all-danish-1st-division-matches-on-viaplay/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -967,25 +980,43 @@
 "match_id": "api:soccer:1558294",
 "match": "Lechia Gdansk - Chrobry Głogów",
 "kickoff": 1796481000.0,
-"at": 1796454871.7570372,
+"at": 1796455155.3456376,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Lechia Gdansk",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Chrobry Głogów",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dziennikbaltycki.pl/lechia-gdansk-chrobry-glogow-na-zywo-5-12-2026-r-gdzie-ogladac-transmisje-tv-i-stream-wynik-meczu-online-relacja-sklady-druzyn/ar/c2p2-29573735",
+"https://gol24.pl/plan-transmisji-17-kolejki-betclic-1-ligi-kto-skomentuje-mecze/ar/c2-19152751",
+"https://sport.tvp.pl/96871202/sportowa-zapowiedz-soboty-w-tvp-jakie-i-gdzie-ogladac-transmisje-5-grudnia-2026"
+],
 "other": [
 {
 "country": "Poland",
-"ch": "sport.tvp.pl / TVP Sport (streaming)"
+"ch": "TVP 3"
+},
+{
+"country": "Poland",
+"ch": "TVP Sport (streaming)"
 }
 ],
-"sources": [
-"https://www.meczyki.pl/newsy/pilka-nozna/betclic-1-liga-2026-27-gdzie-ogladac-transmisje-za-darmo-na-zywo/308611",
-"https://hdtvpolska.com/setki-meczow-polskich-lig-za-darmo-tvp-rozpoczyna-wielkie-transmisje/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3671,7 +3702,7 @@
 "match_id": "401888232",
 "match": "Konyaspor - Gaziantep",
 "kickoff": 1796466600.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -3708,7 +3739,7 @@
 "match_id": "401888234",
 "match": "Istanbul BB - Fenerbahce",
 "kickoff": 1796486400.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -3760,7 +3791,7 @@
 "match_id": "401888365",
 "match": "Amed SFK - Alanyaspor",
 "kickoff": 1796475600.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -3848,7 +3879,7 @@
 "match_id": "401885379",
 "match": "Nacional - Benfica",
 "kickoff": 1796484600.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -3888,7 +3919,7 @@
 "match_id": "401843506",
 "match": "Aalesund - Bodo/Glimt",
 "kickoff": 1796482800.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -3926,7 +3957,7 @@
 "match_id": "api:soccer:1553245",
 "match": "Cracovia Krakow - Widzew Łódź",
 "kickoff": 1796478300.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -3972,7 +4003,7 @@
 "match_id": "401880113",
 "match": "Wolves - Southampton",
 "kickoff": 1796482800.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -4005,7 +4036,7 @@
 "match_id": "401878319",
 "match": "Celtic - St Johnstone",
 "kickoff": 1796482800.0,
-"at": 1796455012.5455787,
+"at": 1796455155.3456376,
 "src": "actu",
 "sides": {
 "h": {
@@ -4032,6 +4063,80 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551161",
+"match": "CSKA Sofia - Septemvri Sofia",
+"kickoff": 1796484600.0,
+"at": 1796455155.3456376,
+"src": "actu",
+"sides": {
+"h": {
+"team": "CSKA Sofia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Septemvri Sofia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://football24.bg/novina/tsska-septemvri-na-zhivo-kade-da-gledame-po-tv-chas-rezultat-i-prognoza-1000001873/",
+"https://fakti.bg/sport/1107907-sportat-po-tv-v-sabota-5-dekemvri",
+"https://petel.bg/Sportat-po-televiziyata-v-sabota-5-dekemvri__681084"
+],
+"other": [
+{
+"country": "Bulgaria",
+"ch": "Diema Sport"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1558058",
+"match": "Olimpija Ljubljana - Koper",
+"kickoff": 1796479200.0,
+"at": 1796455155.3456376,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Olimpija Ljubljana",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Koper",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-olimpija-koper-431570"
+],
+"other": [
+{
+"country": "Slovenia",
+"ch": "Šport TV 1"
+}
+],
+"comp": false,
 "match": true
 }
 }
