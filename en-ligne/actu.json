@@ -1,6 +1,6 @@
 {
 "day": "20261206",
-"made": 1796561041.481172,
+"made": 1796561085.0990574,
 "rec": [
 {
 "match_id": "401876377",
@@ -3880,6 +3880,289 @@
 "country": "Netherlands",
 "ch": "ESPN"
 }
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551915",
+"match": "NAC Breda - FC Volendam",
+"kickoff": 1796571900.0,
+"at": 1796561085.0990574,
+"src": "actu",
+"sides": {
+"h": {
+"team": "NAC Breda",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Volendam",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/voetbal-vandaag",
+"https://www.bet-experts.nl/nieuws/nac-breda-volendam-live-gratis-kijken-06-12-2026"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401843504",
+"match": "KFUM - Fredrikstad",
+"kickoff": 1796572800.0,
+"at": 1796561085.0990574,
+"src": "actu",
+"sides": {
+"h": {
+"team": "KFUM",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Fredrikstad",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvkampen.com/sport/fotball/eliteserien-runde-29-2026/",
+"https://info.tv2.no/info/artikkel/norsk-fotball"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401843503",
+"match": "Kristiansund - Lillestrom",
+"kickoff": 1796572800.0,
+"at": 1796561085.0990574,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kristiansund",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lillestrom",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvkampen.com/sport/fotball/eliteserien-runde-29-2026/",
+"https://info.tv2.no/info/artikkel/norsk-fotball"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401843499",
+"match": "Tromso - IK Start",
+"kickoff": 1796572800.0,
+"at": 1796561085.0990574,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Tromso",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "IK Start",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvkampen.com/sport/fotball/eliteserien-runde-29-2026/",
+"https://info.tv2.no/info/artikkel/norsk-fotball"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:handball:195032",
+"match": "Lemgo - Bergischer",
+"kickoff": 1796572800.0,
+"at": 1796561085.0990574,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "api:soccer:1585850",
+"match": "Bursaspor - Boluspor",
+"kickoff": 1796572800.0,
+"at": 1796561085.0990574,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bursaspor",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Boluspor",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.ntvspor.net/futbol/galeri-canli-izle-bursaspor-boluspor-maci-ne-zaman-saat-kacta-hangi-kanalda-434284",
+"https://www.24saatgazetesi.com/bursaspor-boluspor-maci-ne-zaman-saat-kacta-hangi-kanalda-bursaspor-macinin-yayin-bilgileri"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Spor"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1653506",
+"match": "Kongsvinger - Stabaek",
+"kickoff": 1796572800.0,
+"at": 1796561085.0990574,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kongsvinger",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Stabaek",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://play.tv2.no/sport/fotball/kvalifisering-eliteserien-95ec51m4/kongsvinger-stabaek-m9bwhna9",
+"https://www.gauldalsposten.no/norgeogverden/n/7PKoOv/sportsmeny-soendag-6-desember"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401876380",
+"match": "Rennes - Brest",
+"kickoff": 1796573700.0,
+"at": 1796561085.0990574,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Rennes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Brest",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Rennes, 11e avec 17 points, a limogé Franck Haise le 27 novembre ; Sébastien Tambouret assure l'intérim après une défaite 3-2 à Toulouse. Brest, 4e (21 pts), reste sur quatre victoires de rang en cham"
+],
+"sources": [
+"https://news.footeo.com/2026/12/06/rennes-brest-a-quelle-heure-et-sur-quelle-chaine-voir-le-derby-breton-19406"
+],
+"ctx": {
+"h": {
+"coach": {
+"nom": "Sébastien Tambouret",
+"depuis": "2026-11-27",
+"matchs": 1
+}
+}
+},
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://news.footeo.com/2026/12/06/rennes-brest-a-quelle-heure-et-sur-quelle-chaine-voir-le-derby-breton-19406",
+"https://www.goal.com/fr/news/diffusion-rennes-v-brest-chaine-tv/bltd282ecea081700a2"
 ],
 "comp": false,
 "match": true
