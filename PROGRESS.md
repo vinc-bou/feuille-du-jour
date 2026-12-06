@@ -42,7 +42,6 @@
   ev = p × cote ; gardé si p ≥ 0,40, conf ≥ 0,6, ev ≤ 1,25. Filtre Sélection « Paris qui rapportent » (ev ≥ 1,02,
   tri par ev). appPicks « bonnes cotes » = même calcul (ev ≥ 1,03, cote 1,4-3,5). serialize garde aussi ces paris.
 - Constat 6/11 : 2 € × 100 paris (cotes 1,15-1,29) → 82 G / 12 P ; +9,9 € à la cote mini, −7,9 € à la cote Winamax.
-
 ## Historique : fromages, tri (hsort), cartes par jour (équipes puis pari), cote mini + W (v.wx) ; fenêtre d’analyse (openSheet)
 - Période « Aujourd’hui » ajoutée. Barres remplacées par 4 donuts SVG (pieHtml) : sport, fiabilité, type, cote mini
   (tranches 1,03-1,10 / 1,11-1,20 / 1,21-1,49 / 1,50-1,95 / 1,96+)
@@ -107,6 +106,7 @@
 ## Limites connues / à faire
 - Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
   ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles. ÉTUDE 06/12 (football-data, 53 777 matchs, 20 champ., 2019-2026, Bet365 2-3 j avant → coup d'envoi) : la baisse annonce bien plus de victoires que la cote de départ, mais la cote finale a tout absorbé (gagnés = proba finale ±1 pt) ; jouer après une baisse : −8 à −13 % (stable −6 %), avant la baisse : +2 à +7 % ; cote qui monte = l'équipe gagne moins que prévu (pas un « avantage qui grandit »). Méthode cote > juste prix Pinnacle au coup d'envoi : ≈ +0,3 % sur 7 700 paris.
+- FAIT (06/12) Worker : fichier refusé par GitHub (502 au chargement groupé) → 3 essais puis copie de secours (app 7 j, données 1 h) ; index.html recharge 1 fois si un fichier manque (erreur loadRemote). Courbe clv.json 9/11-4/12 : 344 paris réglés, trop peu pour conclure.
 - FAIT (09/11) passage privé : Worker « analyste » (worker/, worker.yml) sert le dépôt privé, crons compos/cotes, KV
   analyste-donnees. Comptes : admin vinc + APP_PASSWORD, autres en KV (u:id PBKDF2), données d:id (backup.js sync),
   js/compte.js (Réglages, admin voit paris Joué via /api/joues). Pages coupé, compos cron 2 h. Surveiller minutes Actions.
