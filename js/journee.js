@@ -208,5 +208,12 @@ App.journee = (() => {
     if (!el.isConnected) return;
     el.innerHTML = html(rows(result.W.key, result.analyses));
   }
-  return { load, rows, html, mount };
+  // match Winamax e contre deux noms d'équipe (H, A) : 'droit', 'envers' ou null (même règle que matchIn ; utilisé par App.cotes.track)
+  function pair(e, H, A) {
+    const h = toks(e.h), a = toks(e.a), ph = toks(H), pa = toks(A);
+    const droit = near(h, ph) && near(a, pa), envers = near(h, pa) && near(a, ph);
+    if (!droit && !envers) return null;
+    return envers && (!droit || inverse(e.h, e.a, H, A)) ? 'envers' : 'droit';
+  }
+  return { load, rows, html, mount, pair };
 })();

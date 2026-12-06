@@ -63,14 +63,27 @@ def main(target_day=None):
                            lg=data["tournaments"].get(str(m.get("tournamentId")), {}).get("tournamentName", ""))
                 # Cotes du pari principal (« Résultat » 1N2 ou « Vainqueur ») et part des parieurs Winamax sur chaque issue,
                 # déjà présentes dans la page : o = [dom, (nul), ext], pc = mêmes positions en %. Comparées à Pinnacle par l'app.
+                # oh = historique de la cote du pari principal dans la journée : [[heure, cotes], …], un point à chaque changement
+                # (rubrique « Cotes en mouvement », sans quota). Match commencé : on garde les dernières cotes d'avant-match.
+                prev = rows.get(mid) or {}
+                now = int(time.time())
+                oh = prev.get("oh") or ([[prev["ot"], prev["o"]]] if prev.get("o") and prev.get("ot") else [])
                 bet = (data.get("bets") or {}).get(str(m.get("mainBetId")))
-                if bet and bet.get("betTitle") in ("Résultat", "Vainqueur") and len(bet.get("outcomes") or []) in (2, 3):
+                if ts > now and bet and bet.get("betTitle") in ("Résultat", "Vainqueur") and len(bet.get("outcomes") or []) in (2, 3):
                     oc = [str(o) for o in bet["outcomes"]]
                     odds = [(data.get("odds") or {}).get(o) for o in oc]
                     if all(isinstance(x, (int, float)) and x > 1 for x in odds):
                         row["o"] = odds
                         row["pc"] = [((data.get("outcomes") or {}).get(o) or {}).get("percentDistribution") for o in oc]
-                        row["ot"] = int(time.time())
+                        row["ot"] = now
+                        if not oh or oh[-1][1] != odds:
+                            oh = oh + [[now, odds]]
+                            if len(oh) > 16:  # au plus 16 points : le premier de la journée + les 15 derniers
+                                oh = oh[:1] + oh[-15:]
+                elif ts <= now and prev.get("o"):
+                    row.update({k: prev[k] for k in ("o", "pc", "ot") if k in prev})
+                if oh:
+                    row["oh"] = oh
                 rows[mid] = row
         except (ValueError, KeyError, subprocess.SubprocessError) as err:
             failed.append(sport)

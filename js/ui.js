@@ -570,14 +570,18 @@
     const one = list.filter(x => { const m = x.b.ref && x.b.ref.id; if (usedM.has(m)) return false; usedM.add(m); return true; });
     list.length = 0; list.push(...one);
     const row = x => {
+      // relevé horaire : beaucoup de points ; on montre le premier et les 3 derniers (la courbe garde tout)
+      const pts = x.tr.length > 4 ? [x.tr[0], null, ...x.tr.slice(-3)] : x.tr;
+      const odds = pts.map(z => z ? `<span title="${esc(z.lab)}">${t.num(z.odd, 2)}</span>` : '…').join(' → ');
+      const labs = pts.map(z => z ? esc(z.lab) : '…').join(' → ');
       const up = x.ch > 0, tag = up && x.edge >= 1.05 ? '<span class="mv good">avantage qui grandit</span>'
         : up ? '<span class="mv">la cote monte</span>' : '<span class="mv bad">le marché y croit de plus en plus</span>';
       return `<tr class="hrow" data-openbet="${esc(x.b.id)}"><td class="num" style="width:54px;color:var(--muted)">${hmJ(x.b.ts)}${scoreSlot(x.b)}</td>
         <td>${esc(App.fr.label(x.b.label))}<div style="color:var(--muted);font-size:12.5px">${esc(App.fr.label(x.b.matchName))} · ${esc(SP[x.b.sport] || '')} · ${t.pct(x.b.p)}</div></td>
-        <td class="n" style="white-space:nowrap">${x.tr.map(z => `<span title="${esc(z.lab)}">${t.num(z.odd, 2)}</span>`).join(' → ')} <b class="${up ? 'res-won' : 'res-lost'}">${up ? '▲' : '▼'} ${t.num(Math.abs(x.ch) * 100, 0)} %</b><div style="color:var(--muted);font-size:11.5px">${x.tr.map(z => esc(z.lab)).join(' → ')}</div></td>
+        <td class="n" style="white-space:nowrap">${odds} <b class="${up ? 'res-won' : 'res-lost'}">${up ? '▲' : '▼'} ${t.num(Math.abs(x.ch) * 100, 0)} %</b><div style="color:var(--muted);font-size:11.5px">${labs}</div></td>
         <td>${tag}</td><td class="odds-trend ${up ? 'res-won' : 'res-lost'}">${oddsCurve(x.tr)}</td></tr>`;
     };
-    return `<div class="sect"><h3>Cotes en mouvement</h3><p class="muted" style="margin:0 0 8px">Vraie cote Winamax relevée à 0 h 30, 5 h 30, 17 h et environ 1 h avant le match (quota gratuit : certains relevés peuvent manquer). Une cote qui monte alors que l’app reste confiante = avantage qui grandit ; une cote qui baisse = le marché a appris quelque chose (blessure, compo…).</p>
+    return `<div class="sect"><h3>Cotes en mouvement</h3><p class="muted" style="margin:0 0 8px">Vraie cote Winamax : relevée chaque heure par le téléphone ou le PC pour le pari principal (1N2 ou vainqueur), et à 0 h 30, 5 h 30, 17 h et 1 h avant le match pour les autres paris (quota gratuit : ces relevés-là peuvent manquer). Une cote qui monte alors que l’app reste confiante = avantage qui grandit ; une cote qui baisse = le marché a appris quelque chose (blessure, compo…).</p>
       <table class="mini">${list.slice(0, 12).map(row).join('')}</table></div>`;
   }
   function renderTop() {
