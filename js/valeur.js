@@ -180,7 +180,8 @@ App.valeur = (() => {
      - pari qui dépend de la compo (buteur, joueur) et coup d'envoi dans plus de 75 min : attendre la compo ;
      - cote qui baisse depuis le premier relevé (le marché va dans notre sens) : prendre maintenant ;
      - forte baisse juste après une actualité (absent) : attendre, sur-réaction possible ;
-     - cote qui monte : pas pressé. Un mouvement est une information, jamais un pari en soi. */
+     - cote qui monte : méfiance (étude 06/12, 53 777 matchs : l'équipe gagne alors moins souvent que prévu).
+     Un mouvement est une information, jamais un pari en soi. */
   function timing(b, v, now = Date.now()) {
     if (!b || !(b.ts > now)) return null;
     const k = b.settle && b.settle.k, mins = (b.ts - now) / 60000;
@@ -191,7 +192,7 @@ App.valeur = (() => {
     const news = b.a && b.a.compo && b.a.compo.src === 'actu' && (b.a.compo.why || []).length;
     if (ch <= -0.08 && news) return { t: 'wait', txt: 'Attendre', why: `cote passée de ${first.toFixed(2)} à ${last.toFixed(2)} après une actualité : sur-réaction possible` };
     if (ch <= -0.03) return { t: 'now', txt: 'Prendre maintenant', why: `la cote baisse (${first.toFixed(2)} → ${last.toFixed(2)}) : le marché va dans le sens du pari` };
-    if (ch >= 0.03) return { t: 'calm', txt: 'Pas pressé', why: `la cote monte (${first.toFixed(2)} → ${last.toFixed(2)})` };
+    if (ch >= 0.03) return { t: 'warn', txt: 'Méfiance', why: `la cote monte (${first.toFixed(2)} → ${last.toFixed(2)}) : le marché y croit moins ; sur 53 777 matchs, l’équipe gagne alors moins souvent que prévu` };
     return null;
   }
   return { evaluate, explain, rule, reliability, ofHistory, niveau, tennisTier, timing, calibrate, CAL, get CORR() { return CORR; }, ORANGE, RED };

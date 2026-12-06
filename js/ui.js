@@ -90,7 +90,8 @@
     if (/^(Turkey|Türkiye|Turquie|TR)$/i.test(country) && /^bein sports? 2$/i.test(name.trim())) return 'TR | ⓑ  ⓘ ⓝ SPORTS 2 FHD';
     return name;
   }
-  const chOne = (c, country) => LIVE.test(c) ? `<span class="stm" title="Flux officiel en ligne">▶</span> ${esc(c)}${/streaming/i.test(c) ? '' : ' <small class="stm2">streaming</small>'}` : isStream(c) ? `<span class="stm" title="Diffusion via un service en ligne (appli ou site)">▶</span> ${esc(c)}` : `<button class="tvw" data-sf="${esc(channelQuery(c, country))}" title="Regarder ${esc(c)} dans StreamFlow">${esc(c)}</button>`;
+  // chaînes TV et services en ligne (DAZN, Disney+…) : cliquables, ouverts dans StreamFlow ; flux officiels gratuits (YouTube…) : non
+  const chOne = (c, country) => LIVE.test(c) ? `<span class="stm" title="Flux officiel en ligne">▶</span> ${esc(c)}${/streaming/i.test(c) ? '' : ' <small class="stm2">streaming</small>'}` : isStream(c) ? `<button class="tvw" data-sf="${esc(channelQuery(c, country))}" title="Service en ligne : regarder ${esc(c)} dans StreamFlow"><span class="stm">▶</span> ${esc(c)}</button>` : `<button class="tvw" data-sf="${esc(channelQuery(c, country))}" title="Regarder ${esc(c)} dans StreamFlow">${esc(c)}</button>`;
   const chList = l => l.map(chOne).join(', ');
   const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
   const tvChip = (a, big) => {
@@ -119,7 +120,7 @@
     const nv = v.value ? App.valeur.niveau(b, v) : null;
     const lvl = nv && LV[nv.lv] ? ` <span class="lvl ${LV[nv.lv]}" title="${esc(`${nv.signals} signaux pour, ${nv.risques} contre${nv.why ? ' — ' + nv.why : ''}`)}">${esc(nv.lv)}${nv.stake ? ` · ${t.num(nv.stake * 100, 1)} %` : ''}</span>` : '';
     const tm = v.value && App.valeur.timing ? App.valeur.timing(b, v) : null; // É9 : moment de prise
-    const tmc = tm ? ` <span class="tmg ${tm.t}" title="${esc(tm.why)}">${tm.t === 'now' ? '⏱ ' : tm.t === 'wait' ? '⏸ ' : ''}${esc(tm.txt)}</span>` : '';
+    const tmc = tm ? ` <span class="tmg ${tm.t}" title="${esc(tm.why)}">${tm.t === 'now' ? '⏱ ' : tm.t === 'wait' ? '⏸ ' : tm.t === 'warn' ? '⚠ ' : ''}${esc(tm.txt)}</span>` : '';
     return ` <span class="wxc ${ok ? 'ok' : 'lo'}${est ? ' est' : ''}" title="${tip}">Winamax ${est ? '≈ ' : ''}${t.num(v.odd, 2)}${ok ? '' : ' ▼'}${v.edge > 0 ? ` · +${t.num(v.edge * 100, 1)} %` : ''}</span>${lvl}${tmc}${badges}`;
   };
   const LV = { Confiance: 'l1', Sélection: 'l2', 'Grosse cote': 'l3', 'Value pure': 'l4', 'À vérifier': 'l5' };
@@ -564,8 +565,8 @@
       list.push({ b, tr, ch, edge: p * o1 });
     });
     if (!list.length) return '';
-    // d'abord les paris dont l'avantage grandit (cote qui monte + probabilité × cote ≥ 1,05), puis les plus fortes variations ; un pari par match
-    list.sort((x, y) => ((y.ch > 0 && y.edge >= 1.05) - (x.ch > 0 && x.edge >= 1.05)) || Math.abs(y.ch) - Math.abs(x.ch));
+    // les plus fortes variations d'abord ; un pari par match
+    list.sort((x, y) => Math.abs(y.ch) - Math.abs(x.ch));
     const usedM = new Set();
     const one = list.filter(x => { const m = x.b.ref && x.b.ref.id; if (usedM.has(m)) return false; usedM.add(m); return true; });
     list.length = 0; list.push(...one);
@@ -574,14 +575,18 @@
       const pts = x.tr.length > 4 ? [x.tr[0], null, ...x.tr.slice(-3)] : x.tr;
       const odds = pts.map(z => z ? `<span title="${esc(z.lab)}">${t.num(z.odd, 2)}</span>` : '…').join(' → ');
       const labs = pts.map(z => z ? esc(z.lab) : '…').join(' → ');
-      const up = x.ch > 0, tag = up && x.edge >= 1.05 ? '<span class="mv good">avantage qui grandit</span>'
-        : up ? '<span class="mv">la cote monte</span>' : '<span class="mv bad">le marché y croit de plus en plus</span>';
+      // étude 06/12 (53 777 matchs) : cote qui monte = l'équipe gagne moins que prévu (jamais un avantage qui grandit) ;
+      // cote qui baisse = elle gagne plus que la cote de départ l'annonçait, mais pas plus que la nouvelle cote : l'avantage était avant
+      const up = x.ch > 0, tag = up && x.edge >= 1.05 ? '<span class="mv bad" title="L’app reste confiante, mais le marché a appris quelque chose : quand la cote monte, l’équipe gagne moins souvent que prévu">méfiance : le marché y croit moins</span>'
+        : up ? '<span class="mv bad">le marché y croit moins</span>' : '<span class="mv good" title="Bonne affaire si tu l’as pris avant la baisse ; à la nouvelle cote, plus d’avantage">le marché y croit plus</span>';
       return `<tr class="hrow" data-openbet="${esc(x.b.id)}"><td class="num" style="width:54px;color:var(--muted)">${hmJ(x.b.ts)}${scoreSlot(x.b)}</td>
         <td>${esc(App.fr.label(x.b.label))}<div style="color:var(--muted);font-size:12.5px">${esc(App.fr.label(x.b.matchName))} · ${esc(SP[x.b.sport] || '')} · ${t.pct(x.b.p)}</div></td>
-        <td class="n" style="white-space:nowrap">${odds} <b class="${up ? 'res-won' : 'res-lost'}">${up ? '▲' : '▼'} ${t.num(Math.abs(x.ch) * 100, 0)} %</b><div style="color:var(--muted);font-size:11.5px">${labs}</div></td>
-        <td>${tag}</td><td class="odds-trend ${up ? 'res-won' : 'res-lost'}">${oddsCurve(x.tr)}</td></tr>`;
+        <td class="n" style="white-space:nowrap">${odds} <b class="${up ? 'res-lost' : 'res-won'}">${up ? '▲' : '▼'} ${t.num(Math.abs(x.ch) * 100, 0)} %</b><div style="color:var(--muted);font-size:11.5px">${labs}</div></td>
+        <td>${tag}</td><td class="odds-trend ${up ? 'res-lost' : 'res-won'}">${oddsCurve(x.tr)}</td></tr>`;
     };
-    return `<div class="sect"><h3>Cotes en mouvement</h3><p class="muted" style="margin:0 0 8px">Vraie cote Winamax : relevée chaque heure par le téléphone ou le PC pour le pari principal (1N2 ou vainqueur), et à 0 h 30, 5 h 30, 17 h et 1 h avant le match pour les autres paris (quota gratuit : ces relevés-là peuvent manquer). Une cote qui monte alors que l’app reste confiante = avantage qui grandit ; une cote qui baisse = le marché a appris quelque chose (blessure, compo…).</p>
+    return `<div class="sect"><h3>Cotes en mouvement</h3><p class="muted" style="margin:0 0 8px">Vraie cote Winamax : relevée chaque heure par le téléphone ou le PC pour le pari principal (1N2 ou vainqueur), et à 0 h 30, 5 h 30, 17 h et 1 h avant le match pour les autres paris (quota gratuit : ces relevés-là peuvent manquer).<br>
+      <b>Ce que disent 53 777 vrais matchs (2019-2026)</b> : une cote qui <b>baisse</b> annonce plus de victoires que la cote de départ, mais exactement ce que dit la nouvelle cote : l’avantage, c’était <i>avant</i> la baisse (+2 à +7 %) ; jouer après fait perdre 8 à 13 % des mises (6 % pour une cote stable).
+      Une cote qui <b>monte</b> n’est jamais un avantage qui grandit : l’équipe gagne moins souvent que prévu (le marché a appris une mauvaise nouvelle) et ces paris perdent 7 à 13 %.</p>
       <table class="mini">${list.slice(0, 12).map(row).join('')}</table></div>`;
   }
   function renderTop() {
@@ -2026,7 +2031,8 @@ ${App.compte.html()}
       // App déployée (workers.dev) : un site public ne peut pas appeler le PC
       // en fetch. On passe par une navigation directe vers le serveur local,
       // qui répond une page « chaîne lancée » qui se ferme toute seule.
-      window.open('http://localhost:8766/api/sf/play?channel=' + encodeURIComponent(nom) + '&ui=1', '_blank');
+      // 8765 = serveur permanent du PC (serveur.py lancé à l'ouverture de session) ; 8766 n'est qu'un serveur de test
+      window.open('http://localhost:8765/api/sf/play?channel=' + encodeURIComponent(nom) + '&ui=1', '_blank');
       toast('Ouverture de StreamFlow sur ton PC…', 4000);
       if (btn) { btn.disabled = false; btn.innerHTML = ancien; }
       return;

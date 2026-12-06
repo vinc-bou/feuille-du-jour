@@ -884,7 +884,7 @@ body { background: radial-gradient(1100px 620px at 78% -8%, rgba(52, 211, 153, .
 .joueurs h5{margin:10px 0 4px;font-size:13px}.joueurs .jt td{vertical-align:top}.joueurs .mo{display:block;font-size:11px;color:var(--muted)}
 
 /* Moment de prise (É9) */
-.tmg{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:8px;font-size:11px;border:1px solid var(--line,#2a3340)}.tmg.now{color:#2fbf71;border-color:#2fbf71}.tmg.wait{color:#e0a030;border-color:#e0a030}.tmg.calm{color:var(--muted)}
+.tmg{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:8px;font-size:11px;border:1px solid var(--line,#2a3340)}.tmg.now{color:#2fbf71;border-color:#2fbf71}.tmg.wait{color:#e0a030;border-color:#e0a030}.tmg.calm{color:var(--muted)}.tmg.warn{color:#e05a4a;border-color:#e05a4a}
 
 /* Situations en direct (É9) */
 .sitrow td{padding-top:0;color:var(--accent);font-size:12.5px}
