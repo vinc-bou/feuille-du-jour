@@ -1595,14 +1595,19 @@
 {
 "country": "Belgium",
 "ch": "DAZN"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
 }
 ],
 "none": false,
 "sources": [
-"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn"
+"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn",
+"https://www.dazn.com/fr-BE/home/1qsonc8kpd1351clqiow3ojgzd/a0axmsi60igqyrw0loed1j05v"
 ],
 "at": 1795792627.1176853,
-"stream_at": 1795792722.408596
+"stream_at": 1796561004.7438476
 },
 "Bundesliga": {
 "fr": [
@@ -1638,7 +1643,7 @@
 "https://www.wtatennis.com/tournaments/2056/angers-125/2026/live"
 ],
 "at": 1796023346.2316356,
-"stream_at": 1796560972.1338036
+"stream_at": 1796561004.7438476
 },
 "WTA · Quito Open": {
 "fr": [],

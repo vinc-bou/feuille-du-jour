@@ -1,6 +1,6 @@
 {
 "day": "20261206",
-"made": 1796560972.1338036,
+"made": 1796561004.7438476,
 "rec": [
 {
 "match_id": "401876377",
@@ -1122,59 +1122,79 @@
 "match_id": "api:soccer:1560093",
 "match": "Plzen - Teplice",
 "kickoff": 1796565600.0,
-"at": 1796541251.6274078,
+"at": 1796561004.7438476,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Plzen",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Teplice",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.ruik.cz/tipy-na-sazeni/viktoria-plzen-vs-teplice-v-online-live-streamu-zive-chance-liga-06122026/",
+"https://www.oneplay.cz/sport/fotbal/liga/10671-chance-liga/i/0332136729-chl-fc-viktoria-plzen-fk-teplice"
+],
 "other": [
 {
 "country": "Czech Republic",
-"ch": "Oneplay Sport 1"
+"ch": "Oneplay Sport"
 },
 {
 "country": "Czech Republic",
 "ch": "Oneplay (streaming, abonnement)"
 }
 ],
-"sources": [
-"https://www.footballclub.cz/slavia/fotbal-v-televizi-v-patek-ladte-slavii-v-pardubicich-nebo-soucka",
-"https://www.o2.cz/osobni/oneplay/chance-liga"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1576556",
 "match": "Vizela - Farense",
 "kickoff": 1796565600.0,
-"at": 1796541251.6274078,
+"at": 1796561004.7438476,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Vizela",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Farense",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.abola.pt/noticias/onde-da-a-bola-hoje-pode-ver-em-direto-na-tv-2026120519010955400",
+"https://diadejogo.pt/noticias/vizela-farense-a-que-horas-onde-ver-2026-12-06"
+],
 "other": [
 {
 "country": "Portugal",
-"ch": "Sport TV 1"
-},
-{
-"country": "Portugal",
-"ch": "Sport TV Multiscreen"
+"ch": "Sport TV+"
 }
 ],
-"sources": [
-"https://www.abola.pt/noticias/onde-da-a-bola-hoje-pode-ver-em-direto-na-tv-2026110814305007705",
-"https://www.livesoccertv.com/teams/portugal/torreense/",
-"https://www.sporttv.pt/guia"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1299,53 +1319,79 @@
 "match_id": "api:soccer:1559213",
 "match": "AS Eupen - Seraing United",
 "kickoff": 1796569200.0,
-"at": 1796541251.6274078,
+"at": 1796561004.7438476,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "AS Eupen",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Seraing United",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn",
+"https://www.dazn.com/fr-BE/home/1qsonc8kpd1351clqiow3ojgzd/a0axmsi60igqyrw0loed1j05v"
+],
 "other": [
 {
 "country": "Belgium",
-"ch": "DAZN"
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1565323",
 "match": "FC Botosani - Universitatea Cluj",
 "kickoff": 1796569200.0,
-"at": 1796541251.6274078,
+"at": 1796561004.7438476,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Botosani",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Universitatea Cluj",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.impact.ro/ponturi-pariuri-botosani-u-cluj-cote-superliga-588135.html",
+"https://trumedia.ro/sport/programul-meciurilor-fotbal-6-decembrie/"
+],
 "other": [
 {
 "country": "Romania",
-"ch": "Digi Sport"
+"ch": "Digi Sport 1"
 },
 {
 "country": "Romania",
-"ch": "Prima Sport"
+"ch": "Prima Sport 1"
 }
 ],
-"sources": [
-"https://infocons.ro/incepe-superliga-2026-2027-programul-complet-al-meciurilor-echipele-si-cele-mai-asteptate-derby-uri/",
-"https://newsweek.ro/sport/unde-se-vad-meciurile-de-fotbal-din-liga-1-de-anul-viitor-s-au-platit-peste-100-milioane-eur"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2114,10 +2160,15 @@
 {
 "country": "Belgium",
 "ch": "DAZN"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
 }
 ],
 "sources": [
-"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn"
+"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn",
+"https://www.dazn.com/fr-BE/home/1qsonc8kpd1351clqiow3ojgzd/a0axmsi60igqyrw0loed1j05v"
 ],
 "comp": true
 }
@@ -3514,6 +3565,171 @@
 }
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1558056",
+"match": "Maribor - Radomlje",
+"kickoff": 1796565600.0,
+"at": 1796561004.7438476,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Maribor",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Radomlje",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-maribor-radomlje-431572",
+"https://sporter.si/prenos-v-zivo/v-zivo-prenos-nogomet-prva-liga-maribor-radomlje/1293566"
+],
+"other": [
+{
+"country": "Slovenia",
+"ch": "Sportklub 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551611",
+"match": "Dunajska Streda - Skalica",
+"kickoff": 1796567400.0,
+"at": 1796561004.7438476,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Dunajska Streda",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Skalica",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.flashscore.sk/spravy/dunajska-streda-skalica-kde-sledovat-v-tv-aj-online-zostavy-a-kurzy/nqHP583F/",
+"https://7sport.sk/futbal/dac-live"
+],
+"other": [
+{
+"country": "Slovakia",
+"ch": "Voyo (streaming)"
+},
+{
+"country": "Slovakia",
+"ch": "Niké TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1505586",
+"match": "Universidad de - U. Catolica",
+"kickoff": 1796569200.0,
+"at": 1796561004.7438476,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Universidad de",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "U. Catolica",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.latercera.com/servicios/noticia/donde-y-a-que-hora-ver-a-universidad-de-concepcion-vs-universidad-catolica-en-tv-y-streaming/",
+"https://www.chilevision.cl/chv-deportes/futbol-chileno/u-de-concepcion-vs-u-catolica-en-vivo-donde-ver-partido-liga-de-primera/",
+"https://tntsports.cl/nacional/universidad-de-concepcion-vs.-universidad-catolica-cuando-a-que-hora-donde-ver-en-vivo-senales-20261204-0015.html"
+],
+"other": [
+{
+"country": "Chile",
+"ch": "TNT Sports Premium"
+},
+{
+"country": "Chile",
+"ch": "HBO Max (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1549071",
+"match": "Brondby - Odense",
+"kickoff": 1796569200.0,
+"at": 1796561004.7438476,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Brondby",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Odense",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.vilfortpark.dk/broendby-if-i-tv/",
+"https://www.tipsbladet.dk/tv/broendby-tv-guide/",
+"https://play.tv2.dk/c/superligaen"
+],
+"other": [
+{
+"country": "Denmark",
+"ch": "TV 2 Sport X"
+},
+{
+"country": "Denmark",
+"ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
