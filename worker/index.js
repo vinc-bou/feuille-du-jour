@@ -177,6 +177,11 @@ async function api(req, env, me, path, ctx) {
     const r = await fetch(`https://www.flashscore.com/x/feed/${su ? `df_sui_${sp}_${su}` : st ? `df_st_${sp}_${st}` : hh ? `df_hh_${sp}_${hh}` : `f_${sp}_${off}_1_en_1`}`, { headers: { 'User-Agent': 'Mozilla/5.0', 'x-fsign': 'SW9D1eZo' }, cf: { cacheTtl: 55, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'private, max-age=55', ...SEC } });
   }
+  if (path === 'api/pin' && req.method === 'GET') { // Pinnacle en direct (API publique « guest », sans clé) : juste prix de chaque match, sans marge
+    const sp = +new URL(req.url).searchParams.get('sp');
+    if (![29, 33, 4, 19, 18, 34, 10, 28, 27, 15].includes(sp)) return json({ err: 'sport' }, 400);
+    return json(await pinLive(sp));
+  }
   if (path === 'api/fpl' && req.method === 'GET') { // état des joueurs de Premier League (Fantasy Premier League, officiel et public)
     const r = await fetch('https://fantasy.premierleague.com/api/bootstrap-static/', { headers: { 'User-Agent': 'Mozilla/5.0' }, cf: { cacheTtl: 1800, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=1800', ...SEC } });
@@ -377,6 +382,32 @@ async function dispatch(env, workflow, inputs) {
 }
 const ABSENTE = 'Analyse du jour absente : relancée par le serveur', MUET = 'Aucun programme du jour reçu du téléphone';
 // un téléphone arrêté ne peut pas signaler sa propre panne : le serveur regarde le matin et à midi si le programme est du jour
+/* Pinnacle (même calcul que outils/sources.py) : matchs à venir d'un sport, cotes principales converties en probabilités
+   sans marge. Mis en cache 5 min par Cloudflare : l'app compare ainsi les cotes Winamax à un juste prix récent. */
+async function pinLive(sp) {
+  const base = `https://guest.api.arcadia.pinnacle.com/0.1/sports/${sp}/`;
+  const get = u => fetch(base + u, { headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' }, cf: { cacheTtl: 300, cacheEverything: true } }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [M, P] = await Promise.all([get('matchups?withSpecials=false'), get('markets/straight?primaryOnly=true&withSpecials=false')]);
+  if (!Array.isArray(M) || !Array.isArray(P)) return { made: Math.floor(Date.now() / 1000), ev: [], err: 'Pinnacle indisponible' };
+  const dec = us => 1 + (us > 0 ? us / 100 : 100 / -us);
+  const fair = c => { const inv = c.map(x => 1 / x), s = inv.reduce((a, b) => a + b, 0); return inv.map(x => +(x / s).toFixed(4)); };
+  const par = new Map();
+  P.forEach(m => { if (m.period === 0 && !m.isAlternate && m.type === 'moneyline') par.set(m.matchupId, m); });
+  const ev = [];
+  for (const x of M) {
+    if (x.type !== 'matchup' || x.parentId || x.isLive) continue;
+    const parts = Object.fromEntries((x.participants || []).map(p => [p.alignment, p.name]));
+    const m = par.get(x.id); if (!parts.home || !parts.away || !m) continue;
+    const pr = Object.fromEntries((m.prices || []).map(p => [p.designation, p.price]));
+    if (pr.home == null || pr.away == null) continue;
+    const keys = pr.draw != null ? ['home', 'draw', 'away'] : ['home', 'away'];
+    const c = keys.map(k => dec(pr[k])), f = fair(c);
+    ev.push({ lg: x.league && x.league.name, t: Date.parse(x.startTime), h: parts.home, a: parts.away,
+      ml: Object.fromEntries(keys.map((k, i) => [k[0], f[i]])), c: Object.fromEntries(keys.map((k, i) => [k[0], +c[i].toFixed(3)])) });
+  }
+  return { made: Math.floor(Date.now() / 1000), ev };
+}
+
 async function telephoneMuet(env, jour, h) {
   const r = await fetch(`${GH}/repos/${REPO}/contents/en-ligne/programme-winamax.json?ref=main`, {
     headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'L-Analyste-worker' },

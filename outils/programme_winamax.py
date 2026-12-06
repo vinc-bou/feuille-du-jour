@@ -3,6 +3,7 @@ import json
 import re
 import shutil
 import subprocess
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -57,9 +58,20 @@ def main(target_day=None):
                 if not start.timestamp() <= ts < end.timestamp():
                     rows.pop(mid, None)
                     continue
-                rows[mid] = dict(id=mid, h=m["competitor1Name"], a=m["competitor2Name"], t=ts*1000,
-                                 s=data["sports"].get(str(m["sportId"]), {}).get("sportName", ""),
-                                 lg=data["tournaments"].get(str(m.get("tournamentId")), {}).get("tournamentName", ""))
+                row = dict(id=mid, h=m["competitor1Name"], a=m["competitor2Name"], t=ts*1000,
+                           s=data["sports"].get(str(m["sportId"]), {}).get("sportName", ""),
+                           lg=data["tournaments"].get(str(m.get("tournamentId")), {}).get("tournamentName", ""))
+                # Cotes du pari principal (« Résultat » 1N2 ou « Vainqueur ») et part des parieurs Winamax sur chaque issue,
+                # déjà présentes dans la page : o = [dom, (nul), ext], pc = mêmes positions en %. Comparées à Pinnacle par l'app.
+                bet = (data.get("bets") or {}).get(str(m.get("mainBetId")))
+                if bet and bet.get("betTitle") in ("Résultat", "Vainqueur") and len(bet.get("outcomes") or []) in (2, 3):
+                    oc = [str(o) for o in bet["outcomes"]]
+                    odds = [(data.get("odds") or {}).get(o) for o in oc]
+                    if all(isinstance(x, (int, float)) and x > 1 for x in odds):
+                        row["o"] = odds
+                        row["pc"] = [((data.get("outcomes") or {}).get(o) or {}).get("percentDistribution") for o in oc]
+                        row["ot"] = int(time.time())
+                rows[mid] = row
         except (ValueError, KeyError, subprocess.SubprocessError) as err:
             failed.append(sport)
             print(f"Sport {sport} indisponible : {err}", flush=True)

@@ -51,10 +51,12 @@ def sans_marge(cotes):
     return [round(x / s, 4) for x in inv]
 
 
-def pinnacle():
+def pinnacle(seulement=None):
     base = 'https://guest.api.arcadia.pinnacle.com/0.1/sports/{}/{}'
     ev = []
     for sp, nom in PIN.items():
+        if seulement and sp not in seulement:
+            continue
         try:
             M = json.loads(get(base.format(sp, 'matchups?withSpecials=false'), 'application/json'))
             P = json.loads(get(base.format(sp, 'markets/straight?primaryOnly=true&withSpecials=false'), 'application/json'))

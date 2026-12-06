@@ -697,7 +697,9 @@
     r.analyses.forEach(a => { const k = SP[a.sport] + ' · ' + App.fr.comp(a.comp); (groups[k] = groups[k] || []).push(a); });
     let html = !r.replay && App.recherche ? App.recherche.html() : '';
     const programme = App.cotes.programme(r.W.key);
-    if (programme.length) html += `<details class="sect"><summary>Programme Winamax · ${programme.length} rencontres relevées</summary>${programmeHtml(programme)}</details>`;
+    // Journée Winamax complète (tous les matchs, pronostic et comparaison au juste prix Pinnacle) : remplie par js/journee.js
+    if (App.journee && !r.replay) html += '<div id="journee-wx"></div>';
+    else if (programme.length) html += `<details class="sect"><summary>Programme Winamax · ${programme.length} rencontres relevées</summary>${programmeHtml(programme)}</details>`;
     Object.entries(groups).sort().forEach(([g, list]) => {
       html += `<div class="mgroup"><h3>${esc(g)}</h3><div class="hlist">`;
       list.forEach(a => {
@@ -1980,6 +1982,7 @@ ${App.compte.html()}
     if (state.tab === 'matches') {
       put('<div id="sports-matches"></div>' + (state.result ? renderMatches() : ''));
       App.sports.mount(view.querySelector('#sports-matches'), state.day);
+      if (App.journee && state.result) App.journee.mount(view.querySelector('#journee-wx'), state.result);
       return;
     }
     if (!state.result) {

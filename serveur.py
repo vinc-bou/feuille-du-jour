@@ -359,6 +359,14 @@ class Handler(SimpleHTTPRequestHandler):
                 req = urllib.request.Request('https://fantasy.premierleague.com/api/bootstrap-static/', headers={'User-Agent': 'Mozilla/5.0'})
                 with urllib.request.urlopen(req, timeout=40) as r:
                     return self.send_body(r.read(), 'application/json; charset=utf-8')
+            if u.path == '/api/pin':  # Pinnacle en direct : juste prix (même calcul que le Worker et outils/sources.py)
+                sp = int(q.get('sp', ['0'])[0] or 0)
+                if sp not in (29, 33, 4, 19, 18, 34, 10, 28, 27, 15):
+                    return self.send_body(b'sport', 'text/plain', 400)
+                sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'outils'))
+                import sources as _src
+                ev = [{k: v for k, v in e.items() if k in ('lg', 't', 'h', 'a', 'ml', 'c')} for e in _src.pinnacle({sp})]
+                return self.send_body(json.dumps({'made': int(time.time()), 'ev': ev}, ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8')
             if u.path == '/api/fm':  # relais FotMob (fiches équipes et joueurs)
                 path = q.get('u', [''])[0]
                 if not re.fullmatch(r'data/(search/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9}|matchDetails\?matchId=\d{1,9})', path):
