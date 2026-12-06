@@ -1,6 +1,6 @@
 {
 "day": "20261206",
-"made": 1796561004.7438476,
+"made": 1796561041.481172,
 "rec": [
 {
 "match_id": "401876377",
@@ -1533,14 +1533,29 @@
 "match_id": "api:soccer:1555438",
 "match": "Lausanne - FC Sion",
 "kickoff": 1796571000.0,
-"at": 1796541251.6274078,
+"at": 1796561041.481172,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Lausanne",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Sion",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.blueplus.ch/fr/sport",
+"https://www.livesoccertv.com/teams/switzerland/lausanne-sports/"
+],
 "other": [
 {
 "country": "Switzerland",
@@ -1548,73 +1563,78 @@
 },
 {
 "country": "Switzerland",
-"ch": "blue Sport (livestream, blue TV)"
-},
-{
-"country": "Switzerland",
 "ch": "blue Sport (blue TV app, streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://www.livesoccertv.com/competitions/switzerland/super-league/",
-"https://www.fussball-im-tv.ch/sender/blue-sport-f",
-"https://fussballgucken.info/live-fussball-schweiz",
-"https://aarau24.ch/articles/394447-so-streamst-du-die-super-league-und-challenge-league-im-ausland",
-"https://www.fussball-im-tv.ch/wettbewerbe/super-liga-suiza"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1555439",
 "match": "FC ST. Gallen - Grasshoppers",
 "kickoff": 1796571000.0,
-"at": 1796541251.6274078,
+"at": 1796561041.481172,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC ST. Gallen",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Grasshoppers",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://tipsterio.de/sportwetten-tipps/fc-st-gallen-vs-grasshopper-club-zuerich-wett-tipp-prognose-06-12-2026",
+"https://www.livesoccertv.com/match/st-gallen-vs-grasshopper/453mq"
+],
 "other": [
 {
 "country": "Switzerland",
 "ch": "blue Sport"
-},
-{
-"country": "Switzerland",
-"ch": "blue Sport (livestream, blue TV)"
-},
-{
-"country": "Switzerland",
-"ch": "blue Sport (blue TV app, streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://www.livesoccertv.com/competitions/switzerland/super-league/",
-"https://www.fussball-im-tv.ch/sender/blue-sport-f",
-"https://fussballgucken.info/live-fussball-schweiz",
-"https://aarau24.ch/articles/394447-so-streamst-du-die-super-league-und-challenge-league-im-ausland",
-"https://www.fussball-im-tv.ch/wettbewerbe/super-liga-suiza"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "api:soccer:1584098",
 "match": "Hoffenheim II - FC Saarbrücken",
 "kickoff": 1796571000.0,
-"at": 1796541251.6274078,
+"at": 1796561041.481172,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Hoffenheim II",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Saarbrücken",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.spox.com/fussball/news/Hoffenheim%20II-vs-Saarbr%C3%BCcken-heute-live-sehen-wer-zeigt-uebertraegt-das-spiel-im-tv-und-livestream/blt8f9ccd4418774f91",
+"https://www.news.de/sport/860245180/tsg-1899-hoffenheim-ii-1-fc-saarbruecken-im-live-stream-tv-uebertragung-vorbericht-und-tabelle-am-06-12-2026-in-der-3-liga-26-27/1/"
+],
 "other": [
 {
 "country": "Germany",
@@ -1625,63 +1645,46 @@
 "ch": "MagentaSport (app et streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-22-11-2026-546587.html",
-"https://www.magentasport.de/",
-"https://fussballgucken.info/team/1-fc-saarbruecken",
-"https://presseportal.de/pm/147981/6395100",
-"https://www.msv-duisburg.de/aktuelles/artikel/msvsvw-flutlicht-freitag-wedau-spielverein"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401875529",
 "match": "ADO Den Haag - Excelsior",
 "kickoff": 1796571900.0,
-"at": 1796541251.6274078,
+"at": 1796561041.481172,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "ADO Den Haag",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Excelsior",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.bet-experts.nl/nieuws/ado-den-haag-excelsior-live-gratis-kijken-06-12-2026",
+"https://www.tvvoetbal.com/wedstrijd/ado-den-haag-vs-excelsior-2026-12-06"
 ],
 "other": [
-{
-"country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 2"
-},
 {
 "country": "Netherlands",
 "ch": "ESPN"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -3730,6 +3733,155 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401885383",
+"match": "Estrela - Gil Vicente",
+"kickoff": 1796571000.0,
+"at": 1796561041.481172,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Estrela",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Gil Vicente",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://abola.pt/noticias/onde-da-a-bola-hoje-pode-ver-em-direto-na-tv-2026120519010955400",
+"https://diadejogo.pt/noticias/cf-estrela-da-amadora-gil-vicente-a-que-horas-onde-ver-2026-12-06"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885378",
+"match": "Rio Ave - Casa Pia",
+"kickoff": 1796571000.0,
+"at": 1796561041.481172,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Rio Ave",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Casa Pia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://ojogo.pt/extra/artigo/saiba-o-que-pode-acompanhar-na-televisao-no-domingo/18155973",
+"https://diadejogo.pt/noticias/rio-ave-casa-pia-ac-a-que-horas-onde-ver-2026-12-06",
+"https://www.sporttv.pt/guia"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 2"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551165",
+"match": "Spartak Varna - Botev Plovdiv",
+"kickoff": 1796571900.0,
+"at": 1796561041.481172,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Spartak Varna",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Botev Plovdiv",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://football24.bg/novina/spartak-varna-botev-plovdiv-na-zhivo-kade-da-gledame-po-tv-chas-rezultat-i-prognoza-1000001876/",
+"https://www.tribunasofia.bg/%D0%BC%D0%B0%D1%87%D0%BE%D0%B2%D0%B5%D1%82%D0%B5-%D0%BF%D0%BE-%D1%82%D0%B2-%D0%B4%D0%BD%D0%B5%D1%81-6-%D0%B4%D0%B5%D0%BA%D0%B5%D0%BC%D0%B2%D1%80%D0%B8-2026-%D0%B3%D0%BE%D0%"
+],
+"other": [
+{
+"country": "Bulgaria",
+"ch": "Diema Sport"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551907",
+"match": "Den Bosch - Jong Ajax",
+"kickoff": 1796571900.0,
+"at": 1796561041.481172,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Den Bosch",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Jong Ajax",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.bet-experts.nl/nieuws/fc-den-bosch-jong-ajax-live-gratis-kijken-06-12-2026",
+"https://news.bet365.nl/nl-nl/article/fc-den-bosch-jong-ajax-waar-te-zien-mogelijke-opstellingen-tips-en-teamnieuws/2026120413191752441"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN"
+}
+],
+"comp": false,
 "match": true
 }
 }
