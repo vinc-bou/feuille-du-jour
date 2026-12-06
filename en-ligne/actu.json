@@ -1,6 +1,6 @@
 {
 "day": "20261206",
-"made": 1796561163.4910796,
+"made": 1796561203.9572794,
 "rec": [
 {
 "match_id": "401876377",
@@ -1954,7 +1954,7 @@
 "match_id": "api:soccer:1603627",
 "match": "AEL - Apollon Limassol",
 "kickoff": 1796576400.0,
-"at": 1796561163.4910796,
+"at": 1796561203.9572794,
 "src": "actu",
 "sides": {
 "h": {
@@ -1973,22 +1973,18 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://gipedo.politis.com.cy/tv/1079088/kyriakh-me-ta-vlemmata-sto-lemesiano-to-tileoptiko-menou-tis-kiriakis-0612",
+"https://www.kingbet.com.cy/programma-tv/"
+],
 "other": [
 {
 "country": "Cyprus",
-"ch": "Cytavision Sports 2"
-},
-{
-"country": "Cyprus",
-"ch": "CytavisionGo (streaming)"
+"ch": "Cytavision Sports 1"
 }
 ],
-"sources": [
-"https://gipedo.politis.com.cy/tv/1075353/oi-metadoseis-simera-paraskefi-2711",
-"https://epg.cyta.com.cy",
-"https://www.cyta.com.cy/multiview/en"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2108,29 +2104,42 @@
 "match_id": "api:soccer:1565324",
 "match": "Petrolul Ploiesti - Universitatea Craiova",
 "kickoff": 1796580000.0,
-"at": 1796541251.6274078,
+"at": 1796561203.9572794,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Petrolul Ploiesti",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Universitatea Craiova",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.digisport.ro/fotbal/liga-1/petrolul-universitatea-craiova-duminica-live-video-2000-dgs-1-oltenii-sunt-de-neoprit-in-superliga-4642423",
+"https://trumedia.ro/sport/programul-meciurilor-fotbal-6-decembrie/",
+"https://www.impact.ro/ponturi-pariuri-petrolul-ploiesti-universitatea-craiova-cote-superliga-588138.html"
+],
 "other": [
 {
 "country": "Romania",
-"ch": "Digi Sport"
+"ch": "Digi Sport 1"
 },
 {
 "country": "Romania",
-"ch": "Prima Sport"
+"ch": "Prima Sport 1"
 }
 ],
-"sources": [
-"https://infocons.ro/incepe-superliga-2026-2027-programul-complet-al-meciurilor-echipele-si-cele-mai-asteptate-derby-uri/",
-"https://newsweek.ro/sport/unde-se-vad-meciurile-de-fotbal-din-liga-1-de-anul-viitor-s-au-platit-peste-100-milioane-eur"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2167,29 +2176,38 @@
 "match_id": "api:soccer:1559211",
 "match": "RSC Anderlecht II - Dender",
 "kickoff": 1796580900.0,
-"at": 1796541251.6274078,
+"at": 1796561203.9572794,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "RSC Anderlecht II",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dender",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.proleague.be/nieuws/alle-wedstrijden-van-de-challenger-pro-league-live-en-exclusief-in-de-app-van-dazn",
+"https://en.wikipedia.org/wiki/Challenger_Pro_League"
+],
 "other": [
-{
-"country": "Belgium",
-"ch": "DAZN"
-},
 {
 "country": "Belgium",
 "ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.proleague.be/fr/informations/tous-les-matches-de-challenger-pro-league-en-direct-et-en-exclusivite-sur-lapp-dazn",
-"https://www.dazn.com/fr-BE/home/1qsonc8kpd1351clqiow3ojgzd/a0axmsi60igqyrw0loed1j05v"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -4642,6 +4660,113 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1611470",
+"match": "JS Kabylie - Ben Aknoun",
+"kickoff": 1796580000.0,
+"at": 1796561203.9572794,
+"src": "actu",
+"sides": {
+"h": {
+"team": "JS Kabylie",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Ben Aknoun",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"JS Kabylie Ben Aknoun 6 décembre 2026 Ligue 1 Algérie chaîne TV diffusion",
+"fennecfootball ES Ben Aknoun JSK où voir le match en direct",
+"JSK Ben Aknoun dimanche 6 décembre Hocine Aït Ahmed match en direct Canal Algérie TV Web Sport",
+"JS Kabylie Ben Aknoun ENTV diffusion match 12e journée Ligue 1 Mobilis",
+"برنامج مباريات اليوم الأحد 6 ديسمبر 2026 شبيبة القبائل بن عكنون القناة الناقلة"
+]
+}
+},
+{
+"match_id": "401843505",
+"match": "Hamarkameratene - Sandefjord",
+"kickoff": 1796580900.0,
+"at": 1796561203.9572794,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hamarkameratene",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sandefjord",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.eliteserien.no/",
+"https://www.hamkam.no/terminliste",
+"https://www.tvkampen.com/sport/fotball/eliteserien-runde-29-2026/"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1555563",
+"match": "Beitar Jerusalem - Hapoel Beer Sheva",
+"kickoff": 1796581800.0,
+"at": 1796561203.9572794,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Beitar Jerusalem",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hapoel Beer Sheva",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livegames.co.il/broadcastspage.aspx",
+"https://www.sport5.co.il/liga.aspx?FolderID=1639"
+],
+"other": [
+{
+"country": "Israel",
+"ch": "Sport 5"
+}
+],
+"comp": false,
 "match": true
 }
 }
