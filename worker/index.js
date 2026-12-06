@@ -419,9 +419,13 @@ const MB_SPORT = { 29: '15', 33: '9', 4: '4', 19: '6', 18: '1326054153540017', 3
 const MB_1N2 = new Set([29, 19, 27, 18]);
 async function bourseLive(sp) {
   const made = Math.floor(Date.now() / 1000), fin = Date.now() + 36 * 3600e3;
+  let st = 0;
   const d = await fetch(`https://api.matchbook.com/edge/rest/events?sport-ids=${MB_SPORT[sp]}&states=open&per-page=500&include-prices=true&price-depth=1&market-types=one_x_two,money_line&before=${fin}`,
-    { headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' }, cf: { cacheTtl: 180, cacheEverything: true } }).then(r => r.ok ? r.json() : null).catch(() => null);
-  if (!d || !Array.isArray(d.events)) return { made, ev: [], err: 'bourse indisponible' };
+    { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36', Accept: 'application/json',
+      'Accept-Language': 'en-GB,en;q=0.9', Referer: 'https://www.matchbook.com/', Origin: 'https://www.matchbook.com' },
+      cf: { cacheTtlByStatus: { '200-299': 180, '300-599': 0 }, cacheEverything: true } })
+    .then(r => { st = r.status; return r.ok ? r.json() : null; }).catch(e => { st = String(e).slice(0, 80); return null; });
+  if (!d || !Array.isArray(d.events)) return { made, ev: [], err: `bourse indisponible (${st})` };
   const ev = [];
   for (const e of d.events) {
     if (e['in-running-flag']) continue;
