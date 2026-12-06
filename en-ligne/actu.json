@@ -1,6 +1,6 @@
 {
 "day": "20261206",
-"made": 1796570122.1748087,
+"made": 1796570194.0470548,
 "rec": [
 {
 "match_id": "401876377",
@@ -2214,7 +2214,7 @@
 "match_id": "api:soccer:1584094",
 "match": "Alemannia Aachen - Havelse",
 "kickoff": 1796581800.0,
-"at": 1796570122.1748087,
+"at": 1796570194.0470548,
 "src": "actu",
 "sides": {
 "h": {
@@ -2255,62 +2255,106 @@
 "match_id": "401874995",
 "match": "Milan - Parma",
 "kickoff": 1796586300.0,
-"at": 1796570122.1748087,
+"at": 1796570194.0470548,
 "src": "actu",
 "sides": {
 "h": {
 "team": "Milan",
-"out": [],
+"out": [
+{
+"pn": "Mario Gila",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au tendon",
+"pos": "D",
+"start": 0.85
+},
+{
+"pn": "Matteo Gabbia",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": "D",
+"start": 0.08
+},
+{
+"pn": "Ruben Loftus-Cheek",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": "M",
+"start": 0.23
+}
+],
 "changes": null
 },
 "a": {
 "team": "Parma",
-"out": [],
+"out": [
+{
+"pn": "Romero",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": null,
+"start": null
+},
+{
+"pn": "Britschgi",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": null,
+"start": null
+},
+{
+"pn": "Drobnič",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": "D",
+"start": 0.38
+}
+],
 "changes": null
 }
 },
-"players": {},
-"notes": [],
-"sources": [],
+"players": {
+"Mario Gila": "Absent",
+"Matteo Gabbia": "Absent",
+"Ruben Loftus-Cheek": "Absent",
+"Romero": "Absent",
+"Britschgi": "Absent",
+"Drobnič": "Absent"
+},
+"notes": [
+"Milan, 3e avec 30 points, peut rejoindre la Roma en cas de victoire ; Parma, 19e avec 8 points, reste sur trois défaites de rang (10 buts encaissés)."
+],
+"sources": [
+"https://acmilan.com/it/news/articoli/serie-a/2026-12-06/milan-parma-match-preview",
+"https://football-italia.net/serie-a-milan-parma-probable-line-ups-watch-tv/"
+],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.fantacalcio.it/news/calcio-italia/04_12_2026/milan-parma-orario-e-dove-vederla-in-tv-e-streaming-501575",
+"https://acmilan.com/it/news/articoli/serie-a/2026-12-06/milan-parma-match-preview"
 ],
 "other": [
 {
 "country": "Italy",
 "ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401882784",
 "match": "Atlético - Betis",
 "kickoff": 1796587200.0,
-"at": 1796570122.1748087,
+"at": 1796570194.0470548,
 "src": "actu",
 "sides": {
 "h": {
@@ -2380,7 +2424,7 @@
 "match_id": "2026020476",
 "match": "Penguins - Sharks",
 "kickoff": 1796587200.0,
-"at": 1796570122.1748087,
+"at": 1796570194.0470548,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4771,7 +4815,7 @@
 "match_id": "api:soccer:1639842",
 "match": "Deportivo Cuenca - Delfin SC",
 "kickoff": 1796583600.0,
-"at": 1796570122.1748087,
+"at": 1796570194.0470548,
 "src": "actu",
 "sides": {
 "h": {
@@ -4812,7 +4856,7 @@
 "match_id": "api:soccer:1639844",
 "match": "Tecnico Universitario - Orense SC",
 "kickoff": 1796583600.0,
-"at": 1796570122.1748087,
+"at": 1796570194.0470548,
 "src": "actu",
 "sides": {
 "h": {
@@ -4853,7 +4897,7 @@
 "match_id": "api:soccer:1649553",
 "match": "Gremio - Palmeiras",
 "kickoff": 1796583600.0,
-"at": 1796570122.1748087,
+"at": 1796570194.0470548,
 "src": "actu",
 "sides": {
 "h": {
@@ -4911,7 +4955,7 @@
 "match_id": "401876383",
 "match": "Marseille - Nice",
 "kickoff": 1796586300.0,
-"at": 1796570122.1748087,
+"at": 1796570194.0470548,
 "src": "actu",
 "sides": {
 "h": {
@@ -4937,6 +4981,139 @@
 "sources": [
 "https://news.footeo.com/2026/12/06/om-nice-a-quelle-heure-et-sur-quelle-chaine-voir-le-derby-du-sud-19391",
 "https://www.molotov.tv/actu-tv/news-sport/news-football/ou-regarder-om-nice-streaming-ligue-1-2026-6642/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401885380",
+"match": "FC Famalicao - Académico",
+"kickoff": 1796589000.0,
+"at": 1796570194.0470548,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Famalicao",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Académico",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://diadejogo.pt/noticias/famalicao-academico-de-viseu-a-que-horas-onde-ver-2026-12-06",
+"https://www.ojogo.pt/extra/artigo/saiba-o-que-pode-acompanhar-na-televisao-no-domingo/18155973"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1505579",
+"match": "Cobresal - Colo Colo",
+"kickoff": 1796590800.0,
+"at": 1796570194.0470548,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Cobresal",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Colo Colo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Dernière journée de la Liga de Primera 2026."
+],
+"sources": [
+"https://www.radioagricultura.cl/deportes/colo-colo-vs-cobresal-a-que-hora-juegan-y-donde-ver-en-vivo-por-tv-y-online_20261206/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://tntsports.cl/nacional/cobresal-vs-colo-colo-liga-de-primera-cuando-donde-a-que-hora-quien-transmite-senales-20261204-0013.html",
+"https://www.radioagricultura.cl/deportes/colo-colo-vs-cobresal-a-que-hora-juegan-y-donde-ver-en-vivo-por-tv-y-online_20261206/"
+],
+"other": [
+{
+"country": "Chile",
+"ch": "TNT Sports Premium"
+},
+{
+"country": "Chile",
+"ch": "HBO Max (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1505583",
+"match": "O'Higgins - Coquimbo Unido",
+"kickoff": 1796590800.0,
+"at": 1796570194.0470548,
+"src": "actu",
+"sides": {
+"h": {
+"team": "O'Higgins",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Coquimbo Unido",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"O'Higgins joue sa permanence lors de la dernière journée."
+],
+"sources": [
+"https://duplos.cl/dato-util/ohiggins-se-juega-la-permanencia-ante-coquimbo-unido-cuando-ver-el-partido-gratis-por-television/290031/2026/12/04/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.radioagricultura.cl/deportes/ohiggins-vs-coquimbo-unido-horario-y-donde-ver-en-vivo-el-partido-por-la-liga-de-primera-2026_20261203/",
+"https://www.encancha.cl/futbol-chileno/primera/2026/12/3/el-partido-clave-por-el-descenso-en-primera-que-ira-por-tv-abierta-327603.html"
+],
+"other": [
+{
+"country": "Chile",
+"ch": "Canal 13 (T13 En Vivo)"
+},
+{
+"country": "Chile",
+"ch": "13Go (streaming)"
+},
+{
+"country": "Chile",
+"ch": "HBO Max (streaming)"
+}
 ],
 "comp": false,
 "stream_ok": true,
