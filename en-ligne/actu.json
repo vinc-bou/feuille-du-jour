@@ -1,6 +1,6 @@
 {
 "day": "20261206",
-"made": 1796541325.21921,
+"made": 1796560972.1338036,
 "rec": [
 {
 "match_id": "401876377",
@@ -858,25 +858,42 @@
 "match_id": "api:soccer:1558298",
 "match": "Ruch Chorzów - Puszcza Niepołomice",
 "kickoff": 1796563800.0,
-"at": 1796541251.6274078,
+"at": 1796560972.1338036,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Ruch Chorzów",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Puszcza Niepołomice",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.mecze24.pl/transmisje/ruch-chorzow-puszcza-niepolomice-gdzie-ogladac-mecz-06-12-2026",
+"https://sport.tvp.pl/96796945/ruch-chorzow-puszcza-niepolomice-na-zywo-transmisja-online-meczu-betclic-1-ligi-live-stream-6122026-gdzie-ogladac"
+],
 "other": [
 {
 "country": "Poland",
-"ch": "sport.tvp.pl / TVP Sport (streaming)"
+"ch": "TVP Polonia"
+},
+{
+"country": "Poland",
+"ch": "TVP Sport (sport.tvp.pl, streaming)"
 }
 ],
-"sources": [
-"https://www.meczyki.pl/newsy/pilka-nozna/betclic-1-liga-2026-27-gdzie-ogladac-transmisje-za-darmo-na-zywo/308611",
-"https://hdtvpolska.com/setki-meczow-polskich-lig-za-darmo-tvp-rozpoczyna-wielkie-transmisje/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -948,7 +965,7 @@
 "match_id": "186881",
 "match": "Aliona Falei - Clara Burel",
 "kickoff": 1796565600.0,
-"at": 1796541251.6274078,
+"at": 1796560972.1338036,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -956,22 +973,18 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/2056/angers-125/2026/live"
+],
 "other": [
-{
-"country": "Worldwide",
-"ch": "WTA Unlocked (125Live)"
-},
 {
 "country": "Worldwide",
 "ch": "125Live (streaming)"
 }
 ],
-"sources": [
-"https://www.wtatennis.com/streaming",
-"https://www.wtatennis.com/where-to-watch-tennis",
-"https://www.wtatennis.com/tournaments/2056/open-angers-loire-tr-laz/2026"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1071,25 +1084,38 @@
 "match_id": "api:soccer:1551390",
 "match": "FC Fredericia - Hvidovre",
 "kickoff": 1796565600.0,
-"at": 1796541251.6274078,
+"at": 1796560972.1338036,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Fredericia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hvidovre",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tvsporten.dk/program/fc-fredericia-hvidovre-if-1901327",
+"https://oddsekspert.dk/fodbold-i-tv/"
+],
 "other": [
 {
 "country": "Denmark",
-"ch": "Viaplay"
+"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://www.svgeurope.org/blog/news-roundup/viaplay-group-extends-danish-3f-superliga-football-rights-to-2030/",
-"https://www.sportbusiness.com/news/nent-to-stream-all-danish-1st-division-matches-on-viaplay/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3290,6 +3316,202 @@
 "https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-06-12-2026-548104.html",
 "https://www.matchaujourdhui.fr/",
 "https://www.programmetv-foot.fr/ce-weekend"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1560296",
+"match": "Zalaegerszegi TE - Gyori ETO FC",
+"kickoff": 1796562900.0,
+"at": 1796560972.1338036,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Zalaegerszegi TE",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Gyori ETO FC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://meccsma.hu/bajnoksag/nb1",
+"https://www.sportfogadas.org/elozetesek/zalaegerszeg-gyor-az-iden-mar-harmadjara-csapnak-ossze"
+],
+"other": [
+{
+"country": "Hungary",
+"ch": "M4 Sport+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401843501",
+"match": "Sarpsborg FK - SK Brann",
+"kickoff": 1796563800.0,
+"at": 1796560972.1338036,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sarpsborg FK",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "SK Brann",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvkampen.com/sport/fotball/sarpsborg-08-brann-tv-6desember/",
+"https://info.tv2.no/info/artikkel/sendeskjema"
+],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2 Sport 1"
+},
+{
+"country": "Norway",
+"ch": "TV 2 Play (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551909",
+"match": "Heracles - Emmen",
+"kickoff": 1796563800.0,
+"at": 1796560972.1338036,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Heracles",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Emmen",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://waaroptv.nl/wedstrijd/heracles-fc-emmen-6-december-2026/",
+"https://www.tvgids.nl/sport/keuken-kampioen-divisie-heracles-fc-emmen",
+"https://www.ziggo.nl/entertainment/sport/voetbal/keuken-kampioen-divisie"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 2"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN (app / Watch ESPN, streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551914",
+"match": "FC Eindhoven - Roda",
+"kickoff": 1796563800.0,
+"at": 1796560972.1338036,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Eindhoven",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Roda",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.voetbalzone.nl/nieuws/waar-je-Eindhoven-vs-Roda%20JC-kunt-kijken-tv-zender-online-livestream-aanvangstijdstip-en-recente-vorm-van-beide-teams/blt4229cfb21cbb765b",
+"https://www.ziggo.nl/entertainment/sport/voetbal/keuken-kampioen-divisie"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1548576",
+"match": "NK Varazdin - HNK Gorica",
+"kickoff": 1796565600.0,
+"at": 1796560972.1338036,
+"src": "actu",
+"sides": {
+"h": {
+"team": "NK Varazdin",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "HNK Gorica",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.zgportal.com/sport/nogomet-varazdin-i-gorica-igrat-ce-susret-16-kola-hnl-a-u-nedjelju-6-prosinca-2026-godine-gdje-gledati-prijenos-uzivo/",
+"https://www.svijetkladjenja.com/najave-utakmica/varazdin-gorica-prognoza-hnl/"
+],
+"other": [
+{
+"country": "Croatia",
+"ch": "MAX Sport 1"
+}
 ],
 "comp": false,
 "match": true
