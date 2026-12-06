@@ -364,16 +364,37 @@ async function repoFile(path, env, ctx) {
   const ck = new Request(`https://cache.local/${CACHE_REV}/${path}`);
   const hit = await cache.match(ck);
   if (hit) return hit;
-  const r = await fetch(`${GH}/repos/${REPO}/contents/${path}?ref=main`, {
-    headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'L-Analyste-worker' },
-  });
-  if (!r.ok) return new Response('Introuvable', { status: r.status === 404 ? 404 : 502 });
+  // dernière bonne copie, resservie si GitHub ne répond pas (sinon un seul fichier raté = app plantée)
+  const sk = new Request(`https://cache.local/secours/${path}`);
+  let r = null, st = 0;
+  // à l'ouverture, ~50 fichiers sont demandés d'un coup : GitHub en refuse parfois un (surcharge) → on réessaie
+  for (let i = 0; i < 3 && !r; i++) {
+    if (i) await new Promise(s => setTimeout(s, 400 * i + Math.random() * 400));
+    const x = await fetch(`${GH}/repos/${REPO}/contents/${path}?ref=main`, {
+      headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'L-Analyste-worker' },
+    }).catch(() => null);
+    st = x ? x.status : 0;
+    if (st === 404) return new Response('Introuvable', { status: 404 });
+    if (x && x.ok) r = x;
+  }
+  if (!r) {
+    const old = await cache.match(sk);
+    // jamais gardée par le navigateur : la vraie version reviendra au prochain chargement
+    if (old) return new Response(old.body, { headers: { 'Content-Type': old.headers.get('Content-Type'), 'Cache-Control': 'no-store' } });
+    return new Response(`Indisponible (GitHub ${st || 'injoignable'})`, { status: 502 });
+  }
   const ext = path.split('.').pop();
   // données : 60 s en cache ; fichiers de l'app : 10 min (ils sont versionnés ?v=…)
-  const ttl = path.startsWith('en-ligne/') ? 60 : path === 'index.html' ? 60 : 600;
-  const res = new Response(r.body, { headers: { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': `private, max-age=${Math.min(ttl, 60)}` } });
-  ctx.waitUntil(cache.put(ck, new Response(res.clone().body, { headers: { ...Object.fromEntries(res.headers), 'Cache-Control': `max-age=${ttl}` } })));
-  return res;
+  const data = path.startsWith('en-ligne/');
+  const ttl = data ? 60 : path === 'index.html' ? 60 : 600;
+  const body = await r.arrayBuffer();
+  const type = TYPES[ext] || 'application/octet-stream';
+  ctx.waitUntil(Promise.all([
+    cache.put(ck, new Response(body, { headers: { 'Content-Type': type, 'Cache-Control': `max-age=${ttl}` } })),
+    // copie de secours : 1 h pour les données (jamais de vieilles cotes), 7 jours pour les fichiers de l'app
+    cache.put(sk, new Response(body, { headers: { 'Content-Type': type, 'Cache-Control': `max-age=${data ? 3600 : 604800}` } })),
+  ]));
+  return new Response(body, { headers: { 'Content-Type': type, 'Cache-Control': `private, max-age=${Math.min(ttl, 60)}` } });
 }
 
 /* ---------- Déclenchement des tâches GitHub ---------- */

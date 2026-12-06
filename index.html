@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>window.__rate=[];addEventListener('error',function(e){var t=e.target,u=t&&(t.src||t.href)||'';if(t&&(t.tagName==='SCRIPT'||t.tagName==='LINK')&&u.indexOf(location.origin)===0)__rate.push(u)},true)</script>
   <link rel="stylesheet" href="css/style.css?v=133">
   <link rel="stylesheet" href="css/ivoire.css?v=38">
   <link rel="stylesheet" href="css/mobile.css?v=6">
@@ -143,6 +144,10 @@
   <script src="js/sources.js?v=9"></script>
   <script src="js/tri.js?v=1"></script>
   <script src="js/fiche.js?v=22"></script>
+  <script>
+    // un fichier de l'app n'a pas pu être chargé (serveur en ligne débordé) : on recharge une fois au lieu de rester planté
+    (function () { try { var k = 'fdj-recharge'; if (window.__rate.length && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); location.reload(); } else sessionStorage.removeItem(k); } catch (e) {} })();
+  </script>
   <script>
     // Horloge de l'en-tête façon afficheur LED 7 segments (heure de l'appareil)
     (function () {
