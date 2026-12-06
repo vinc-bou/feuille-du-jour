@@ -106,7 +106,7 @@
 ## Sources écartées (06/11) : API-Football blessés/entraîneurs : proposé, non intégré. Sackmann arrêté 25/06/2026, TML incomplet, ClubElo en panne. Recherche 06/12 : Polymarket bloqué en France (FAI), Betfair 403 depuis la France, Smarkets peu liquide, ClubElo et Understat toujours HS, API-Sports gratuit = saisons anciennes seulement, Highlightly (volley/hand/rugby, 100 req/j) exige un compte, ESPN rugby OK (non branché : Pinnacle suffit).
 ## Limites connues / à faire
 - Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
-  ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles.
+  ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles. ÉTUDE 06/12 (football-data, 53 777 matchs, 20 champ., 2019-2026, Bet365 2-3 j avant → coup d'envoi) : la baisse annonce bien plus de victoires que la cote de départ, mais la cote finale a tout absorbé (gagnés = proba finale ±1 pt) ; jouer après une baisse : −8 à −13 % (stable −6 %), avant la baisse : +2 à +7 % ; cote qui monte = l'équipe gagne moins que prévu (pas un « avantage qui grandit »). Méthode cote > juste prix Pinnacle au coup d'envoi : ≈ +0,3 % sur 7 700 paris.
 - FAIT (09/11) passage privé : Worker « analyste » (worker/, worker.yml) sert le dépôt privé, crons compos/cotes, KV
   analyste-donnees. Comptes : admin vinc + APP_PASSWORD, autres en KV (u:id PBKDF2), données d:id (backup.js sync),
   js/compte.js (Réglages, admin voit paris Joué via /api/joues). Pages coupé, compos cron 2 h. Surveiller minutes Actions.
