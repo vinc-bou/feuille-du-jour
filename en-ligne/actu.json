@@ -1,6 +1,6 @@
 {
 "day": "20261206",
-"made": 1796561085.0990574,
+"made": 1796561131.4276242,
 "rec": [
 {
 "match_id": "401876377",
@@ -1771,23 +1771,44 @@
 "match_id": "401884710",
 "match": "Elversberg - Stuttgart",
 "kickoff": 1796574600.0,
-"at": 1796541251.6274078,
+"at": 1796561131.4276242,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Elversberg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Stuttgart",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports"
-],
-"other": [],
 "sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://stuttgart.t-online.de/region/stuttgart/id_101559242/vfb-stuttgart-in-elversberg-live-wo-das-spiel-heute-im-tv-und-stream-laeuft.html"
 ],
-"comp": true
+"tv": {
+"fr": [],
+"sources": [
+"https://www.dazn.com/de-DE/news/fussball/dazn-oder-sky-wo-laeuft-elversberg-gegen-vfb-stuttgart-heute-bundesliga/1t9xie6yneugv1xizmzpln9zoh",
+"https://stuttgart.t-online.de/region/stuttgart/id_101559242/vfb-stuttgart-in-elversberg-live-wo-das-spiel-heute-im-tv-und-stream-laeuft.html"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "DAZN 1"
+},
+{
+"country": "Germany",
+"ch": "DAZN (app et site)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1819,51 +1840,40 @@
 "match_id": "401875006",
 "match": "Juventus - Udinese",
 "kickoff": 1796576400.0,
-"at": 1796541251.6274078,
+"at": 1796561131.4276242,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Juventus",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Udinese",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"DAZN",
-"DAZN (streaming)"
-],
-"other": [
-{
-"country": "Italy",
-"ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
-}
+"DAZN"
 ],
 "sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
+"https://tv-sports.fr/foot/juventus-turin-udinese-serie-a-e4496916/",
+"https://www.alsasports.fr/football/juventus-udinese-heure-chaine-tv/88802/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "api:basketball:509375",
 "match": "Bayern - Bonn",
 "kickoff": 1796576400.0,
-"at": 1796541251.6274078,
+"at": 1796561131.4276242,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1871,23 +1881,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.news.de/sport/860246650/fc-bayern-muenchen-basketball-telekom-baskets-bonn-bbl-livestream-basketball-bundesliga-am-06-12-2026-in-muenchen-anfahrt-und-tickets/1/",
+"https://www.telekom-baskets-bonn.de/team/spielplan"
+],
 "other": [
-{
-"country": "Germany",
-"ch": "Dyn"
-},
 {
 "country": "Germany",
 "ch": "Dyn (streaming)"
 }
 ],
-"sources": [
-"https://www.news.de/sport/860031248/niners-chemnitz-phoenix-hagen-bbl-livestream-basketball-bundesliga-am-27-09-2026-in-chemnitz-anfahrt-und-tickets/1/",
-"https://www.horizont.net/medien/nachrichten/basketball-bundesliga-und-pokal-laufen-in-der-neuen-saison-beim-sportsender-dyn-214818",
-"https://easycredit-bbl.de/de/",
-"https://www.news.de/sport/860031236/telekom-baskets-bonn-syntainics-mbc-bbl-livestream-basketball-bundesliga-am-27-09-2026-in-bonn-anfahrt-und-tickets/1/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -4040,12 +4046,28 @@
 "match_id": "api:handball:195032",
 "match": "Lemgo - Bergischer",
 "kickoff": 1796572800.0,
-"at": 1796561085.0990574,
+"at": 1796561131.4276242,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sport.de/handball/heute-live/",
+"https://ran.joyn.de/sports/handball/hbl/handball-bundesliga-heute-live-tbv-lemgo-lippe-vs-sg-flensburg-handewitt-hbl-topspiele-im-livestream-86539"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "Dyn (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
 },
 {
 "match_id": "api:soccer:1585850",
@@ -4163,6 +4185,215 @@
 "sources": [
 "https://news.footeo.com/2026/12/06/rennes-brest-a-quelle-heure-et-sur-quelle-chaine-voir-le-derby-breton-19406",
 "https://www.goal.com/fr/news/diffusion-rennes-v-brest-chaine-tv/bltd282ecea081700a2"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879209",
+"match": "Spurs - Arsenal",
+"kickoff": 1796574600.0,
+"at": 1796561131.4276242,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Spurs",
+"out": [
+{
+"pn": "Xavi Simons",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Wilson Odobert",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Mathys Tel",
+"st": "Absent",
+"share": 0.0776,
+"raison": "blessure",
+"pos": "F",
+"start": 0.46
+},
+{
+"pn": "Mykhaylo Mudryk",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Savio",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.31
+}
+],
+"changes": null
+},
+"a": {
+"team": "Arsenal",
+"out": [
+{
+"pn": "Bukayo Saka",
+"st": "Absent",
+"share": 0.1115,
+"raison": "blessure",
+"pos": "F",
+"start": 0.54
+},
+{
+"pn": "Martin Zubimendi",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Xavi Simons": "Absent",
+"Wilson Odobert": "Absent",
+"Mathys Tel": "Absent",
+"Mykhaylo Mudryk": "Absent",
+"Savio": "Absent",
+"Bukayo Saka": "Absent",
+"Martin Zubimendi": "Absent"
+},
+"notes": [
+"Derby du nord de Londres : Arsenal, leader, reste sur quatre matchs sans victoire (nuls à Brentford et face à Manchester City) ; Tottenham, tenu en échec 1-1 par Fulham le 3 décembre, a perdu ses quat"
+],
+"sources": [
+"https://www.goal.com/en-gb/news/tottenham-hotspur-v-arsenal-preview-team-news-injury-latest/bltccb995142b57b05b"
+],
+"tv": {
+"fr": [
+"Canal+",
+"Canal+ Foot"
+],
+"sources": [
+"https://news.footeo.com/2026/12/06/tottenham-arsenal-a-quelle-heure-et-sur-quelle-chaine-voir-le-derby-du-nord-de-londres-19408",
+"https://tv-sports.fr/foot/tottenham-arsenal-premier-league-e4506610/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1553248",
+"match": "Piast Gliwice - Jagiellonia",
+"kickoff": 1796574600.0,
+"at": 1796561131.4276242,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Piast Gliwice",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Jagiellonia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.mecze24.pl/transmisje/piast-gliwice-jagiellonia-bialystok-gdzie-obejrzec-transmisja-tv-i-online-kiedy-mecz-06-12-2026",
+"https://pilkarskiswiat.com/piast-gliwice-jagiellonia-bialystok-gdzie-obejrzec-transmisja-06-12-2026/"
+],
+"other": [
+{
+"country": "Poland",
+"ch": "Canal+ Sport 3"
+},
+{
+"country": "Poland",
+"ch": "Canal+ Online (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1558055",
+"match": "Celje - Bravo",
+"kickoff": 1796574600.0,
+"at": 1796561131.4276242,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Celje",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bravo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-celje-bravo-431573",
+"https://www.footaz.net/match/celje-vs-bravo/"
+],
+"other": [
+{
+"country": "Slovenia",
+"ch": "Sportklub 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:volleyball:208901",
+"match": "Wroclaw W - Rzeszow W",
+"kickoff": 1796576400.0,
+"at": 1796561131.4276242,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.podkarpacielive.pl/pl/wydarzenia/66220,volleywroclaw---ks-developres-rzeszow-wicemistrzynie-polski-utrzymaja-perfekcyjny-bilans",
+"https://www.tauronligakobiet.pl/games/action/show/id/1105048.html"
+],
+"other": [
+{
+"country": "Poland",
+"ch": "Polsat Sport 1"
+}
 ],
 "comp": false,
 "match": true
