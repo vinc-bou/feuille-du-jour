@@ -1,6 +1,6 @@
 {
 "day": "20261206",
-"made": 1796561203.9572794,
+"made": 1796570122.1748087,
 "rec": [
 {
 "match_id": "401876377",
@@ -2214,42 +2214,61 @@
 "match_id": "api:soccer:1584094",
 "match": "Alemannia Aachen - Havelse",
 "kickoff": 1796581800.0,
-"at": 1796541251.6274078,
+"at": 1796570122.1748087,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Alemannia Aachen",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Havelse",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Aachen (4e) sur deux victoires de suite, dernier match à domicile de l'année ; Havelse est dernier après sa défaite contre Hansa Rostock."
+],
+"sources": [
+"https://www.beloud.com/news/151013972"
+],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.beloud.com/news/151013972",
+"https://www.presseportal.de/pm/147981/6404397"
+],
 "other": [
 {
 "country": "Germany",
 "ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (app et streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-22-11-2026-546587.html",
-"https://www.magentasport.de/",
-"https://fussballgucken.info/team/1-fc-saarbruecken",
-"https://presseportal.de/pm/147981/6395100",
-"https://www.msv-duisburg.de/aktuelles/artikel/msvsvw-flutlicht-freitag-wedau-spielverein"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401874995",
 "match": "Milan - Parma",
 "kickoff": 1796586300.0,
-"at": 1796541251.6274078,
+"at": 1796570122.1748087,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Milan",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Parma",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -2291,126 +2310,104 @@
 "match_id": "401882784",
 "match": "Atlético - Betis",
 "kickoff": 1796587200.0,
-"at": 1796541251.6274078,
+"at": 1796570122.1748087,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Atlético",
+"out": [
+{
+"pn": "Alexander Sørloth",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Ademola Lookman",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.6
+},
+{
+"pn": "Cristian Romero",
+"st": "Incertain",
+"share": 0,
+"raison": "pas encore remis",
+"pos": "D",
+"start": 0.33
+}
+],
+"changes": null
+},
+"a": {
+"team": "Betis",
+"out": [],
+"changes": 4
+}
+},
+"players": {
+"Alexander Sørloth": "Absent",
+"Ademola Lookman": "Absent",
+"Cristian Romero": "Incertain"
+},
+"notes": [
+"L'Atlético, 3e, vient de s'incliner 2-1 contre Barcelone ; le Betis, battu par Rayo, joue la Ligue des champions mercredi et Pellegrini pourrait faire tourner."
+],
+"sources": [
+"https://www.comuniate.com/noticias/39469/atletico-betis-previa-alineaciones-probables-y-consejos-fantasy-jornada-15-de-laliga"
+],
 "tv": {
-"fr": [
-"DAZN",
-"Disney+"
+"fr": [],
+"sources": [
+"https://www.eldebate.com/deportes/futbol/la-liga/20261204/atletico-madrid-real-betis-horario-donde-ver-tv-jornada-15-laliga-ea-sports_488826.html",
+"https://mundobetis.com/2026/12/03/atletico-de-madrid-betis-horario-y-donde-ver-el-partido-de-liga-por-tv/"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
+"ch": "M+ LaLiga (Movistar Plus+)"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "2026020476",
 "match": "Penguins - Sharks",
 "kickoff": 1796587200.0,
-"at": 1796541251.6274078,
+"at": 1796570122.1748087,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.fubo.tv/news/nhl/san-jose-sharks-at-pittsburgh-penguins-where-to-watch-stream-info-tv-channel-and-live-updates-december-06-2026/",
+"https://www.directv.com/insider/pittsburgh-penguins-vs-san-jose-sharks/"
 ],
 "other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
 {
 "country": "United States",
 "ch": "NHL Network"
 },
 {
-"country": "Canada",
-"ch": "TSN4"
+"country": "United States",
+"ch": "SportsNet Pittsburgh"
 },
 {
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
+"country": "United States",
+"ch": "NBC Sports California"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -4767,6 +4764,182 @@
 }
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1639842",
+"match": "Deportivo Cuenca - Delfin SC",
+"kickoff": 1796583600.0,
+"at": 1796570122.1748087,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Deportivo Cuenca",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Delfin SC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Hexagonal du maintien : Delfín risque la relégation en cas de défaite ; Cuenca a déjà assuré son maintien."
+],
+"sources": [
+"https://elmercurio.com.ec/deportes/2026/11/30/deportivo-cuenca-delfin-ligapro-4/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://elmercurio.com.ec/deportes/2026/11/30/deportivo-cuenca-delfin-ligapro-4/",
+"https://elcomercio.pe/deporte-total/futbol-mundial/partidos-de-hoy-domingo-6-de-diciembre-del-2026-horarios-canales-tv-y-donde-ver-futbol-en-vivo-online-gratis-noticia/"
+],
+"other": [
+{
+"country": "Ecuador",
+"ch": "Zapping"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1639844",
+"match": "Tecnico Universitario - Orense SC",
+"kickoff": 1796583600.0,
+"at": 1796570122.1748087,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Tecnico Universitario",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Orense SC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Hexagonal du maintien : Técnico Universitario assure son maintien en cas de victoire ou de défaite de Delfín."
+],
+"sources": [
+"https://elcomercio.pe/deporte-total/futbol-mundial/partidos-de-hoy-domingo-6-de-diciembre-del-2026-horarios-canales-tv-y-donde-ver-futbol-en-vivo-online-gratis-noticia/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://elcomercio.pe/deporte-total/futbol-mundial/partidos-de-hoy-domingo-6-de-diciembre-del-2026-horarios-canales-tv-y-donde-ver-futbol-en-vivo-online-gratis-noticia/",
+"https://www.teleamazonas.com/deportes/futbol/ligapro/penultima-fecha-ligapro-2026-horarios-partidos-134709/"
+],
+"other": [
+{
+"country": "Ecuador",
+"ch": "Zapping"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1649553",
+"match": "Gremio - Palmeiras",
+"kickoff": 1796583600.0,
+"at": 1796570122.1748087,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Gremio",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Palmeiras",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Finale de la Copa do Brasil, sur terrain neutre au stade Mané Garrincha de Brasília."
+],
+"sources": [
+"https://trivela.com.br/onde-assistir/palpite-escalacoes-gremio-x-palmeiras-06-12-2026/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://trivela.com.br/onde-assistir/palpite-escalacoes-gremio-x-palmeiras-06-12-2026/",
+"https://acritica.net/esportes/gremio-x-palmeiras-veja-onde-assistir-data-e-horario-da-final-da-copa-do-brasil-2026/"
+],
+"other": [
+{
+"country": "Brazil",
+"ch": "TV Globo"
+},
+{
+"country": "Brazil",
+"ch": "SporTV"
+},
+{
+"country": "Brazil",
+"ch": "Premiere (streaming)"
+},
+{
+"country": "Brazil",
+"ch": "Prime Video (streaming)"
+},
+{
+"country": "Brazil",
+"ch": "GE TV (YouTube)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401876383",
+"match": "Marseille - Nice",
+"kickoff": 1796586300.0,
+"at": 1796570122.1748087,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Marseille",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Nice",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+",
+"Ligue 1+ (streaming)",
+"Molotov (streaming)"
+],
+"sources": [
+"https://news.footeo.com/2026/12/06/om-nice-a-quelle-heure-et-sur-quelle-chaine-voir-le-derby-du-sud-19391",
+"https://www.molotov.tv/actu-tv/news-sport/news-football/ou-regarder-om-nice-streaming-ligue-1-2026-6642/"
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
