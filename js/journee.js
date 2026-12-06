@@ -108,7 +108,7 @@ App.journee = (() => {
         if (r.edge[k] > 0 && r.edge[k] < 0.25) r.val = k; // au-delà de 25 % : presque sûrement deux matchs différents mal reliés
       }
       return r;
-    }).sort((a, b) => a.e.t - b.e.t);
+    }).sort((a, b) => { const n = Date.now(), sa = a.e.t <= n, sb = b.e.t <= n; return sa !== sb ? (sa ? 1 : -1) : a.e.t - b.e.t; }); // matchs commencés à la fin
   }
 
   const srcTxt = { app: 'analyse de l’app', pin: 'Pinnacle sans marge', wx: 'cotes Winamax sans marge (peu fiable)' };
