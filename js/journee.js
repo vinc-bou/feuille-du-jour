@@ -34,8 +34,14 @@ App.journee = (() => {
     .filter(w => w && !STOP.has(w)).map(w => ALIAS[w] || w).filter(w => w.length >= 3);
   const near = (A, B) => A.some(a => B.some(b => a === b || (a.length >= 4 && b.length >= 4 && (a.startsWith(b.slice(0, 4)) && b.startsWith(a.slice(0, 4))))));
   const femmes = s => /\(f\)|femmes|women|feminin|\bw\b/i.test(String(s || ''));
+  // les deux sens possibles (« Manchester City – Manchester United », « Young Africans – Club Africain ») : le plus ressemblant
+  // gagne, en comptant tous les mots (même « city », « united ») ; même règle que outils/valeurs.py
+  const mots = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ')
+    .filter(w => w.length >= 2).map(w => ALIAS[w] || w);
+  const ress = (A, B) => A.reduce((s, x) => s + (B.includes(x) ? 2 : B.some(y => x.length >= 4 && y.length >= 4 && x.startsWith(y.slice(0, 4)) && y.startsWith(x.slice(0, 4))) ? 1 : 0), 0);
+  const inverse = (eh, ea, ph, pa) => { const E = mots(eh), F = mots(ea), P = mots(ph), Q = mots(pa); return ress(E, Q) + ress(F, P) > ress(E, P) + ress(F, Q); };
 
-  let P = null, M = null, B = null, at = 0;
+  let P = null, M = null, B = null, VV = null, at = 0;
   const PINID = { soccer: 29, tennis: 33, basket: 4, hockey: 19, handball: 18, volley: 34, darts: 10, snooker: 28, rugby: 27, nfl: 15 };
   async function load() {
     if (P && Date.now() - at < 5 * 60e3) return;
@@ -59,6 +65,7 @@ App.journee = (() => {
     bOk.forEach(({ sp, j }) => j.ev.forEach(e => bev.push({ ...e, sp })));
     if (bFresh) bOld.ev.forEach(e => { if (!bOk.some(x => x.sp === e.sp)) bev.push(e); });
     B = { ev: bev, live: bOk.length > 0, made: bOk.length ? Math.floor(Date.now() / 1000) : bFresh ? bOld.made : 0 };
+    VV = await get('valeurs'); // suivi des cotes au-dessus du juste prix (outils/valeurs.py, chaque heure)
     const old = await get('marche');
     const ev = [];
     ok.forEach(({ sp, j }) => j.ev.forEach(e => ev.push({ ...e, sp })));
@@ -76,8 +83,9 @@ App.journee = (() => {
     for (const p of list) {
       if (p.sp !== sp || Math.abs(p.t - e.t) > 2 * 3600e3 || femmes(p.lg) !== fem || !p.ml) continue;
       const ph = toks(p.h), pa = toks(p.a);
-      const sw = !(near(h, ph) && near(a, pa)) && near(h, pa) && near(a, ph);
-      if (!(near(h, ph) && near(a, pa)) && !sw) continue;
+      const droit = near(h, ph) && near(a, pa), envers = near(h, pa) && near(a, ph);
+      if (!droit && !envers) continue;
+      const sw = envers && (!droit || inverse(e.h, e.a, p.h, p.a));
       const d = Math.abs(p.t - e.t);
       if (!best || d < best.d) best = { p, sw, d };
     }
@@ -159,6 +167,28 @@ App.journee = (() => {
     return ` · Pinnacle (juste prix) : ${r.pin.map((x, i) => `${esc(lab[i])} ${pc(x)}`).join(', ')}`;
   }
 
+  // Bilan du suivi : chaque cote notée au-dessus du juste prix, mise de 1, réglée sur le résultat ; « prix de clôture battu » =
+  // la cote notée reste au-dessus du dernier juste prix vu avant le match (meilleur signe d'un gain sur la durée)
+  const sg = (x, d = 1) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d).replace('.', ',');
+  function bilan() {
+    const v = (VV && VV.v) || [];
+    const dep = VV && VV.depuis ? `depuis le ${VV.depuis}` : 'à partir d’aujourd’hui';
+    if (!v.length) return `<p class="muted" style="margin:6px 0"><b>Suivi des cotes au-dessus du juste prix</b> ${esc(dep)} : aucune notée pour l’instant (le PC regarde chaque heure).</p>`;
+    const reg = v.filter(x => x.r === 'g' || x.r === 'p'), gg = reg.filter(x => x.r === 'g').length;
+    const gain = reg.reduce((s, x) => s + (x.r === 'g' ? x.o - 1 : -1), 0), att = reg.reduce((s, x) => s + x.edge, 0);
+    const clos = v.filter(x => x.pf && x.t <= Date.now() && x.r !== 'a'), battu = clos.filter(x => x.o * x.pf > 1).length;
+    const clv = clos.length ? clos.reduce((s, x) => s + x.o * x.pf - 1, 0) / clos.length : 0;
+    const res = { g: '✅ gagné', p: '❌ perdu', a: 'annulé' };
+    const lig = v.slice().sort((a, b) => b.t - a.t).slice(0, 30).map(x => `<tr><td>${new Date(x.t).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })} ${hm(x.t)}</td>
+      <td>${esc(x.h)} – ${esc(x.a)}<div class="muted" style="font-size:12px">${esc(LAB[x.sp] || x.sp)} · ${esc(x.lg || '')}</div></td>
+      <td><b>${esc(x.issue)}</b> à ${n2(x.o)}<div class="muted" style="font-size:12px">juste prix ${n2(1 / x.p)} quand noté (${sg(x.edge * 100)} %)${x.pf && x.pf !== x.p ? `, ${n2(1 / x.pf)} au départ` : ''}</div></td>
+      <td>${x.r ? res[x.r] : x.t <= Date.now() ? '⏳ en cours' : 'à venir'}</td></tr>`).join('');
+    return `<details style="margin:6px 0"><summary><b>Suivi : est-ce que ces cotes rapportent ?</b> ${esc(dep)} · ${v.length} notée${v.length > 1 ? 's' : ''} · ${reg.length} réglée${reg.length > 1 ? 's' : ''}${reg.length ? ` · ${gg} gagnée${gg > 1 ? 's' : ''} · gain ${sg(gain, 2)} (mise 1 par pari), attendu ${sg(att, 2)}` : ''}${clos.length ? ` · prix de clôture battu ${battu}/${clos.length} (${sg(clv * 100)} % en moyenne)` : ''}</summary>
+      <p class="muted" style="margin:6px 0">Chaque cote Winamax au-dessus du juste prix est notée une fois (mise fictive de 1), puis réglée sur le résultat.
+      Il faut au moins une centaine de paris réglés pour juger : avant, la chance domine. Le meilleur signe plus tôt : la cote notée reste au-dessus du juste prix au coup d’envoi (« prix de clôture battu »).</p>
+      <table class="mini">${lig}</table></details>`;
+  }
+
   function html(list) {
     if (!list.length) return '';
     const withO = list.filter(r => r.o).length, withPin = list.filter(r => r.pin).length, withX = list.filter(r => r.xch).length;
@@ -167,7 +197,7 @@ App.journee = (() => {
     const fresh = `Cotes Winamax relevées à ${madeW ? hm(madeW * 1000) : '?'}, Pinnacle ${M && M.live ? 'en direct' : 'relevé'} à ${madeP ? hm(madeP * 1000) : '?'}`;
     let h = `<details class="sect" open><summary>Journée Winamax · ${list.length} matchs · ${withO} avec cote · ${withPin} avec Pinnacle · ${withX} avec la bourse · <b>${vals.length} cote${vals.length > 1 ? 's' : ''} au-dessus du juste prix</b></summary>
       <p class="muted" style="margin:6px 0">${esc(fresh)}, bourse Matchbook ${B && B.live ? 'en direct' : B && B.made ? 'relevée à ' + hm(B.made * 1000) : 'indisponible'}. « Valeur » = la cote Winamax paie plus que le juste prix (Pinnacle, le bookmaker le plus précis, et la bourse Matchbook, où les parieurs fixent les prix entre eux, sans marge) : sur la durée, ces paris rapportent.
-      Les cotes bougent : vérifie la cote Winamax avant de jouer.</p>`;
+      Les cotes bougent : vérifie la cote Winamax avant de jouer.</p>${bilan()}`;
     if (vals.length) h += `<h4>Cotes au-dessus du juste prix</h4><table class="mini">${vals.sort((a, b) => b.edge[b.val] - a.edge[a.val]).map(line).join('')}</table><h4>Tous les matchs</h4>`;
     return h + `<table class="mini">${list.map(line).join('')}</table></details>`;
   }

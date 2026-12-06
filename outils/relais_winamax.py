@@ -9,6 +9,7 @@ sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 F = 'en-ligne/programme-winamax.json'
 FB = 'en-ligne/bourse.json'
+FV = 'en-ligne/valeurs.json'
 LOG = os.path.join(ROOT, 'en-ligne', 'relais-winamax.log')
 MAX_AGE = 3 * 3600
 
@@ -57,6 +58,13 @@ def main():
             fichiers.append(F); quoi.append(f'programme (téléphone muet depuis {age / 3600:.1f} h)')
         except Exception as e:
             log(f'programme : {e}')
+    # 3) suivi des cotes au-dessus du juste prix (noter, suivre jusqu'au coup d'envoi, régler) : en-ligne/valeurs.json
+    try:
+        from outils import valeurs
+        valeurs.main()
+        fichiers.append(FV); quoi.append('suivi des valeurs')
+    except Exception as e:
+        log(f'valeurs : {e}')
     if not fichiers:
         return
     git('add', '--', *fichiers)
@@ -68,7 +76,9 @@ def main():
         if git('push', '-q').returncode == 0:
             log('publié par le PC : ' + ', '.join(quoi))
             return
-        git('pull', '-q', '--rebase', '--autostash')
+        # conflit (GitHub a publié entre-temps) : la version du PC, plus récente, l'emporte ; jamais de rebase laissé en plan
+        if git('pull', '-q', '--rebase', '-X', 'theirs', '--autostash').returncode:
+            git('rebase', '--abort')
     log('échec de publication')
 
 

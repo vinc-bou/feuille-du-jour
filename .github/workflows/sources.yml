@@ -29,11 +29,20 @@ jobs:
       - name: Relevé
         # code 2 = une source en panne (les autres sont quand même publiées) : la tâche est marquée en échec pour le journal
         run: python outils/sources.py || echo "PANNE=1" >> "$GITHUB_ENV"
+      - name: Suivi des cotes au-dessus du juste prix
+        # le PC le fait chaque heure (relais Winamax) ; ici seulement s'il n'a rien publié depuis 2 h (PC éteint)
+        run: |
+          if python -c "import json,time,sys; d=json.load(open('en-ligne/valeurs.json',encoding='utf-8')); sys.exit(0 if time.time()-d.get('made',0) < 7200 else 1)" 2>/dev/null; then
+            echo "suivi fait par le PC il y a moins de 2 h"
+          else
+            python outils/valeurs.py || true
+          fi
       - name: Publier
         run: |
           git config user.name "feuille-du-jour"
           git config user.email "feuille-du-jour@users.noreply.github.com"
           git add en-ligne/marche.json en-ligne/blesses.json en-ligne/tennis-ta.json en-ligne/moneypuck.json en-ligne/bourse.json 2>/dev/null || true
+          git add en-ligne/valeurs.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Sources complémentaires $(date +%H:%M)"
             for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null; sleep $((i * 5)); done
