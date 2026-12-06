@@ -120,6 +120,13 @@ def liste():
                                      if e and droit_valide(dr, m.get('competition')) else None)  # simple indice : à CONFIRMER pour le match
         m['streaming_connu'] = droit_valide(dr, m.get('competition')) and time.time() - dr[m.get('competition')].get('stream_at', 0) < DROITS_TTL
         m['droits_tv_connus'] = droit_valide(dr, m.get('competition'))  # true : la chaîne de cette compétition est déjà en mémoire, ne pas la rechercher
+    if '--lot' in sys.argv:
+        # Travail par LOTS : seulement les prochains matchs encore à chercher (par heure de coup d'envoi). L'IA traite le lot,
+        # écrit, publie, puis redemande un lot, jusqu'à une liste vide : un passage d'un seul bloc s'arrêtait après ~11 matchs.
+        n = int(sys.argv[sys.argv.index('--lot') + 1])
+        reste = [m for m in t if not m['verifie_pour_ce_match']]
+        print(json.dumps({'lot': reste[:n], 'restent_apres_ce_lot': max(0, len(reste) - n), 'total_du_jour': len(t)}, ensure_ascii=False, indent=1))
+        return
     print(json.dumps(t, ensure_ascii=False, indent=1))
 
 
