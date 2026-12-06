@@ -93,7 +93,8 @@
 - Actualité par IA (08/11) : routine cloud trig_01QCHJej1S7hKQSZDBnNvWzD (Sonnet, cron 0 7,15 UTC = 8 h/16 h l'hiver,
   9 h/17 h l'été) : actu.py --liste -> recherche web (absents, incertains, rotation, contexte, sources https ; jamais de
   site de paris) -> actu.py --ecrire -> en-ligne/actu.json (format compos, src 'actu') -> push main. js/compo.js l'applique
-  (incertain = poids 0,4 ; buteur incertain p×0,6) jusqu'à la compo officielle. Gérer : claude.ai/code/routines.
+  (incertain = poids 0,4 ; buteur incertain p×0,6) jusqu'à la compo officielle. Gérer : claude.ai/code/routines. 06/12 : l'IA s'arrêtait
+  seule après ~11 matchs/60 (3 min) -> travail par lots en boucle (actu.py --liste --lot 8 jusqu'à lot vide), consigne mise à jour.
 - Absents titulaires (08/11) : actu.py ajoute poste + part de titularisations (effectif ESPN /teams/{id}/roster) ;
   compo.js : gardien def +6 %, défenseur +3,5 %, milieu att −1,5 %/def +1,5 %, attaquant non buteur att −2,5 % (× statut ×
   titularisations, plafonds ±15 %, estimation non validée). Marge Winamax apprise : cotes_api.marge -> en-ligne/marge.json
@@ -102,8 +103,7 @@
   (App.compo.joint : grille des scores, corrélation) ; Réglages : partager l'app par QR code (icons/qr.svg, segno).
 - Cote mini la plus basse acceptée = 1,15 (choix utilisateur 08/11) : config minOdd, plancher engine + affichage.
 - Banc d'essai foot 08/11 (4 165 matchs, 12 championnats) : K2 5 -> 15 ; possession ESPN lissée (buts dom ×exp(0,071 zH − 0,047 zA),
-  ext ×exp(0,085 zA − 0,065 zH), z = (poss−50)/10) ; pas d'effet « transition contre possession ». Classements dom/ext affichés.
-  Non testé : effet une fois mélangé aux bookmakers (MKW 0,7).
+  ext ×exp(0,085 zA − 0,065 zH), z = (poss−50)/10) ; pas d'effet « transition contre possession ». Classements dom/ext affichés. Non testé avec MKW 0,7.
 ## Sources écartées (06/11) : API-Football blessés/entraîneurs : proposé, non intégré. Sackmann arrêté 25/06/2026, TML incomplet, ClubElo en panne.
 ## Limites connues / à faire
 - Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
