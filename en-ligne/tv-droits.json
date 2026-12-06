@@ -1108,7 +1108,7 @@
 "https://www.msv-duisburg.de/aktuelles/artikel/msvsvw-flutlicht-freitag-wedau-spielverein"
 ],
 "at": 1795332153.7939968,
-"stream_at": 1796561131.4276242
+"stream_at": 1796561163.4910796
 },
 "LaLiga": {
 "fr": [
@@ -1607,7 +1607,7 @@
 "https://www.dazn.com/fr-BE/home/1qsonc8kpd1351clqiow3ojgzd/a0axmsi60igqyrw0loed1j05v"
 ],
 "at": 1795792627.1176853,
-"stream_at": 1796561131.4276242
+"stream_at": 1796561163.4910796
 },
 "Bundesliga": {
 "fr": [
@@ -1643,7 +1643,7 @@
 "https://www.wtatennis.com/tournaments/2056/angers-125/2026/live"
 ],
 "at": 1796023346.2316356,
-"stream_at": 1796561131.4276242
+"stream_at": 1796561163.4910796
 },
 "WTA · Quito Open": {
 "fr": [],
@@ -1709,5 +1709,21 @@
 ],
 "at": 1796368648.4627411,
 "stream_at": 1796397422.7644603
+},
+"Slovakia · Super Liga": {
+"fr": [],
+"other": [
+{
+"country": "Slovakia",
+"ch": "Voyo (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://7sport.sk/futbal/fc-kosice-live",
+"https://www.flashscore.sk/spravy/dunajska-streda-skalica-kde-sledovat-v-tv-aj-online-zostavy-a-kurzy/nqHP583F/"
+],
+"at": 1796561163.4910796,
+"stream_at": 1796561163.4910796
 }
 }

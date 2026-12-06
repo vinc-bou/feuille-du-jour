@@ -1,6 +1,6 @@
 {
 "day": "20261206",
-"made": 1796561131.4276242,
+"made": 1796561163.4910796,
 "rec": [
 {
 "match_id": "401876377",
@@ -1954,9 +1954,20 @@
 "match_id": "api:soccer:1603627",
 "match": "AEL - Apollon Limassol",
 "kickoff": 1796576400.0,
-"at": 1796541251.6274078,
+"at": 1796561163.4910796,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "AEL",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Apollon Limassol",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1984,9 +1995,20 @@
 "match_id": "401882782",
 "match": "Getafe - Valencia",
 "kickoff": 1796578200.0,
-"at": 1796541251.6274078,
+"at": 1796561163.4910796,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Getafe",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Valencia",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1995,25 +2017,13 @@
 "DAZN",
 "Disney+"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-}
-],
 "sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+"https://tv-sports.fr/foot/getafe-valence-la-liga-e4520410/",
+"https://www.footmercato.net/programme-tv/espagne/liga",
+"https://footballtunisien.com/2026/12/getafe-cf-valencia-cf-sur-quelle-chaine-voir-le-match/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -4396,6 +4406,242 @@
 }
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1548572",
+"match": "Dinamo Zagreb - NK Osijek",
+"kickoff": 1796576400.0,
+"at": 1796561163.4910796,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Dinamo Zagreb",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "NK Osijek",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.zgportal.com/sport/nogomet-dinamo-i-osijek-igraju-susret-16-kola-hnl-a-u-nedjelju-6-prosinca-2026-godine-gdje-gledati-prijenos-uzivo/",
+"https://www.svijetkladjenja.com/najave-utakmica/dinamo-osijek-prognoza-hnl/"
+],
+"other": [
+{
+"country": "Croatia",
+"ch": "MAXSport 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1549072",
+"match": "AC Horsens - FC Copenhagen",
+"kickoff": 1796576400.0,
+"at": 1796561163.4910796,
+"src": "actu",
+"sides": {
+"h": {
+"team": "AC Horsens",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Copenhagen",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvsporten.dk/program/ac-horsens-fc-kbenhavn-1897865",
+"https://www.tipsbladet.dk/nyhed/superliga/ac-horsens-fc-koebenhavn",
+"https://www.spilxperten.com/fodbold/superliga/hattrick-til-horsens-eller-oprejsning-for-fck/"
+],
+"other": [
+{
+"country": "Denmark",
+"ch": "TV3+"
+},
+{
+"country": "Denmark",
+"ch": "Viaplay (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1551613",
+"match": "FK Košice - Podbrezová",
+"kickoff": 1796576400.0,
+"at": 1796561163.4910796,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FK Košice",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Podbrezová",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://7sport.sk/futbal/fc-kosice-live",
+"https://www.flashscore.sk/spravy/dunajska-streda-skalica-kde-sledovat-v-tv-aj-online-zostavy-a-kurzy/nqHP583F/"
+],
+"other": [
+{
+"country": "Slovakia",
+"ch": "Voyo (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1646676",
+"match": "Antwerp - OH Leuven",
+"kickoff": 1796578200.0,
+"at": 1796561163.4910796,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Antwerp",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "OH Leuven",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://voetbalfocus.be/croky-cup-achtste-finales-tv-programma/",
+"https://www2.telenet.be/residential/nl/producten/telenet-tv/play-sports/voetbal.html"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "Play Sports 3"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885381",
+"match": "Estoril - Vitória ",
+"kickoff": 1796580000.0,
+"at": 1796561163.4910796,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Estoril",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Vitória ",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://diadejogo.pt/noticias/estoril-v-guimaraes-a-que-horas-onde-ver-2026-12-06",
+"https://ojogo.pt/extra/artigo/saiba-o-que-pode-acompanhar-na-televisao-no-domingo/18155973"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 2"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "api:soccer:1560292",
+"match": "Budapest Honved - Ferencvarosi TC",
+"kickoff": 1796580000.0,
+"at": 1796561163.4910796,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Budapest Honved",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Ferencvarosi TC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.csakfoci.hu/sport-tv-musor_m4sport/ma-a-tv-ben-eb-selejtezosorsolas-honved-fradi-zte-eto-tottenham-arsenal-es-schalke-dortmund-is-eloben",
+"https://www.hatharom.com/2026/12/06/kispest-honved-ferencvarosi-tc?rss=main",
+"https://meccsma.hu/bajnoksag/nb1",
+"https://www.livesoccertv.com/teams/hungary/honved/"
+],
+"other": [
+{
+"country": "Hungary",
+"ch": "M4 Sport"
+},
+{
+"country": "Hungary",
+"ch": "M4 Sport (app, streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
