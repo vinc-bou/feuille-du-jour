@@ -8,14 +8,23 @@ App.sources = (() => {
   const NZ = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const STOP = new Set(['fc', 'cf', 'sc', 'ac', 'afc', 'as', 'sv', 'fk', 'sk', 'cd', 'ud', 'rc', 'club', 'de', 'la', 'le', 'the', 'and', 'city', 'united', 'utd', 'real', 'sporting', 'stade', 'olympique', 'women', 'w']);
   const toks = s => NZ(s).split(' ').filter(w => w.length >= 3 && !STOP.has(w));
-  const ALIAS = { psg: 'paris saint germain', 'man city': 'manchester city', 'man utd': 'manchester united', spurs: 'tottenham', inter: 'internazionale', 'bayern munich': 'bayern munchen', 'bayern munchen': 'bayern munchen', 'stade rennais fc': 'rennes', 'stade rennais': 'rennes', 'olympique lyonnais': 'lyon', 'olympique de marseille': 'marseille', 'paris saint germain': 'paris saint germain' };
+  const ALIAS = { psg: 'paris saint germain', 'man city': 'manchester city', 'man utd': 'manchester united', spurs: 'tottenham', inter: 'internazionale', 'bayern munich': 'bayern munchen', 'bayern munchen': 'bayern munchen', 'stade rennais fc': 'rennes', 'stade rennais': 'rennes', 'olympique lyonnais': 'lyon', 'olympique de marseille': 'marseille', 'paris saint germain': 'paris saint germain',
+    'sporting cp': 'sporting lisbonne', 'sporting lisbon': 'sporting lisbonne', 'sporting clube de portugal': 'sporting lisbonne' };
+  // qualificatifs qui distinguent deux clubs d'une même ville (ignorés dans toks) : « Real Madrid » n'est pas « Atlético Madrid »,
+  // « Manchester City » n'est pas « Manchester United ». Refus seulement si les DEUX noms en ont un et qu'ils diffèrent
+  // (« Leicester City » = « Leicester », « Real Betis » = « Betis »).
+  const QUAL = { real: 'real', atletico: 'atletico', athletic: 'athletic', city: 'city', united: 'united', utd: 'united', sporting: 'sporting', racing: 'racing' };
+  const quals = s => new Set(NZ(ALIAS[NZ(s)] || s).split(' ').map(w => QUAL[w]).filter(Boolean));
+  const qualOk = (a, b) => { const A = quals(a), B = quals(b); return !A.size || !B.size || [...A].some(x => B.has(x)); };
   const same = (a, b) => { // au moins un vrai mot en commun (ou un début commun de 5 lettres)
+    if (!qualOk(a, b)) return false;
     const A = toks(ALIAS[NZ(a)] || a), B = toks(ALIAS[NZ(b)] || b);
     return A.some(x => B.some(y => x === y || (x.length >= 5 && y.length >= 5 && (x.startsWith(y.slice(0, 5)) || y.startsWith(x.slice(0, 5))))));
   };
   // pour les absents : tous les mots distinctifs doivent concorder (« Slavia Sofia » n'est pas « Slavia Prague »)
   const strict = (a, b) => {
     const res = x => /\b(ii|b|jong|univ\w*|university|u1\d|u2\d|w|women|reserves?|youth)\b/.test(NZ(x)); if (res(a) !== res(b)) return false; // équipe réserve ou féminine : jamais l'équipe première
+    if (!qualOk(a, b)) return false;
     const A = toks(ALIAS[NZ(a)] || a), B = toks(ALIAS[NZ(b)] || b); if (!A.length || !B.length) return false;
     const hit = x => B.some(y => x === y || (x.length >= 5 && y.length >= 5 && (x.startsWith(y.slice(0, 5)) || y.startsWith(x.slice(0, 5)))));
     return A.filter(hit).length >= Math.min(A.length, B.length, 2);
