@@ -50,8 +50,15 @@ App.journee = (() => {
     // bourse Matchbook en direct (prix entre parieurs, sans marge) : deuxième juste prix, et seul comparable en hockey/rugby (1N2 hors prolongation)
     const bx = await Promise.all(sports.map(sp => Promise.race([
       fetch(`/api/bourse?sp=${PINID[sp]}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
-      new Promise(r => setTimeout(() => r(null), 15000))]).then(j => j && j.ev ? j.ev.map(e => ({ ...e, sp })) : [])));
-    B = { ev: bx.flat(), made: Math.floor(Date.now() / 1000) };
+      new Promise(r => setTimeout(() => r(null), 15000))]).then(j => j && j.ev && j.ev.length ? { sp, j } : null)));
+    const bOk = bx.filter(Boolean);
+    // la bourse refuse souvent le serveur en ligne : relevé publié par le PC (chaque heure) et GitHub (3 h), ignoré après 4 h
+    const bOld = bOk.length < sports.length ? await get('bourse') : null;
+    const bFresh = bOld && bOld.ev && Date.now() / 1000 - bOld.made < 4 * 3600;
+    const bev = [];
+    bOk.forEach(({ sp, j }) => j.ev.forEach(e => bev.push({ ...e, sp })));
+    if (bFresh) bOld.ev.forEach(e => { if (!bOk.some(x => x.sp === e.sp)) bev.push(e); });
+    B = { ev: bev, live: bOk.length > 0, made: bOk.length ? Math.floor(Date.now() / 1000) : bFresh ? bOld.made : 0 };
     const old = await get('marche');
     const ev = [];
     ok.forEach(({ sp, j }) => j.ev.forEach(e => ev.push({ ...e, sp })));
@@ -159,7 +166,7 @@ App.journee = (() => {
     const madeW = P && Math.max(0, ...P.ev.map(e => e.ot || 0)), madeP = M && M.made;
     const fresh = `Cotes Winamax relevées à ${madeW ? hm(madeW * 1000) : '?'}, Pinnacle ${M && M.live ? 'en direct' : 'relevé'} à ${madeP ? hm(madeP * 1000) : '?'}`;
     let h = `<details class="sect" open><summary>Journée Winamax · ${list.length} matchs · ${withO} avec cote · ${withPin} avec Pinnacle · ${withX} avec la bourse · <b>${vals.length} cote${vals.length > 1 ? 's' : ''} au-dessus du juste prix</b></summary>
-      <p class="muted" style="margin:6px 0">${esc(fresh)}, bourse Matchbook en direct. « Valeur » = la cote Winamax paie plus que le juste prix (Pinnacle, le bookmaker le plus précis, et la bourse Matchbook, où les parieurs fixent les prix entre eux, sans marge) : sur la durée, ces paris rapportent.
+      <p class="muted" style="margin:6px 0">${esc(fresh)}, bourse Matchbook ${B && B.live ? 'en direct' : B && B.made ? 'relevée à ' + hm(B.made * 1000) : 'indisponible'}. « Valeur » = la cote Winamax paie plus que le juste prix (Pinnacle, le bookmaker le plus précis, et la bourse Matchbook, où les parieurs fixent les prix entre eux, sans marge) : sur la durée, ces paris rapportent.
       Les cotes bougent : vérifie la cote Winamax avant de jouer.</p>`;
     if (vals.length) h += `<h4>Cotes au-dessus du juste prix</h4><table class="mini">${vals.sort((a, b) => b.edge[b.val] - a.edge[a.val]).map(line).join('')}</table><h4>Tous les matchs</h4>`;
     return h + `<table class="mini">${list.map(line).join('')}</table></details>`;

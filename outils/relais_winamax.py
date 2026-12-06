@@ -1,12 +1,14 @@
 """Relais du téléphone : si le programme Winamax du jour n'a pas été publié depuis plus de 3 h (Termux fermé par Android),
 le PC (IP française, non bloquée par Winamax) fait le relevé et le publie. Lancé toutes les heures par une tâche Windows
-« Feuille du jour - relais Winamax ». Ne fait rien si le téléphone a publié récemment."""
+« Feuille du jour - relais Winamax ». Ne refait pas le programme si le téléphone a publié récemment.
+Relève aussi, à chaque passage, la bourse Matchbook (en-ligne/bourse.json), qui refuse le serveur en ligne."""
 import os, subprocess, sys, time, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 F = 'en-ligne/programme-winamax.json'
+FB = 'en-ligne/bourse.json'
 LOG = os.path.join(ROOT, 'en-ligne', 'relais-winamax.log')
 MAX_AGE = 3 * 3600
 
@@ -33,23 +35,38 @@ def main():
     from auto import day_key
     jour = day_key()
     git('pull', '-q', '--rebase', '--autostash')
+    fichiers, quoi = [], []
+    # 1) bourse Matchbook : elle refuse le serveur en ligne (Cloudflare), le PC la relève à chaque passage (en-ligne/bourse.json)
+    try:
+        from outils import sources
+        if sources.releve_bourse():
+            fichiers.append(FB); quoi.append('bourse')
+    except Exception as e:
+        log(f'bourse : {e}')
+    # 2) programme Winamax, seulement si le téléphone est muet
     try:
         day = json.load(open(F, encoding='utf-8')).get('day')
     except Exception:
         day = None
     last = git('log', '-1', '--format=%ct', '--', F).stdout.strip()
     age = time.time() - int(last) if last.isdigit() else 1e9
-    if day == jour and age < MAX_AGE and '--forcer' not in sys.argv:
-        return  # le téléphone fait son travail
-    from outils.programme_winamax import main as releve
-    releve()
-    if not git('diff', '--quiet', '--', F).returncode:
-        log(f'relevé sans changement (téléphone muet depuis {age / 3600:.1f} h)')
+    if day != jour or age >= MAX_AGE or '--forcer' in sys.argv:
+        from outils.programme_winamax import main as releve
+        try:
+            releve()
+            fichiers.append(F); quoi.append(f'programme (téléphone muet depuis {age / 3600:.1f} h)')
+        except Exception as e:
+            log(f'programme : {e}')
+    if not fichiers:
         return
-    git('commit', '-q', '-m', 'Programme Winamax (PC, relais du téléphone)', '--', F)
+    git('add', '--', *fichiers)
+    if not git('diff', '--cached', '--quiet', '--', *fichiers).returncode:
+        return  # rien de nouveau
+    msg = 'Programme Winamax (PC, relais du téléphone)' if F in fichiers else 'Bourse Matchbook (PC)'
+    git('commit', '-q', '-m', msg, '--', *fichiers)
     for _ in range(3):
         if git('push', '-q').returncode == 0:
-            log(f'publié par le PC (téléphone muet depuis {age / 3600:.1f} h)')
+            log('publié par le PC : ' + ', '.join(quoi))
             return
         git('pull', '-q', '--rebase', '--autostash')
     log('échec de publication')

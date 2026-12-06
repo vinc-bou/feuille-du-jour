@@ -148,6 +148,20 @@ def bourse(sp):
     return ev
 
 
+def releve_bourse():
+    """Tous les sports de la bourse dans en-ligne/bourse.json (secours de /api/bourse). Renvoie le nombre de matchs."""
+    ev = []
+    for sp, nom in PIN.items():
+        try:
+            ev += [{'sp': nom, **e} for e in bourse(sp)]
+        except Exception as e:
+            print('Bourse', nom, e)
+    if ev:
+        ecrire('bourse.json', {'ev': ev})
+    print(f'Bourse Matchbook : {len(ev)} matchs')
+    return len(ev)
+
+
 def kalshi():
     out = []
     try:
@@ -293,6 +307,12 @@ def main():
         if not tm:
             print('PANNES : Transfermarkt'); sys.exit(2)
         ecrire('blesses-tm.json', {'tm': tm}); return
+    # bourse Matchbook : refuse les serveurs Cloudflare (429) ; relevé publié par le PC (toutes les heures) et ici (toutes les 3 h)
+    bx = releve_bourse()
+    if '--bourse' in sys.argv:
+        if not bx:
+            print('PANNES : bourse Matchbook'); sys.exit(2)
+        return
     ev = pinnacle()
     if ev:
         ecrire('marche.json', {'ev': ev, 'kalshi': kalshi()})
