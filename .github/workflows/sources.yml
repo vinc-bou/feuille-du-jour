@@ -42,7 +42,7 @@ jobs:
           git config user.name "feuille-du-jour"
           git config user.email "feuille-du-jour@users.noreply.github.com"
           git add en-ligne/marche.json en-ligne/blesses.json en-ligne/tennis-ta.json en-ligne/moneypuck.json en-ligne/bourse.json 2>/dev/null || true
-          git add en-ligne/valeurs.json 2>/dev/null || true
+          git add en-ligne/valeurs.json en-ligne/parieurs.json en-ligne/parieurs-brut.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Sources complémentaires $(date +%H:%M)"
             for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null; sleep $((i * 5)); done

@@ -551,6 +551,23 @@
       <title>${description}</title><polyline points="${points.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
       ${points.map(p => `<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="currentColor"/>`).join('')}</svg>`;
   }
+  /* parieurs Winamax contre bookmaker, ajouté après coup sur chaque ligne de « Cotes en mouvement » (prix Pinnacle en direct :
+     App.journee.load, cache 5 min) : part des parieurs Winamax sur ce pari contre la chance que lui donne le bookmaker */
+  const MVB = new Map();
+  async function fillMoves() {
+    const els = [...document.querySelectorAll('[data-mvb]:not([data-done])')];
+    if (!els.length || !App.journee || !App.journee.infoFor) return;
+    await App.journee.load().catch(() => null);
+    document.querySelectorAll('[data-mvstat]:not([data-done])').forEach(el => { el.dataset.done = '1'; el.innerHTML = App.journee.parieursHtml(true); });
+    els.forEach(el => {
+      el.dataset.done = '1';
+      const b = MVB.get(el.dataset.mvb), x = b && App.journee.infoFor(b);
+      if (!x) return;
+      const d = Math.round((x.pub - x.f) * 100);
+      const verdict = d >= 10 ? '<b class="res-won">les parieurs y croient plus</b>' : d <= -10 ? '<b class="res-lost">les parieurs y croient moins</b>' : 'd’accord';
+      el.innerHTML = `<span title="Bookmaker = juste prix de ${esc(x.src)}">Parieurs Winamax ${Math.round(x.pub * 100)} % · bookmaker ${Math.round(x.f * 100)} % → ${verdict}${Math.abs(d) >= 10 ? ` (${d > 0 ? '+' : '−'}${Math.abs(d)} pts)` : ''}</span>`;
+    });
+  }
   function movesHtml(r) {
     if (!r || r.replay) return '';
     const seen = new Set(), list = [];
@@ -569,6 +586,7 @@
     list.sort((x, y) => Math.abs(y.ch) - Math.abs(x.ch));
     const usedM = new Set();
     const one = list.filter(x => { const m = x.b.ref && x.b.ref.id; if (usedM.has(m)) return false; usedM.add(m); return true; });
+    MVB.clear(); one.slice(0, 12).forEach(x => MVB.set(x.b.id, x.b));
     list.length = 0; list.push(...one);
     const row = x => {
       // relevé horaire : beaucoup de points ; on montre le premier et les 3 derniers (la courbe garde tout)
@@ -582,11 +600,11 @@
       return `<tr class="hrow" data-openbet="${esc(x.b.id)}"><td class="num" style="width:54px;color:var(--muted)">${hmJ(x.b.ts)}${scoreSlot(x.b)}</td>
         <td>${esc(App.fr.label(x.b.label))}<div style="color:var(--muted);font-size:12.5px">${esc(App.fr.label(x.b.matchName))} · ${esc(SP[x.b.sport] || '')} · ${t.pct(x.b.p)}</div></td>
         <td class="n" style="white-space:nowrap">${odds} <b class="${up ? 'res-lost' : 'res-won'}">${up ? '▲' : '▼'} ${t.num(Math.abs(x.ch) * 100, 0)} %</b><div style="color:var(--muted);font-size:11.5px">${labs}</div></td>
-        <td>${tag}</td><td class="odds-trend ${up ? 'res-lost' : 'res-won'}">${oddsCurve(x.tr)}</td></tr>`;
+        <td>${tag}<div class="mvpub" data-mvb="${esc(x.b.id)}" style="font-size:12px;margin-top:3px"></div></td><td class="odds-trend ${up ? 'res-lost' : 'res-won'}">${oddsCurve(x.tr)}</td></tr>`;
     };
     return `<div class="sect"><h3>Cotes en mouvement</h3><p class="muted" style="margin:0 0 8px">Vraie cote Winamax : relevée chaque heure par le téléphone ou le PC pour le pari principal (1N2 ou vainqueur), et à 0 h 30, 5 h 30, 17 h et 1 h avant le match pour les autres paris (quota gratuit : ces relevés-là peuvent manquer).<br>
       <b>Ce que disent 53 777 vrais matchs (2019-2026)</b> : une cote qui <b>baisse</b> annonce plus de victoires que la cote de départ, mais exactement ce que dit la nouvelle cote : l’avantage, c’était <i>avant</i> la baisse (+2 à +7 %) ; jouer après fait perdre 8 à 13 % des mises (6 % pour une cote stable).
-      Une cote qui <b>monte</b> n’est jamais un avantage qui grandit : l’équipe gagne moins souvent que prévu (le marché a appris une mauvaise nouvelle) et ces paris perdent 7 à 13 %.</p>
+      Une cote qui <b>monte</b> n’est jamais un avantage qui grandit : l’équipe gagne moins souvent que prévu (le marché a appris une mauvaise nouvelle) et ces paris perdent 7 à 13 %.</p><div data-mvstat></div>
       <table class="mini">${list.slice(0, 12).map(row).join('')}</table></div>`;
   }
   function renderTop() {
@@ -2002,7 +2020,7 @@ ${App.compte.html()}
       view.innerHTML = `<div class="empty"><strong>Cliquez sur Analyser</strong> pour lancer l'étude des matchs ${state.day ? 'de demain' : 'du jour'} : football, tennis et basket.<br><br>La première fois, l'app télécharge l'historique des saisons passées : comptez quelques minutes. Ensuite, tout est gardé sur cet appareil.</div>`;
       return;
     }
-    if (state.tab === 'top') view.innerHTML = renderTop();
+    if (state.tab === 'top') { view.innerHTML = renderTop(); fillMoves(); }
     else if (state.tab === 'live') view.innerHTML = renderLive(state.result);
     else if (state.tab === 'combos') view.innerHTML = renderCombos();
     else if (state.tab === 'scorers') view.innerHTML = renderScorers();

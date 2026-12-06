@@ -41,7 +41,7 @@ App.journee = (() => {
   const ress = (A, B) => A.reduce((s, x) => s + (B.includes(x) ? 2 : B.some(y => x.length >= 4 && y.length >= 4 && x.startsWith(y.slice(0, 4)) && y.startsWith(x.slice(0, 4))) ? 1 : 0), 0);
   const inverse = (eh, ea, ph, pa) => { const E = mots(eh), F = mots(ea), P = mots(ph), Q = mots(pa); return ress(E, Q) + ress(F, P) > ress(E, P) + ress(F, Q); };
 
-  let P = null, M = null, B = null, VV = null, at = 0;
+  let P = null, M = null, B = null, VV = null, PB = null, at = 0;
   const PINID = { soccer: 29, tennis: 33, basket: 4, hockey: 19, handball: 18, volley: 34, darts: 10, snooker: 28, rugby: 27, nfl: 15 };
   async function load() {
     if (P && Date.now() - at < 5 * 60e3) return;
@@ -66,6 +66,7 @@ App.journee = (() => {
     if (bFresh) bOld.ev.forEach(e => { if (!bOk.some(x => x.sp === e.sp)) bev.push(e); });
     B = { ev: bev, live: bOk.length > 0, made: bOk.length ? Math.floor(Date.now() / 1000) : bFresh ? bOld.made : 0 };
     VV = await get('valeurs'); // suivi des cotes au-dessus du juste prix (outils/valeurs.py, chaque heure)
+    PB = await get('parieurs'); // parieurs Winamax contre bookmaker : qui a raison ? (même passage)
     const old = await get('marche');
     const ev = [];
     ok.forEach(({ sp, j }) => j.ev.forEach(e => ev.push({ ...e, sp })));
@@ -189,6 +190,27 @@ App.journee = (() => {
       <table class="mini">${lig}</table></details>`;
   }
 
+  // Parieurs Winamax contre bookmaker : quand ils ne sont pas d'accord sur le favori, qui a eu raison ? (outils/valeurs.py)
+  // court = une phrase (en tête de « Cotes en mouvement ») ; sinon bloc détaillé (Journée Winamax)
+  function parieursHtml(court) {
+    const b = PB, pc1 = (x, n) => n ? Math.round(x / n * 100) + ' %' : '–';
+    if (!b || !b.n) {
+      const t = `<b>Parieurs contre bookmaker : qui a raison ?</b> mesure démarrée le ${esc((b && b.depuis) || 'aujourd’hui')} (le % des parieurs Winamax n’existait pas avant dans l’app) : premiers matchs réglés dans quelques heures, verdict fiable après quelques centaines de matchs.`;
+      return court ? `<p class="muted" style="margin:6px 0 8px">${t}</p>` : `<p class="muted" style="margin:6px 0">${t}</p>`;
+    }
+    const phrase = `<b>Parieurs Winamax contre bookmaker</b> (depuis le ${esc(b.depuis)}, ${b.n} matchs) : le favori des parieurs a gagné ${pc1(b.pub_ok, b.n)} des matchs, celui du bookmaker ${pc1(b.book_ok, b.n)}.`
+      + (b.desaccord ? ` Quand ils n’étaient pas d’accord (${b.desaccord} matchs) : le bookmaker a eu raison <b>${b.des_book} fois</b>, les parieurs <b>${b.des_pub} fois</b>${b.des_aucun ? `, aucun des deux ${b.des_aucun} fois` : ''}.` : '')
+      + (b.n < 300 ? ' <i>Encore trop peu de matchs pour conclure.</i>' : '');
+    if (court) return `<p style="margin:6px 0 8px">${phrase}</p>`;
+    const ec = (b.ecarts || []).map(x => `<tr><td>${esc(x.lab)}</td><td class="n">${x.n}</td><td class="n">${String(x.pub).replace('.', ',')} %</td><td class="n">${String(x.book).replace('.', ',')} %</td><td class="n"><b>${String(x.reel).replace('.', ',')} %</b></td></tr>`).join('');
+    const rc = (b.recents || []).map(x => `<tr><td>${new Date(x.t).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })} ${hm(x.t)}</td><td>${esc(x.m)}<div class="muted" style="font-size:12px">${esc(LAB[x.sp] || x.sp)}</div></td>
+      <td>${esc(x.pub[0])} (${x.pub[1]} %)</td><td>${esc(x.book[0])} (${x.book[1]} %)</td><td>${x.res === x.book[0] ? '🏦 bookmaker' : x.res === x.pub[0] ? '👥 parieurs' : 'aucun'} <span class="muted">(${esc(x.res)})</span></td></tr>`).join('');
+    return `<details style="margin:6px 0"><summary>${phrase}</summary>
+      <p class="muted" style="margin:6px 0">« Parieurs » = part des parieurs Winamax sur chaque issue, relevée avant le coup d’envoi. « Bookmaker » = chance donnée par le juste prix de Pinnacle et de la bourse (à défaut : la cote Winamax sans sa marge). « Réel » = ce qui est vraiment arrivé.</p>
+      ${ec ? `<table class="mini"><tr class="muted"><td>Écart parieurs – bookmaker sur une issue</td><td class="n">Issues</td><td class="n">Parieurs</td><td class="n">Bookmaker</td><td class="n">Réel</td></tr>${ec}</table>` : ''}
+      ${rc ? `<h4>Derniers désaccords</h4><table class="mini"><tr class="muted"><td></td><td>Match</td><td>Choix des parieurs</td><td>Choix du bookmaker</td><td>Qui avait raison</td></tr>${rc}</table>` : ''}</details>`;
+  }
+
   function html(list) {
     if (!list.length) return '';
     const withO = list.filter(r => r.o).length, withPin = list.filter(r => r.pin).length, withX = list.filter(r => r.xch).length;
@@ -197,7 +219,7 @@ App.journee = (() => {
     const fresh = `Cotes Winamax relevées à ${madeW ? hm(madeW * 1000) : '?'}, Pinnacle ${M && M.live ? 'en direct' : 'relevé'} à ${madeP ? hm(madeP * 1000) : '?'}`;
     let h = `<details class="sect" open><summary>Journée Winamax · ${list.length} matchs · ${withO} avec cote · ${withPin} avec Pinnacle · ${withX} avec la bourse · <b>${vals.length} cote${vals.length > 1 ? 's' : ''} au-dessus du juste prix</b></summary>
       <p class="muted" style="margin:6px 0">${esc(fresh)}, bourse Matchbook ${B && B.live ? 'en direct' : B && B.made ? 'relevée à ' + hm(B.made * 1000) : 'indisponible'}. « Valeur » = la cote Winamax paie plus que le juste prix (Pinnacle, le bookmaker le plus précis, et la bourse Matchbook, où les parieurs fixent les prix entre eux, sans marge) : sur la durée, ces paris rapportent.
-      Les cotes bougent : vérifie la cote Winamax avant de jouer.</p>${bilan()}`;
+      Les cotes bougent : vérifie la cote Winamax avant de jouer.</p>${bilan()}${parieursHtml(false)}`;
     if (vals.length) h += `<h4>Cotes au-dessus du juste prix</h4><table class="mini">${vals.sort((a, b) => b.edge[b.val] - a.edge[a.val]).map(line).join('')}</table><h4>Tous les matchs</h4>`;
     return h + `<table class="mini">${list.map(line).join('')}</table></details>`;
   }
@@ -215,5 +237,45 @@ App.journee = (() => {
     if (!droit && !envers) return null;
     return envers && (!droit || inverse(e.h, e.a, H, A)) ? 'envers' : 'droit';
   }
-  return { load, rows, html, mount, pair };
+  // pari de l'analyse -> match Winamax et numéro de l'issue dans le pari principal (1N2 ou vainqueur) ; null si autre type de pari
+  function teamsOf(b) {
+    const m = b.a && b.a.match;
+    if (m && m.h && m.a) return [`${m.h.name || ''} ${m.h.short || ''}`, `${m.a.name || ''} ${m.a.short || ''}`];
+    if (m && m.players && m.players.length === 2) return [m.players[0].name, m.players[1].name];
+    const p = String(b.matchName || '').split(/\s+(?:-|–|vs\.?)\s+/i);
+    return p.length === 2 ? p : null;
+  }
+  function wxOf(b, ev) {
+    const s = b && b.settle;
+    if (!s || !ev || !b.ts) return null;
+    const i3 = s.k === '1x2' && /^[1X2]$/.test(String(s.sel)) ? '1X2'.indexOf(String(s.sel)) : -1;
+    const i2 = s.k === 'win' ? (s.who === 0 || s.who === 'h' ? 0 : 1) : -1;
+    if (i3 < 0 && i2 < 0) return null;
+    const T = teamsOf(b);
+    if (!T) return null;
+    for (const e of ev) {
+      const oh = e.oh || (e.o && e.ot ? [[e.ot, e.o]] : null), n = oh ? oh[0][1].length : e.o ? e.o.length : 0;
+      if (!n || Math.abs(e.t - b.ts) > 2 * 3600e3 || (i3 >= 0 && n !== 3) || (i2 >= 0 && n !== 2)) continue;
+      const pr = pair(e, T[0], T[1]);
+      if (!pr) continue;
+      const i = i3 >= 0 ? i3 : i2;
+      return { e, i: pr === 'envers' ? n - 1 - i : i };
+    }
+    return null;
+  }
+  // parieurs Winamax contre bookmaker pour un pari : part des parieurs sur cette issue et juste prix (Pinnacle et/ou bourse ;
+  // à défaut la cote Winamax sans sa marge). Appeler après load().
+  function infoFor(b) {
+    const w = P && wxOf(b, P.ev);
+    if (!w || !w.e.pc || w.e.pc[w.i] == null) return null;
+    const e = w.e, sp = SPW[e.s] || e.s, n = (e.o || []).length;
+    const fr = [], pin = pinOf(e, sp), xb = xchOf(e, sp), pr = m => { const ml = m.p.ml, H = m.sw ? ml.a : ml.h, A = m.sw ? ml.h : ml.a; return ml.d != null ? [H, ml.d, A] : [H, A]; };
+    if (pin && pr(pin).length === n && COMPARABLE[sp] === n) fr.push(['Pinnacle', pr(pin)]);
+    if (xb && pr(xb).length === n) fr.push(['la bourse', pr(xb)]);
+    let f, src;
+    if (fr.length) { f = fr.reduce((s, [, x]) => s + x[w.i], 0) / fr.length; src = fr.map(x => x[0]).join(' et '); }
+    else if (e.o) { const inv = e.o.map(x => 1 / x), s = inv.reduce((x, y) => x + y, 0); f = inv[w.i] / s; src = 'Winamax (cote sans marge)'; }
+    return f ? { pub: e.pc[w.i] / 100, f, src } : null;
+  }
+  return { load, rows, html, mount, pair, wxOf, infoFor, parieursHtml };
 })();

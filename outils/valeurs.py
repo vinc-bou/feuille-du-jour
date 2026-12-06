@@ -125,7 +125,8 @@ def charger(f, defaut):
         return defaut
 
 
-def noter(V, now):
+def donnees(now):
+    """Programme Winamax, Pinnacle et bourse du passage en cours (lus une seule fois)."""
     prog = charger(os.path.join(OUT, 'programme-winamax.json'), {})
     pin = sources.pinnacle()
     old = charger(os.path.join(OUT, 'bourse.json'), {})
@@ -138,6 +139,10 @@ def noter(V, now):
                 pass
     if not bx and now - old.get('made', 0) < 2 * 3600:  # bourse refusée (serveurs de GitHub ?) : relevé du PC s'il a moins de 2 h
         bx = old.get('ev', [])
+    return prog, pin, bx
+
+
+def noter(V, now, prog, pin, bx):
     if not pin and not bx:
         return 0, 0
     par_cle = {f"{v['id']}|{v['k']}": v for v in V}
@@ -206,6 +211,12 @@ def feed(fs, off):
 
 def resultat(v, now):
     """'g' gagné, 'p' perdu, 'a' annulé, None = pas encore connu."""
+    r = issue_reelle(v, now)
+    return r if r in ('a', None) else 'g' if r == v['k'] else 'p'
+
+
+def issue_reelle(v, now):
+    """Issue gagnante du pari principal (0 = domicile, 1 = nul ou extérieur en 2 issues, 2 = extérieur), 'a' annulé, None inconnu."""
     jour = datetime.fromtimestamp(v['t'] / 1000, PARIS).date()
     off = (jour - datetime.fromtimestamp(now, PARIS).date()).days
     if off < -7:
@@ -233,13 +244,13 @@ def resultat(v, now):
         if h == a:
             return 'a'
         issue = 0 if h > a else 1
-    return 'g' if issue == v['k'] else 'p'
+    return issue
 
 
 def regler(V, now):
     n = 0
     for v in V:
-        if 'r' in v or v['t'] > now * 1000 - 3 * 3600e3 or v['sp'] not in FS:
+        if 'r' in v or v['t'] > now * 1000 - 2 * 3600e3 or v['sp'] not in FS:
             continue
         r = resultat(v, now)
         if r:
@@ -248,18 +259,151 @@ def regler(V, now):
     return n
 
 
+# ===================== Parieurs Winamax contre bookmaker : qui a raison ? =====================
+# Pour chaque match Winamax : part des parieurs Winamax sur chaque issue (dernier relevé avant le coup d'envoi) contre la chance
+# donnée par le bookmaker (juste prix Pinnacle et/ou bourse ; à défaut, cote Winamax sans marge), puis le résultat.
+FP = os.path.join(OUT, 'parieurs-brut.json')  # données brutes (90 jours), non lues par l'app
+FPS = os.path.join(OUT, 'parieurs.json')      # bilan lu par l'app
+
+
+def ecrire_json(chemin, data):
+    tmp = chemin + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, chemin)
+
+
+def avis_bookmaker(e, sp, pin, bx):
+    fr = justes(e, sp, pin, bx)
+    if fr:
+        return [round(sum(f[i] for _, f in fr) / len(fr), 4) for i in range(len(e['o']))], '+'.join(x for x, _ in fr)
+    inv = [1 / x for x in e['o']]
+    s = sum(inv)
+    return [round(x / s, 4) for x in inv], 'wx'
+
+
+def fiche_parieurs(e, sp, pin, bx, vu):
+    pc, o = e.get('pc'), e.get('o')
+    if not sp or not o or not pc or len(pc) != len(o) or any(x is None for x in pc) or sum(pc) < 50:
+        return None
+    f, fs = avis_bookmaker(e, sp, pin, bx)
+    return {'t': e['t'], 'sp': sp, 'lg': e.get('lg', ''), 'h': e['h'], 'a': e['a'], 'n': len(o), 'pc': pc, 'o': o, 'f': f, 'fs': fs, 'vu': int(vu)}
+
+
+def parieurs(now, prog, pin, bx, D=None):
+    D = D or charger(FP, {'depuis': datetime.now(PARIS).strftime('%d/%m/%Y'), 'm': {}})
+    M = D.setdefault('m', {})
+    for e in prog.get('ev', []):
+        if e['t'] <= now * 1000 + 2 * 60e3 or now - (e.get('ot') or 0) > 90 * 60:
+            continue  # commencé (on garde le dernier relevé d'avant-match) ou relevé trop ancien
+        x = fiche_parieurs(e, SPW.get(e.get('s')), pin, bx, now)
+        if x:
+            M[e['id']] = {**M.get(e['id'], {}), **x}
+    reg = 0
+    for m in M.values():
+        if 'r' in m or m['t'] > now * 1000 - 2 * 3600e3 or m['sp'] not in FS:
+            continue
+        r = issue_reelle(m, now)
+        if r is not None:
+            m['r'] = r
+            reg += 1
+    lim = (now - 90 * 86400) * 1000
+    D['m'] = {k: v for k, v in M.items() if v['t'] >= lim}
+    D['made'] = int(now)
+    ecrire_json(FP, D)
+    ecrire_json(FPS, bilan_parieurs(D))
+    return reg
+
+
+def bilan_parieurs(D):
+    S = [m for m in D['m'].values() if isinstance(m.get('r'), int)]
+    b = {'made': D.get('made'), 'depuis': D.get('depuis'), 'n': len(S), 'pub_ok': 0, 'book_ok': 0, 'accord': 0, 'accord_ok': 0,
+         'desaccord': 0, 'des_pub': 0, 'des_book': 0, 'des_aucun': 0}
+    LAB = ['parieurs bien plus confiants (+20 pts ou plus)', 'parieurs plus confiants (+10 à +20 pts)', 'd’accord (écart de moins de 10 pts)',
+           'parieurs moins confiants (−10 à −20 pts)', 'parieurs bien moins confiants (−20 pts ou plus)']
+    T = [[0, 0.0, 0.0, 0] for _ in LAB]
+    rec = []
+    for m in S:
+        n, r, f, pc = m['n'], m['r'], m['f'], [x / 100 for x in m['pc']]
+        pf, bf = max(range(n), key=lambda i: pc[i]), max(range(n), key=lambda i: f[i])
+        b['pub_ok'] += pf == r
+        b['book_ok'] += bf == r
+        if pf == bf:
+            b['accord'] += 1
+            b['accord_ok'] += pf == r
+        else:
+            b['desaccord'] += 1
+            b['des_pub'] += pf == r
+            b['des_book'] += bf == r
+            b['des_aucun'] += pf != r and bf != r
+            noms = [m['h'], 'Nul', m['a']] if n == 3 else [m['h'], m['a']]
+            rec.append({'t': m['t'], 'sp': m['sp'], 'm': f"{m['h']} – {m['a']}", 'pub': [noms[pf], round(pc[pf] * 100)],
+                        'book': [noms[bf], round(f[bf] * 100)], 'res': noms[r], 'fs': m['fs']})
+        for i in range(n):
+            g = (pc[i] - f[i]) * 100
+            k = 0 if g >= 20 else 1 if g >= 10 else 2 if g > -10 else 3 if g > -20 else 4
+            T[k][0] += 1
+            T[k][1] += pc[i]
+            T[k][2] += f[i]
+            T[k][3] += r == i
+    b['ecarts'] = [{'lab': LAB[k], 'n': t[0], 'pub': round(t[1] / t[0] * 100, 1), 'book': round(t[2] / t[0] * 100, 1), 'reel': round(t[3] / t[0] * 100, 1)}
+                   for k, t in enumerate(T) if t[0]]
+    b['recents'] = sorted(rec, key=lambda x: -x['t'])[:20]
+    return b
+
+
+def rattrapage(now):
+    """Matchs déjà joués aujourd'hui : relevés Winamax et Pinnacle d'avant le coup d'envoi, retrouvés dans l'historique git."""
+    import subprocess
+    racine = os.path.join(HERE, '..')
+    debut = datetime.now(PARIS).replace(hour=6, minute=0, second=0, microsecond=0)
+
+    def versions(chemin):
+        out = subprocess.run(['git', 'log', f'--since={debut.isoformat()}', '--format=%H %ct', '--', chemin], cwd=racine,
+                             capture_output=True, text=True, encoding='utf-8').stdout.split()
+        vs = []
+        for h, ct in zip(out[::2], out[1::2]):
+            try:
+                txt = subprocess.run(['git', 'show', f'{h}:{chemin}'], cwd=racine, capture_output=True, text=True, encoding='utf-8').stdout
+                vs.append((int(ct), json.loads(txt)))
+            except Exception:
+                pass
+        return sorted(vs, key=lambda x: x[0])
+
+    progs, marches = versions('en-ligne/programme-winamax.json'), versions('en-ligne/marche.json')
+    D = charger(FP, {'depuis': datetime.now(PARIS).strftime('%d/%m/%Y'), 'm': {}})
+    M = D.setdefault('m', {})
+    ajout = 0
+    for ct, prog in progs:
+        for e in prog.get('ev', []):
+            if e['id'] in M and M[e['id']].get('vu', 0) > ct:
+                continue
+            if e['t'] <= ct * 1000 + 2 * 60e3 or ct - (e.get('ot') or 0) > 90 * 60:
+                continue
+            pin = next((mk.get('ev', []) for mt, mk in reversed(marches) if mt <= ct and ct - mt < 4 * 3600), [])
+            x = fiche_parieurs(e, SPW.get(e.get('s')), pin, [], ct)
+            if x:
+                ajout += e['id'] not in M
+                M[e['id']] = {**M.get(e['id'], {}), **x}
+    print(f'Rattrapage : {ajout} match(s) retrouvé(s) dans {len(progs)} relevé(s)')
+    return D
+
+
 def main():
     now = time.time()
     data = charger(FV, {'depuis': datetime.now(PARIS).strftime('%d/%m/%Y'), 'v': []})
     V = data.setdefault('v', [])
-    nouveaux, suivis = noter(V, now)
+    prog, pin, bx = donnees(now)
+    nouveaux, suivis = noter(V, now, prog, pin, bx)
     regles = regler(V, now)
     data['made'] = int(now)
-    tmp = FV + '.tmp'
-    with open(tmp, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
-    os.replace(tmp, FV)
+    ecrire_json(FV, data)
     print(f'Valeurs : {nouveaux} nouvelle(s), {suivis} suivie(s), {regles} réglée(s), {len(V)} au total')
+    try:
+        rp = parieurs(now, prog, pin, bx, rattrapage(now) if '--rattrapage' in sys.argv else None)
+        print(f'Parieurs contre bookmaker : {rp} match(s) réglé(s)')
+    except Exception as err:
+        print('Parieurs :', err)
     return nouveaux + suivis + regles
 
 

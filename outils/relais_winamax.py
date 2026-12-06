@@ -10,6 +10,7 @@ os.chdir(ROOT)
 F = 'en-ligne/programme-winamax.json'
 FB = 'en-ligne/bourse.json'
 FV = 'en-ligne/valeurs.json'
+FPB = ['en-ligne/parieurs.json', 'en-ligne/parieurs-brut.json']
 LOG = os.path.join(ROOT, 'en-ligne', 'relais-winamax.log')
 MAX_AGE = 3 * 3600
 
@@ -62,7 +63,7 @@ def main():
     try:
         from outils import valeurs
         valeurs.main()
-        fichiers.append(FV); quoi.append('suivi des valeurs')
+        fichiers += [FV] + [f for f in FPB if os.path.exists(f)]; quoi.append('suivi des valeurs et des parieurs')
     except Exception as e:
         log(f'valeurs : {e}')
     if not fichiers:

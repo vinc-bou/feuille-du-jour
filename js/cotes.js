@@ -109,34 +109,13 @@ App.cotes = (() => {
     wxTrack(b).forEach(p => { if (!out.some(q => Math.abs(q.t - p.t) < 20 * 60000)) out.push(p); });
     return out.sort((x, y2) => x.t - y2.t);
   }
-  const teamsOf = b => {
-    const m = b.a && b.a.match;
-    if (m && m.h && m.a) return [`${m.h.name || ''} ${m.h.short || ''}`, `${m.a.name || ''} ${m.a.short || ''}`];
-    if (m && m.players && m.players.length === 2) return [m.players[0].name, m.players[1].name];
-    const p = String(b.matchName || '').split(/\s+(?:-|–|vs\.?)\s+/i);
-    return p.length === 2 ? p : null;
-  };
+  // relevé horaire (programme Winamax) : même liaison pari -> match que l'écran Journée (App.journee.wxOf)
   function wxTrack(b) {
-    const s = b.settle, ev = programmeDirect && programmeDirect.ev;
-    if (!s || !ev || !b.ts || !App.journee || !App.journee.pair) return [];
-    const i3 = s.k === '1x2' && /^[1X2]$/.test(String(s.sel)) ? '1X2'.indexOf(String(s.sel)) : -1;
-    const i2 = s.k === 'win' ? (s.who === 0 || s.who === 'h' ? 0 : 1) : -1;
-    if (i3 < 0 && i2 < 0) return [];
-    const T = teamsOf(b);
-    if (!T) return [];
-    for (const e of ev) {
-      const oh = e.oh || (e.o && e.ot ? [[e.ot, e.o]] : null);
-      if (!oh || Math.abs(e.t - b.ts) > 2 * 3600000) continue;
-      const n = oh[0][1].length;
-      if ((i3 >= 0 && n !== 3) || (i2 >= 0 && n !== 2)) continue;
-      const pr = App.journee.pair(e, T[0], T[1]);
-      if (!pr) continue;
-      let i = i3 >= 0 ? i3 : i2;
-      if (pr === 'envers') i = n - 1 - i;
-      return oh.filter(([, o]) => o && o[i] > 1).map(([t, o]) => ({
-        lab: new Date(t * 1000).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h '), t: t * 1000, odd: o[i] }));
-    }
-    return [];
+    const w = programmeDirect && App.journee && App.journee.wxOf ? App.journee.wxOf(b, programmeDirect.ev) : null;
+    if (!w) return [];
+    const oh = w.e.oh || (w.e.o && w.e.ot ? [[w.e.ot, w.e.o]] : []);
+    return oh.filter(([, o]) => o && o[w.i] > 1).map(([t, o]) => ({
+      lab: new Date(t * 1000).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h '), t: t * 1000, odd: o[w.i] }));
   }
   const meta = () => C ? { day: C.day, made: C.made, n: Object.keys(C.ids || {}).length, src: C.src } : null;
   function programme(day) {
