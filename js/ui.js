@@ -1086,34 +1086,41 @@
   function myMartWallet(allBets) {
     const days = Object.entries(groupBy(allBets.filter(v => v.mm && v.type === 'B' && v.bet), v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
     const r2 = x => Math.round(x * 100) / 100, today = d.window(0).key;
-    let bank = APP_START, staked = 0, inPlay = 0, note = '';
+    let bank = APP_START, staked = 0, inPlay = 0, note = '', carry = 0;
     const curve = [], rows = [];
+    // pertes des jours précédents pas encore rattrapées : ajoutées à la mise (demandé le 06/12 ; les paris ajoutés avant
+    // gardent leur mise d'origine, déjà jouée sur Winamax)
+    const CARRY_T0 = Date.parse('2026-12-06T18:40:00+01:00');
     days.forEach(([day, l], i) => {
       if (!i) curve.push([keyDate(day).getTime() - 1, bank]);
-      const start = bank, goal = r2(start * MART.GOAL);
-      let g = 0, losses = 0, n = 0, end = '', pending = 0;
+      const start = bank, goal = r2(start * MART.GOAL), prev = carry;
+      let g = 0, losses = 0, n = 0, end = '', pending = 0, nouv = false;
       l.sort((a, b) => a.bet.ts - b.bet.ts || (a.savedAt || 0) - (b.savedAt || 0)).forEach(v => {
         const odd = estOdd(v), avail = Math.max(0, start + g);
         const out = end === 'ok' || n >= MART.MAXN; // objectif déjà atteint ou série épuisée : mise 0, sauf mise indiquée
-        const calc = out || odd <= 1 ? 0 : r2(Math.min((goal + losses) / (odd - 1), avail));
+        const old = (v.savedAt || 0) < CARRY_T0;
+        if (!old) nouv = true;
+        const due = old ? losses : Math.max(0, prev - g); // pertes d'avant + pertes du jour (moins les gains du jour)
+        const calc = out || odd <= 1 ? 0 : r2(Math.min((goal + due) / (odd - 1), avail));
         const stake = v.mise > 0 ? v.mise : calc;
         if (!out && v.result !== 'void') n++;
         const gain = v.result === 'won' ? r2(stake * (odd - 1)) : v.result === 'lost' ? -stake : 0;
         rows.push({ v, stake, odd, gain, day, step: out ? 0 : n });
         if (v.result === 'won' || v.result === 'lost') staked += stake;
         g += gain;
-        if (v.result === 'won' && g >= goal - 0.01) end = 'ok';
+        if (v.result === 'won' && g >= goal + (nouv ? prev : 0) - 0.01) end = 'ok';
         else if (v.result === 'lost') losses = r2(losses + stake);
         else if (v.result === null) { inPlay += stake; pending++; }
       });
       if (day === today) note = end === 'ok' ? `<b>Objectif du jour atteint</b> (${sgn(g)}, objectif ${euro(goal)}).`
-        : n >= MART.MAXN && !pending ? `<b>Série terminée</b> : ${MART.MAXN} paris joués (${sgn(g)}). Elle repart de zéro demain.`
+        : n >= MART.MAXN && !pending ? `<b>Série terminée</b> : ${MART.MAXN} paris joués (${sgn(g)}). Les pertes seront à rattraper demain.`
         : pending ? `<b>Pari en cours</b> : attends son résultat avant d’ajouter le suivant, la mise en dépend.`
-        : `<b>Pari ${n + 1}/${MART.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (à gagner : ${euro(goal)}${losses ? `, pertes à effacer : ${euro(losses)}` : ''}).`;
+        : `<b>Pari ${n + 1}/${MART.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (à gagner : ${euro(goal)}${prev - g > 0.004 ? `, pertes à effacer : ${euro(r2(prev - g))}` : ''}).`;
       bank = r2(bank + g);
+      carry = r2(Math.max(0, prev - g)); // ce qui reste à rattraper passe au lendemain
       curve.push([keyDate(day).getTime() + 18 * 3600000, bank]);
     });
-    if (!note) note = `<b>Pari 1/${MART.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (objectif ${euro(r2(bank * MART.GOAL))}).`;
+    if (!note) note = `<b>Pari 1/${MART.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (objectif ${euro(r2(bank * MART.GOAL))}${carry ? `, pertes des jours précédents à effacer : ${euro(carry)}` : ''}).`;
     return { bank, staked, inPlay, curve, rows, days: days.map(x => x[0]), learn: null, note };
   }
   /* Mise apprise (Kelly prudent) : la mise suit l'avantage du pari (chance × cote) au lieu d'être toujours 3 %.
@@ -1216,7 +1223,7 @@
       get recap() { return `Chaque jour, objectif <b>+1 % du solde du matin</b>. Premier pari : le <b>plus tôt de la journée</b> (confiance haute, cote ≥ ${t.num(MART.FIRST_MIN, 2)} : sa cote peut être sous le minimum). Les suivants : ${martOdds()}. S’il perd, l’app prend le pari suivant qui commence après la fin du match perdu et mise de quoi <b>effacer la perte et gagner le 1 %</b> : mise = (objectif + pertes du jour) ÷ (cote − 1), jamais plus que le solde. Dès qu’un pari gagne, la journée s’arrête ; après <b>${MART.MAXN} pari${MART.MAXN > 1 ? 's' : ''} perdu${MART.MAXN > 1 ? 's' : ''}</b>, la journée est perdue et tout repart de zéro le lendemain. Simulation : ce n’est pas un conseil de jeu (≈ : cote estimée). Cotes et nombre de paris : <b>Réglages &gt; Martingale</b>.`; } },
     mymart: { n: 'Ma martingale', f: myMartWallet, d: 'Mes paris à moi, avec la mise calculée comme la martingale',
       empty: 'Aucun pari dans ta martingale. Ajoute le premier ci-dessus, avec sa cote.',
-      get recap() { return `Seuls les paris que tu ajoutes ici comptent. Objectif <b>+1 % du solde du matin</b>, mise = (objectif + pertes du jour) ÷ (cote − 1), jamais plus que le solde, au plus ${MART.MAXN} paris par jour. La mise reste modifiable dans la ligne. Ces paris ne figurent pas dans « Mon compte ». Simulation : ce n’est pas un conseil de jeu.`; } }
+      get recap() { return `Seuls les paris que tu ajoutes ici comptent. Objectif <b>+1 % du solde du matin</b>, mise = (objectif + pertes pas encore rattrapées, celles des jours précédents comprises) ÷ (cote − 1), jamais plus que le solde, au plus ${MART.MAXN} paris par jour. La mise reste modifiable dans la ligne. Ces paris ne figurent pas dans « Mon compte ». Simulation : ce n’est pas un conseil de jeu.`; } }
   };
   /* « Je le joue » : dès que « Ma martingale » sert (un pari dedans, ou onglet déjà ouvert), l'app demande sur quel portefeuille. */
   App.choisirPortefeuille = async () => {
