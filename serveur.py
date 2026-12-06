@@ -367,6 +367,17 @@ class Handler(SimpleHTTPRequestHandler):
                 import sources as _src
                 ev = [{k: v for k, v in e.items() if k in ('lg', 't', 'h', 'a', 'ml', 'c')} for e in _src.pinnacle({sp})]
                 return self.send_body(json.dumps({'made': int(time.time()), 'ev': ev}, ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8')
+            if u.path == '/api/bourse':  # bourse Matchbook en direct (même calcul que le Worker)
+                sp = int(q.get('sp', ['0'])[0] or 0)
+                sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'outils'))
+                import sources as _src
+                if sp not in _src.MB_SPORT:
+                    return self.send_body(b'sport', 'text/plain', 400)
+                try:
+                    ev = _src.bourse(sp)
+                except Exception:
+                    ev = []
+                return self.send_body(json.dumps({'made': int(time.time()), 'ev': ev}, ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8')
             if u.path == '/api/fm':  # relais FotMob (fiches équipes et joueurs)
                 path = q.get('u', [''])[0]
                 if not re.fullmatch(r'data/(search/suggest\?term=[^&]{1,60}|playerData\?id=\d{1,9}|teams\?id=\d{1,9}|leagues\?id=\d{1,9}|matchDetails\?matchId=\d{1,9})', path):

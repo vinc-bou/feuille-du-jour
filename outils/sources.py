@@ -95,6 +95,59 @@ def pinnacle(seulement=None):
     return ev
 
 
+# Bourse Matchbook (API publique, sans compte) : prix entre parieurs, sans marge du bookmaker. Clé = numéro de sport Pinnacle.
+# 1N2 (foot, hockey hors prolongation, rugby, handball) ou vainqueur (autres sports), comme le pari principal Winamax.
+MB_SPORT = {29: '15', 33: '9', 4: '4', 19: '6', 18: '1326054153540017', 34: '1939998342510016', 10: '116', 28: '120', 27: '18', 15: '1'}
+MB_1N2 = {29, 19, 27, 18}
+
+
+def bourse(sp):
+    """Juste prix de la bourse : milieu entre la cote pour parier et la cote pour contrer, seulement si l'écart est serré
+    (marché liquide : total des probabilités ≤ 105 % côté parier et ≥ 95 % côté contrer). Même calcul que bourseLive du Worker."""
+    fin = int((time.time() + 36 * 3600) * 1000)
+    d = json.loads(get(f'https://api.matchbook.com/edge/rest/events?sport-ids={MB_SPORT[sp]}&states=open&per-page=500'
+                       f'&include-prices=true&price-depth=1&market-types=one_x_two,money_line&before={fin}', 'application/json'))
+    ev = []
+    for e in d.get('events', []):
+        if e.get('in-running-flag'):
+            continue
+        mk = [m for m in e.get('markets', []) if m.get('market-type') in ('one_x_two', 'money_line') and m.get('status') == 'open']
+        mk.sort(key=lambda m: (m['market-type'] == 'one_x_two') != (sp in MB_1N2))
+        if not mk or not (mk[0].get('back-overround') or 999) <= 105 or not (mk[0].get('lay-overround') or 0) >= 95:
+            continue
+        if ' vs ' in e['name']:
+            h, _, a = e['name'].partition(' vs ')
+        elif ' at ' in e['name']:  # sports américains : « extérieur at domicile »
+            a, _, h = e['name'].partition(' at ')
+        else:
+            continue
+        p, autres = {}, []
+        for r in mk[0]['runners']:
+            b = [x['odds'] for x in r.get('prices', []) if x['side'] == 'back']
+            l = [x['odds'] for x in r.get('prices', []) if x['side'] == 'lay']
+            if not b or not l:
+                break
+            v = (1 / b[0] + 1 / l[0]) / 2
+            if r['name'].lower() == 'draw':
+                p['d'] = v
+            elif r['name'] == h:
+                p['h'] = v
+            elif r['name'] == a:
+                p['a'] = v
+            else:
+                autres.append(v)
+        else:
+            for k in ('h', 'a'):  # noms différents de l'intitulé : ordre de la bourse (domicile puis extérieur)
+                if k not in p and autres:
+                    p[k] = autres.pop(0)
+            if 'h' in p and 'a' in p and not autres:
+                s = sum(p.values())
+                lg = next((t['name'] for t in e.get('meta-tags', []) if t.get('type') == 'COMPETITION'), '')
+                ev.append({'lg': lg, 't': int(datetime.fromisoformat(e['start'].replace('Z', '+00:00')).timestamp() * 1000),
+                           'h': h, 'a': a, 'ml': {k: round(v / s, 4) for k, v in p.items()}, 'v': round(mk[0].get('volume') or 0)})
+    return ev
+
+
 def kalshi():
     out = []
     try:

@@ -182,6 +182,11 @@ async function api(req, env, me, path, ctx) {
     if (![29, 33, 4, 19, 18, 34, 10, 28, 27, 15].includes(sp)) return json({ err: 'sport' }, 400);
     return json(await pinLive(sp));
   }
+  if (path === 'api/bourse' && req.method === 'GET') { // bourse Matchbook en direct (API publique, sans compte) : prix entre parieurs
+    const sp = +new URL(req.url).searchParams.get('sp');
+    if (!MB_SPORT[sp]) return json({ err: 'sport' }, 400);
+    return json(await bourseLive(sp));
+  }
   if (path === 'api/fpl' && req.method === 'GET') { // état des joueurs de Premier League (Fantasy Premier League, officiel et public)
     const r = await fetch('https://fantasy.premierleague.com/api/bootstrap-static/', { headers: { 'User-Agent': 'Mozilla/5.0' }, cf: { cacheTtl: 1800, cacheEverything: true } });
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=1800', ...SEC } });
@@ -406,6 +411,44 @@ async function pinLive(sp) {
       ml: Object.fromEntries(keys.map((k, i) => [k[0], f[i]])), c: Object.fromEntries(keys.map((k, i) => [k[0], +c[i].toFixed(3)])) });
   }
   return { made: Math.floor(Date.now() / 1000), ev };
+}
+
+// Bourse Matchbook : même calcul que bourse() de outils/sources.py. Clé = numéro de sport Pinnacle.
+// 1N2 (foot, hockey hors prolongation, rugby, handball) ou vainqueur (autres sports), comme le pari principal Winamax.
+const MB_SPORT = { 29: '15', 33: '9', 4: '4', 19: '6', 18: '1326054153540017', 34: '1939998342510016', 10: '116', 28: '120', 27: '18', 15: '1' };
+const MB_1N2 = new Set([29, 19, 27, 18]);
+async function bourseLive(sp) {
+  const made = Math.floor(Date.now() / 1000), fin = Date.now() + 36 * 3600e3;
+  const d = await fetch(`https://api.matchbook.com/edge/rest/events?sport-ids=${MB_SPORT[sp]}&states=open&per-page=500&include-prices=true&price-depth=1&market-types=one_x_two,money_line&before=${fin}`,
+    { headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' }, cf: { cacheTtl: 180, cacheEverything: true } }).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!d || !Array.isArray(d.events)) return { made, ev: [], err: 'bourse indisponible' };
+  const ev = [];
+  for (const e of d.events) {
+    if (e['in-running-flag']) continue;
+    const mk = (e.markets || []).filter(m => (m['market-type'] === 'one_x_two' || m['market-type'] === 'money_line') && m.status === 'open')
+      .sort((x, y) => ((x['market-type'] === 'one_x_two') !== MB_1N2.has(sp)) - ((y['market-type'] === 'one_x_two') !== MB_1N2.has(sp)));
+    // marché liquide seulement : écart serré entre la cote pour parier et la cote pour contrer
+    if (!mk.length || !((mk[0]['back-overround'] || 999) <= 105) || !((mk[0]['lay-overround'] || 0) >= 95)) continue;
+    let h, a;
+    if (e.name.includes(' vs ')) [h, a] = [e.name.slice(0, e.name.indexOf(' vs ')), e.name.slice(e.name.indexOf(' vs ') + 4)];
+    else if (e.name.includes(' at ')) [a, h] = [e.name.slice(0, e.name.indexOf(' at ')), e.name.slice(e.name.indexOf(' at ') + 4)]; // « extérieur at domicile »
+    else continue;
+    const p = {}, autres = [];
+    let ok = true;
+    for (const r of mk[0].runners || []) {
+      const b = (r.prices || []).find(x => x.side === 'back'), l = (r.prices || []).find(x => x.side === 'lay');
+      if (!b || !l) { ok = false; break; }
+      const v = (1 / b.odds + 1 / l.odds) / 2;
+      if (r.name.toLowerCase() === 'draw') p.d = v; else if (r.name === h) p.h = v; else if (r.name === a) p.a = v; else autres.push(v);
+    }
+    if (!ok) continue;
+    for (const k of ['h', 'a']) if (p[k] == null && autres.length) p[k] = autres.shift(); // noms différents : ordre de la bourse
+    if (p.h == null || p.a == null || autres.length) continue;
+    const s = Object.values(p).reduce((x, y) => x + y, 0);
+    const lg = ((e['meta-tags'] || []).find(t => t.type === 'COMPETITION') || {}).name || '';
+    ev.push({ lg, t: Date.parse(e.start), h, a, ml: Object.fromEntries(Object.entries(p).map(([k, v]) => [k, +(v / s).toFixed(4)])), v: Math.round(mk[0].volume || 0) });
+  }
+  return { made, ev };
 }
 
 async function telephoneMuet(env, jour, h) {

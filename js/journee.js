@@ -1,12 +1,13 @@
 /* Journée Winamax complète : TOUS les matchs proposés par Winamax (relevé du téléphone ou du PC, en-ligne/programme-winamax.json,
    avec la cote du pari principal et la part des parieurs Winamax), chacun avec un pronostic :
    - l'analyse de l'app quand elle existe ;
-   - sinon le juste prix de Pinnacle (bookmaker de référence, sans sa marge, en-ligne/marche.json) ;
+   - sinon le juste prix de Pinnacle (bookmaker de référence, sans sa marge, /api/pin en direct, sinon en-ligne/marche.json) ;
+   - sinon la bourse Matchbook (/api/bourse : prix entre parieurs, milieu parier/contrer, marchés liquides seulement) ;
    - sinon les cotes Winamax elles-mêmes, marge retirée (moins fiable, signalé).
-   VALEUR : quand la cote Winamax dépasse le juste prix Pinnacle (cote × probabilité juste > 1), le pari rapporte en moyenne.
-   Comparaison seulement entre paris identiques : 1N2 contre 1N2 (foot), vainqueur contre vainqueur (basket, volley, tennis,
-   foot US). Hockey, handball et rugby : Winamax propose le 1N2 du temps réglementaire, Pinnacle le vainqueur prolongation
-   comprise : pas de comparaison de cote, seulement le favori. */
+   VALEUR : quand la cote Winamax dépasse le juste prix (moyenne Pinnacle + bourse quand les deux existent, et la cote doit battre
+   chacun), le pari rapporte en moyenne. Comparaison seulement entre paris identiques : 1N2 contre 1N2 (foot), vainqueur contre
+   vainqueur (basket, volley, tennis, foot US). Hockey, handball et rugby : Winamax propose le 1N2 du temps réglementaire,
+   Pinnacle le vainqueur prolongation comprise (pas comparable) ; la bourse propose ce 1N2 hors prolongation (comparable). */
 App.journee = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pc = x => Math.round(x * 100) + ' %';
@@ -34,7 +35,7 @@ App.journee = (() => {
   const near = (A, B) => A.some(a => B.some(b => a === b || (a.length >= 4 && b.length >= 4 && (a.startsWith(b.slice(0, 4)) && b.startsWith(a.slice(0, 4))))));
   const femmes = s => /\(f\)|femmes|women|feminin|\bw\b/i.test(String(s || ''));
 
-  let P = null, M = null, at = 0;
+  let P = null, M = null, B = null, at = 0;
   const PINID = { soccer: 29, tennis: 33, basket: 4, hockey: 19, handball: 18, volley: 34, darts: 10, snooker: 28, rugby: 27, nfl: 15 };
   async function load() {
     if (P && Date.now() - at < 5 * 60e3) return;
@@ -46,6 +47,11 @@ App.journee = (() => {
       fetch(`/api/pin?sp=${PINID[sp]}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
       new Promise(r => setTimeout(() => r(null), 15000))]).then(j => j && j.ev && j.ev.length ? { sp, j } : null)));
     const ok = live.filter(Boolean);
+    // bourse Matchbook en direct (prix entre parieurs, sans marge) : deuxième juste prix, et seul comparable en hockey/rugby (1N2 hors prolongation)
+    const bx = await Promise.all(sports.map(sp => Promise.race([
+      fetch(`/api/bourse?sp=${PINID[sp]}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      new Promise(r => setTimeout(() => r(null), 15000))]).then(j => j && j.ev ? j.ev.map(e => ({ ...e, sp })) : [])));
+    B = { ev: bx.flat(), made: Math.floor(Date.now() / 1000) };
     const old = await get('marche');
     const ev = [];
     ok.forEach(({ sp, j }) => j.ev.forEach(e => ev.push({ ...e, sp })));
@@ -55,11 +61,12 @@ App.journee = (() => {
   }
 
   // événement Pinnacle du même match (même sport, ±2 h, mêmes équipes, même genre) ; sw = domicile/extérieur inversés
-  function pinOf(e, sp) {
-    if (!M || !M.ev) return null;
+  const pinOf = (e, sp) => matchIn(M && M.ev, e, sp), xchOf = (e, sp) => matchIn(B && B.ev, e, sp);
+  function matchIn(list, e, sp) {
+    if (!list) return null;
     const h = toks(e.h), a = toks(e.a), fem = femmes(e.lg) || femmes(e.h);
     let best = null;
-    for (const p of M.ev) {
+    for (const p of list) {
       if (p.sp !== sp || Math.abs(p.t - e.t) > 2 * 3600e3 || femmes(p.lg) !== fem || !p.ml) continue;
       const ph = toks(p.h), pa = toks(p.a);
       const sw = !(near(h, ph) && near(a, pa)) && near(h, pa) && near(a, ph);
@@ -91,45 +98,68 @@ App.journee = (() => {
         r.pin = ml.d != null ? [H, ml.d, A] : [H, A];
         r.pinLg = pin.p.lg;
       }
+      const xb = xchOf(e, sp);
+      if (xb) {
+        const ml = xb.p.ml, H = xb.sw ? ml.a : ml.h, A = xb.sw ? ml.h : ml.a;
+        r.xch = ml.d != null ? [H, ml.d, A] : [H, A];
+      }
       const an = appOf(e, analyses);
       if (an) {
         r.app = an;
         if (an.p1 !== undefined && an.pX !== undefined && n === 3) r.appP = [an.p1, an.pX, an.p2];
       }
-      // probabilités retenues pour le pronostic : app (1N2 du foot) > Pinnacle > Winamax sans marge
+      // probabilités retenues pour le pronostic : app (1N2 du foot) > Pinnacle > bourse > Winamax sans marge
       if (r.appP) { r.p = r.appP; r.src = 'app'; }
       else if (r.pin && r.pin.length === n) { r.p = r.pin; r.src = 'pin'; }
+      else if (r.xch && r.xch.length === n) { r.p = r.xch; r.src = 'xch'; }
       else if (o) { const inv = o.map(x => 1 / x), s = inv.reduce((x, y) => x + y, 0); r.p = inv.map(x => x / s); r.src = 'wx'; }
       if (r.p) { r.best = r.p.indexOf(Math.max(...r.p)); }
-      // écart de cote : seulement pari identique des deux côtés (même nombre d'issues, sport comparable)
-      if (o && r.pin && r.pin.length === n && COMPARABLE[sp] === n) {
-        r.edge = o.map((x, i) => x * r.pin[i] - 1);
+      // juste prix = Pinnacle et/ou bourse, seulement pari identique des deux côtés (même nombre d'issues ; Pinnacle : sport comparable,
+      // la bourse donne le 1N2 hors prolongation en hockey et rugby) ; les deux présents : moyenne, et la valeur doit tenir face à chacun
+      const fr = [];
+      if (r.pin && r.pin.length === n && COMPARABLE[sp] === n) fr.push(['pin', r.pin]);
+      if (r.xch && r.xch.length === n) fr.push(['xch', r.xch]);
+      if (o && fr.length) {
+        r.fair = o.map((_, i) => fr.reduce((s, [, f]) => s + f[i], 0) / fr.length);
+        r.fairSrc = fr.map(x => x[0]).join('+');
+        r.edge = o.map((x, i) => x * r.fair[i] - 1);
         const k = r.edge.indexOf(Math.max(...r.edge));
-        if (r.edge[k] > 0 && r.edge[k] < 0.25) r.val = k; // au-delà de 25 % : presque sûrement deux matchs différents mal reliés
+        const tous = fr.every(([, f]) => o[k] * f[k] > 1);
+        if (r.edge[k] > 0 && r.edge[k] < 0.25 && tous) r.val = k; // au-delà de 25 % : presque sûrement deux matchs différents mal reliés
       }
       return r;
     }).sort((a, b) => { const n = Date.now(), sa = a.e.t <= n, sb = b.e.t <= n; return sa !== sb ? (sa ? 1 : -1) : a.e.t - b.e.t; }); // matchs commencés à la fin
   }
 
-  const srcTxt = { app: 'analyse de l’app', pin: 'Pinnacle sans marge', wx: 'cotes Winamax sans marge (peu fiable)' };
+  const srcTxt = { app: 'analyse de l’app', pin: 'Pinnacle sans marge', xch: 'bourse Matchbook (prix entre parieurs)', wx: 'cotes Winamax sans marge (peu fiable)' };
+  const fairTxt = { pin: 'selon Pinnacle', xch: 'selon la bourse', 'pin+xch': 'confirmé par Pinnacle et la bourse' };
   function line(r) {
     const e = r.e, now = Date.now();
     const started = e.t <= now;
     const prono = r.p ? `<b>${esc(r.names[r.best])}</b> ${pc(r.p[r.best])}${r.o ? ` · cote ${n2(r.o[r.best])}` : ''}` : '<span class="muted">pas de cote relevée</span>';
-    const val = r.val != null ? `<span class="hch" style="background:#e6f2ea;color:#1d6b3a">Valeur ${esc(r.names[r.val])} : ${n2(r.o[r.val])} pour un juste prix de ${n2(1 / r.pin[r.val])} (+${(r.edge[r.val] * 100).toFixed(1).replace('.', ',')} %)</span>` : '';
+    const val = r.val != null ? `<span class="hch" style="background:#e6f2ea;color:#1d6b3a">Valeur ${esc(r.names[r.val])} : ${n2(r.o[r.val])} pour un juste prix de ${n2(1 / r.fair[r.val])} (+${(r.edge[r.val] * 100).toFixed(1).replace('.', ',')} %, ${fairTxt[r.fairSrc]})</span>` : '';
     const pub = r.pcW && r.p && r.pcW.some(x => x != null) ? ` · parieurs Winamax : ${r.names.map((nm, i) => `${esc(nm)} ${r.pcW[i] ?? '?'} %`).join(', ')}` : '';
-    const nc = r.pin && r.o && r.pin.length !== r.o.length ? ' · Pinnacle : vainqueur prolongation comprise, pas comparable au 1N2 Winamax' : '';
+    const nc = r.pin && r.o && r.pin.length !== r.o.length && !r.fair ? ' · Pinnacle : vainqueur prolongation comprise, pas comparable au 1N2 Winamax' : '';
+    const xt = r.xch ? ` · Bourse Matchbook : ${r.xch.map((x, i) => `${esc((r.xch.length === r.names.length ? r.names : (r.xch.length === 2 ? [e.h, e.a] : [e.h, 'Nul', e.a]))[i])} ${pc(x)}`).join(', ')}` : '';
     return `<tr${started ? ' style="opacity:.55"' : ''}><td>${hm(e.t)}</td><td>${esc(e.h)} – ${esc(e.a)}<div class="muted" style="font-size:12px">${esc(LAB[r.sp] || e.s)} · ${esc(e.lg || '')}</div></td>
-      <td>${prono}<div class="muted" style="font-size:12px">${r.src ? esc(srcTxt[r.src]) : ''}${r.pin && r.src !== 'pin' ? ` · Pinnacle ${r.pin.map(pc).join(' / ')}` : ''}${pub}${nc}</div>${val ? `<div>${val}</div>` : ''}</td></tr>`;
+      <td>${prono}<div class="muted" style="font-size:12px">${r.src ? esc(srcTxt[r.src]) : ''}${pinTxt(r)}${xt}${pub}${nc}</div>${val ? `<div>${val}</div>` : ''}</td></tr>`;
+  }
+  // Pinnacle sur chaque ligne : probabilité juste de chaque issue (Pinnacle ne publie pas la répartition de ses parieurs)
+  function pinTxt(r) {
+    if (!r.pin) return ' · pas de prix Pinnacle pour ce match';
+    const same = r.pin.length === r.names.length;
+    const lab = same ? r.names : (r.pin.length === 2 ? [r.e.h, r.e.a] : [r.e.h, 'Nul', r.e.a]);
+    return ` · Pinnacle (juste prix) : ${r.pin.map((x, i) => `${esc(lab[i])} ${pc(x)}`).join(', ')}`;
   }
 
   function html(list) {
     if (!list.length) return '';
-    const withO = list.filter(r => r.o).length, withPin = list.filter(r => r.pin).length, vals = list.filter(r => r.val != null && r.e.t > Date.now());
+    const withO = list.filter(r => r.o).length, withPin = list.filter(r => r.pin).length, withX = list.filter(r => r.xch).length;
+    const vals = list.filter(r => r.val != null && r.e.t > Date.now());
     const madeW = P && Math.max(0, ...P.ev.map(e => e.ot || 0)), madeP = M && M.made;
     const fresh = `Cotes Winamax relevées à ${madeW ? hm(madeW * 1000) : '?'}, Pinnacle ${M && M.live ? 'en direct' : 'relevé'} à ${madeP ? hm(madeP * 1000) : '?'}`;
-    let h = `<details class="sect" open><summary>Journée Winamax · ${list.length} matchs · ${withO} avec cote · ${withPin} comparés à Pinnacle · <b>${vals.length} cote${vals.length > 1 ? 's' : ''} au-dessus du juste prix</b></summary>
-      <p class="muted" style="margin:6px 0">${esc(fresh)}. « Valeur » = la cote Winamax paie plus que le juste prix de Pinnacle, le bookmaker le plus précis : sur la durée, ces paris rapportent.
+    let h = `<details class="sect" open><summary>Journée Winamax · ${list.length} matchs · ${withO} avec cote · ${withPin} avec Pinnacle · ${withX} avec la bourse · <b>${vals.length} cote${vals.length > 1 ? 's' : ''} au-dessus du juste prix</b></summary>
+      <p class="muted" style="margin:6px 0">${esc(fresh)}, bourse Matchbook en direct. « Valeur » = la cote Winamax paie plus que le juste prix (Pinnacle, le bookmaker le plus précis, et la bourse Matchbook, où les parieurs fixent les prix entre eux, sans marge) : sur la durée, ces paris rapportent.
       Les cotes bougent : vérifie la cote Winamax avant de jouer.</p>`;
     if (vals.length) h += `<h4>Cotes au-dessus du juste prix</h4><table class="mini">${vals.sort((a, b) => b.edge[b.val] - a.edge[a.val]).map(line).join('')}</table><h4>Tous les matchs</h4>`;
     return h + `<table class="mini">${list.map(line).join('')}</table></details>`;
