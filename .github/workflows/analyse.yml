@@ -156,4 +156,4 @@ jobs:
           git add -A en-ligne
           git commit -m "Analyse du $(date +%d/%m/%Y)" || exit 0
           # autre tâche qui publie en même temps : on garde nos données (les plus récentes) et on réessaie
-          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null; sleep $((i * 5)); done; exit 1
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done; exit 1
