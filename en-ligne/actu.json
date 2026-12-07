@@ -1,6 +1,6 @@
 {
 "day": "20261207",
-"made": 1796627700.0272021,
+"made": 1796627765.4592278,
 "rec": [
 {
 "match_id": "401900898",
@@ -319,7 +319,7 @@
 "match_id": "401937103",
 "match": "Indiana Pacers - Miami Heat",
 "kickoff": 1796688000.0,
-"at": 1796627700.0272021,
+"at": 1796627765.4592278,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -327,57 +327,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/actualites/nba-league-pass/",
+"https://www.bebasket.fr/chaine-diffusion-prix-comment-suivre-la-nba-en-2026-2027"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "2026020483",
 "match": "Lightning - Blue Jackets",
 "kickoff": 1796688000.0,
-"at": 1796627700.0272021,
+"at": 1796627765.4592278,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -385,93 +349,20 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
+"NHL.TV sur DAZN (streaming)"
 ],
 "sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+"https://www.nhl.com/fr/info/how-to-watch-by-country"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "2026020484",
 "match": "Rangers - Devils",
 "kickoff": 1796688000.0,
-"at": 1796627700.0272021,
+"at": 1796627765.4592278,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -479,93 +370,20 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
+"NHL.TV sur DAZN (streaming)"
 ],
 "sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+"https://www.nhl.com/fr/info/how-to-watch-by-country"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401937104",
 "match": "Toronto Raptors - Charlotte Hornets",
 "kickoff": 1796689800.0,
-"at": 1796627700.0272021,
+"at": 1796627765.4592278,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -573,57 +391,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/actualites/nba-league-pass/",
+"https://www.bebasket.fr/chaine-diffusion-prix-comment-suivre-la-nba-en-2026-2027"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401937105",
 "match": "Chicago Bulls - Brooklyn Nets",
 "kickoff": 1796691600.0,
-"at": 1796627700.0272021,
+"at": 1796627765.4592278,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -631,57 +413,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/actualites/nba-league-pass/",
+"https://www.bebasket.fr/chaine-diffusion-prix-comment-suivre-la-nba-en-2026-2027"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401937106",
 "match": "New Orleans Pelicans - Golden State Warriors",
 "kickoff": 1796691600.0,
-"at": 1796627700.0272021,
+"at": 1796627765.4592278,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -689,50 +435,14 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/actualites/nba-league-pass/",
+"https://www.bebasket.fr/chaine-diffusion-prix-comment-suivre-la-nba-en-2026-2027"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -827,6 +537,135 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401878317",
+"match": "Hibernian - Rangers",
+"kickoff": 1796673600.0,
+"at": 1796627765.4592278,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hibernian",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Rangers",
+"out": [
+{
+"pn": "Lawrence Shankland",
+"st": "Incertain",
+"share": 0,
+"raison": "retour d'absence, date de retour incertaine",
+"pos": "F",
+"start": 0.31
+},
+{
+"pn": "Cammy Devlin",
+"st": "Incertain",
+"share": 0,
+"raison": "retour d'absence, date de retour incertaine",
+"pos": "M",
+"start": 0.25
+},
+{
+"pn": "Ross McCrorie",
+"st": "Incertain",
+"share": 0,
+"raison": "retour d'absence, date de retour incertaine",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Daisuke Yokota",
+"st": "Incertain",
+"share": 0,
+"raison": "retour d'absence, date de retour incertaine",
+"pos": "M",
+"start": 0.06
+},
+{
+"pn": "Djeidi Gassama",
+"st": "Incertain",
+"share": 0,
+"raison": "gêne à l'épaule, peut-être pas 90 minutes",
+"pos": "F",
+"start": 0.81
+}
+],
+"changes": null
+}
+},
+"players": {
+"Lawrence Shankland": "Incertain",
+"Cammy Devlin": "Incertain",
+"Ross McCrorie": "Incertain",
+"Daisuke Yokota": "Incertain",
+"Djeidi Gassama": "Incertain"
+},
+"notes": [
+"Rangers invaincus en 16 matchs, une victoire les remettrait en tête ; les deux clubs se retrouvent en finale de Coupe de la Ligue le 13 décembre."
+],
+"sources": [
+"https://readrangers.com/2026/12/06/how-to-watch-hibs-vs-rangers-tv-channel-kickoff-time-team-news"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tvguide.co.uk/sport/football/fixtures/hibernian-vs-rangers-20261207-7075296e24",
+"https://readrangers.com/2026/12/06/how-to-watch-hibs-vs-rangers-tv-channel-kickoff-time-team-news"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Football"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885384",
+"match": "Alverca - Moreirense",
+"kickoff": 1796674500.0,
+"at": 1796627765.4592278,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Alverca",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Moreirense",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.ligaportugal.pt/news/29248/media-kits-13.a-jornada-liga-portugal-betclic",
+"https://pt.soccerway.com/noticias/futebol-liga-portugal-betclic-liga-portugal-2025-26-onde-e-como-se-pode-ver-a-competicao-na-televisao/xEBxMmth"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
