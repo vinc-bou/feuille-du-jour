@@ -1,6 +1,6 @@
 {
 "day": "20261207",
-"made": 1796627765.4592278,
+"made": 1796627789.8102367,
 "rec": [
 {
 "match_id": "401900898",
@@ -449,7 +449,7 @@
 "match_id": "2026020485",
 "match": "Canucks - Capitals",
 "kickoff": 1796695200.0,
-"at": 1796627700.0272021,
+"at": 1796627789.8102367,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -457,86 +457,13 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
+"NHL.TV sur DAZN (streaming)"
 ],
 "sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+"https://www.nhl.com/fr/info/how-to-watch-by-country"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -665,6 +592,41 @@
 }
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873108",
+"match": "Seattle Seahawks - Dallas Cowboys",
+"kickoff": 1796692500.0,
+"at": 1796627789.8102367,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.seahawks.com/news/how-to-watch-listen-and-follow-seahawks-vs-cowboys-in-week-13-on-monday-december-7",
+"https://thesportscast.net/2026/11/30/where-to-watch-cowboys-vs-seahawks-2026/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN"
+},
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "NFL+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
