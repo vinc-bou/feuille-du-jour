@@ -1,6 +1,6 @@
 {
 "day": "20261208",
-"made": 1796714083.421265,
+"made": 1796714156.6275632,
 "rec": [
 {
 "match_id": "fs14:h8T8Lkv8",
@@ -275,7 +275,7 @@
 "match_id": "U2026_138",
 "match": "Neptunas Klaipeda - Niners Chemnitz",
 "kickoff": 1796749200.0,
-"at": 1796714083.421265,
+"at": 1796714156.6275632,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -314,7 +314,7 @@
 "match_id": "U2026_144",
 "match": "Paok Thessaloniki - Bosna Bh Telecom Sarajevo",
 "kickoff": 1796752800.0,
-"at": 1796714083.421265,
+"at": 1796714156.6275632,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -353,7 +353,7 @@
 "match_id": "U2026_130",
 "match": "Le Mans Sarthe Basket - Baglietto Derthona Tortona",
 "kickoff": 1796756400.0,
-"at": 1796714083.421265,
+"at": 1796714156.6275632,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1481,6 +1481,164 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401882440",
+"match": "Barcelona - Espanyol",
+"kickoff": 1796749200.0,
+"at": 1796714156.6275632,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Barcelona",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Espanyol",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/"
+]
+},
+{
+"match_id": "401882438",
+"match": "Real Madrid - Madrid CFF",
+"kickoff": 1796752800.0,
+"at": 1796714156.6275632,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Real Madrid",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Madrid CFF",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/"
+]
+},
+{
+"match_id": "401915290",
+"match": "Viking FK - Feyenoord",
+"kickoff": 1796751900.0,
+"at": 1796714156.6275632,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Viking FK",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Feyenoord",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://lepetitlillois.com/2026/12/08/ligue-des-champions-programme-tv-enjeux/"
+],
+"tv": {
+"fr": [
+"Canal+ Sport"
+],
+"sources": [
+"https://lepetitlillois.com/2026/12/08/ligue-des-champions-programme-tv-enjeux/",
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915372",
+"match": "Villarreal - Sabah",
+"kickoff": 1796751900.0,
+"at": 1796714156.6275632,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Villarreal",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sabah",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://lepetitlillois.com/2026/12/08/ligue-des-champions-programme-tv-enjeux/"
+],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://lepetitlillois.com/2026/12/08/ligue-des-champions-programme-tv-enjeux/",
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
+"https://tv-sports.fr/foot/villarreal-sabah-fk-ligue-des-champions-e4555091/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880111",
+"match": "Blackburn - Norwich City",
+"kickoff": 1796759100.0,
+"at": 1796714156.6275632,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Blackburn",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Norwich City",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footballwebpages.co.uk/championship/20261208"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/blackburn-rovers-on-tv.html",
+"https://www.skysports.com/football/news/11095/13550693"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
