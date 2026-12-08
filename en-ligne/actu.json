@@ -1,6 +1,6 @@
 {
 "day": "20261208",
-"made": 1796714156.6275632,
+"made": 1796714224.4494932,
 "rec": [
 {
 "match_id": "fs14:h8T8Lkv8",
@@ -226,25 +226,22 @@
 "match_id": "U2026_142",
 "match": "Bahcesehir College Istanbul - Balkan Botevgrad",
 "kickoff": 1796745600.0,
-"at": 1796714083.421265,
+"at": 1796714224.4494932,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"EuroLeague TV (streaming)"
+],
 "sources": [
 "https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
-"https://basketfaul.com.tr/gundem/lider-bahcesehirin-konugi-sonun-botevgrad/"
-],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor"
-}
+"https://sports.justwatch.com/ca/basketball/bahcesehir-koleji"
 ],
 "comp": false,
+"stream_ok": true,
 "match": true
 }
 },
@@ -275,7 +272,7 @@
 "match_id": "U2026_138",
 "match": "Neptunas Klaipeda - Niners Chemnitz",
 "kickoff": 1796749200.0,
-"at": 1796714156.6275632,
+"at": 1796714224.4494932,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -285,36 +282,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
+"https://sports.justwatch.com/uk/basketball/bc-neptunas-klaipeda"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_144",
 "match": "Paok Thessaloniki - Bosna Bh Telecom Sarajevo",
 "kickoff": 1796752800.0,
-"at": 1796714156.6275632,
+"at": 1796714224.4494932,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -324,36 +305,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
+"https://sports.justwatch.com/uk/basketball/eurocup"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_130",
 "match": "Le Mans Sarthe Basket - Baglietto Derthona Tortona",
 "kickoff": 1796756400.0,
-"at": 1796714156.6275632,
+"at": 1796714224.4494932,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -363,29 +328,13 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
+"https://sports.justwatch.com/in/basketball/le-mans-sarthe-basket"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1487,7 +1436,7 @@
 "match_id": "401882440",
 "match": "Barcelona - Espanyol",
 "kickoff": 1796749200.0,
-"at": 1796714156.6275632,
+"at": 1796714224.4494932,
 "src": "actu",
 "sides": {
 "h": {
@@ -1505,13 +1454,36 @@
 "notes": [],
 "sources": [
 "https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/"
-]
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/",
+"https://dondeverlo.com/competicion/liga-f/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "Teledeporte"
+},
+{
+"country": "Spain",
+"ch": "TV3"
+}
+],
+"comp": false,
+"match": true
+}
 },
 {
 "match_id": "401882438",
 "match": "Real Madrid - Madrid CFF",
 "kickoff": 1796752800.0,
-"at": 1796714156.6275632,
+"at": 1796714224.4494932,
 "src": "actu",
 "sides": {
 "h": {
@@ -1529,13 +1501,32 @@
 "notes": [],
 "sources": [
 "https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/"
-]
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/",
+"https://dondeverlo.com/competicion/liga-f/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "Movistar+"
+}
+],
+"comp": false,
+"match": true
+}
 },
 {
 "match_id": "401915290",
 "match": "Viking FK - Feyenoord",
 "kickoff": 1796751900.0,
-"at": 1796714156.6275632,
+"at": 1796714172.3200014,
 "src": "actu",
 "sides": {
 "h": {
@@ -1570,7 +1561,7 @@
 "match_id": "401915372",
 "match": "Villarreal - Sabah",
 "kickoff": 1796751900.0,
-"at": 1796714156.6275632,
+"at": 1796714172.3200014,
 "src": "actu",
 "sides": {
 "h": {
@@ -1606,7 +1597,7 @@
 "match_id": "401880111",
 "match": "Blackburn - Norwich City",
 "kickoff": 1796759100.0,
-"at": 1796714156.6275632,
+"at": 1796714172.3200014,
 "src": "actu",
 "sides": {
 "h": {
@@ -1629,6 +1620,123 @@
 "fr": [],
 "sources": [
 "https://www.live-footballontv.com/blackburn-rovers-on-tv.html",
+"https://www.skysports.com/football/news/11095/13550693"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880110",
+"match": "Millwall - Sheffield Utd",
+"kickoff": 1796759100.0,
+"at": 1796714224.4494932,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Millwall",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sheffield Utd",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footballwebpages.co.uk/championship/20261208"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.skysports.com/football/news/11095/13550693"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880109",
+"match": "QPR - Wolves",
+"kickoff": 1796759100.0,
+"at": 1796714224.4494932,
+"src": "actu",
+"sides": {
+"h": {
+"team": "QPR",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Wolves",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footballwebpages.co.uk/championship/20261208"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.skysports.com/football/news/11095/13550693"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880108",
+"match": "Swansea - Bolton",
+"kickoff": 1796759100.0,
+"at": 1796714224.4494932,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Swansea",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bolton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footballwebpages.co.uk/championship/20261208"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
 "https://www.skysports.com/football/news/11095/13550693"
 ],
 "other": [
