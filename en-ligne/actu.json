@@ -1,6 +1,6 @@
 {
 "day": "20261208",
-"made": 1796714256.0006547,
+"made": 1796714319.6413944,
 "rec": [
 {
 "match_id": "fs14:h8T8Lkv8",
@@ -341,7 +341,7 @@
 "match_id": "U2026_133",
 "match": "La Laguna Tenerife - London Lions",
 "kickoff": 1796760000.0,
-"at": 1796714083.421265,
+"at": 1796714319.6413944,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -351,36 +351,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
+"https://sports.justwatch.com/uk/basketball/eurocup"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401937079",
 "match": "Atlanta Hawks - Boston Celtics",
 "kickoff": 1796774400.0,
-"at": 1796714083.421265,
+"at": 1796714319.6413944,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -388,57 +372,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/sport-en-direct/basket/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020486",
 "match": "Canadiens - Golden Knights",
 "kickoff": 1796774400.0,
-"at": 1796714083.421265,
+"at": 1796714319.6413944,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -446,93 +395,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
+"NHL.TV sur DAZN (streaming)"
 ],
 "sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+"https://www.dazn.com/fr-FR/help/articles/29693674363549"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020492",
 "match": "Jets - Flyers",
 "kickoff": 1796774400.0,
-"at": 1796714083.421265,
+"at": 1796714319.6413944,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -540,93 +417,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
+"NHL.TV sur DAZN (streaming)"
 ],
 "sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+"https://www.dazn.com/fr-FR/help/articles/29693674363549"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020490",
 "match": "Hurricanes - Rangers",
 "kickoff": 1796774400.0,
-"at": 1796714083.421265,
+"at": 1796714319.6413944,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -634,86 +439,14 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
+"NHL.TV sur DAZN (streaming)"
 ],
 "sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+"https://www.dazn.com/fr-FR/help/articles/29693674363549"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2045,6 +1778,111 @@
 "sources": [
 "https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
 "https://tv-sports.fr/foot/villarreal-sabah-fk-ligue-des-champions-e4555091/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915284",
+"match": "Bayern - Slavia Prague",
+"kickoff": 1796760000.0,
+"at": 1796714319.6413944,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bayern",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Slavia Prague",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
+],
+"tv": {
+"fr": [
+"Canal+ Live 3"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
+"https://www.mon-match.com/ligues/champions-league/ce-soir"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915371",
+"match": "Man Utd - RB Leipzig",
+"kickoff": 1796760000.0,
+"at": 1796714319.6413944,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Man Utd",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "RB Leipzig",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
+],
+"tv": {
+"fr": [
+"Canal+ Live 4"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
+"https://www.mon-match.com/ligues/champions-league/ce-soir"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915287",
+"match": "Napoli - Club Brugge",
+"kickoff": 1796760000.0,
+"at": 1796714319.6413944,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Napoli",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Club Brugge",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
+],
+"tv": {
+"fr": [
+"Canal+ Live 6"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
+"https://www.mon-match.com/ligues/champions-league/ce-soir"
 ],
 "comp": false,
 "match": true
