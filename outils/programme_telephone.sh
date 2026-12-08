@@ -2,6 +2,7 @@
 # Programme Winamax depuis le téléphone (adresse française) : relève, puis publie sur GitHub.
 # Jeton GitHub (limité à ce dépôt, Contents : lecture/écriture) dans ~/.fdj_token
 set -u
+echo "== $(date "+%d/%m %H:%M") (relevé du téléphone)"
 # journal d'erreurs de l'app (Réglages) : facultatif, actif si ~/.fdj_canal contient le jeton du Worker
 signaler() { # $1 = titre, $2 = détail ; sans argument : tout va bien (marque les pannes réglées)
   [ -s "$HOME/.fdj_canal" ] || return 0
