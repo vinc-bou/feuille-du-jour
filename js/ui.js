@@ -283,8 +283,13 @@
     return [...r.top, ...(r.started || []), ...(r.app || []).map(x => x.b), ...r.all].filter(b => b && b.ts <= now && b.ts > now - 24 * 3600000 && !seen.has(b.id) && seen.add(b.id));
   }
   let liveBusy = false;
+  // paris JOUÉS hors de l'analyse du jour (martingale, canaux, paris ajoutés à la main) : suivis aussi dans « En direct »
+  let histPlayed = [];
+  const isPlayed = b => state.played.has(String(b.id).replace(/^mm:/, ''));
+  const rsmOpen = new Set(), rsmShut = new Set(); let rsmGroups = new Map(); // résumé du match (js/resume.js)
   function liveBets(r) {
-    return startedBets(r).filter(b => {
+    const seen = new Set(), all = [...startedBets(r), ...histPlayed].filter(b => { const k = String(b.id).replace(/^mm:/, ''); return !seen.has(k) && seen.add(k); });
+    return all.filter(b => {
       const match = liveByMatch.get(matchKey(b.ref));
       const bet = state.live[b.id];
       return bet?.st !== 'post' && (match?.st ?? bet?.st) === 'in';
@@ -319,7 +324,9 @@
   }
   async function pollLive() {
     // paris joués (Mon compte, canaux, portefeuille) en cours de match : suivis aussi, même hors de la sélection du jour
-    const histLive = (await App.db.all('history').catch(() => [])).flatMap(([, v]) => v.type === 'B' ? (v.legs ? [] : [v.bet]) : v.legs || []).filter(b => b?.ref && b.ts <= Date.now() && b.ts > Date.now() - 24 * 3600000);
+    const hist = await App.db.all('history').catch(() => []);
+    const histLive = hist.flatMap(([, v]) => v.type === 'B' ? (v.legs ? [] : [v.bet]) : v.legs || []).filter(b => b?.ref && b.ts <= Date.now() && b.ts > Date.now() - 24 * 3600000);
+    histPlayed = hist.filter(([, v]) => v.played && v.type === 'B' && v.bet && !v.legs).map(([, v]) => v.bet).filter(b => b.ref && b.ts <= Date.now() && b.ts > Date.now() - 24 * 3600000);
     const bets = startedBets(state.result), covered = new Set(bets.map(b => matchKey(b.ref)));
     const fixtures = (state.result?.replay ? [] : state.result?.analyses || []).filter(a => a?.match && !covered.has(matchKey(a.match)) && a.match.ts <= Date.now() && a.match.ts > Date.now() - 86400000).map(a => ({id:'fixture:'+matchKey(a.match),ref:a.match,ts:a.match.ts,sport:a.sport,matchName:[a.match.h?.name,a.match.a?.name].join(' - ')}));
     const seenL = new Set(), list = [...bets,...histLive,...fixtures].filter(b => !seenL.has(b.id) && seenL.add(b.id));
@@ -352,12 +359,14 @@
     finally { liveBusy = false; }
     document.querySelectorAll('[data-match-score]').forEach(el => { el.textContent = liveLabel(liveByMatch.get(el.dataset.matchScore)) + (isMet(el.dataset.scoreBet) ? ' · Condition remplie' : ''); });
     if (changed && ['live','home','scorers','wallet','history'].includes(state.tab) && !state.q.trim() && !document.activeElement?.matches('input,textarea,select')) render(); else if (changed) liveBadge();
+    // résumé des matchs (buts, cartons, statistiques) : rafraîchi chaque minute même quand le score ne bouge pas
+    else if (state.tab === 'live' && App.resume) App.resume.fill(view, rsmGroups);
   }
   const expandedLiveMatches = new Set();
   function renderLive(r) {
     let list = liveBets(r);
-    const mine = list.filter(b => state.played.has(b.id)).length;
-    if (state.liveMine) list = list.filter(b => state.played.has(b.id));
+    const mine = list.filter(isPlayed).length;
+    if (state.liveMine) list = list.filter(isPlayed);
     const bar = `<div class="filters"><label class="chk"><input type="checkbox" id="liveMine" ${state.liveMine ? 'checked' : ''}> Seulement mes paris joués (${mine})</label></div>`;
     if (!list.length) return bar + `<div class="empty">${state.liveMine ? 'Aucun de vos paris joués n’est en cours.' : 'Aucun match de la sélection en cours.'}<br>Les scores sont actualisés chaque minute.</div>`;
     const rank = b => { const l = state.live[b.id]; return !l ? 1 : l.st === 'in' ? 0 : l.result ? 2 : 1; };
@@ -377,23 +386,29 @@
     list.forEach(b => { const k = mk(b); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, bets: [] }); g.bets.push(b); });
     const nm = groups.length;
     const app = appIds();
+    rsmGroups = new Map();
     return bar + `<div class="sect live"><h3>En direct <span class="sub">${nm} match${nm > 1 ? 's' : ''} commencé${nm > 1 ? 's' : ''} · ${list.length} pronostic${list.length > 1 ? 's' : ''} · mis à jour chaque minute</span></h3>
       <div class="lvlist">${groups.map(g => {
         const b0 = g.bets.find(b => (state.live[b.id] || {}).score) || g.bets[0], l = state.live[b0.id] || {}, x = b0.a && b0.a.match;
         const sit = g.bets.map(b => (state.live[b.id] || {}).sit).find(Boolean);
         const key = matchKey(b0.ref) || String(g.k);
         const expanded = expandedLiveMatches.has(key);
-        const priority = b => state.played.has(b.id) ? 2 : app.has(b.id) ? 1 : 0;
+        const priority = b => isPlayed(b) ? 2 : app.has(b.id) ? 1 : 0;
         const ordered = g.bets.sort((a, b) => priority(b) - priority(a) || b.p - a.p);
         const visible = expanded ? ordered : ordered.slice(0, 1);
+        const mn = String(b0.matchName || '').split(/ - | – /), names = [nameOf(x, 0) || mn[0] || '', nameOf(x, 1) || mn[1] || ''];
+        // résumé du match : ouvert d'office si un pari y est joué (sauf s'il a été replié), replié sinon
+        const played = g.bets.some(isPlayed), open = rsmOpen.has(key) || (played && !rsmShut.has(key));
+        rsmGroups.set(key, { b: b0, names, labels: g.bets.filter(isPlayed).concat(g.bets).map(b => b.label) });
         return `<section class="lvm">
           <div class="lvh"><span class="lvt num">${hmJ(b0.ts)}</span><span class="lvc">${esc(SP[b0.sport] || '')} · ${esc(App.fr.comp(b0.comp))}</span>${tvChip(b0.a)}</div>
-          <div class="lvs"><div class="lvteam">${crestOf(x, 0)}<span>${esc(nameOf(x, 0))}</span></div>
+          <div class="lvs"><div class="lvteam">${crestOf(x, 0)}<span>${esc(names[0])}</span></div>
             <div class="lvscore num">${esc(l.score || '–')}<small>${esc(l.st === 'in' ? l.detail || 'en cours' : l.st === 'post' ? 'terminé' : '')}</small></div>
-            <div class="lvteam r"><span>${esc(nameOf(x, 1))}</span>${crestOf(x, 1)}</div></div>
+            <div class="lvteam r"><span>${esc(names[1])}</span>${crestOf(x, 1)}</div></div>
           ${sit ? `<div class="lvsit">⚡ ${esc(sit)}</div>` : ''}
-          <div class="lvbets">${visible.map(b => `<div class="lvb" data-openbet="${esc(b.id)}"><span class="lbl">${state.played.has(b.id) ? '<span class="mine">Joué</span>' : ''}${app.has(b.id) ? '<span class="mine appb">App</span>' : ''}${esc(App.fr.label(b.label))}</span><span class="num p">${t.pct(b.p)}</span><span class="st">${status(b)}</span></div>`).join('')}</div>
+          <div class="lvbets">${visible.map(b => `<div class="lvb" data-openbet="${esc(b.id)}"><span class="lbl">${isPlayed(b) ? '<span class="mine">Joué</span>' : ''}${app.has(b.id) ? '<span class="mine appb">App</span>' : ''}${esc(App.fr.label(b.label))}</span><span class="num p">${t.pct(b.p)}</span><span class="st">${status(b)}</span></div>`).join('')}</div>
           ${ordered.length > 1 ? `<button type="button" class="pill" data-live-expand="${esc(key)}" aria-expanded="${expanded}">${expanded ? 'Réduire' : 'Voir les ' + ordered.length + ' pronostics'}</button>` : ''}
+          <details class="rsm" data-rsmk="${esc(key)}"${open ? ' open' : ''}><summary>Résumé du match</summary><div data-rsm="${esc(key)}">${(App.resume && App.resume.last(key)) || '<p class="rsm-no">Chargement du résumé…</p>'}</div></details>
         </section>`; }).join('')}</div></div>`;
   }
 
@@ -2028,7 +2043,7 @@ ${App.compte.html()}
       return;
     }
     if (state.tab === 'top') { view.innerHTML = renderTop(); fillMoves(); }
-    else if (state.tab === 'live') view.innerHTML = renderLive(state.result);
+    else if (state.tab === 'live') { view.innerHTML = renderLive(state.result); if (App.resume) App.resume.fill(view, rsmGroups); }
     else if (state.tab === 'combos') view.innerHTML = renderCombos();
     else if (state.tab === 'scorers') view.innerHTML = renderScorers();
   }
@@ -2125,6 +2140,12 @@ ${App.compte.html()}
     }, 250);
   });
   sheetEl.addEventListener('click', e => { if (e.target.closest('[data-shclose]')) { e.stopImmediatePropagation(); closeSheet(); } });
+  // résumé du match replié / déplié : retenu pour les mises à jour suivantes, rempli à l'ouverture
+  view.addEventListener('toggle', e => {
+    const d = e.target; if (!d.matches || !d.matches('details.rsm')) return;
+    const k = d.dataset.rsmk;
+    if (d.open) { rsmOpen.add(k); rsmShut.delete(k); if (App.resume) App.resume.fill(d, rsmGroups); } else { rsmOpen.delete(k); rsmShut.add(k); }
+  }, true);
   const onViewClick = async e => {
     const expand = e.target.closest('[data-live-expand]');
     if (expand) {

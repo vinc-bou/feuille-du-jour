@@ -27,7 +27,6 @@
 - Exclus (hors_winamax / marche.exclu) : Russie, Biélorussie, jeunes U15-U23, réserves, Primavera.
 - Cote mini 1,03. Onglet « En direct » (ESPN chaque minute, engine.live ; suspendus jamais réglés, engine.paused).
   Tennis : heure « ≈ ». Case « Joué » → engine.togglePlayed (extra:true si hors top 100, exclu des stats).
-
 ## Bilans, calendrier, portefeuille + retards GitHub (2026-11-07, V1.12)
   jusqu'à 4 h 25 UTC, lance si 0-7 h Paris et en-ligne/AAAAMMJJ.json absent ; workflow_dispatch toujours.
 - Historique refait : Hier / semaine / mois / année / depuis le début (texte simple + barre empilée + SVG par
@@ -106,6 +105,7 @@
 ## Limites connues / à faire
 - Pas d'Euroligue / Betclic Élite, pas de changement d'entraîneur, arbitres seulement Angleterre/Écosse, pas de corners
   ni cartons dans les cotes API. Suivre « cote du matin contre cote finale » (200 paris) puis réajuster les modèles. ÉTUDE 06/12 (football-data, 53 777 matchs, 20 champ., 2019-2026, Bet365 2-3 j avant → coup d'envoi) : la baisse annonce bien plus de victoires que la cote de départ, mais la cote finale a tout absorbé (gagnés = proba finale ±1 pt) ; jouer après une baisse : −8 à −13 % (stable −6 %), avant la baisse : +2 à +7 % ; cote qui monte = l'équipe gagne moins que prévu (pas un « avantage qui grandit »). Méthode cote > juste prix Pinnacle au coup d'envoi : ≈ +0,3 % sur 7 700 paris.
+- FAIT (08/12) En direct : résumé du match (js/resume.js, Flashscore su/st : périodes, buts+passeurs, cartons, penalties, stats, stat du pari surlignée), ouvert sous les matchs joués ; paris joués hors analyse (martingale, canaux) suivis aussi. Tennis absent (Flashscore vide en trêve, sp 2 non relayé). Tâches GitHub : rebase --abort || true. Téléphone : heure dans pw.log, Termux verrouillé.
 - FAIT (06/12) Ma martingale : pertes non rattrapées des jours précédents reportées dans la mise (paris ajoutés après 18 h 40 le 06/12). Worker : fichier refusé par GitHub (502 au chargement groupé) → 3 essais puis copie de secours (app 7 j, données 1 h) ; index.html recharge 1 fois si un fichier manque (erreur loadRemote). Courbe clv.json 9/11-4/12 : 344 paris réglés, trop peu pour conclure.
 - FAIT (09/11) passage privé : Worker « analyste » (worker/, worker.yml) sert le dépôt privé, crons compos/cotes, KV
   analyste-donnees. Comptes : admin vinc + APP_PASSWORD, autres en KV (u:id PBKDF2), données d:id (backup.js sync),
