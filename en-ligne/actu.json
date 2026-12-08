@@ -1,6 +1,6 @@
 {
 "day": "20261208",
-"made": 1796714224.4494932,
+"made": 1796714256.0006547,
 "rec": [
 {
 "match_id": "fs14:h8T8Lkv8",
@@ -1744,6 +1744,307 @@
 "country": "United Kingdom",
 "ch": "Sky Sports+"
 }
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880107",
+"match": "West Brom - Cardiff",
+"kickoff": 1796759100.0,
+"at": 1796714256.0006547,
+"src": "actu",
+"sides": {
+"h": {
+"team": "West Brom",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Cardiff",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footballwebpages.co.uk/championship/20261208"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.skysports.com/football/news/11095/13550693"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880105",
+"match": "Wrexham - Charlton",
+"kickoff": 1796759100.0,
+"at": 1796714256.0006547,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Wrexham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Charlton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footballwebpages.co.uk/championship/20261208"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.skysports.com/football/news/11095/13550693"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880112",
+"match": "Birmingham - Watford",
+"kickoff": 1796760000.0,
+"at": 1796714256.0006547,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Birmingham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Watford",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footballwebpages.co.uk/championship/20261208"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.skysports.com/football/news/11095/13550693"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880106",
+"match": "West Ham - Boro",
+"kickoff": 1796760000.0,
+"at": 1796714256.0006547,
+"src": "actu",
+"sides": {
+"h": {
+"team": "West Ham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Boro",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.footballwebpages.co.uk/championship/20261208"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.skysports.com/football/news/11095/13550693"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Football"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915289",
+"match": "AEK Athens - Galatasaray",
+"kickoff": 1796760000.0,
+"at": 1796714256.0006547,
+"src": "actu",
+"sides": {
+"h": {
+"team": "AEK Athens",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Galatasaray",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
+],
+"tv": {
+"fr": [
+"Canal+ Live 7"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
+"https://www.mon-match.com/ligues/champions-league/ce-soir"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915288",
+"match": "AS Roma - Sporting",
+"kickoff": 1796760000.0,
+"at": 1796714256.0006547,
+"src": "actu",
+"sides": {
+"h": {
+"team": "AS Roma",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sporting",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
+],
+"tv": {
+"fr": [
+"Canal+ Live 5"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
+"https://www.mon-match.com/ligues/champions-league/ce-soir"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915286",
+"match": "Aston Villa - PSG",
+"kickoff": 1796760000.0,
+"at": 1796714256.0006547,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Aston Villa",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "PSG",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
+],
+"tv": {
+"fr": [
+"Canal+ Foot"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
+"https://www.mon-match.com/ligues/champions-league/ce-soir",
+"https://tv-sports.fr/foot/villarreal-sabah-fk-ligue-des-champions-e4555091/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401915285",
+"match": "Barcelona - Man City",
+"kickoff": 1796760000.0,
+"at": 1796714256.0006547,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Barcelona",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Man City",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
+],
+"tv": {
+"fr": [
+"Canal+ Sport"
+],
+"sources": [
+"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
+"https://tv-sports.fr/foot/villarreal-sabah-fk-ligue-des-champions-e4555091/"
 ],
 "comp": false,
 "match": true
