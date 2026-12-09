@@ -157,7 +157,7 @@ App.journee = (() => {
     const pub = r.pcW && r.p && r.pcW.some(x => x != null) ? ` · parieurs Winamax : ${r.names.map((nm, i) => `${esc(nm)} ${r.pcW[i] ?? '?'} %`).join(', ')}` : '';
     const nc = r.pin && r.o && r.pin.length !== r.o.length && !r.fair ? ' · Pinnacle : vainqueur prolongation comprise, pas comparable au 1N2 Winamax' : '';
     const xt = r.xch ? ` · Bourse Matchbook : ${r.xch.map((x, i) => `${esc((r.xch.length === r.names.length ? r.names : (r.xch.length === 2 ? [e.h, e.a] : [e.h, 'Nul', e.a]))[i])} ${pc(x)}`).join(', ')}` : '';
-    return `<tr${started ? ' style="opacity:.55"' : ''}><td>${hm(e.t)}</td><td>${esc(e.h)} – ${esc(e.a)}<div class="muted" style="font-size:12px">${esc(LAB[r.sp] || e.s)} · ${esc(e.lg || '')}</div></td>
+    return `<tr data-jw="${r.i}" title="Cliquer pour jouer ce match" style="cursor:pointer${started ? ';opacity:.55' : ''}"><td>${hm(e.t)}</td><td>${esc(e.h)} – ${esc(e.a)}<div class="muted" style="font-size:12px">${esc(LAB[r.sp] || e.s)} · ${esc(e.lg || '')}</div></td>
       <td>${prono}<div class="muted" style="font-size:12px">${r.src ? esc(srcTxt[r.src]) : ''}${pinTxt(r)}${xt}${pub}${nc}</div>${val ? `<div>${val}</div>` : ''}</td></tr>`;
   }
   // Pinnacle sur chaque ligne : probabilité juste de chaque issue (Pinnacle ne publie pas la répartition de ses parieurs)
@@ -213,13 +213,14 @@ App.journee = (() => {
 
   function html(list) {
     if (!list.length) return '';
+    LIST = list; list.forEach((r, i) => { r.i = i; });
     const withO = list.filter(r => r.o).length, withPin = list.filter(r => r.pin).length, withX = list.filter(r => r.xch).length;
     const vals = list.filter(r => r.val != null && r.e.t > Date.now());
     const madeW = P && Math.max(0, ...P.ev.map(e => e.ot || 0)), madeP = M && M.made;
     const fresh = `Cotes Winamax relevées à ${madeW ? hm(madeW * 1000) : '?'}, Pinnacle ${M && M.live ? 'en direct' : 'relevé'} à ${madeP ? hm(madeP * 1000) : '?'}`;
     let h = `<details class="sect" open><summary>Journée Winamax · ${list.length} matchs · ${withO} avec cote · ${withPin} avec Pinnacle · ${withX} avec la bourse · <b>${vals.length} cote${vals.length > 1 ? 's' : ''} au-dessus du juste prix</b></summary>
       <p class="muted" style="margin:6px 0">${esc(fresh)}, bourse Matchbook ${B && B.live ? 'en direct' : B && B.made ? 'relevée à ' + hm(B.made * 1000) : 'indisponible'}. « Valeur » = la cote Winamax paie plus que le juste prix (Pinnacle, le bookmaker le plus précis, et la bourse Matchbook, où les parieurs fixent les prix entre eux, sans marge) : sur la durée, ces paris rapportent.
-      Les cotes bougent : vérifie la cote Winamax avant de jouer.</p>${bilan()}${parieursHtml(false)}`;
+      Les cotes bougent : vérifie la cote Winamax avant de jouer. <b>Clique sur un match pour le jouer</b> (type de pari, cote, portefeuille).</p>${bilan()}${parieursHtml(false)}`;
     if (vals.length) h += `<h4>Cotes au-dessus du juste prix</h4><table class="mini">${vals.sort((a, b) => b.edge[b.val] - a.edge[a.val]).map(line).join('')}</table><h4>Tous les matchs</h4>`;
     return h + `<table class="mini">${list.map(line).join('')}</table></details>`;
   }
@@ -277,5 +278,118 @@ App.journee = (() => {
     else if (e.o) { const inv = e.o.map(x => 1 / x), s = inv.reduce((x, y) => x + y, 0); f = inv[w.i] / s; src = 'Winamax (cote sans marge)'; }
     return f ? { pub: e.pc[w.i] / 100, f, src } : null;
   }
+  /* ---------- Jouer un match de la journée : type de pari proposé par Winamax pour ce sport, cote, portefeuille ----------
+     Le pari est écrit comme « Mon prono » (App.canaux.addOwn) : le lecteur commun le retrouve (analyse de l'app, sinon
+     Flashscore) et le règle tout seul ; sinon il est ajouté avec la cote et le résultat se met à la main dans Mon compte. */
+  let LIST = [];
+  const THREE = ['soccer', 'hockey', 'handball', 'rugby']; // pari principal Winamax en 1N2 (temps réglementaire)
+  function typesOf(r) {
+    const e = r.e, H = e.h, A = e.a, sp = r.sp, o = r.o || [], n = o.length, m = `${H} - ${A}`;
+    const T = [], add = (lab, txt, odd, line) => T.push({ lab, txt, odd: odd || null, line: line ?? null });
+    const unit = sp === 'soccer' || sp === 'hockey' || sp === 'handball' ? 'buts' : 'points';
+    const L0 = { soccer: 2.5, hockey: 5.5, handball: 55.5, basket: 160.5, rugby: 45.5, nfl: 44.5, volley: 180.5 }[sp];
+    if (THREE.includes(sp)) {
+      const reg = sp === 'soccer' ? '' : ' (temps réglementaire)';
+      add(`Victoire ${H}${reg}`, `${H} gagne${reg ? ' temps réglementaire' : ''}`, n === 3 ? o[0] : null);
+      add(`Match nul${reg}`, `${m} nul`, n === 3 ? o[1] : null);
+      add(`Victoire ${A}${reg}`, `${A} gagne${reg ? ' temps réglementaire' : ''}`, n === 3 ? o[2] : null);
+      if (sp !== 'soccer') { add(`Vainqueur ${H} (prolongation incluse)`, `${H} vainqueur prolongation incluse`); add(`Vainqueur ${A} (prolongation incluse)`, `${A} vainqueur prolongation incluse`); }
+      add(`${H} ou nul`, `${H} ou nul`); add(`${A} ou nul`, `${A} ou nul`);
+    } else {
+      const ot = sp === 'basket' || sp === 'nfl' ? ' (prolongation incluse)' : '';
+      // sport que l'app ne suit pas (badminton, tennis de table…) : pari saisi à la main, l'adversaire reste dans le libellé
+      const vs = (x) => !r.app && !['basket', 'volley', 'nfl'].includes(sp) ? ` contre ${x}` : '';
+      add(`Victoire ${H}${ot}`, `${H} vainqueur${ot ? ' prolongation incluse' : ''}${vs(A)}`, n === 2 ? o[0] : null);
+      add(`Victoire ${A}${ot}`, `${A} vainqueur${ot ? ' prolongation incluse' : ''}${vs(H)}`, n === 2 ? o[1] : null);
+    }
+    if (sp === 'soccer') { add('Les deux équipes marquent : oui', `${m} les deux équipes marquent`); add('Les deux équipes marquent : non', `${m} les deux équipes marquent non`); }
+    if (L0) {
+      add(`Plus de … ${unit}`, `${m} plus de {L} ${unit}`, null, L0);
+      add(`Moins de … ${unit}`, `${m} moins de {L} ${unit}`, null, L0);
+      add(`Handicap ${H}`, `${H} handicap {S}`, null, sp === 'soccer' || sp === 'hockey' ? -1.5 : -4.5);
+      add(`Handicap ${A}`, `${A} handicap {S}`, null, sp === 'soccer' || sp === 'hockey' ? 1.5 : 4.5);
+    }
+    if (sp === 'soccer') {
+      add('Mi-temps : plus de … buts', `${m} plus de {L} buts 1re mi-temps`, null, 0.5);
+      add('Corners : plus de …', `${m} plus de {L} corners`, null, 9.5); add('Corners : moins de …', `${m} moins de {L} corners`, null, 9.5);
+      add('Cartons : plus de …', `${m} plus de {L} cartons`, null, 3.5); add('Cartons : moins de …', `${m} moins de {L} cartons`, null, 3.5);
+    }
+    add('Autre pari (je l’écris)', '', null, null);
+    return T;
+  }
+  const lnum = x => String(x).replace(',', '.').trim();
+  function texte(t, L, autre) {
+    if (!t.txt) return String(autre || '').trim();
+    const v = parseFloat(lnum(L)), l = isNaN(v) ? t.line : v;
+    return t.txt.replace('{L}', String(Math.abs(l))).replace('{S}', (l > 0 ? '+' : '-') + Math.abs(l));
+  }
+  function ouvrir(r) {
+    document.getElementById('jw-dlg')?.remove();
+    const e = r.e, T = typesOf(r);
+    const d = document.createElement('div');
+    d.id = 'jw-dlg';
+    d.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px';
+    d.innerHTML = `<div role="dialog" aria-label="Jouer ce match" style="background:var(--card,#fbfaf7);color:var(--ink,inherit);padding:16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:420px;width:100%;margin:0;max-height:90vh;overflow:auto">
+      <h4 style="margin:0 0 4px">${esc(e.h)} – ${esc(e.a)}</h4>
+      <p class="muted" style="margin:0 0 10px;font-size:12px">${esc(LAB[r.sp] || e.s)} · ${esc(e.lg || '')} · ${new Date(e.t).toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit' })} ${hm(e.t)}</p>
+      <label style="display:block;margin:0 0 8px">Pari<br><select id="jw-type" style="width:100%">${T.map((t, i) => `<option value="${i}">${esc(t.lab)}${t.odd ? ` — ${n2(t.odd)}` : ''}</option>`).join('')}</select></label>
+      <label id="jw-lw" style="display:none;margin:0 0 8px">Ligne<br><input id="jw-line" inputmode="decimal" style="width:100%"></label>
+      <label id="jw-aw" style="display:none;margin:0 0 8px">Ton pari<br><input id="jw-autre" placeholder="ex. ${esc(e.h)} gagne les deux mi-temps" style="width:100%"></label>
+      <label style="display:block;margin:0 0 8px">Cote Winamax<br><input id="jw-odd" inputmode="decimal" placeholder="ex. 1,85" style="width:100%"></label>
+      <div style="margin:0 0 10px">Portefeuille<br>
+        <label style="margin-right:14px"><input type="radio" name="jw-pf" value="mine" checked> Mon compte</label>
+        <label><input type="radio" name="jw-pf" value="mm"> Ma martingale</label></div>
+      <p id="jw-msg" class="wal-msg" style="display:none"></p><div id="jw-ask" class="wal-ask"></div>
+      <p style="display:flex;gap:10px;margin:10px 0 0"><button class="btn go" data-jwgo style="flex:1">Je le joue</button><button class="btn ghost" data-jwx>Fermer</button></p></div>`;
+    document.body.appendChild(d);
+    const $ = id => d.querySelector('#' + id);
+    const maj = () => {
+      const t = T[+$('jw-type').value];
+      $('jw-lw').style.display = t.line != null ? 'block' : 'none';
+      $('jw-aw').style.display = t.txt ? 'none' : 'block';
+      if (t.line != null) $('jw-line').value = String(t.line).replace('.', ',');
+      $('jw-odd').value = t.odd ? String(t.odd).replace('.', ',') : '';
+    };
+    maj();
+    $('jw-type').addEventListener('change', maj);
+    const msg = s => { const p = $('jw-msg'); p.textContent = s; p.style.display = s ? 'block' : 'none'; };
+    let args = null, mm = false;
+    const envoi = async choix => {
+      const btn = d.querySelector('[data-jwgo]'); btn.disabled = true; btn.textContent = 'Recherche…'; $('jw-ask').innerHTML = '';
+      const res = await App.canaux.addOwn(...args, null, { mm, ...(choix ? { choix } : {}) }).catch(err => 'Erreur : ' + err.message);
+      btn.disabled = false; btn.textContent = 'Je le joue';
+      if (res && res.ask) { // l'app hésite (deux matchs, deux noms…) : elle demande une fois
+        msg(res.q);
+        $('jw-ask').innerHTML = res.ask.map((c, i) => `<button class="wal-play" data-jwc="${i}">${esc(c.n)}${c.team ? ` <span class="muted">(${esc(c.team)})</span>` : ''}</button>`).join('') + '<button class="wal-play del" data-jwc="-1">Aucun</button>';
+        $('jw-ask').onclick = ev => { const b = ev.target.closest('[data-jwc]'); if (!b) return; const i = +b.dataset.jwc; envoi(i >= 0 ? res.ask[i] : { kind: 'aucun' }); };
+        return;
+      }
+      msg(String(res || ''));
+      if (/^(Ajouté|Pari non reconnu)/.test(String(res || ''))) {
+        if (mm) App.db.put('kv', 'mm-actif', true);
+        btn.style.display = 'none'; d.querySelector('[data-jwx]').textContent = 'OK';
+        App.engine.settleAll && App.engine.settleAll().catch(() => 0);
+      }
+    };
+    d.addEventListener('click', ev => {
+      if (ev.target === d || ev.target.closest('[data-jwx]')) { d.remove(); return; }
+      if (!ev.target.closest('[data-jwgo]')) return;
+      const t = T[+$('jw-type').value], txt = texte(t, $('jw-line').value, $('jw-autre').value);
+      const odd = lnum($('jw-odd').value);
+      if (!txt) return msg('Écris ton pari.');
+      if (!(parseFloat(odd) > 1)) return msg('Indique la cote Winamax (par exemple 1,85).');
+      mm = (d.querySelector('input[name="jw-pf"]:checked') || {}).value === 'mm';
+      const jour = new Date(e.t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' });
+      args = [t.txt ? txt : `${e.h} - ${e.a} : ${txt}`, odd, jour];
+      envoi(null);
+    });
+  }
+  document.addEventListener('click', ev => {
+    const tr = ev.target.closest('tr[data-jw]');
+    if (!tr || ev.target.closest('a,button,summary,details > summary')) return;
+    const r = LIST[+tr.dataset.jw];
+    if (r && App.canaux && App.canaux.addOwn) ouvrir(r);
+  });
+
   return { load, rows, html, mount, pair, wxOf, infoFor, parieursHtml };
 })();
