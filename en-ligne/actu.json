@@ -1,6 +1,6 @@
 {
 "day": "20261209",
-"made": 1796800641.8001943,
+"made": 1796800678.78943,
 "rec": [
 {
 "match_id": "fs14:CYXjozJa",
@@ -546,12 +546,32 @@
 "match_id": "401882849",
 "match": "Rayo - Athletic",
 "kickoff": 1796842800.0,
-"at": 1796800407.9492116,
+"at": 1796800678.78943,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Rayo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Athletic",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Rayo Vallecano Athletic Club 9 décembre 2026 chaîne TV diffusion LaLiga DAZN",
+"Rayo Vallecano Athletic Club miércoles 9 diciembre dónde ver LaLiga DAZN Movistar",
+"Rayo Vallecano Athletic Club LaLiga 9 décembre 2026 diffusion DAZN Disney+ France jornada 15",
+"sport-flash Rayo Vallecano Athletic Club laliga 2026-2027 canal",
+"Rayo Athletic Club où regarder France 9 décembre"
+]
+},
 "tv": {
 "fr": [
 "DAZN",
@@ -663,86 +683,54 @@
 "match_id": "U2026_129",
 "match": "Recoletas Salud San Pablo Burgos - Aris Thessaloniki",
 "kickoff": 1796844600.0,
-"at": 1796800407.9492116,
+"at": 1796800649.9487681,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
 {
 "country": "Europe",
 "ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_136",
 "match": "Maxima Roma - Turk Telekom Ankara",
 "kickoff": 1796844600.0,
-"at": 1796800407.9492116,
+"at": 1796800649.9487681,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
 {
 "country": "Europe",
 "ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1508,7 +1496,7 @@
 "match_id": "fs15:xWL168qf",
 "match": "Yulu B. - Wu Y.",
 "kickoff": 1796842800.0,
-"at": 1796800470.072405,
+"at": 1796800649.9487681,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1519,19 +1507,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:448f8UEs",
 "match": "Muir R. - Lines O.",
 "kickoff": 1796843700.0,
-"at": 1796800470.072405,
+"at": 1796800649.9487681,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1542,19 +1531,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:GzQoe0cE",
 "match": "Woollaston B. - Lilley D.",
 "kickoff": 1796844600.0,
-"at": 1796800470.072405,
+"at": 1796800649.9487681,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1565,12 +1555,13 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2251,6 +2242,90 @@
 "https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401880104",
+"match": "Derby - Bristol City",
+"kickoff": 1796845500.0,
+"at": 1796800678.78943,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Derby",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bristol City",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.efl.com/news/2026/december/08/how-to-watch-every-efl-game-on-sky-sports-this-midweek/",
+"https://www.live-footballontv.com/live-championship-football-on-tv.html"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880103",
+"match": "Lincoln City - Stoke",
+"kickoff": 1796845500.0,
+"at": 1796800678.78943,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lincoln City",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Stoke",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.efl.com/news/2026/december/08/how-to-watch-every-efl-game-on-sky-sports-this-midweek/",
+"https://www.live-footballontv.com/live-championship-football-on-tv.html"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
