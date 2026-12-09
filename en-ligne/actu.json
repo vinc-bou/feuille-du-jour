@@ -1,6 +1,6 @@
 {
 "day": "20261209",
-"made": 1796800702.934037,
+"made": 1796829251.003928,
 "rec": [
 {
 "match_id": "fs14:CYXjozJa",
@@ -1592,37 +1592,36 @@
 "match_id": "187752",
 "match": "Joel Josef Schwaerzler - Martin Landaluce",
 "kickoff": 1796846400.0,
-"at": 1796800470.072405,
+"at": 1796829251.003928,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"Eurosport",
+"Tennis TV (streaming)"
+],
+"sources": [
+"https://www.nextgenatpfinals.com/en/tv-schedule"
+],
+"comp": true,
 "other": [
 {
 "country": "Italy",
-"ch": "SuperTennis TV"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
+"ch": "Sky Italia"
 }
 ],
-"sources": [
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
-"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:COCZA3gT",
 "match": "Davies L. J. - Xu Yi Chen",
 "kickoff": 1796846400.0,
-"at": 1796800470.072405,
+"at": 1796829251.003928,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1633,19 +1632,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:OMWjiidt",
 "match": "Norris P. - Nussle F.",
 "kickoff": 1796847300.0,
-"at": 1796800470.072405,
+"at": 1796829251.003928,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1656,12 +1656,13 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1682,7 +1683,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -1705,7 +1707,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -1728,7 +1731,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -1751,7 +1755,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -1774,7 +1779,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -1797,7 +1803,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -1820,7 +1827,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -1843,7 +1851,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -1866,7 +1875,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -1889,7 +1899,8 @@
 "other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "comp": true
 }
@@ -2167,110 +2178,239 @@
 "match_id": "401915281",
 "match": "LASK Linz - Fenerbahce",
 "kickoff": 1796846400.0,
-"at": 1796800595.0450284,
+"at": 1796829251.003928,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "LASK Linz",
+"out": [
+{
+"pn": "Lukas Jungwirth",
+"st": "Incertain",
+"share": 0,
+"raison": "sorti tôt le week-end dernier",
+"pos": "G",
+"start": 1.0
+},
+{
+"pn": "Christoph Lang",
+"st": "Absent",
+"share": 0,
+"raison": "non utilisé depuis la 5e journée",
+"pos": "M",
+"start": 0.8
+}
+],
+"changes": null
+},
+"a": {
+"team": "Fenerbahce",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Lukas Jungwirth": "Incertain",
+"Christoph Lang": "Absent"
+},
+"notes": [
+"Aucun nouvel absent signalé côté Fenerbahçe."
+],
+"sources": [
+"https://www.flashscore.de/spiel/fussball/fenerbahce-istanbul-MsbmracL/lask-linz-MipWYeKQ/"
+],
 "tv": {
 "fr": [
-"Canal+ (Canal+ Foot)"
+"Canal+"
 ],
-"other": [],
 "sources": [
-"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
-"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+"https://fr.uefa.com/uefachampionsleague/news/0253-0d82038c2222-b314a8a981a5-1000--sur-quelle-chaine-regarder-l-uefa-champions-league/",
+"https://www.sport-flash.com/sports/football/fr/events/ligue-des-champions-de-luefa-2026-2027/liverpool-porto"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401915370",
 "match": "Lens - Bodo/Glimt",
 "kickoff": 1796846400.0,
-"at": 1796800595.0450284,
+"at": 1796829251.003928,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Lens",
+"out": [
+{
+"pn": "Samson Baidoo",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.8
+},
+{
+"pn": "Maik Nawrocki",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Odsonne Édouard",
+"st": "Absent",
+"share": 0.1182,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "Bodo/Glimt",
+"out": [
+{
+"pn": "Håkon Evjen",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Samson Baidoo": "Absent",
+"Maik Nawrocki": "Absent",
+"Odsonne Édouard": "Absent",
+"Håkon Evjen": "Absent"
+},
+"notes": [
+"Lens (34e) doit gagner pour espérer rester en course ; Bodø/Glimt (20e) peut viser les barrages."
+],
+"sources": [
+"https://www.flashscore.fr/actualites/football-ligue-des-champions-lens-bod-glimt-ou-regarder-le-match-de-ligue-des-champions-heure-et-compos/WIes4vVs/"
+],
 "tv": {
 "fr": [
-"Canal+ (Canal+ Foot)"
+"Canal+"
 ],
-"other": [],
 "sources": [
-"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
-"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+"https://fr.uefa.com/uefachampionsleague/news/0253-0d82038c2222-b314a8a981a5-1000--sur-quelle-chaine-regarder-l-uefa-champions-league/",
+"https://www.flashscore.fr/actualites/football-ligue-des-champions-lens-bod-glimt-ou-regarder-le-match-de-ligue-des-champions-heure-et-compos/WIes4vVs/"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401915369",
 "match": "Liverpool - FC Porto",
 "kickoff": 1796846400.0,
-"at": 1796800595.0450284,
+"at": 1796829251.003928,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Liverpool",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Porto",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+ (Canal+ Foot)"
+"Canal+"
 ],
-"other": [],
 "sources": [
-"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
-"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+"https://fr.uefa.com/uefachampionsleague/news/0253-0d82038c2222-b314a8a981a5-1000--sur-quelle-chaine-regarder-l-uefa-champions-league/",
+"https://www.sport-flash.com/sports/football/fr/events/ligue-des-champions-de-luefa-2026-2027/liverpool-porto",
+"https://www.ziggo.nl/entertainment/sport/voetbal/champions-league/liverpool-fc-porto-09-12-2026"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport 3"
+}
+],
+"match": true
 }
 },
 {
 "match_id": "401915366",
 "match": "PSV - Atlético",
 "kickoff": 1796846400.0,
-"at": 1796800595.0450284,
+"at": 1796829251.003928,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "PSV",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Atlético",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+ (Canal+ Foot)"
+"Canal+"
 ],
-"other": [],
 "sources": [
-"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
-"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+"https://fr.uefa.com/uefachampionsleague/news/0253-0d82038c2222-b314a8a981a5-1000--sur-quelle-chaine-regarder-l-uefa-champions-league/",
+"https://www.sport-flash.com/sports/football/fr/events/ligue-des-champions-de-luefa-2026-2027/liverpool-porto"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401915365",
 "match": "Stuttgart - Lille",
 "kickoff": 1796846400.0,
-"at": 1796800595.0450284,
+"at": 1796829251.003928,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Stuttgart",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lille",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+ (Canal+ Foot)"
+"Canal+"
 ],
-"other": [],
 "sources": [
-"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
-"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+"https://fr.uefa.com/uefachampionsleague/news/0253-0d82038c2222-b314a8a981a5-1000--sur-quelle-chaine-regarder-l-uefa-champions-league/",
+"https://www.sport-flash.com/sports/football/fr/events/ligue-des-champions-de-luefa-2026-2027/liverpool-porto"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {

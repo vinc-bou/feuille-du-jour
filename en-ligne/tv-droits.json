@@ -544,7 +544,7 @@
 "https://www.sporx.com/tvdebugun/"
 ],
 "at": 1794381562.518032,
-"stream_at": 1796800702.934037
+"stream_at": 1796829251.003928
 },
 "Switzerland · National League": {
 "fr": [],
@@ -1756,10 +1756,13 @@
 "https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
 ],
 "at": 1796714083.421265,
-"stream_at": 1796800702.934037
+"stream_at": 1796829251.003928
 },
 "ATP · Next Gen ATP Finals": {
-"fr": [],
+"fr": [
+"Eurosport",
+"Tennis TV (streaming)"
+],
 "other": [
 {
 "country": "Italy",
@@ -1768,16 +1771,21 @@
 {
 "country": "Italy",
 "ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
 }
 ],
 "none": false,
 "sources": [
 "https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
 "https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert"
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
+"https://www.nextgenatpfinals.com/en/tv-schedule"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796800702.934037
+"stream_at": 1796829251.003928
 },
 "Snooker · Snooker Shoot-Out": {
 "fr": [
@@ -1788,10 +1796,11 @@
 "none": false,
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796800702.934037
+"stream_at": 1796829251.003928
 },
 "Liga F": {
 "fr": [],
@@ -1811,17 +1820,27 @@
 "https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
 ],
 "at": 1796800595.0450284,
-"stream_at": 1796800702.934037
+"stream_at": 1796829251.003928
 },
 "Ligue des champions": {
 "fr": [
-"Canal+ (Canal+ Foot)"
+"Canal+ (Canal+ Foot)",
+"Canal+"
 ],
-"other": [],
+"other": [
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport 3"
+}
+],
 "none": false,
 "sources": [
 "https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
-"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/",
+"https://fr.uefa.com/uefachampionsleague/news/0253-0d82038c2222-b314a8a981a5-1000--sur-quelle-chaine-regarder-l-uefa-champions-league/",
+"https://www.sport-flash.com/sports/football/fr/events/ligue-des-champions-de-luefa-2026-2027/liverpool-porto",
+"https://www.flashscore.fr/actualites/football-ligue-des-champions-lens-bod-glimt-ou-regarder-le-match-de-ligue-des-champions-heure-et-compos/WIes4vVs/",
+"https://www.ziggo.nl/entertainment/sport/voetbal/champions-league/liverpool-fc-porto-09-12-2026"
 ],
 "at": 1796800595.0450284,
 "stream_at": 0
