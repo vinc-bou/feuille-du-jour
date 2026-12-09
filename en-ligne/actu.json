@@ -1,6 +1,6 @@
 {
 "day": "20261209",
-"made": 1796800407.9492116,
+"made": 1796800470.072405,
 "rec": [
 {
 "match_id": "fs14:CYXjozJa",
@@ -222,7 +222,7 @@
 "match_id": "fs14:SImc1n9c",
 "match": "Allston A. - Meeks Z.",
 "kickoff": 1796817600.0,
-"at": 1796800407.9492116,
+"at": 1796800470.072405,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -230,30 +230,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:0Wo5aQwA",
 "match": "O'Hara A. - Lawrie M.",
 "kickoff": 1796818800.0,
-"at": 1796800407.9492116,
+"at": 1796800470.072405,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -261,30 +257,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:nmpDc48M",
 "match": "Meeks Z. - Cook L.",
 "kickoff": 1796819700.0,
-"at": 1796800407.9492116,
+"at": 1796800470.072405,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -292,30 +284,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:IVzqhrWq",
 "match": "Walker J. - Allston A.",
 "kickoff": 1796820900.0,
-"at": 1796800407.9492116,
+"at": 1796800470.072405,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -323,30 +311,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:jqZjjM0d",
 "match": "Meeks Z. - O'Hara A.",
 "kickoff": 1796821800.0,
-"at": 1796800407.9492116,
+"at": 1796800470.072405,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -354,23 +338,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1139,6 +1119,862 @@
 "https://www.nhl.com/info/where-to-watch-by-country",
 "https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:OlqkuWpe",
+"match": "Burden A. - Quinn F.",
+"kickoff": 1796821200.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs15:t8Cg1Id3",
+"match": "Allen M. - Ochoiski B.",
+"kickoff": 1796822100.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "187758",
+"match": "Pierluigi Basile - Moise Kouame",
+"kickoff": 1796821200.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "SuperTennis TV"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs15:Yyd3lzO8",
+"match": "Larkov M. - El Hareedy M.",
+"kickoff": 1796823000.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:xYpsshGr",
+"match": "Pullen L. - Yee N. O.",
+"kickoff": 1796823900.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:40Y6m9e5",
+"match": "Wardropper S. - Powell R.",
+"kickoff": 1796824800.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:ryPxo1HG",
+"match": "O'Sullivan S. - Gong C.",
+"kickoff": 1796825700.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "187759",
+"match": "Jan Kumstat - Rei Sakamoto",
+"kickoff": 1796826600.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Italy",
+"ch": "SuperTennis TV"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
+}
+],
+"sources": [
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:ERVo0nuB",
+"match": "Stevens M. - Zhang A.",
+"kickoff": 1796826600.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:2TJmZcJc",
+"match": "O'Connor J. - Chang B.",
+"kickoff": 1796827500.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:zBLUnNn4",
+"match": "Vafaei H. - Mann M.",
+"kickoff": 1796828400.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:8YMODjiK",
+"match": "Clarke J. R. - Haohui D.",
+"kickoff": 1796829300.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:AwqHdhHL",
+"match": "Jones E. - Gradinari V.",
+"kickoff": 1796830200.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:IsBJEof4",
+"match": "O'Kane P. - Szubarczyk M.",
+"kickoff": 1796831100.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:4MkFxXPk",
+"match": "Wells D. - Liu S.",
+"kickoff": 1796832000.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:tSUxjmaD",
+"match": "Heathcote L. - Yuhao L.",
+"kickoff": 1796832900.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:INKPh4Xp",
+"match": "Jun J. - Brecel L.",
+"kickoff": 1796833800.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:0lTMgVal",
+"match": "Sykes O. - Murphy S.",
+"kickoff": 1796834700.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "187753",
+"match": "Darwin Blanch - Federico Cina",
+"kickoff": 1796841000.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Italy",
+"ch": "SuperTennis TV"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
+}
+],
+"sources": [
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:xWL168qf",
+"match": "Yulu B. - Wu Y.",
+"kickoff": 1796842800.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:448f8UEs",
+"match": "Muir R. - Lines O.",
+"kickoff": 1796843700.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:GzQoe0cE",
+"match": "Woollaston B. - Lilley D.",
+"kickoff": 1796844600.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:nqOOIxZG",
+"match": "Bradford J. - Benzey C.",
+"kickoff": 1796845500.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "187752",
+"match": "Joel Josef Schwaerzler - Martin Landaluce",
+"kickoff": 1796846400.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Italy",
+"ch": "SuperTennis TV"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
+}
+],
+"sources": [
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:COCZA3gT",
+"match": "Davies L. J. - Xu Yi Chen",
+"kickoff": 1796846400.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:OMWjiidt",
+"match": "Norris P. - Nussle F.",
+"kickoff": 1796847300.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:2Du9bEn9",
+"match": "Slessor E. - Robertson J.",
+"kickoff": 1796848200.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:bszNqRfU",
+"match": "Bingham S. - Gilbert D.",
+"kickoff": 1796849100.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:WnzakVQh",
+"match": "Steadman C. - Yang G.",
+"kickoff": 1796850000.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:EV5ZK7bm",
+"match": "Zetao L. - Mertens B.",
+"kickoff": 1796850900.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:pUCBG7Pi",
+"match": "Joyce M. - Burns I.",
+"kickoff": 1796851800.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:2cNMlqIi",
+"match": "Xiao G. - Walden R.",
+"kickoff": 1796852700.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:Ywaqrg2S",
+"match": "Grace D. - Carrington S.",
+"kickoff": 1796853600.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:zsIeXylA",
+"match": "Jones D. - Hanyang Z.",
+"kickoff": 1796854500.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:EkCZPgtp",
+"match": "Hill A. - Baranowski M.",
+"kickoff": 1796855400.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:I9NH2QrJ",
+"match": "Taylor Al. - White J.",
+"kickoff": 1796856300.0,
+"at": 1796800470.072405,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
 "comp": true
 }
