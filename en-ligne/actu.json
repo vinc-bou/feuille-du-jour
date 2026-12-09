@@ -1,6 +1,6 @@
 {
 "day": "20261209",
-"made": 1796800486.116126,
+"made": 1796800488.3837337,
 "rec": [
 {
 "match_id": "fs14:CYXjozJa",
@@ -1541,7 +1541,7 @@
 "match_id": "fs15:0lTMgVal",
 "match": "Sykes O. - Murphy S.",
 "kickoff": 1796834700.0,
-"at": 1796800470.072405,
+"at": 1796800488.3837337,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1552,12 +1552,13 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
