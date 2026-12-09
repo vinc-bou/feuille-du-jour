@@ -528,6 +528,10 @@
 {
 "country": "Italy",
 "ch": "Sky Sport"
+},
+{
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
 "none": false,
@@ -540,7 +544,7 @@
 "https://www.sporx.com/tvdebugun/"
 ],
 "at": 1794381562.518032,
-"stream_at": 1794928817.3266978
+"stream_at": 1796800595.0450284
 },
 "Switzerland · National League": {
 "fr": [],
@@ -1752,7 +1756,7 @@
 "https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
 ],
 "at": 1796714083.421265,
-"stream_at": 1796800493.114162
+"stream_at": 1796800595.0450284
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [],
@@ -1772,7 +1776,7 @@
 "https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796800493.114162
+"stream_at": 1796800595.0450284
 },
 "Snooker · Snooker Shoot-Out": {
 "fr": [
@@ -1786,6 +1790,39 @@
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796800493.114162
+"stream_at": 1796800595.0450284
+},
+"Liga F": {
+"fr": [],
+"other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "DAZN (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
+],
+"at": 1796800595.0450284,
+"stream_at": 1796800595.0450284
+},
+"Ligue des champions": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+],
+"at": 1796800595.0450284,
+"stream_at": 0
 }
 }

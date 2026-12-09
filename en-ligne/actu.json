@@ -1,6 +1,6 @@
 {
 "day": "20261209",
-"made": 1796800493.114162,
+"made": 1796800595.0450284,
 "rec": [
 {
 "match_id": "fs14:CYXjozJa",
@@ -411,156 +411,108 @@
 "match_id": "U2026_141",
 "match": "Lietkabelis Panevezys - Roma Basketball",
 "kickoff": 1796835600.0,
-"at": 1796800407.9492116,
+"at": 1796800595.0450284,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
 {
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_139",
 "match": "Tofas Bursa - Cosea Jl Bourg-En-Bresse",
 "kickoff": 1796835600.0,
-"at": 1796800407.9492116,
+"at": 1796800595.0450284,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
 {
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_131",
 "match": "Riga Zelli - Rostock Seawolves",
 "kickoff": 1796835600.0,
-"at": 1796800407.9492116,
+"at": 1796800595.0450284,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
 {
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_137",
 "match": "Slask Wroclaw - Dolomiti Energia Trento",
 "kickoff": 1796839200.0,
-"at": 1796800407.9492116,
+"at": 1796800595.0450284,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
 {
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -589,6 +541,10 @@
 {
 "country": "Italy",
 "ch": "Sky Sport"
+},
+{
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
 "sources": [
@@ -664,6 +620,10 @@
 {
 "country": "Italy",
 "ch": "Sky Sport"
+},
+{
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
 "sources": [
@@ -703,6 +663,10 @@
 {
 "country": "Italy",
 "ch": "Sky Sport"
+},
+{
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
 "sources": [
@@ -742,6 +706,10 @@
 {
 "country": "Italy",
 "ch": "Sky Sport"
+},
+{
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
 "sources": [
@@ -781,6 +749,10 @@
 {
 "country": "Italy",
 "ch": "Sky Sport"
+},
+{
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
 "sources": [
@@ -820,6 +792,10 @@
 {
 "country": "Italy",
 "ch": "Sky Sport"
+},
+{
+"country": "Europe",
+"ch": "EuroLeague TV (streaming)"
 }
 ],
 "sources": [
@@ -1983,6 +1959,344 @@
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915283",
+"match": "Betis - Como",
+"kickoff": 1796838300.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Betis",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Como",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+],
+"comp": true,
+"match": true
+}
+},
+{
+"match_id": "401915282",
+"match": "S Bratislava - Shakhtar",
+"kickoff": 1796838300.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {
+"h": {
+"team": "S Bratislava",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Shakhtar",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Slovan Bratislava est dernier de la phase de ligue (0 point en 5 matchs) ; le Shakhtar est 26e avec 4 points."
+],
+"sources": [
+"https://www.squawka.com/ca/news/champions-league/match-preview-slovan-bratislava-vs-shakhtar-donetsk-09-12-26-champions-league/",
+"https://www.thestatszone.com/slovan-bratislava-vs-shakhtar-donetsk-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-249026"
+],
+"tv": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"other": [],
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401882442",
+"match": "Deportivo - Real Sociedad",
+"kickoff": 1796835600.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Deportivo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Real Sociedad",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "DAZN (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401882441",
+"match": "Eibar -  Dux Logroño",
+"kickoff": 1796839200.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Eibar",
+"out": [],
+"changes": null
+},
+"a": {
+"team": " Dux Logroño",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "DAZN (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401882437",
+"match": "Sevilla - Granada",
+"kickoff": 1796842800.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "DAZN (streaming)"
+}
+],
+"sources": [
+"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915367",
+"match": "Arsenal - Real Madrid",
+"kickoff": 1796846400.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"other": [],
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915368",
+"match": "Dortmund - Inter Milan",
+"kickoff": 1796846400.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"other": [],
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915281",
+"match": "LASK Linz - Fenerbahce",
+"kickoff": 1796846400.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"other": [],
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915370",
+"match": "Lens - Bodo/Glimt",
+"kickoff": 1796846400.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"other": [],
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915369",
+"match": "Liverpool - FC Porto",
+"kickoff": 1796846400.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"other": [],
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915366",
+"match": "PSV - Atlético",
+"kickoff": 1796846400.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"other": [],
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915365",
+"match": "Stuttgart - Lille",
+"kickoff": 1796846400.0,
+"at": 1796800595.0450284,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ (Canal+ Foot)"
+],
+"other": [],
+"sources": [
+"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
+"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
 ],
 "comp": true
 }
