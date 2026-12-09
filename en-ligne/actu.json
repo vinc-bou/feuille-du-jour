@@ -1,6 +1,6 @@
 {
 "day": "20261209",
-"made": 1796800595.0450284,
+"made": 1796800641.8001943,
 "rec": [
 {
 "match_id": "fs14:CYXjozJa",
@@ -519,43 +519,27 @@
 "match_id": "U2026_143",
 "match": "Ratiopharm Ulm - Kids&us Manresa",
 "kickoff": 1796839200.0,
-"at": 1796800407.9492116,
+"at": 1796800641.8001943,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
 {
 "country": "Europe",
 "ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -598,129 +582,81 @@
 "match_id": "U2026_135",
 "match": "Umana Reyer Venice - U-Bt Cluj-Napoca",
 "kickoff": 1796842800.0,
-"at": 1796800407.9492116,
+"at": 1796800641.8001943,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
 {
 "country": "Europe",
 "ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_140",
 "match": "Napoli Basketball - Buducnost Voli Podgorica",
 "kickoff": 1796842800.0,
-"at": 1796800407.9492116,
+"at": 1796800641.8001943,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
 {
 "country": "Europe",
 "ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_132",
 "match": "Hapoel Midtown Jerusalem - Cedevita Olimpija Ljubljana",
 "kickoff": 1796842800.0,
-"at": 1796800407.9492116,
+"at": 1796800641.8001943,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/en/eurocup/game-center/",
+"https://euroleague.tv/schedule"
 ],
 "other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
 {
 "country": "Europe",
 "ch": "EuroLeague TV (streaming)"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1541,7 +1477,7 @@
 "match_id": "187753",
 "match": "Darwin Blanch - Federico Cina",
 "kickoff": 1796841000.0,
-"at": 1796800470.072405,
+"at": 1796800641.8001943,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1549,6 +1485,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
+],
 "other": [
 {
 "country": "Italy",
@@ -1559,11 +1499,9 @@
 "ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
 }
 ],
-"sources": [
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
-"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1682,7 +1620,8 @@
 ],
 "sources": [
 "https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
-"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert"
 ],
 "comp": true
 }
@@ -2000,7 +1939,7 @@
 "match_id": "401915282",
 "match": "S Bratislava - Shakhtar",
 "kickoff": 1796838300.0,
-"at": 1796800595.0450284,
+"at": 1796800619.92109,
 "src": "actu",
 "sides": {
 "h": {
@@ -2016,22 +1955,22 @@
 },
 "players": {},
 "notes": [
-"Slovan Bratislava est dernier de la phase de ligue (0 point en 5 matchs) ; le Shakhtar est 26e avec 4 points."
+"Slovan Bratislava est dernier de la phase de ligue (0 point) ; le Shakhtar est 26e avec 4 points."
 ],
 "sources": [
-"https://www.squawka.com/ca/news/champions-league/match-preview-slovan-bratislava-vs-shakhtar-donetsk-09-12-26-champions-league/",
-"https://www.thestatszone.com/slovan-bratislava-vs-shakhtar-donetsk-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-249026"
+"https://news.footeo.com/2026/12/09/ligue-des-champions-programme-tv-et-multiplex-du-mercredi-9-decembre-19677",
+"https://www.cnews.fr/sport/2026-12-08/ligue-des-champions-le-programme-tv-et-les-resultats-complets-de-la-6e-journee"
 ],
 "tv": {
 "fr": [
-"Canal+ (Canal+ Foot)"
+"Canal+ Sport"
 ],
-"other": [],
 "sources": [
-"https://selectra.info/telecom/actualites/marche/ligue-des-champions-8-septembre-2026-chaines-ce-soir",
-"https://www.paramountplus.com/sneak-peak/url-how-to-watch-real-betis-vs-como-uefa-champions-league-6-2026/"
+"https://news.footeo.com/2026/12/09/ligue-des-champions-programme-tv-et-multiplex-du-mercredi-9-decembre-19677",
+"https://www.cnews.fr/sport/2026-12-08/ligue-des-champions-le-programme-tv-et-les-resultats-complets-de-la-6e-journee"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2122,14 +2061,29 @@
 "match_id": "401882437",
 "match": "Sevilla - Granada",
 "kickoff": 1796842800.0,
-"at": 1796800595.0450284,
+"at": 1796800641.8001943,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sevilla",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Granada",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
+],
 "other": [
 {
 "country": "Spain",
@@ -2140,11 +2094,9 @@
 "ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
