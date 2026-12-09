@@ -1,6 +1,6 @@
 {
 "day": "20261209",
-"made": 1796800470.072405,
+"made": 1796800479.3869836,
 "rec": [
 {
 "match_id": "fs14:CYXjozJa",
@@ -357,7 +357,7 @@
 "match_id": "fs14:IkRxEPh3",
 "match": "Allston A. - Lawrie M.",
 "kickoff": 1796823000.0,
-"at": 1796800407.9492116,
+"at": 1796800479.3869836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -365,30 +365,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:OnUpC3NF",
 "match": "Cook L. - Walker J.",
 "kickoff": 1796824200.0,
-"at": 1796800407.9492116,
+"at": 1796800479.3869836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -396,23 +392,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1206,7 +1198,7 @@
 "match_id": "fs15:Yyd3lzO8",
 "match": "Larkov M. - El Hareedy M.",
 "kickoff": 1796823000.0,
-"at": 1796800470.072405,
+"at": 1796800479.3869836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1217,19 +1209,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:xYpsshGr",
 "match": "Pullen L. - Yee N. O.",
 "kickoff": 1796823900.0,
-"at": 1796800470.072405,
+"at": 1796800479.3869836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1240,19 +1233,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:40Y6m9e5",
 "match": "Wardropper S. - Powell R.",
 "kickoff": 1796824800.0,
-"at": 1796800470.072405,
+"at": 1796800479.3869836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1263,19 +1257,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:ryPxo1HG",
 "match": "O'Sullivan S. - Gong C.",
 "kickoff": 1796825700.0,
-"at": 1796800470.072405,
+"at": 1796800479.3869836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1286,19 +1281,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "187759",
 "match": "Jan Kumstat - Rei Sakamoto",
 "kickoff": 1796826600.0,
-"at": 1796800470.072405,
+"at": 1796800479.3869836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1306,6 +1302,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
+],
 "other": [
 {
 "country": "Italy",
@@ -1316,18 +1316,16 @@
 "ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
 }
 ],
-"sources": [
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
-"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:ERVo0nuB",
 "match": "Stevens M. - Zhang A.",
 "kickoff": 1796826600.0,
-"at": 1796800470.072405,
+"at": 1796800479.3869836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1338,12 +1336,13 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
