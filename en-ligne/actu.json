@@ -1,12 +1,12 @@
 {
-"day": "20261208",
-"made": 1796714335.807234,
+"day": "20261209",
+"made": 1796800407.9492116,
 "rec": [
 {
-"match_id": "fs14:h8T8Lkv8",
-"match": "Walker J. - Cook L.",
-"kickoff": 1796724900.0,
-"at": 1796714083.421265,
+"match_id": "fs14:CYXjozJa",
+"match": "Allston A. - Cook L.",
+"kickoff": 1796809200.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -15,13 +15,13 @@
 "tv": {
 "fr": [],
 "sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html"
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
 ],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
 "comp": true,
@@ -30,10 +30,64 @@
 }
 },
 {
-"match_id": "fs14:bievKcK0",
+"match_id": "fs14:bkWbqEmC",
+"match": "Lawrie M. - Meeks Z.",
+"kickoff": 1796810400.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:6FZ6shIO",
+"match": "Walker J. - O'Hara A.",
+"kickoff": 1796811300.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:MR9G1e3t",
 "match": "Cook L. - Lawrie M.",
-"kickoff": 1796729100.0,
-"at": 1796714083.421265,
+"kickoff": 1796812500.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -42,13 +96,13 @@
 "tv": {
 "fr": [],
 "sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html"
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
 ],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
 "comp": true,
@@ -57,10 +111,91 @@
 }
 },
 {
-"match_id": "fs14:2LkBYdZg",
+"match_id": "fs14:UiDOaZXh",
+"match": "O'Hara A. - Allston A.",
+"kickoff": 1796813400.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:MaVVcD25",
+"match": "Meeks Z. - Walker J.",
+"kickoff": 1796814600.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:fDTwdiXH",
+"match": "Cook L. - O'Hara A.",
+"kickoff": 1796815500.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:0CeBwqHj",
 "match": "Lawrie M. - Walker J.",
-"kickoff": 1796733300.0,
-"at": 1796714083.421265,
+"kickoff": 1796816700.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -69,164 +204,242 @@
 "tv": {
 "fr": [],
 "sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html"
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
 ],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:SImc1n9c",
+"match": "Allston A. - Meeks Z.",
+"kickoff": 1796817600.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"comp": true,
-"stream_ok": true,
-"match": true
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"comp": true
 }
 },
 {
-"match_id": "401882444",
-"match": "Athletic  - Alavés",
-"kickoff": 1796727600.0,
-"at": 1796714083.421265,
+"match_id": "fs14:0Wo5aQwA",
+"match": "O'Hara A. - Lawrie M.",
+"kickoff": 1796818800.0,
+"at": 1796800407.9492116,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Athletic ",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Alavés",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
-"notes": [
-"Derby basque : l'Athletic est 5e (19 pts), l'Alavés 14e (11 pts), à un point de la zone de relégation."
-],
-"sources": [
-"https://lasfutbolistas.com/athletic-club-deportivo-alaves-horario-donde-ver-previa-liga-f/"
-],
+"notes": [],
+"sources": [],
 "tv": {
 "fr": [],
-"sources": [
-"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/",
-"https://dondeverlo.com/competicion/liga-f/"
-],
 "other": [
 {
-"country": "Spain",
-"ch": "DAZN"
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
 },
 {
-"country": "Spain",
-"ch": "Movistar+"
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401882439",
-"match": "Badalona - Valencia",
-"kickoff": 1796731200.0,
-"at": 1796714083.421265,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Badalona",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Valencia",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [
-"Badalona est 11e (12 pts), Valencia dernier (7 pts) ; les deux derniers face-à-face ont fini sur 1-1. Incertitude sur Yasmin Mrabet (expulsée au match précédent)."
 ],
 "sources": [
-"https://www.vavel.com/es/futbol/2026/12/07/futbol-femenino/1282645-el-badalona-recibe-al-valencia-tras-el-paron-de-selecciones.html"
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
 ],
+"comp": true
+}
+},
+{
+"match_id": "fs14:nmpDc48M",
+"match": "Meeks Z. - Cook L.",
+"kickoff": 1796819700.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
 "tv": {
 "fr": [],
-"sources": [
-"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/",
-"https://dondeverlo.com/competicion/liga-f/"
-],
 "other": [
 {
-"country": "Spain",
-"ch": "DAZN"
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
 },
 {
-"country": "Spain",
-"ch": "Teledeporte"
-},
-{
-"country": "Spain",
-"ch": "Esport3"
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401882443",
-"match": "Atlético Madrid - Tenerife",
-"kickoff": 1796742000.0,
-"at": 1796714083.421265,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Atlético Madrid",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Tenerife",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [
-"L'Atlético est 3e (25 pts), invaincu depuis sept journées de Liga ; Tenerife est 7e (17 pts)."
 ],
 "sources": [
-"https://lasfutbolistas.com/atletico-madrid-costa-adeje-tenerife-horario-donde-ver-previa-liga-f/"
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
 ],
+"comp": true
+}
+},
+{
+"match_id": "fs14:IVzqhrWq",
+"match": "Walker J. - Allston A.",
+"kickoff": 1796820900.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
 "tv": {
 "fr": [],
-"sources": [
-"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/",
-"https://dondeverlo.com/competicion/liga-f/"
-],
 "other": [
 {
-"country": "Spain",
-"ch": "DAZN"
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
 },
 {
-"country": "Spain",
-"ch": "Movistar+"
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"comp": false,
-"match": true
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"comp": true
 }
 },
 {
-"match_id": "U2026_142",
-"match": "Bahcesehir College Istanbul - Balkan Botevgrad",
-"kickoff": 1796745600.0,
-"at": 1796714224.4494932,
+"match_id": "fs14:jqZjjM0d",
+"match": "Meeks Z. - O'Hara A.",
+"kickoff": 1796821800.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:IkRxEPh3",
+"match": "Allston A. - Lawrie M.",
+"kickoff": 1796823000.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:OnUpC3NF",
+"match": "Cook L. - Walker J.",
+"kickoff": 1796824200.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+],
+"comp": true
+}
+},
+{
+"match_id": "U2026_141",
+"match": "Lietkabelis Panevezys - Roma Basketball",
+"kickoff": 1796835600.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -236,20 +449,36 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"sources": [
-"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
-"https://sports.justwatch.com/ca/basketball/bahcesehir-koleji"
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "U2026_134",
-"match": "Siauliai Basketball - Skyliners Frankfurt",
-"kickoff": 1796747400.0,
-"at": 1796714083.421265,
+"match_id": "U2026_139",
+"match": "Tofas Bursa - Cosea Jl Bourg-En-Bresse",
+"kickoff": 1796835600.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -259,20 +488,36 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"sources": [
-"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
-"https://sports.justwatch.com/uk/basketball/fraport-skyliners"
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "U2026_138",
-"match": "Neptunas Klaipeda - Niners Chemnitz",
-"kickoff": 1796749200.0,
-"at": 1796714224.4494932,
+"match_id": "U2026_131",
+"match": "Riga Zelli - Rostock Seawolves",
+"kickoff": 1796835600.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -282,20 +527,36 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"sources": [
-"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
-"https://sports.justwatch.com/uk/basketball/bc-neptunas-klaipeda"
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "U2026_144",
-"match": "Paok Thessaloniki - Bosna Bh Telecom Sarajevo",
-"kickoff": 1796752800.0,
-"at": 1796714224.4494932,
+"match_id": "U2026_137",
+"match": "Slask Wroclaw - Dolomiti Energia Trento",
+"kickoff": 1796839200.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -305,20 +566,36 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"sources": [
-"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
-"https://sports.justwatch.com/uk/basketball/eurocup"
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "U2026_130",
-"match": "Le Mans Sarthe Basket - Baglietto Derthona Tortona",
-"kickoff": 1796756400.0,
-"at": 1796714224.4494932,
+"match_id": "U2026_143",
+"match": "Ratiopharm Ulm - Kids&us Manresa",
+"kickoff": 1796839200.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -328,20 +605,72 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"sources": [
-"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
-"https://sports.justwatch.com/in/basketball/le-mans-sarthe-basket"
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "U2026_133",
-"match": "La Laguna Tenerife - London Lions",
-"kickoff": 1796760000.0,
-"at": 1796714319.6413944,
+"match_id": "401882849",
+"match": "Rayo - Athletic",
+"kickoff": 1796842800.0,
+"at": 1796800407.9492116,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN",
+"Disney+"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "M+ LaLiga (Movistar)"
+},
+{
+"country": "Spain",
+"ch": "Movistar LaLiga"
+}
+],
+"sources": [
+"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
+"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
+"https://www.cbnews.fr/node/102623",
+"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+],
+"comp": true
+}
+},
+{
+"match_id": "U2026_135",
+"match": "Umana Reyer Venice - U-Bt Cluj-Napoca",
+"kickoff": 1796842800.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -351,20 +680,36 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"sources": [
-"https://www.fotomac.com.tr/haberler/2026/12/08/bugun-kimin-maci-var-8-aralik-2026-mac-programi-ve-kanallar",
-"https://sports.justwatch.com/uk/basketball/eurocup"
+"other": [
+{
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "401937079",
-"match": "Atlanta Hawks - Boston Celtics",
-"kickoff": 1796774400.0,
-"at": 1796714319.6413944,
+"match_id": "U2026_140",
+"match": "Napoli Basketball - Buducnost Voli Podgorica",
+"kickoff": 1796842800.0,
+"at": 1796800407.9492116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -372,981 +717,430 @@
 "sources": [],
 "tv": {
 "fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.tv-direct.fr/sport-en-direct/basket/"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020486",
-"match": "Canadiens - Golden Knights",
-"kickoff": 1796774400.0,
-"at": 1796714319.6413944,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020492",
-"match": "Jets - Flyers",
-"kickoff": 1796774400.0,
-"at": 1796714319.6413944,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020490",
-"match": "Hurricanes - Rangers",
-"kickoff": 1796774400.0,
-"at": 1796714319.6413944,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020488",
-"match": "Panthers - Bruins",
-"kickoff": 1796774400.0,
-"at": 1796714335.807234,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020487",
-"match": "Senators - Ducks",
-"kickoff": 1796774400.0,
-"at": 1796714335.807234,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020489",
-"match": "Penguins - Blackhawks",
-"kickoff": 1796776200.0,
-"at": 1796714335.807234,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020491",
-"match": "Blues - Avalanche",
-"kickoff": 1796778000.0,
-"at": 1796714335.807234,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020493",
-"match": "Flames - Predators",
-"kickoff": 1796778000.0,
-"at": 1796714335.807234,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020494",
-"match": "Wild - Oilers",
-"kickoff": 1796778000.0,
-"at": 1796714335.807234,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401937080",
-"match": "Memphis Grizzlies - San Antonio Spurs",
-"kickoff": 1796783400.0,
-"at": 1796714335.807234,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.tv-direct.fr/sport-en-direct/basket/"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "2026020495",
-"match": "Sharks - Kraken",
-"kickoff": 1796785200.0,
-"at": 1796714335.807234,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)"
-],
-"sources": [
-"https://www.dazn.com/fr-FR/help/articles/29693674363549"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401882440",
-"match": "Barcelona - Espanyol",
-"kickoff": 1796749200.0,
-"at": 1796714224.4494932,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Barcelona",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Espanyol",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/"
-],
-"tv": {
-"fr": [],
-"sources": [
-"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/",
-"https://dondeverlo.com/competicion/liga-f/"
+"EuroLeague TV (streaming)"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "DAZN"
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
 },
 {
-"country": "Spain",
-"ch": "Teledeporte"
+"country": "Germany",
+"ch": "MagentaSport"
 },
 {
-"country": "Spain",
-"ch": "TV3"
+"country": "Italy",
+"ch": "Sky Sport"
 }
 ],
-"comp": false,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "401882438",
-"match": "Real Madrid - Madrid CFF",
-"kickoff": 1796752800.0,
-"at": 1796714224.4494932,
+"match_id": "U2026_132",
+"match": "Hapoel Midtown Jerusalem - Cedevita Olimpija Ljubljana",
+"kickoff": 1796842800.0,
+"at": 1796800407.9492116,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Real Madrid",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Madrid CFF",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
-"sources": [
-"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/"
-],
+"sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://lasfutbolistas.com/horarios-donde-ver-jornada-13-liga-f-2026/",
-"https://dondeverlo.com/competicion/liga-f/"
+"fr": [
+"EuroLeague TV (streaming)"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "DAZN"
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
 },
 {
-"country": "Spain",
-"ch": "Movistar+"
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
 }
 ],
-"comp": false,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "401915290",
-"match": "Viking FK - Feyenoord",
-"kickoff": 1796751900.0,
-"at": 1796714172.3200014,
+"match_id": "U2026_129",
+"match": "Recoletas Salud San Pablo Burgos - Aris Thessaloniki",
+"kickoff": 1796844600.0,
+"at": 1796800407.9492116,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Viking FK",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Feyenoord",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
-"sources": [
-"https://lepetitlillois.com/2026/12/08/ligue-des-champions-programme-tv-enjeux/"
-],
+"sources": [],
 "tv": {
 "fr": [
-"Canal+ Sport"
-],
-"sources": [
-"https://lepetitlillois.com/2026/12/08/ligue-des-champions-programme-tv-enjeux/",
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401915372",
-"match": "Villarreal - Sabah",
-"kickoff": 1796751900.0,
-"at": 1796714172.3200014,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Villarreal",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Sabah",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://lepetitlillois.com/2026/12/08/ligue-des-champions-programme-tv-enjeux/"
-],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://lepetitlillois.com/2026/12/08/ligue-des-champions-programme-tv-enjeux/",
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
-"https://tv-sports.fr/foot/villarreal-sabah-fk-ligue-des-champions-e4555091/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401880111",
-"match": "Blackburn - Norwich City",
-"kickoff": 1796759100.0,
-"at": 1796714172.3200014,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Blackburn",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Norwich City",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.footballwebpages.co.uk/championship/20261208"
-],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.live-footballontv.com/blackburn-rovers-on-tv.html",
-"https://www.skysports.com/football/news/11095/13550693"
+"EuroLeague TV (streaming)"
 ],
 "other": [
 {
-"country": "United Kingdom",
-"ch": "Sky Sports+"
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
 }
 ],
-"comp": false,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "401880110",
-"match": "Millwall - Sheffield Utd",
-"kickoff": 1796759100.0,
-"at": 1796714224.4494932,
+"match_id": "U2026_136",
+"match": "Maxima Roma - Turk Telekom Ankara",
+"kickoff": 1796844600.0,
+"at": 1796800407.9492116,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Millwall",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Sheffield Utd",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
-"sources": [
-"https://www.footballwebpages.co.uk/championship/20261208"
-],
+"sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/football/news/11095/13550693"
+"fr": [
+"EuroLeague TV (streaming)"
 ],
 "other": [
 {
-"country": "United Kingdom",
-"ch": "Sky Sports+"
+"country": "Turkey",
+"ch": "TRT Spor Yıldız"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
 }
 ],
-"comp": false,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
+"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
+"https://www.sporx.com/tvdebugun/"
+],
+"comp": true
 }
 },
 {
-"match_id": "401880109",
-"match": "QPR - Wolves",
-"kickoff": 1796759100.0,
-"at": 1796714224.4494932,
+"match_id": "2026020496",
+"match": "Devils - Red Wings",
+"kickoff": 1796860800.0,
+"at": 1796800407.9492116,
 "src": "actu",
-"sides": {
-"h": {
-"team": "QPR",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Wolves",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
-"sources": [
-"https://www.footballwebpages.co.uk/championship/20261208"
-],
+"sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/football/news/11095/13550693"
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
-"country": "United Kingdom",
-"ch": "Sky Sports+"
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
 }
 ],
-"comp": false,
-"match": true
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
 }
 },
 {
-"match_id": "401880108",
-"match": "Swansea - Bolton",
-"kickoff": 1796759100.0,
-"at": 1796714224.4494932,
+"match_id": "2026020497",
+"match": "Stars - Maple Leafs",
+"kickoff": 1796862600.0,
+"at": 1796800407.9492116,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Swansea",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Bolton",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
-"sources": [
-"https://www.footballwebpages.co.uk/championship/20261208"
-],
+"sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/football/news/11095/13550693"
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
-"country": "United Kingdom",
-"ch": "Sky Sports+"
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
 }
 ],
-"comp": false,
-"match": true
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
 }
 },
 {
-"match_id": "401880107",
-"match": "West Brom - Cardiff",
-"kickoff": 1796759100.0,
-"at": 1796714256.0006547,
+"match_id": "2026020498",
+"match": "Kings - Sharks",
+"kickoff": 1796869800.0,
+"at": 1796800407.9492116,
 "src": "actu",
-"sides": {
-"h": {
-"team": "West Brom",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Cardiff",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
-"sources": [
-"https://www.footballwebpages.co.uk/championship/20261208"
-],
+"sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/football/news/11095/13550693"
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
 ],
 "other": [
 {
-"country": "United Kingdom",
-"ch": "Sky Sports+"
-}
-],
-"comp": false,
-"match": true
-}
+"country": "United States",
+"ch": "NESN"
 },
 {
-"match_id": "401880105",
-"match": "Wrexham - Charlton",
-"kickoff": 1796759100.0,
-"at": 1796714256.0006547,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Wrexham",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Charlton",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.footballwebpages.co.uk/championship/20261208"
-],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/football/news/11095/13550693"
-],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports+"
-}
-],
-"comp": false,
-"match": true
-}
+"country": "USA",
+"ch": "MSG Networks"
 },
 {
-"match_id": "401880112",
-"match": "Birmingham - Watford",
-"kickoff": 1796760000.0,
-"at": 1796714256.0006547,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Birmingham",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Watford",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.footballwebpages.co.uk/championship/20261208"
-],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/football/news/11095/13550693"
-],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports+"
-}
-],
-"comp": false,
-"match": true
-}
+"country": "United States",
+"ch": "MSG Networks"
 },
 {
-"match_id": "401880106",
-"match": "West Ham - Boro",
-"kickoff": 1796760000.0,
-"at": 1796714256.0006547,
-"src": "actu",
-"sides": {
-"h": {
-"team": "West Ham",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Boro",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.footballwebpages.co.uk/championship/20261208"
-],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/football/news/11095/13550693"
-],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Main Event"
+"country": "United States",
+"ch": "Altitude Sports"
 },
 {
-"country": "United Kingdom",
-"ch": "Sky Sports Football"
-}
-],
-"comp": false,
-"match": true
-}
+"country": "United States",
+"ch": "NBC Sports California"
 },
 {
-"match_id": "401915289",
-"match": "AEK Athens - Galatasaray",
-"kickoff": 1796760000.0,
-"at": 1796714256.0006547,
-"src": "actu",
-"sides": {
-"h": {
-"team": "AEK Athens",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Galatasaray",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
-],
-"tv": {
-"fr": [
-"Canal+ Live 7"
-],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
-"https://www.mon-match.com/ligues/champions-league/ce-soir"
-],
-"comp": false,
-"match": true
-}
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
 },
 {
-"match_id": "401915288",
-"match": "AS Roma - Sporting",
-"kickoff": 1796760000.0,
-"at": 1796714256.0006547,
-"src": "actu",
-"sides": {
-"h": {
-"team": "AS Roma",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Sporting",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
-],
-"tv": {
-"fr": [
-"Canal+ Live 5"
-],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
-"https://www.mon-match.com/ligues/champions-league/ce-soir"
-],
-"comp": false,
-"match": true
-}
+"country": "United States",
+"ch": "CHSN"
 },
 {
-"match_id": "401915286",
-"match": "Aston Villa - PSG",
-"kickoff": 1796760000.0,
-"at": 1796714256.0006547,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Aston Villa",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "PSG",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
-],
-"tv": {
-"fr": [
-"Canal+ Foot"
-],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
-"https://www.mon-match.com/ligues/champions-league/ce-soir",
-"https://tv-sports.fr/foot/villarreal-sabah-fk-ligue-des-champions-e4555091/"
-],
-"comp": false,
-"match": true
-}
+"country": "United States",
+"ch": "Wild+"
 },
 {
-"match_id": "401915285",
-"match": "Barcelona - Man City",
-"kickoff": 1796760000.0,
-"at": 1796714256.0006547,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Barcelona",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Man City",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
-],
-"tv": {
-"fr": [
-"Canal+ Sport"
-],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
-"https://tv-sports.fr/foot/villarreal-sabah-fk-ligue-des-champions-e4555091/"
-],
-"comp": false,
-"match": true
-}
+"country": "United States",
+"ch": "NHL Network"
 },
 {
-"match_id": "401915284",
-"match": "Bayern - Slavia Prague",
-"kickoff": 1796760000.0,
-"at": 1796714319.6413944,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Bayern",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Slavia Prague",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
-],
-"tv": {
-"fr": [
-"Canal+ Live 3"
-],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
-"https://www.mon-match.com/ligues/champions-league/ce-soir"
-],
-"comp": false,
-"match": true
-}
+"country": "Canada",
+"ch": "TSN4"
 },
 {
-"match_id": "401915371",
-"match": "Man Utd - RB Leipzig",
-"kickoff": 1796760000.0,
-"at": 1796714319.6413944,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Man Utd",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "RB Leipzig",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
-],
-"tv": {
-"fr": [
-"Canal+ Live 4"
-],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
-"https://www.mon-match.com/ligues/champions-league/ce-soir"
-],
-"comp": false,
-"match": true
-}
+"country": "Canada",
+"ch": "TVAS"
 },
 {
-"match_id": "401915287",
-"match": "Napoli - Club Brugge",
-"kickoff": 1796760000.0,
-"at": 1796714319.6413944,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Napoli",
-"out": [],
-"changes": null
+"country": "Canada",
+"ch": "RDS"
 },
-"a": {
-"team": "Club Brugge",
-"out": [],
-"changes": null
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
 }
-},
-"players": {},
-"notes": [],
-"sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767"
-],
-"tv": {
-"fr": [
-"Canal+ Live 6"
 ],
 "sources": [
-"https://www.foot01.com/ligue-des-champions/ldc-programme-tv-et-resultats-de-la-6e-journee-332767",
-"https://www.mon-match.com/ligues/champions-league/ce-soir"
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
-"comp": false,
-"match": true
+"comp": true
 }
 }
 ]
