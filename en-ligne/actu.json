@@ -1,6 +1,6 @@
 {
 "day": "20261209",
-"made": 1796829251.003928,
+"made": 1796829274.0649168,
 "rec": [
 {
 "match_id": "fs14:CYXjozJa",
@@ -1669,7 +1669,7 @@
 "match_id": "fs15:2Du9bEn9",
 "match": "Slessor E. - Robertson J.",
 "kickoff": 1796848200.0,
-"at": 1796800470.072405,
+"at": 1796829274.0649168,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1680,20 +1680,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:bszNqRfU",
 "match": "Bingham S. - Gilbert D.",
 "kickoff": 1796849100.0,
-"at": 1796800470.072405,
+"at": 1796829274.0649168,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1704,20 +1704,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:WnzakVQh",
 "match": "Steadman C. - Yang G.",
 "kickoff": 1796850000.0,
-"at": 1796800470.072405,
+"at": 1796829274.0649168,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1728,20 +1728,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:EV5ZK7bm",
 "match": "Zetao L. - Mertens B.",
 "kickoff": 1796850900.0,
-"at": 1796800470.072405,
+"at": 1796829274.0649168,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1752,20 +1752,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:pUCBG7Pi",
 "match": "Joyce M. - Burns I.",
 "kickoff": 1796851800.0,
-"at": 1796800470.072405,
+"at": 1796829274.0649168,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1776,20 +1776,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:2cNMlqIi",
 "match": "Xiao G. - Walden R.",
 "kickoff": 1796852700.0,
-"at": 1796800470.072405,
+"at": 1796829274.0649168,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1800,20 +1800,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:Ywaqrg2S",
 "match": "Grace D. - Carrington S.",
 "kickoff": 1796853600.0,
-"at": 1796800470.072405,
+"at": 1796829274.0649168,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1824,20 +1824,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:zsIeXylA",
 "match": "Jones D. - Hanyang Z.",
 "kickoff": 1796854500.0,
-"at": 1796800470.072405,
+"at": 1796829274.0649168,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1848,13 +1848,13 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
