@@ -1,6 +1,6 @@
 {
 "day": "20261209",
-"made": 1796800479.3869836,
+"made": 1796800486.116126,
 "rec": [
 {
 "match_id": "fs14:CYXjozJa",
@@ -1349,7 +1349,7 @@
 "match_id": "fs15:2TJmZcJc",
 "match": "O'Connor J. - Chang B.",
 "kickoff": 1796827500.0,
-"at": 1796800470.072405,
+"at": 1796800486.116126,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1360,19 +1360,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:zBLUnNn4",
 "match": "Vafaei H. - Mann M.",
 "kickoff": 1796828400.0,
-"at": 1796800470.072405,
+"at": 1796800486.116126,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1383,19 +1384,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:8YMODjiK",
 "match": "Clarke J. R. - Haohui D.",
 "kickoff": 1796829300.0,
-"at": 1796800470.072405,
+"at": 1796800486.116126,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1406,19 +1408,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:AwqHdhHL",
 "match": "Jones E. - Gradinari V.",
 "kickoff": 1796830200.0,
-"at": 1796800470.072405,
+"at": 1796800486.116126,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1429,19 +1432,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:IsBJEof4",
 "match": "O'Kane P. - Szubarczyk M.",
 "kickoff": 1796831100.0,
-"at": 1796800470.072405,
+"at": 1796800486.116126,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1452,19 +1456,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:4MkFxXPk",
 "match": "Wells D. - Liu S.",
 "kickoff": 1796832000.0,
-"at": 1796800470.072405,
+"at": 1796800486.116126,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1475,19 +1480,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:tSUxjmaD",
 "match": "Heathcote L. - Yuhao L.",
 "kickoff": 1796832900.0,
-"at": 1796800470.072405,
+"at": 1796800486.116126,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1498,19 +1504,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:INKPh4Xp",
 "match": "Jun J. - Brecel L.",
 "kickoff": 1796833800.0,
-"at": 1796800470.072405,
+"at": 1796800486.116126,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1521,12 +1528,13 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
