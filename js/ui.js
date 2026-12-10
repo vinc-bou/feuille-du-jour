@@ -35,7 +35,10 @@
   // La fiabilité seule ne départage plus rien : le seuil de cote 1,40 met presque tout à ~71 %.
   const SIMPLE_K = new Set(['1x2', 'win', 'dc', 'btts']);
   const isSimple = b => SIMPLE_K.has(b.settle && b.settle.k) || (b.settle && b.settle.k === 'tot' && b.sport === 'soccer' && Math.abs((b.settle.line || 0) - 2.5) < 0.01);
-  const selScore = b => { const v = App.valeur.evaluate(b); const e = v && v.edge !== undefined ? v.edge : -0.04; return e + (isSimple(b) ? 0.03 : 0) + b.p * 0.01 - (b.p < 0.5 ? 1 : 0); };
+  // « Erreur probable » (cote Winamax ≥ 25 % au-dessus du juste prix de l'app) : c'est presque toujours le calcul de l'app qui se
+  // trompe (ex. 10/12 : Red Imps ou nul 69 % contre Midtjylland coté 1,26) ; son « avantage » énorme le mettait en tête et en pari
+  // phare. Il reste affiché, mais après les autres.
+  const selScore = b => { const v = App.valeur.evaluate(b); const e = v && v.edge !== undefined ? v.edge : -0.04; return e + (isSimple(b) ? 0.03 : 0) + b.p * 0.01 - (b.p < 0.5 ? 1 : 0) - (v && v.raw >= App.valeur.RED ? 2 : 0); };
   const onePerMatch = l => { const seen = new Set(); return l.filter(b => { const k = (b.ref && b.ref.id) || b.matchName; if (seen.has(k)) return false; seen.add(k); return true; }); };
   const sorter = () => { const f = (SORTS[state.sort] || SORTS.rel)[3], k = state.rev ? -1 : 1; return (a, b) => (k * f(a, b)) || a.vr - b.vr; };
   const ODDS = [1.01, 1.03, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.40, 1.50, 1.60, 1.75, 2, 2.5, 3, 4, 5];
