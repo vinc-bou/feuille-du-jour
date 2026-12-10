@@ -1,6 +1,6 @@
 {
 "day": "20261210",
-"made": 1796887150.059351,
+"made": 1796915671.653221,
 "rec": [
 {
 "match_id": "187760",
@@ -765,7 +765,7 @@
 "match_id": "187751",
 "match": "Darwin Blanch - Martin Landaluce",
 "kickoff": 1796932800.0,
-"at": 1796886888.8290756,
+"at": 1796915671.653221,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -773,50 +773,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"Tennis TV (streaming)"
-],
-"other": [
-{
-"country": "Italy",
-"ch": "SuperTennis TV"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis (canal 64, en clair)"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis+ (streaming gratuit)"
-},
-{
-"country": "Italy",
-"ch": "Tennis TV (streaming)"
-}
+"Eurosport 2"
 ],
 "sources": [
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
-"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
-"https://www.nextgenatpfinals.com/en/tv-schedule",
-"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
+"https://programmetv.ouest-france.fr/sport/tennis/tennis-next-gen-atp-finals-m210320995/tennis-next-gen-atp-finals-c453358691/",
+"https://www.eurosport.de/snooker/shoot-out/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:WEncwAF7",
 "match": "Kazakov A. - Nasa C.",
 "kickoff": 1796932800.0,
-"at": 1796886888.8290756,
+"at": 1796915671.653221,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -824,23 +795,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://en.wikipedia.org/wiki/2026_Snooker_Shoot_Out"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:n3AsOXAd",
 "match": "Nayyar S. - Crowley L.",
 "kickoff": 1796933700.0,
-"at": 1796886888.8290756,
+"at": 1796915671.653221,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -848,23 +817,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://en.wikipedia.org/wiki/2026_Snooker_Shoot_Out"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:O8Zr1D7E",
 "match": "Fan Z. - Wilson G.",
 "kickoff": 1796934600.0,
-"at": 1796886888.8290756,
+"at": 1796915671.653221,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -872,16 +839,14 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://en.wikipedia.org/wiki/2026_Snooker_Shoot_Out"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -3733,114 +3698,133 @@
 "match_id": "401915793",
 "match": "Hearts - Borac",
 "kickoff": 1796932800.0,
-"at": 1796886946.0029786,
+"at": 1796915671.653221,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Hearts",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Borac",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
+"Canal+ Live 15"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
+"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "United Kingdom",
+"ch": "TNT Sports"
+}
+],
+"match": true
 }
 },
 {
 "match_id": "401915628",
 "match": "Mjällby - Pafos",
 "kickoff": 1796932800.0,
-"at": 1796886946.0029786,
+"at": 1796915671.653221,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Mjällby",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Pafos",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
+"Canal+ Live 18"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
+"https://matchs.tv/jour/10-decembre/",
+"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "Sweden",
+"ch": "Disney+"
+},
+{
+"country": "Sweden",
+"ch": "Disney+ (streaming)"
+}
+],
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401915630",
 "match": "Sint-Truidense - Ajax",
 "kickoff": 1796932800.0,
-"at": 1796886946.0029786,
+"at": 1796915671.653221,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sint-Truidense",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Ajax",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
+"Canal+ Live 9"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
+"https://matchs.tv/jour/10-decembre/",
+"https://www.ziggo.nl/entertainment/sport/voetbal/conference-league/sint-truidense-vv-ajax-10-12-2026"
 ],
-"comp": true
+"comp": false,
+"other": [
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport 1"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport Free"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport Free (Ziggo GO, gratuit)"
+}
+],
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -4547,6 +4531,132 @@
 ],
 "comp": true,
 "match": true
+}
+},
+{
+"match_id": "fs14:dK0lC2Z9",
+"match": "Walker J. - O'Hara A.",
+"kickoff": 1796918700.0,
+"at": 1796915671.653221,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:S2BHc3KG",
+"match": "O'Hara A. - Meeks Z.",
+"kickoff": 1796914500.0,
+"at": 1796915671.653221,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:YafS4KRq",
+"match": "Walker J. - Meeks Z.",
+"kickoff": 1796920800.0,
+"at": 1796915671.653221,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:Mc8tJAnf",
+"match": "Allston A. - Cook L.",
+"kickoff": 1796946900.0,
+"at": 1796915671.653221,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
 }
 }
 ]

@@ -1761,10 +1761,12 @@
 "https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
 "https://darts501.com/Modus-Super-Series.html",
 "https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv"
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1796829301.394739
+"stream_at": 1796915671.653221
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -1806,7 +1808,7 @@
 "https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796887150.059351
+"stream_at": 1796915671.653221
 },
 "Snooker · Snooker Shoot-Out": {
 "fr": [
@@ -1880,11 +1882,13 @@
 "https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
 ],
 "at": 1796886946.0029786,
-"stream_at": 1796887150.059351
+"stream_at": 1796915671.653221
 },
 "Ligue Conférence": {
 "fr": [
-"Canal+"
+"Canal+",
+"Canal+ Live 15",
+"Canal+ Live 18"
 ],
 "other": [
 {
@@ -1902,14 +1906,29 @@
 {
 "country": "Romania",
 "ch": "Digi Online (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "TNT Sports"
+},
+{
+"country": "Sweden",
+"ch": "Disney+"
+},
+{
+"country": "Sweden",
+"ch": "Disney+ (streaming)"
 }
 ],
 "none": false,
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
+"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
+"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
+"https://matchs.tv/jour/10-decembre/"
 ],
 "at": 1796886946.0029786,
-"stream_at": 1796887150.059351
+"stream_at": 1796915671.653221
 },
 "Ligue Europa": {
 "fr": [
