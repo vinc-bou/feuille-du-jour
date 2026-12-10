@@ -513,7 +513,7 @@ App.soccer = (() => {
 
     // Avis des bookmakers (cotes moyennes football-data) : mélangé au modèle
     let mk = ctx.market || (X && X.ok ? App.extras.market(X, fx) : null);
-    let mkSrc = 'Bookmakers (moyenne)';
+    let mkSrc = (ctx.market && ctx.market.src) || 'Bookmakers (moyenne)';
     if (!mk && fx.odds && !ctx.noEspnOdds) { mk = App.extras.implied(fx.odds); mkSrc = `Cotes ${fx.odds.book}`; }
     let marketInfo = null, pure = null;
     if (mk && mk.p1 !== undefined) {

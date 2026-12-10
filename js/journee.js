@@ -391,5 +391,27 @@ App.journee = (() => {
     if (r && App.canaux && App.canaux.addOwn) ouvrir(r);
   });
 
-  return { load, rows, html, mount, pair, wxOf, infoFor, parieursHtml };
+  /* Avis du marché pour l'analyse du foot quand API-Football, football-data et ESPN n'ont pas de cote (petits clubs, coupes d'Europe) :
+     1N2 Pinnacle sans marge (le plus précis), sinon 1N2 Winamax sans sa marge. Sans lui, le calcul seul peut se tromper lourdement
+     (10/12 : Red Imps 42 % contre Midtjylland, coté 1,26). fx = match ESPN { h, a, ts }. Appeler après load(). */
+  function marketFor(fx) {
+    if (!fx || !fx.h || !fx.a || !fx.ts) return null;
+    const e = { h: `${fx.h.name || ''} ${fx.h.short || ''}`, a: `${fx.a.name || ''} ${fx.a.short || ''}`, t: fx.ts, lg: fx.lgName || '' };
+    const pin = pinOf(e, 'soccer');
+    if (pin && pin.p.ml && pin.p.ml.d != null) {
+      const ml = pin.p.ml, H = pin.sw ? ml.a : ml.h, A = pin.sw ? ml.h : ml.a, s = H + ml.d + A;
+      if (s > 0.9 && s < 1.1) return { p1: H / s, pX: ml.d / s, p2: A / s, src: 'Pinnacle (juste prix)' };
+    }
+    const T = [e.h, e.a];
+    for (const w of (P && P.ev) || []) {
+      if (SPW[w.s] !== 'soccer' || !w.o || w.o.length !== 3 || Math.abs(w.t - fx.ts) > 2 * 3600e3) continue;
+      const pr = pair(w, T[0], T[1]);
+      if (!pr) continue;
+      const inv = w.o.map(x => 1 / x), s = inv.reduce((x, y) => x + y, 0), q = inv.map(x => x / s);
+      return pr === 'envers' ? { p1: q[2], pX: q[1], p2: q[0], src: 'Winamax (cote sans marge)' } : { p1: q[0], pX: q[1], p2: q[2], src: 'Winamax (cote sans marge)' };
+    }
+    return null;
+  }
+
+  return { load, rows, html, mount, pair, wxOf, infoFor, parieursHtml, marketFor };
 })();

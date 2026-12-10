@@ -98,13 +98,15 @@ App.engine = (() => {
       let fpl = null;
       if (!replay && fixtures.some(fx => /^eng\./.test(fx.lg))) fpl = await fetch('/api/fpl', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
       const ctxBase = { leagues, global, all, teamLeague, X, rosters, rosterStats, fpl };
+      // Pinnacle et cotes Winamax du jour : avis du marché de secours quand API-Football n'a pas le match
+      const JW = !replay && App.journee && App.journee.marketFor ? await App.journee.load().then(() => true).catch(() => false) : false;
       const byLg = {};
       fixtures.forEach(fx => {
         const cfg = S.soccer.find(c => c.id === fx.lg);
         try {
           // En test, l'avis des bookmakers vient des cotes d'avant-match archivées (football-data)
           const market = replay ? (X.ok && X.byMatch[fx.id] ? App.extras.implied(X.byMatch[fx.id]) : null)
-            : (MK ? App.marche.marketFor(MK, fx) : null);
+            : (MK ? App.marche.marketFor(MK, fx) : null) || (JW ? App.journee.marketFor(fx) : null);
           const a = App.soccer.analyzeMatch(fx, { ...ctxBase, lgCfg: cfg, market: market && market.p1 !== undefined ? market : null, noEspnOdds: replay });
           analyses.push(a);
           (byLg[fx.lg] = byLg[fx.lg] || []).push(a);
