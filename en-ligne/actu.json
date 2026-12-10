@@ -1,6 +1,6 @@
 {
 "day": "20261210",
-"made": 1796887034.0095806,
+"made": 1796887075.9948921,
 "rec": [
 {
 "match_id": "187760",
@@ -473,7 +473,7 @@
 "match_id": "E2026_155",
 "match": "Fenerbahce Tarfin Istanbul - Anadolu Efes Istanbul",
 "kickoff": 1796924700.0,
-"at": 1796886888.8290756,
+"at": 1796887075.9948921,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -545,7 +545,7 @@
 "match_id": "E2026_152",
 "match": "Zalgiris Kaunas - Kosner Baskonia Vitoria-Gasteiz",
 "kickoff": 1796925600.0,
-"at": 1796886888.8290756,
+"at": 1796887075.9948921,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -617,7 +617,7 @@
 "match_id": "187754",
 "match": "Joel Josef Schwaerzler - Federico Cina",
 "kickoff": 1796927400.0,
-"at": 1796886888.8290756,
+"at": 1796887075.9948921,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -625,25 +625,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"Tennis TV (streaming)"
+"Eurosport"
 ],
+"sources": [
+"https://www.nextgenatpfinals.com/en/tv-schedule",
+"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
+],
+"comp": true,
 "other": [
 {
 "country": "Italy",
-"ch": "SuperTennis TV"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
+"ch": "SuperTennis (canal 64, en clair)"
 },
 {
 "country": "Italy",
 "ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis (canal 64, en clair)"
 },
 {
 "country": "Italy",
@@ -654,21 +650,15 @@
 "ch": "Tennis TV (streaming)"
 }
 ],
-"sources": [
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
-"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
-"https://www.nextgenatpfinals.com/en/tv-schedule",
-"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_151",
 "match": "Hapoel Ibi Tel Aviv - Ldlc Asvel Villeurbanne",
 "kickoff": 1796928300.0,
-"at": 1796886888.8290756,
+"at": 1796887075.9948921,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -740,7 +730,7 @@
 "match_id": "fs15:xjjhrt5N",
 "match": "McLeod R. - O'Donnell M.",
 "kickoff": 1796929200.0,
-"at": 1796886888.8290756,
+"at": 1796887075.9948921,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -751,13 +741,14 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
+"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3612,9 +3603,20 @@
 "match_id": "401915733",
 "match": "Freiburg - Panathinaikos",
 "kickoff": 1796924700.0,
-"at": 1796886946.0029786,
+"at": 1796887075.9948921,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Freiburg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Panathinaikos",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3622,6 +3624,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
 "other": [
 {
 "country": "Romania",
@@ -3640,19 +3646,28 @@
 "ch": "Digi Online (streaming)"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401915797",
 "match": "SK Brann - Braga",
 "kickoff": 1796924700.0,
-"at": 1796886946.0029786,
+"at": 1796887075.9948921,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "SK Brann",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Braga",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3660,6 +3675,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
 "other": [
 {
 "country": "Romania",
@@ -3678,19 +3697,28 @@
 "ch": "Digi Online (streaming)"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401915796",
 "match": "Trabzonspor - Jablonec",
 "kickoff": 1796924700.0,
-"at": 1796886946.0029786,
+"at": 1796887075.9948921,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Trabzonspor",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Jablonec",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3698,6 +3726,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
 "other": [
 {
 "country": "Romania",
@@ -3716,10 +3748,8 @@
 "ch": "Digi Online (streaming)"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
