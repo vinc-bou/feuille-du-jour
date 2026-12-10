@@ -1798,7 +1798,7 @@
 "https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796886946.0029786
+"stream_at": 1796887011.8644686
 },
 "Snooker · Snooker Shoot-Out": {
 "fr": [
@@ -1872,7 +1872,7 @@
 "https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
 ],
 "at": 1796886946.0029786,
-"stream_at": 1796886946.0029786
+"stream_at": 1796887011.8644686
 },
 "Ligue Conférence": {
 "fr": [
@@ -1901,6 +1901,59 @@
 "https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
 ],
 "at": 1796886946.0029786,
-"stream_at": 1796886946.0029786
+"stream_at": 1796887011.8644686
+},
+"Ligue Europa": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"none": false,
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"at": 1796887011.8644686,
+"stream_at": 0
 }
 }

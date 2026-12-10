@@ -1,6 +1,6 @@
 {
 "day": "20261210",
-"made": 1796886946.0029786,
+"made": 1796887011.8644686,
 "rec": [
 {
 "match_id": "187760",
@@ -3268,25 +3268,38 @@
 "match_id": "401900856",
 "match": "Al Diriyah - Al Fayha",
 "kickoff": 1796923800.0,
-"at": 1796886946.0029786,
+"at": 1796887011.8644686,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Diriyah",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Fayha",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.saff.com.sa/en/news.php?id=3719",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
+],
 "other": [
 {
 "country": "Saudi Arabia",
 "ch": "Thmanyah (streaming)"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3931,6 +3944,964 @@
 ],
 "sources": [
 "https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915511",
+"match": "Anderlecht - Hoffenheim",
+"kickoff": 1796924700.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Anderlecht",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hoffenheim",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true,
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401915500",
+"match": "Ararat-Armenia - NEC",
+"kickoff": 1796924700.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ararat-Armenia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "NEC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true,
+"other": [
+{
+"country": "Armenia",
+"ch": "Fast TV"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401915494",
+"match": "AZ Alkmaar - Sturm Graz",
+"kickoff": 1796924700.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {
+"h": {
+"team": "AZ Alkmaar",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sturm Graz",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true,
+"other": [
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401915499",
+"match": "Hapoel Be'er - Juventus",
+"kickoff": 1796924700.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hapoel Be'er",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Juventus",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true,
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Italia"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401915496",
+"match": "Jagiellonia  - C Palace",
+"kickoff": 1796924700.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Jagiellonia ",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "C Palace",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true,
+"other": [
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401915495",
+"match": "Marseille - Celta Vigo",
+"kickoff": 1796924700.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Marseille",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Celta Vigo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true,
+"match": true
+}
+},
+{
+"match_id": "401915487",
+"match": "NK Celje - Olympiacos",
+"kickoff": 1796924700.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {
+"h": {
+"team": "NK Celje",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Olympiacos",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true,
+"other": [
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401915498",
+"match": "Omonia - Celtic",
+"kickoff": 1796924700.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915497",
+"match": "Rennes - Dinamo Zagreb",
+"kickoff": 1796924700.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915493",
+"match": "Milan - Sunderland",
+"kickoff": 1796932800.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915488",
+"match": "Bournemouth - Viktoria Plzen",
+"kickoff": 1796932800.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915492",
+"match": "Leverkusen - Besiktas",
+"kickoff": 1796932800.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915491",
+"match": "Benfica - OFI Crete",
+"kickoff": 1796932800.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915486",
+"match": "Lech Poznan - Ferencvaros",
+"kickoff": 1796932800.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915510",
+"match": "Levski Sofia - Lillestrom",
+"kickoff": 1796932800.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915485",
+"match": "Lyon - Union SG",
+"kickoff": 1796932800.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915489",
+"match": "RB Salzburg - Sparta",
+"kickoff": 1796932800.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915490",
+"match": "Real Sociedad - Torreense",
+"kickoff": 1796932800.0,
+"at": 1796887011.8644686,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "RTBF"
+},
+{
+"country": "Belgium",
+"ch": "Telenet (PlaySports)"
+},
+{
+"country": "Belgium",
+"ch": "BeTV"
+},
+{
+"country": "Belgium",
+"ch": "VRT 1"
+},
+{
+"country": "Armenia",
+"ch": "Fast TV"
+},
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Poland",
+"ch": "Polsat Sport"
+},
+{
+"country": "Slovenia",
+"ch": "Šport TV"
+},
+{
+"country": "Slovenia",
+"ch": "Sportklub"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
 ],
 "comp": true
 }
