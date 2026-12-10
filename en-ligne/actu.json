@@ -1,6 +1,6 @@
 {
 "day": "20261210",
-"made": 1796887075.9948921,
+"made": 1796887105.2496116,
 "rec": [
 {
 "match_id": "187760",
@@ -473,144 +473,56 @@
 "match_id": "E2026_155",
 "match": "Fenerbahce Tarfin Istanbul - Anadolu Efes Istanbul",
 "kickoff": 1796924700.0,
-"at": 1796887075.9948921,
+"at": 1796887105.2496116,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.eurohoops.net/tr/euroleague-tr/1796569/euroleague-4-yil-daha-s-sportta/",
+"https://tkogrp.com/?p=3453"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
 "country": "Turkey",
-"ch": "S Sport 2"
+"ch": "S Sport"
 },
 {
 "country": "Turkey",
 "ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_152",
 "match": "Zalgiris Kaunas - Kosner Baskonia Vitoria-Gasteiz",
 "kickoff": 1796925600.0,
-"at": 1796887075.9948921,
+"at": 1796887105.2496116,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://roams.es/actualidad/telefonia/donde-ver-euroliga-2026-27-tv-precios-partidos-cuatro-equipos-espanoles/",
+"https://www.basket-mag.com/es/euroleague-tv-espana-ver-partidos-2026-2027/"
 ],
 "other": [
 {
 "country": "Spain",
 "ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -658,7 +570,7 @@
 "match_id": "E2026_151",
 "match": "Hapoel Ibi Tel Aviv - Ldlc Asvel Villeurbanne",
 "kickoff": 1796928300.0,
-"at": 1796887075.9948921,
+"at": 1796887105.2496116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -713,6 +625,14 @@
 {
 "country": "Serbia",
 "ch": "Arena Sport Premium 1"
+},
+{
+"country": "Turkey",
+"ch": "S Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
 }
 ],
 "sources": [
@@ -755,7 +675,7 @@
 "match_id": "fs15:6V3HQWV1",
 "match": "Ursenbacher A. - Page J.",
 "kickoff": 1796930100.0,
-"at": 1796886888.8290756,
+"at": 1796887105.2496116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -766,164 +686,72 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
+"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_153",
 "match": "Armani Olimpia Milan - Fc Bayern Munich",
 "kickoff": 1796931000.0,
-"at": 1796886888.8290756,
+"at": 1796887105.2496116,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://www.euroleaguebasketball.net/news/sky-italia-to-exclusively-broadcast-euroleague-basketball-competitions-until-2028"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
 "country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
+"ch": "Sky Italia"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_157",
 "match": "Valencia Basket - Crvena Zvezda Meridianbet Belgrade",
 "kickoff": 1796931000.0,
-"at": 1796886888.8290756,
+"at": 1796887105.2496116,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://roams.es/actualidad/telefonia/donde-ver-euroliga-2026-27-tv-precios-partidos-cuatro-equipos-espanoles/",
+"https://www.basket-mag.com/es/euroleague-tv-espana-ver-partidos-2026-2027/"
 ],
 "other": [
 {
 "country": "Spain",
 "ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:jHWEomQH",
 "match": "Thomond J. - Patel K.",
 "kickoff": 1796931000.0,
-"at": 1796886888.8290756,
+"at": 1796887105.2496116,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -934,85 +762,40 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
+"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_154",
 "match": "Paris Basketball - Real Madrid",
 "kickoff": 1796931900.0,
-"at": 1796886888.8290756,
+"at": 1796887105.2496116,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)"
+"fr": [],
+"sources": [
+"https://roams.es/actualidad/telefonia/donde-ver-euroliga-2026-27-tv-precios-partidos-cuatro-equipos-espanoles/",
+"https://www.basket-mag.com/es/euroleague-tv-espana-ver-partidos-2026-2027/"
 ],
 "other": [
 {
 "country": "Spain",
 "ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
