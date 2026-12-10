@@ -1798,7 +1798,7 @@
 "https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796886888.8290756
+"stream_at": 1796886946.0029786
 },
 "Snooker · Snooker Shoot-Out": {
 "fr": [
@@ -1857,5 +1857,50 @@
 ],
 "at": 1796800595.0450284,
 "stream_at": 0
+},
+"Saudi Pro League": {
+"fr": [],
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.saff.com.sa/en/news.php?id=3719",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
+],
+"at": 1796886946.0029786,
+"stream_at": 1796886946.0029786
+},
+"Ligue Conférence": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"at": 1796886946.0029786,
+"stream_at": 1796886946.0029786
 }
 }

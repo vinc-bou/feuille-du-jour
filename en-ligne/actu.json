@@ -1,6 +1,6 @@
 {
 "day": "20261210",
-"made": 1796886888.8290756,
+"made": 1796886946.0029786,
 "rec": [
 {
 "match_id": "187760",
@@ -213,7 +213,7 @@
 "match_id": "401900862",
 "match": "Abha - Al Riyadh",
 "kickoff": 1796905800.0,
-"at": 1796886888.8290756,
+"at": 1796886946.0029786,
 "src": "actu",
 "sides": {
 "h": {
@@ -230,21 +230,28 @@
 "players": {},
 "notes": [],
 "sources": [],
-"introuvable": {
-"recherches": [
-"Abha Al Riyadh Saudi Pro League where to watch 10 December 2026",
-"Abha vs Al Riyadh Roshn Saudi League channel SSC live",
-"أبها الرياض الدوري السعودي القناة الناقلة مباراة اليوم 10 ديسمبر",
-"Abha Al Riyadh injuries team news Saudi Pro League December 2026",
-"Abha Al Riyadh fotmob sofascore TV"
-]
+"tv": {
+"fr": [],
+"sources": [
+"https://www.saff.com.sa/en/news.php?id=3719",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
+],
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:h2M8MKZi",
 "match": "Highfield L. - Miah H.",
 "kickoff": 1796913000.0,
-"at": 1796886888.8290756,
+"at": 1796886946.0029786,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -255,20 +262,21 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
+"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:0Q0ypFXF",
 "match": "Higginson A. - Un-Nooh T.",
 "kickoff": 1796913900.0,
-"at": 1796886888.8290756,
+"at": 1796886946.0029786,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -279,20 +287,21 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
+"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:YH59Sh1k",
 "match": "Saengkham N. - Si X.",
 "kickoff": 1796914800.0,
-"at": 1796886888.8290756,
+"at": 1796886946.0029786,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -303,20 +312,21 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
+"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:pGF3QTzQ",
 "match": "Yuan S. - Surety Z.",
 "kickoff": 1796915700.0,
-"at": 1796886888.8290756,
+"at": 1796886946.0029786,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -327,13 +337,14 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
+"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -364,7 +375,7 @@
 "match_id": "fs15:juD2BfRj",
 "match": "Zehuang L. - Young D.",
 "kickoff": 1796918400.0,
-"at": 1796886888.8290756,
+"at": 1796886946.0029786,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -375,13 +386,14 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
+"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -412,7 +424,7 @@
 "match_id": "fs15:fmjRzWBa",
 "match": "Moody S. - Awad M.",
 "kickoff": 1796920200.0,
-"at": 1796886888.8290756,
+"at": 1796886946.0029786,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -423,13 +435,14 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
+"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3158,6 +3171,766 @@
 "https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
 "https://www.nba.com/fr/league-pass-purchase"
+],
+"comp": true
+}
+},
+{
+"match_id": "401900439",
+"match": "Al Faisaly - Al Khaleej",
+"kickoff": 1796913900.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Al Faisaly",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Khaleej",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.saff.com.sa/en/news.php?id=3719",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
+],
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401915737",
+"match": "Kairat Almaty - Craiova",
+"kickoff": 1796916600.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kairat Almaty",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Craiova",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401900856",
+"match": "Al Diriyah - Al Fayha",
+"kickoff": 1796923800.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah (streaming)"
+}
+],
+"sources": [
+"https://www.saff.com.sa/en/news.php?id=3719",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915800",
+"match": "København - FC Lugano",
+"kickoff": 1796924700.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915736",
+"match": "Getafe - Inter D'Escaldes",
+"kickoff": 1796924700.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915799",
+"match": "Iberia 1999 - Red Star",
+"kickoff": 1796924700.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915735",
+"match": "KuPS Kuopio - CSKA Sofia",
+"kickoff": 1796924700.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915798",
+"match": "Red Imps - Midtjylland",
+"kickoff": 1796924700.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915734",
+"match": "Riga FC - Atalanta",
+"kickoff": 1796924700.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915733",
+"match": "Freiburg - Panathinaikos",
+"kickoff": 1796924700.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915797",
+"match": "SK Brann - Braga",
+"kickoff": 1796924700.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915796",
+"match": "Trabzonspor - Jablonec",
+"kickoff": 1796924700.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915795",
+"match": "AGF - FC Twente",
+"kickoff": 1796932800.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915732",
+"match": "Brighton - Monaco",
+"kickoff": 1796932800.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915629",
+"match": "Egnatia - Kauno Zalgiris",
+"kickoff": 1796932800.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915794",
+"match": "FC Thun - KAA Gent",
+"kickoff": 1796932800.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915792",
+"match": "Hajduk Split - Nordsjælland",
+"kickoff": 1796932800.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915793",
+"match": "Hearts - Borac",
+"kickoff": 1796932800.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915628",
+"match": "Mjällby - Pafos",
+"kickoff": 1796932800.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401915630",
+"match": "Sint-Truidense - Ajax",
+"kickoff": 1796932800.0,
+"at": 1796886946.0029786,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"other": [
+{
+"country": "Romania",
+"ch": "DIGI"
+},
+{
+"country": "Romania",
+"ch": "Prima Sport"
+},
+{
+"country": "Romania",
+"ch": "Prima Play (streaming)"
+},
+{
+"country": "Romania",
+"ch": "Digi Online (streaming)"
+}
+],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
 ],
 "comp": true
 }
