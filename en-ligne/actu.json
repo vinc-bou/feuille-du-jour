@@ -1,6 +1,6 @@
 {
 "day": "20261210",
-"made": 1796887011.8644686,
+"made": 1796887034.0095806,
 "rec": [
 {
 "match_id": "187760",
@@ -3306,9 +3306,20 @@
 "match_id": "401915800",
 "match": "København - FC Lugano",
 "kickoff": 1796924700.0,
-"at": 1796886946.0029786,
+"at": 1796887034.0095806,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "København",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Lugano",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3316,6 +3327,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
 "other": [
 {
 "country": "Romania",
@@ -3334,19 +3349,28 @@
 "ch": "Digi Online (streaming)"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401915736",
 "match": "Getafe - Inter D'Escaldes",
 "kickoff": 1796924700.0,
-"at": 1796886946.0029786,
+"at": 1796887034.0095806,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Getafe",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Inter D'Escaldes",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3354,6 +3378,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
 "other": [
 {
 "country": "Romania",
@@ -3372,19 +3400,28 @@
 "ch": "Digi Online (streaming)"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401915799",
 "match": "Iberia 1999 - Red Star",
 "kickoff": 1796924700.0,
-"at": 1796886946.0029786,
+"at": 1796887034.0095806,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Iberia 1999",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Red Star",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3392,6 +3429,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
 "other": [
 {
 "country": "Romania",
@@ -3410,19 +3451,28 @@
 "ch": "Digi Online (streaming)"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401915735",
 "match": "KuPS Kuopio - CSKA Sofia",
 "kickoff": 1796924700.0,
-"at": 1796886946.0029786,
+"at": 1796887034.0095806,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "KuPS Kuopio",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "CSKA Sofia",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3430,6 +3480,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
 "other": [
 {
 "country": "Romania",
@@ -3448,19 +3502,28 @@
 "ch": "Digi Online (streaming)"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401915798",
 "match": "Red Imps - Midtjylland",
 "kickoff": 1796924700.0,
-"at": 1796886946.0029786,
+"at": 1796887034.0095806,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Red Imps",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Midtjylland",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3468,6 +3531,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
 "other": [
 {
 "country": "Romania",
@@ -3486,19 +3553,28 @@
 "ch": "Digi Online (streaming)"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401915734",
 "match": "Riga FC - Atalanta",
 "kickoff": 1796924700.0,
-"at": 1796886946.0029786,
+"at": 1796887034.0095806,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Riga FC",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Atalanta",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3506,6 +3582,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
+],
+"comp": true,
 "other": [
 {
 "country": "Romania",
@@ -3524,10 +3604,8 @@
 "ch": "Digi Online (streaming)"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -4228,9 +4306,20 @@
 "match_id": "401915498",
 "match": "Omonia - Celtic",
 "kickoff": 1796924700.0,
-"at": 1796887011.8644686,
+"at": 1796887034.0095806,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Omonia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Celtic",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -4238,6 +4327,10 @@
 "fr": [
 "Canal+"
 ],
+"sources": [
+"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+],
+"comp": true,
 "other": [
 {
 "country": "Belgium",
@@ -4254,45 +4347,29 @@
 {
 "country": "Belgium",
 "ch": "VRT 1"
-},
-{
-"country": "Armenia",
-"ch": "Fast TV"
-},
-{
-"country": "Netherlands",
-"ch": "Ziggo Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Poland",
-"ch": "Polsat Sport"
-},
-{
-"country": "Slovenia",
-"ch": "Šport TV"
-},
-{
-"country": "Slovenia",
-"ch": "Sportklub"
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "401915497",
 "match": "Rennes - Dinamo Zagreb",
 "kickoff": 1796924700.0,
-"at": 1796887011.8644686,
+"at": 1796887034.0095806,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Rennes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dinamo Zagreb",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -4300,52 +4377,17 @@
 "fr": [
 "Canal+"
 ],
-"other": [
-{
-"country": "Belgium",
-"ch": "RTBF"
-},
-{
-"country": "Belgium",
-"ch": "Telenet (PlaySports)"
-},
-{
-"country": "Belgium",
-"ch": "BeTV"
-},
-{
-"country": "Belgium",
-"ch": "VRT 1"
-},
-{
-"country": "Armenia",
-"ch": "Fast TV"
-},
-{
-"country": "Netherlands",
-"ch": "Ziggo Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Poland",
-"ch": "Polsat Sport"
-},
-{
-"country": "Slovenia",
-"ch": "Šport TV"
-},
-{
-"country": "Slovenia",
-"ch": "Sportklub"
-}
-],
 "sources": [
 "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "Netherlands",
+"ch": "Ziggo Sport"
+}
+],
+"match": true
 }
 },
 {
