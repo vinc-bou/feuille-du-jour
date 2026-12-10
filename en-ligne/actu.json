@@ -1,6 +1,6 @@
 {
 "day": "20261210",
-"made": 1796915671.653221,
+"made": 1796915697.9070237,
 "rec": [
 {
 "match_id": "187760",
@@ -366,7 +366,9 @@
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
 "comp": true
 }
@@ -415,7 +417,9 @@
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
 "comp": true
 }
@@ -464,7 +468,9 @@
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
 "comp": true
 }
@@ -853,7 +859,7 @@
 "match_id": "fs15:KdMWGG3T",
 "match": "Brown O. - Boiko I.",
 "kickoff": 1796935500.0,
-"at": 1796886888.8290756,
+"at": 1796915697.9070237,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -864,20 +870,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:nNnJxhsm",
 "match": "Ford T. - Kowalski A.",
 "kickoff": 1796936400.0,
-"at": 1796886888.8290756,
+"at": 1796915697.9070237,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -888,13 +894,13 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -916,7 +922,9 @@
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
 "comp": true
 }
@@ -925,7 +933,7 @@
 "match_id": "fs15:0pgZY9tC",
 "match": "Leclercq J. - Jones Jam.",
 "kickoff": 1796938200.0,
-"at": 1796886888.8290756,
+"at": 1796915697.9070237,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -936,20 +944,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:vaIg64v0",
 "match": "Graham L. - Martin I.",
 "kickoff": 1796939100.0,
-"at": 1796886888.8290756,
+"at": 1796915697.9070237,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -960,20 +968,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:n1o2mlv8",
 "match": "Pang J. - Williams M.",
 "kickoff": 1796940000.0,
-"at": 1796886888.8290756,
+"at": 1796915697.9070237,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -984,20 +992,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:nuUgbQ9N",
 "match": "Carty A. - Day R.",
 "kickoff": 1796940900.0,
-"at": 1796886888.8290756,
+"at": 1796915697.9070237,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1008,20 +1016,20 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:ni0n8Q9m",
 "match": "Maddocks S. - Lei P.",
 "kickoff": 1796941800.0,
-"at": 1796886888.8290756,
+"at": 1796915697.9070237,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1032,13 +1040,13 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1060,7 +1068,9 @@
 "sources": [
 "https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/"
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790"
 ],
 "comp": true
 }
