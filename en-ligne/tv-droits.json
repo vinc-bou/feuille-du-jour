@@ -1775,6 +1775,18 @@
 {
 "country": "Italy",
 "ch": "Sky Italia"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis (canal 64, en clair)"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis+ (streaming gratuit)"
+},
+{
+"country": "Italy",
+"ch": "Tennis TV (streaming)"
 }
 ],
 "none": false,
@@ -1782,10 +1794,11 @@
 "https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
 "https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
 "https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
-"https://www.nextgenatpfinals.com/en/tv-schedule"
+"https://www.nextgenatpfinals.com/en/tv-schedule",
+"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796829301.394739
+"stream_at": 1796886888.8290756
 },
 "Snooker · Snooker Shoot-Out": {
 "fr": [
