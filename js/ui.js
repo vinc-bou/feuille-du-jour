@@ -2322,9 +2322,8 @@ ${App.compte.html()}
   }
 
   // À l'ouverture : reprend la dernière analyse enregistrée (automatique ou non) si elle concerne le jour affiché
-  (async () => {
-    const r = await App.engine.loadRemote();
-    if (r && !state.result && r.W.key === d.window(state.day).key) {
+  // adopte une analyse publiée (à l'ouverture, ou plus récente que celle affichée : relance de la journée sur GitHub)
+  async function adopt(r) {
       state.result = r;
       await refreshCompos(true);
       // analyse publiée avant le portefeuille de l'app : elle choisit ses paris maintenant (matchs à venir seulement)
@@ -2334,7 +2333,26 @@ ${App.compte.html()}
       if (!(await App.db.get('kv', flag))) { await App.engine.saveHistory(r.W.key, r.top, r.combos, r.ranAt, r.app, r.all); await App.db.put('kv', flag, 1); }
       await App.engine.fillOdds(r.W.key).catch(() => 0);
       dateline(); render(); await pollLive();
-    }
+  }
+  /* App restée ouverte (téléphone en arrière-plan) : analyse refaite dans la journée ou nouvelle journée publiée.
+     Petit fichier en-ligne/direct.json (17 Ko, jour + heure de l'analyse) ; l'analyse complète (1,6 Mo) seulement si elle a changé. */
+  let checkingA = false;
+  async function checkAnalysis() {
+    if (checkingA || state.running || state.day !== 0 || (state.result && state.result.replay)) return;
+    checkingA = true;
+    try {
+      const key = d.window(0).key, cur = state.result && state.result.W.key === key ? state.result : null;
+      const j = await (await fetch('en-ligne/direct.json', { cache: 'no-store' })).json().catch(() => null);
+      if (!j || String(j.day) !== String(key) || (cur && !(j.ranAt > cur.ranAt))) return;
+      const r = await App.engine.loadRemote();
+      if (r && r.W.key === key && (!cur || r.ranAt > cur.ranAt)) { await adopt(r); toast(`Nouvelle analyse du jour chargée (${d.hm(r.ranAt)})`); }
+    } catch (e) { /* hors ligne */ } finally { checkingA = false; }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAnalysis(); });
+  setInterval(checkAnalysis, 600000);
+  (async () => {
+    const r = await App.engine.loadRemote();
+    if (r && !state.result && r.W.key === d.window(state.day).key) await adopt(r);
     // Jours manqués (app pas ouverte ce jour-là) : on relit les analyses archivées des 7 derniers jours
     await App.engine.catchUp([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(i => d.window(-i).key)).then(n => { if (n) render(); }).catch(() => {});
     // Vérifie en arrière-plan les résultats des jours précédents (historique), y compris sur téléphone

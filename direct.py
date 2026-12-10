@@ -45,7 +45,7 @@ def main():
         if sp == 'soccer':
             e['lh'], e['la'], e['fh'] = a.get('lh'), a.get('la'), a.get('fh') or 0.45
         out.append(e)
-    json.dump({'day': (d.get('W') or {}).get('key'), 'm': out}, open(os.path.join(RES, 'direct.json'), 'w', encoding='utf-8'),
+    json.dump({'day': (d.get('W') or {}).get('key'), 'ranAt': d.get('ranAt'), 'm': out}, open(os.path.join(RES, 'direct.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
     print(f'direct.json : {len(out)} matchs suivis en direct')
 
