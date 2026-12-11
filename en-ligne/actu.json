@@ -1,6 +1,6 @@
 {
 "day": "20261211",
-"made": 1797002086.4867878,
+"made": 1797002112.6063924,
 "rec": [
 {
 "match_id": "401913224",
@@ -1532,7 +1532,7 @@
 "match_id": "fs15:MaP0BGee",
 "match": "Yuhao L. - Kazakov A.",
 "kickoff": 1797019200.0,
-"at": 1797002086.4867878,
+"at": 1797002112.6063924,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1540,26 +1540,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:EZLhDxRr",
 "match": "Carter A. - Chadha I.",
 "kickoff": 1797019800.0,
-"at": 1797002086.4867878,
+"at": 1797002112.6063924,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1567,26 +1562,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:nsykf0y3",
 "match": "Holt M. - Yang L.",
 "kickoff": 1797020400.0,
-"at": 1796973239.5488677,
+"at": 1797002112.6063924,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1594,26 +1584,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:MHjFdEoQ",
 "match": "Woollaston B. - Wells D.",
 "kickoff": 1797021000.0,
-"at": 1796973239.5488677,
+"at": 1797002112.6063924,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1621,26 +1606,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:OvGRjqF4",
 "match": "Jones E. - Carrington S.",
 "kickoff": 1797021600.0,
-"at": 1796973239.5488677,
+"at": 1797002112.6063924,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1648,26 +1628,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:W4JZlNqH",
 "match": "Surety Z. - Brecel L.",
 "kickoff": 1797022200.0,
-"at": 1796973239.5488677,
+"at": 1797002112.6063924,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1675,26 +1650,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:h0soih9m",
 "match": "Nayyar S. - Leclercq J.",
 "kickoff": 1797022800.0,
-"at": 1796973239.5488677,
+"at": 1797002112.6063924,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1702,19 +1672,14 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2898,7 +2863,7 @@
 "match_id": "fs14:hWF1pNGt",
 "match": "Littler L. - Kist C.",
 "kickoff": 1797022800.0,
-"at": 1796973410.7660732,
+"at": 1797002112.6063924,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2906,17 +2871,18 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dave.sport/news/when-does-world-darts-championship-start/",
+"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
+],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
