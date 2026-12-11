@@ -1479,8 +1479,10 @@
     // Mes paris joués sur la période
     if (mine.length) {
       const md = mine.filter(isDone);
-      html += `<div class="sect"><h3>Mes paris joués <span style="color:var(--muted);font-size:14px">${md.length ? `${wonN(md)}/${md.length} gagnés` : 'en attente'}</span></h3>
-        ${hsortBar()}${histList(hsort(mine, (a, b) => b.bet.ts - a.bet.ts).slice(0, 60))}</div>`;
+      // repliable comme les combinés (sur plusieurs jours la liste prend toute la page) ; ouverte d'office pour un seul jour
+      const mOpen = state.hmOpen ?? (from === to);
+      html += `<details class="sect hmine"${mOpen ? ' open' : ''}><summary><b>Mes paris joués</b> <span style="color:var(--muted);font-size:14px">${mine.length} pari${mine.length > 1 ? 's' : ''}${md.length ? ` · ${wonN(md)}/${md.length} gagnés` : ' · en attente'} · cliquer pour ${mOpen ? 'replier' : 'déplier'}</span></summary>
+        ${hsortBar()}${histList(hsort(mine, (a, b) => b.bet.ts - a.bet.ts).slice(0, 60))}</details>`;
     } else if (per === 'yday' || per === 'day') html += '<p class="warn">Astuce : cochez la case <strong>Joué</strong> devant les paris que vous jouez, ils seront suivis à part ici.</p>';
     // Détail : un jour → tous ses pronostics ; plusieurs jours → un résumé par jour
     if (from === to) {
@@ -2352,7 +2354,11 @@ ${App.compte.html()}
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAnalysis(); });
   // Historique : la liste des combinés reste ouverte ou fermée quand la page se réaffiche (résultats, direct)
-  document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('hcombos')) state.hcOpen = e.target.open; }, true);
+  document.addEventListener('toggle', e => {
+    const c = e.target.classList; if (!c) return;
+    if (c.contains('hcombos')) state.hcOpen = e.target.open;
+    if (c.contains('hmine')) { state.hmOpen = e.target.open; const sp = e.target.querySelector(':scope > summary span'); if (sp) sp.textContent = sp.textContent.replace(/cliquer pour \S+$/, `cliquer pour ${e.target.open ? 'replier' : 'déplier'}`); }
+  }, true);
   setInterval(checkAnalysis, 600000);
   (async () => {
     const r = await App.engine.loadRemote();
