@@ -1,6 +1,6 @@
 {
 "day": "20261211",
-"made": 1796973410.7660732,
+"made": 1796973463.2907786,
 "rec": [
 {
 "match_id": "401913224",
@@ -1257,7 +1257,7 @@
 "match_id": "fs15:QDugkWw0",
 "match": "Kowalski A. - Brown O.",
 "kickoff": 1797018000.0,
-"at": 1796973239.5488677,
+"at": 1796973463.2907786,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1268,28 +1268,46 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401874775",
 "match": "Udinese - Frosinone",
 "kickoff": 1797018300.0,
-"at": 1796973239.5488677,
+"at": 1796973463.2907786,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Udinese",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Frosinone",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Udinese Frosinone Serie A 11 dicembre 2026 dove vederla DAZN diretta TV",
+"fantacalcio Udinese-Frosinone dove vedere (DAZN seul, non recoupé)",
+"goal.com Udinese Frosinone dove vederla (page 2023)",
+"Udinese Frosinone DAZN France",
+"Udinese Frosinone où regarder"
+]
+},
 "tv": {
 "fr": [
 "DAZN",
@@ -1328,12 +1346,32 @@
 "match_id": "401878924",
 "match": "Genk - OH Leuven",
 "kickoff": 1797018300.0,
-"at": 1796973239.5488677,
+"at": 1796973463.2907786,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Genk",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "OH Leuven",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Genk OH Leuven 11 december 2026 waar kijken Pro League DAZN Pickx",
+"sporza Genk OH Leuven zender",
+"dazn.com Genk OH Leuven (403)",
+"Genk Leuven où regarder DAZN",
+"Genk OH Leuven where to watch"
+]
+},
 "tv": {
 "fr": [
 "DAZN"
@@ -1379,7 +1417,7 @@
 "match_id": "E2026_159",
 "match": "Partizan Mozzart Bet Belgrade - Fc Barcelona",
 "kickoff": 1797018300.0,
-"at": 1796973239.5488677,
+"at": 1796973463.2907786,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1387,79 +1425,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:67LmMX9D",
 "match": "Brown J. - Jones D.",
 "kickoff": 1797018600.0,
-"at": 1796973239.5488677,
+"at": 1796973463.2907786,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1470,16 +1451,14 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2958,6 +2937,37 @@
 "https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401876375",
+"match": "Auxerre - Toulouse",
+"kickoff": 1797018300.0,
+"at": 1796973463.2907786,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Auxerre",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Toulouse",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Auxerre Toulouse Ligue 1 vendredi 11 décembre 2026 diffusion TV Ligue 1+ DAZN",
+"Ligue 1 journée 14 programmation TV Auxerre Toulouse vendredi 20h45",
+"livefoot Auxerre Toulouse chaîne (DAZN seul, non recoupé)",
+"ligue1.com programmation TV j14 (page Ligue 2 uniquement)",
+"Auxerre Toulouse où regarder 11 décembre"
+]
 }
 }
 ]
