@@ -1766,7 +1766,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1796915697.9070237
+"stream_at": 1796973254.4055767
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -1805,10 +1805,11 @@
 "https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
 "https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
 "https://www.nextgenatpfinals.com/en/tv-schedule",
-"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
+"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming",
+"https://dicodusport.fr/blog/next-gen-atp-finals-2026-moise-kouame-programme-resultats-direct/"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796915697.9070237
+"stream_at": 1796973254.4055767
 },
 "Snooker · Snooker Shoot-Out": {
 "fr": [
@@ -1822,10 +1823,11 @@
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/",
 "https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796915697.9070237
+"stream_at": 1796973254.4055767
 },
 "Liga F": {
 "fr": [],
@@ -1871,7 +1873,9 @@
 "stream_at": 0
 },
 "Saudi Pro League": {
-"fr": [],
+"fr": [
+"DAZN"
+],
 "other": [
 {
 "country": "Saudi Arabia",
@@ -1881,10 +1885,13 @@
 "none": false,
 "sources": [
 "https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
+"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
+"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
+"https://africasoccer.com/?p=573741"
 ],
 "at": 1796886946.0029786,
-"stream_at": 1796915697.9070237
+"stream_at": 1796973254.4055767
 },
 "Ligue Conférence": {
 "fr": [
@@ -2004,5 +2011,21 @@
 ],
 "at": 1796887011.8644686,
 "stream_at": 0
+},
+"A-League Women": {
+"fr": [],
+"other": [
+{
+"country": "Australia",
+"ch": "Paramount+ (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://aleagues.com.au/more/watch-on-paramount",
+"https://au.variety.com/?p=36865"
+],
+"at": 1796973239.5488677,
+"stream_at": 1796973254.4055767
 }
 }

@@ -1,228 +1,21 @@
 {
-"day": "20261210",
-"made": 1796915697.9070237,
+"day": "20261211",
+"made": 1796973254.4055767,
 "rec": [
 {
-"match_id": "187760",
-"match": "Pierluigi Basile - Rei Sakamoto",
-"kickoff": 1796907600.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport"
-],
-"sources": [
-"https://www.nextgenatpfinals.com/en/tv-schedule",
-"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
-],
-"comp": true,
-"other": [
-{
-"country": "Italy",
-"ch": "SuperTennis (canal 64, en clair)"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis+ (streaming gratuit)"
-},
-{
-"country": "Italy",
-"ch": "Tennis TV (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "187757",
-"match": "Jan Kumstat - Moise Kouame",
-"kickoff": 1796913000.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport"
-],
-"sources": [
-"https://www.nextgenatpfinals.com/en/tv-schedule",
-"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
-],
-"comp": true,
-"other": [
-{
-"country": "Italy",
-"ch": "SuperTennis (canal 64, en clair)"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis+ (streaming gratuit)"
-},
-{
-"country": "Italy",
-"ch": "Tennis TV (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:Y1RUi9U0",
-"match": "Lisowski J. - Holt M.",
-"kickoff": 1796907600.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:nq4sJoTa",
-"match": "He G. - Liu H.",
-"kickoff": 1796908500.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:thYEQYPE",
-"match": "Blackwell S. - Selt M.",
-"kickoff": 1796910300.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:r7L3VFIM",
-"match": "Jiahao H. - Hallworth S.",
-"kickoff": 1796911200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:lboT2VX7",
-"match": "Brown J. - O'Neill J.",
-"kickoff": 1796912100.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401900862",
-"match": "Abha - Al Riyadh",
-"kickoff": 1796905800.0,
-"at": 1796886946.0029786,
+"match_id": "401913224",
+"match": "Western Sydney - Newcastle Jets ",
+"kickoff": 1796976000.0,
+"at": 1796973254.4055767,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Abha",
+"team": "Western Sydney",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "Al Riyadh",
+"team": "Newcastle Jets ",
 "out": [],
 "changes": null
 }
@@ -233,8 +26,624 @@
 "tv": {
 "fr": [],
 "sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
+"https://aleagues.com.au/more/watch-on-paramount",
+"https://au.variety.com/?p=36865"
+],
+"other": [
+{
+"country": "Australia",
+"ch": "Paramount+ (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401900857",
+"match": "Al Qadsiah - Al Fateh",
+"kickoff": 1796989200.0,
+"at": 1796973254.4055767,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Al Qadsiah",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Fateh",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN"
+],
+"sources": [
+"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
+"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
+"https://africasoccer.com/?p=573741"
+],
+"comp": true,
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah (streaming)"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "187761",
+"match": "Pierluigi Basile - Jan Kumstat",
+"kickoff": 1796994000.0,
+"at": 1796973254.4055767,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Tennis TV (streaming)"
+],
+"sources": [
+"https://www.atptour.com/en/news/kouame-basile-landaluce-schwarzler-next-gen-atp-finals-2026-day-1-preview"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs15:r75LzXO6",
+"match": "Burden A. - Emery D.",
+"kickoff": 1796994000.0,
+"at": 1796973254.4055767,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"sources": [
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs15:4IHsm1ET",
+"match": "El Hareedy M. - Yulu B.",
+"kickoff": 1796994600.0,
+"at": 1796973254.4055767,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"sources": [
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs15:nNpeYIEq",
+"match": "Higginson A. - Vafaei H.",
+"kickoff": 1796995800.0,
+"at": 1796973254.4055767,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"sources": [
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:QDmEX91m",
+"match": "Hopkins C. - O'Hara A.",
+"kickoff": 1796994600.0,
+"at": 1796973254.4055767,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.advanced-television.com/2026/03/10/pluto-tv-modus-super-series-announce-international-pairs-return/",
+"https://senalnews.com/en/digital/pluto-tv-secures-exclusive-return-of-international-pairs/amp"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:CUoMVmWa",
+"match": "Leigh H. - Banks T.",
+"kickoff": 1796995800.0,
+"at": 1796973254.4055767,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.advanced-television.com/2026/03/10/pluto-tv-modus-super-series-announce-international-pairs-return/",
+"https://senalnews.com/en/digital/pluto-tv-secures-exclusive-return-of-international-pairs/amp"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401913225",
+"match": "Adelaide Utd - Sydney FC",
+"kickoff": 1796968200.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Australia",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://aleagues.com.au/more/watch-on-paramount",
+"https://au.variety.com/?p=36865"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:Kzq3Wdqd",
+"match": "Patel K. - Zehuang L.",
+"kickoff": 1796996400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:KfkUTR0C",
+"match": "Meeks Z. - Walker J.",
+"kickoff": 1796996700.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:OKPXU1ho",
+"match": "Szubarczyk M. - Lines O.",
+"kickoff": 1796997000.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:QTJXPFAl",
+"match": "Hill A. - Bradford J.",
+"kickoff": 1796997600.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:h8mxS5VO",
+"match": "Banks T. - Hopkins C.",
+"kickoff": 1796997900.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:foT1VymR",
+"match": "Powell R. - Pullen L.",
+"kickoff": 1796998200.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:Ywq1mA8C",
+"match": "O'Connor J. - Walden R.",
+"kickoff": 1796998800.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:rXSon9Gt",
+"match": "O'Hara A. - Walker J.",
+"kickoff": 1796998800.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "187756",
+"match": "Rei Sakamoto - Moise Kouame",
+"kickoff": 1796999400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"Tennis TV (streaming)"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "SuperTennis TV"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis (canal 64, en clair)"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis+ (streaming gratuit)"
+},
+{
+"country": "Italy",
+"ch": "Tennis TV (streaming)"
+}
+],
+"sources": [
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
+"https://www.nextgenatpfinals.com/en/tv-schedule",
+"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming",
+"https://dicodusport.fr/blog/next-gen-atp-finals-2026-moise-kouame-programme-resultats-direct/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:MJFfXcIE",
+"match": "Day R. - Xu Yi Chen",
+"kickoff": 1796999400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:WpDZqy2K",
+"match": "Lei P. - Si Jiahui",
+"kickoff": 1797000000.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:lUVgpmog",
+"match": "Leigh H. - Meeks Z.",
+"kickoff": 1797000000.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401900859",
+"match": "Al Kholood - Al Hilal",
+"kickoff": 1797000600.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN"
 ],
 "other": [
 {
@@ -242,116 +651,21 @@
 "ch": "Thmanyah (streaming)"
 }
 ],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:h2M8MKZi",
-"match": "Highfield L. - Miah H.",
-"kickoff": 1796913000.0,
-"at": 1796886946.0029786,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
 "sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
+"https://www.saff.com.sa/en/news.php?id=3719",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
+"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
+"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
+"https://africasoccer.com/?p=573741"
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "fs15:0Q0ypFXF",
-"match": "Higginson A. - Un-Nooh T.",
-"kickoff": 1796913900.0,
-"at": 1796886946.0029786,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:YH59Sh1k",
-"match": "Saengkham N. - Si X.",
-"kickoff": 1796914800.0,
-"at": 1796886946.0029786,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:pGF3QTzQ",
-"match": "Yuan S. - Surety Z.",
-"kickoff": 1796915700.0,
-"at": 1796886946.0029786,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:MJDv28Ab",
-"match": "Cheung K. W. - Pengcheng Y.",
-"kickoff": 1796916600.0,
-"at": 1796886888.8290756,
+"match_id": "fs15:GK3TYAgJ",
+"match": "Hallworth S. - Bingham S.",
+"kickoff": 1797000600.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -368,118 +682,17 @@
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/",
 "https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
 "comp": true
 }
 },
 {
-"match_id": "fs15:juD2BfRj",
-"match": "Zehuang L. - Young D.",
-"kickoff": 1796918400.0,
-"at": 1796886946.0029786,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:YcisXmBO",
-"match": "Whelan P. - Si Jiahui",
-"kickoff": 1796919300.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs15:fmjRzWBa",
-"match": "Moody S. - Awad M.",
-"kickoff": 1796920200.0,
-"at": 1796886946.0029786,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:pdP94nE6",
-"match": "Carter A. - Zhou Y.",
-"kickoff": 1796921100.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
-],
-"comp": true
-}
-},
-{
-"match_id": "E2026_155",
-"match": "Fenerbahce Tarfin Istanbul - Anadolu Efes Istanbul",
-"kickoff": 1796924700.0,
-"at": 1796887105.2496116,
+"match_id": "fs14:MsU1rRF5",
+"match": "Walker J. - Banks T.",
+"kickoff": 1797000900.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -487,29 +700,319 @@
 "sources": [],
 "tv": {
 "fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
 "sources": [
-"https://www.eurohoops.net/tr/euroleague-tr/1796569/euroleague-4-yil-daha-s-sportta/",
-"https://tkogrp.com/?p=3453"
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:GECJh5ph",
+"match": "Zhang A. - Steadman C.",
+"kickoff": 1797001200.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:bsIuOgu1",
+"match": "Page J. - Si X.",
+"kickoff": 1797001800.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:U7X9t5pI",
+"match": "Hopkins C. - Leigh H.",
+"kickoff": 1797002100.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:xUh9sNic",
+"match": "Clarke J. R. - Martin I.",
+"kickoff": 1797002400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:SGb5vFPs",
+"match": "Ochoiski B. - Williams M.",
+"kickoff": 1797003000.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:xYzIvqFU",
+"match": "Meeks Z. - O'Hara A.",
+"kickoff": 1797003000.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:hpBRbn0n",
+"match": "Hopkins C. - Walker J.",
+"kickoff": 1797004200.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "E2026_156",
+"match": "Dubai Basketball - Besiktas Fuzul Istanbul",
+"kickoff": 1797004800.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"EuroLeague TV (streaming)"
 ],
 "other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+},
+{
+"country": "Turkey",
+"ch": "S Sport 2"
+},
+{
+"country": "Turkey",
+"ch": "S Sport Plus"
+},
+{
+"country": "Israel",
+"ch": "Sport 5"
+},
+{
+"country": "Lithuania",
+"ch": "Go3 (GoŽalgiris)"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+},
+{
+"country": "Spain",
+"ch": "M+ Baloncesto 2"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 2"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 1"
+},
 {
 "country": "Turkey",
 "ch": "S Sport"
 },
 {
-"country": "Turkey",
-"ch": "S Sport Plus"
+"country": "Italy",
+"ch": "Sky Italia"
 }
 ],
-"comp": true,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
 }
 },
 {
-"match_id": "E2026_152",
-"match": "Zalgiris Kaunas - Kosner Baskonia Vitoria-Gasteiz",
-"kickoff": 1796925600.0,
-"at": 1796887105.2496116,
+"match_id": "fs14:QBOYdQUb",
+"match": "Banks T. - Meeks Z.",
+"kickoff": 1797005100.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -517,25 +1020,164 @@
 "sources": [],
 "tv": {
 "fr": [],
-"sources": [
-"https://roams.es/actualidad/telefonia/donde-ver-euroliga-2026-27-tv-precios-partidos-cuatro-equipos-espanoles/",
-"https://www.basket-mag.com/es/euroleague-tv-espana-ver-partidos-2026-2027/"
-],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"comp": true,
-"match": true
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
 }
 },
 {
-"match_id": "187754",
-"match": "Joel Josef Schwaerzler - Federico Cina",
-"kickoff": 1796927400.0,
-"at": 1796887075.9948921,
+"match_id": "fs14:YySte4aB",
+"match": "Leigh H. - O'Hara A.",
+"kickoff": 1797006300.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:4OlExdqp",
+"match": "Meeks Z. - Hopkins C.",
+"kickoff": 1797007200.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:ClhMzzEd",
+"match": "Walker J. - Leigh H.",
+"kickoff": 1797008400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:xSq8bw63",
+"match": "O'Hara A. - Banks T.",
+"kickoff": 1797009600.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401900860",
+"match": "Al Ittihad - Al Ahli",
+"kickoff": 1797010200.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -543,21 +1185,55 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport"
+"DAZN"
+],
+"other": [
+{
+"country": "Saudi Arabia",
+"ch": "Thmanyah (streaming)"
+}
 ],
 "sources": [
-"https://www.nextgenatpfinals.com/en/tv-schedule",
-"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming"
+"https://www.saff.com.sa/en/news.php?id=3719",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
+"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
+"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
+"https://africasoccer.com/?p=573741"
 ],
-"comp": true,
+"comp": true
+}
+},
+{
+"match_id": "187750",
+"match": "Federico Cina - Martin Landaluce",
+"kickoff": 1797013800.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"Tennis TV (streaming)"
+],
 "other": [
 {
 "country": "Italy",
-"ch": "SuperTennis (canal 64, en clair)"
+"ch": "SuperTennis TV"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
 },
 {
 "country": "Italy",
 "ch": "Sky Italia"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis (canal 64, en clair)"
 },
 {
 "country": "Italy",
@@ -568,37 +1244,22 @@
 "ch": "Tennis TV (streaming)"
 }
 ],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "E2026_151",
-"match": "Hapoel Ibi Tel Aviv - Ldlc Asvel Villeurbanne",
-"kickoff": 1796928300.0,
-"at": 1796887132.1743505,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports"
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.ariase.com/streaming/actualite/euroleague-paris-et-l-asvel-jouent-ce-jeudi-voici-comment-regarder-les-deux-matchs"
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
+"https://www.nextgenatpfinals.com/en/tv-schedule",
+"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming",
+"https://dicodusport.fr/blog/next-gen-atp-finals-2026-moise-kouame-programme-resultats-direct/"
 ],
-"comp": false,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "fs15:xjjhrt5N",
-"match": "McLeod R. - O'Donnell M.",
-"kickoff": 1796929200.0,
-"at": 1796887075.9948921,
+"match_id": "fs15:p0uTdHt2",
+"match": "Nussle F. - Moody S.",
+"kickoff": 1797015600.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -609,21 +1270,23 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
+"other": [],
 "sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "fs15:6V3HQWV1",
-"match": "Ursenbacher A. - Page J.",
-"kickoff": 1796930100.0,
-"at": 1796887105.2496116,
+"match_id": "fs15:zs2Dxgff",
+"match": "Cheung K. W. - Joyce M.",
+"kickoff": 1797016200.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -634,72 +1297,103 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
+"other": [],
 "sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "E2026_153",
-"match": "Armani Olimpia Milan - Fc Bayern Munich",
-"kickoff": 1796931000.0,
-"at": 1796887105.2496116,
+"match_id": "E2026_160",
+"match": "Panathinaikos Aktor Athens - Olympiacos Piraeus",
+"kickoff": 1797016500.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://www.euroleaguebasketball.net/news/sky-italia-to-exclusively-broadcast-euroleague-basketball-competitions-until-2028"
-],
-"other": [
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
-],
-"comp": true,
-"match": true
-}
-},
-{
-"match_id": "E2026_157",
-"match": "Valencia Basket - Crvena Zvezda Meridianbet Belgrade",
-"kickoff": 1796931000.0,
-"at": 1796887105.2496116,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://roams.es/actualidad/telefonia/donde-ver-euroliga-2026-27-tv-precios-partidos-cuatro-equipos-espanoles/",
-"https://www.basket-mag.com/es/euroleague-tv-espana-ver-partidos-2026-2027/"
+"fr": [
+"beIN Sports",
+"EuroLeague TV (streaming)"
 ],
 "other": [
 {
 "country": "Spain",
 "ch": "Movistar Plus+"
+},
+{
+"country": "Turkey",
+"ch": "S Sport 2"
+},
+{
+"country": "Turkey",
+"ch": "S Sport Plus"
+},
+{
+"country": "Israel",
+"ch": "Sport 5"
+},
+{
+"country": "Lithuania",
+"ch": "Go3 (GoŽalgiris)"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+},
+{
+"country": "Spain",
+"ch": "M+ Baloncesto 2"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 2"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 1"
+},
+{
+"country": "Turkey",
+"ch": "S Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
 }
 ],
-"comp": true,
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
 }
 },
 {
-"match_id": "fs15:jHWEomQH",
-"match": "Thomond J. - Patel K.",
-"kickoff": 1796931000.0,
-"at": 1796887105.2496116,
+"match_id": "fs15:I7fPwuiM",
+"match": "Robertson J. - McLeod R.",
+"kickoff": 1797016800.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -710,21 +1404,23 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
+"other": [],
 "sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "E2026_154",
-"match": "Paris Basketball - Real Madrid",
-"kickoff": 1796931900.0,
-"at": 1796887132.1743505,
+"match_id": "401884704",
+"match": "Hamburg - Schalke",
+"kickoff": 1797017400.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -734,180 +1430,100 @@
 "fr": [
 "beIN Sports"
 ],
+"other": [],
+"sources": [
+"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
+"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
+"https://www.maxifoot.fr/football/article-65585.htm"
+],
+"comp": true
+}
+},
+{
+"match_id": "E2026_158",
+"match": "Virtus Bologna - Maccabi Rapyd Tel Aviv",
+"kickoff": 1797017400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"EuroLeague TV (streaming)"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+},
+{
+"country": "Turkey",
+"ch": "S Sport 2"
+},
+{
+"country": "Turkey",
+"ch": "S Sport Plus"
+},
+{
+"country": "Israel",
+"ch": "Sport 5"
+},
+{
+"country": "Lithuania",
+"ch": "Go3 (GoŽalgiris)"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+},
+{
+"country": "Spain",
+"ch": "M+ Baloncesto 2"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 2"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 1"
+},
+{
+"country": "Turkey",
+"ch": "S Sport"
+},
+{
+"country": "Italy",
+"ch": "Sky Italia"
+}
+],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.ariase.com/streaming/actualite/euroleague-paris-et-l-asvel-jouent-ce-jeudi-voici-comment-regarder-les-deux-matchs"
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": false,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "fs15:AJhNzBf2",
-"match": "Chadha I. - Lyu H.",
-"kickoff": 1796931900.0,
-"at": 1796887132.1743505,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://snookerhq.com/2025/12/09/snooker-shoot-out-2025-draw-preview-schedule-how-to-watch/",
-"https://media.wbdsports.com/post/eurosport-signs-new-10-year-agreement-with-world-snooker-and-i-1",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "187751",
-"match": "Darwin Blanch - Martin Landaluce",
-"kickoff": 1796932800.0,
-"at": 1796915671.653221,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport 2"
-],
-"sources": [
-"https://programmetv.ouest-france.fr/sport/tennis/tennis-next-gen-atp-finals-m210320995/tennis-next-gen-atp-finals-c453358691/",
-"https://www.eurosport.de/snooker/shoot-out/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:WEncwAF7",
-"match": "Kazakov A. - Nasa C.",
-"kickoff": 1796932800.0,
-"at": 1796915671.653221,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport"
-],
-"sources": [
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://en.wikipedia.org/wiki/2026_Snooker_Shoot_Out"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:n3AsOXAd",
-"match": "Nayyar S. - Crowley L.",
-"kickoff": 1796933700.0,
-"at": 1796915671.653221,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport"
-],
-"sources": [
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://en.wikipedia.org/wiki/2026_Snooker_Shoot_Out"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:O8Zr1D7E",
-"match": "Fan Z. - Wilson G.",
-"kickoff": 1796934600.0,
-"at": 1796915671.653221,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport"
-],
-"sources": [
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://en.wikipedia.org/wiki/2026_Snooker_Shoot_Out"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:KdMWGG3T",
-"match": "Brown O. - Boiko I.",
-"kickoff": 1796935500.0,
-"at": 1796915697.9070237,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:nNnJxhsm",
-"match": "Ford T. - Kowalski A.",
-"kickoff": 1796936400.0,
-"at": 1796915697.9070237,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:EZXfkA9e",
-"match": "Hugill A. - Thirapongpaiboon T.",
-"kickoff": 1796937300.0,
-"at": 1796886888.8290756,
+"match_id": "fs15:UPS89fQ7",
+"match": "Wilson G. - Selt M.",
+"kickoff": 1797017400.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -924,136 +1540,17 @@
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/",
 "https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
 "comp": true
 }
 },
 {
-"match_id": "fs15:0pgZY9tC",
-"match": "Leclercq J. - Jones Jam.",
-"kickoff": 1796938200.0,
-"at": 1796915697.9070237,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:vaIg64v0",
-"match": "Graham L. - Martin I.",
-"kickoff": 1796939100.0,
-"at": 1796915697.9070237,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:n1o2mlv8",
-"match": "Pang J. - Williams M.",
-"kickoff": 1796940000.0,
-"at": 1796915697.9070237,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:nuUgbQ9N",
-"match": "Carty A. - Day R.",
-"kickoff": 1796940900.0,
-"at": 1796915697.9070237,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:ni0n8Q9m",
-"match": "Maddocks S. - Lei P.",
-"kickoff": 1796941800.0,
-"at": 1796915697.9070237,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:WYxiaixR",
-"match": "Zhao X. - Yang L.",
-"kickoff": 1796942700.0,
-"at": 1796886888.8290756,
+"match_id": "fs15:QDugkWw0",
+"match": "Kowalski A. - Brown O.",
+"kickoff": 1797018000.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1070,16 +1567,17 @@
 "https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
 "https://www.worldsnooker.com/tournaments/shoot-out/",
 "https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790"
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
 "comp": true
 }
 },
 {
-"match_id": "401937107",
-"match": "Charlotte Hornets - New York Knicks",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
+"match_id": "401874775",
+"match": "Udinese - Frosinone",
+"kickoff": 1797018300.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1087,57 +1585,43 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"DAZN",
+"DAZN (streaming)"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
+"country": "Italy",
 "ch": "DAZN"
 },
 {
-"country": "United States",
-"ch": "YES"
+"country": "Italy",
+"ch": "DAZN 1 (Sky 214, Zona DAZN)"
 },
 {
-"country": "United States",
-"ch": "CHSN"
+"country": "Italy",
+"ch": "DAZN (app et site)"
 },
 {
-"country": "United States",
-"ch": "NBA TV"
+"country": "Italy",
+"ch": "DAZN (app)"
 }
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
+"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
+"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
+"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
+"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
 ],
 "comp": true
 }
 },
 {
-"match_id": "401937108",
-"match": "Orlando Magic - Chicago Bulls",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
+"match_id": "401878924",
+"match": "Genk - OH Leuven",
+"kickoff": 1797018300.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1145,3436 +1629,515 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"DAZN"
 ],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401937109",
-"match": "Washington Wizards - Indiana Pacers",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401938680",
-"match": "Philadelphia 76ers - Detroit Pistons",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020500",
-"match": "Canadiens - Ducks",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020504",
-"match": "Islanders - Flames",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020503",
-"match": "Panthers - Penguins",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020502",
-"match": "Lightning - Bruins",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020499",
-"match": "Sabres - Oilers",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020501",
-"match": "Senators - Golden Knights",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020505",
-"match": "Blue Jackets - Wild",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020506",
-"match": "Jets - Blackhawks",
-"kickoff": 1796947200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "401937110",
-"match": "Brooklyn Nets - New Orleans Pelicans",
-"kickoff": 1796949000.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401937111",
-"match": "Miami Heat - Cleveland Cavaliers",
-"kickoff": 1796949000.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401937112",
-"match": "Milwaukee Bucks - Toronto Raptors",
-"kickoff": 1796950800.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401938765",
-"match": "Dallas Mavericks - Portland Trail Blazers",
-"kickoff": 1796950800.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401937113",
-"match": "Phoenix Suns - Oklahoma City Thunder",
-"kickoff": 1796954400.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020508",
-"match": "Canucks - Predators",
-"kickoff": 1796954400.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020507",
-"match": "Mammoth - Blues",
-"kickoff": 1796954400.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020509",
-"match": "Kraken - Capitals",
-"kickoff": 1796956200.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "401937114",
-"match": "Golden State Warriors - Denver Nuggets",
-"kickoff": 1796958000.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401937115",
-"match": "Los Angeles Lakers - Utah Jazz",
-"kickoff": 1796958000.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401937116",
-"match": "Sacramento Kings - Minnesota Timberwolves",
-"kickoff": 1796958000.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401937117",
-"match": "LA Clippers - Houston Rockets",
-"kickoff": 1796959800.0,
-"at": 1796886888.8290756,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401900439",
-"match": "Al Faisaly - Al Khaleej",
-"kickoff": 1796913900.0,
-"at": 1796886946.0029786,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Al Faisaly",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Al Khaleej",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
-],
-"other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915737",
-"match": "Kairat Almaty - Craiova",
-"kickoff": 1796916600.0,
-"at": 1796886946.0029786,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Kairat Almaty",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Craiova",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401900856",
-"match": "Al Diriyah - Al Fayha",
-"kickoff": 1796923800.0,
-"at": 1796887011.8644686,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Al Diriyah",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Al Fayha",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/"
-],
-"other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915800",
-"match": "København - FC Lugano",
-"kickoff": 1796924700.0,
-"at": 1796887034.0095806,
-"src": "actu",
-"sides": {
-"h": {
-"team": "København",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "FC Lugano",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915736",
-"match": "Getafe - Inter D'Escaldes",
-"kickoff": 1796924700.0,
-"at": 1796887034.0095806,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Getafe",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Inter D'Escaldes",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915799",
-"match": "Iberia 1999 - Red Star",
-"kickoff": 1796924700.0,
-"at": 1796887034.0095806,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Iberia 1999",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Red Star",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915735",
-"match": "KuPS Kuopio - CSKA Sofia",
-"kickoff": 1796924700.0,
-"at": 1796887034.0095806,
-"src": "actu",
-"sides": {
-"h": {
-"team": "KuPS Kuopio",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "CSKA Sofia",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915798",
-"match": "Red Imps - Midtjylland",
-"kickoff": 1796924700.0,
-"at": 1796887034.0095806,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Red Imps",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Midtjylland",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915734",
-"match": "Riga FC - Atalanta",
-"kickoff": 1796924700.0,
-"at": 1796887034.0095806,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Riga FC",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Atalanta",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915733",
-"match": "Freiburg - Panathinaikos",
-"kickoff": 1796924700.0,
-"at": 1796887075.9948921,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Freiburg",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Panathinaikos",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915797",
-"match": "SK Brann - Braga",
-"kickoff": 1796924700.0,
-"at": 1796887075.9948921,
-"src": "actu",
-"sides": {
-"h": {
-"team": "SK Brann",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Braga",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915796",
-"match": "Trabzonspor - Jablonec",
-"kickoff": 1796924700.0,
-"at": 1796887075.9948921,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Trabzonspor",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Jablonec",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915795",
-"match": "AGF - FC Twente",
-"kickoff": 1796932800.0,
-"at": 1796887150.059351,
-"src": "actu",
-"sides": {
-"h": {
-"team": "AGF",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "FC Twente",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915732",
-"match": "Brighton - Monaco",
-"kickoff": 1796932800.0,
-"at": 1796887150.059351,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Brighton",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Monaco",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915629",
-"match": "Egnatia - Kauno Zalgiris",
-"kickoff": 1796932800.0,
-"at": 1796887150.059351,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Egnatia",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Kauno Zalgiris",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915794",
-"match": "FC Thun - KAA Gent",
-"kickoff": 1796932800.0,
-"at": 1796887150.059351,
-"src": "actu",
-"sides": {
-"h": {
-"team": "FC Thun",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "KAA Gent",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915792",
-"match": "Hajduk Split - Nordsjælland",
-"kickoff": 1796932800.0,
-"at": 1796887150.059351,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Hajduk Split",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Nordsjælland",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/"
-],
-"comp": true,
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915793",
-"match": "Hearts - Borac",
-"kickoff": 1796932800.0,
-"at": 1796915671.653221,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Hearts",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Borac",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+ Live 15"
-],
-"sources": [
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/"
-],
-"comp": true,
-"other": [
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401915628",
-"match": "Mjällby - Pafos",
-"kickoff": 1796932800.0,
-"at": 1796915671.653221,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Mjällby",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Pafos",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+ Live 18"
-],
-"sources": [
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://matchs.tv/jour/10-decembre/",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/"
-],
-"comp": true,
-"other": [
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915630",
-"match": "Sint-Truidense - Ajax",
-"kickoff": 1796932800.0,
-"at": 1796915671.653221,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Sint-Truidense",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Ajax",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+ Live 9"
-],
-"sources": [
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://matchs.tv/jour/10-decembre/",
-"https://www.ziggo.nl/entertainment/sport/voetbal/conference-league/sint-truidense-vv-ajax-10-12-2026"
-],
-"comp": false,
-"other": [
-{
-"country": "Netherlands",
-"ch": "Ziggo Sport 1"
-},
-{
-"country": "Netherlands",
-"ch": "Ziggo Sport Free"
-},
-{
-"country": "Netherlands",
-"ch": "Ziggo Sport Free (Ziggo GO, gratuit)"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401915511",
-"match": "Anderlecht - Hoffenheim",
-"kickoff": 1796924700.0,
-"at": 1796887011.8644686,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Anderlecht",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Hoffenheim",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
 "other": [
 {
 "country": "Belgium",
-"ch": "RTBF"
+"ch": "DAZN Pro League 1"
 },
 {
 "country": "Belgium",
-"ch": "Telenet (PlaySports)"
+"ch": "DAZN Belgium"
 },
 {
 "country": "Belgium",
-"ch": "BeTV"
+"ch": "Proximus Pickx"
 },
 {
 "country": "Belgium",
-"ch": "VRT 1"
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
 }
 ],
-"match": true
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"comp": true
 }
 },
 {
-"match_id": "401915500",
-"match": "Ararat-Armenia - NEC",
-"kickoff": 1796924700.0,
-"at": 1796887011.8644686,
+"match_id": "E2026_159",
+"match": "Partizan Mozzart Bet Belgrade - Fc Barcelona",
+"kickoff": 1797018300.0,
+"at": 1796973239.5488677,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Ararat-Armenia",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "NEC",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+"
+"beIN Sports",
+"EuroLeague TV (streaming)"
 ],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
 "other": [
 {
-"country": "Armenia",
-"ch": "Fast TV"
-}
-],
-"match": true
-}
+"country": "Spain",
+"ch": "Movistar Plus+"
 },
 {
-"match_id": "401915494",
-"match": "AZ Alkmaar - Sturm Graz",
-"kickoff": 1796924700.0,
-"at": 1796887011.8644686,
-"src": "actu",
-"sides": {
-"h": {
-"team": "AZ Alkmaar",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Sturm Graz",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"other": [
-{
-"country": "Netherlands",
-"ch": "Ziggo Sport"
-}
-],
-"match": true
-}
+"country": "Turkey",
+"ch": "S Sport 2"
 },
 {
-"match_id": "401915499",
-"match": "Hapoel Be'er - Juventus",
-"kickoff": 1796924700.0,
-"at": 1796887011.8644686,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Hapoel Be'er",
-"out": [],
-"changes": null
+"country": "Turkey",
+"ch": "S Sport Plus"
 },
-"a": {
-"team": "Juventus",
-"out": [],
-"changes": null
-}
+{
+"country": "Israel",
+"ch": "Sport 5"
 },
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"other": [
+{
+"country": "Lithuania",
+"ch": "Go3 (GoŽalgiris)"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+},
+{
+"country": "Spain",
+"ch": "M+ Baloncesto 2"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 2"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport"
+},
+{
+"country": "Germany",
+"ch": "MagentaSport (streaming)"
+},
+{
+"country": "Serbia",
+"ch": "Arena Sport Premium 1"
+},
+{
+"country": "Turkey",
+"ch": "S Sport"
+},
 {
 "country": "Italy",
 "ch": "Sky Italia"
 }
 ],
-"match": true
+"sources": [
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
+"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
+"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
+"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+],
+"comp": true
 }
 },
 {
-"match_id": "401915496",
-"match": "Jagiellonia  - C Palace",
-"kickoff": 1796924700.0,
-"at": 1796887011.8644686,
+"match_id": "fs15:67LmMX9D",
+"match": "Brown J. - Jones D.",
+"kickoff": 1797018600.0,
+"at": 1796973239.5488677,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Jagiellonia ",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "C Palace",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+"
+"Eurosport",
+"HBO Max (streaming)"
 ],
+"other": [],
 "sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
-"comp": true,
+"comp": true
+}
+},
+{
+"match_id": "401882773",
+"match": "Elche - Sevilla",
+"kickoff": 1797019200.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN",
+"Disney+"
+],
 "other": [
 {
-"country": "Poland",
-"ch": "Polsat Sport"
+"country": "Spain",
+"ch": "M+ LaLiga (Movistar)"
+},
+{
+"country": "Spain",
+"ch": "Movistar LaLiga"
 }
 ],
-"match": true
+"sources": [
+"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
+"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
+"https://www.cbnews.fr/node/102623",
+"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+],
+"comp": true
 }
 },
 {
-"match_id": "401915495",
-"match": "Marseille - Celta Vigo",
-"kickoff": 1796924700.0,
-"at": 1796887011.8644686,
+"match_id": "187755",
+"match": "Joel Josef Schwaerzler - Darwin Blanch",
+"kickoff": 1797019200.0,
+"at": 1796973239.5488677,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Marseille",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Celta Vigo",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+"
+"Eurosport",
+"Tennis TV (streaming)"
 ],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"match": true
-}
-},
-{
-"match_id": "401915487",
-"match": "NK Celje - Olympiacos",
-"kickoff": 1796924700.0,
-"at": 1796887011.8644686,
-"src": "actu",
-"sides": {
-"h": {
-"team": "NK Celje",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Olympiacos",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"other": [
-{
-"country": "Slovenia",
-"ch": "Šport TV"
-},
-{
-"country": "Slovenia",
-"ch": "Sportklub"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401915498",
-"match": "Omonia - Celtic",
-"kickoff": 1796924700.0,
-"at": 1796887034.0095806,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Omonia",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Celtic",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"other": [
-{
-"country": "Belgium",
-"ch": "RTBF"
-},
-{
-"country": "Belgium",
-"ch": "Telenet (PlaySports)"
-},
-{
-"country": "Belgium",
-"ch": "BeTV"
-},
-{
-"country": "Belgium",
-"ch": "VRT 1"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401915497",
-"match": "Rennes - Dinamo Zagreb",
-"kickoff": 1796924700.0,
-"at": 1796887034.0095806,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Rennes",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Dinamo Zagreb",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"other": [
-{
-"country": "Netherlands",
-"ch": "Ziggo Sport"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401915493",
-"match": "Milan - Sunderland",
-"kickoff": 1796932800.0,
-"at": 1796887132.1743505,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Milan",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Sunderland",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
 "other": [
 {
 "country": "Italy",
+"ch": "SuperTennis TV"
+},
+{
+"country": "Italy",
+"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
+},
+{
+"country": "Italy",
 "ch": "Sky Italia"
-}
-],
-"match": true
-}
 },
 {
-"match_id": "401915488",
-"match": "Bournemouth - Viktoria Plzen",
-"kickoff": 1796932800.0,
-"at": 1796887132.1743505,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Bournemouth",
-"out": [],
-"changes": null
+"country": "Italy",
+"ch": "SuperTennis (canal 64, en clair)"
 },
-"a": {
-"team": "Viktoria Plzen",
-"out": [],
-"changes": null
+{
+"country": "Italy",
+"ch": "SuperTennis+ (streaming gratuit)"
+},
+{
+"country": "Italy",
+"ch": "Tennis TV (streaming)"
 }
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
+"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
+"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
+"https://www.nextgenatpfinals.com/en/tv-schedule",
+"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming",
+"https://dicodusport.fr/blog/next-gen-atp-finals-2026-moise-kouame-programme-resultats-direct/"
 ],
-"comp": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "401915492",
-"match": "Leverkusen - Besiktas",
-"kickoff": 1796932800.0,
-"at": 1796887132.1743505,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Leverkusen",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Besiktas",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"other": [
-{
-"country": "Germany",
-"ch": "RTL"
-},
-{
-"country": "Germany",
-"ch": "Sky Deutschland"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401915491",
-"match": "Benfica - OFI Crete",
-"kickoff": 1796932800.0,
-"at": 1796887132.1743505,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Benfica",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "OFI Crete",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"match": true
-}
-},
-{
-"match_id": "401915486",
-"match": "Lech Poznan - Ferencvaros",
-"kickoff": 1796932800.0,
-"at": 1796887132.1743505,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Lech Poznan",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Ferencvaros",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"other": [
-{
-"country": "Poland",
-"ch": "Polsat Sport"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401915510",
-"match": "Levski Sofia - Lillestrom",
-"kickoff": 1796932800.0,
-"at": 1796887132.1743505,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Levski Sofia",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Lillestrom",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"match": true
-}
-},
-{
-"match_id": "401915485",
-"match": "Lyon - Union SG",
-"kickoff": 1796932800.0,
-"at": 1796887150.059351,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Lyon",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Union SG",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"other": [
-{
-"country": "Belgium",
-"ch": "RTBF"
-},
-{
-"country": "Belgium",
-"ch": "Telenet (PlaySports)"
-},
-{
-"country": "Belgium",
-"ch": "BeTV"
-},
-{
-"country": "Belgium",
-"ch": "VRT 1"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401915489",
-"match": "RB Salzburg - Sparta",
-"kickoff": 1796932800.0,
-"at": 1796887150.059351,
-"src": "actu",
-"sides": {
-"h": {
-"team": "RB Salzburg",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Sparta",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"other": [
-{
-"country": "Austria",
-"ch": "Canal+ Austria"
-},
-{
-"country": "Austria",
-"ch": "Sky Austria"
-},
-{
-"country": "Austria",
-"ch": "Servus TV"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401915490",
-"match": "Real Sociedad - Torreense",
-"kickoff": 1796932800.0,
-"at": 1796887150.059351,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Real Sociedad",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Torreense",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+"
-],
-"sources": [
-"https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/"
-],
-"comp": true,
-"match": true
-}
-},
-{
-"match_id": "fs14:dK0lC2Z9",
-"match": "Walker J. - O'Hara A.",
-"kickoff": 1796918700.0,
-"at": 1796915671.653221,
+"match_id": "fs15:MaP0BGee",
+"match": "Yuhao L. - Kazakov A.",
+"kickoff": 1797019200.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
 "sources": [
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "fs14:S2BHc3KG",
-"match": "O'Hara A. - Meeks Z.",
-"kickoff": 1796914500.0,
-"at": 1796915671.653221,
+"match_id": "fs15:EZLhDxRr",
+"match": "Carter A. - Chadha I.",
+"kickoff": 1797019800.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:nsykf0y3",
+"match": "Holt M. - Yang L.",
+"kickoff": 1797020400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:MHjFdEoQ",
+"match": "Woollaston B. - Wells D.",
+"kickoff": 1797021000.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:OvGRjqF4",
+"match": "Jones E. - Carrington S.",
+"kickoff": 1797021600.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:W4JZlNqH",
+"match": "Surety Z. - Brecel L.",
+"kickoff": 1797022200.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:h0soih9m",
+"match": "Nayyar S. - Leclercq J.",
+"kickoff": 1797022800.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:AsiHu1M9",
+"match": "Taylor Al. - Zetao L.",
+"kickoff": 1797023400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:C6XEKKY8",
+"match": "Liu H. - Thirapongpaiboon T.",
+"kickoff": 1797024000.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs15:Ei3Dsuxi",
+"match": "Highfield L. - Murphy S.",
+"kickoff": 1797024600.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Eurosport",
+"HBO Max (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
+"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
+"https://www.worldsnooker.com/tournaments/shoot-out/",
+"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
+"https://wpbsa.com/?p=112790",
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:AurGdHzG",
+"match": "Allston A. - Townley B.",
+"kickoff": 1797027000.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4604,10 +2167,10 @@
 }
 },
 {
-"match_id": "fs14:YafS4KRq",
-"match": "Walker J. - Meeks Z.",
-"kickoff": 1796920800.0,
-"at": 1796915671.653221,
+"match_id": "fs14:I5oOfe5S",
+"match": "Branley R. - Cook L.",
+"kickoff": 1797028200.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4637,10 +2200,10 @@
 }
 },
 {
-"match_id": "fs14:Mc8tJAnf",
-"match": "Allston A. - Cook L.",
-"kickoff": 1796946900.0,
-"at": 1796915671.653221,
+"match_id": "fs14:llxfkZSk",
+"match": "Townley B. - Jackson S.",
+"kickoff": 1797029100.0,
+"at": 1796973239.5488677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4665,6 +2228,671 @@
 "https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
 "https://modussuperseries.com/about.html",
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:M1z2mDc2",
+"match": "Cook L. - Allston A.",
+"kickoff": 1797030300.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:UR9oePG8",
+"match": "Jackson S. - Branley R.",
+"kickoff": 1797031200.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:xhDgg3oL",
+"match": "Townley B. - Cook L.",
+"kickoff": 1797032400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:YNbPms9r",
+"match": "Jackson S. - Allston A.",
+"kickoff": 1797033300.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020511",
+"match": "Flyers - Flames",
+"kickoff": 1797033600.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020510",
+"match": "Red Wings - Rangers",
+"kickoff": 1797033600.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020512",
+"match": "Hurricanes - Islanders",
+"kickoff": 1797033600.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:tl2XoLwe",
+"match": "Branley R. - Townley B.",
+"kickoff": 1797034500.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:YeKvpa87",
+"match": "Cook L. - Jackson S.",
+"kickoff": 1797035400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:Qk7Q720E",
+"match": "Allston A. - Branley R.",
+"kickoff": 1797036600.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube / Pluto TV)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+}
+],
+"sources": [
+"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
+"https://darts501.com/Modus-Super-Series.html",
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
+"https://modussuperseries.com/about.html",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401909456",
+"match": "Boston Celtics - San Antonio Spurs",
+"kickoff": 1797037200.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)",
+"beIN Sports 1"
+],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+},
+{
+"country": "Canada",
+"ch": "TSN"
+},
+{
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
+},
+{
+"country": "United States",
+"ch": "DAZN"
+},
+{
+"country": "United States",
+"ch": "YES"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "NBA TV"
+}
+],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
+"https://www.nba.com/fr/league-pass-purchase"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020513",
+"match": "Sharks - Kings",
+"kickoff": 1797044400.0,
+"at": 1796973239.5488677,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "comp": true
 }
