@@ -11,6 +11,21 @@ App.backup = (() => {
     for (const s of STORES) out.data[s] = (await App.db.all(s)).filter(([k]) => !(s === 'kv' && LOCAL.has(k)));
     return out;
   }
+  /* Envoi au compte : le serveur refuse plus de 20 Mo. Chaque pari de l'historique (les ~150 paris analysés de chaque jour) porte une
+     copie de l'analyse du match (an, why, factors, vb : ~1,5 Ko) ; au bout d'un mois l'envoi dépassait 20 Mo et échouait sans bruit
+     (compte bloqué au 04/12/2026). Seuls MES paris (joués, ajoutés, martingale) gardent cette copie ; les autres se retrouvent
+     dans les archives du jour (en-ligne/AAAAMMJJ.json). */
+  const HEAVY = ['an', 'why', 'factors', 'vb'];
+  const own = v => v && (v.played || v.mm || v.src || v.manual || v.mise);
+  async function dumpSync() {
+    const out = await dump();
+    const lite = b => { if (!b || !HEAVY.some(f => b[f] !== undefined)) return b; const c = { ...b }; HEAVY.forEach(f => { delete c[f]; }); return c; };
+    out.data.history = out.data.history.map(([k, v]) => {
+      if (!v || own(v)) return [k, v];
+      return [k, { ...v, ...(v.bet ? { bet: lite(v.bet) } : {}), ...(Array.isArray(v.legs) ? { legs: v.legs.map(lite) } : {}) }];
+    });
+    return out;
+  }
   async function load(j, merge = true) {
     if (!j || j.app !== 'L-Analyste' || !j.data) throw new Error('Fichier non reconnu');
     let n = 0;
@@ -71,7 +86,12 @@ App.backup = (() => {
       const loc = await App.db.get('history', k);
       // un résultat déjà vérifié ici n'est jamais remplacé par une copie où le pari est encore « en cours »
       if (loc && loc.result && !v.result) continue;
-      if (!loc || (v._m || 0) > (loc._m || 0) || (!loc.result && v.result)) { await raw.put('history', k, v); n++; }
+      if (!loc || (v._m || 0) > (loc._m || 0) || (!loc.result && v.result)) {
+        // copie du serveur allégée (dumpSync) : on garde l'analyse du match déjà présente ici
+        const back = (b, l) => { if (b && l) HEAVY.forEach(f => { if (b[f] === undefined && l[f] !== undefined) b[f] = l[f]; }); };
+        if (loc) { back(v.bet, loc.bet); if (Array.isArray(v.legs) && Array.isArray(loc.legs)) v.legs.forEach((l, i) => back(l, loc.legs[i])); }
+        await raw.put('history', k, v); n++;
+      }
     }
     for (const k of Object.keys(tombs)) if (await App.db.get('history', k)) { await raw.del('history', k); n++; }
     for (const [k, v] of srv.data.kv || []) {
@@ -94,11 +114,24 @@ App.backup = (() => {
     busy = true;
     try {
       const { n } = await pull(); // d'abord ce que les autres appareils ont envoyé, pour ne rien effacer
-      const r = await fetch('/api/donnees', { method: 'PUT', headers: H, body: JSON.stringify(await dump()), keepalive: false });
-      if (r.ok) { const j = await r.json(); await raw.put('kv', 'sync-at', j.at); await raw.del('kv', 'sync-dirty'); }
+      const body = JSON.stringify(await dumpSync());
+      const r = await fetch('/api/donnees', { method: 'PUT', headers: H, body, keepalive: false });
+      if (r.ok) { const j = await r.json(); await raw.put('kv', 'sync-at', j.at); await raw.del('kv', 'sync-dirty'); syncErr(''); }
+      else syncErr(r.status === 413 ? `données trop lourdes, ${Math.round(body.length / 1e6)} Mo` : `erreur ${r.status}`);
       if (n) document.dispatchEvent(new CustomEvent('donnees-synchro', { detail: n }));
     } catch (e) { /* hors ligne : on réessaiera */ }
     busy = false;
+  }
+  // échec d'envoi : plus jamais silencieux (bandeau tant que l'envoi échoue)
+  function syncErr(why) {
+    let b = document.getElementById('syncerr');
+    if (!why) { if (b) b.remove(); return; }
+    if (!b) {
+      b = document.createElement('div'); b.id = 'syncerr';
+      b.style.cssText = 'background:#b4493d;color:#fff;padding:8px 14px;font-size:13.5px;text-align:center';
+      document.body.prepend(b);
+    }
+    b.textContent = `Tes paris ne sont pas enregistrés sur ton compte (${why}) : ils restent sur cet appareil. Nouvel essai automatique.`;
   }
   async function refresh() { // relecture régulière (autre appareil)
     if (!me || busy || document.hidden) return;
@@ -141,5 +174,5 @@ App.backup = (() => {
     return n;
   }
   const who = () => me;
-  return { download, fromFile, dump, sync, who, push };
+  return { download, fromFile, dump, dumpSync, sync, who, push };
 })();
