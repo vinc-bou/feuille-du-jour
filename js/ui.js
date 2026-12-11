@@ -1464,11 +1464,13 @@
       const KIND = { double: 'Double', triple: 'Triple', hard: 'Grosse cote' };
       const rs = r => r === 'won' ? '<b class="res-won">gagné</b>' : r === 'lost' ? '<b class="res-lost">perdu</b>' : r === 'void' ? 'remboursé' : '<span class="res-void">en attente</span>';
       const odd = c => (c.legs || []).reduce((m, l) => m * (l.wx || (l.p > 0 ? 1 / l.p : 1)), 1);
-      html += `<div class="sect"><h3>Combinés ${esc(label)} <span style="color:var(--muted);font-size:14px">${cl.length} · cliquer pour revoir les matchs</span></h3>${cl.map(c => `<details class="hcombo"><summary>
+      // repliée par défaut (une vingtaine de combinés par jour) : un clic sur le titre déplie la liste, un clic sur un combiné ses matchs
+      const cDone = cl.filter(c => c.result === 'won' || c.result === 'lost'), cWon = cDone.filter(c => c.result === 'won').length, cPlayed = cl.filter(c => c.played).length;
+      html += `<details class="sect hcombos"${state.hcOpen ? ' open' : ''}><summary><b>Combinés ${esc(label)}</b> <span style="color:var(--muted);font-size:14px">${cl.length}${cDone.length ? ` · ${cWon}/${cDone.length} gagnés` : ''}${cPlayed ? ` · ${cPlayed} joué${cPlayed > 1 ? 's' : ''}` : ''} · cliquer pour déplier</span></summary>${cl.map(c => `<details class="hcombo"><summary>
           <span class="num" style="color:var(--muted)">${esc(longDate(keyDate(c.day)).replace(/ \d{4}$/, ''))}</span>
           <span><b>${KIND[c.kind] || (c.legs && c.legs.length === 3 ? 'Triple' : 'Double')}</b> · ${(c.legs || []).length} matchs${c.played ? ' · <span style="color:var(--accent)">joué</span>' : ''}</span>
           <span class="n hcx">${t.pct(c.p || 0)}</span><span class="n hcx">≈ ${t.num(odd(c), 2)}</span><span class="n">${rs(c.result)}</span></summary>
-          <div class="legs">${(c.legs || []).map(l => `<div>${esc(App.fr.label(l.matchName || ''))} · <b>${esc(App.fr.label(l.label || ''))}</b> <span style="color:var(--muted)">${t.pct(l.p || 0)}</span>${l.result ? ' · ' + rs(l.result) : ''}</div>`).join('')}</div></details>`).join('')}</div>`;
+          <div class="legs">${(c.legs || []).map(l => `<div>${esc(App.fr.label(l.matchName || ''))} · <b>${esc(App.fr.label(l.label || ''))}</b> <span style="color:var(--muted)">${t.pct(l.p || 0)}</span>${l.result ? ' · ' + rs(l.result) : ''}</div>`).join('')}</div></details>`).join('')}</details>`;
     }
     if (done.length) {
       const byDay = Object.entries(groupBy(done, v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
@@ -2349,6 +2351,8 @@ ${App.compte.html()}
     } catch (e) { /* hors ligne */ } finally { checkingA = false; }
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAnalysis(); });
+  // Historique : la liste des combinés reste ouverte ou fermée quand la page se réaffiche (résultats, direct)
+  document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('hcombos')) state.hcOpen = e.target.open; }, true);
   setInterval(checkAnalysis, 600000);
   (async () => {
     const r = await App.engine.loadRemote();

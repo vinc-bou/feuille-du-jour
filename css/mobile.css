@@ -9,7 +9,12 @@
 
   /* en-tête : bandeau noir (horloge, Nuit) puis recherche et jours, sans flou ni ombre */
   .tape { padding-top: env(safe-area-inset-top); }
-  .tape .ivgreet, .tp-tz { display: none !important; }
+  .tp-tz { display: none !important; }
+  /* « Bonjour » caché faute de place, mais le bouton Rafraîchir reste (seul moyen de recharger l'app installée) */
+  .tape .ivgreet { padding-right: 6px !important; border-right: 0 !important; order: 3; margin-left: 4px; }
+  .tape .ivgreet #greet, .tape .ivgreet #avatar, .tape .ivgreet .mark { display: none !important; }
+  .tape .ivgreet .refresh { display: inline-grid !important; width: 30px !important; height: 30px !important; }
+  .tape .ivgreet .refresh svg { width: 15px; height: 15px; }
   .top { padding: 8px 12px !important; background: var(--panel) !important; border-bottom: 1px solid var(--line) !important; backdrop-filter: none !important; }
   .searchbar input { height: 40px; border-radius: 4px !important; font-size: 16px !important; }
 
