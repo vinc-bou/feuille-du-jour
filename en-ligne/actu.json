@@ -1,6 +1,6 @@
 {
 "day": "20261211",
-"made": 1796973368.5196426,
+"made": 1796973410.7660732,
 "rec": [
 {
 "match_id": "401913224",
@@ -1064,7 +1064,7 @@
 "match_id": "fs15:p0uTdHt2",
 "match": "Nussle F. - Moody S.",
 "kickoff": 1797015600.0,
-"at": 1796973239.5488677,
+"at": 1796973410.7660732,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1075,23 +1075,21 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:zs2Dxgff",
 "match": "Cheung K. W. - Joyce M.",
 "kickoff": 1797016200.0,
-"at": 1796973239.5488677,
+"at": 1796973410.7660732,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1102,23 +1100,21 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_160",
 "match": "Panathinaikos Aktor Athens - Olympiacos Piraeus",
 "kickoff": 1797016500.0,
-"at": 1796973239.5488677,
+"at": 1796973410.7660732,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1126,79 +1122,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:I7fPwuiM",
 "match": "Robertson J. - McLeod R.",
 "kickoff": 1797016800.0,
-"at": 1796973239.5488677,
+"at": 1796973410.7660732,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1209,46 +1148,68 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401884704",
 "match": "Hamburg - Schalke",
 "kickoff": 1797017400.0,
-"at": 1796973239.5488677,
+"at": 1796973410.7660732,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Hamburg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Schalke",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports"
-],
-"other": [],
+"fr": [],
 "sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://www.recklinghaeuser-zeitung.de/schalke-04/hsv-schalke-04-live-free-tv-rtl-livestream-bundesliga-dezember-w1284832-6001474070",
+"https://www.fussballnationalmannschaft.net/bundesliga-kostenlos-rtl-free-tv-hsv-schalke-123330502.html",
+"https://www.90min.de/hsv-vs-schalke-ubertragung-heute-live-im-tv-stream-11-12-2026"
 ],
-"comp": true
+"other": [
+{
+"country": "Germany",
+"ch": "RTL (en clair)"
+},
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga"
+},
+{
+"country": "Germany",
+"ch": "RTL+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_158",
 "match": "Virtus Bologna - Maccabi Rapyd Tel Aviv",
 "kickoff": 1797017400.0,
-"at": 1796973239.5488677,
+"at": 1796973410.7660732,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1256,79 +1217,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:UPS89fQ7",
 "match": "Wilson G. - Selt M.",
 "kickoff": 1797017400.0,
-"at": 1796973239.5488677,
+"at": 1796973410.7660732,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1339,16 +1243,14 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2980,6 +2882,82 @@
 "comp": false,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "fs14:YNWGtuG5",
+"match": "Cullen J. - Morris T.",
+"kickoff": 1797016500.0,
+"at": 1796973410.7660732,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Darts"
+}
+],
+"comp": true,
+"match": true
+}
+},
+{
+"match_id": "fs14:Uq7683N5",
+"match": "Hopp M. - Ritchie G.",
+"kickoff": 1797019200.0,
+"at": 1796973410.7660732,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Darts"
+}
+],
+"sources": [
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:hWF1pNGt",
+"match": "Littler L. - Kist C.",
+"kickoff": 1797022800.0,
+"at": 1796973410.7660732,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Darts"
+}
+],
+"sources": [
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473"
+],
+"comp": true
 }
 }
 ]

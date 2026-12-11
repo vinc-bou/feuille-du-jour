@@ -468,7 +468,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1796973368.5196426
+"stream_at": 1796973410.7660732
 },
 "Australia · NBL": {
 "fr": [],
@@ -1766,7 +1766,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1796973368.5196426
+"stream_at": 1796973410.7660732
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -1809,7 +1809,7 @@
 "https://dicodusport.fr/blog/next-gen-atp-finals-2026-moise-kouame-programme-resultats-direct/"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796973368.5196426
+"stream_at": 1796973410.7660732
 },
 "Snooker · Snooker Shoot-Out": {
 "fr": [
@@ -1827,7 +1827,7 @@
 "https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
 ],
 "at": 1796800470.072405,
-"stream_at": 1796973368.5196426
+"stream_at": 1796973410.7660732
 },
 "Liga F": {
 "fr": [],
@@ -1891,7 +1891,7 @@
 "https://africasoccer.com/?p=573741"
 ],
 "at": 1796886946.0029786,
-"stream_at": 1796973368.5196426
+"stream_at": 1796973410.7660732
 },
 "Ligue Conférence": {
 "fr": [
@@ -2026,6 +2026,22 @@
 "https://au.variety.com/?p=36865"
 ],
 "at": 1796973239.5488677,
-"stream_at": 1796973368.5196426
+"stream_at": 1796973410.7660732
+},
+"Fléchettes · PDC World Championship": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Darts"
+}
+],
+"none": false,
+"sources": [
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473"
+],
+"at": 1796973410.7660732,
+"stream_at": 0
 }
 }
