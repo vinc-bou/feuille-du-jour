@@ -1,6 +1,6 @@
 {
 "day": "20261211",
-"made": 1797002112.6063924,
+"made": 1797002129.9326215,
 "rec": [
 {
 "match_id": "401913224",
@@ -1686,7 +1686,7 @@
 "match_id": "fs15:AsiHu1M9",
 "match": "Taylor Al. - Zetao L.",
 "kickoff": 1797023400.0,
-"at": 1796973239.5488677,
+"at": 1797002129.9326215,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1694,26 +1694,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:C6XEKKY8",
 "match": "Liu H. - Thirapongpaiboon T.",
 "kickoff": 1797024000.0,
-"at": 1796973239.5488677,
+"at": 1797002129.9326215,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1721,26 +1716,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:Ei3Dsuxi",
 "match": "Highfield L. - Murphy S.",
 "kickoff": 1797024600.0,
-"at": 1796973239.5488677,
+"at": 1797002129.9326215,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1748,26 +1738,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
-"HBO Max (streaming)"
+"Eurosport 1"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://programmetv.ouest-france.fr/sport/snooker/snooker-shoot-out-m221552717/snooker-shoot-out-c453358656/",
+"https://tv-sports.fr/snooker-shoot-out-2026-tv-x1181164"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:AurGdHzG",
 "match": "Allston A. - Townley B.",
 "kickoff": 1797027000.0,
-"at": 1796973239.5488677,
+"at": 1797002129.9326215,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1775,32 +1760,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html",
+"https://www.youtube.com/@MODUSSuperSeries"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
+"ch": "Pluto TV (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:I5oOfe5S",
 "match": "Branley R. - Cook L.",
 "kickoff": 1797028200.0,
-"at": 1796973239.5488677,
+"at": 1797002129.9326215,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1808,32 +1792,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html",
+"https://www.youtube.com/@MODUSSuperSeries"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
+"ch": "Pluto TV (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:llxfkZSk",
 "match": "Townley B. - Jackson S.",
 "kickoff": 1797029100.0,
-"at": 1796973239.5488677,
+"at": 1797002129.9326215,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1841,32 +1824,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html",
+"https://www.youtube.com/@MODUSSuperSeries"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
+"ch": "Pluto TV (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:M1z2mDc2",
 "match": "Cook L. - Allston A.",
 "kickoff": 1797030300.0,
-"at": 1796973239.5488677,
+"at": 1797002129.9326215,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1874,32 +1856,31 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html",
+"https://www.youtube.com/@MODUSSuperSeries"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
+"ch": "Pluto TV (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:UR9oePG8",
 "match": "Jackson S. - Branley R.",
 "kickoff": 1797031200.0,
-"at": 1796973239.5488677,
+"at": 1797002129.9326215,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1907,25 +1888,24 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html",
+"https://www.youtube.com/@MODUSSuperSeries"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
+"ch": "Pluto TV (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1948,6 +1928,14 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
 "sources": [
@@ -1981,6 +1969,14 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
 "sources": [
@@ -2296,6 +2292,14 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
 "sources": [
@@ -2329,6 +2333,14 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
 "sources": [
@@ -2362,6 +2374,14 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "MODUS Super Series (YouTube)"
 }
 ],
 "sources": [
