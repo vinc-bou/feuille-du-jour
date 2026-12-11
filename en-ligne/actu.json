@@ -1,6 +1,6 @@
 {
 "day": "20261211",
-"made": 1797002129.9326215,
+"made": 1797002166.546759,
 "rec": [
 {
 "match_id": "401913224",
@@ -1912,7 +1912,7 @@
 "match_id": "fs14:xhDgg3oL",
 "match": "Townley B. - Cook L.",
 "kickoff": 1797032400.0,
-"at": 1796973239.5488677,
+"at": 1797002166.546759,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1920,15 +1920,12 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html",
+"https://www.youtube.com/@MODUSSuperSeries"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV (streaming gratuit)"
@@ -1938,22 +1935,16 @@
 "ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:YNbPms9r",
 "match": "Jackson S. - Allston A.",
 "kickoff": 1797033300.0,
-"at": 1796973239.5488677,
+"at": 1797002166.546759,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1961,15 +1952,12 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html",
+"https://www.youtube.com/@MODUSSuperSeries"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV (streaming gratuit)"
@@ -1979,304 +1967,106 @@
 "ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020511",
 "match": "Flyers - Flames",
 "kickoff": 1797033600.0,
-"at": 1796973239.5488677,
+"at": 1797002166.546759,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.sportsdle.com/nhl/tv-schedule",
+"https://www.sportsmediawatch.com/tv-schedules/nhl-tv-schedule/"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "NBC Sports Philadelphia"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "2026020510",
 "match": "Red Wings - Rangers",
 "kickoff": 1797033600.0,
-"at": 1796973239.5488677,
+"at": 1797002166.546759,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.sportsdle.com/nhl/tv-schedule",
+"https://www.sportsmediawatch.com/tv-schedules/nhl-tv-schedule/"
 ],
 "other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
 {
 "country": "United States",
 "ch": "NHL Network"
 },
 {
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
+"country": "United States",
+"ch": "MSG"
 },
 {
 "country": "United States",
-"ch": "MSG Sports Network"
+"ch": "Detroit SportsNet"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "2026020512",
 "match": "Hurricanes - Islanders",
 "kickoff": 1797033600.0,
-"at": 1796973239.5488677,
+"at": 1797002166.546759,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.sportsdle.com/nhl/tv-schedule",
+"https://www.sportsmediawatch.com/tv-schedules/nhl-tv-schedule/"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
+"ch": "MSG Sportsnet"
 },
 {
 "country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "Hurricanes local TV"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:tl2XoLwe",
 "match": "Branley R. - Townley B.",
 "kickoff": 1797034500.0,
-"at": 1796973239.5488677,
+"at": 1797002166.546759,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2284,15 +2074,12 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html",
+"https://www.youtube.com/@MODUSSuperSeries"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV (streaming gratuit)"
@@ -2302,22 +2089,16 @@
 "ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:YeKvpa87",
 "match": "Cook L. - Jackson S.",
 "kickoff": 1797035400.0,
-"at": 1796973239.5488677,
+"at": 1797002166.546759,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2325,15 +2106,12 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html",
+"https://www.youtube.com/@MODUSSuperSeries"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV (streaming gratuit)"
@@ -2343,15 +2121,9 @@
 "ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
