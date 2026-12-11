@@ -1,6 +1,6 @@
 {
 "day": "20261211",
-"made": 1796973270.03506,
+"made": 1796973278.9518,
 "rec": [
 {
 "match_id": "401913224",
@@ -468,7 +468,7 @@
 "match_id": "187756",
 "match": "Rei Sakamoto - Moise Kouame",
 "kickoff": 1796999400.0,
-"at": 1796973239.5488677,
+"at": 1796973278.9518,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -476,51 +476,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"Eurosport",
 "Tennis TV (streaming)"
 ],
-"other": [
-{
-"country": "Italy",
-"ch": "SuperTennis TV"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis+ / SuperTennix (streaming gratuit)"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis (canal 64, en clair)"
-},
-{
-"country": "Italy",
-"ch": "SuperTennis+ (streaming gratuit)"
-},
-{
-"country": "Italy",
-"ch": "Tennis TV (streaming)"
-}
-],
 "sources": [
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-pierluigi-basile-inaugura-il-torneo-alle-14-00-contro-moise-kouame-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supe",
-"https://www.strettoweb.com/2026/12/next-gen-atp-finals-ci-siamo-dove-vedere-le-partite-in-tv-il-calendario-delle-gare-e-le-curiosita/2191663/",
-"https://sport2u.tv/tennis-next-gen-atp-finals-2026-oggi-a-reggio-calabria-federico-cina-debutta-non-prima-delle-19-30-contro-darwin-blanch-programma-completo-e-dove-vederlo-in-tv-e-streaming-su-supert",
-"https://www.nextgenatpfinals.com/en/tv-schedule",
-"https://cpop.it/notizie/dove-vedere-le-next-gen-atp-finals-oggi-10-dicembre-orari-tv-in-chiaro-e-streaming",
-"https://dicodusport.fr/blog/next-gen-atp-finals-2026-moise-kouame-programme-resultats-direct/"
+"https://www.atptour.com/en/news/kouame-basile-landaluce-schwarzler-next-gen-atp-finals-2026-day-1-preview"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:MJFfXcIE",
 "match": "Day R. - Xu Yi Chen",
 "kickoff": 1796999400.0,
-"at": 1796973239.5488677,
+"at": 1796973278.9518,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -531,23 +501,21 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:WpDZqy2K",
 "match": "Lei P. - Si Jiahui",
 "kickoff": 1797000000.0,
-"at": 1796973239.5488677,
+"at": 1796973278.9518,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -558,23 +526,21 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:lUVgpmog",
 "match": "Leigh H. - Meeks Z.",
 "kickoff": 1797000000.0,
-"at": 1796973239.5488677,
+"at": 1796973278.9518,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -582,34 +548,39 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.advanced-television.com/2026/03/10/pluto-tv-modus-super-series-announce-international-pairs-return/",
+"https://senalnews.com/en/digital/pluto-tv-secures-exclusive-return-of-international-pairs/amp"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401900859",
 "match": "Al Kholood - Al Hilal",
 "kickoff": 1797000600.0,
-"at": 1796973239.5488677,
+"at": 1796973278.9518,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Kholood",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Hilal",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -617,27 +588,28 @@
 "fr": [
 "DAZN"
 ],
+"sources": [
+"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
+"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
+"https://africasoccer.com/?p=573741"
+],
+"comp": true,
 "other": [
 {
 "country": "Saudi Arabia",
 "ch": "Thmanyah (streaming)"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:GK3TYAgJ",
 "match": "Hallworth S. - Bingham S.",
 "kickoff": 1797000600.0,
-"at": 1796973239.5488677,
+"at": 1796973278.9518,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -648,23 +620,21 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:MsU1rRF5",
 "match": "Walker J. - Banks T.",
 "kickoff": 1797000900.0,
-"at": 1796973239.5488677,
+"at": 1796973278.9518,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -672,32 +642,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.advanced-television.com/2026/03/10/pluto-tv-modus-super-series-announce-international-pairs-return/",
+"https://senalnews.com/en/digital/pluto-tv-secures-exclusive-return-of-international-pairs/amp"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:GECJh5ph",
 "match": "Zhang A. - Steadman C.",
 "kickoff": 1797001200.0,
-"at": 1796973239.5488677,
+"at": 1796973278.9518,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -708,16 +672,14 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.tvgids.nl/sport/snooker-shoot-out/lineair",
+"https://www.sportcal.com/?p=145076"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
