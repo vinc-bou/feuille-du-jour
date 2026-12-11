@@ -1,6 +1,6 @@
 {
 "day": "20261211",
-"made": 1796973318.755471,
+"made": 1796973368.5196426,
 "rec": [
 {
 "match_id": "401913224",
@@ -842,7 +842,7 @@
 "match_id": "E2026_156",
 "match": "Dubai Basketball - Besiktas Fuzul Istanbul",
 "kickoff": 1797004800.0,
-"at": 1796973239.5488677,
+"at": 1796973368.5196426,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -850,72 +850,15 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2794,6 +2737,248 @@
 }
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876669",
+"match": "Nancy - Clermont Foot",
+"kickoff": 1797015600.0,
+"at": 1796973368.5196426,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nancy",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Clermont Foot",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN SPORTS MAX 4 à 8 (multiplex sur beIN SPORTS 1)"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5937-programmation-tv-j15-1"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876673",
+"match": "Boulogne - Rodez Aveyron",
+"kickoff": 1797015600.0,
+"at": 1796973368.5196426,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Boulogne",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Rodez Aveyron",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN SPORTS MAX 4 à 8 (multiplex sur beIN SPORTS 1)"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5937-programmation-tv-j15-1"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876672",
+"match": "Guingamp - Dijon FCO",
+"kickoff": 1797015600.0,
+"at": 1796973368.5196426,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Guingamp",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dijon FCO",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN SPORTS MAX 4 à 8 (multiplex sur beIN SPORTS 1)"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5937-programmation-tv-j15-1"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876668",
+"match": "Nantes - Annecy",
+"kickoff": 1797015600.0,
+"at": 1796973368.5196426,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nantes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Annecy",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN SPORTS MAX 4 à 8 (multiplex sur beIN SPORTS 1)"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5937-programmation-tv-j15-1"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876671",
+"match": "Stade Laval - Dunkerque",
+"kickoff": 1797015600.0,
+"at": 1796973368.5196426,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Stade Laval",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dunkerque",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN SPORTS MAX 4 à 8 (multiplex sur beIN SPORTS 1)"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5937-programmation-tv-j15-1"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401902851",
+"match": "Everton  - Arsenal",
+"kickoff": 1797015600.0,
+"at": 1796973368.5196426,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Everton ",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Arsenal",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"WSL YouTube (streaming gratuit)"
+],
+"sources": [
+"https://www.wslfootball.com/news/wsl/where-to-watch-everton-v-arsenal"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Premier League"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Mix"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401902846",
+"match": "Spurs - Charlton",
+"kickoff": 1797015600.0,
+"at": 1796973368.5196426,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Spurs",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Charlton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"WSL YouTube (streaming gratuit)"
+],
+"sources": [
+"https://www.wslfootball.com/news/wsl/where-to-watch-tottenham-v-charlton"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Mix"
+}
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
