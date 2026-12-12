@@ -1643,6 +1643,10 @@
 {
 "country": "Germany",
 "ch": "DAZN (Konferenz)"
+},
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga"
 }
 ],
 "none": false,
@@ -1873,7 +1877,7 @@
 "https://en.ligaf.es/news/derechos_television"
 ],
 "at": 1796800595.0450284,
-"stream_at": 1797059978.5405102
+"stream_at": 1797060009.216765
 },
 "Ligue des champions": {
 "fr": [
@@ -1918,7 +1922,7 @@
 "https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
 ],
 "at": 1796886946.0029786,
-"stream_at": 1797059978.5405102
+"stream_at": 1797060009.216765
 },
 "Ligue Conférence": {
 "fr": [
@@ -2087,6 +2091,6 @@
 "https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
 ],
 "at": 1797059856.5511408,
-"stream_at": 1797059978.5405102
+"stream_at": 1797060009.216765
 }
 }

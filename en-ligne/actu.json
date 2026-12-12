@@ -1,6 +1,6 @@
 {
 "day": "20261212",
-"made": 1797059978.5405102,
+"made": 1797060009.216765,
 "rec": [
 {
 "match_id": "401913222",
@@ -1423,9 +1423,20 @@
 "match_id": "401882770",
 "match": "Málaga - Barcelona",
 "kickoff": 1797096600.0,
-"at": 1797059666.537262,
+"at": 1797060009.216765,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Málaga",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Barcelona",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1434,38 +1445,32 @@
 "DAZN",
 "Disney+"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
-}
-],
 "sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://www.cbnews.fr/node/102623"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401884705",
 "match": "Gladbach - Frankfurt",
 "kickoff": 1797096600.0,
-"at": 1797059666.537262,
+"at": 1797060009.216765,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Gladbach",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Frankfurt",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1473,37 +1478,52 @@
 "fr": [
 "beIN Sports"
 ],
+"sources": [
+"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.dazn.com/de-DE/news/fussball/dazn-oder-sky-wo-laeuft-die-bundesliga-heute-live/oeh4kxeks84u1i3w748z8slr9"
+],
+"comp": true,
 "other": [
 {
 "country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
+"ch": "Sky Sport Bundesliga"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "401875513",
 "match": "Heerenveen - Go Ahead Eagles",
 "kickoff": 1797097500.0,
-"at": 1797059666.537262,
+"at": 1797060009.216765,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Heerenveen",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Go Ahead Eagles",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Heerenveen Go Ahead Eagles zaterdag 12 december live ESPN tv uitzending",
+"livesoccertv Heerenveen Go Ahead Eagles",
+"Heerenveen Go Ahead Eagles where to watch 12 December 2026",
+"Heerenveen Go Ahead Eagles live kijken / onde ver",
+"Heerenveen Go Ahead Eagles TV channel broadcast"
+]
+},
 "tv": {
 "fr": [
 "DAZN",
@@ -4377,7 +4397,7 @@
 "match_id": "401885640",
 "match": "Fleury - Le Havre AC",
 "kickoff": 1797094800.0,
-"at": 1797059978.5405102,
+"at": 1797060009.216765,
 "src": "actu",
 "sides": {
 "h": {
@@ -4393,13 +4413,25 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [
+"YouTube (Arkema Première Ligue)"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://news.footeo.com/2026/12/11/paris-fc-om-feminines-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-darkema-premiere-ligue-19875"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
 },
 {
 "match_id": "401885598",
 "match": "Montpellier - Strasbourg",
 "kickoff": 1797094800.0,
-"at": 1797059978.5405102,
+"at": 1797060009.216765,
 "src": "actu",
 "sides": {
 "h": {
@@ -4415,13 +4447,25 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [
+"YouTube (Arkema Première Ligue)"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://news.footeo.com/2026/12/11/paris-fc-om-feminines-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-darkema-premiere-ligue-19875"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
 },
 {
 "match_id": "401888024",
 "match": "Saint-Malo - Lens",
 "kickoff": 1797094800.0,
-"at": 1797059978.5405102,
+"at": 1797060009.216765,
 "src": "actu",
 "sides": {
 "h": {
@@ -4437,13 +4481,25 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [
+"YouTube (Arkema Première Ligue)"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://news.footeo.com/2026/12/11/paris-fc-om-feminines-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-darkema-premiere-ligue-19875"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
 },
 {
 "match_id": "401885691",
 "match": "Toulouse - PSG",
 "kickoff": 1797094800.0,
-"at": 1797059978.5405102,
+"at": 1797060009.216765,
 "src": "actu",
 "sides": {
 "h": {
@@ -4459,7 +4515,19 @@
 },
 "players": {},
 "notes": [],
-"sources": []
+"sources": [],
+"tv": {
+"fr": [
+"YouTube (Arkema Première Ligue)"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://news.footeo.com/2026/12/11/paris-fc-om-feminines-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-darkema-premiere-ligue-19875"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
 },
 {
 "match_id": "401878742",
@@ -4500,6 +4568,37 @@
 }
 ],
 "match": true
+}
+},
+{
+"match_id": "401885371",
+"match": "Maritimo - Rio Ave",
+"kickoff": 1797098400.0,
+"at": 1797060009.216765,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Maritimo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Rio Ave",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Maritimo Rio Ave 12 dezembro onde ver Sport TV Liga Portugal",
+"livesoccertv Maritimo Rio Ave",
+"Maritimo Rio Ave where to watch 12 December 2026",
+"Maritimo Rio Ave live kijken / onde ver",
+"Maritimo Rio Ave TV channel broadcast"
+]
 }
 }
 ]
