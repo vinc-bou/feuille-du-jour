@@ -1,6 +1,6 @@
 {
 "day": "20261212",
-"made": 1797059941.002988,
+"made": 1797059978.5405102,
 "rec": [
 {
 "match_id": "401913222",
@@ -1330,7 +1330,7 @@
 "match_id": "fs15:WCw4E6Bk",
 "match": "Yulu B. - Williams M.",
 "kickoff": 1797093900.0,
-"at": 1797059666.537262,
+"at": 1797059978.5405102,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1341,69 +1341,32 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401874982",
 "match": "Lecce - Sassuolo",
 "kickoff": 1797094800.0,
-"at": 1797059666.537262,
+"at": 1797059978.5405102,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
-],
-"other": [
-{
-"country": "Italy",
-"ch": "DAZN"
+"sides": {
+"h": {
+"team": "Lecce",
+"out": [],
+"changes": null
 },
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
-}
-],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"a": {
+"team": "Sassuolo",
+"out": [],
+"changes": null
 }
 },
-{
-"match_id": "401878922",
-"match": "La Louvière - Antwerp",
-"kickoff": 1797095700.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1411,41 +1374,49 @@
 "fr": [
 "DAZN"
 ],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://www.fantacalcio.it/news/calcio-italia/10_12_2026/lecce-sassuolo-orario-dove-vedere-tv-streaming-sky-dazn-data-diretta-501635"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878922",
+"match": "La Louvière - Antwerp",
+"kickoff": 1797095700.0,
+"at": 1797059978.5405102,
+"src": "actu",
+"sides": {
+"h": {
+"team": "La Louvière",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Antwerp",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.dazn.com/nl-BE/competition/Competition:229149nh9etuw45zn3a0bw8io",
+"https://www.dazn.com/fr-BE/competition/Competition:229149nh9etuw45zn3a0bw8io"
+],
 "other": [
 {
 "country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
-},
-{
-"country": "Belgium",
-"ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
 "ch": "DAZN Pro League"
-},
-{
-"country": "Belgium",
-"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -4399,6 +4370,135 @@
 "https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html"
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885640",
+"match": "Fleury - Le Havre AC",
+"kickoff": 1797094800.0,
+"at": 1797059978.5405102,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Fleury",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Le Havre AC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401885598",
+"match": "Montpellier - Strasbourg",
+"kickoff": 1797094800.0,
+"at": 1797059978.5405102,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Montpellier",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Strasbourg",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401888024",
+"match": "Saint-Malo - Lens",
+"kickoff": 1797094800.0,
+"at": 1797059978.5405102,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Saint-Malo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lens",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401885691",
+"match": "Toulouse - PSG",
+"kickoff": 1797094800.0,
+"at": 1797059978.5405102,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Toulouse",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "PSG",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
+},
+{
+"match_id": "401878742",
+"match": "Man City - Chelsea",
+"kickoff": 1797096600.0,
+"at": 1797059978.5405102,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Man City",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Chelsea",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Foot"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://www.footmercato.net/programme-tv/angleterre/premier-league",
+"https://chelseafc.com/en/news/article/man-city-vs-chelsea-preview-tv-channel-kick-off-time-and-how-to-watch",
+"https://thesportscast.net/2026/12/07/where-to-watch-manchester-city-vs-chelsea-december-12-2026/"
+],
+"comp": false,
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports"
+}
+],
 "match": true
 }
 }
