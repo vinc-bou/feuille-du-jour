@@ -1,6 +1,6 @@
 {
 "day": "20261212",
-"made": 1797059722.0280814,
+"made": 1797059782.2581048,
 "rec": [
 {
 "match_id": "401913222",
@@ -618,9 +618,20 @@
 "match_id": "401884709",
 "match": "Dortmund - Augsburg",
 "kickoff": 1797085800.0,
-"at": 1797059666.537262,
+"at": 1797059782.2581048,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Dortmund",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Augsburg",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -628,22 +639,44 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
 "sources": [
 "https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga (Einzelspiel)"
+},
+{
+"country": "Germany",
+"ch": "DAZN (Konferenz)"
+}
+],
+"match": true
 }
 },
 {
 "match_id": "401884703",
 "match": "Cologne - RB Leipzig",
 "kickoff": 1797085800.0,
-"at": 1797059666.537262,
+"at": 1797059782.2581048,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Cologne",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "RB Leipzig",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -651,22 +684,44 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
 "sources": [
 "https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga (Einzelspiel)"
+},
+{
+"country": "Germany",
+"ch": "DAZN (Konferenz)"
+}
+],
+"match": true
 }
 },
 {
 "match_id": "401884701",
 "match": "Paderborn - Elversberg",
 "kickoff": 1797085800.0,
-"at": 1797059666.537262,
+"at": 1797059782.2581048,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Paderborn",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Elversberg",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -674,22 +729,44 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
 "sources": [
 "https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga (Einzelspiel)"
+},
+{
+"country": "Germany",
+"ch": "DAZN (Konferenz)"
+}
+],
+"match": true
 }
 },
 {
 "match_id": "401884708",
 "match": "Stuttgart - Union Berlin",
 "kickoff": 1797085800.0,
-"at": 1797059666.537262,
+"at": 1797059782.2581048,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Stuttgart",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Union Berlin",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -697,42 +774,62 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
 "sources": [
 "https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga (Einzelspiel)"
+},
+{
+"country": "Germany",
+"ch": "DAZN (Konferenz)"
+}
+],
+"match": true
 }
 },
 {
 "match_id": "401882431",
 "match": "Madrid CFF - Badalona",
 "kickoff": 1797085800.0,
-"at": 1797059666.537262,
+"at": 1797059782.2581048,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Madrid CFF",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Badalona",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://en.ligaf.es/news/derechos_television"
+],
 "other": [
-{
-"country": "Spain",
-"ch": "DAZN"
-},
 {
 "country": "Spain",
 "ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -766,7 +863,7 @@
 "match_id": "fs14:v7K9mmTk",
 "match": "Rydz C. - Baysal K.",
 "kickoff": 1797085800.0,
-"at": 1797059666.537262,
+"at": 1797059782.2581048,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -774,26 +871,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportinglife.com/darts/news/predicting-the-2027-pdc-world-darts-championship-watch-our-quarter-by-quarter-preview-and-predictions-for-the-ally-pally-showpiece/235957",
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/"
+],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:ANOczlY8",
 "match": "Vafaei H. - Brown J.",
 "kickoff": 1797086700.0,
-"at": 1797059666.537262,
+"at": 1797059782.2581048,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -804,16 +900,12 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -1033,7 +1125,9 @@
 ],
 "sources": [
 "https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/",
+"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://en.ligaf.es/news/derechos_television"
 ],
 "comp": true
 }
@@ -1407,11 +1501,23 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
+"other": [
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga (Einzelspiel)"
+},
+{
+"country": "Germany",
+"ch": "DAZN (Konferenz)"
+}
+],
 "sources": [
 "https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
 "https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://www.maxifoot.fr/football/article-65585.htm",
+"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
 ],
 "comp": true
 }
@@ -1755,7 +1861,9 @@
 ],
 "sources": [
 "https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/",
+"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://en.ligaf.es/news/derechos_television"
 ],
 "comp": true
 }
@@ -3726,6 +3834,37 @@
 ],
 "comp": false,
 "match": true
+}
+},
+{
+"match_id": "401879206",
+"match": "Fulham - Brentford",
+"kickoff": 1797087600.0,
+"at": 1797059782.2581048,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Fulham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Brentford",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Fulham Brentford where to watch 12 December 2026",
+"Premier League Canal+ samedi 12 décembre 2026 Fulham Brentford",
+"livesoccertv Fulham vs Brentford",
+"Fulham Brentford TV Sky Sports TNT Premier League 12 December",
+"sport-flash Fulham Premier League Canal+"
+]
 }
 }
 ]

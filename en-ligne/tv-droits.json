@@ -1635,12 +1635,24 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
+"other": [
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga (Einzelspiel)"
+},
+{
+"country": "Germany",
+"ch": "DAZN (Konferenz)"
+}
+],
 "none": false,
 "sources": [
 "https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
 "https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm"
+"https://www.maxifoot.fr/football/article-65585.htm",
+"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
 ],
 "at": 1795879390.8250365,
 "stream_at": 0
@@ -1856,10 +1868,12 @@
 "none": false,
 "sources": [
 "https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/"
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/",
+"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://en.ligaf.es/news/derechos_television"
 ],
 "at": 1796800595.0450284,
-"stream_at": 1796829301.394739
+"stream_at": 1797059782.2581048
 },
 "Ligue des champions": {
 "fr": [
@@ -1904,7 +1918,7 @@
 "https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
 ],
 "at": 1796886946.0029786,
-"stream_at": 1797059722.0280814
+"stream_at": 1797059782.2581048
 },
 "Ligue Conférence": {
 "fr": [
