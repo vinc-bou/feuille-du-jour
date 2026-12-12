@@ -1,6 +1,6 @@
 {
 "day": "20261212",
-"made": 1797059895.1944711,
+"made": 1797059941.002988,
 "rec": [
 {
 "match_id": "401913222",
@@ -1033,12 +1033,32 @@
 "match_id": "401875516",
 "match": "FC Utrecht - Fortuna",
 "kickoff": 1797089400.0,
-"at": 1797059666.537262,
+"at": 1797059941.002988,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Utrecht",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Fortuna",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"FC Utrecht Fortuna Sittard zaterdag 12 december live zien ESPN Ziggo Sport",
+"utrecht vs fortuna sittard 12 12 2026 apwin",
+"fcupdate FC Utrecht Fortuna 12-12",
+"voetbalwedden FC Utrecht Fortuna Sittard live kijken",
+"FC Utrecht Fortuna Sittard where to watch"
+]
+},
 "tv": {
 "fr": [
 "DAZN",
@@ -1081,31 +1101,38 @@
 "match_id": "401882429",
 "match": "Valencia - Barcelona",
 "kickoff": 1797089400.0,
-"at": 1797059666.537262,
+"at": 1797059941.002988,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Valencia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Barcelona",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://en.ligaf.es/news/derechos_television"
+],
 "other": [
-{
-"country": "Spain",
-"ch": "DAZN"
-},
 {
 "country": "Spain",
 "ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/",
-"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://en.ligaf.es/news/derechos_television"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1139,7 +1166,7 @@
 "match_id": "fs14:hpNYg48C",
 "match": "Nijman W. - van den Herik J.",
 "kickoff": 1797089400.0,
-"at": 1797059666.537262,
+"at": 1797059941.002988,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1147,26 +1174,25 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportinglife.com/darts/news/predicting-the-2027-pdc-world-darts-championship-watch-our-quarter-by-quarter-preview-and-predictions-for-the-ally-pally-showpiece/235957",
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/"
+],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:nsFVgZUb",
 "match": "Nussle F. - Highfield L.",
 "kickoff": 1797090300.0,
-"at": 1797059666.537262,
+"at": 1797059941.002988,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1177,31 +1203,40 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401900858",
 "match": "Al Nassr - Al Shabab",
 "kickoff": 1797091200.0,
-"at": 1797059666.537262,
+"at": 1797059941.002988,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Nassr",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Shabab",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
+"https://www.saff.com.sa/en/news.php?id=3719"
 ],
 "other": [
 {
@@ -1209,15 +1244,9 @@
 "ch": "Thmanyah (streaming)"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1278,7 +1307,7 @@
 "match_id": "fs15:h4qQLlJF",
 "match": "Day R. - Cheung K. W.",
 "kickoff": 1797093000.0,
-"at": 1797059666.537262,
+"at": 1797059941.002988,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1289,16 +1318,12 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -4302,6 +4327,76 @@
 "country": "Portugal",
 "ch": "Sport TV 1"
 }
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888227",
+"match": "Eyupspor - Galatasaray",
+"kickoff": 1797091200.0,
+"at": 1797059941.002988,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Eyupspor",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Galatasaray",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.cumhuriyet.com.tr/spor/eyupspor-galatasaray-maci-ne-zaman-saat-kacta-hangi-kanalda-sifresiz-mi-2564211",
+"https://www.habercitv.com.tr/eyupspor-galatasaray-maci-saat-kacta-hangi-kanalda"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876370",
+"match": "PSG - Paris FC",
+"kickoff": 1797092100.0,
+"at": 1797059941.002988,
+"src": "actu",
+"sides": {
+"h": {
+"team": "PSG",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Paris FC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+ 2"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_6177-",
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html"
 ],
 "comp": false,
 "match": true
