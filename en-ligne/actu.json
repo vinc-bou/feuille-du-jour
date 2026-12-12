@@ -1,6 +1,6 @@
 {
 "day": "20261212",
-"made": 1797059856.5511408,
+"made": 1797059895.1944711,
 "rec": [
 {
 "match_id": "401913222",
@@ -949,7 +949,7 @@
 "match_id": "fs15:StKiPNP7",
 "match": "Kowalski A. - Wells D.",
 "kickoff": 1797087600.0,
-"at": 1797059666.537262,
+"at": 1797059895.1944711,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -960,25 +960,32 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401882767",
 "match": "Villarreal - Rayo",
 "kickoff": 1797088500.0,
-"at": 1797059666.537262,
+"at": 1797059895.1944711,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Villarreal",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Rayo",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -987,29 +994,12 @@
 "DAZN",
 "Disney+"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
-}
-],
 "sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://www.cbnews.fr/node/102623"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -4094,125 +4084,227 @@
 "match_id": "401880097",
 "match": "Charlton - Swansea",
 "kickoff": 1797087600.0,
-"at": 1797059856.5511408,
+"at": 1797059895.1944711,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Charlton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Swansea",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880095",
 "match": "Portsmouth - Birmingham",
 "kickoff": 1797087600.0,
-"at": 1797059856.5511408,
+"at": 1797059895.1944711,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Portsmouth",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Birmingham",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880092",
 "match": "Sheffield Utd - Burnley",
 "kickoff": 1797087600.0,
-"at": 1797059856.5511408,
+"at": 1797059895.1944711,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sheffield Utd",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Burnley",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880090",
 "match": "West Ham - Bristol City",
 "kickoff": 1797087600.0,
-"at": 1797059856.5511408,
+"at": 1797059895.1944711,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "West Ham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bristol City",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880089",
 "match": "Wolves - Millwall",
 "kickoff": 1797087600.0,
-"at": 1797059856.5511408,
+"at": 1797059895.1944711,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Wolves",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Millwall",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401885373",
+"match": "Estoril - Santa Clara",
+"kickoff": 1797089400.0,
+"at": 1797059895.1944711,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Estoril",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Santa Clara",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
 "sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+"https://canoticias.pt/antevisao-14-jornada-liga-portugal-jogos-horarios-arbitros/",
+"https://diadejogo.pt/noticias/estoril-santa-clara-a-que-horas-onde-ver-2026-12-12"
 ],
-"comp": true
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 1"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
