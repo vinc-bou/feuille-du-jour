@@ -1,6 +1,6 @@
 {
 "day": "20261212",
-"made": 1797059666.537262,
+"made": 1797059722.0280814,
 "rec": [
 {
 "match_id": "401913222",
@@ -194,7 +194,7 @@
 "match_id": "401900855",
 "match": "Neom SC - Al Taawoun",
 "kickoff": 1797079200.0,
-"at": 1797059666.537262,
+"at": 1797059722.0280814,
 "src": "actu",
 "sides": {
 "h": {
@@ -212,8 +212,11 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
+"https://www.saff.com.sa/en/news.php?id=3719",
+"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
 ],
 "other": [
 {
@@ -221,14 +224,9 @@
 "ch": "Thmanyah (streaming)"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -391,7 +389,7 @@
 "match_id": "fs15:EJDyT5Qr",
 "match": "Zhang A. - Si X.",
 "kickoff": 1797081300.0,
-"at": 1797059666.537262,
+"at": 1797059722.0280814,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -402,16 +400,12 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -499,44 +493,37 @@
 "match_id": "401874820",
 "match": "Cagliari - Venezia",
 "kickoff": 1797084000.0,
-"at": 1797059666.537262,
+"at": 1797059722.0280814,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Cagliari",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Venezia",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.fantacalcio.it/news/calcio-italia/09_12_2026/cagliari-venezia-orario-dove-vedere-tv-streaming-sky-dazn-data-diretta-501634",
+"https://www.sport-flash.com/sports/football/it/events/serie-a-2026-2027/cagliari-venezia"
 ],
 "other": [
 {
 "country": "Italy",
 "ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -570,7 +557,7 @@
 "match_id": "fs15:6DzRQz1C",
 "match": "Carrington S. - Holt M.",
 "kickoff": 1797084900.0,
-"at": 1797059666.537262,
+"at": 1797059722.0280814,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -581,31 +568,40 @@
 "Eurosport",
 "HBO Max (streaming)"
 ],
-"other": [],
 "sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
+"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
+"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401900861",
 "match": "Al Ettifaq - Al Hazem",
 "kickoff": 1797085500.0,
-"at": 1797059666.537262,
+"at": 1797059722.0280814,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Ettifaq",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Hazem",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
+"https://www.saff.com.sa/en/news.php?id=3719"
 ],
 "other": [
 {
@@ -613,14 +609,9 @@
 "ch": "Thmanyah (streaming)"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1153,7 +1144,8 @@
 "https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
 "https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
 "https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741"
+"https://africasoccer.com/?p=573741",
+"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
 ],
 "comp": true
 }
@@ -3631,6 +3623,109 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401888226",
+"match": "Alanyaspor - Samsunspor",
+"kickoff": 1797080400.0,
+"at": 1797059722.0280814,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Alanyaspor",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Samsunspor",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sporekrani.com/home/match/497167/2026/12/12/alanyaspor-samsunspor-trendyol-super-lig-hangi-kanalda",
+"https://www.haberkenti.com/alanyaspor-samsunspor-maci-saat-kacta-hangi-kanalda-12-aralik-2026"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876667",
+"match": "Pau - St. Étienne",
+"kickoff": 1797080400.0,
+"at": 1797059722.0280814,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Pau",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "St. Étienne",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports 1"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5937-programmation-tv-j15-1",
+"https://www.tv-direct.fr/?p=9017"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876666",
+"match": "Red Star FC  - Grenoble",
+"kickoff": 1797080400.0,
+"at": 1797059722.0280814,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Red Star FC ",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Grenoble",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports 3"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_5937-programmation-tv-j15-1",
+"https://www.tv-direct.fr/?p=9017"
+],
+"comp": false,
+"match": true
 }
 }
 ]
