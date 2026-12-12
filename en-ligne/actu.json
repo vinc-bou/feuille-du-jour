@@ -1,6 +1,6 @@
 {
 "day": "20261212",
-"made": 1797059782.2581048,
+"made": 1797059856.5511408,
 "rec": [
 {
 "match_id": "401913222",
@@ -912,51 +912,37 @@
 "match_id": "401878923",
 "match": "KV Kortrijk - Lommel SK",
 "kickoff": 1797087600.0,
-"at": 1797059666.537262,
+"at": 1797059856.5511408,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "KV Kortrijk",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lommel SK",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.sport-flash.com/sports/football/be/events/jupiler-pro-league-2026-2027/kortrijk-lommel-sk",
+"https://www.dazn.com/nl-BE/competition/Competition:229149nh9etuw45zn3a0bw8io"
 ],
 "other": [
 {
 "country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
-},
-{
-"country": "Belgium",
-"ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
 "ch": "DAZN Pro League"
-},
-{
-"country": "Belgium",
-"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -3840,7 +3826,7 @@
 "match_id": "401879206",
 "match": "Fulham - Brentford",
 "kickoff": 1797087600.0,
-"at": 1797059782.2581048,
+"at": 1797059856.5511408,
 "src": "actu",
 "sides": {
 "h": {
@@ -3857,14 +3843,376 @@
 "players": {},
 "notes": [],
 "sources": [],
+"tv": {
+"fr": [
+"Canal+ Live 10"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://www.footmercato.net/programme-tv/angleterre/premier-league"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878743",
+"match": "Liverpool - Leeds",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Liverpool",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Leeds",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live 2"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://www.footmercato.net/programme-tv/angleterre/premier-league"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878744",
+"match": "Ipswich - Newcastle",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ipswich",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Newcastle",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Foot"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
+"https://www.footmercato.net/programme-tv/angleterre/premier-league"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878313",
+"match": "Dundee Utd - St Mirren",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Dundee Utd",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "St Mirren",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
 "introuvable": {
 "recherches": [
-"Fulham Brentford where to watch 12 December 2026",
-"Premier League Canal+ samedi 12 décembre 2026 Fulham Brentford",
-"livesoccertv Fulham vs Brentford",
-"Fulham Brentford TV Sky Sports TNT Premier League 12 December",
-"sport-flash Fulham Premier League Canal+"
+"Dundee United St Mirren 12 December 2026 live stream TV Scottish Premiership",
+"Scottish Premiership Saturday 12 December 2026 how to watch Sky Sports Premier Sports",
+"spfl tv selections december 2026",
+"livesoccertv Dundee United St Mirren",
+"Dundee United St Mirren not televised blackout 3pm"
 ]
+}
+},
+{
+"match_id": "401878312",
+"match": "Falkirk - Aberdeen",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Falkirk",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Aberdeen",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Falkirk Aberdeen 12 December 2026 live stream TV Scottish Premiership",
+"Scottish Premiership Saturday 12 December 2026 how to watch Sky Sports Premier Sports",
+"spfl tv selections december 2026",
+"livesoccertv Falkirk Aberdeen",
+"Falkirk Aberdeen not televised blackout 3pm"
+]
+}
+},
+{
+"match_id": "401878310",
+"match": "Kilmarnock - Dundee",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kilmarnock",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dundee",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Kilmarnock Dundee 12 December 2026 live stream TV Scottish Premiership",
+"Scottish Premiership Saturday 12 December 2026 how to watch Sky Sports Premier Sports",
+"spfl tv selections december 2026",
+"livesoccertv Kilmarnock Dundee",
+"Kilmarnock Dundee not televised blackout 3pm"
+]
+}
+},
+{
+"match_id": "401880100",
+"match": "Blackburn - Derby",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Blackburn",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Derby",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880098",
+"match": "Cardiff - Southampton",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Cardiff",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Southampton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401880097",
+"match": "Charlton - Swansea",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880095",
+"match": "Portsmouth - Birmingham",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880092",
+"match": "Sheffield Utd - Burnley",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880090",
+"match": "West Ham - Bristol City",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880089",
+"match": "Wolves - Millwall",
+"kickoff": 1797087600.0,
+"at": 1797059856.5511408,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
+"comp": true
 }
 }
 ]
