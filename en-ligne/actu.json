@@ -1,94 +1,61 @@
 {
-"day": "20261212",
-"made": 1797088469.1799595,
+"day": "20261213",
+"made": 1797146048.4796221,
 "rec": [
 {
-"match_id": "401913222",
-"match": "Perth Glory - Melbourne C",
-"kickoff": 1797066000.0,
-"at": 1797059666.537262,
+"match_id": "187766",
+"match": "Min Liu - Aneta Kucmova",
+"kickoff": 1797154200.0,
+"at": 1797146048.4796221,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Perth Glory",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Melbourne C",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/match/4488954/perth-glory-vs-melbourne-city/",
-"https://www.paramountanz.com.au/news/paramount-remains-the-home-of-australian-football/"
-],
-"other": [
-{
-"country": "Australia",
-"ch": "Paramount+ (streaming)"
-},
-{
-"country": "Australia",
-"ch": "10 Streaming (gratuit)"
-}
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401888221",
-"match": "Erzurum - Kasimpasa",
-"kickoff": 1797071400.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Erzurum",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Kasimpasa",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "introuvable": {
 "recherches": [
-"Erzurumspor Kasimpasa livesoccertv",
-"Erzurumspor Kasımpaşa maçı hangi kanalda 12 Aralık",
-"bb erzurumspor kasimpasa 12 12 2026 streams",
-"Erzurum Kasimpasa Süper Lig where to watch",
-"programme TV Süper Lig 12 décembre 2026"
+"Open BLS Limoges 2026 WTA 125 live stream TV Liu Kucmova",
+"wtatennis.com Limoges 125 where to watch",
+"Limoges WTA 125 diffusion TV streaming Tennis Channel WTA TV Eurosport",
+"Min Liu Aneta Kucmova Limoges où regarder",
+"Liu Kucmova Limoges 125Live"
 ]
 }
 },
 {
-"match_id": "401880094",
-"match": "Preston - Boro",
-"kickoff": 1797078600.0,
-"at": 1797059666.537262,
+"match_id": "187765",
+"match": "Liv Boulard - Mina Hodzic",
+"kickoff": 1797159600.0,
+"at": 1797146048.4796221,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Open BLS Limoges 2026 WTA 125 live stream TV",
+"wtatennis.com Limoges 125 where to watch",
+"Limoges WTA 125 diffusion TV streaming Tennis Channel WTA TV Eurosport",
+"Liv Boulard Mina Hodzic Limoges où regarder",
+"Boulard Hodzic Limoges 125Live"
+]
+}
+},
+{
+"match_id": "401888222",
+"match": "Kocaelispor - Genclerbirli",
+"kickoff": 1797157800.0,
+"at": 1797146048.4796221,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Preston",
+"team": "Kocaelispor",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "Boro",
+"team": "Genclerbirli",
 "out": [],
 "changes": null
 }
@@ -99,13 +66,13 @@
 "tv": {
 "fr": [],
 "sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/watch/football-on-sky/competitions/championship"
+"https://www.kocaeligazetesi.com.tr/haber/29325918/kocaelispor-genclerbirligi-maci-ne-zaman-saat-kacta-hangi-kanalda",
+"https://www.aspor.com.tr/spor-toto-super-lig/2026/12/13/kocaelispor-genclerbirligi-maci-saat-kacta-hangi-kanalda"
 ],
 "other": [
 {
-"country": "United Kingdom",
-"ch": "Sky Sports+"
+"country": "Turkey",
+"ch": "beIN Sports 2"
 }
 ],
 "comp": false,
@@ -113,19 +80,19 @@
 }
 },
 {
-"match_id": "401880093",
-"match": "QPR - Watford",
-"kickoff": 1797078600.0,
-"at": 1797059666.537262,
+"match_id": "401875514",
+"match": "PSV - Telstar",
+"kickoff": 1797160500.0,
+"at": 1797146048.4796221,
 "src": "actu",
 "sides": {
 "h": {
-"team": "QPR",
+"team": "PSV",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "Watford",
+"team": "Telstar",
 "out": [],
 "changes": null
 }
@@ -136,13 +103,12 @@
 "tv": {
 "fr": [],
 "sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/watch/football-on-sky/competitions/championship"
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/psv-telstar-13-12-2026"
 ],
 "other": [
 {
-"country": "United Kingdom",
-"ch": "Sky Sports+"
+"country": "Netherlands",
+"ch": "ESPN 1"
 }
 ],
 "comp": false,
@@ -150,19 +116,19 @@
 }
 },
 {
-"match_id": "401880091",
-"match": "Stoke - West Brom",
-"kickoff": 1797078600.0,
-"at": 1797059666.537262,
+"match_id": "401875007",
+"match": "Lazio - AS Roma",
+"kickoff": 1797161400.0,
+"at": 1797146048.4796221,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Stoke",
+"team": "Lazio",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "West Brom",
+"team": "AS Roma",
 "out": [],
 "changes": null
 }
@@ -173,8 +139,45 @@
 "tv": {
 "fr": [],
 "sources": [
-"https://www.live-footballontv.com/live-championship-football-on-tv.html",
-"https://www.skysports.com/watch/football-on-sky/competitions/championship"
+"https://www.netzwelt.de/livestream/fussball/lazio-rom.html",
+"https://www.dazn.com/en-IT/home/dfyxsex12ecj0rmvt3byupa7p0/bykru3ivt2rdq6o4xfpqm3evw"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "DAZN"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401902847",
+"match": "C Palace - Man City",
+"kickoff": 1797163200.0,
+"at": 1797146048.4796221,
+"src": "actu",
+"sides": {
+"h": {
+"team": "C Palace",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Man City",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.mancity.com/news/womens/palace-city-wsl-match-preview-2627-63932232",
+"https://www.cpfc.co.uk/news/information/how-to-watch-palace-women-v-man-city/"
 ],
 "other": [
 {
@@ -191,126 +194,10 @@
 }
 },
 {
-"match_id": "401900855",
-"match": "Neom SC - Al Taawoun",
-"kickoff": 1797079200.0,
-"at": 1797059722.0280814,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Neom SC",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Al Taawoun",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
-],
-"other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401902848",
-"match": "Chelsea  - London City",
-"kickoff": 1797079500.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Chelsea ",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "London City",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"introuvable": {
-"recherches": [
-"Chelsea Women London City Lionesses where to watch",
-"Chelsea Women London City Lionesses Sky Sports 12 December",
-"chelseafc.com how to watch Chelsea London City Lionesses",
-"skysports.com chelsea women fixtures broadcaster",
-"Chelsea London City Lionesses BBC One WSL 12 December"
-]
-}
-},
-{
-"match_id": "401882771",
-"match": "Levante - Alavés",
-"kickoff": 1797080400.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Levante",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Alavés",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"DAZN",
-"Disney+"
-],
-"sources": [
-"https://www.cbnews.fr/node/102623",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-16a-jornada-de-liga-11-12-2026",
-"https://www.sportaragon.com/futbol-aragon/levante-alaves-alineaciones-horario-donde-ver-tv-laliga-easports/20261211184646164446.html"
-],
-"comp": true,
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401913223",
-"match": "Canberra Utd - Wellington",
-"kickoff": 1797055200.0,
-"at": 1797059666.537262,
+"match_id": "401913221",
+"match": "CC Mariners - Brisbane",
+"kickoff": 1797141600.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -332,177 +219,19 @@
 }
 },
 {
-"match_id": "fs14:6yVOvJpI",
-"match": "Williams S. - de Zwaan J.",
-"kickoff": 1797079500.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-}
-],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs15:82vXa7dd",
-"match": "Pullen L. - Burden A.",
-"kickoff": 1797080400.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs15:EJDyT5Qr",
-"match": "Zhang A. - Si X.",
-"kickoff": 1797081300.0,
-"at": 1797059722.0280814,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
-"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:AsVcuzG5",
-"match": "Wilson G. - Liu H.",
-"kickoff": 1797082200.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs14:zBVVfVzG",
-"match": "Menzies C. - Drayton J.",
-"kickoff": 1797082200.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-}
-],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs15:Kz7wmRHE",
-"match": "Robertson J. - Bingham S.",
-"kickoff": 1797083100.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
-],
-"comp": true
-}
-},
-{
-"match_id": "401874820",
-"match": "Cagliari - Venezia",
-"kickoff": 1797084000.0,
-"at": 1797059722.0280814,
+"match_id": "401882432",
+"match": "Granada - Athletic ",
+"kickoff": 1797159600.0,
+"at": 1797146048.4796221,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Cagliari",
+"team": "Granada",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "Venezia",
+"team": "Athletic ",
 "out": [],
 "changes": null
 }
@@ -513,301 +242,38 @@
 "tv": {
 "fr": [],
 "sources": [
-"https://www.fantacalcio.it/news/calcio-italia/09_12_2026/cagliari-venezia-orario-dove-vedere-tv-streaming-sky-dazn-data-diretta-501634",
-"https://www.sport-flash.com/sports/football/it/events/serie-a-2026-2027/cagliari-venezia"
+"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://www.advanced-television.com/2026/08/20/spain-dazn-tve-tv3-secure-liga-f-rights/"
 ],
 "other": [
 {
-"country": "Italy",
+"country": "Spain",
 "ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "DAZN (streaming)"
 }
 ],
 "comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:QZYAUI1m",
-"match": "Zehuang L. - Lines O.",
-"kickoff": 1797084000.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs15:6DzRQz1C",
-"match": "Carrington S. - Holt M.",
-"kickoff": 1797084900.0,
-"at": 1797059722.0280814,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
-"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401900861",
-"match": "Al Ettifaq - Al Hazem",
-"kickoff": 1797085500.0,
-"at": 1797059722.0280814,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Al Ettifaq",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Al Hazem",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.saff.com.sa/en/news.php?id=3719"
-],
-"other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-}
-],
-"comp": true,
 "stream_ok": true,
 "match": true
 }
 },
 {
-"match_id": "401884709",
-"match": "Dortmund - Augsburg",
-"kickoff": 1797085800.0,
-"at": 1797059782.2581048,
+"match_id": "401882430",
+"match": "Real Sociedad - Atlético Madrid",
+"kickoff": 1797159600.0,
+"at": 1797146048.4796221,
 "src": "actu",
 "sides": {
 "h": {
-"team": "Dortmund",
+"team": "Real Sociedad",
 "out": [],
 "changes": null
 },
 "a": {
-"team": "Augsburg",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports"
-],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true,
-"other": [
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401884703",
-"match": "Cologne - RB Leipzig",
-"kickoff": 1797085800.0,
-"at": 1797059782.2581048,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Cologne",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "RB Leipzig",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports"
-],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true,
-"other": [
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401884701",
-"match": "Paderborn - Elversberg",
-"kickoff": 1797085800.0,
-"at": 1797059782.2581048,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Paderborn",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Elversberg",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports"
-],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true,
-"other": [
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401884708",
-"match": "Stuttgart - Union Berlin",
-"kickoff": 1797085800.0,
-"at": 1797059782.2581048,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Stuttgart",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Union Berlin",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports"
-],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true,
-"other": [
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401882431",
-"match": "Madrid CFF - Badalona",
-"kickoff": 1797085800.0,
-"at": 1797059782.2581048,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Madrid CFF",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Badalona",
+"team": "Atlético Madrid",
 "out": [],
 "changes": null
 }
@@ -819,554 +285,30 @@
 "fr": [],
 "sources": [
 "https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://en.ligaf.es/news/derechos_television"
+"https://www.advanced-television.com/2026/08/20/spain-dazn-tve-tv3-secure-liga-f-rights/"
 ],
 "other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
 {
 "country": "Spain",
 "ch": "DAZN (streaming)"
 }
 ],
-"comp": true,
+"comp": false,
 "stream_ok": true,
 "match": true
 }
 },
 {
-"match_id": "fs15:MqHqRqee",
-"match": "Martin I. - O'Sullivan S.",
-"kickoff": 1797085800.0,
-"at": 1797059666.537262,
+"match_id": "401878919",
+"match": "Anderlecht - Royal Charleroi",
+"kickoff": 1797165000.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs14:v7K9mmTk",
-"match": "Rydz C. - Baysal K.",
-"kickoff": 1797085800.0,
-"at": 1797059782.2581048,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.sportinglife.com/darts/news/predicting-the-2027-pdc-world-darts-championship-watch-our-quarter-by-quarter-preview-and-predictions-for-the-ally-pally-showpiece/235957",
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/"
-],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-}
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:ANOczlY8",
-"match": "Vafaei H. - Brown J.",
-"kickoff": 1797086700.0,
-"at": 1797059782.2581048,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
-"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401878923",
-"match": "KV Kortrijk - Lommel SK",
-"kickoff": 1797087600.0,
-"at": 1797059856.5511408,
-"src": "actu",
-"sides": {
-"h": {
-"team": "KV Kortrijk",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Lommel SK",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.sport-flash.com/sports/football/be/events/jupiler-pro-league-2026-2027/kortrijk-lommel-sk",
-"https://www.dazn.com/nl-BE/competition/Competition:229149nh9etuw45zn3a0bw8io"
-],
-"other": [
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-}
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:StKiPNP7",
-"match": "Kowalski A. - Wells D.",
-"kickoff": 1797087600.0,
-"at": 1797059895.1944711,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
-"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401882767",
-"match": "Villarreal - Rayo",
-"kickoff": 1797088500.0,
-"at": 1797059895.1944711,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Villarreal",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Rayo",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"DAZN",
-"Disney+"
-],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://www.cbnews.fr/node/102623"
-],
-"comp": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:2HRksdog",
-"match": "Yuhao L. - Zetao L.",
-"kickoff": 1797088500.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
-],
-"comp": true
-}
-},
-{
-"match_id": "401875516",
-"match": "FC Utrecht - Fortuna",
-"kickoff": 1797089400.0,
-"at": 1797059941.002988,
-"src": "actu",
-"sides": {
-"h": {
-"team": "FC Utrecht",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Fortuna",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"introuvable": {
-"recherches": [
-"FC Utrecht Fortuna Sittard zaterdag 12 december live zien ESPN Ziggo Sport",
-"utrecht vs fortuna sittard 12 12 2026 apwin",
-"fcupdate FC Utrecht Fortuna 12-12",
-"voetbalwedden FC Utrecht Fortuna Sittard live kijken",
-"FC Utrecht Fortuna Sittard where to watch"
-]
-},
-"tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
-],
-"other": [
-{
-"country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 2"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN"
-}
-],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
-}
-},
-{
-"match_id": "401882429",
-"match": "Valencia - Barcelona",
-"kickoff": 1797089400.0,
-"at": 1797059941.002988,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Valencia",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Barcelona",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://en.ligaf.es/news/derechos_television"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "DAZN (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:YaxJSdWa",
-"match": "Carter A. - Si Jiahui",
-"kickoff": 1797089400.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs14:hpNYg48C",
-"match": "Nijman W. - van den Herik J.",
-"kickoff": 1797089400.0,
-"at": 1797059941.002988,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.sportinglife.com/darts/news/predicting-the-2027-pdc-world-darts-championship-watch-our-quarter-by-quarter-preview-and-predictions-for-the-ally-pally-showpiece/235957",
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/"
-],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-}
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:nsFVgZUb",
-"match": "Nussle F. - Highfield L.",
-"kickoff": 1797090300.0,
-"at": 1797059941.002988,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
-"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401900858",
-"match": "Al Nassr - Al Shabab",
-"kickoff": 1797091200.0,
-"at": 1797059941.002988,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Al Nassr",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Al Shabab",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.saff.com.sa/en/news.php?id=3719"
-],
-"other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "fs15:0UnYJSmS",
-"match": "Hill A. - O'Connor J.",
-"kickoff": 1797091200.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs15:ImS5YR2L",
-"match": "Leclercq J. - Brecel L.",
-"kickoff": 1797092100.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"other": [],
-"sources": [
-"https://www.wpbsa.com/how-to-watch-the-taom-shoot-out/",
-"https://snookerhq.com/2026/12/09/2026-snooker-shoot-out/",
-"https://www.worldsnooker.com/tournaments/shoot-out/",
-"https://media.wbdsports.com/post/warner-bros-discovery-extends-rights-to-show-the-world-snooker-t",
-"https://wpbsa.com/?p=112790",
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs15:h4qQLlJF",
-"match": "Day R. - Cheung K. W.",
-"kickoff": 1797093000.0,
-"at": 1797059941.002988,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
-"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "fs15:WCw4E6Bk",
-"match": "Yulu B. - Williams M.",
-"kickoff": 1797093900.0,
-"at": 1797059978.5405102,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Eurosport",
-"HBO Max (streaming)"
-],
-"sources": [
-"https://blog.etoto.pl/snooker-shoot-out-2026-gdzie-ogladac-transmisja-i-stream-online/",
-"https://www.sportcal.com/media/wbd-remains-home-of-world-snooker-tour-events-through-2030-31/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401874982",
-"match": "Lecce - Sassuolo",
-"kickoff": 1797094800.0,
-"at": 1797059978.5405102,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Lecce",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Sassuolo",
-"out": [],
-"changes": null
-}
-},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1374,69 +316,50 @@
 "fr": [
 "DAZN"
 ],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://www.fantacalcio.it/news/calcio-italia/10_12_2026/lecce-sassuolo-orario-dove-vedere-tv-streaming-sky-dazn-data-diretta-501635"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401878922",
-"match": "La Louvière - Antwerp",
-"kickoff": 1797095700.0,
-"at": 1797059978.5405102,
-"src": "actu",
-"sides": {
-"h": {
-"team": "La Louvière",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Antwerp",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.dazn.com/nl-BE/competition/Competition:229149nh9etuw45zn3a0bw8io",
-"https://www.dazn.com/fr-BE/competition/Competition:229149nh9etuw45zn3a0bw8io"
-],
 "other": [
 {
 "country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
 "ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
 }
 ],
-"comp": true,
-"match": true
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"comp": true
 }
 },
 {
-"match_id": "401882770",
-"match": "Málaga - Barcelona",
-"kickoff": 1797096600.0,
-"at": 1797060009.216765,
+"match_id": "401882776",
+"match": "Atlético - Valencia",
+"kickoff": 1797166800.0,
+"at": 1797146037.7046123,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Málaga",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Barcelona",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1445,85 +368,41 @@
 "DAZN",
 "Disney+"
 ],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://www.cbnews.fr/node/102623"
-],
-"comp": true,
-"match": true
-}
-},
-{
-"match_id": "401884705",
-"match": "Gladbach - Frankfurt",
-"kickoff": 1797096600.0,
-"at": 1797060009.216765,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Gladbach",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Frankfurt",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports"
-],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.dazn.com/de-DE/news/fussball/dazn-oder-sky-wo-laeuft-die-bundesliga-heute-live/oeh4kxeks84u1i3w748z8slr9"
-],
-"comp": true,
 "other": [
 {
-"country": "Germany",
-"ch": "Sky Sport Bundesliga"
+"country": "Spain",
+"ch": "M+ LaLiga (Movistar)"
+},
+{
+"country": "Spain",
+"ch": "Movistar LaLiga"
+},
+{
+"country": "Spain",
+"ch": "DAZN"
 }
 ],
-"match": true
+"sources": [
+"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
+"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
+"https://www.cbnews.fr/node/102623",
+"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+],
+"comp": true
 }
 },
 {
-"match_id": "401875513",
-"match": "Heerenveen - Go Ahead Eagles",
-"kickoff": 1797097500.0,
-"at": 1797060009.216765,
+"match_id": "401875518",
+"match": "FC Groningen - Feyenoord",
+"kickoff": 1797168600.0,
+"at": 1797146037.7046123,
 "src": "actu",
-"sides": {
-"h": {
-"team": "Heerenveen",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Go Ahead Eagles",
-"out": [],
-"changes": null
-}
-},
+"sides": {},
 "players": {},
 "notes": [],
 "sources": [],
-"introuvable": {
-"recherches": [
-"Heerenveen Go Ahead Eagles zaterdag 12 december live ESPN tv uitzending",
-"livesoccertv Heerenveen Go Ahead Eagles",
-"Heerenveen Go Ahead Eagles where to watch 12 December 2026",
-"Heerenveen Go Ahead Eagles live kijken / onde ver",
-"Heerenveen Go Ahead Eagles TV channel broadcast"
-]
-},
 "tv": {
 "fr": [
 "DAZN",
@@ -1563,24 +442,395 @@
 }
 },
 {
-"match_id": "187763",
-"match": "Rei Sakamoto - Martin Landaluce",
-"kickoff": 1797098400.0,
-"at": 1797060039.4218445,
+"match_id": "401875512",
+"match": "Willem II - ADO Den Haag",
+"kickoff": 1797168600.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
-"introuvable": {
-"recherches": [
-"Next Gen ATP Finals 2026 Sakamoto Landaluce où regarder Eurosport Tennis TV",
-"Next Gen ATP Finals 2026 where to watch TV channels broadcasters",
-"Next Gen ATP Finals 2026 bet365 how to watch",
-"Advanced Television France ATP Tour beIN Sports Next Gen",
-"Next Gen ATP Finals 2026 SuperTennis Sky Sports"
-]
+"tv": {
+"fr": [
+"DAZN",
+"DAZN (streaming)"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 3"
 },
+{
+"country": "Netherlands",
+"ch": "ESPN app (streaming)"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN 1"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN 2"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.nrmagazine.com/?p=41164",
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
+"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
+"https://eredivisie.nl/competitie/live/",
+"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:CzcdMAUj",
+"match": "Scutt C. - Wilson C.",
+"kickoff": 1797168600.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Darts"
+}
+],
+"sources": [
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
+"https://dave.sport/news/when-does-world-darts-championship-start/",
+"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401874766",
+"match": "Inter Milan - Torino",
+"kickoff": 1797170400.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN",
+"DAZN (streaming)"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "DAZN"
+},
+{
+"country": "Italy",
+"ch": "DAZN 1 (Sky 214, Zona DAZN)"
+},
+{
+"country": "Italy",
+"ch": "DAZN (app et site)"
+},
+{
+"country": "Italy",
+"ch": "DAZN (app)"
+}
+],
+"sources": [
+"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
+"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
+"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
+"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
+"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880096",
+"match": "Lincoln City - Norwich City",
+"kickoff": 1797170400.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401884706",
+"match": "Mainz - Freiburg",
+"kickoff": 1797172200.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga (Einzelspiel)"
+},
+{
+"country": "Germany",
+"ch": "DAZN (Konferenz)"
+},
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga"
+}
+],
+"sources": [
+"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
+"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
+"https://www.maxifoot.fr/football/article-65585.htm",
+"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
+],
+"comp": true
+}
+},
+{
+"match_id": "401878918",
+"match": "Club Brugge - Westerlo",
+"kickoff": 1797174000.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"comp": true
+}
+},
+{
+"match_id": "401882433",
+"match": "Espanyol - Sevilla",
+"kickoff": 1797174000.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "DAZN (streaming)"
+}
+],
+"sources": [
+"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/",
+"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://en.ligaf.es/news/derechos_television"
+],
+"comp": true
+}
+},
+{
+"match_id": "401882774",
+"match": "Deportivo - Athletic",
+"kickoff": 1797174900.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN",
+"Disney+"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "M+ LaLiga (Movistar)"
+},
+{
+"country": "Spain",
+"ch": "Movistar LaLiga"
+},
+{
+"country": "Spain",
+"ch": "DAZN"
+}
+],
+"sources": [
+"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
+"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
+"https://www.cbnews.fr/node/102623",
+"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:ARnjrhiA",
+"match": "Dobey C. - Dekker C.",
+"kickoff": 1797175800.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Darts"
+}
+],
+"sources": [
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
+"https://dave.sport/news/when-does-world-darts-championship-start/",
+"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401875519",
+"match": "AZ Alkmaar - NEC",
+"kickoff": 1797176700.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN",
+"DAZN (streaming)"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "ESPN 3"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN app (streaming)"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN 1"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN 2"
+},
+{
+"country": "Netherlands",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.nrmagazine.com/?p=41164",
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
+"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
+"https://eredivisie.nl/competitie/live/",
+"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
+],
+"comp": true
+}
+},
+{
+"match_id": "187768",
+"match": "Darwin Blanch - Martin Landaluce",
+"kickoff": 1797177600.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
 "tv": {
 "fr": [
 "Eurosport",
@@ -1624,10 +874,10 @@
 }
 },
 {
-"match_id": "2026020515",
-"match": "Blue Jackets - Canadiens",
-"kickoff": 1797098400.0,
-"at": 1797059666.537262,
+"match_id": "401884707",
+"match": "Hoffenheim - Bayern",
+"kickoff": 1797179400.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1635,214 +885,38 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"beIN Sports"
 ],
 "other": [
 {
-"country": "United States",
-"ch": "NESN"
+"country": "Germany",
+"ch": "Sky Sport Bundesliga (Einzelspiel)"
 },
 {
-"country": "USA",
-"ch": "MSG Networks"
+"country": "Germany",
+"ch": "DAZN (Konferenz)"
 },
 {
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"country": "Germany",
+"ch": "Sky Sport Bundesliga"
 }
 ],
 "sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
+"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
+"https://www.maxifoot.fr/football/article-65585.htm",
+"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
 ],
 "comp": true
 }
 },
 {
-"match_id": "2026020514",
-"match": "Bruins - Devils",
-"kickoff": 1797098400.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "fs14:QcT8r1og",
-"match": "Kuivenhoven M. - Sevada A.",
-"kickoff": 1797102900.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-}
-],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
-],
-"comp": true
-}
-},
-{
-"match_id": "401882436",
-"match": "Alavés - Real Madrid",
-"kickoff": 1797103800.0,
-"at": 1797059666.537262,
+"match_id": "401882435",
+"match": "Tenerife - Eibar",
+"kickoff": 1797179400.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1870,32 +944,10 @@
 }
 },
 {
-"match_id": "187762",
-"match": "Darwin Blanch - Jan Kumstat",
-"kickoff": 1797103800.0,
-"at": 1797088469.1799595,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Tennis TV (streaming)"
-],
-"sources": [
-"https://www.atptour.com/en/news/landaluce-blanch-kouame-kumstat-next-gen-atp-finals-2026-day-2-preview"
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401874821",
-"match": "Como - Bologna",
-"kickoff": 1797104700.0,
-"at": 1797059666.537262,
+"match_id": "401874761",
+"match": "Parma - Fiorentina",
+"kickoff": 1797181200.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1936,112 +988,10 @@
 }
 },
 {
-"match_id": "401878921",
-"match": "Waasland-Beveren - Cercle Brugge",
-"kickoff": 1797104700.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"DAZN"
-],
-"other": [
-{
-"country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
-},
-{
-"country": "Belgium",
-"ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-},
-{
-"country": "Belgium",
-"ch": "DAZN"
-}
-],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
-}
-},
-{
-"match_id": "401878920",
-"match": "Zulte-Waregem - Standard Liege",
-"kickoff": 1797104700.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"DAZN"
-],
-"other": [
-{
-"country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
-},
-{
-"country": "Belgium",
-"ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-},
-{
-"country": "Belgium",
-"ch": "DAZN"
-}
-],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
-}
-},
-{
-"match_id": "401882775",
-"match": "Betis - Racing",
-"kickoff": 1797105600.0,
-"at": 1797059666.537262,
+"match_id": "401882768",
+"match": "Real Sociedad - Getafe",
+"kickoff": 1797183000.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2078,10 +1028,276 @@
 }
 },
 {
-"match_id": "401875515",
-"match": "PEC Zwolle - Excelsior",
-"kickoff": 1797105600.0,
-"at": 1797059666.537262,
+"match_id": "401878916",
+"match": "KV Mechelen - Union SG",
+"kickoff": 1797183000.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"comp": true
+}
+},
+{
+"match_id": "401882434",
+"match": " Dux Logroño - Deportivo",
+"kickoff": 1797183000.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Spain",
+"ch": "DAZN"
+},
+{
+"country": "Spain",
+"ch": "DAZN (streaming)"
+}
+],
+"sources": [
+"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/",
+"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
+"https://en.ligaf.es/news/derechos_television"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020527",
+"match": "Hurricanes - Bruins",
+"kickoff": 1797184800.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401878917",
+"match": "KAA Gent - Sint-Truidense",
+"kickoff": 1797185700.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"comp": true
+}
+},
+{
+"match_id": "401884702",
+"match": "Bremen - Leverkusen",
+"kickoff": 1797186600.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga (Einzelspiel)"
+},
+{
+"country": "Germany",
+"ch": "DAZN (Konferenz)"
+},
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga"
+}
+],
+"sources": [
+"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
+"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
+"https://www.maxifoot.fr/football/article-65585.htm",
+"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
+],
+"comp": true
+}
+},
+{
+"match_id": "401875520",
+"match": "Ajax - Cambuur",
+"kickoff": 1797188400.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2126,10 +1342,10 @@
 }
 },
 {
-"match_id": "fs14:AoLov1Cc",
-"match": "Zonneveld N. - Mawson G.",
-"kickoff": 1797105600.0,
-"at": 1797059666.537262,
+"match_id": "fs14:z7y1zJBM",
+"match": "Razma M. - Nebrida P.",
+"kickoff": 1797189300.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2153,10 +1369,10 @@
 }
 },
 {
-"match_id": "2026020517",
-"match": "Wild - Jets",
-"kickoff": 1797107400.0,
-"at": 1797059666.537262,
+"match_id": "401875028",
+"match": "Napoli - Milan",
+"kickoff": 1797191100.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2164,93 +1380,43 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"DAZN",
+"DAZN (streaming)"
 ],
 "other": [
 {
-"country": "United States",
-"ch": "NESN"
+"country": "Italy",
+"ch": "DAZN"
 },
 {
-"country": "USA",
-"ch": "MSG Networks"
+"country": "Italy",
+"ch": "DAZN 1 (Sky 214, Zona DAZN)"
 },
 {
-"country": "United States",
-"ch": "MSG Networks"
+"country": "Italy",
+"ch": "DAZN (app et site)"
 },
 {
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"country": "Italy",
+"ch": "DAZN (app)"
 }
 ],
 "sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
+"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
+"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
+"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
+"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
 ],
 "comp": true
 }
 },
 {
-"match_id": "2026020516",
-"match": "Lightning - Penguins",
-"kickoff": 1797107400.0,
-"at": 1797059666.537262,
+"match_id": "401882769",
+"match": "Real Madrid - Osasuna",
+"kickoff": 1797192000.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2258,35 +1424,71 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"DAZN",
+"Disney+"
 ],
 "other": [
 {
-"country": "United States",
-"ch": "NESN"
+"country": "Spain",
+"ch": "M+ LaLiga (Movistar)"
 },
 {
-"country": "USA",
-"ch": "MSG Networks"
+"country": "Spain",
+"ch": "Movistar LaLiga"
+},
+{
+"country": "Spain",
+"ch": "DAZN"
+}
+],
+"sources": [
+"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
+"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
+"https://www.cbnews.fr/node/102623",
+"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910098",
+"match": "Brooklyn Nets - Boston Celtics",
+"kickoff": 1797192000.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)",
+"beIN Sports 1"
+],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+},
+{
+"country": "Canada",
+"ch": "TSN"
 },
 {
 "country": "United States",
-"ch": "MSG Networks"
+"ch": "NBC Sports Philadelphia"
 },
 {
 "country": "United States",
-"ch": "Altitude Sports"
+"ch": "DAZN"
 },
 {
 "country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
+"ch": "YES"
 },
 {
 "country": "United States",
@@ -2294,57 +1496,25 @@
 },
 {
 "country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "NBA TV"
 }
 ],
 "sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
+"https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
 }
 },
 {
-"match_id": "fs14:MmuxZmEd",
-"match": "Wade J. - Greaves B.",
-"kickoff": 1797109200.0,
-"at": 1797059666.537262,
+"match_id": "fs14:6kSWUdZq",
+"match": "Wenig L. - Pruim V.",
+"kickoff": 1797192000.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2368,10 +1538,10 @@
 }
 },
 {
-"match_id": "401910090",
-"match": "Memphis Grizzlies - Milwaukee Bucks",
-"kickoff": 1797112800.0,
-"at": 1797059666.537262,
+"match_id": "401910099",
+"match": "Oklahoma City Thunder - Toronto Raptors",
+"kickoff": 1797193800.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2426,10 +1596,68 @@
 }
 },
 {
-"match_id": "fs14:SpSNdi63",
-"match": "Clemens G. - Cuming M.",
-"kickoff": 1797112800.0,
-"at": 1797059666.537262,
+"match_id": "401910100",
+"match": "Indiana Pacers - Detroit Pistons",
+"kickoff": 1797199200.0,
+"at": 1797146037.7046123,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"Prime Video",
+"NBA League Pass (streaming)",
+"beIN Sports 1"
+],
+"other": [
+{
+"country": "International",
+"ch": "NBA League Pass (streaming)"
+},
+{
+"country": "Canada",
+"ch": "TSN"
+},
+{
+"country": "United States",
+"ch": "NBC Sports Philadelphia"
+},
+{
+"country": "United States",
+"ch": "DAZN"
+},
+{
+"country": "United States",
+"ch": "YES"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "NBA TV"
+}
+],
+"sources": [
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
+"https://www.cbnews.fr/node/102891",
+"https://sports.justwatch.com/fr/basket/nba",
+"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
+"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
+"https://www.nba.com/fr/league-pass-purchase"
+],
+"comp": true
+}
+},
+{
+"match_id": "fs14:vqvMNuSG",
+"match": "Anderson G. - van der Velde J.",
+"kickoff": 1797199200.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2453,10 +1681,10 @@
 }
 },
 {
-"match_id": "401910091",
-"match": "Washington Wizards - Charlotte Hornets",
-"kickoff": 1797120000.0,
-"at": 1797059666.537262,
+"match_id": "401910101",
+"match": "Chicago Bulls - Houston Rockets",
+"kickoff": 1797202800.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2511,10 +1739,10 @@
 }
 },
 {
-"match_id": "2026020519",
-"match": "Maple Leafs - Golden Knights",
-"kickoff": 1797120000.0,
-"at": 1797059666.537262,
+"match_id": "2026020528",
+"match": "Rangers - Blue Jackets",
+"kickoff": 1797202800.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2605,386 +1833,10 @@
 }
 },
 {
-"match_id": "2026020518",
-"match": "Sabres - Ducks",
-"kickoff": 1797120000.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020522",
-"match": "Blackhawks - Mammoth",
-"kickoff": 1797120000.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020521",
-"match": "Red Wings - Panthers",
-"kickoff": 1797120000.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020520",
-"match": "Senators - Oilers",
-"kickoff": 1797120000.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "401910092",
-"match": "Philadelphia 76ers - Orlando Magic",
-"kickoff": 1797121800.0,
-"at": 1797059666.537262,
+"match_id": "401910102",
+"match": "San Antonio Spurs - LA Clippers",
+"kickoff": 1797206400.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3039,68 +1891,10 @@
 }
 },
 {
-"match_id": "401910093",
-"match": "Cleveland Cavaliers - Golden State Warriors",
-"kickoff": 1797123600.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020523",
-"match": "Stars - Blues",
-"kickoff": 1797123600.0,
-"at": 1797059666.537262,
+"match_id": "2026020529",
+"match": "Maple Leafs - Ducks",
+"kickoff": 1797206400.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3191,126 +1985,10 @@
 }
 },
 {
-"match_id": "401910094",
-"match": "Miami Heat - New York Knicks",
-"kickoff": 1797125400.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "401910095",
-"match": "Phoenix Suns - Minnesota Timberwolves",
-"kickoff": 1797127200.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020524",
-"match": "Avalanche - Capitals",
-"kickoff": 1797127200.0,
-"at": 1797059666.537262,
+"match_id": "2026020530",
+"match": "Blues - Lightning",
+"kickoff": 1797210000.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3401,10 +2079,10 @@
 }
 },
 {
-"match_id": "401910096",
-"match": "Utah Jazz - Denver Nuggets",
-"kickoff": 1797129000.0,
-"at": 1797059666.537262,
+"match_id": "401910103",
+"match": "Sacramento Kings - New Orleans Pelicans",
+"kickoff": 1797213600.0,
+"at": 1797146037.7046123,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3456,1229 +2134,6 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
-}
-},
-{
-"match_id": "401910097",
-"match": "Portland Trail Blazers - Atlanta Hawks",
-"kickoff": 1797130800.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
-],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020525",
-"match": "Kings - Canucks",
-"kickoff": 1797130800.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "2026020526",
-"match": "Kraken - Predators",
-"kickoff": 1797130800.0,
-"at": 1797059666.537262,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
-],
-"other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-}
-],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
-}
-},
-{
-"match_id": "401888226",
-"match": "Alanyaspor - Samsunspor",
-"kickoff": 1797080400.0,
-"at": 1797059722.0280814,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Alanyaspor",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Samsunspor",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.sporekrani.com/home/match/497167/2026/12/12/alanyaspor-samsunspor-trendyol-super-lig-hangi-kanalda",
-"https://www.haberkenti.com/alanyaspor-samsunspor-maci-saat-kacta-hangi-kanalda-12-aralik-2026"
-],
-"other": [
-{
-"country": "Turkey",
-"ch": "beIN Sports 1"
-}
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401876667",
-"match": "Pau - St. Étienne",
-"kickoff": 1797080400.0,
-"at": 1797059722.0280814,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Pau",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "St. Étienne",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports 1"
-],
-"sources": [
-"https://ligue1.com/fr/articles/l1_article_5937-programmation-tv-j15-1",
-"https://www.tv-direct.fr/?p=9017"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401876666",
-"match": "Red Star FC  - Grenoble",
-"kickoff": 1797080400.0,
-"at": 1797059722.0280814,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Red Star FC ",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Grenoble",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports 3"
-],
-"sources": [
-"https://ligue1.com/fr/articles/l1_article_5937-programmation-tv-j15-1",
-"https://www.tv-direct.fr/?p=9017"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401879206",
-"match": "Fulham - Brentford",
-"kickoff": 1797087600.0,
-"at": 1797059856.5511408,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Fulham",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Brentford",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+ Live 10"
-],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://www.footmercato.net/programme-tv/angleterre/premier-league"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401878743",
-"match": "Liverpool - Leeds",
-"kickoff": 1797087600.0,
-"at": 1797059856.5511408,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Liverpool",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Leeds",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+ Live 2"
-],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://www.footmercato.net/programme-tv/angleterre/premier-league"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401878744",
-"match": "Ipswich - Newcastle",
-"kickoff": 1797087600.0,
-"at": 1797059856.5511408,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Ipswich",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Newcastle",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+ Foot"
-],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://www.footmercato.net/programme-tv/angleterre/premier-league"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401878313",
-"match": "Dundee Utd - St Mirren",
-"kickoff": 1797087600.0,
-"at": 1797059856.5511408,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Dundee Utd",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "St Mirren",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"introuvable": {
-"recherches": [
-"Dundee United St Mirren 12 December 2026 live stream TV Scottish Premiership",
-"Scottish Premiership Saturday 12 December 2026 how to watch Sky Sports Premier Sports",
-"spfl tv selections december 2026",
-"livesoccertv Dundee United St Mirren",
-"Dundee United St Mirren not televised blackout 3pm"
-]
-}
-},
-{
-"match_id": "401878312",
-"match": "Falkirk - Aberdeen",
-"kickoff": 1797087600.0,
-"at": 1797059856.5511408,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Falkirk",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Aberdeen",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"introuvable": {
-"recherches": [
-"Falkirk Aberdeen 12 December 2026 live stream TV Scottish Premiership",
-"Scottish Premiership Saturday 12 December 2026 how to watch Sky Sports Premier Sports",
-"spfl tv selections december 2026",
-"livesoccertv Falkirk Aberdeen",
-"Falkirk Aberdeen not televised blackout 3pm"
-]
-}
-},
-{
-"match_id": "401878310",
-"match": "Kilmarnock - Dundee",
-"kickoff": 1797087600.0,
-"at": 1797059856.5511408,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Kilmarnock",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Dundee",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"introuvable": {
-"recherches": [
-"Kilmarnock Dundee 12 December 2026 live stream TV Scottish Premiership",
-"Scottish Premiership Saturday 12 December 2026 how to watch Sky Sports Premier Sports",
-"spfl tv selections december 2026",
-"livesoccertv Kilmarnock Dundee",
-"Kilmarnock Dundee not televised blackout 3pm"
-]
-}
-},
-{
-"match_id": "401880100",
-"match": "Blackburn - Derby",
-"kickoff": 1797087600.0,
-"at": 1797059856.5511408,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Blackburn",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Derby",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"other": [
-{
-"country": "United States",
-"ch": "Paramount+ (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401880098",
-"match": "Cardiff - Southampton",
-"kickoff": 1797087600.0,
-"at": 1797059856.5511408,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Cardiff",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Southampton",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"other": [
-{
-"country": "United States",
-"ch": "Paramount+ (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401880097",
-"match": "Charlton - Swansea",
-"kickoff": 1797087600.0,
-"at": 1797059895.1944711,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Charlton",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Swansea",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"other": [
-{
-"country": "United States",
-"ch": "Paramount+ (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401880095",
-"match": "Portsmouth - Birmingham",
-"kickoff": 1797087600.0,
-"at": 1797059895.1944711,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Portsmouth",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Birmingham",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"other": [
-{
-"country": "United States",
-"ch": "Paramount+ (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401880092",
-"match": "Sheffield Utd - Burnley",
-"kickoff": 1797087600.0,
-"at": 1797059895.1944711,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Sheffield Utd",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Burnley",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"other": [
-{
-"country": "United States",
-"ch": "Paramount+ (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401880090",
-"match": "West Ham - Bristol City",
-"kickoff": 1797087600.0,
-"at": 1797059895.1944711,
-"src": "actu",
-"sides": {
-"h": {
-"team": "West Ham",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Bristol City",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"other": [
-{
-"country": "United States",
-"ch": "Paramount+ (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401880089",
-"match": "Wolves - Millwall",
-"kickoff": 1797087600.0,
-"at": 1797059895.1944711,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Wolves",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Millwall",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"other": [
-{
-"country": "United States",
-"ch": "Paramount+ (streaming)"
-}
-],
-"comp": true,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401885373",
-"match": "Estoril - Santa Clara",
-"kickoff": 1797089400.0,
-"at": 1797059895.1944711,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Estoril",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Santa Clara",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://canoticias.pt/antevisao-14-jornada-liga-portugal-jogos-horarios-arbitros/",
-"https://diadejogo.pt/noticias/estoril-santa-clara-a-que-horas-onde-ver-2026-12-12"
-],
-"other": [
-{
-"country": "Portugal",
-"ch": "Sport TV 1"
-}
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401888227",
-"match": "Eyupspor - Galatasaray",
-"kickoff": 1797091200.0,
-"at": 1797059941.002988,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Eyupspor",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Galatasaray",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [],
-"sources": [
-"https://www.cumhuriyet.com.tr/spor/eyupspor-galatasaray-maci-ne-zaman-saat-kacta-hangi-kanalda-sifresiz-mi-2564211",
-"https://www.habercitv.com.tr/eyupspor-galatasaray-maci-saat-kacta-hangi-kanalda"
-],
-"other": [
-{
-"country": "Turkey",
-"ch": "beIN Sports 1"
-}
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401876370",
-"match": "PSG - Paris FC",
-"kickoff": 1797092100.0,
-"at": 1797059941.002988,
-"src": "actu",
-"sides": {
-"h": {
-"team": "PSG",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Paris FC",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Ligue 1+ 2"
-],
-"sources": [
-"https://ligue1.com/fr/articles/l1_article_6177-",
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401885640",
-"match": "Fleury - Le Havre AC",
-"kickoff": 1797094800.0,
-"at": 1797060009.216765,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Fleury",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Le Havre AC",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"YouTube (Arkema Première Ligue)"
-],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://news.footeo.com/2026/12/11/paris-fc-om-feminines-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-darkema-premiere-ligue-19875"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401885598",
-"match": "Montpellier - Strasbourg",
-"kickoff": 1797094800.0,
-"at": 1797060009.216765,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Montpellier",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Strasbourg",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"YouTube (Arkema Première Ligue)"
-],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://news.footeo.com/2026/12/11/paris-fc-om-feminines-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-darkema-premiere-ligue-19875"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401888024",
-"match": "Saint-Malo - Lens",
-"kickoff": 1797094800.0,
-"at": 1797060009.216765,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Saint-Malo",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Lens",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"YouTube (Arkema Première Ligue)"
-],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://news.footeo.com/2026/12/11/paris-fc-om-feminines-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-darkema-premiere-ligue-19875"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401885691",
-"match": "Toulouse - PSG",
-"kickoff": 1797094800.0,
-"at": 1797060009.216765,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Toulouse",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "PSG",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"YouTube (Arkema Première Ligue)"
-],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://news.footeo.com/2026/12/11/paris-fc-om-feminines-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-darkema-premiere-ligue-19875"
-],
-"comp": false,
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401878742",
-"match": "Man City - Chelsea",
-"kickoff": 1797096600.0,
-"at": 1797059978.5405102,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Man City",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Chelsea",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+ Foot"
-],
-"sources": [
-"https://madeinfoot.ouest-france.fr/infos/article-foot-ce-soir-le-programme-tv-complet-des-matchs-du-jour-12-12-2026-548876.html",
-"https://www.footmercato.net/programme-tv/angleterre/premier-league",
-"https://chelseafc.com/en/news/article/man-city-vs-chelsea-preview-tv-channel-kick-off-time-and-how-to-watch",
-"https://thesportscast.net/2026/12/07/where-to-watch-manchester-city-vs-chelsea-december-12-2026/"
-],
-"comp": false,
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports"
-}
-],
-"match": true
-}
-},
-{
-"match_id": "401885371",
-"match": "Maritimo - Rio Ave",
-"kickoff": 1797098400.0,
-"at": 1797060009.216765,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Maritimo",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Rio Ave",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"introuvable": {
-"recherches": [
-"Maritimo Rio Ave 12 dezembro onde ver Sport TV Liga Portugal",
-"livesoccertv Maritimo Rio Ave",
-"Maritimo Rio Ave where to watch 12 December 2026",
-"Maritimo Rio Ave live kijken / onde ver",
-"Maritimo Rio Ave TV channel broadcast"
-]
-}
-},
-{
-"match_id": "401876670",
-"match": "Metz - Reims",
-"kickoff": 1797102000.0,
-"at": 1797088469.1799595,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Metz",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Reims",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports 2"
-],
-"sources": [
-"https://www.livefoot.fr/direct/ligue-2-france/match-metz-vs-reims-49843913",
-"https://www.programmetv-foot.fr/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401876376",
-"match": "Angers - Strasbourg",
-"kickoff": 1797104700.0,
-"at": 1797088469.1799595,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Angers",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Strasbourg",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Ligue 1+",
-"DAZN"
-],
-"sources": [
-"https://www.programmetv-foot.fr/",
-"https://www.matchaujourdhui.fr/"
-],
-"comp": false,
-"match": true
-}
-},
-{
-"match_id": "401876374",
-"match": "Brest - Troyes",
-"kickoff": 1797104700.0,
-"at": 1797088469.1799595,
-"src": "actu",
-"sides": {
-"h": {
-"team": "Brest",
-"out": [],
-"changes": null
-},
-"a": {
-"team": "Troyes",
-"out": [],
-"changes": null
-}
-},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Ligue 1+",
-"DAZN"
-],
-"sources": [
-"https://www.programmetv-foot.fr/",
-"https://www.matchaujourdhui.fr/"
-],
-"comp": false,
-"match": true
 }
 }
 ]
