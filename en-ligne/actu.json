@@ -1,6 +1,6 @@
 {
 "day": "20261213",
-"made": 1797146637.9315264,
+"made": 1797174871.1612031,
 "rec": [
 {
 "match_id": "187766",
@@ -1032,106 +1032,62 @@
 "match_id": "2026020527",
 "match": "Hurricanes - Bruins",
 "kickoff": 1797184800.0,
-"at": 1797146037.7046123,
+"at": 1797174871.1612031,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.directv.com/sports-info/watch/hockey/nhl/boston-bruins-vs-carolina-hurricanes-2026-12-13-786656051pn0qyh",
+"https://www.sportsmediawatch.com/tv-schedules/nhl-tv-schedule/boston-bruins/"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
+"ch": "NESN PLUS"
 },
 {
 "country": "United States",
 "ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401878917",
 "match": "KAA Gent - Sint-Truidense",
 "kickoff": 1797185700.0,
-"at": 1797146037.7046123,
+"at": 1797174871.1612031,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "KAA Gent",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sint-Truidense",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"KAA Gent Sint-Truiden 13 december 2026 waar kijken DAZN Pickx",
+"Gent Sint-Truiden 13/12/2026 DAZN Pro League",
+"Gent STVV Sporza Pickx 13 december",
+"KAA Gent Sint-Truidense where to watch",
+"Pro League speeldag 14 tv-gids 13 december 2026"
+]
+},
 "tv": {
 "fr": [
 "DAZN"
@@ -1177,87 +1133,78 @@
 "match_id": "401884702",
 "match": "Bremen - Leverkusen",
 "kickoff": 1797186600.0,
-"at": 1797146037.7046123,
+"at": 1797174871.1612031,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Bremen",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Leverkusen",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports"
+"fr": [],
+"sources": [
+"https://www.netzwelt.de/livestream/fussball/werder-bremen.html",
+"https://www.livesoccertv.com/fr/match/4694192/bayer-leverkusen-vs-werder-bremen/"
 ],
 "other": [
 {
 "country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
-},
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga"
+"ch": "DAZN 1"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401875520",
 "match": "Ajax - Cambuur",
 "kickoff": 1797188400.0,
-"at": 1797146037.7046123,
+"at": 1797174871.1612031,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Ajax",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Cambuur",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-cambuur-13-12-2026"
 ],
 "other": [
-{
-"country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
 {
 "country": "Netherlands",
 "ch": "ESPN 1"
 },
 {
 "country": "Netherlands",
-"ch": "ESPN 2"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN"
+"ch": "ESPN app (streaming)"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3100,6 +3047,99 @@
 "NFL dimanche 13 décembre 2026 programme TV France beIN Sports La Chaîne L'Équipe (résultat : seul Bengals-Chiefs listé)",
 "programmetv.ouest-france.fr NFL 13 décembre 2026",
 "tv-sports.fr football américain programme du jour"
+]
+}
+},
+{
+"match_id": "401879207",
+"match": "C Palace - Man Utd",
+"kickoff": 1797188400.0,
+"at": 1797174871.1612031,
+"src": "actu",
+"sides": {
+"h": {
+"team": "C Palace",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Man Utd",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Foot"
+],
+"sources": [
+"https://www.livesoccertv.com/fr/match/4554456/crystal-palace-vs-manchester-united/",
+"https://www.sport-flash.com/sports/football/fr/events/premier-league-2026-2027/crystal-palace-manchester-united"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873113",
+"match": "Washington Commanders - Houston Texans",
+"kickoff": 1797184800.0,
+"at": 1797174871.1612031,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"NFL Canal+ dimanche 13 décembre 2026 Commanders Texans chaîne",
+"NFL week 15 December 13 2026 TV channel France streaming",
+"tv-sports.fr football américain programme",
+"programmetv.ouest-france.fr NFL 13 décembre 2026",
+"NFL on Canal+ France 2026 Commanders Texans"
+]
+}
+},
+{
+"match_id": "usf:nfl:401873115",
+"match": "Carolina Panthers - New Orleans Saints",
+"kickoff": 1797184800.0,
+"at": 1797174871.1612031,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"NFL Canal+ dimanche 13 décembre 2026 Panthers Saints chaîne",
+"NFL week 15 December 13 2026 TV channel France streaming",
+"tv-sports.fr football américain programme",
+"programmetv.ouest-france.fr NFL 13 décembre 2026",
+"NFL Panthers Saints France diffusion"
+]
+}
+},
+{
+"match_id": "usf:nfl:401873116",
+"match": "Baltimore Ravens - Tampa Bay Buccaneers",
+"kickoff": 1797184800.0,
+"at": 1797174871.1612031,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"NFL Canal+ dimanche 13 décembre 2026 Ravens Buccaneers chaîne",
+"NFL week 15 December 13 2026 TV channel France streaming",
+"tv-sports.fr football américain programme",
+"programmetv.ouest-france.fr NFL 13 décembre 2026",
+"NFL Ravens Buccaneers France diffusion"
 ]
 }
 }
