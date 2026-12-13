@@ -1,12 +1,12 @@
 {
 "day": "20261213",
-"made": 1797146117.833466,
+"made": 1797146234.810633,
 "rec": [
 {
 "match_id": "187766",
 "match": "Min Liu - Aneta Kucmova",
 "kickoff": 1797154200.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -26,7 +26,7 @@
 "match_id": "187765",
 "match": "Liv Boulard - Mina Hodzic",
 "kickoff": 1797159600.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -46,7 +46,7 @@
 "match_id": "401888222",
 "match": "Kocaelispor - Genclerbirli",
 "kickoff": 1797157800.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -83,7 +83,7 @@
 "match_id": "401875514",
 "match": "PSV - Telstar",
 "kickoff": 1797160500.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -101,17 +101,21 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"DAZN"
+],
 "sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026",
 "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/psv-telstar-13-12-2026"
 ],
+"comp": false,
 "other": [
 {
 "country": "Netherlands",
 "ch": "ESPN 1"
 }
 ],
-"comp": false,
 "match": true
 }
 },
@@ -119,7 +123,7 @@
 "match_id": "401875007",
 "match": "Lazio - AS Roma",
 "kickoff": 1797161400.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -137,18 +141,22 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"DAZN"
+],
 "sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026",
 "https://www.netzwelt.de/livestream/fussball/lazio-rom.html",
 "https://www.dazn.com/en-IT/home/dfyxsex12ecj0rmvt3byupa7p0/bykru3ivt2rdq6o4xfpqm3evw"
 ],
+"comp": false,
 "other": [
 {
 "country": "Germany",
 "ch": "DAZN"
 }
 ],
-"comp": false,
 "match": true
 }
 },
@@ -156,7 +164,7 @@
 "match_id": "401902847",
 "match": "C Palace - Man City",
 "kickoff": 1797163200.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -222,7 +230,7 @@
 "match_id": "401882432",
 "match": "Granada - Athletic ",
 "kickoff": 1797159600.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -264,7 +272,7 @@
 "match_id": "401882430",
 "match": "Real Sociedad - Atlético Madrid",
 "kickoff": 1797159600.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -306,7 +314,7 @@
 "match_id": "401878919",
 "match": "Anderlecht - Royal Charleroi",
 "kickoff": 1797165000.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -324,18 +332,22 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"DAZN"
+],
 "sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026",
 "https://www.sport-flash.com/sports/football/be/events/jupiler-pro-league-2026-2027/anderlecht-charleroi",
 "https://www.dazn.com/fr-BE/home/7u6h7e1wc7fzcc2ey3ibupx2c"
 ],
+"comp": false,
 "other": [
 {
 "country": "Belgium",
 "ch": "DAZN"
 }
 ],
-"comp": false,
 "match": true
 }
 },
@@ -343,7 +355,7 @@
 "match_id": "401882776",
 "match": "Atlético - Valencia",
 "kickoff": 1797166800.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -361,19 +373,24 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"DAZN",
+"Disney+"
+],
 "sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026",
 "https://www.eldebate.com/deportes/futbol/la-liga/20261211/atletico-madrid-valencia-horario-donde-ver-tv-jornada-16-laliga-ea-sports_490762.html",
 "https://atletimedia.com/atletico-de-madrid-valencia-horario-canal-de-tv-y-donde-ver-online-la-jornada-16-de-laliga-2026-27/",
 "https://www.eurosport.es/futbol/la-liga/2026-2027/atletico-de-madrid-valencia-jornada-16-temporada-2026-2027-partido-laliga-enlace-como-ver-television-online-streaming-plan-hbo-max-dazn-suscripcion-ho"
 ],
+"comp": false,
 "other": [
 {
 "country": "Spain",
 "ch": "DAZN"
 }
 ],
-"comp": false,
 "match": true
 }
 },
@@ -381,7 +398,7 @@
 "match_id": "401875518",
 "match": "FC Groningen - Feyenoord",
 "kickoff": 1797168600.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -399,17 +416,21 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"DAZN"
+],
 "sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026",
 "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/fc-groningen-feyenoord-13-12-2026"
 ],
+"comp": false,
 "other": [
 {
 "country": "Netherlands",
 "ch": "ESPN 2"
 }
 ],
-"comp": false,
 "match": true
 }
 },
@@ -417,7 +438,7 @@
 "match_id": "401875512",
 "match": "Willem II - ADO Den Haag",
 "kickoff": 1797168600.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -453,7 +474,7 @@
 "match_id": "fs14:CzcdMAUj",
 "match": "Scutt C. - Wilson C.",
 "kickoff": 1797168600.0,
-"at": 1797146037.7046123,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -461,36 +482,52 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.thestatszone.com/connor-scutt-vs-carl-wilson-preview-prediction-2026-27-pdc-world-darts-championship-first-round-249539",
+"https://goal.com/en/news/watch-live-stream-pdc-world-darts-championship/blt0da3e518772e7549"
+],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401874766",
 "match": "Inter Milan - Torino",
 "kickoff": 1797170400.0,
-"at": 1797146037.7046123,
+"at": 1797146234.810633,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Inter Milan",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Torino",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"DAZN",
-"DAZN (streaming)"
+"DAZN"
 ],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026",
+"https://www.inter.it/it/notizie/inter-torino-dove-vederla-tv-serie-a-2026-27",
+"https://www.fantacalcio.it/news/calcio-italia/11_12_2026/inter-torino-orario-dove-vedere-tv-streaming-sky-dazn-data-diretta-501637"
+],
+"comp": false,
 "other": [
 {
 "country": "Italy",
@@ -498,51 +535,52 @@
 },
 {
 "country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
 "ch": "DAZN (app)"
+},
+{
+"country": "Italy",
+"ch": "YouTube Inter (pré-match)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880096",
 "match": "Lincoln City - Norwich City",
 "kickoff": 1797170400.0,
-"at": 1797146037.7046123,
+"at": 1797146234.810633,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Lincoln City",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Norwich City",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.live-footballontv.com/live-championship-football-on-tv.html",
+"https://www.match-table.com/match/lincoln-city-vs-norwich-city-2026-12-13"
+],
 "other": [
 {
-"country": "United States",
-"ch": "Paramount+ (streaming)"
+"country": "United Kingdom",
+"ch": "Sky Sports+"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2100,7 +2138,7 @@
 "match_id": "401902850",
 "match": "Man Utd - Brighton",
 "kickoff": 1797163200.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -2142,7 +2180,7 @@
 "match_id": "187764",
 "match": "Ekaterina Kazionova - Aneta Laboutkova",
 "kickoff": 1797165000.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2162,7 +2200,7 @@
 "match_id": "401888225",
 "match": "Caykur Rizespor - Istanbul BB",
 "kickoff": 1797166800.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -2199,7 +2237,7 @@
 "match_id": "401888224",
 "match": "Goztepe - Konyaspor",
 "kickoff": 1797166800.0,
-"at": 1797146117.833466,
+"at": 1797146234.810633,
 "src": "actu",
 "sides": {
 "h": {
@@ -2229,6 +2267,204 @@
 }
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876372",
+"match": "Lorient - Lille",
+"kickoff": 1797170400.0,
+"at": 1797146234.810633,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lorient",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lille",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878746",
+"match": "Arsenal - Bournemouth",
+"kickoff": 1797170400.0,
+"at": 1797146234.810633,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Arsenal",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bournemouth",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live 1"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026",
+"https://www.goal.com/en-gb/news/watch-arsenal-vs-bournemouth-premier-league-game-live-stream-tv-channel-start-time/bltb38f67f646923f28",
+"https://www.101greatgoals.com/?p=217979"
+],
+"comp": false,
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Premier League"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401878745",
+"match": "Brighton - Everton",
+"kickoff": 1797170400.0,
+"at": 1797146234.810633,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Brighton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Everton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live 2"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026",
+"https://www.101greatgoals.com/?p=217979",
+"https://www.sport-flash.com/sports/football/uk/calendar/2026-12-13"
+],
+"comp": false,
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401878741",
+"match": "Sunderland - Nottm Forest",
+"kickoff": 1797170400.0,
+"at": 1797146234.810633,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sunderland",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Nottm Forest",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live 3"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-13-12-2026-548990.html",
+"https://www.programmefoot.com/dimanche-13-decembre-2026",
+"https://www.101greatgoals.com/?p=217979",
+"https://www.sport-flash.com/sports/football/uk/calendar/2026-12-13"
+],
+"comp": false,
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports"
+}
+],
+"match": true
+}
+},
+{
+"match_id": "401902849",
+"match": "Birmingham - Liverpool ",
+"kickoff": 1797170400.0,
+"at": 1797146234.810633,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Birmingham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Liverpool ",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.liverpoolfc.com/news/live-youtube-watch-birmingham-city-v-liverpool-wsl",
+"https://www.live-footballontv.com/liverpool-women-on-tv.html"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "WSL YouTube (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
