@@ -2072,7 +2072,9 @@
 "https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
 "https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
 "https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html"
+"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
 ],
 "at": 1796973410.7660732,
 "stream_at": 0
@@ -2092,5 +2094,21 @@
 ],
 "at": 1797059856.5511408,
 "stream_at": 1797088469.1799595
+},
+"Eliteserien": {
+"fr": [],
+"other": [
+{
+"country": "Norway",
+"ch": "TV 2"
+}
+],
+"none": false,
+"sources": [
+"https://kommunikasjon.ntb.no/pressemelding/18869358/enighet-om-ny-medieavtale",
+"https://www.sportcal.com/news/norwegian-soccer-rights-value-up-in-new-five-year-domestic-deals/"
+],
+"at": 1797146387.6680572,
+"stream_at": 0
 }
 }
