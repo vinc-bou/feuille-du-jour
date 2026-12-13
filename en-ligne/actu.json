@@ -1,6 +1,6 @@
 {
 "day": "20261213",
-"made": 1797174969.1073172,
+"made": 1797174986.59629,
 "rec": [
 {
 "match_id": "187766",
@@ -1829,12 +1829,21 @@
 "match_id": "2026020529",
 "match": "Maple Leafs - Ducks",
 "kickoff": 1797206400.0,
-"at": 1797146037.7046123,
+"at": 1797174986.59629,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Maple Leafs Ducks December 13 2026 TV channel Sportsnet TSN Bally",
+"directv Maple Leafs Ducks Dec 13 2026",
+"nhl.com national TV schedule week of December 2026",
+"Maple Leafs Ducks 14 décembre 2026 DAZN NHL",
+"sportsmediawatch Maple Leafs Ducks TV schedule"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1923,12 +1932,21 @@
 "match_id": "2026020530",
 "match": "Blues - Lightning",
 "kickoff": 1797210000.0,
-"at": 1797146037.7046123,
+"at": 1797174986.59629,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Blues Lightning December 13 2026 TV channel Sportsnet TSN Bally",
+"directv Blues Lightning Dec 13 2026",
+"nhl.com national TV schedule week of December 2026",
+"Blues Lightning 14 décembre 2026 DAZN NHL",
+"sportsmediawatch Blues Lightning TV schedule"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -2017,12 +2035,21 @@
 "match_id": "401910103",
 "match": "Sacramento Kings - New Orleans Pelicans",
 "kickoff": 1797213600.0,
-"at": 1797146037.7046123,
+"at": 1797174986.59629,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Kings Pelicans December 13 2026 TV channel NBA League Pass",
+"sport-flash NBA 13 décembre 2026 (403)",
+"nba.com how to watch games 2026-27 season",
+"Kings Pelicans diffusion France beIN Sports",
+"Sacramento Kings New Orleans Pelicans where to watch Dec 13 2026"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -3367,6 +3394,32 @@
 {
 "country": "United States",
 "ch": "FOX"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873122",
+"match": "Green Bay Packers - Buffalo Bills",
+"kickoff": 1797211200.0,
+"at": 1797174986.59629,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://programminginsider.com/nfl-2026-regular-season-week-14-tv-and-announcer-schedule/",
+"https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NBC"
 }
 ],
 "comp": false,
