@@ -1,6 +1,6 @@
 {
 "day": "20261213",
-"made": 1797174871.1612031,
+"made": 1797174931.0762458,
 "rec": [
 {
 "match_id": "187766",
@@ -1211,7 +1211,7 @@
 "match_id": "fs14:z7y1zJBM",
 "match": "Razma M. - Nebrida P.",
 "kickoff": 1797189300.0,
-"at": 1797146037.7046123,
+"at": 1797174931.0762458,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1219,37 +1219,46 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.flashscore.nl/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.thestatszone.com/lukas-wenig-vs-vicky-pruim-preview-prediction-2026-27-pdc-world-darts-championship-first-round-249563"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "Sky Sports Darts"
+"ch": "Sky Sports Main Event"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401875028",
 "match": "Napoli - Milan",
 "kickoff": 1797191100.0,
-"at": 1797146037.7046123,
+"at": 1797174931.0762458,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Napoli",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Milan",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.fantacalcio.it/news/calcio-italia/11_12_2026/napoli-milan-orario-e-dove-vederla-in-tv-e-streaming-501912",
+"https://www.diretta.it/news/calcio-serie-a-napoli-milan-dove-vedere-la-partita-probabili-formazioni-e-quote/WvgQr55L/"
 ],
 "other": [
 {
@@ -1258,38 +1267,44 @@
 },
 {
 "country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
+"ch": "DAZN (app, streaming)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401882769",
 "match": "Real Madrid - Osasuna",
 "kickoff": 1797192000.0,
-"at": 1797146037.7046123,
+"at": 1797174931.0762458,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Real Madrid",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Osasuna",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Real Madrid Osasuna 13 diciembre 2026 dónde ver DAZN Movistar",
+"Real Madrid Osasuna domingo 13 diciembre 21:00 DAZN LaLiga TV",
+"Real Madrid Osasuna 13 décembre 2026 DAZN Disney+ diffusion",
+"flashscore.es Real Madrid Osasuna dónde ver (une seule source)",
+"Real Madrid Osasuna where to watch December 2026"
+]
+},
 "tv": {
 "fr": [
 "DAZN",
@@ -1324,12 +1339,21 @@
 "match_id": "401910098",
 "match": "Brooklyn Nets - Boston Celtics",
 "kickoff": 1797192000.0,
-"at": 1797146037.7046123,
+"at": 1797174931.0762458,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Nets Celtics December 13 2026 TV channel NBA League Pass France beIN",
+"sport-flash NBA 13 décembre 2026 (page bloquée 403)",
+"nba.com how to watch games 2026-27 season",
+"Brooklyn Nets Boston Celtics diffusion France beIN Sports",
+"Nets Celtics where to watch Dec 13 2026"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -1382,7 +1406,7 @@
 "match_id": "fs14:6kSWUdZq",
 "match": "Wenig L. - Pruim V.",
 "kickoff": 1797192000.0,
-"at": 1797146037.7046123,
+"at": 1797174931.0762458,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1390,33 +1414,39 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.flashscore.nl/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.thestatszone.com/lukas-wenig-vs-vicky-pruim-preview-prediction-2026-27-pdc-world-darts-championship-first-round-249563"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "Sky Sports Darts"
+"ch": "Sky Sports Main Event"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401910099",
 "match": "Oklahoma City Thunder - Toronto Raptors",
 "kickoff": 1797193800.0,
-"at": 1797146037.7046123,
+"at": 1797174931.0762458,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Thunder Raptors December 13 2026 TV channel NBA League Pass France beIN",
+"sport-flash NBA 13 décembre 2026 (page bloquée 403)",
+"nba.com how to watch games 2026-27 season",
+"Oklahoma City Thunder Toronto Raptors diffusion France beIN Sports",
+"Thunder Raptors where to watch Dec 13 2026"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -3141,6 +3171,77 @@
 "programmetv.ouest-france.fr NFL 13 décembre 2026",
 "NFL Ravens Buccaneers France diffusion"
 ]
+}
+},
+{
+"match_id": "401876368",
+"match": "Lyon - Marseille",
+"kickoff": 1797191100.0,
+"at": 1797174931.0762458,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lyon",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Marseille",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Ligue 1+",
+"DAZN"
+],
+"sources": [
+"https://ligue1.com/fr/articles/l1_article_6178-",
+"https://www.livefoot.fr/direct/ligue-1-france/match-olympique-lyonnais-vs-olympique-marseille-a9e82d21"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885369",
+"match": "FC Porto - Estrela",
+"kickoff": 1797193800.0,
+"at": 1797174931.0762458,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Porto",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Estrela",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.flashscore.pt/noticias/futebol-liga-portugal-betclic-fc-porto-estrela-da-amadora-onde-ver-antevisao-onzes-provaveis-e-odds/zTykteM7/",
+"https://www.sport-flash.com/sports/football/pt/events/liga-portugal-2026-2027/porto-estrela-da-amadora"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 1"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
