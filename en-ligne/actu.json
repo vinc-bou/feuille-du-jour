@@ -1,6 +1,6 @@
 {
 "day": "20261213",
-"made": 1797174931.0762458,
+"made": 1797174969.1073172,
 "rec": [
 {
 "match_id": "187766",
@@ -1499,12 +1499,21 @@
 "match_id": "401910100",
 "match": "Indiana Pacers - Detroit Pistons",
 "kickoff": 1797199200.0,
-"at": 1797146037.7046123,
+"at": 1797174969.1073172,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Pacers Pistons December 13 2026 TV channel NBA League Pass",
+"sport-flash NBA 13 décembre 2026 (403)",
+"nba.com how to watch games 2026-27 season",
+"Pacers Pistons diffusion France beIN Sports",
+"Pacers Pistons where to watch Dec 13 2026"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -1557,7 +1566,7 @@
 "match_id": "fs14:vqvMNuSG",
 "match": "Anderson G. - van der Velde J.",
 "kickoff": 1797199200.0,
-"at": 1797146037.7046123,
+"at": 1797174969.1073172,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1565,33 +1574,39 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.flashscore.nl/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.thestatszone.com/gary-anderson-vs-jurjen-van-der-velde-preview-prediction-2026-27-pdc-world-darts-championship-first-round-249575"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "Sky Sports Darts"
+"ch": "Sky Sports Main Event"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401910101",
 "match": "Chicago Bulls - Houston Rockets",
 "kickoff": 1797202800.0,
-"at": 1797146037.7046123,
+"at": 1797174969.1073172,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Bulls Rockets December 13 2026 TV channel NBA League Pass",
+"sport-flash NBA 13 décembre 2026 (403)",
+"nba.com how to watch games 2026-27 season",
+"Bulls Rockets diffusion France beIN Sports",
+"Bulls Rockets where to watch Dec 13 2026"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -1644,12 +1659,21 @@
 "match_id": "2026020528",
 "match": "Rangers - Blue Jackets",
 "kickoff": 1797202800.0,
-"at": 1797146037.7046123,
+"at": 1797174969.1073172,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Rangers Blue Jackets December 13 2026 TV channel ESPN+ MSG",
+"directv Rangers Blue Jackets Dec 13 2026",
+"nhl.com bluejackets tv-broadcast",
+"Rangers Blue Jackets 13 décembre 2026 DAZN NHL",
+"sportbusy Blue Jackets Rangers 2026-12-13"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1738,12 +1762,21 @@
 "match_id": "401910102",
 "match": "San Antonio Spurs - LA Clippers",
 "kickoff": 1797206400.0,
-"at": 1797146037.7046123,
+"at": 1797174969.1073172,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Spurs Clippers December 13 2026 TV channel NBA League Pass",
+"sport-flash NBA 13 décembre 2026 (403)",
+"nba.com how to watch games 2026-27 season",
+"Spurs Clippers diffusion France beIN Sports",
+"Spurs Clippers where to watch Dec 13 2026"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -3117,60 +3150,78 @@
 "match_id": "usf:nfl:401873113",
 "match": "Washington Commanders - Houston Texans",
 "kickoff": 1797184800.0,
-"at": 1797174871.1612031,
+"at": 1797174969.1073172,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
-"introuvable": {
-"recherches": [
-"NFL Canal+ dimanche 13 décembre 2026 Commanders Texans chaîne",
-"NFL week 15 December 13 2026 TV channel France streaming",
-"tv-sports.fr football américain programme",
-"programmetv.ouest-france.fr NFL 13 décembre 2026",
-"NFL on Canal+ France 2026 Commanders Texans"
-]
+"tv": {
+"fr": [],
+"sources": [
+"https://programminginsider.com/nfl-2026-regular-season-week-14-tv-and-announcer-schedule/",
+"https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "usf:nfl:401873115",
 "match": "Carolina Panthers - New Orleans Saints",
 "kickoff": 1797184800.0,
-"at": 1797174871.1612031,
+"at": 1797174969.1073172,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
-"introuvable": {
-"recherches": [
-"NFL Canal+ dimanche 13 décembre 2026 Panthers Saints chaîne",
-"NFL week 15 December 13 2026 TV channel France streaming",
-"tv-sports.fr football américain programme",
-"programmetv.ouest-france.fr NFL 13 décembre 2026",
-"NFL Panthers Saints France diffusion"
-]
+"tv": {
+"fr": [],
+"sources": [
+"https://programminginsider.com/nfl-2026-regular-season-week-14-tv-and-announcer-schedule/",
+"https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "usf:nfl:401873116",
 "match": "Baltimore Ravens - Tampa Bay Buccaneers",
 "kickoff": 1797184800.0,
-"at": 1797174871.1612031,
+"at": 1797174969.1073172,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
-"introuvable": {
-"recherches": [
-"NFL Canal+ dimanche 13 décembre 2026 Ravens Buccaneers chaîne",
-"NFL week 15 December 13 2026 TV channel France streaming",
-"tv-sports.fr football américain programme",
-"programmetv.ouest-france.fr NFL 13 décembre 2026",
-"NFL Ravens Buccaneers France diffusion"
-]
+"tv": {
+"fr": [],
+"sources": [
+"https://programminginsider.com/nfl-2026-regular-season-week-14-tv-and-announcer-schedule/",
+"https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+}
+],
+"comp": false,
+"match": true
 }
 },
 {
@@ -3238,6 +3289,84 @@
 {
 "country": "Portugal",
 "ch": "Sport TV 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873118",
+"match": "Las Vegas Raiders - Los Angeles Chargers",
+"kickoff": 1797195900.0,
+"at": 1797174969.1073172,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://programminginsider.com/nfl-2026-regular-season-week-14-tv-and-announcer-schedule/",
+"https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873120",
+"match": "San Francisco 49ers - Los Angeles Rams",
+"kickoff": 1797197100.0,
+"at": 1797174969.1073172,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://programminginsider.com/nfl-2026-regular-season-week-14-tv-and-announcer-schedule/",
+"https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873121",
+"match": "Seattle Seahawks - New York Giants",
+"kickoff": 1797197100.0,
+"at": 1797174969.1073172,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://programminginsider.com/nfl-2026-regular-season-week-14-tv-and-announcer-schedule/",
+"https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
 }
 ],
 "comp": false,
