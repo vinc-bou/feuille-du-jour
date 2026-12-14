@@ -1,6 +1,6 @@
 {
 "day": "20261214",
-"made": 1797232638.4664824,
+"made": 1797232651.3595936,
 "rec": [
 {
 "match_id": "fs14:Spx7qOem",
@@ -1409,12 +1409,21 @@
 "match_id": "2026020534",
 "match": "Avalanche - Mammoth",
 "kickoff": 1797300000.0,
-"at": 1797232638.4664824,
+"at": 1797232651.3595936,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Avalanche Mammoth 14 December 2026 TV channel",
+"Mammoth at Avalanche December 14 2026 ALT Utah16 Mammoth+ how to watch",
+"hockey.com 2026020534 broadcast",
+"Utah Mammoth TV schedule Utah16 Mammoth+",
+"Avalanche Mammoth Canada broadcaster Sportsnet TSN December 14 2026"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1529,94 +1538,31 @@
 "match_id": "2026020535",
 "match": "Sharks - Canucks",
 "kickoff": 1797303600.0,
-"at": 1797232638.4664824,
+"at": 1797232651.3595936,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.hockey.com/nhl/scores/2026020535",
+"https://www.sportsmediawatch.com/tv-schedules/nhl-tv-schedule/vancouver-canucks/"
 ],
 "other": [
 {
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
+"country": "Canada",
+"ch": "Sportsnet+ (SN+)"
 },
 {
 "country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "Sportsnet+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
