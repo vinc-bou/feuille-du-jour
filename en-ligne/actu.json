@@ -1,6 +1,6 @@
 {
 "day": "20261214",
-"made": 1797232446.987044,
+"made": 1797232487.1567478,
 "rec": [
 {
 "match_id": "fs14:Spx7qOem",
@@ -613,51 +613,64 @@
 "match_id": "401875032",
 "match": "Atalanta - Genoa",
 "kickoff": 1797269400.0,
-"at": 1797232428.888201,
+"at": 1797232487.1567478,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Atalanta",
+"out": [
+{
+"pn": "Franck Kessié",
+"st": "Incertain",
+"share": 0.0628,
+"raison": "récupération",
+"pos": "M",
+"start": 0.43
+}
+],
+"changes": null
+},
+"a": {
+"team": "Genoa",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Franck Kessié": "Incertain"
+},
+"notes": [
+"15e journée de Serie A : Atalanta (Sarri) reçoit le Genoa (De Rossi) ; Kessié est incertain, Pasalic prévu en cas de forfait."
+],
+"sources": [
+"https://www.fantamaster.it/probabili-formazioni-atalanta-genoa-15-giornata-seriea-2026-2027/"
+],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.sportintvoggi.it/calcio/atalanta-genoa-dove-vederla-tv-streaming-serie-a-domani/13/12/2026/",
+"https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr"
 ],
 "other": [
 {
 "country": "Italy",
-"ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
+"ch": "DAZN 1 (Sky 214)"
 },
 {
 "country": "Italy",
 "ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:QVdY3z25",
 "match": "Allen M. - O'Donnell M.",
 "kickoff": 1797274800.0,
-"at": 1797232428.888201,
+"at": 1797232487.1567478,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -665,6 +678,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -675,18 +692,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:OnnvdsSb",
 "match": "Lei P. - Yang G.",
 "kickoff": 1797274800.0,
-"at": 1797232428.888201,
+"at": 1797232487.1567478,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -694,6 +709,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -704,18 +723,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:A3pnfLdB",
 "match": "Robertson N. - Pengcheng Y.",
 "kickoff": 1797274800.0,
-"at": 1797232428.888201,
+"at": 1797232487.1567478,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -723,6 +740,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -733,18 +754,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:ITmfhaRN",
 "match": "Vafaei H. - Moody S.",
 "kickoff": 1797274800.0,
-"at": 1797232428.888201,
+"at": 1797232487.1567478,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -752,6 +771,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -762,11 +785,9 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2184,6 +2205,105 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "187591",
+"match": "Aneta Laboutkova - Lisa Pigato",
+"kickoff": 1797265800.0,
+"at": 1797232487.1567478,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/1072/limoges-125/2026",
+"https://www.wtatennis.com/where-to-watch-tennis"
+],
+"other": [
+{
+"country": "International",
+"ch": "WTA 125 Live / WTA Unlocked (streaming 2 courts)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "187602",
+"match": "Aneta Kucmova - Berfu Cengiz",
+"kickoff": 1797271200.0,
+"at": 1797232487.1567478,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.wtatennis.com/tournaments/1072/limoges-125/2026",
+"https://www.wtatennis.com/where-to-watch-tennis"
+],
+"other": [
+{
+"country": "International",
+"ch": "WTA 125 Live / WTA Unlocked (streaming 2 courts)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401888228",
+"match": "Gaziantep - Besiktas",
+"kickoff": 1797267600.0,
+"at": 1797232487.1567478,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Gaziantep",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Besiktas",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Gaziantep FK (17e, 8 pts) reçoit Beşiktaş (4e, 29 pts) lors de la 15e journée de Süper Lig ; Gaziantep cherche à mettre fin à sa série sans victoire à domicile."
+],
+"sources": [
+"https://www.hurriyet.com.tr/sporarena/gaziantep-fk-besiktas-maci-ne-zaman-saat-kacta-hangi-kanalda-43413375"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.hurriyet.com.tr/sporarena/gaziantep-fk-besiktas-maci-ne-zaman-saat-kacta-hangi-kanalda-43413375",
+"https://nirvanahaber.com/haber/gaziantep-fk-besiktas-maci-ne-zaman-muhtemel-11-leri-ve-yayin-bilgileri-belli-oldu"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+},
+{
+"country": "Turkey",
+"ch": "TOD (streaming)"
+}
+],
+"comp": false,
 "match": true
 }
 }
