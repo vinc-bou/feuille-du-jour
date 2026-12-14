@@ -1091,6 +1091,10 @@
   const MART = { GOAL: 0.01, FIRST_MIN: 1.05, MAXN: 4, MINODD: 1.40, MAXODD: 99, GAP: 2.5 * 3600000 }; // cotes et nombre de paris : Réglages (martCfg)
   const martOdds = () => MART.MAXODD < 50 ? `cote entre ${t.num(MART.MINODD, 2)} et ${t.num(MART.MAXODD, 2)}` : `cote ≥ ${t.num(MART.MINODD, 2)}`;
   const martCfg = c => { if (c) { MART.MINODD = c.min; MART.MAXODD = c.max; MART.MAXN = c.n; } };
+  // « Ma martingale » (mes paris, mise calculée) : réglages à part (Réglages > Ma martingale)
+  const MM = { GOAL: 0.01, MAXN: 4, CARRY: true, MAXSTAKE: 1 };
+  let mmSave = Promise.resolve();
+  const mmCfg = c => { if (c) { MM.GOAL = (c.goal || 1) / 100; MM.MAXN = c.n || 4; MM.CARRY = c.carry !== 0; MM.MAXSTAKE = (c.max || 100) / 100; } };
   function martWallet(allBets) {
     const ok = v => v.type === 'B' && v.bet && (v.mart || !v.extra) && !v.manual && !v.src && (v.bet.conf || 0) >= 0.7 && estOdd(v) >= MART.FIRST_MIN - 1e-9 && estOdd(v) <= MART.MAXODD + 1e-9;
     const days = Object.entries(groupBy(allBets.filter(ok), v => v.day)).sort((a, b) => a[0].localeCompare(b[0]));
@@ -1147,15 +1151,15 @@
     const CARRY_T0 = Date.parse('2026-12-06T18:40:00+01:00');
     days.forEach(([day, l], i) => {
       if (!i) curve.push([keyDate(day).getTime() - 1, bank]);
-      const start = bank, goal = r2(start * MART.GOAL), prev = carry;
+      const start = bank, goal = r2(start * MM.GOAL), prev = MM.CARRY ? carry : 0;
       let g = 0, losses = 0, n = 0, end = '', pending = 0, nouv = false;
       l.sort((a, b) => a.bet.ts - b.bet.ts || (a.savedAt || 0) - (b.savedAt || 0)).forEach(v => {
         const odd = estOdd(v), avail = Math.max(0, start + g);
-        const out = end === 'ok' || n >= MART.MAXN; // objectif déjà atteint ou série épuisée : mise 0, sauf mise indiquée
+        const out = end === 'ok' || n >= MM.MAXN; // objectif déjà atteint ou série épuisée : mise 0, sauf mise indiquée
         const old = (v.savedAt || 0) < CARRY_T0;
         if (!old) nouv = true;
         const due = old ? losses : Math.max(0, prev - g); // pertes d'avant + pertes du jour (moins les gains du jour)
-        const calc = out || odd <= 1 ? 0 : r2(Math.min((goal + due) / (odd - 1), avail));
+        const calc = out || odd <= 1 ? 0 : r2(Math.min((goal + due) / (odd - 1), avail, MM.MAXSTAKE < 1 ? start * MM.MAXSTAKE : avail));
         const stake = v.mise > 0 ? v.mise : calc;
         if (!out && v.result !== 'void') n++;
         const gain = v.result === 'won' ? r2(stake * (odd - 1)) : v.result === 'lost' ? -stake : 0;
@@ -1167,14 +1171,14 @@
         else if (v.result === null) { inPlay += stake; pending++; }
       });
       if (day === today) note = end === 'ok' ? `<b>Objectif du jour atteint</b> (${sgn(g)}, objectif ${euro(goal)}).`
-        : n >= MART.MAXN && !pending ? `<b>Série terminée</b> : ${MART.MAXN} paris joués (${sgn(g)}). Les pertes seront à rattraper demain.`
+        : n >= MM.MAXN && !pending ? `<b>Série terminée</b> : ${MM.MAXN} paris joués (${sgn(g)}). Les pertes seront à rattraper demain.`
         : pending ? `<b>Pari en cours</b> : attends son résultat avant d’ajouter le suivant, la mise en dépend.`
-        : `<b>Pari ${n + 1}/${MART.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (à gagner : ${euro(goal)}${prev - g > 0.004 ? `, pertes à effacer : ${euro(r2(prev - g))}` : ''}).`;
+        : `<b>Pari ${n + 1}/${MM.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (à gagner : ${euro(goal)}${prev - g > 0.004 ? `, pertes à effacer : ${euro(r2(prev - g))}` : ''}).`;
       bank = r2(bank + g);
-      carry = r2(Math.max(0, prev - g)); // ce qui reste à rattraper passe au lendemain
+      carry = MM.CARRY ? r2(Math.max(0, prev - g)) : 0; // ce qui reste à rattraper passe au lendemain
       curve.push([keyDate(day).getTime() + 18 * 3600000, bank]);
     });
-    if (!note) note = `<b>Pari 1/${MART.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (objectif ${euro(r2(bank * MART.GOAL))}${carry ? `, pertes des jours précédents à effacer : ${euro(carry)}` : ''}).`;
+    if (!note) note = `<b>Pari 1/${MM.MAXN}</b> : ajoute-le avec sa cote, l’app calcule la mise (objectif ${euro(r2(bank * MM.GOAL))}${carry ? `, pertes des jours précédents à effacer : ${euro(carry)}` : ''}).`;
     return { bank, staked, inPlay, curve, rows, days: days.map(x => x[0]), learn: null, note };
   }
   /* Mise apprise (Kelly prudent) : la mise suit l'avantage du pari (chance × cote) au lieu d'être toujours 3 %.
@@ -1232,7 +1236,7 @@
       : (v.manual || (v.legs && !v.complet)) && b.ts <= now ? `<span class="wal-mres"><button data-mres="${esc(v._k)}|won" title="Gagné">✓</button><button data-mres="${esc(v._k)}|lost" title="Perdu">✗</button><button data-mres="${esc(v._k)}|void" title="Remboursé">↺</button></span>`
       : b.ts <= now - 6 * 3600000 ? '<span class="res-void" title="Le résultat n’a pas encore pu être vérifié">à vérifier</span>' : b.ts <= now ? (isMet(b.id) ? MET : '<span style="color:var(--accent)">en cours</span>') : '<span class="res-void">à venir</span>';
     const kind = acct === 'app' ? `<span class="akind ${v.app.kind}">${v.app.kind === 'valeur' ? 'Bonne cote' : 'Sûr'}</span>`
-      : acct === 'mymart' ? `<span class="akind fiable">${x.step ? `Pari ${x.step}/${MART.MAXN}` : 'Hors série'}</span>`
+      : acct === 'mymart' ? `<span class="akind fiable">${x.step ? `Pari ${x.step}/${MM.MAXN}` : 'Hors série'}</span>`
       : acct === 'mine' ? `<span class="akind">${esc(v.src === 'canal' ? v.canal || 'Canal' : v.src === 'perso' ? 'Mon prono' : 'Analyste')}</span>${v.shot ? ` <img class="shotmini" src="${esc(v.shot)}" alt="Capture" title="Capture d’écran enregistrée : cliquez sur le pari pour l’agrandir">` : ''}${v.late ? ` <span class="shotmark" title="Ajouté après coup">⏱</span>` : ''}`
       : acct === 'mart' ? `<span class="akind fiable" title="Fiabilité ${t.pct(b.p)}">Pari ${x.step}/${MART.MAXN}</span>`
       : `<span class="akind fiable">${t.pct(b.p)}</span>`;
@@ -1275,9 +1279,9 @@
     mart: { n: 'Martingale', f: martWallet, get d() { return `Vise +1 % par jour, jusqu’à ${MART.MAXN} pari${MART.MAXN > 1 ? 's' : ''} pour y arriver`; },
       get empty() { return `La martingale démarre dès qu’un pari est éligible (confiance haute, ${martOdds()}).`; },
       get recap() { return `Chaque jour, objectif <b>+1 % du solde du matin</b>. Premier pari : le <b>plus tôt de la journée</b> (confiance haute, cote ≥ ${t.num(MART.FIRST_MIN, 2)} : sa cote peut être sous le minimum). Les suivants : ${martOdds()}. S’il perd, l’app prend le pari suivant qui commence après la fin du match perdu et mise de quoi <b>effacer la perte et gagner le 1 %</b> : mise = (objectif + pertes du jour) ÷ (cote − 1), jamais plus que le solde. Dès qu’un pari gagne, la journée s’arrête ; après <b>${MART.MAXN} pari${MART.MAXN > 1 ? 's' : ''} perdu${MART.MAXN > 1 ? 's' : ''}</b>, la journée est perdue et tout repart de zéro le lendemain. Simulation : ce n’est pas un conseil de jeu (≈ : cote estimée). Cotes et nombre de paris : <b>Réglages &gt; Martingale</b>.`; } },
-    mymart: { n: 'Ma martingale', f: myMartWallet, d: 'Mes paris à moi, avec la mise calculée comme la martingale',
+    mymart: { n: 'Ma martingale', f: myMartWallet, get d() { return `Mes paris à moi : +${t.num(MM.GOAL * 100, 1)} % par jour, ${MM.MAXN} pari${MM.MAXN > 1 ? 's' : ''} au plus`; },
       empty: 'Aucun pari dans ta martingale. Ajoute le premier ci-dessus, avec sa cote.',
-      get recap() { return `Seuls les paris que tu ajoutes ici comptent. Objectif <b>+1 % du solde du matin</b>, mise = (objectif + pertes pas encore rattrapées, celles des jours précédents comprises) ÷ (cote − 1), jamais plus que le solde, au plus ${MART.MAXN} paris par jour. La mise reste modifiable dans la ligne. Ces paris ne figurent pas dans « Mon compte ». Simulation : ce n’est pas un conseil de jeu.`; } }
+      get recap() { return `Seuls les paris que tu ajoutes ici comptent (réglages : Réglages › Ma martingale). Objectif <b>+${t.num(MM.GOAL * 100, 1)} % du solde du matin</b>, mise = (objectif + pertes pas encore rattrapées${MM.CARRY ? ', celles des jours précédents comprises' : ' du jour'}) ÷ (cote − 1), jamais plus que ${MM.MAXSTAKE < 1 ? `${Math.round(MM.MAXSTAKE * 100)} % du solde du matin` : 'le solde'}, au plus ${MM.MAXN} paris par jour. La mise reste modifiable dans la ligne. Ces paris ne figurent pas dans « Mon compte ». Simulation : ce n’est pas un conseil de jeu.`; } }
   };
   /* « Je le joue » : dès que « Ma martingale » sert (un pari dedans, ou onglet déjà ouvert), l'app demande sur quel portefeuille. */
   App.choisirPortefeuille = async () => {
@@ -1305,6 +1309,17 @@
       <label class="btn2" for="myp-shot" data-shotlbl title="Capture d’écran du pari (facultatif) : bouton, glisser-déposer ou Ctrl+V dans le champ">${App.canaux.shotPending() ? '📷 Changer' : '📷 Capture (ou glisser une image ici)'}</label><input type="file" id="myp-shot" accept="image/*" hidden><span id="myp-prev">${App.canaux.prevHtml()}</span>
       <button class="btn go" data-myadd>Ajouter</button></div>
       <p class="muted" style="margin:4px 0 0;font-size:12px">Oublié hier ? Choisis la date du jour où tu l’as joué : le pari est alors marqué « ajouté après coup ». L’analyse de l’app sur le match s’affiche en cliquant sur le pari.</p>${state.myMsg ? `<p class="wal-msg">${esc(state.myMsg)}</p>` : ''}${state.myAsk ? `<div class="wal-ask">${state.myAsk.ask.map((c, i) => `<button class="wal-play" data-mychoix="${i}">${esc(c.n)}${c.team ? ` <span class="muted">(${esc(c.team)})</span>` : ''}</button>`).join('')}<button class="wal-play del" data-mychoix="-1">Aucun</button></div>` : ''}`;
+  // diagramme des sports joués sur le compte : nombre de paris (gagnés / perdus / en attente) et gain par sport
+  function walSports(rows) {
+    if (!rows.length) return '';
+    const g = groupBy(rows, x => (x.v.legs ? 'Combinés' : SP[x.v.bet.sport] || x.v.bet.sport || 'Autre'));
+    const L = Object.entries(g).sort((a, b) => b[1].length - a[1].length), max = Math.max(...L.map(x => x[1].length));
+    const pc = k => (k / max * 100).toFixed(2) + '%';
+    return `<div class="wal-sports"><div class="wsh">Sports joués <span class="muted">· ${rows.length} paris · <b class="pzw-i"></b>gagnés <b class="pzl-i"></b>perdus <b class="pza-i"></b>en attente</span></div>${L.map(([k, l]) => {
+      const w = l.filter(x => x.v.result === 'won').length, lo = l.filter(x => x.v.result === 'lost').length, at = l.length - w - lo, gain = l.reduce((a, x) => a + x.gain, 0);
+      return `<div class="wsr"><span class="wsk">${esc(k)}</span><span class="pztrack"><b class="pzw" style="width:${pc(w)}"></b><b class="pzl" style="width:${pc(lo)}"></b><b class="pza" style="width:${pc(at)}"></b></span><span class="wsn num">${l.length}${w + lo ? ` · ${w}/${w + lo}` : ''}</span><span class="wsg num ${gain >= 0 ? 'res-won' : 'res-lost'}">${sgn(gain)}</span></div>`;
+    }).join('')}</div>`;
+  }
   function walletHtml(allBets) {
     const acct = ACCTS[state.acct] ? state.acct : 'app', A = ACCTS[acct];
     const all3 = Object.entries(ACCTS).map(([k, a]) => [k, a, a.f(allBets)]);
@@ -1327,16 +1342,24 @@
         <div class="wal-stat" title="ROI : gain divisé par le total misé"><div class="l">ROI</div><div class="v num ${cl}">${s.staked ? `${profit >= 0 ? '+' : ''}${t.num(profit / s.staked * 100, 1)} %` : '–'}</div><div class="x">${s.staked ? `sur ${euro(s.staked)} misés` : 'aucune mise'}</div></div>
         <div class="wal-stat"><div class="l">Paris gagnés</div><div class="v num">${done.length ? `${won}/${done.length}` : '–'}</div><div class="x">${done.length ? `${t.pct(won / done.length)} de réussite` : 'aucun résultat'}</div></div>
         <div class="wal-stat"><div class="l">En jeu</div><div class="v num">${euro(s.inPlay)}</div><div class="x">${s.rows.filter(x => x.v.result === null).length} pari(s) en attente</div></div>
-      </div><div class="wal-curve">${curveSvg(s.curve, APP_START) || '<div class="res-void" style="padding:40px 0;text-align:center">La courbe apparaîtra après le deuxième jour.</div>'}</div></div>`;
+      </div><div class="wal-curve">${walSports(s.rows)}${curveSvg(s.curve, APP_START) || '<div class="res-void" style="padding:40px 0;text-align:center">La courbe apparaîtra après le deuxième jour.</div>'}</div></div>`;
     const byDay = groupBy(s.rows, x => x.day), today = d.window(0).key;
-    html += `<table class="wal-t"><colgroup><col class="c-h"><col><col class="c-k hk"><col class="c-o"><col class="c-m hk"><col class="c-r"><col class="c-p"></colgroup>
+    const head = `<table class="wal-t"><colgroup><col class="c-h"><col><col class="c-k hk"><col class="c-o"><col class="c-m hk"><col class="c-r"><col class="c-p"></colgroup>
       <thead><tr><th>Heure</th><th>Pari</th><th class="hk">${acct === 'app' ? 'Type' : acct === 'mine' ? 'Source' : acct === 'mart' || acct === 'mymart' ? 'Étape' : 'Fiabilité'}</th><th class="n">Cote</th><th class="n hk">Mise</th><th class="n">Résultat</th><th></th></tr></thead><tbody>`;
-    Object.keys(byDay).sort().reverse().forEach(day => {
+    // les 3 derniers jours joués restent visibles ; les plus anciens dans un historique qui défile, sur la même page
+    const allDays = Object.keys(byDay).sort().reverse(), recent = allDays.slice(0, 3), older = allDays.slice(3);
+    const dayRows = list => list.map(day => {
       const l = byDay[day], g = l.reduce((a, x) => a + x.gain, 0), dn = l.filter(x => x.v.result === 'won' || x.v.result === 'lost');
-      html += `<tr class="day"><td colspan="7">${day === today ? 'Aujourd’hui · ' : ''}${esc(longDate(keyDate(day)))}<span class="ds">${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés · <b class="${g >= 0 ? 'res-won' : 'res-lost'}">${sgn(g)}</b>` : 'en attente'}</span></td></tr>`
+      return `<tr class="day"><td colspan="7">${day === today ? 'Aujourd’hui · ' : ''}${esc(longDate(keyDate(day)))}<span class="ds">${dn.length ? `${dn.filter(x => x.v.result === 'won').length}/${dn.length} gagnés · <b class="${g >= 0 ? 'res-won' : 'res-lost'}">${sgn(g)}</b>` : 'en attente'}</span></td></tr>`
         + l.map(x => appBetRow(x, acct)).join('');
-    });
-    return html + `</tbody></table><p class="wal-note">Cote : la vraie cote Winamax relevée vers 5 h 30 quand elle est connue, sinon une estimation (≈) d’après la marge de Winamax mesurée chaque matin. Cliquez sur un pari pour voir son analyse.</p>`;
+    }).join('');
+    html += head + dayRows(recent) + '</tbody></table>';
+    if (older.length) {
+      const og = older.reduce((a, day) => a + byDay[day].reduce((b, x) => b + x.gain, 0), 0), on = older.reduce((a, day) => a + byDay[day].length, 0);
+      html += `<details class="wal-old"${state.walOld ? ' open' : ''}><summary><b>Historique des paris</b> <span class="muted">${older.length} jour${older.length > 1 ? 's' : ''} plus ancien${older.length > 1 ? 's' : ''} · ${on} pari${on > 1 ? 's' : ''} · <b class="${og >= 0 ? 'res-won' : 'res-lost'}">${sgn(og)}</b> · du ${esc(longDate(keyDate(older[older.length - 1])))} au ${esc(longDate(keyDate(older[0])))}</span></summary>
+        <div class="wal-scroll">${head}${dayRows(older)}</tbody></table></div></details>`;
+    }
+    return html + `<p class="wal-note">Cote : la vraie cote Winamax relevée vers 5 h 30 quand elle est connue, sinon une estimation (≈) d’après la marge de Winamax mesurée chaque matin. Cliquez sur un pari pour voir son analyse.</p>`;
   }
 
   // « Cote du matin contre cote finale » (en-ligne/clv.json, relevé juste avant chaque match) : le vrai test de l'app
@@ -1661,6 +1684,18 @@ ${App.compte.html()}
           <select data-mart="n">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}" ${n === S.mart.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <div class="muted" style="margin-top:4px">Les cotes s’appliquent aux paris gardés à partir de la prochaine analyse ; le nombre de paris recalcule tout le compte. Une cote basse rend les mises de rattrapage très grosses.</div>
       </fieldset>
+      <fieldset><legend>Ma martingale</legend>
+        <div class="muted" style="margin-bottom:6px">Compte « Ma martingale » du Portefeuille : tes propres paris, l’app calcule la mise pour atteindre l’objectif du jour.</div>
+        <label style="width:auto">Gain visé par jour
+          <select data-mm="goal">${[0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10].map(n => `<option value="${n}" ${n === S.mm.goal ? 'selected' : ''}>+${t.num(n, 1)} % du solde</option>`).join('')}</select></label>
+        <label style="width:auto">Nombre de paris au plus par jour
+          <select data-mm="n">${[1, 2, 3, 4, 5, 6, 7, 8, 10].map(n => `<option value="${n}" ${n === S.mm.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label style="width:auto">Pertes des jours précédents
+          <select data-mm="carry"><option value="1" ${S.mm.carry ? 'selected' : ''}>rattrapées les jours suivants</option><option value="0" ${S.mm.carry ? '' : 'selected'}>oubliées chaque soir</option></select></label>
+        <label style="width:auto">Mise maximum
+          <select data-mm="max">${[100, 50, 30, 20, 10, 5].map(n => `<option value="${n}" ${n === S.mm.max ? 'selected' : ''}>${n === 100 ? 'tout le solde' : `${n} % du solde du matin`}</option>`).join('')}</select></label>
+        <div class="muted" style="margin-top:4px">Ces réglages recalculent tout le compte « Ma martingale », jours passés compris (sauf les paris où tu as indiqué ta mise). Un gain visé élevé ou le rattrapage des pertes rendent les mises vite très grosses.</div>
+      </fieldset>
       ${App.suivi && App.suivi.admin() ? `<fieldset class="suivi-admin" style="grid-column:1/-1"><legend>Suivi de l’app (visible par l’administrateur seulement)</legend><div id="suivi-admin" class="muted">Chargement du suivi (santé des sources, journal des erreurs)…</div></fieldset>` : ''}
       <fieldset><legend>Winamax</legend>
         <div>L’app ne garde que les compétitions et les types de paris proposés par Winamax (liste du 8 novembre, fichier winamax.json). Les grands championnats suivis en détail sont toujours gardés.</div>
@@ -1886,7 +1921,7 @@ ${App.compte.html()}
   }
   setInterval(() => document.querySelectorAll('[data-cd]').forEach(el => { el.textContent = untilTxt(+el.dataset.cd); }), 30000);
   async function renderWallet() {
-    martCfg((await App.engine.settings()).mart);
+    const S0 = await App.engine.settings(); martCfg(S0.mart); mmCfg(S0.mm);
     const raw = await App.db.all('history');
     raw.forEach(([k, v]) => { v._k = k; });
     const bl = raw.map(([, v]) => v).filter(v => v.type === 'B'); return walletHtml(bl) + allInHtml(bl);
@@ -2163,6 +2198,16 @@ ${App.compte.html()}
       await App.db.put('kv', 'wallet', w); render(); return;
     }
     if (el.dataset.sortSel) { const [k, rv] = el.value.split('|'); state.sort = k; state.rev = rv === '1'; render(); return; }
+    if (el.dataset.mm) { // réglages de « Ma martingale » : ne touchent pas l'analyse ; enregistrés l'un après l'autre
+      const key = el.dataset.mm, val = +el.value;
+      mmSave = mmSave.then(async () => {
+        const s = (await App.db.get('kv', 'settings')) || {};
+        s.mm = { ...(s.mm || {}), [key]: val };
+        await App.db.put('kv', 'settings', s);
+        mmCfg((await App.engine.settings()).mm);
+      }).catch(() => {});
+      return;
+    }
     if (el.dataset.comp || el.id === 'maxPer' || el.id === 'minOdd' || el.dataset.mart) {
       const s = (await App.db.get('kv', 'settings')) || {};
       s.comps = s.comps || {};
@@ -2396,9 +2441,11 @@ ${App.compte.html()}
   document.addEventListener('toggle', e => {
     const c = e.target.classList; if (!c) return;
     if (c.contains('hcombos')) state.hcOpen = e.target.open;
+    if (c.contains('wal-old')) state.walOld = e.target.open;
     if (c.contains('hmine')) { state.hmOpen = e.target.open; const sp = e.target.querySelector(':scope > summary span'); if (sp) sp.textContent = sp.textContent.replace(/cliquer pour \S+$/, `cliquer pour ${e.target.open ? 'replier' : 'déplier'}`); }
   }, true);
   setInterval(checkAnalysis, 600000);
+  App.engine.settings().then(S0 => { martCfg(S0.mart); mmCfg(S0.mm); }).catch(() => {}); // réglages des martingales dès l'ouverture
   (async () => {
     const r = await App.engine.loadRemote();
     if (r && !state.result && r.W.key === d.window(state.day).key) await adopt(r);

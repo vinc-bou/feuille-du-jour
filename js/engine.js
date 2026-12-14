@@ -23,6 +23,8 @@ App.engine = (() => {
       topN: cfg.settings.topN,
       // martingale (Réglages) : cote mini / maxi des paris choisis et nombre de paris au plus par jour
       mart: { min: (saved.mart && saved.mart.min) || 1.40, max: (saved.mart && saved.mart.max) || 99, n: (saved.mart && saved.mart.n) || 4 },
+      // « Ma martingale » (Réglages) : gain visé (% du solde du matin), paris au plus par jour, report des pertes, mise maxi (% du solde)
+      mm: { goal: (saved.mm && saved.mm.goal) || 1, n: (saved.mm && saved.mm.n) || 4, carry: saved.mm && saved.mm.carry === 0 ? 0 : 1, max: (saved.mm && saved.mm.max) || 100 },
       raw: saved,
     };
   }
