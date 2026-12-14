@@ -358,10 +358,13 @@ async function api(req, env, me, path, ctx) {
 }
 
 /* ---------- Lecture d'un fichier du dépôt privé ---------- */
-async function repoFile(path, env, ctx) {
+async function repoFile(path, env, ctx, ver) {
   const cache = caches.default;
-  // Une révision explicite évite de resservir un ancien JavaScript après un déploiement.
-  const ck = new Request(`https://cache.local/${CACHE_REV}/${path}`);
+  // Une révision explicite évite de resservir un ancien JavaScript après un déploiement ; la version du fichier (?v=…,
+  // changée dans index.html à chaque modification) fait partie de la clé : un nouveau ?v est relu tout de suite sur GitHub
+  // (avant le 14/12, l'ancien code restait servi jusqu'à 10 min après la mise en ligne).
+  const vv = ver && /^[\w.-]{1,20}$/.test(ver) ? `?v=${ver}` : '';
+  const ck = new Request(`https://cache.local/${CACHE_REV}/${path}${vv}`);
   const hit = await cache.match(ck);
   if (hit) return hit;
   // dernière bonne copie, resservie si GitHub ne répond pas (sinon un seul fichier raté = app plantée)
@@ -771,7 +774,7 @@ export default {
     if (path === '') path = 'index.html';
     if (path === 'procureur' || path === 'procureur/') path = 'procureur/index.html';
     if (!ALLOWED.some(re => re.test(path))) return new Response('Introuvable', { status: 404, headers: SEC });
-    const res = await repoFile(path, env, ctx);
+    const res = await repoFile(path, env, ctx, url.searchParams.get('v'));
     const out = new Response(res.body, res);
     Object.entries(SEC).forEach(([k, v]) => out.headers.set(k, v));
     return out;
