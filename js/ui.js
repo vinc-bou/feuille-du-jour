@@ -943,8 +943,8 @@
     if (g.length > PIE_C.length) g = [...g.slice(0, PIE_C.length - 1), ['Autres', g.slice(PIE_C.length - 1).flatMap(x => x[1])]];
     return g.map(([k, l], i) => ({ k, l, c: k === 'Autres' ? PIE_OTHER : PIE_C[i] }));
   }
-  function pieHtml(id, title, groups) {
-    const n = groups.reduce((a, x) => a + x.l.length, 0); if (!n) return '';
+  const PIES = {}; // dernières roues affichées : id -> { title, groups } (agrandissement)
+  function donut(id, groups, n) {
     const R = 70, r = 42, C = 80;
     const pt = (a, rad) => `${(C + rad * Math.sin(a)).toFixed(2)} ${(C - rad * Math.cos(a)).toFixed(2)}`;
     let a0 = 0;
@@ -957,12 +957,48 @@
         : `<path d="M${pt(a0, R)} A${R} ${R} 0 ${big} 1 ${pt(a1, R)} L${pt(a1, r)} A${r} ${r} 0 ${big} 0 ${pt(a0, r)}Z" fill="${x.c}" class="${sel ? 'psel' : ''}" data-pie="${esc(id)}|${esc(x.k)}"><title>${esc(tip)}</title></path>`;
       a0 = a1; return path;
     }).join('');
+    return `${parts}<text x="${C}" y="${C + 2}" text-anchor="middle" class="pn">${n}</text><text x="${C}" y="${C + 18}" text-anchor="middle" class="pl">paris</text>`;
+  }
+  function pieHtml(id, title, groups) {
+    const n = groups.reduce((a, x) => a + x.l.length, 0); if (!n) return '';
+    PIES[id] = { title, groups };
     const leg = groups.map(x => {
       const dn = x.l.filter(isDone), rt = rateOf(dn), ok = rt >= expOf(dn) - 0.03, sel = state.hv.pie === `${id}|${x.k}`;
       return `<button class="pleg${sel ? ' on' : ''}" data-pie="${esc(id)}|${esc(x.k)}"><i style="background:${x.c}"></i><span>${esc(x.k)}</span><b>${x.l.length}</b><em class="${dn.length ? (ok ? 'res-won' : 'res-lost') : ''}">${dn.length ? `${t.pct(rt)}` : 'attente'}</em></button>`;
     }).join('');
-    return `<div class="pie"><h4>${esc(title)}</h4><div class="pbody"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(title)}">${parts}<text x="${C}" y="${C + 2}" text-anchor="middle" class="pn">${n}</text><text x="${C}" y="${C + 18}" text-anchor="middle" class="pl">paris</text></svg><div class="plegs">${leg}</div></div></div>`;
+    return `<div class="pie"><h4>${esc(title)}<button class="pzbtn" data-pzoom="${esc(id)}" title="Agrandir en diagramme">⤢ Agrandir</button></h4><div class="pbody"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(title)} : cliquer pour agrandir" data-pzoom="${esc(id)}">${donut(id, groups, n)}</svg><div class="plegs">${leg}</div></div></div>`;
   }
+  /* Roue agrandie : grande roue + diagramme en barres (une barre par sport / type / fiabilité / cote), gagnés en vert,
+     perdus en rouge, en attente en gris ; réussite réelle contre annoncée. Clic sur une barre : la liste de ses paris. */
+  function pieZoom(id) {
+    const P = PIES[id]; if (!P) return;
+    document.getElementById('pzoom')?.remove();
+    const n = P.groups.reduce((a, x) => a + x.l.length, 0), max = Math.max(...P.groups.map(x => x.l.length));
+    const bars = P.groups.map(x => {
+      const dn = x.l.filter(isDone), w = wonN(dn), l = dn.length - w, at = x.l.length - dn.length, rt = rateOf(dn), ex = expOf(dn), ok = rt >= ex - 0.03;
+      const pc = k => (k / max * 100).toFixed(2) + '%';
+      return `<button class="pzrow" data-pzpick="${esc(id)}|${esc(x.k)}" title="Voir ces paris">
+        <span class="pzk"><i style="background:${x.c}"></i>${esc(x.k)}</span>
+        <span class="pztrack"><b class="pzw" style="width:${pc(w)}"></b><b class="pzl" style="width:${pc(l)}"></b><b class="pza" style="width:${pc(at)}"></b></span>
+        <span class="pzn num">${x.l.length} · ${Math.round(x.l.length / n * 100)} %</span>
+        <span class="pzr num ${dn.length ? (ok ? 'res-won' : 'res-lost') : ''}">${dn.length ? `${w}/${dn.length} · ${t.pct(rt)}<small> (annoncé ${t.pct(ex)})</small>` : 'en attente'}</span></button>`;
+    }).join('');
+    const o = document.createElement('div');
+    o.id = 'pzoom';
+    o.innerHTML = `<div class="pzbox" role="dialog" aria-label="${esc(P.title)}"><div class="pzhead"><h3>${esc(P.title)} <span style="color:var(--muted);font-size:14px">${n} paris</span></h3><button class="btn2" data-pzx>Fermer</button></div>
+      <div class="pzbody"><svg viewBox="0 0 160 160" class="pzsvg">${donut(id, P.groups, n)}</svg>
+      <div class="pzbars"><div class="pzleg"><span><b class="pzw"></b>gagnés</span><span><b class="pzl"></b>perdus</span><span><b class="pza"></b>en attente</span><span class="muted">longueur = nombre de paris · clic sur une ligne = ses paris</span></div>${bars}</div></div></div>`;
+    o.addEventListener('click', e => {
+      e.stopPropagation();
+      if (e.target === o || e.target.closest('[data-pzx]')) { o.remove(); return; }
+      const b = e.target.closest('[data-pzpick], [data-pie]'); if (!b) return;
+      o.remove();
+      state.hv.pie = b.dataset.pzpick || b.dataset.pie; render();
+      setTimeout(() => { const el = document.querySelector('.pdet'); if (el) el.scrollIntoView({ block: 'start' }); }, 50);
+    });
+    document.body.appendChild(o);
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('pzoom')?.remove(); });
   function pieDetail(id, groups, title) {
     const sel = state.hv.pie && state.hv.pie.startsWith(id + '|') ? state.hv.pie.slice(id.length + 1) : null;
     const x = sel && groups.find(g => g.k === sel); if (!x) return '';
@@ -2254,6 +2290,8 @@ ${App.compte.html()}
     if (hs) { state.hv.sort = hs.dataset.hsort; render(); return; }
     const hp = e.target.closest('[data-hper]');
     if (hp) { state.hv.per = hp.dataset.hper; state.hopen = null; state.hv.pie = null; render(); return; }
+    const pz = e.target.closest('[data-pzoom]');
+    if (pz) { pieZoom(pz.dataset.pzoom); return; }
     const pk = e.target.closest('[data-pie]');
     if (pk) { state.hv.pie = state.hv.pie === pk.dataset.pie ? null : pk.dataset.pie; Promise.resolve(render()).then(() => setTimeout(() => { const el = state.hv.pie && document.querySelector('.pdet'); if (el) el.scrollIntoView({ block: 'start' }); }, 80)); return; }
     const hd = e.target.closest('[data-hday]');
