@@ -56,7 +56,7 @@ App.ocr = (() => {
       return `${/moins/.test(S) ? '-' : '+'}${String(line).replace('.', ',')} ${unit}`;
     }
     if (/r[ée]sultat|vainqueur|1n2|issue/.test(L)) return /nul/.test(S) ? 'match nul' : `${titre(sel)} gagne`;
-    if (/double chance/.test(L)) return sel.replace(/\s+/g, ' ');
+    if (/chance/.test(L)) return sel.replace(/\s+/g, ' ');
     if (/deux [ée]quipes marquent|btts/.test(L)) return /non/.test(S) ? 'les deux équipes ne marquent pas' : 'les deux équipes marquent';
     return `${label} ${sel}`.trim();
   }
@@ -121,6 +121,44 @@ App.ocr = (() => {
     return { kind: 'combine', legs: ok, complet, text: `Combiné de ${ok.length} matchs : ${ok.map(x => x.sel).join(', ')}`, odd: total ? String(total) : null, date: ok.map(x => x.date).filter(Boolean).sort()[0] || null, res: null, sport: '' };
   }
 
+  /* COUPON Winamax pas encore validé (onglets « Simple / Combiné (N) », « Gains potentiels », « Parier X € ») :
+     par match « Équipe A - Équipe B » puis « Marché - Sélection  cote » (la sélection peut passer à la ligne). Pas de date. */
+  const isCoupon = raw => /gains\s+potentiels|parier\s+\d|combin[ée]\s*\(\d|all[\s-]?in/i.test(raw);
+  function coupon(raw) {
+    let L = ln(raw);
+    const deb = L.findIndex(l => /\bsimple\b.*combin|combin[ée]\s*\(\d/i.test(l));
+    if (deb >= 0) L = L.slice(deb + 1);
+    const fin = L.findIndex(l => /gains\s+potentiels|parier\s+\d|all[\s-]?in/i.test(l));
+    const corps = fin >= 0 ? L.slice(0, fin) : L, pied = fin >= 0 ? L.slice(Math.max(0, fin - 3), fin + 1) : [];
+    const COTE = /\s*(\d{1,2}\s*[.,]\s*\d{2})\s*$/, net = l => l.replace(/^([^A-Za-zÀ-ÿ]+|\S\s+(?=[A-ZÀ-Ý]))+/, '').replace(/\s+[x×✕X]\s*$/, '').trim();
+    // ligne de pari = « Marché - Sélection » suivie de sa cote (ou marché connu) ; ligne de match = « A - B » sans cote, juste au-dessus
+    const MARCHE = /^(double|chance|vainqueur|r[ée]sultat|1n2|nombre|total|handicap|les deux|score|mi[\s-]temps|buteur|qualifi|[ée]cart|set|manche|frame|corners?|cartons?)/i;
+    const legs = []; let match = '', prev = null;
+    for (const l0 of corps) {
+      if (/€/.test(l0)) { prev = null; continue; }
+      const m = l0.match(COTE), odd = m ? +num(m[1]) : null, l = net(m ? l0.slice(0, m.index) : l0), d = l.search(/\s[-–—]\s/);
+      if (d < 0) { // suite d'une sélection coupée à la ligne (« nul »), sinon décor
+        if (prev && /^[A-Za-zÀ-ÿ'. ]{2,30}$/.test(l)) { prev.sel = `${prev.sel} ${l}`; if (odd >= 1.01 && !prev.odd) prev.odd = odd; }
+        prev = null; continue;
+      }
+      if (!/[A-Za-zÀ-ÿ]{2}/.test(l)) { prev = null; continue; }
+      if (odd >= 1.01 || MARCHE.test(l)) {
+        prev = { match: match ? titre(match) : '', date: null, label: l.slice(0, d).trim(), sel: l.slice(d + 3).trim(), odd: odd >= 1.01 ? odd : null };
+        legs.push(prev); match = '';
+      } else { match = l.replace(/\s+[-–—]\s+/, ' - '); prev = null; }
+    }
+    const ok = legs.filter(x => x.sel && x.label);
+    if (!ok.length) return null;
+    ok.forEach(x => { x.pari = marche(x.label, x.sel, x.match); if (!x.match) x.match = x.sel; });
+    const prod = ok.reduce((m, x) => m * (x.odd || 0), 1);
+    const tot = pied.flatMap(l => [...l.matchAll(/(\d{1,3}\s*[.,]\s*\d{2})(?!\s*€)/g)].map(m => +num(m[1]))).filter(x => x > 1.01);
+    const total = tot.find(x => prod && Math.abs(prod / x - 1) <= 0.05) || (prod ? Math.round(prod * 100) / 100 : tot[0] || null);
+    const mise = (L.join(' ').match(/parier\s+(\d{1,4}(?:[.,]\d{1,2})?)\s*€/i) || [])[1];
+    if (ok.length === 1) { const x = ok[0]; return { kind: 'carte', text: (x.match !== x.sel ? `${x.match} ${x.pari}` : x.pari).trim(), odd: x.odd ? String(x.odd) : total ? String(total) : null, date: null, res: null, sport: '', mise: mise || null }; }
+    const complet = ok.every(x => x.odd) && tot.some(x => Math.abs(prod / x - 1) <= 0.05);
+    return { kind: 'combine', legs: ok, complet, text: `Combiné de ${ok.length} matchs : ${ok.map(x => x.sel).join(', ')}`, odd: total ? String(total) : null, date: null, res: null, sport: '', mise: mise || null };
+  }
+
   async function read(file, onProgress) {
     const [T, im] = await Promise.all([load(), loadImage(file)]);
     const w = await T.createWorker('fra+eng', 1, { logger: m => { if (onProgress && m.status === 'recognizing text') onProgress(Math.round(m.progress * 100)); } });
@@ -137,6 +175,9 @@ App.ocr = (() => {
           k = combine(tout, entete, col);
         }
         if (k) return k;
+        // coupon pas encore validé (texte gris et blanc sur cartes sombres) : image entière sous la barre d'état
+        const plein = (await w.recognize(crop(im, 0, 0.12, 1, 1, 3))).data.text;
+        if (isCoupon(plein + '\n' + tout)) { const c = coupon(plein); if (c) return c; }
         await w.setParameters({ tessedit_pageseg_mode: '6' });
         const bas = (await w.recognize(crop(im, 0, 0.775, 1, 0.935, 3, true))).data.text;
         await w.setParameters({ tessedit_pageseg_mode: '7' });
@@ -151,5 +192,5 @@ App.ocr = (() => {
       return brut((await w.recognize(crop(im, 0, 0, 1, 1, 1.5))).data.text);
     } finally { try { await w.terminate(); } catch (e) { /* déjà fermé */ } }
   }
-  return { read, carte, combine, brut, marche };
+  return { read, carte, combine, coupon, brut, marche };
 })();

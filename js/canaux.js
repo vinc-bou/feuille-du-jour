@@ -193,8 +193,8 @@ App.canaux = (() => {
     const shot = await shrink(file).catch(() => null);
     await addBet(day, { id: `m:combo:${now}`, label: `Combiné de ${legs.length} matchs`, matchName: legs.map(l => l.matchName.split(' - ')[0]).join(', '), p: Math.min(0.97, 0.95 / odd), conf: 0.6,
       settle: { k: 'combo' }, ref: { src: 'combo', id: `combo${now}`, ts }, ts, sport: 'soccer', comp: 'Mon prono', wx: odd, notes: [] },
-      { src: 'perso', ...(opts.mm ? { mm: true } : {}), legs, odd0: odd, complet: !!k.complet && suivis === legs.length, anTried: true, ...(shot ? { shot } : {}), ...(day < today ? { late: true } : {}) });
-    return `Ajouté : combiné de ${legs.length} matchs @${String(odd).replace('.', ',')} · ${suivis === legs.length && k.complet ? 'tous les matchs sont suivis, résultat automatique' : `${suivis} match(s) suivi(s) sur ${legs.length}${k.complet ? '' : ', et la cote totale ne retombe pas sur les cotes lues (vérifie avec la capture)'} : tu indiqueras le résultat toi-même s’il n’est pas perdu avant`}. Indique ta mise dans la ligne.`;
+      { src: 'perso', ...(opts.mm ? { mm: true } : {}), ...(+String(k.mise || '').replace(',', '.') > 0 ? { mise: +String(k.mise).replace(',', '.') } : {}), legs, odd0: odd, complet: !!k.complet && suivis === legs.length, anTried: true, ...(shot ? { shot } : {}), ...(day < today ? { late: true } : {}) });
+    return `Ajouté : combiné de ${legs.length} matchs @${String(odd).replace('.', ',')} · ${suivis === legs.length && k.complet ? 'tous les matchs sont suivis, résultat automatique' : `${suivis} match(s) suivi(s) sur ${legs.length}${k.complet ? '' : ', et la cote totale ne retombe pas sur les cotes lues (vérifie avec la capture)'} : tu indiqueras le résultat toi-même s’il n’est pas perdu avant`}. ${k.mise ? `Mise lue : ${k.mise} €.` : 'Indique ta mise dans la ligne.'}`;
   }
   async function addOwn(text, odd, jour, file, opts = {}) {
     if (file && lu && lu.f === file && lu.r.kind === 'combine') return addCombo(lu.r, odd, jour, file, opts);
