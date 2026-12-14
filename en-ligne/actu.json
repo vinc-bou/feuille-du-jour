@@ -1,6 +1,6 @@
 {
 "day": "20261214",
-"made": 1797232487.1567478,
+"made": 1797232549.434059,
 "rec": [
 {
 "match_id": "fs14:Spx7qOem",
@@ -794,101 +794,37 @@
 "match_id": "2026020531",
 "match": "Senators - Sabres",
 "kickoff": 1797274800.0,
-"at": 1797232428.888201,
+"at": 1797232549.434059,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.hockey.com/nhl/scores/2026020531",
+"https://showdar.tv/games/nhl/2026-12-14/sabres-vs-senators"
 ],
 "other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
 {
 "country": "Canada",
 "ch": "TSN5"
 },
 {
 "country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "RDS"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:6X4g0oUh",
 "match": "Huybrechts K. - Muramatsu H.",
 "kickoff": 1797275700.0,
-"at": 1797232428.888201,
+"at": 1797232549.434059,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -896,112 +832,145 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937",
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler"
+],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401874783",
 "match": "Juventus - Monza",
 "kickoff": 1797277500.0,
-"at": 1797232428.888201,
+"at": 1797232549.434059,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Juventus",
+"out": [
+{
+"pn": "Randal Kolo Muani",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": "F",
+"start": 0.93
+}
+],
+"changes": null
+},
+"a": {
+"team": "Monza",
+"out": [
+{
+"pn": "Federico Birindelli",
+"st": "Absent",
+"share": 0,
+"raison": "blessure grave",
+"pos": null,
+"start": null
+},
+{
+"pn": "Gustavo Varela",
+"st": "Incertain",
+"share": 0.4,
+"raison": "blessure",
+"pos": "F",
+"start": 0.93
+}
+],
+"changes": null
+}
+},
+"players": {
+"Randal Kolo Muani": "Absent",
+"Federico Birindelli": "Absent",
+"Gustavo Varela": "Incertain"
+},
+"notes": [
+"Clôture de la 15e journée de Serie A ; les deux équipes viennent de gagner."
+],
+"sources": [
+"https://www.fantamaster.it/probabili-formazioni-juventus-monza-15-giornata-seriea-2026-2027/"
+],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.fantamaster.it/probabili-formazioni-juventus-monza-15-giornata-seriea-2026-2027/",
+"https://www.tomshw.it/offerte/juventus-vs-monza-dove-vedere-la-partita-di-serie-a-in-tv-e-streaming"
 ],
 "other": [
 {
 "country": "Italy",
-"ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
+"ch": "DAZN 1 (Sky 214)"
 },
 {
 "country": "Italy",
 "ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401882772",
 "match": "Espanyol - Celta Vigo",
 "kickoff": 1797278400.0,
-"at": 1797232428.888201,
+"at": 1797232549.434059,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Espanyol",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Celta Vigo",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
-"sources": [],
+"sources": [
+"https://lagrada.org/horario-donde-ver-espanyol-celta-vigo-jornada-16-laliga-2026/"
+],
 "tv": {
-"fr": [
-"DAZN",
-"Disney+"
+"fr": [],
+"sources": [
+"https://www.goal.com/es/noticias/espanyol-v-celta-vigo-canal-de-tv/bltb6d50233b5d2bc52",
+"https://lagrada.org/horario-donde-ver-espanyol-celta-vigo-jornada-16-laliga-2026/"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
+"ch": "DAZN LaLiga"
 },
 {
 "country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:QyC0gwH8",
 "match": "Cross R. - Coulson D.",
 "kickoff": 1797278400.0,
-"at": 1797232428.888201,
+"at": 1797232549.434059,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1009,21 +978,18 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937",
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler"
+],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -2301,6 +2267,181 @@
 {
 "country": "Turkey",
 "ch": "TOD (streaming)"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401876665",
+"match": "Sochaux - Montpellier",
+"kickoff": 1797277500.0,
+"at": 1797232549.434059,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sochaux",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Montpellier",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"15e journée de Ligue 2 : Sochaux (16e) reçoit Montpellier (4e), qui l'a battu 7 fois sur les 10 dernières confrontations."
+],
+"sources": [
+"https://www.livefoot.fr/direct/ligue-2-france/match-sochaux-vs-montpellier-ed3b74c4"
+],
+"tv": {
+"fr": [
+"beIN Sports 1"
+],
+"sources": [
+"https://www.livefoot.fr/direct/ligue-2-france/match-sochaux-vs-montpellier-ed3b74c4",
+"https://www.ruedesjoueurs.com/pronostic/sochaux-montpellier-5803343.html"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879205",
+"match": "Hull - Spurs",
+"kickoff": 1797278400.0,
+"at": 1797232549.434059,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hull",
+"out": [
+{
+"pn": "Oliver McBurnie",
+"st": "Absent",
+"share": 0.2345,
+"raison": "suspension",
+"pos": "F",
+"start": 0.93
+}
+],
+"changes": null
+},
+"a": {
+"team": "Spurs",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Oliver McBurnie": "Absent"
+},
+"notes": [
+"15e journée de Premier League : Hull, promu, a pris 21 points en 14 matchs et reçoit Tottenham."
+],
+"sources": [
+"https://www.squawka.com/us/news/premier-league/match-preview-hull-city-vs-tottenham-14-12-26-premier-league/",
+"https://www.goal.com/en-gb/news/hull-city-v-tottenham-hotspur-preview-team-news-injury-latest/blt606efd36706cd872"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.goal.com/en-gb/news/hull-city-v-tottenham-hotspur-preview-team-news-injury-latest/blt606efd36706cd872",
+"https://www.match-table.com/match/hull-city-vs-tottenham-hotspur-2026-12-14"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Premier League"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885368",
+"match": "Benfica - Braga",
+"kickoff": 1797279300.0,
+"at": 1797232549.434059,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Benfica",
+"out": [
+{
+"pn": "Barreiro",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Durán",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Braga",
+"out": [
+{
+"pn": "Martínez",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Niakaté",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Barreiro": "Absent",
+"Durán": "Absent",
+"Martínez": "Absent",
+"Niakaté": "Absent"
+},
+"notes": [
+"14e journée de Liga Portugal : Benfica (2e, 34 pts, 31 matchs sans défaite à domicile en championnat) reçoit Braga (6e, 21 pts)."
+],
+"sources": [
+"https://observador.pt/prognosticos/onde-assistir-benfica-sc-braga-14-12/",
+"https://www.ojogo.pt/apostas/artigo/prognostico-benfica-vs-braga-14-12-2026/18158148"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://observador.pt/prognosticos/onde-assistir-benfica-sc-braga-14-12/",
+"https://bolanarede.pt/nacional/primeira-liga/benfica-x-braga-onde-ver-o-duelo-da-14-a-jornada-da-primeira-liga/"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "BTV"
 }
 ],
 "comp": false,
