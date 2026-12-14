@@ -197,22 +197,29 @@ def learn_rows():
             d = json.load(open(f, encoding='utf-8'))
         except Exception:
             continue
-        for key, b in unique_bets(d):
-            p, r = b.get('pRaw') or b.get('p'), b.get('ref') or {}
-            if not isinstance(p, (int, float)) or not 0.02 < p < 0.98 or not b.get('settle'):
-                continue
-            e = None
-            if r.get('src') == 'api':
-                x = sc.get(f"{r.get('apiSport')}|{r.get('apiId')}")
-                if x and x.get('st') in ('FT', 'AOT', 'AP', 'AET', 'PEN') and x.get('h') is not None:
-                    e = {'h': x['h'], 'a': x['a'], 'extra': x['st'] != 'FT' and x.get('rh') is None, 'rh': x.get('rh', x['h']), 'ra': x.get('ra', x['a']), 'h1': x.get('h1'), 'a1': x.get('a1')}
-            elif str(r.get('id') or '').isdigit() and r.get('ts'):
-                e = espn_final(str(r.get('lg') or ''), str(r['id']), r['ts'])
-            if not e:
-                continue
-            o = outcome(b, e)
-            if o is not None:
-                rows.append((day, group_for(b), float(p), int(o), key))
+        rows += day_rows(day, d, sc)
+    return rows
+
+
+def day_rows(day, d, sc):
+    """Paris réglés d'une analyse (en-ligne/AAAAMMJJ.json) : (jour, groupe, p, résultat, clé). Sert aussi au rattrapage."""
+    rows = []
+    for key, b in unique_bets(d):
+        p, r = b.get('pRaw') or b.get('p'), b.get('ref') or {}
+        if not isinstance(p, (int, float)) or not 0.02 < p < 0.98 or not b.get('settle'):
+            continue
+        e = None
+        if r.get('src') == 'api':
+            x = sc.get(f"{r.get('apiSport')}|{r.get('apiId')}")
+            if x and x.get('st') in ('FT', 'AOT', 'AP', 'AET', 'PEN') and x.get('h') is not None:
+                e = {'h': x['h'], 'a': x['a'], 'extra': x['st'] != 'FT' and x.get('rh') is None, 'rh': x.get('rh', x['h']), 'ra': x.get('ra', x['a']), 'h1': x.get('h1'), 'a1': x.get('a1')}
+        elif str(r.get('id') or '').isdigit() and r.get('ts'):
+            e = espn_final(str(r.get('lg') or ''), str(r['id']), r['ts'])
+        if not e:
+            continue
+        o = outcome(b, e)
+        if o is not None:
+            rows.append((day, group_for(b), float(p), int(o), key))
     return rows
 
 
