@@ -1,6 +1,6 @@
 {
 "day": "20261214",
-"made": 1797232549.434059,
+"made": 1797232584.4637594,
 "rec": [
 {
 "match_id": "fs14:Spx7qOem",
@@ -996,7 +996,7 @@
 "match_id": "fs15:t6RBAtsh",
 "match": "Bingham S. - Lines O.",
 "kickoff": 1797282000.0,
-"at": 1797232428.888201,
+"at": 1797232584.4637594,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1004,6 +1004,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1014,18 +1018,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:KW66srD5",
 "match": "Williams M. - Donaldson S.",
 "kickoff": 1797282000.0,
-"at": 1797232428.888201,
+"at": 1797232584.4637594,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1033,6 +1035,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1043,18 +1049,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:2gwgxusA",
 "match": "Smith R. - Rodriguez Ru. J.",
 "kickoff": 1797282000.0,
-"at": 1797232428.888201,
+"at": 1797232584.4637594,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1062,202 +1066,103 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937",
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler"
+],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401910104",
 "match": "Charlotte Hornets - Toronto Raptors",
 "kickoff": 1797292800.0,
-"at": 1797232428.888201,
+"at": 1797232584.4637594,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"fr": [],
+"sources": [
+"https://www.nba.com/news/how-to-watch-games-2026-27-season"
 ],
 "other": [
 {
 "country": "International",
 "ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401910105",
 "match": "Detroit Pistons - Brooklyn Nets",
 "kickoff": 1797292800.0,
-"at": 1797232428.888201,
+"at": 1797232584.4637594,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"fr": [],
+"sources": [
+"https://www.nba.com/news/how-to-watch-games-2026-27-season"
 ],
 "other": [
 {
 "country": "International",
 "ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401910106",
 "match": "Orlando Magic - Philadelphia 76ers",
 "kickoff": 1797292800.0,
-"at": 1797232428.888201,
+"at": 1797232584.4637594,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"fr": [],
+"sources": [
+"https://www.nba.com/news/how-to-watch-games-2026-27-season"
 ],
 "other": [
 {
 "country": "International",
 "ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020532",
 "match": "Flyers - Panthers",
 "kickoff": 1797292800.0,
-"at": 1797232428.888201,
+"at": 1797232584.4637594,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1351,58 +1256,26 @@
 "match_id": "401910107",
 "match": "Boston Celtics - Washington Wizards",
 "kickoff": 1797294600.0,
-"at": 1797232428.888201,
+"at": 1797232584.4637594,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"fr": [],
+"sources": [
+"https://www.nba.com/news/how-to-watch-games-2026-27-season"
 ],
 "other": [
 {
 "country": "International",
 "ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
