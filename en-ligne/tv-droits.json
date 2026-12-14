@@ -1794,7 +1794,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1797002166.546759
+"stream_at": 1797232428.888201
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -2110,5 +2110,25 @@
 ],
 "at": 1797146387.6680572,
 "stream_at": 0
+},
+"Snooker · Scottish Open": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "TNT Sports"
+},
+{
+"country": "United Kingdom",
+"ch": "TNT Sports sur HBO Max (streaming)"
+}
+],
+"none": false,
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
+],
+"at": 1797232428.888201,
+"stream_at": 1797232428.888201
 }
 }
