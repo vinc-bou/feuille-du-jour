@@ -1,6 +1,6 @@
 {
 "day": "20261214",
-"made": 1797232625.3300176,
+"made": 1797232638.4664824,
 "rec": [
 {
 "match_id": "fs14:Spx7qOem",
@@ -1383,65 +1383,33 @@
 "match_id": "401910113",
 "match": "Utah Jazz - Minnesota Timberwolves",
 "kickoff": 1797300000.0,
-"at": 1797232428.888201,
+"at": 1797232638.4664824,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"fr": [],
+"sources": [
+"https://www.nba.com/news/how-to-watch-games-2026-27-season"
 ],
 "other": [
 {
 "country": "International",
 "ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020534",
 "match": "Avalanche - Mammoth",
 "kickoff": 1797300000.0,
-"at": 1797232428.888201,
+"at": 1797232638.4664824,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1535,65 +1503,33 @@
 "match_id": "401910114",
 "match": "Los Angeles Lakers - New Orleans Pelicans",
 "kickoff": 1797303600.0,
-"at": 1797232428.888201,
+"at": 1797232638.4664824,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
+"fr": [],
+"sources": [
+"https://www.nba.com/news/how-to-watch-games-2026-27-season"
 ],
 "other": [
 {
 "country": "International",
 "ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020535",
 "match": "Sharks - Canucks",
 "kickoff": 1797303600.0,
-"at": 1797232428.888201,
+"at": 1797232638.4664824,
 "src": "actu",
 "sides": {},
 "players": {},
