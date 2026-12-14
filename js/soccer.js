@@ -541,13 +541,17 @@ App.soccer = (() => {
     const H = fx.h.short, A = fx.a.short;
     const add = (group, label, p, settle, c = conf, extra = []) => {
       if (!(p > 0.02 && p < 0.995)) return null;
-      const bet = { group, label, p: m.temper(p), conf: c, settle, notes: extra };
+      const joint = ['1x2', 'ht1x2', 'dc'].includes(settle.k);
+      const bet = { group, label, p: joint ? p : m.temper(p), conf: c, settle, notes: extra };
       bets.push(bet);
       return bet;
     };
 
     const M = scoreMatrix(lh, la);
-    const p1 = sumM(M, (i, j) => i > j), pX = sumM(M, (i, j) => i === j), p2 = sumM(M, (i, j) => i < j);
+    const fhS = base.fh;
+    const M1 = scoreMatrix(lh * fhS, la * fhS, 0, 8);
+    const markets = outcomes(lh, la, fhS, M, M1);
+    const { '1': p1, X: pX, '2': p2 } = markets['1x2'];
     add('1N2', `Victoire ${H}`, p1, { k: '1x2', sel: '1' });
     add('1N2', 'Match nul', pX, { k: '1x2', sel: 'X' });
     add('1N2', `Victoire ${A}`, p2, { k: '1x2', sel: '2' });
@@ -584,9 +588,8 @@ App.soccer = (() => {
     add('Score exact', `Score exact ${best[0]}-${best[1]}`, best[2], { k: 'cs', h: best[0], a: best[1] }, conf * 0.8);
 
     // Mi-temps (deux mi-temps indépendantes)
-    const fhS = base.fh;
-    const M1 = scoreMatrix(lh * fhS, la * fhS, 0, 8), M2 = scoreMatrix(lh * (1 - fhS), la * (1 - fhS), 0, 8);
-    const h1 = sumM(M1, (i, j) => i > j), x1 = sumM(M1, (i, j) => i === j), a1 = sumM(M1, (i, j) => i < j);
+    const M2 = scoreMatrix(lh * (1 - fhS), la * (1 - fhS), 0, 8);
+    const { '1': h1, X: x1, '2': a1 } = markets.ht1x2;
     add('Mi-temps', `${H} mène à la pause`, h1, { k: 'ht1x2', sel: '1' });
     add('Mi-temps', 'Nul à la pause', x1, { k: 'ht1x2', sel: 'X' });
     add('Mi-temps', `${A} mène à la pause`, a1, { k: 'ht1x2', sel: '2' });
@@ -784,6 +787,21 @@ App.soccer = (() => {
     };
   }
 
+  // Trois issues exclusives. La correction de prudence se fait avant normalisation.
+  function distribution(M) {
+    const home = m.temper(sumM(M, (i, j) => i > j));
+    const draw = m.temper(sumM(M, (i, j) => i === j));
+    const away = m.temper(sumM(M, (i, j) => i < j));
+    const total = home + draw + away;
+    return { '1': home / total, X: draw / total, '2': away / total };
+  }
+  function outcomes(lh, la, fh, full, first) {
+    const ft = distribution(full || scoreMatrix(lh, la));
+    const ht = first || (fh > 0 && fh < 1 ? scoreMatrix(lh * fh, la * fh, 0, 8) : null);
+    return { '1x2': ft, ht1x2: ht ? distribution(ht) : null,
+      dc: { '1X': ft['1'] + ft.X, X2: ft.X + ft['2'], '12': ft['1'] + ft['2'] } };
+  }
+
   /* ---------- Résultat d'un pari (historique) ---------- */
   function settle(s, x) {
     if (!x || x.st !== 'post') return null;
@@ -814,5 +832,5 @@ App.soccer = (() => {
     return null;
   }
 
-  return { buildLeague, buildGlobal, analyzeMatch, settle, scoreMatrix, XGW: 0.5, MKW: 0.7 }; // poids xG et bookmakers : backtest 6 semaines ; MKW revérifié le 25/11/2026 sur 356 matchs rejoués (28 jours) : 0,7 quasi optimal (1N2 0,9346 contre 0,9339 au mieux, +2,5 buts optimal à 0,6-0,7)
+  return { buildLeague, buildGlobal, analyzeMatch, settle, scoreMatrix, outcomes, XGW: 0.5, MKW: 0.7 }; // poids xG et bookmakers : backtest 6 semaines ; MKW revérifié le 25/11/2026 sur 356 matchs rejoués (28 jours) : 0,7 quasi optimal (1N2 0,9346 contre 0,9339 au mieux, +2,5 buts optimal à 0,6-0,7)
 })();

@@ -95,11 +95,17 @@ App.compo = (() => {
       const { f, why, perte, tit } = effect(rec, a);
       const lh2 = a.lh * f.h.att * f.a.def, la2 = a.la * f.a.att * f.h.def;
       a.compo = { at: rec.at * 1000, why, perte, tit, lh: lh2, la: la2, players: rec.players || {}, src: rec.src || 'compo', sources: rec.sources || [], ctx: rec.ctx || null };
+      const markets = App.soccer.outcomes(lh2, la2, a.fh || FH);
+      const ft = markets['1x2'];
+      Object.assign(a, { p1: ft['1'], pX: ft.X, p2: ft['2'] });
       bets.filter(b => b.a === a).forEach(b => {
         if (b.p0 === undefined) b.p0 = b.p;
         let p = b.p0, note = '';
         const s = b.settle || {};
-        if (s.k === 'scorer') {
+        const joint = markets[s.k]?.[s.sel];
+        if (Number.isFinite(joint)) {
+          p = joint;
+        } else if (s.k === 'scorer') {
           const st = (rec.players || {})[s.pn];
           const side = (a.scorers || []).find(x => x.name === s.pn && x.team === a.match.a.short) ? 'a' : 'h';
           const ratio = side === 'h' ? lh2 / a.lh : la2 / a.la;
@@ -110,7 +116,7 @@ App.compo = (() => {
           const r0 = raw(s, a.lh, a.la), r1 = raw(s, lh2, la2);
           if (r0 !== null && r1 !== null) p = b.p0 + (App.m.temper(r1) - App.m.temper(r0));
         }
-        p = Math.max(0, Math.min(0.995, p));
+        if (!Number.isFinite(joint)) p = Math.max(0, Math.min(0.995, p));
         const before = b.p;
         b.p = p;
         if (b.score !== undefined) { if (b.score0 === undefined) b.score0 = b.score; b.score = b.score0 + (p - b.p0); }

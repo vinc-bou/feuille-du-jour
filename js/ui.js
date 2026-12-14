@@ -1390,10 +1390,11 @@
 
   /* « Ce que l'app a appris » : calib.py règle chaque nuit les paris des 14 derniers jours et corrige les chances par
      sport et type de pari, seulement si la correction fait mieux sur des jours qu'elle n'a pas vus (js/calib.js). */
-  const KN = { tot: 'Plus / moins (match)', team: 'Buts / points d’une équipe', htot: 'Plus / moins 1re mi-temps', dc: 'Double chance', '1x2': '1N2 (temps réglementaire)',
+  const KN = { tot: 'Plus / moins (match)', team: 'Buts / points d’une équipe', htot: 'Plus / moins 1re mi-temps', htot1: 'Plus / moins 1re mi-temps', htot2: 'Plus / moins 2e mi-temps', dc: 'Double chance', '1x2': '1N2 (temps réglementaire)',
     win: 'Vainqueur', hcp: 'Handicap', btts: 'Les deux équipes marquent', ht1x2: '1N2 mi-temps' };
   function apprisHtml() {
     const C = App.calib && App.calib.info, L = C && C.learn; if (!L) return '';
+    if (L.schema !== 2) return '<section class="card clvbox"><h4>Apprentissage</h4>En attente du premier recalcul sans doublons.</section>';
     const off = App.calib.off(), G = Object.entries(L.groups).sort((a, b) => b[1].n - a[1].n);
     const eff = g => g.ok ? `<b style="color:var(--win)">corrigé</b> · ${g.b > 1 ? 'l’app était trop prudente : ses chances fortes sont relevées, les faibles baissées' : 'l’app était trop sûre d’elle : ses chances sont ramenées vers le milieu'} · ${t.num((g.ll0 - g.ll1) / g.ll0 * 100, 1)} % plus juste sur les jours de contrôle`
       : `<span class="muted">pas de correction : ${esc(g.why || '')}</span>`;

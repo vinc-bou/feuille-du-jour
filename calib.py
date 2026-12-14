@@ -8,6 +8,7 @@ L'app (js/calib.js) corrige ensuite ses chances selon ces points, d'autant plus 
 Lancé par .github/workflows/analyse.yml après l'analyse de nuit (et à la main : python calib.py).
 """
 import glob
+import tempfile
 import json
 import math
 import os
@@ -40,7 +41,7 @@ def btts_rows():
         except Exception:
             continue
         given = {}
-        for b in (d.get('top') or []) + (d.get('others') or []):
+        for _, b in unique_bets(d):
             if isinstance(b, dict) and (b.get('settle') or {}).get('k') == 'btts' and (b.get('settle') or {}).get('sel') is True:
                 given[b.get('ai')] = b.get('p')
         for i, a in enumerate(d.get('analyses') or []):
@@ -121,7 +122,7 @@ def espn_final(lg, mid, ts):
             except Exception:
                 return None
             reg = path.startswith('hockey') and len(lh) > 3
-            return {'h': h, 'a': a, 'rh': sum(lh[:3]) if reg else h, 'ra': sum(la[:3]) if reg else a,
+            return {'h': h, 'a': a, 'extra': path.startswith('soccer') and len(lh) > 2, 'rh': sum(lh[:3]) if reg else h, 'ra': sum(la[:3]) if reg else a,
                     'h1': lh[0] if lh and path.startswith('soccer') else None, 'a1': la[0] if la and path.startswith('soccer') else None}
     return None
 
@@ -150,13 +151,42 @@ def outcome(b, e):
             return None if v == 0 else v > 0
         if k == 'btts':
             return (h > 0 and a > 0) == bool(s.get('sel'))
-        if k == 'htot' and s.get('half') == 1 and e.get('h1') is not None:
-            return over(e['h1'] + e['a1'])
+        if k == 'htot' and s.get('half') in (1, 2):
+            if e.get('extra') or rh is None or ra is None:
+                return None
+            h1, a1 = e.get('h1'), e.get('a1')
+            if h1 is None or a1 is None or not (0 <= h1 <= rh and 0 <= a1 <= ra):
+                return None
+            return over(h1 + a1 if s['half'] == 1 else rh + ra - h1 - a1)
         if k == 'ht1x2' and e.get('h1') is not None:
             return ('1' if e['h1'] > e['a1'] else 'X' if e['h1'] == e['a1'] else '2') == s['sel']
     except Exception:
         return None
     return None
+
+
+def unique_bets(data):
+    """Le Top est aussi présent dans others. Une seule observation par pari."""
+    seen = set()
+    for b in (data.get('top') or []) + (data.get('others') or []):
+        if not isinstance(b, dict) or not b.get('settle'):
+            continue
+        mid = (b.get('ref') or {}).get('id')
+        if mid is None or not b.get('sport'):
+            continue
+        # Identifiant canonique indépendant de l'ordre des clés JSON.
+        key = json.dumps([b['sport'], str(mid), b['settle']], sort_keys=True, separators=(',', ':'))
+        if key not in seen:
+            seen.add(key)
+            yield key, b
+
+
+def group_for(b):
+    s = b['settle']
+    k = s['k']
+    if b['sport'] == 'soccer' and k == 'htot':
+        k += str(s['half'])
+    return f"{b['sport']}|{k}"
 
 
 def learn_rows():
@@ -167,7 +197,7 @@ def learn_rows():
             d = json.load(open(f, encoding='utf-8'))
         except Exception:
             continue
-        for b in (d.get('top') or []) + (d.get('others') or []):
+        for key, b in unique_bets(d):
             p, r = b.get('pRaw') or b.get('p'), b.get('ref') or {}
             if not isinstance(p, (int, float)) or not 0.02 < p < 0.98 or not b.get('settle'):
                 continue
@@ -175,14 +205,14 @@ def learn_rows():
             if r.get('src') == 'api':
                 x = sc.get(f"{r.get('apiSport')}|{r.get('apiId')}")
                 if x and x.get('st') in ('FT', 'AOT', 'AP', 'AET', 'PEN') and x.get('h') is not None:
-                    e = {'h': x['h'], 'a': x['a'], 'rh': x.get('rh', x['h']), 'ra': x.get('ra', x['a']), 'h1': x.get('h1'), 'a1': x.get('a1')}
+                    e = {'h': x['h'], 'a': x['a'], 'extra': x['st'] != 'FT' and x.get('rh') is None, 'rh': x.get('rh', x['h']), 'ra': x.get('ra', x['a']), 'h1': x.get('h1'), 'a1': x.get('a1')}
             elif str(r.get('id') or '').isdigit() and r.get('ts'):
                 e = espn_final(str(r.get('lg') or ''), str(r['id']), r['ts'])
             if not e:
                 continue
             o = outcome(b, e)
             if o is not None:
-                rows.append((day, f"{b.get('sport')}|{b['settle']['k']}", float(p), 1 if o else 0))
+                rows.append((day, group_for(b), float(p), int(o), key))
     return rows
 
 
@@ -231,28 +261,39 @@ def window_days():
 
 
 def remembered(fresh):
-    d = os.path.join(RES, 'calib-rows')
-    os.makedirs(d, exist_ok=True)
-    by = {}
-    for day, g, p, y in fresh:
-        by.setdefault(day, []).append([g, round(p, 4), y])
-    for day, l in by.items():  # réécrit chaque nuit : les résultats arrivés en retard complètent le jour
-        json.dump(l, open(os.path.join(d, day + '.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    # Les anciennes archives [groupe, probabilité, résultat] sont conservées à
+    # part. Sans identifiant, impossible de dédupliquer leurs lignes de façon sûre.
+    directory = os.path.join(RES, 'calib-rows-v2')
+    os.makedirs(directory, exist_ok=True)
     W = window_days()
-    lim = time.strftime('%Y%m%d', time.gmtime(time.time() - W * 86400))
-    rows = list(fresh)
-    for f in sorted(glob.glob(os.path.join(d, '2*.json'))):
-        day = os.path.basename(f)[:8]
-        if day in by:
+    limit = time.strftime('%Y%m%d', time.gmtime(time.time() - W * 86400))
+    by_day = {}
+    for path in sorted(glob.glob(os.path.join(directory, '2*.json'))):
+        day = os.path.basename(path)[:8]
+        if day < limit:
+            os.remove(path)
             continue
-        if day < lim:
-            os.remove(f)  # au-delà de la mémoire maximale
+        with open(path, encoding='utf-8') as stream:
+            by_day[day] = json.load(stream)
+    changed = set()
+    for day, group, p, y, key in fresh:
+        if day < limit:
             continue
-        try:
-            rows += [(day, g, float(p), int(y)) for g, p, y in json.load(open(f, encoding='utf-8'))]
-        except Exception:
-            pass
-    return rows, W
+        records = by_day.setdefault(day, {})
+        value = [group, p, y]
+        if records.get(key) != value:
+            records[key] = value
+            changed.add(day)
+    for day in sorted(changed):
+        with tempfile.NamedTemporaryFile(mode='w', dir=directory, encoding='utf-8', delete=False) as out:
+            json.dump(by_day[day], out, sort_keys=True, separators=(',', ':'))
+        os.replace(out.name, os.path.join(directory, day + '.json'))
+    # Un match décalé ne doit pas compter dans deux journées.
+    distinct = {}
+    for day in sorted(by_day):
+        for key, (group, p, y) in by_day[day].items():
+            distinct[key] = (day, group, p, y)
+    return list(distinct.values()), W
 
 
 def learn():
@@ -268,7 +309,9 @@ def learn():
         res = {'n': n, 'prevu': round(sum(p for p, _ in allr) / n, 4), 'reel': round(sum(y for _, y in allr) / n, 4), 'ok': False}
         tr = [(p, y) for d, p, y in L if cut and d < cut]
         te = [(p, y) for d, p, y in L if cut and d >= cut]
-        if n >= MIN_N and len(tr) >= 150 and len(te) >= 50:
+        if g in ('soccer|1x2', 'soccer|dc', 'soccer|ht1x2'):
+            res['why'] = 'probabilités normalisées ensemble, sans correction binaire indépendante'
+        elif n >= MIN_N and len(tr) >= 150 and len(te) >= 50:
             a, b = fit(tr)
             l0, l1 = logloss(te), logloss(te, a, b)
             res.update({'test': len(te), 'll0': round(l0, 4), 'll1': round(l1, 4)})
@@ -280,7 +323,7 @@ def learn():
         else:
             res['why'] = f'trop peu de paris ({n} sur {MIN_N})' if n < MIN_N else 'pas assez de jours'
         out[g] = res
-    return {'n': len(rows), 'days': len(days), 'window': W, 'groups': out}
+    return {'schema': 2, 'n': len(rows), 'days': len(days), 'window': W, 'groups': out}
 
 
 def main():
@@ -294,6 +337,9 @@ def main():
         old = {}
     L = learn()
     res['learn'] = L
+    if not L['n'] and (old.get('learn') or {}).get('n'):
+        print('Aucun résultat identifiable. Calibrage précédent conservé.')
+        return
     ok = [g for g in L['groups'].values() if g.get('ok')]
     pt = {'at': res['at'], 'n': L['n'], 'corr': len(ok), 'gain': round(sum((g['ll0'] - g['ll1']) / g['ll0'] for g in ok) / len(ok), 4) if ok else 0}
     day = lambda h: time.strftime('%Y%m%d', time.gmtime(h['at'] / 1000))

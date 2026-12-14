@@ -682,16 +682,42 @@ App.engine = (() => {
     r.analyses.forEach(a => r.all.filter(b => b.a === a).filter((b, i) => i < 30 || marketP(b) !== null || b.group === 'Buteur').forEach(b => others.push(betOut(b, idx.get(a)))));
     const cmb = list => list.map(c => ({ p: c.p, conf: c.conf, id: c.id, wo: c.wo, legs: c.legs.map(l => betOut(l, idx.get(l.a))) }));
     const app = (r.app || []).map(({ b, ...x }) => ({ ...x, bet: betOut(b, idx.get(b.a)) }));
-    return { W: r.W, ranAt: r.ranAt, auto: !!r.auto, analyses, top, others, app, combos: { doubles: cmb(r.combos.doubles), triples: cmb(r.combos.triples),
+    return { modelVersion: 2, W: r.W, ranAt: r.ranAt, auto: !!r.auto, analyses, top, others, app, combos: { doubles: cmb(r.combos.doubles), triples: cmb(r.combos.triples),
       hard: (r.combos.hard || []).map(c => ({ ...c, legs: c.legs.map(l => betOut(l, idx.get(l.a))) })) },
       surprises: r.surprises, warnings: r.warnings, extras: r.extras, horsWinamax: r.horsWinamax || [] };
   }
-  function deserialize(j) {
+  function deserialize(j, historical = false) {
     const analyses0 = j.analyses.map(a => ({ ...a, bets: [] }));
     // analyses enregistrées avant le filtre « jamais sur Winamax » (Russie, jeunes…) : on les retire
     const bad = new Set(analyses0.filter(a => App.marche.exclu(a)));
     const analyses = analyses0.filter(a => !bad.has(a));
-    const cal = b => App.calib && App.calib.apply ? App.calib.apply(b) : b; // analyses du serveur faites avant l'apprentissage
+    // Conserver les pronostics passés tels qu'ils ont été publiés. Pour la journée
+    // en cours, reconstruire les trois issues même si une sélection manque au Top.
+    const markets = new Map();
+    if (!historical) for (const a of analyses) {
+      if (a.sport !== 'soccer' || !(a.lh > 0 && a.la > 0)) continue;
+      const outcomes = App.soccer.outcomes(a.lh, a.la, a.fh);
+      const ft = outcomes['1x2'];
+      Object.assign(a, { p1: ft['1'], pX: ft.X, p2: ft['2'] });
+      markets.set(a, outcomes);
+    }
+    function cal(b) {
+      if (historical) return b;
+      const before = b.p;
+      const joint = markets.get(b.a)?.[b.settle?.k]?.[b.settle?.sel];
+      if (Number.isFinite(joint)) {
+        b.p = joint;
+        delete b.pRaw;
+      } else {
+        if (j.modelVersion !== 2 && Number.isFinite(b.pRaw)) {
+          b.p = b.pRaw;
+          delete b.pRaw;
+        }
+        App.calib?.apply?.(b);
+      }
+      if (Number.isFinite(b.score)) b.score += b.p - before;
+      return b;
+    }
     const topAll = j.top.map(b => cal({ ...b, a: analyses0[b.ai] }));
     const floor = App.config.settings.minOdd; // sélections enregistrées avec l'ancien seuil : on retire les cotes trop basses
     const seenM = new Set(); // sélections enregistrées avec 2 paris par match : on garde le meilleur
@@ -708,14 +734,18 @@ App.engine = (() => {
       top.sort((x, y) => (y.score || y.p) - (x.score || x.p));
       const ex = new Set(extra); all = all.filter(b => !ex.has(b));
     }
+    if (!historical) top.sort((x, y) => (y.score ?? y.p) - (x.score ?? x.p));
     top.forEach((b, i) => { b.rank = i + 1; });
     const okC = c => c.legs.every(l => l && !bad.has(l.a) && App.winamax.betOk(l));
-    const app = j.app ? j.app.map(({ bet, ...x }) => ({ ...x, b: { ...bet, a: analyses0[bet.ai] } })).filter(x => !bad.has(x.b.a)) : null;
+    const app = j.app ? j.app.map(({ bet, ...x }) => ({ ...x, b: cal({ ...bet, a: analyses0[bet.ai] }) })).filter(x => !bad.has(x.b.a)) : null;
     // anciennes archives : jambes = numéros de la sélection ; nouvelles : paris complets
-    const cmb = list => list.map(c => ({ ...c, legs: c.legs.map(l => typeof l === 'number' ? topAll[l] : { ...l, a: analyses0[l.ai] }) })).filter(okC);
+    const cmb = list => list.map(c => {
+      const legs = c.legs.map(l => typeof l === 'number' ? topAll[l] : cal({ ...l, a: analyses0[l.ai] }));
+      return { ...c, legs, p: historical ? c.p : legs.reduce((v, l) => v * (l?.p ?? 1), 1) };
+    }).filter(okC);
     const horsWinamax = [...new Set([...(j.horsWinamax || []), ...[...bad].map(a => a.comp)])];
     return { ...j, horsWinamax, app, analyses, top, all, combos: { doubles: cmb(j.combos.doubles), triples: cmb(j.combos.triples),
-      hard: (j.combos.hard || []).map(c => ({ ...c, legs: c.legs.map(l => ({ ...l, a: analyses0[l.ai] })) })).filter(okC) } };
+      hard: cmb(j.combos.hard || []) } };
   }
   async function saveRemote(r) {
     try {
@@ -736,7 +766,7 @@ App.engine = (() => {
     if (!found.length) return null;
     // la plus récente journée, puis la plus complète (la version en ligne a les données marché)
     found.sort((a, b) => (b.W.key - a.W.key) || (b.analyses.length - a.analyses.length));
-    return deserialize(found[0]);
+    return deserialize(found[0], found[0].W.key < d.window(0).key);
   }
 
   // Analyse archivée d'une journée passée (en-ligne/AAAAMMJJ.json), pour rattraper un jour où l'app n'a pas été ouverte
@@ -747,7 +777,7 @@ App.engine = (() => {
       const passe = key < d.window(0).key;
       const res = await fetch(`en-ligne/${key}.json`, { cache: passe ? 'force-cache' : 'no-store' });
       if (!res.ok || !(res.headers.get('content-type') || '').includes('json')) return null;
-      return deserialize(await res.json());
+      return deserialize(await res.json(), passe);
     } catch (e) { return null; }
   }
   // Rattrapage : l'historique et le portefeuille ne s'enregistrent que si l'app est ouverte le jour même.
