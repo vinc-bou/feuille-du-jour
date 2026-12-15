@@ -1,6 +1,6 @@
 {
 "day": "20261215",
-"made": 1797318901.4577398,
+"made": 1797318925.7623856,
 "rec": [
 {
 "match_id": "187590",
@@ -666,7 +666,7 @@
 "match_id": "fs15:ClKLxb36",
 "match": "Gilbert D. - Fan Z.",
 "kickoff": 1797346800.0,
-"at": 1797318828.097427,
+"at": 1797318925.7623856,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -674,6 +674,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -684,18 +687,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:0A8Mw0CU",
 "match": "Page J. - Hill A.",
 "kickoff": 1797346800.0,
-"at": 1797318828.097427,
+"at": 1797318925.7623856,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -703,6 +704,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -713,18 +717,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:hp5EuMsI",
 "match": "Wilson K. - Brown J.",
 "kickoff": 1797346800.0,
-"at": 1797318828.097427,
+"at": 1797318925.7623856,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -732,6 +734,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -742,18 +747,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:WxsEUmu1",
 "match": "Searle R. - Sykes T.",
 "kickoff": 1797348600.0,
-"at": 1797318828.097427,
+"at": 1797318925.7623856,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -761,63 +764,67 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778",
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/"
+],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401900854",
 "match": "Al Ahli - Al Ettifaq",
 "kickoff": 1797354000.0,
-"at": 1797318828.097427,
+"at": 1797318925.7623856,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Ahli",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Ettifaq",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
+"https://africasoccer.com/?p=573741"
 ],
 "other": [
 {
 "country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
+"ch": "Thmanyah"
 },
 {
 "country": "Saudi Arabia",
-"ch": "Thmanyah"
+"ch": "Thmanyah (streaming)"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_161",
 "match": "Maccabi Rapyd Tel Aviv - Zalgiris Kaunas",
 "kickoff": 1797354000.0,
-"at": 1797318828.097427,
+"at": 1797318925.7623856,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -825,79 +832,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_160",
 "match": "Balkan Botevgrad - Roma Basketball",
 "kickoff": 1797354000.0,
-"at": 1797318828.097427,
+"at": 1797318925.7623856,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -907,33 +857,13 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3099,6 +3029,29 @@
 "match": "Weronika Falkowska - Ekaterina Alexandrova",
 "kickoff": 1797345000.0,
 "at": 1797318901.4577398,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"WTA 125 Live (Unlocked) (streaming)"
+],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1072/open-bls-de-limoges/2026"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "187593",
+"match": "Tamara Korpatsch - Anna-Lena Friedsam",
+"kickoff": 1797350400.0,
+"at": 1797318925.7623856,
 "src": "actu",
 "sides": {},
 "players": {},
