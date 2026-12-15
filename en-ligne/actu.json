@@ -1,6 +1,6 @@
 {
 "day": "20261215",
-"made": 1797318986.0674775,
+"made": 1797319032.9469576,
 "rec": [
 {
 "match_id": "187590",
@@ -1201,7 +1201,7 @@
 "match_id": "U2026_159",
 "match": "Kids&us Manresa - Bahcesehir College Istanbul",
 "kickoff": 1797363000.0,
-"at": 1797318828.097427,
+"at": 1797319032.9469576,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1211,40 +1211,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_166",
 "match": "Real Madrid - Fc Bayern Munich",
 "kickoff": 1797363900.0,
-"at": 1797318828.097427,
+"at": 1797319032.9469576,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1252,79 +1232,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_165",
 "match": "Paris Basketball - Olympiacos Piraeus",
 "kickoff": 1797363900.0,
-"at": 1797318828.097427,
+"at": 1797319032.9469576,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1335,69 +1258,13 @@
 "beIN Sports",
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
-],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2858,6 +2725,204 @@
 }
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "401932185",
+"match": "Man City - Bradford",
+"kickoff": 1797364800.0,
+"at": 1797319032.9469576,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Man City",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bradford",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.soccergraph.com/2026/10/efl-carabao-cup-quarterfinal-draw-fixtures-schedule-results.html",
+"https://www.mancity.com/news/mens/city-v-bradford-tv-listings-carabao-cup-15-dec-63932679"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Football"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401938087",
+"match": "Antequera CF - Villarreal",
+"kickoff": 1797364800.0,
+"at": 1797319032.9469576,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Antequera CF",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Villarreal",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa",
+"https://www.elespanol.com/malaga/deporte/malaga-c-f/20261214/ce-europa-vs-malaga-cf-copa-rey-fecha-horario-ver-seguir-partido-online/1003744493566_0.html"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401938072",
+"match": "FC Cartagena - Sevilla",
+"kickoff": 1797364800.0,
+"at": 1797319032.9469576,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Cartagena",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sevilla",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa",
+"https://www.elespanol.com/malaga/deporte/malaga-c-f/20261214/ce-europa-vs-malaga-cf-copa-rey-fecha-horario-ver-seguir-partido-online/1003744493566_0.html"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401938080",
+"match": "Real Zaragoza - Barcelona",
+"kickoff": 1797364800.0,
+"at": 1797319032.9469576,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Real Zaragoza",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Barcelona",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa",
+"https://www.elespanol.com/malaga/deporte/malaga-c-f/20261214/ce-europa-vs-malaga-cf-copa-rey-fecha-horario-ver-seguir-partido-online/1003744493566_0.html"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "La 1 (TVE)"
+},
+{
+"country": "Spain",
+"ch": "TV3"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401912258",
+"match": "Bologna - Palermo",
+"kickoff": 1797364800.0,
+"at": 1797319032.9469576,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bologna",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Palermo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://mediasetinfinity.mediaset.it/news/mediasetinfinity/coppaitalia/coppa-italia-ottavi-come-vedere-bologna-palermo_SE000000001529_t5ub4N4NByyH3jzY01QOceU",
+"https://www.corrieredellosport.it/news/calcio/coppa-italia/2026/12/14-153297153/coppa_italia_2026_27_in_esclusiva_assoluta_su_mediaset_altri_due_ottavi_di_finale"
+],
+"other": [
+{
+"country": "Italy",
+"ch": "Italia 1"
+},
+{
+"country": "Italy",
+"ch": "Mediaset Infinity (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
