@@ -1,6 +1,6 @@
 {
 "day": "20261216",
-"made": 1797405378.700155,
+"made": 1797405402.6471105,
 "rec": [
 {
 "match_id": "187598",
@@ -1537,7 +1537,7 @@
 "match_id": "fs14:CCG8d3TH",
 "match": "Sedlacek K. - Munyua D.",
 "kickoff": 1797448500.0,
-"at": 1797405234.647552,
+"at": 1797405402.6471105,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1547,109 +1547,27 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://programmetv.ouest-france.fr/sport/flechettes/flechettes-championnat-du-monde-pdc-m210050838/flechettes-championnat-du-monde-pdc-c455366512/",
+"https://darts180.fr/blogs/magazine/championnat-du-monde-de-flechettes-2027-dates-format-diffusion",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778",
+"https://www.flashscore.co.uk/news/darts-pdc-world-championship-world-darts-championship-2027-schedule-results-and-where-to-watch/hr1VmLzo/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "E2026_168",
 "match": "Kosner Baskonia Vitoria-Gasteiz - Fc Barcelona",
 "kickoff": 1797449400.0,
-"at": 1797405234.647552,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
-],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
-}
-},
-{
-"match_id": "U2026_149",
-"match": "Maxima Roma - La Laguna Tenerife",
-"kickoff": 1797449400.0,
-"at": 1797405234.647552,
+"at": 1797405402.6471105,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1659,33 +1577,44 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
+"sources": [
+"https://pickandroll.tv/donde-ver-barca/",
+"https://www.emesa-m30.es/euroliga-jornada-16-real-madrid-barca-baskonia/",
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
+],
 "other": [
 {
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
+"country": "Spain",
+"ch": "Movistar Plus+"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "U2026_149",
+"match": "Maxima Roma - La Laguna Tenerife",
+"kickoff": 1797449400.0,
+"at": 1797405402.6471105,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"EuroLeague TV (streaming)"
 ],
-"comp": true
+"sources": [
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3224,6 +3153,130 @@
 {
 "country": "Spain",
 "ch": "Orange TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401932163",
+"match": "C Palace - Sunderland",
+"kickoff": 1797449400.0,
+"at": 1797405402.6471105,
+"src": "actu",
+"sides": {
+"h": {
+"team": "C Palace",
+"out": [
+{
+"pn": "Chadi Riad",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou (longue durée)",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Tyrick Mitchell",
+"st": "Incertain",
+"share": 0,
+"raison": "doute",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Ismaila Sarr",
+"st": "Incertain",
+"share": 0,
+"raison": "doute",
+"pos": "F",
+"start": 0.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "Sunderland",
+"out": [
+{
+"pn": "Granit Xhaka",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Enzo Le Fée",
+"st": "Absent",
+"share": 0.1465,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Alan Browne",
+"st": "Absent",
+"share": 0,
+"raison": "blessure à la cheville",
+"pos": "M",
+"start": 0.5
+},
+{
+"pn": "Wilson Isidor",
+"st": "Incertain",
+"share": 0.1581,
+"raison": "ischio-jambiers",
+"pos": "F",
+"start": 0.5
+},
+{
+"pn": "Chemsdine Talbi",
+"st": "Incertain",
+"share": 0,
+"raison": "ischio-jambiers",
+"pos": "F",
+"start": 1.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Chadi Riad": "Absent",
+"Tyrick Mitchell": "Incertain",
+"Ismaila Sarr": "Incertain",
+"Granit Xhaka": "Absent",
+"Enzo Le Fée": "Absent",
+"Alan Browne": "Absent",
+"Wilson Isidor": "Incertain",
+"Chemsdine Talbi": "Incertain"
+},
+"notes": [
+"Quart de finale de League Cup ; les deux équipes se retrouvent en Premier League dimanche, ce qui peut favoriser la rotation."
+],
+"sources": [
+"https://www.safc.com/news/2026/december/15/le-bris--team-news-update-and-previews-carabao-cup-quarter-final/",
+"https://www.sportsjoe.ie/football/sunderland-crystal-palace-carabao-cup-le-bris-injuries-xhaka-alan-browne-367361",
+"https://www.vavel.com/en/football/2026/12/15/sunderland/1283932-crystal-palace-vs-sunderland-carabao-cup-quarter-final-preview.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sunderlandecho.com/sport/football/sunderland-afc/crystal-palace-sunderland-tv-channel-streaming-tickets-9503928",
+"https://www.footaz.net/match/crystal-palace-vs-sunderland/",
+"https://www.si.com/soccer/sunderland/sunderland-nation-matchday/crystal-palace-vs-sunderland-how-to-watch-on-tv-live-stream"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Go / NOW (streaming)"
 }
 ],
 "comp": false,
