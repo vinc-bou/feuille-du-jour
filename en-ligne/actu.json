@@ -1,6 +1,6 @@
 {
 "day": "20261216",
-"made": 1797405402.6471105,
+"made": 1797433732.9302027,
 "rec": [
 {
 "match_id": "187598",
@@ -3282,6 +3282,310 @@
 "comp": false,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "401916972",
+"match": "Bayern - Barcelona",
+"kickoff": 1797451200.0,
+"at": 1797433732.9302027,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bayern",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Barcelona",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Disney+",
+"Disney+ (streaming)"
+],
+"sources": [
+"https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
+"https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401916970",
+"match": "HB Køge - Benfica",
+"kickoff": 1797451200.0,
+"at": 1797433732.9302027,
+"src": "actu",
+"sides": {
+"h": {
+"team": "HB Køge",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Benfica",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Disney+",
+"Disney+ (streaming)"
+],
+"sources": [
+"https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
+"https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401916971",
+"match": "Inter Milan - Arsenal",
+"kickoff": 1797451200.0,
+"at": 1797433732.9302027,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Inter Milan",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Arsenal",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Disney+",
+"Disney+ (streaming)"
+],
+"sources": [
+"https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
+"https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401916969",
+"match": "Man City - Vienna",
+"kickoff": 1797451200.0,
+"at": 1797433732.9302027,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Man City",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Vienna",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Disney+",
+"Disney+ (streaming)"
+],
+"sources": [
+"https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
+"https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401916967",
+"match": "Lyonnes - BK Häcken",
+"kickoff": 1797451200.0,
+"at": 1797433732.9302027,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lyonnes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "BK Häcken",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Disney+",
+"Disney+ (streaming)"
+],
+"sources": [
+"https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
+"https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401916968",
+"match": "OH Leuven - Chelsea ",
+"kickoff": 1797451200.0,
+"at": 1797433732.9302027,
+"src": "actu",
+"sides": {
+"h": {
+"team": "OH Leuven",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Chelsea ",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Disney+",
+"Disney+ (streaming)"
+],
+"sources": [
+"https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
+"https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401916966",
+"match": "PSG - Juventus",
+"kickoff": 1797451200.0,
+"at": 1797433732.9302027,
+"src": "actu",
+"sides": {
+"h": {
+"team": "PSG",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Juventus",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"La Chaîne L'Équipe",
+"Disney+",
+"Disney+ (streaming)"
+],
+"sources": [
+"https://www.programmefoot.com/competition/europe/coupe-feminine-uefa/psg-feminine-vs-juventus-feminine",
+"https://www.parisfans.fr/actu-feminin/diffusion-psg-juventus-heure-et-chaine-des-feminines-929890.html"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401916973",
+"match": "Roma - Real Madrid",
+"kickoff": 1797451200.0,
+"at": 1797433732.9302027,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Roma",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Real Madrid",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Disney+",
+"Disney+ (streaming)"
+],
+"sources": [
+"https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
+"https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401916965",
+"match": "Servette - Paris FC",
+"kickoff": 1797451200.0,
+"at": 1797433732.9302027,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Disney+",
+"Disney+ (streaming)"
+],
+"other": [],
+"sources": [
+"https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
+"https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
+],
+"comp": true
 }
 }
 ]

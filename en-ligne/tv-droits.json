@@ -469,7 +469,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1797405402.6471105
+"stream_at": 1797433732.9302027
 },
 "Australia · NBL": {
 "fr": [],
@@ -553,7 +553,7 @@
 "https://www.sporx.com/tvdebugun/"
 ],
 "at": 1794381562.518032,
-"stream_at": 1797405402.6471105
+"stream_at": 1797433732.9302027
 },
 "Switzerland · National League": {
 "fr": [],
@@ -2137,6 +2137,20 @@
 "https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
 ],
 "at": 1797232428.888201,
-"stream_at": 1797405402.6471105
+"stream_at": 1797433732.9302027
+},
+"Ligue des champions féminine": {
+"fr": [
+"Disney+",
+"Disney+ (streaming)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
+"https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
+],
+"at": 1797433732.9302027,
+"stream_at": 1797433732.9302027
 }
 }
