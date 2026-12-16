@@ -1,6 +1,6 @@
 {
 "day": "20261216",
-"made": 1797405352.1728566,
+"made": 1797405378.700155,
 "rec": [
 {
 "match_id": "187598",
@@ -1295,7 +1295,7 @@
 "match_id": "U2026_155",
 "match": "Cosea Jl Bourg-En-Bresse - Neptunas Klaipeda",
 "kickoff": 1797445800.0,
-"at": 1797405234.647552,
+"at": 1797405378.700155,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1305,47 +1305,46 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401882466",
 "match": "Tenerife - Alavés",
 "kickoff": 1797447600.0,
-"at": 1797405234.647552,
+"at": 1797405378.700155,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Tenerife",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Alavés",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Match de Liga F (féminine) ; aucune actualité d'absentes trouvée."
+],
+"sources": [
+"https://dondeverlo.com/competicion/liga-f/"
+],
 "tv": {
 "fr": [],
+"sources": [
+"https://dondeverlo.com/competicion/liga-f/",
+"https://www.futbolenlatv.es/competicion/superliga-femenina"
+],
 "other": [
 {
 "country": "Spain",
@@ -1356,20 +1355,16 @@
 "ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.sportcal.com/news/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://roams.es/actualidad/telefonia/liga-f-temporadas-abierto-tve-tv3-dazn-nuevo-reparto/",
-"https://www.sportcal.com/media/dazn-rtve-retain-domestic-liga-f-rights-through-2028-29/",
-"https://en.ligaf.es/news/derechos_television"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_145",
 "match": "Hapoel Midtown Jerusalem - Recoletas Salud San Pablo Burgos",
 "kickoff": 1797447600.0,
-"at": 1797405234.647552,
+"at": 1797405378.700155,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1379,40 +1374,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:prG4MV5F",
 "match": "Fan Z. - Higgins J.",
 "kickoff": 1797447600.0,
-"at": 1797405234.647552,
+"at": 1797405378.700155,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1420,6 +1395,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1430,19 +1409,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:Y5apveXH",
 "match": "Slessor E. - Hawkins B.",
 "kickoff": 1797447600.0,
-"at": 1797405234.647552,
+"at": 1797405378.700155,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1450,6 +1426,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1460,19 +1440,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:h0uBl1um",
 "match": "Williams M. - Lei P.",
 "kickoff": 1797447600.0,
-"at": 1797405234.647552,
+"at": 1797405378.700155,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1480,6 +1457,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1490,19 +1471,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:K2sJMmt9",
 "match": "Zhou Y. - Jones Jak",
 "kickoff": 1797447600.0,
-"at": 1797405234.647552,
+"at": 1797405378.700155,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1510,6 +1488,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1520,19 +1502,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_170",
 "match": "Panathinaikos Aktor Athens - Crvena Zvezda Meridianbet Belgrade",
 "kickoff": 1797448500.0,
-"at": 1797405234.647552,
+"at": 1797405378.700155,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1540,72 +1519,18 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
+"beIN Sports 3",
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://tv-sports.fr/basket/panathinaikos-etoile-rouge-belgrade-euroligue-e4554222/",
+"https://www.basketeurope.com/le-programme-tv-paris-dijon-et-basket-landes-charleville-en-clair/",
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1652,7 +1577,8 @@
 "tv": {
 "fr": [
 "beIN Sports",
-"EuroLeague TV (streaming)"
+"EuroLeague TV (streaming)",
+"beIN Sports 3"
 ],
 "other": [
 {
