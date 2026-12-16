@@ -196,6 +196,9 @@ App.canaux = (() => {
       { src: 'perso', ...(opts.mm ? { mm: true } : {}), ...(+String(k.mise || '').replace(',', '.') > 0 ? { mise: +String(k.mise).replace(',', '.') } : {}), legs, odd0: odd, complet: !!k.complet && suivis === legs.length, anTried: true, ...(shot ? { shot } : {}), ...(day < today ? { late: true } : {}) });
     return `Ajouté : combiné de ${legs.length} matchs @${String(odd).replace('.', ',')} · ${suivis === legs.length && k.complet ? 'tous les matchs sont suivis, résultat automatique' : `${suivis} match(s) suivi(s) sur ${legs.length}${k.complet ? '' : ', et la cote totale ne retombe pas sur les cotes lues (vérifie avec la capture)'} : tu indiqueras le résultat toi-même s’il n’est pas perdu avant`}. ${k.mise ? `Mise lue : ${k.mise} €.` : 'Indique ta mise dans la ligne.'}`;
   }
+  const sansAccent = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  // l'équipe est citée si un de ses mots distinctifs (3 lettres et plus) est dans le texte
+  const cite = (eq, t) => { const w = sansAccent(eq).split(/[^a-z0-9]+/).filter(x => x.length >= 3 && !/^(fc|sc|ac|as|cf|club|united|city|real|women|fem|feminine)$/.test(x)); return !w.length || w.some(x => t.includes(x)); };
   async function addOwn(text, odd, jour, file, opts = {}) {
     if (file && lu && lu.f === file && lu.r.kind === 'combine') return addCombo(lu.r, odd, jour, file, opts);
     text = String(text || '').trim(); odd = parseFloat(String(odd || '').replace(',', '.')) || null;
@@ -216,8 +219,12 @@ App.canaux = (() => {
     text = rj.text;
     const inText = globalThis.Lecteur.oddOf(text).v;
     let legs = d ? App.lecteur(d, odd && !inText ? `${text} @${odd}` : text, past ? t0 : now).filter(l => l.v !== 'nr' && l.ref && l.settle) : [];
+    // match écrit en entier (« Paris SG - Mamelodi Sundowns ») : les deux équipes doivent y être (sinon PSG - Juventus féminines passait)
+    if ((opts.carte || (file && lu && lu.f === file && lu.r.kind === 'carte')) && /\S\s[-–]\s\S/.test(text)) { const t = sansAccent(text); legs = legs.filter(l => String(l.match || '').split(' - ').every(eq => cite(eq, t))); }
     const fsChoix = opts.choix && /^fs/.test(opts.choix.kind);
-    if (!legs.length && d && !opts.equipeVue && !fsChoix) { // aucun match trouvé : l'équipe est peut-être écrite autrement
+    // coupon lu (match + marché + sélection) : le match est connu, pas de question sur l'équipe ; cherché sur Flashscore plus bas
+    const leg = opts.leg || (file && lu && lu.f === file && lu.r.leg) || null;
+    if (!legs.length && d && !opts.equipeVue && !fsChoix && !leg) { // aucun match trouvé : l'équipe est peut-être écrite autrement
       const re = await quelleEquipe(d, text, opts.choix && opts.choix.kind === 'equipe' ? opts.choix : opts.choix && opts.choix.kind === 'aucun' ? opts.choix : null);
       if (re.ask) return { ask: re.ask, q: re.q };
       if (re.text !== text) return addOwn(re.text, odd, jour, file, { ...opts, choix: null, equipeVue: true });
@@ -235,7 +242,8 @@ App.canaux = (() => {
     odd = odd || inText;
     // match hors de l'analyse (KHL, petites ligues…) ou pari non calculé : cherché sur Flashscore, réglé d'après le score et les stats
     if (App.universel && !opts.noFs) {
-      const u = await App.universel.lire(text, day, opts.choix).catch(() => ({}));
+      const j = leg && !legs.length ? await App.universel.jambe(leg.match, leg.label, leg.sel, leg.pari, day).catch(() => null) : null;
+      const u = j ? { bets: [{ ...j, comp: 'Mon prono' }] } : await App.universel.lire(text, day, opts.choix).catch(() => ({}));
       if (u.ask) return { ask: u.ask, q: u.q };
       if (u.bets && u.bets.length) {
         for (const x of u.bets) await addBet(day, { id: `m:${x.ref.id}:${x.label}`, label: x.label, matchName: x.matchName, p: x.p || (odd ? Math.min(0.97, 0.95 / odd) : 0.5), pModel: x.p || null, conf: 0.6, settle: x.settle, ref: x.ref, ts: x.ts, sport: x.sport, comp: x.comp, wx: odd || null, notes: x.model ? [x.model] : [], fs: true }, extra);
@@ -413,18 +421,18 @@ App.canaux = (() => {
         const keep = async () => { v.reread = REPAIR_VER; await App.db.put('history', k, v); };
         try {
           const day = `${v.day.slice(0, 4)}-${v.day.slice(4, 6)}-${v.day.slice(6, 8)}`;
-          let file = null, text = null, odd = v.bet.wx, jour = day, res = null;
+          let file = null, text = null, odd = v.bet.wx, jour = day, res = null, carte = false, leg = null;
           if (v.shot) {
             const blob = await (await fetch(v.shot)).blob();
             file = new File([blob], 'ticket.jpg', { type: blob.type || 'image/jpeg' });
             const r = await App.ocr.read(file).catch(() => null);
-            if (r && r.kind === 'carte' && r.text) { text = r.text; odd = r.odd || odd; jour = r.date || day; res = r.res; }
+            if (r && r.kind === 'carte' && r.text) { text = r.text; odd = r.odd || odd; jour = r.date || day; res = r.res; carte = true; leg = r.leg; }
           }
           // pas de ticket lisible : on retente le texte écrit à la main avec le lecteur actuel
           if (!text && await recognizable(v.bet.label, odd, day)) text = v.bet.label;
           if (!text) { await keep(); continue; }
           await App.db.del('history', k);
-          try { const r = await addOwn(text, odd, jour, file, { reread: true, res }); if (r && r.ask) await App.db.put('history', k, { ...v, reread: REPAIR_VER }); else n++; } // une question : on garde le pari tel quel
+          try { const r = await addOwn(text, odd, jour, file, { reread: true, res, carte, leg }); if (r && r.ask) await App.db.put('history', k, { ...v, reread: REPAIR_VER }); else n++; } // une question : on garde le pari tel quel
           catch (e) { await App.db.put('history', k, { ...v, reread: REPAIR_VER }); }
         } catch (e) { await keep(); }
       }

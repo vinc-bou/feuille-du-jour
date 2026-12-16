@@ -143,7 +143,8 @@ App.universel = (() => {
   /* Une ligne d'un ticket combiné : le match est donné (« A - B »), la sélection dit quelle équipe. -> pari suivi, ou null */
   async function jambe(match, label, sel, pari, day) {
     const [eh, ea] = String(match).split(/\s+-\s+/); if (!ea) return null;
-    const cs = (await candidates(match, day)).filter(c => c.h && c.a);
+    // les deux équipes reconnues ; sinon une seule (« Paris SG » écrit par Winamax, « PSG » chez Flashscore), si elle ne laisse aucun doute
+    const all = await candidates(match, day), both = all.filter(c => c.h && c.a), cs = both.length ? both : all.filter(c => c.h || c.a);
     if (!cs.length || (cs[1] && cs[1].sc >= cs[0].sc - 0.3)) return null; // introuvable ou douteux : résultat mis à la main
     const c = cs[0], hits = name => { const n = toks(name).flatMap(withFr); return toks(sel).flatMap(withFr).filter(w => n.some(x => x === w || (w.length >= 5 && x.startsWith(w)) || (x.length >= 5 && w.startsWith(x)))).length; };
     const h = Math.max(hits(c.f.AE), hits(eh)), a = Math.max(hits(c.f.AF), hits(ea));

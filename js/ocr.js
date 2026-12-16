@@ -136,7 +136,9 @@ App.ocr = (() => {
     const legs = []; let match = '', prev = null;
     for (const l0 of corps) {
       if (/€/.test(l0)) { prev = null; continue; }
-      const m = l0.match(COTE), odd = m ? +num(m[1]) : null, l = net(m ? l0.slice(0, m.index) : l0), d = l.search(/\s[-–—]\s/);
+      // match en cours : « Paris SG 0-0 Mamelodi Sundowns • » -> « Paris SG - Mamelodi Sundowns »
+      const l1 = l0.replace(/([A-Za-zÀ-ÿ.)])\s+\d{1,2}\s*[-–—:]\s*\d{1,2}\s+(?=[A-Za-zÀ-ÿ])/, '$1 - ');
+      const m = l1 !== l0 ? null : l0.match(COTE), odd = m ? +num(m[1]) : null, l = net(m ? l0.slice(0, m.index) : l1).replace(/[\s•●©®°*.,;:'"]+$/, ''), d = l.search(/\s[-–—]\s/);
       if (d < 0) { // suite d'une sélection coupée à la ligne (« nul »), sinon décor
         if (prev && /^[A-Za-zÀ-ÿ'. ]{2,30}$/.test(l)) { prev.sel = `${prev.sel} ${l}`; if (odd >= 1.01 && !prev.odd) prev.odd = odd; }
         prev = null; continue;
@@ -154,7 +156,7 @@ App.ocr = (() => {
     const tot = pied.flatMap(l => [...l.matchAll(/(\d{1,3}\s*[.,]\s*\d{2})(?!\s*€)/g)].map(m => +num(m[1]))).filter(x => x > 1.01);
     const total = tot.find(x => prod && Math.abs(prod / x - 1) <= 0.05) || (prod ? Math.round(prod * 100) / 100 : tot[0] || null);
     const mise = (L.join(' ').match(/parier\s+(\d{1,4}(?:[.,]\d{1,2})?)\s*€/i) || [])[1];
-    if (ok.length === 1) { const x = ok[0]; return { kind: 'carte', text: (x.match !== x.sel ? `${x.match} ${x.pari}` : x.pari).trim(), odd: x.odd ? String(x.odd) : total ? String(total) : null, date: null, res: null, sport: '', mise: mise || null }; }
+    if (ok.length === 1) { const x = ok[0]; return { kind: 'carte', text: (x.match !== x.sel ? `${x.match} ${x.pari}` : x.pari).trim(), odd: x.odd ? String(x.odd) : total ? String(total) : null, date: null, res: null, sport: '', mise: mise || null, leg: { match: x.match, label: x.label, sel: x.sel, pari: x.pari } }; }
     const complet = ok.every(x => x.odd) && tot.some(x => Math.abs(prod / x - 1) <= 0.05);
     return { kind: 'combine', legs: ok, complet, text: `Combiné de ${ok.length} matchs : ${ok.map(x => x.sel).join(', ')}`, odd: total ? String(total) : null, date: null, res: null, sport: '', mise: mise || null };
   }
