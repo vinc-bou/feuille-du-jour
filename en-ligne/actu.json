@@ -1,6 +1,6 @@
 {
 "day": "20261216",
-"made": 1797405261.5299685,
+"made": 1797405286.8875942,
 "rec": [
 {
 "match_id": "187598",
@@ -671,7 +671,7 @@
 "match_id": "fs14:n9sULJdT",
 "match": "Owen R. - Cameron D.",
 "kickoff": 1797427800.0,
-"at": 1797405234.647552,
+"at": 1797405286.8875942,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -681,28 +681,27 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://programmetv.ouest-france.fr/sport/flechettes/flechettes-championnat-du-monde-pdc-m210050838/flechettes-championnat-du-monde-pdc-c455366512/",
+"https://darts180.fr/blogs/magazine/championnat-du-monde-de-flechettes-2027-dates-format-diffusion",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778",
+"https://www.flashscore.co.uk/news/darts-pdc-world-championship-world-darts-championship-2027-schedule-results-and-where-to-watch/hr1VmLzo/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "fs14:fDPWkuyA",
 "match": "Feiertag T. - Gulliver T.",
 "kickoff": 1797427800.0,
-"at": 1797405234.647552,
+"at": 1797405286.8875942,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -710,40 +709,30 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.youtube.com/@MODUSSuperSeries",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:nLsvlJ5M",
 "match": "Viinikainen K. - O'Sullivan R.",
 "kickoff": 1797429000.0,
-"at": 1797405234.647552,
+"at": 1797405286.8875942,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -751,110 +740,140 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.youtube.com/@MODUSSuperSeries",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401900853",
 "match": "Al Fateh - Al Kholood",
 "kickoff": 1797431400.0,
-"at": 1797405234.647552,
+"at": 1797405286.8875942,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Fateh",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Kholood",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Saudi Pro League, 16e journée, à Al-Hasa ; aucune actualité d'absents récente trouvée."
+],
+"sources": [
+"https://www.thestatszone.com/al-fateh-vs-al-kholood-preview-prediction-250868"
+],
 "tv": {
 "fr": [
 "DAZN"
 ],
+"sources": [
+"https://www.dazn.com/fr-FR/news/football/saudi-pro-league-le-calendrier-complet-de-la-saison-20262027-et-les-resultats-complets-de-tous-les-matches/ydw12ex7xfxd1btr9gi68sez4",
+"https://madeinfoot.ouest-france.fr/infos/article-saudi-pro-league-al-ahli-al-ittifaq-match-en-direct-sur-dazn-a-18-00-549246.html",
+"https://www.livesoccertv.com/match/5007847/al-fateh-vs-al-kholood/",
+"https://www.footaz.net/match/al-fateh-vs-al-kholood/"
+],
+"comp": false,
 "other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-},
 {
 "country": "Saudi Arabia",
 "ch": "Thmanyah"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "401900847",
 "match": "Al Shabab - Neom SC",
 "kickoff": 1797432300.0,
-"at": 1797405234.647552,
+"at": 1797405286.8875942,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Al Shabab",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Neom SC",
+"out": [
+{
+"pn": "Marcin Bułka",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou (opéré, retour en janvier)",
+"pos": null,
+"start": null
+},
+{
+"pn": "Amadou Koné",
+"st": "Absent",
+"share": 0.1149,
+"raison": "blessure à la cheville (opéré, retour en janvier)",
+"pos": "M",
+"start": 0.53
+}
+],
+"changes": null
+}
+},
+"players": {
+"Marcin Bułka": "Absent",
+"Amadou Koné": "Absent"
+},
+"notes": [
+"Neom, au-dessus d'Al Shabab au classement, est privé de son gardien et d'un milieu clé jusqu'en janvier."
+],
+"sources": [
+"https://goal.com/en-in/news/galtier-warns-his-players-ahead-of-al-shabab-clash-i-watched-them-against-al-nassr/blta73ef0732700422b",
+"https://scoregpt.app/ai-football-predictions/saudi-pro-league/al-shabab-vs-neom-2026-12-16"
+],
 "tv": {
 "fr": [
 "DAZN"
 ],
+"sources": [
+"https://www.dazn.com/fr-FR/news/football/saudi-pro-league-le-calendrier-complet-de-la-saison-20262027-et-les-resultats-complets-de-tous-les-matches/ydw12ex7xfxd1btr9gi68sez4",
+"https://madeinfoot.ouest-france.fr/infos/article-saudi-pro-league-al-ahli-al-ittifaq-match-en-direct-sur-dazn-a-18-00-549246.html",
+"https://www.sportsdunia.com/football-news/saudi-pro-league-live-stream-tv-guide"
+],
+"comp": false,
 "other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-},
 {
 "country": "Saudi Arabia",
 "ch": "Thmanyah"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "fs15:tW2hxZ1U",
 "match": "Chang B. - Zhang A.",
 "kickoff": 1797433200.0,
-"at": 1797405234.647552,
+"at": 1797405286.8875942,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -862,6 +881,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -872,19 +895,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:6V9Fptbs",
 "match": "Lyu H. - Page J.",
 "kickoff": 1797433200.0,
-"at": 1797405234.647552,
+"at": 1797405286.8875942,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -892,6 +912,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -902,19 +926,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:pxcCSnLb",
 "match": "Pang J. - Selby M.",
 "kickoff": 1797433200.0,
-"at": 1797405234.647552,
+"at": 1797405286.8875942,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -922,6 +943,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -932,12 +957,9 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
