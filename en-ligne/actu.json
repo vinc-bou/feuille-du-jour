@@ -1,6 +1,6 @@
 {
 "day": "20261216",
-"made": 1797405314.122817,
+"made": 1797405352.1728566,
 "rec": [
 {
 "match_id": "187598",
@@ -1203,7 +1203,7 @@
 "match_id": "U2026_154",
 "match": "Buducnost Voli Podgorica - Tofas Bursa",
 "kickoff": 1797444000.0,
-"at": 1797405234.647552,
+"at": 1797405352.1728566,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1213,40 +1213,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_156",
 "match": "Niners Chemnitz - Dolomiti Energia Trento",
 "kickoff": 1797444000.0,
-"at": 1797405234.647552,
+"at": 1797405352.1728566,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1256,40 +1236,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_157",
 "match": "Paok Thessaloniki - Lietkabelis Panevezys",
 "kickoff": 1797444000.0,
-"at": 1797405234.647552,
+"at": 1797405352.1728566,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1299,40 +1259,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_158",
 "match": "Bosna Bh Telecom Sarajevo - Ratiopharm Ulm",
 "kickoff": 1797445800.0,
-"at": 1797405234.647552,
+"at": 1797405352.1728566,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1342,33 +1282,13 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3188,6 +3108,197 @@
 "sources": [
 "https://www.wtatennis.com/streaming",
 "https://www.wtatennis.com/tournaments/1072/limoges-125/2026/live"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "187609",
+"match": "Maria Timofeeva - Greet Minnen",
+"kickoff": 1797444000.0,
+"at": 1797405352.1728566,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"125Live / WTA Unlocked (streaming)"
+],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1072/limoges-125/2026/live"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401938088",
+"match": "Castellón - Albacete",
+"kickoff": 1797444000.0,
+"at": 1797405352.1728566,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Castellón",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Albacete",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Seizièmes de finale de Coupe du Roi, match unique ; aucune actualité d'absents trouvée."
+],
+"sources": [
+"https://www.goal.com/es/noticias/castellon-vs-albacete-en-directo-hoy-quien-televisa-el-partido-y-donde-verlo-en-streaming/bltb3000b1aa4e947e2"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://blog.sportium.es/pronosticos-dieciseisavos-copa-del-rey-donde-verlos-y-cuando-juega-cada-equipo/",
+"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "M+ LaLiga 4"
+},
+{
+"country": "Spain",
+"ch": "Orange TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401938085",
+"match": "Girona - Alavés",
+"kickoff": 1797444000.0,
+"at": 1797405352.1728566,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Girona",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Alavés",
+"out": [
+{
+"pn": "Mikel Rodríguez",
+"st": "Absent",
+"share": 0,
+"raison": "rupture du ligament croisé",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Facundo Garcés",
+"st": "Absent",
+"share": 0,
+"raison": "rupture du ligament croisé",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Lucas Boyé",
+"st": "Incertain",
+"share": 0.2333,
+"raison": "doute selon l'entraîneur",
+"pos": "F",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Mikel Rodríguez": "Absent",
+"Facundo Garcés": "Absent",
+"Lucas Boyé": "Incertain"
+},
+"notes": [
+"Seizièmes de Coupe du Roi à Montilivi ; les sources divergent sur d'éventuels blessés à Gérone."
+],
+"sources": [
+"https://www.jornadaperfecta.com/blog/quique-previa-copa-girona-alaves/",
+"https://www.futbolfantasy.com/copa-del-rey/noticias/157551-mikel-rodriguez-y-garces-unicas-bajas-del-alaves-en-el-ultimo-ensayo-de-copa"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://blog.sportium.es/pronosticos-dieciseisavos-copa-del-rey-donde-verlos-y-cuando-juega-cada-equipo/",
+"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "M+ Liga de Campeones 2"
+},
+{
+"country": "Spain",
+"ch": "Orange TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401938082",
+"match": "Reus FCR - Real Sociedad",
+"kickoff": 1797444000.0,
+"at": 1797405352.1728566,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Reus FCR",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Real Sociedad",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Seizièmes de finale de Coupe du Roi : le Reus FC Reddis (club de division inférieure) reçoit la Real Sociedad."
+],
+"sources": [
+"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://blog.sportium.es/pronosticos-dieciseisavos-copa-del-rey-donde-verlos-y-cuando-juega-cada-equipo/",
+"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
+},
+{
+"country": "Spain",
+"ch": "Orange TV (streaming)"
+}
 ],
 "comp": false,
 "stream_ok": true,
