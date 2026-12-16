@@ -1,6 +1,6 @@
 {
 "day": "20261216",
-"made": 1797405286.8875942,
+"made": 1797405314.122817,
 "rec": [
 {
 "match_id": "187598",
@@ -966,7 +966,7 @@
 "match_id": "fs15:fgaqpwuI",
 "match": "Vafaei H. - Wilson K.",
 "kickoff": 1797433200.0,
-"at": 1797405234.647552,
+"at": 1797405314.122817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -974,6 +974,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -984,19 +988,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:4p6vne9r",
 "match": "Rock J. - Gawlas A.",
 "kickoff": 1797435000.0,
-"at": 1797405234.647552,
+"at": 1797405314.122817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1006,63 +1007,103 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://programmetv.ouest-france.fr/sport/flechettes/flechettes-championnat-du-monde-pdc-m210050838/flechettes-championnat-du-monde-pdc-c455366512/",
+"https://darts180.fr/blogs/magazine/championnat-du-monde-de-flechettes-2027-dates-format-diffusion",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778",
+"https://www.flashscore.co.uk/news/darts-pdc-world-championship-world-darts-championship-2027-schedule-results-and-where-to-watch/hr1VmLzo/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "401900852",
 "match": "Al Fayha - Al Nassr",
 "kickoff": 1797436800.0,
-"at": 1797405234.647552,
+"at": 1797405314.122817,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Al Fayha",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Nassr",
+"out": [
+{
+"pn": "Iñigo Martínez",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.73
+},
+{
+"pn": "Abdulelah Al-Amri",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.67
+},
+{
+"pn": "Kingsley Coman",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.4
+},
+{
+"pn": "Mohamed Simakan",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.6
+}
+],
+"changes": null
+}
+},
+"players": {
+"Iñigo Martínez": "Absent",
+"Abdulelah Al-Amri": "Absent",
+"Kingsley Coman": "Absent",
+"Mohamed Simakan": "Incertain"
+},
+"notes": [
+"Al Nassr se présente avec une défense très diminuée ; Al Nassr reste sur huit victoires de suite contre Al Fayha."
+],
+"sources": [
+"https://worldsoccertalk.com/news/cristiano-ronaldos-al-nassr-receive-mohamed-simakan-injury-scare-ahead-of-al-fayha-clash",
+"https://www.yardbarker.com/soccer/articles/injuries_hit_starters_and_back_ups_will_al_nassr_face_al_fayha_without_defenders/s1_17790_44716754"
+],
 "tv": {
 "fr": [
 "DAZN"
 ],
-"other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-},
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah"
-}
-],
 "sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
+"https://www.dazn.com/fr-FR/news/football/saudi-pro-league-le-calendrier-complet-de-la-saison-20262027-et-les-resultats-complets-de-tous-les-matches/ydw12ex7xfxd1btr9gi68sez4",
+"https://madeinfoot.ouest-france.fr/infos/article-saudi-pro-league-al-ahli-al-ittifaq-match-en-direct-sur-dazn-a-18-00-549246.html"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "U2026_150",
 "match": "Turk Telekom Ankara - Umana Reyer Venice",
 "kickoff": 1797438600.0,
-"at": 1797405234.647552,
+"at": 1797405314.122817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1072,40 +1113,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_167",
 "match": "Besiktas Fuzul Istanbul - Armani Olimpia Milan",
 "kickoff": 1797440400.0,
-"at": 1797405234.647552,
+"at": 1797405314.122817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1113,79 +1134,30 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
 "EuroLeague TV (streaming)"
+],
+"sources": [
+"https://www.oasport.it/2026/12/besiktas-istanbul-olimpia-milano-oggi-eurolega-basket-orario-tv-programma-streaming/",
+"https://www.sportintvoggi.it/basket/besiktas-olimpia-milano-dove-vederla-tv-streaming-eurolega/16/12/2026/",
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
 "other": [
 {
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
 "country": "Italy",
 "ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
 }
 ],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_151",
 "match": "U-Bt Cluj-Napoca - Siauliai Basketball",
 "kickoff": 1797440400.0,
-"at": 1797405234.647552,
+"at": 1797405314.122817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1195,40 +1167,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_146",
 "match": "Cedevita Olimpija Ljubljana - Riga Zelli",
 "kickoff": 1797442200.0,
-"at": 1797405234.647552,
+"at": 1797405314.122817,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1238,33 +1190,13 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://euroleague.tv/schedule",
+"https://www.bebasket.fr/on-connait-le-nouveau-diffuseur-de-leuroleague"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3221,6 +3153,29 @@
 "match": "Jessika Ponchet - Amandine Monnot",
 "kickoff": 1797427800.0,
 "at": 1797405261.5299685,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"125Live / WTA Unlocked (streaming)"
+],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1072/limoges-125/2026/live"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "187610",
+"match": "Liv Boulard - Lisa Pigato",
+"kickoff": 1797438600.0,
+"at": 1797405314.122817,
 "src": "actu",
 "sides": {},
 "players": {},
