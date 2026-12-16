@@ -1,6 +1,6 @@
 {
 "day": "20261216",
-"made": 1797433732.9302027,
+"made": 1797433765.489824,
 "rec": [
 {
 "match_id": "187598",
@@ -3569,9 +3569,20 @@
 "match_id": "401916965",
 "match": "Servette - Paris FC",
 "kickoff": 1797451200.0,
-"at": 1797433732.9302027,
+"at": 1797433765.489824,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Servette",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Paris FC",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -3580,12 +3591,85 @@
 "Disney+",
 "Disney+ (streaming)"
 ],
-"other": [],
 "sources": [
 "https://www.goal.com/fr/news/ligue-des-champions-feminine-2025-2026-ou-regarder-lyon-le-psg-et-le-paris-fc-a-la-tv-et-en-streaming/blt1fde0d826500afc8",
 "https://kulturegeek.fr/news-332832/disney-diffuser-foot-france-ligue-champions-feminine"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401938069",
+"match": "Sant Andreu - Valencia",
+"kickoff": 1797451200.0,
+"at": 1797433765.489824,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sant Andreu",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Valencia",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401938067",
+"match": "Rayo Majadahonda - Osasuna",
+"kickoff": 1797451200.0,
+"at": 1797433765.489824,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Rayo Majadahonda",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Osasuna",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "Movistar"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
