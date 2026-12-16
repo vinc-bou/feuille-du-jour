@@ -1,6 +1,6 @@
 {
 "day": "20261216",
-"made": 1797405244.7037373,
+"made": 1797405261.5299685,
 "rec": [
 {
 "match_id": "187598",
@@ -455,36 +455,37 @@
 "match_id": "fs14:zkfQEpqn",
 "match": "Bialecki S. - Perez C.",
 "kickoff": 1797425100.0,
-"at": 1797405234.647552,
+"at": 1797405261.5299685,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"La Chaîne L'Équipe"
+],
+"sources": [
+"https://programmetv.ouest-france.fr/sport/flechettes/flechettes-championnat-du-monde-pdc-m210050838/flechettes-championnat-du-monde-pdc-c455366512/",
+"https://darts180.fr/blogs/magazine/championnat-du-monde-de-flechettes-2027-dates-format-diffusion",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778",
+"https://www.flashscore.co.uk/news/darts-pdc-world-championship-world-darts-championship-2027-schedule-results-and-where-to-watch/hr1VmLzo/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "fs14:fgZxUcEj",
 "match": "O'Sullivan R. - Feiertag T.",
 "kickoff": 1797425700.0,
-"at": 1797405234.647552,
+"at": 1797405261.5299685,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -492,40 +493,30 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.youtube.com/@MODUSSuperSeries",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:lYJiBoo9",
 "match": "Allen M. - Wilson G.",
 "kickoff": 1797426000.0,
-"at": 1797405234.647552,
+"at": 1797405261.5299685,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -533,6 +524,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -543,19 +538,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:4WSQwFod",
 "match": "Robertson J. - Lines O.",
 "kickoff": 1797426000.0,
-"at": 1797405234.647552,
+"at": 1797405261.5299685,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -563,6 +555,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -573,19 +569,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:hWJ5eBsA",
 "match": "Woollaston B. - Jun J.",
 "kickoff": 1797426000.0,
-"at": 1797405234.647552,
+"at": 1797405261.5299685,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -593,6 +586,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -603,19 +600,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:YXVp5St2",
 "match": "Yuan S. - Wu Y.",
 "kickoff": 1797426000.0,
-"at": 1797405234.647552,
+"at": 1797405261.5299685,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -623,6 +617,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -633,19 +631,16 @@
 "ch": "TNT Sports sur HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:nmMOi16c",
 "match": "Hyde L. - Clarke S.",
 "kickoff": 1797426600.0,
-"at": 1797405234.647552,
+"at": 1797405261.5299685,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -653,33 +648,23 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.youtube.com/@MODUSSuperSeries",
+"https://whatchan.co.uk/darts/pages/modus-super-series.html"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -693,7 +678,9 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"La Chaîne L'Équipe"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -994,7 +981,9 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"La Chaîne L'Équipe"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1756,7 +1745,9 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"La Chaîne L'Équipe"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1908,7 +1899,9 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"La Chaîne L'Équipe"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1997,7 +1990,9 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"La Chaîne L'Équipe"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -2026,7 +2021,9 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"La Chaîne L'Équipe"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -3179,6 +3176,29 @@
 "match": "Elsa Jacquemot - Sara Sorribes Tormo",
 "kickoff": 1797422400.0,
 "at": 1797405244.7037373,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"125Live / WTA Unlocked (streaming)"
+],
+"sources": [
+"https://www.wtatennis.com/streaming",
+"https://www.wtatennis.com/tournaments/1072/limoges-125/2026/live"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "187588",
+"match": "Jessika Ponchet - Amandine Monnot",
+"kickoff": 1797427800.0,
+"at": 1797405261.5299685,
 "src": "actu",
 "sides": {},
 "players": {},
