@@ -1,6 +1,6 @@
 {
 "day": "20261217",
-"made": 1797520141.1830633,
+"made": 1797520174.3350637,
 "rec": [
 {
 "match_id": "187608",
@@ -2158,7 +2158,7 @@
 "match_id": "401910132",
 "match": "Denver Nuggets - Atlanta Hawks",
 "kickoff": 1797559200.0,
-"at": 1797491392.9983778,
+"at": 1797520174.3350637,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2166,57 +2166,28 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-}
+"NBA League Pass (streaming)"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.tv-direct.fr/sport-direct/basket/",
+"https://www.nba.com/nuggets/game/0022600383-hawks-vs-nuggets-denver-co-12-17-2026"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "United States",
+"ch": "Altitude Sports"
+}
+],
+"match": true
 }
 },
 {
 "match_id": "2026020558",
 "match": "Mammoth - Hurricanes",
 "kickoff": 1797559200.0,
-"at": 1797491392.9983778,
+"at": 1797520174.3350637,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2224,98 +2195,35 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"NHL.TV sur DAZN (streaming)"
 ],
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-by-country",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-14-2026",
+"https://www.cbssports.com/nhl/schedule/20261217"
+],
+"comp": true,
 "other": [
 {
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
 "country": "Canada",
-"ch": "TSN4"
+"ch": "SN+"
 },
 {
 "country": "Canada",
 "ch": "TVAS"
 },
 {
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
 "country": "United States",
-"ch": "MSG Sports Network"
+"ch": "Mammoth+ (streaming)"
 },
 {
 "country": "United States",
 "ch": "ESPN+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Disney+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Hulu (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
