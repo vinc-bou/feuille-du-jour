@@ -2166,13 +2166,20 @@ ${App.compte.html()}
     const ancien = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.innerHTML = ancien + ' <small>…</small>'; }
     if (location.protocol === 'https:') {
-      // App déployée (workers.dev) : un site public ne peut pas appeler le PC
-      // en fetch. On passe par une navigation directe vers le serveur local,
-      // qui répond une page « chaîne lancée » qui se ferme toute seule.
-      // 8765 = serveur permanent du PC (serveur.py lancé à l'ouverture de session) ; 8766 n'est qu'un serveur de test
-      window.open('http://localhost:8765/api/sf/play?' + query.toString() + '&ui=1', '_blank');
-      toast('Ouverture de StreamFlow sur ton PC…', 4000);
-      if (btn) { btn.disabled = false; btn.innerHTML = ancien; }
+      // Le relais local accepte un GET simple. Sa réponse opaque ne confirme pas la lecture.
+      try {
+        await fetch('http://127.0.0.1:8765/api/sf/play?' + query.toString(), {
+          mode: 'no-cors',
+          credentials: 'omit',
+          cache: 'no-store',
+          referrerPolicy: 'no-referrer',
+          redirect: 'error'
+        });
+      } catch {
+        toast('StreamFlow inaccessible. Vérifie le relais du PC et l’autorisation d’accès local dans Chrome.', 7000);
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = ancien; }
+      }
       return;
     }
     try {
