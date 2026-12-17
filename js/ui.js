@@ -94,21 +94,37 @@
     return name;
   }
   // chaînes TV et services en ligne (DAZN, Disney+…) : cliquables, ouverts dans StreamFlow ; flux officiels gratuits (YouTube…) : non
-  const chOne = (c, country) => LIVE.test(c) ? `<span class="stm" title="Flux officiel en ligne">▶</span> ${esc(c)}${/streaming/i.test(c) ? '' : ' <small class="stm2">streaming</small>'}` : isStream(c) ? `<button class="tvw" data-sf="${esc(channelQuery(c, country))}" title="Service en ligne : regarder ${esc(c)} dans StreamFlow"><span class="stm">▶</span> ${esc(c)}</button>` : `<button class="tvw" data-sf="${esc(channelQuery(c, country))}" title="Regarder ${esc(c)} dans StreamFlow">${esc(c)}</button>`;
-  const chList = l => l.map(chOne).join(', ');
+  function sfFixture(match, country) {
+    const home = match?.h?.short || match?.h?.name || match?.players?.[0]?.name;
+    const away = match?.a?.short || match?.a?.name || match?.players?.[1]?.name;
+    const regions = { France: 'FR', 'United States': 'US', 'United Kingdom': 'UK', Portugal: 'PT',
+      Italy: 'IT', Canada: 'CA', Belgium: 'BE', Netherlands: 'NL', Japan: 'JP', Spain: 'ES' };
+    const params = new URLSearchParams();
+    if (regions[country]) params.set('region', regions[country]);
+    if (match?.ts && Number.isFinite(new Date(match.ts).getTime())) {
+      params.set('day', new Date(match.ts).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }));
+    }
+    if (home && away) {
+      params.set('home', home);
+      params.set('away', away);
+    }
+    return params.toString();
+  }
+  const chOne = (c, country, match) => LIVE.test(c) ? `<span class="stm" title="Flux officiel en ligne">▶</span> ${esc(c)}${/streaming/i.test(c) ? '' : ' <small class="stm2">streaming</small>'}` : isStream(c) ? `<button class="tvw" data-fixture="${esc(sfFixture(match, country))}" data-sf="${esc(channelQuery(c, country))}" title="Service en ligne : regarder ${esc(c)} dans StreamFlow"><span class="stm">▶</span> ${esc(c)}</button>` : `<button class="tvw" data-fixture="${esc(sfFixture(match, country))}" data-sf="${esc(channelQuery(c, country))}" title="Regarder ${esc(c)} dans StreamFlow">${esc(c)}</button>`;
+  const chList = (l, match) => l.map(c => chOne(c, 'France', match)).join(', ');
   const tvShort = a => { const v = tvOf(a); return v && v.fr && v.fr.length ? v.fr.join(', ') : v && v.frp ? `${v.frp} (probable)` : ''; };
   const tvChip = (a, big) => {
     const v = tvOf(a); if (!v) return '';
     const o = (v.other || [])[0];
-    const abroad = o ? `${o.ch} (${App.fr.pays(o.country)})` : '', abroadH = o ? (v.other || []).slice(0, 3).map(x => `${chOne(x.ch, x.country)} (${esc(App.fr.pays(x.country))})`).join(', ') : '';
+    const abroad = o ? `${o.ch} (${App.fr.pays(o.country)})` : '', abroadH = o ? (v.other || []).slice(0, 3).map(x => `${chOne(x.ch, x.country, a.match)} (${esc(App.fr.pays(x.country))})`).join(', ') : '';
     const txt = v.fr && v.fr.length ? v.fr.join(', ') : v.frp ? v.frp : abroad ? abroad : v.none ? 'Pas de diffusion en France' : '';
     if (!txt) return '';
     if (!(v.fr && v.fr.length) && !v.frp && abroad) return `<span class="tvchip prob${big ? ' big' : ''}" title="Pas de chaîne connue en France : diffusé à l’étranger"><svg class="ic"><use href="#i-tv"/></svg>${abroadH}</span>`;
-    return `<span class="tvchip${big ? ' big' : ''}${v.frp && !(v.fr && v.fr.length) ? ' prob' : ''}" title="${v.verified && v.comp ? 'Chaîne qui détient les droits de cette compétition (vérifié)' : v.verified ? 'Chaîne en France vérifiée sur plusieurs sources' : v.frp && !(v.fr && v.fr.length) ? 'Diffuseur habituel de cette compétition (probable)' : 'Chaîne en France'}"><svg class="ic"><use href="#i-tv"/></svg>${v.fr && v.fr.length ? chList(v.fr) : esc(txt)}${v.frp && !(v.fr && v.fr.length) ? ' <small>probable</small>' : ''}${v.verified ? ' <small>✓</small>' : ''}</span>`;
+    return `<span class="tvchip${big ? ' big' : ''}${v.frp && !(v.fr && v.fr.length) ? ' prob' : ''}" title="${v.verified && v.comp ? 'Chaîne qui détient les droits de cette compétition (vérifié)' : v.verified ? 'Chaîne en France vérifiée sur plusieurs sources' : v.frp && !(v.fr && v.fr.length) ? 'Diffuseur habituel de cette compétition (probable)' : 'Chaîne en France'}"><svg class="ic"><use href="#i-tv"/></svg>${v.fr && v.fr.length ? chList(v.fr, a.match) : esc(txt)}${v.frp && !(v.fr && v.fr.length) ? ' <small>probable</small>' : ''}${v.verified ? ' <small>✓</small>' : ''}</span>`;
   };
   const tvLine = a => {
     const v = tvOf(a); if (!v) return '';
-    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${chList(v.fr)}${v.verified ? ` <span class="tvok" title="Vérifié sur ${v.tvsrc.length} sources">✓ vérifié</span>` : ''}`] : [v.verified && v.none ? '<b>France</b> pas de diffusion (vérifié)' : v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${chOne(o.ch, o.country)}`)];
+    const parts = [...(v.fr && v.fr.length ? [`<b>France</b> ${chList(v.fr, a.match)}${v.verified ? ` <span class="tvok" title="Vérifié sur ${v.tvsrc.length} sources">✓ vérifié</span>` : ''}`] : [v.verified && v.none ? '<b>France</b> pas de diffusion (vérifié)' : v.frp ? `<b>France</b> probablement ${esc(v.frp)} <span style="color:var(--dim)">(diffuseur habituel de ce championnat, chaîne exacte pas encore annoncée)</span>` : '<b>France</b> pas de diffusion annoncée']), ...(v.other || []).map(o => `<b>${esc(PAYS[o.country] || o.country)}</b> ${chOne(o.ch, o.country, a.match)}`)];
     return `<div class="tvline"><svg class="ic"><use href="#i-tv"/></svg>${parts.join(' · ')}</div>`;
   };
   // Vraie cote Winamax (relevé de 5 h 30, js/cotes.js)
@@ -2145,6 +2161,8 @@ ${App.compte.html()}
   // (appli IPTV locale), via le relais /api/sf/play du serveur local. Échecs parlés, jamais silencieux.
   async function regardeSf(nom, btn) {
     if (!nom) return;
+    const query = new URLSearchParams(btn?.dataset.fixture || '');
+    query.set('channel', nom);
     const ancien = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.innerHTML = ancien + ' <small>…</small>'; }
     if (location.protocol === 'https:') {
@@ -2152,13 +2170,13 @@ ${App.compte.html()}
       // en fetch. On passe par une navigation directe vers le serveur local,
       // qui répond une page « chaîne lancée » qui se ferme toute seule.
       // 8765 = serveur permanent du PC (serveur.py lancé à l'ouverture de session) ; 8766 n'est qu'un serveur de test
-      window.open('http://localhost:8765/api/sf/play?channel=' + encodeURIComponent(nom) + '&ui=1', '_blank');
+      window.open('http://localhost:8765/api/sf/play?' + query.toString() + '&ui=1', '_blank');
       toast('Ouverture de StreamFlow sur ton PC…', 4000);
       if (btn) { btn.disabled = false; btn.innerHTML = ancien; }
       return;
     }
     try {
-      const r = await fetch('/api/sf/play?channel=' + encodeURIComponent(nom));
+      const r = await fetch('/api/sf/play?' + query.toString());
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) toast('▶ ' + (j.channel || nom) + ' lancée dans StreamFlow');
       else if (r.status === 404) toast('Chaîne introuvable dans StreamFlow : ' + nom + (j.proches && j.proches.length ? ' — vois : ' + j.proches.join(', ') : ''), 6000);
