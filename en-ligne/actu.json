@@ -1,6 +1,6 @@
 {
 "day": "20261217",
-"made": 1797491392.9983778,
+"made": 1797491464.4303913,
 "rec": [
 {
 "match_id": "187608",
@@ -212,7 +212,7 @@
 "match_id": "fs14:nkw6NSzQ",
 "match": "Gilbert N. - Clarke S.",
 "kickoff": 1797514200.0,
-"at": 1797491392.9983778,
+"at": 1797491464.4303913,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -220,40 +220,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/?p=42231",
+"https://news.bet365.com/en-gb/article/how-to-watch-and-live-stream-phil-taylor-and-adrian-lewis-at-the-modus-international-pairs-4-this-week/2026112315102721773"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:WxqaC2SO",
 "match": "Feiertag T. - Gilbert N.",
 "kickoff": 1797516300.0,
-"at": 1797491392.9983778,
+"at": 1797491464.4303913,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -261,42 +247,39 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/?p=42231",
+"https://news.bet365.com/en-gb/article/how-to-watch-and-live-stream-phil-taylor-and-adrian-lewis-at-the-modus-international-pairs-4-this-week/2026112315102721773"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401900848",
 "match": "Al Riyadh - Al Ittihad",
 "kickoff": 1797518700.0,
-"at": 1797491392.9983778,
+"at": 1797491464.4303913,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Riyadh",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Ittihad",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -304,32 +287,27 @@
 "fr": [
 "DAZN"
 ],
+"sources": [
+"https://www.livesoccertv.com/fr/competitions/saudi-arabia/pro-league/watch/france/",
+"https://www.footmercato.net/a1238946213823730542-dazn-recupere-les-droits-de-la-saudi-pro-league",
+"https://www.footaz.net/match/al-riyadh-vs-al-ittihad-fc/",
+"https://africasoccer.com/?p=599472"
+],
+"comp": true,
 "other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-},
 {
 "country": "Saudi Arabia",
 "ch": "Thmanyah"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "fs14:YPNWQ1sI",
 "match": "Feiertag T. - Gulliver T.",
 "kickoff": 1797519300.0,
-"at": 1797491392.9983778,
+"at": 1797491464.4303913,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -337,40 +315,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/?p=42231",
+"https://news.bet365.com/en-gb/article/how-to-watch-and-live-stream-phil-taylor-and-adrian-lewis-at-the-modus-international-pairs-4-this-week/2026112315102721773"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:fNhzuDBb",
 "match": "Ford T. - Zhou Y.",
 "kickoff": 1797519600.0,
-"at": 1797491392.9983778,
+"at": 1797491464.4303913,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -378,6 +342,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
+"https://scottishopensnooker2026.co.uk/schedule/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -392,21 +360,16 @@
 "ch": "WST Play (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:CfLc32C6",
 "match": "Robertson N. - Williams M.",
 "kickoff": 1797519600.0,
-"at": 1797491392.9983778,
+"at": 1797491464.4303913,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -414,6 +377,10 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
+"https://scottishopensnooker2026.co.uk/schedule/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -428,21 +395,16 @@
 "ch": "WST Play (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:4S4dsNRb",
 "match": "Gulliver T. - Gilbert N.",
 "kickoff": 1797522600.0,
-"at": 1797491392.9983778,
+"at": 1797491464.4303913,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -450,33 +412,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/?p=42231",
+"https://news.bet365.com/en-gb/article/how-to-watch-and-live-stream-phil-taylor-and-adrian-lewis-at-the-modus-international-pairs-4-this-week/2026112315102721773"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3225,6 +3173,29 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "187613",
+"match": "Mia Ristic - Ekaterina Alexandrova",
+"kickoff": 1797517800.0,
+"at": 1797491464.4303913,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"WTA 125Live (streaming, 2 courts)"
+],
+"sources": [
+"https://www.wtatennis.com/where-to-watch-tennis",
+"https://www.universtennis.com/2026/12/12/wta-125-limoges-2026-programme-diffusion/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
