@@ -1,6 +1,6 @@
 {
 "day": "20261217",
-"made": 1797491645.658185,
+"made": 1797491685.1075938,
 "rec": [
 {
 "match_id": "187608",
@@ -1031,440 +1031,275 @@
 "match_id": "401915623",
 "match": "Borac - Riga FC",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491685.1075938,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Borac",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Riga FC",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915614",
 "match": "Braga - Egnatia",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491685.1075938,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
+"sides": {
+"h": {
+"team": "Braga",
+"out": [],
+"changes": null
 },
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
+"a": {
+"team": "Egnatia",
+"out": [],
+"changes": null
 }
+},
+"players": {},
+"notes": [
+"Braga, 19e avec 7 points, assure sa place en barrages avec un point ; Egnatia, 17e avec 8 points, est la révélation de la phase de ligue."
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://www.sportsmole.co.uk/football/braga/europa-conference-league/preview/braga-vs-egnatia-rrogozhine-prediction-team-news-lineups_611244.html"
 ],
-"comp": true
+"ctx": {
+"enjeu": "Un point suffit à Braga pour s'assurer une place en barrages."
+},
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
+],
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915615",
 "match": "CSKA Sofia - FC Thun",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491685.1075938,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "CSKA Sofia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Thun",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915625",
 "match": "FC Lugano - Sint-Truidense",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491685.1075938,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
+"sides": {
+"h": {
+"team": "FC Lugano",
+"out": [],
+"changes": null
 },
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
+"a": {
+"team": "Sint-Truidense",
+"out": [],
+"changes": null
 }
+},
+"players": {},
+"notes": [
+"Lugano commence la soirée dans le top 8."
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://www.thestatszone.com/lugano-vs-sint-truiden-preview-prediction-2026-27-uefa-conference-league-league-phase-251096"
 ],
-"comp": true
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
+],
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915730",
 "match": "Midtjylland - Hajduk Split",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491685.1075938,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Midtjylland",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hajduk Split",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915729",
 "match": "Nordsjælland - KuPS Kuopio",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491685.1075938,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Nordsjælland",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "KuPS Kuopio",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915624",
 "match": "FC Twente - Kairat Almaty",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491685.1075938,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Twente",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Kairat Almaty",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915619",
 "match": "Inter D'Escaldes - AGF",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491685.1075938,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Inter D'Escaldes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "AGF",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
