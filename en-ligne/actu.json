@@ -1,6 +1,6 @@
 {
 "day": "20261217",
-"made": 1797491729.5936525,
+"made": 1797491779.3181744,
 "rec": [
 {
 "match_id": "187608",
@@ -1664,7 +1664,7 @@
 "match_id": "fs14:b71o27at",
 "match": "Wattimena J. - Salate J.",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491779.3181744,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1674,28 +1674,19 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-}
-],
 "sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
+"https://dicodusport.fr/blog/championnats-du-monde-flechettes-2027-programme-tableau-resultats-en-direct/",
+"https://programmetv.ouest-france.fr/sport/flechettes/flechettes-championnat-du-monde-pdc-m210050838/flechettes-championnat-du-monde-pdc-c455367553/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs15:8MC7zhL5",
 "match": "Hawkins B. - Higgins J.",
 "kickoff": 1797541200.0,
-"at": 1797491392.9983778,
+"at": 1797491779.3181744,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1705,6 +1696,13 @@
 "fr": [
 "Eurosport"
 ],
+"sources": [
+"https://tv-sports.fr/",
+"https://www.snooker.org/res/index.asp?template=45&event=2756",
+"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
+"https://scottishopensnooker2026.co.uk/schedule/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
@@ -1719,22 +1717,15 @@
 "ch": "WST Play (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/",
-"https://tv-sports.fr/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:6VetWmhm",
 "match": "Lyu H. - Allen M.",
 "kickoff": 1797541200.0,
-"at": 1797491392.9983778,
+"at": 1797491779.3181744,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1744,6 +1735,13 @@
 "fr": [
 "Eurosport"
 ],
+"sources": [
+"https://tv-sports.fr/",
+"https://www.snooker.org/res/index.asp?template=45&event=2756",
+"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
+"https://scottishopensnooker2026.co.uk/schedule/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
@@ -1758,22 +1756,15 @@
 "ch": "WST Play (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/",
-"https://tv-sports.fr/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:4tx8jV1K",
 "match": "Price G. - Smith R.",
 "kickoff": 1797541200.0,
-"at": 1797491392.9983778,
+"at": 1797491779.3181744,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1783,28 +1774,19 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-}
-],
 "sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
+"https://dicodusport.fr/blog/championnats-du-monde-flechettes-2027-programme-tableau-resultats-en-direct/",
+"https://programmetv.ouest-france.fr/sport/flechettes/flechettes-championnat-du-monde-pdc-m210050838/flechettes-championnat-du-monde-pdc-c455367553/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:YRpzejhD",
 "match": "Evans R. - Pilgrim D.",
 "kickoff": 1797544800.0,
-"at": 1797491392.9983778,
+"at": 1797491779.3181744,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1814,28 +1796,19 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-}
-],
 "sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
+"https://dicodusport.fr/blog/championnats-du-monde-flechettes-2027-programme-tableau-resultats-en-direct/",
+"https://programmetv.ouest-france.fr/sport/flechettes/flechettes-championnat-du-monde-pdc-m210050838/flechettes-championnat-du-monde-pdc-c455367553/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:h6SGZVPk",
 "match": "Byrne R. - Hyde L.",
 "kickoff": 1797545400.0,
-"at": 1797491392.9983778,
+"at": 1797491779.3181744,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1843,33 +1816,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/?p=42231",
+"https://news.bet365.com/en-gb/article/how-to-watch-and-live-stream-phil-taylor-and-adrian-lewis-at-the-modus-international-pairs-4-this-week/2026112315102721773"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2930,7 +2889,7 @@
 "match_id": "401938068",
 "match": "Cádiz - Gijón",
 "kickoff": 1797530400.0,
-"at": 1797491538.9018593,
+"at": 1797491779.3181744,
 "src": "actu",
 "sides": {
 "h": {
@@ -2948,11 +2907,16 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"DAZN"
+],
 "sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/tv/droits-tv-dazn-pique-la-coupe-du-roi-a-lequipe",
 "https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
 "https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/"
 ],
+"comp": true,
 "other": [
 {
 "country": "Spain",
@@ -2963,7 +2927,6 @@
 "ch": "Movistar Plus+ (streaming)"
 }
 ],
-"comp": true,
 "stream_ok": true,
 "match": true
 }
@@ -2972,7 +2935,7 @@
 "match_id": "401938073",
 "match": "FC Andorra - Tenerife",
 "kickoff": 1797530400.0,
-"at": 1797491538.9018593,
+"at": 1797491779.3181744,
 "src": "actu",
 "sides": {
 "h": {
@@ -2998,12 +2961,17 @@
 "emotion": "Premier match entre Andorre et Tenerife depuis le décès de Jesús de Miguel (Tenerife) le 2 novembre."
 },
 "tv": {
-"fr": [],
+"fr": [
+"DAZN"
+],
 "sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/tv/droits-tv-dazn-pique-la-coupe-du-roi-a-lequipe",
 "https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17",
 "https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
 "https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/"
 ],
+"comp": true,
 "other": [
 {
 "country": "Spain",
@@ -3014,7 +2982,6 @@
 "ch": "Movistar Plus+ (streaming)"
 }
 ],
-"comp": true,
 "stream_ok": true,
 "match": true
 }
@@ -3023,68 +2990,98 @@
 "match_id": "401938070",
 "match": "Granada - Athletic",
 "kickoff": 1797537600.0,
-"at": 1797491538.9018593,
+"at": 1797491779.3181744,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Granada",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Athletic",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"DAZN"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/tv/droits-tv-dazn-pique-la-coupe-du-roi-a-lequipe",
+"https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
+"https://promociones.aupabet.es/futbol-copa-del-rey-dieciseisavos-2026-27-horarios-television/",
+"https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/"
+],
+"comp": true,
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga 3"
+"ch": "M+ LaLiga 2"
 },
 {
 "country": "Spain",
 "ch": "Movistar Plus+ (streaming)"
-},
-{
-"country": "Spain",
-"ch": "M+ LaLiga 4"
 }
 ],
-"sources": [
-"https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
-"https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/",
-"https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401938083",
 "match": "Real Ávila - Real Madrid",
 "kickoff": 1797537600.0,
-"at": 1797491538.9018593,
+"at": 1797491779.3181744,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Real Ávila",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Real Madrid",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Seizième de finale de Coupe du Roi du Real Madrid chez le Real Ávila (club de division inférieure), au stade Adolfo Suárez."
+],
+"sources": [
+"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026"
+],
 "tv": {
-"fr": [],
+"fr": [
+"DAZN"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/tv/droits-tv-dazn-pique-la-coupe-du-roi-a-lequipe",
+"https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
+"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026",
+"https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/"
+],
+"comp": true,
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga 3"
+"ch": "Movistar Plus+"
 },
 {
 "country": "Spain",
 "ch": "Movistar Plus+ (streaming)"
-},
-{
-"country": "Spain",
-"ch": "M+ LaLiga 4"
 }
 ],
-"sources": [
-"https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
-"https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/",
-"https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {

@@ -470,7 +470,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1797491729.5936525
+"stream_at": 1797491779.3181744
 },
 "Australia · NBL": {
 "fr": [],
@@ -1796,7 +1796,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1797491729.5936525
+"stream_at": 1797491779.3181744
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -2147,7 +2147,7 @@
 "https://tv-sports.fr/"
 ],
 "at": 1797232428.888201,
-"stream_at": 1797491729.5936525
+"stream_at": 1797491779.3181744
 },
 "Ligue des champions féminine": {
 "fr": [
@@ -2164,7 +2164,9 @@
 "stream_at": 1797433765.489824
 },
 "Coupe du Roi": {
-"fr": [],
+"fr": [
+"DAZN"
+],
 "other": [
 {
 "country": "Spain",
@@ -2177,15 +2179,26 @@
 {
 "country": "Spain",
 "ch": "M+ LaLiga 4"
+},
+{
+"country": "Spain",
+"ch": "M+ LaLiga 2"
+},
+{
+"country": "Spain",
+"ch": "Movistar Plus+"
 }
 ],
 "none": false,
 "sources": [
 "https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
 "https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/",
-"https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17"
+"https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17",
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/tv/droits-tv-dazn-pique-la-coupe-du-roi-a-lequipe",
+"https://promociones.aupabet.es/futbol-copa-del-rey-dieciseisavos-2026-27-horarios-television/"
 ],
 "at": 1797491538.9018593,
-"stream_at": 1797491729.5936525
+"stream_at": 1797491779.3181744
 }
 }
