@@ -10,6 +10,7 @@ os.chdir(ROOT)
 F = 'en-ligne/programme-winamax.json'
 FB = 'en-ligne/bourse.json'
 FV = 'en-ligne/valeurs.json'
+FTM = 'en-ligne/blesses-tm.json'
 FPB = ['en-ligne/parieurs.json', 'en-ligne/parieurs-brut.json']
 LOG = os.path.join(ROOT, 'en-ligne', 'relais-winamax.log')
 MAX_AGE = 3 * 3600
@@ -59,6 +60,18 @@ def main():
             fichiers.append(F); quoi.append(f'programme (téléphone muet depuis {age / 3600:.1f} h)')
         except Exception as e:
             log(f'programme : {e}')
+    # 2 bis) blessés Transfermarkt (refusés à GitHub), toutes les 3 h comme le faisait le téléphone
+    lt = git('log', '-1', '--format=%ct', '--', FTM).stdout.strip()
+    if not lt.isdigit() or time.time() - int(lt) >= MAX_AGE:
+        try:
+            from outils import sources
+            tm = sources.transfermarkt()
+            if tm:
+                sources.ecrire('blesses-tm.json', {'tm': tm}); fichiers.append(FTM); quoi.append('blessés Transfermarkt')
+            else:
+                log('blessés : Transfermarkt n’a pas répondu')
+        except Exception as e:
+            log(f'blessés : {e}')
     # 3) suivi des cotes au-dessus du juste prix (noter, suivre jusqu'au coup d'envoi, régler) : en-ligne/valeurs.json
     try:
         from outils import valeurs
