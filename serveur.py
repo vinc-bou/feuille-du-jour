@@ -432,7 +432,8 @@ class Handler(SimpleHTTPRequestHandler):
                 def envoi(dico, code=200):
                     if ui:
                         ok = bool(dico.get('ok'))
-                        msg = dico.get('channel') or dico.get('error') or ''
+                        from html import escape
+                        msg = escape(str(dico.get('channel') or dico.get('error') or ''))
                         proches = dico.get('proches') or []
                         html = ('<!doctype html><html lang="fr"><meta charset="utf-8">'
                                 '<title>StreamFlow</title>'
@@ -443,7 +444,7 @@ class Handler(SimpleHTTPRequestHandler):
                                 '<p style="opacity:.55;font-size:13px">Cet onglet se ferme tout seul.</p>'
                                 '<script>setTimeout(function(){try{window.close()}catch(e){}},3000)</script></div></body>') % (
                                     '▶' if ok else '⚠️', msg,
-                                    ('<p style="opacity:.7;font-size:14px">Proches : ' + ', '.join(proches) + '</p>') if proches else '')
+                                    ('<p style="opacity:.7;font-size:14px">Proches : ' + ', '.join(escape(str(item)) for item in proches) + '</p>') if proches else '')
                         return self.send_body(html.encode('utf-8'), 'text/html; charset=utf-8', code)
                     return self.send_body(json.dumps(dico).encode('utf-8'), 'application/json; charset=utf-8', code)
 
@@ -455,22 +456,31 @@ class Handler(SimpleHTTPRequestHandler):
 
                 if not nom:
                     return envoi({'ok': False, 'error': "Parametre 'channel' requis"}, 400)
-                dd = os.path.join(os.environ.get('FEUILLE_STREAMFLOW_DATA') or os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'StreamFlow'))
-                try:
+                dd = os.environ.get('FEUILLE_STREAMFLOW_DATA') or os.path.join(
+                    os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'StreamFlow')
+
+                def streamflow_request():
                     with open(os.path.join(dd, 'port.txt'), encoding='ascii') as f:
                         port = int(f.read().strip())
                     with open(os.path.join(dd, 'token.txt'), encoding='ascii') as f:
                         token = f.read().strip()
-                    assert 1 <= port <= 65535 and re.fullmatch(r'[0-9a-f]{32}', token or '')
-                except Exception as exc:
-                    journal_sf(f"port/token illisible ({type(exc).__name__}) : demarrage auto")
-                    if not demarrer_streamflow():
-                        journal_sf("demarrage auto echoue")
-                        return envoi({'ok': False, 'error': "StreamFlow ne démarre pas : lance-le, puis reclique la chaîne"}, 502)
-                    journal_sf("demarrage auto ok")
-                sfq = 'channel=' + urllib.parse.quote(nom) + '&token=' + urllib.parse.quote(token)
-                req = urllib.request.Request(f'http://127.0.0.1:{port}/api/play?{sfq}', headers={'User-Agent': 'analyste-relais'})
+                    if not 1 <= port <= 65535 or not re.fullmatch(r'[0-9a-f]{32}', token):
+                        raise ValueError('Configuration StreamFlow invalide')
+                    values = {'channel': nom, 'token': token}
+                    for key, limit in [('home', 120), ('away', 120), ('day', 10), ('region', 2)]:
+                        value = q.get(key, [''])[0].strip()
+                        if value and len(value) <= limit:
+                            values[key] = value
+                    url = f'http://127.0.0.1:{port}/api/play?' + urllib.parse.urlencode(values)
+                    return port, urllib.request.Request(url, headers={'User-Agent': 'analyste-relais'})
+
                 try:
+                    port, req = streamflow_request()
+                except (OSError, ValueError):
+                    port, req = None, None
+                try:
+                    if req is None:
+                        raise ConnectionError('StreamFlow hors ligne')
                     with urllib.request.urlopen(req, timeout=150) as r:
                         corps = r.read()
                         journal_sf(f"reponse {r.status} port={port} corps={corps[:200]!r}")
@@ -488,6 +498,7 @@ class Handler(SimpleHTTPRequestHandler):
                     journal_sf("demarrage auto echoue (2e)")
                     return envoi({'ok': False, 'error': 'StreamFlow ne démarre pas : lance-le, puis reclique la chaîne'}, 502)
                 journal_sf("demarrage auto ok (2e)")
+                port, req = streamflow_request()
                 def _relais():
                     with urllib.request.urlopen(req, timeout=150) as r:
                         return r.read(), r.getcode()
