@@ -1,6 +1,6 @@
 {
 "day": "20261217",
-"made": 1797491685.1075938,
+"made": 1797491729.5936525,
 "rec": [
 {
 "match_id": "187608",
@@ -1306,385 +1306,358 @@
 "match_id": "401915621",
 "match": "Jablonec - Iberia 1999",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491729.5936525,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Jablonec",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Iberia 1999",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915618",
 "match": "KAA Gent - SK Brann",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491729.5936525,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "KAA Gent",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "SK Brann",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915620",
 "match": "Kauno Zalgiris - Freiburg",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491729.5936525,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Kauno Zalgiris",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Freiburg",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915617",
 "match": "Pafos - Hearts",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491729.5936525,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Pafos",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hearts",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915616",
 "match": "Panathinaikos - Brighton",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491729.5936525,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
+"sides": {
+"h": {
+"team": "Panathinaikos",
+"out": [
 {
-"country": "Romania",
-"ch": "DIGI"
+"pn": "Sotiris Kontouris",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
 },
 {
-"country": "Romania",
-"ch": "Prima Sport"
+"pn": "Santino Andino",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.6
 },
 {
-"country": "Romania",
-"ch": "Prima Play (streaming)"
+"pn": "Azzedine Ounahi",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.2
 },
 {
-"country": "Romania",
-"ch": "Digi Online (streaming)"
+"pn": "Rick van Drongelen",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.6
 },
 {
-"country": "United Kingdom",
-"ch": "TNT Sports"
+"pn": "Pavlos Pantelidis",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
 },
 {
-"country": "Sweden",
-"ch": "Disney+"
+"pn": "Stavros Ioannou",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
 },
 {
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
+"pn": "Sverrir Ingi Ingason",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"changes": null
+},
+"a": {
+"team": "Brighton",
+"out": [
+{
+"pn": "Lewis Dunk",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.4
+},
+{
+"pn": "Kaoru Mitoma",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Malick Yalcouye",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.6
+},
+{
+"pn": "Stefanos Tzimas",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Evan Ferguson",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Zadok Yohanna",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+}
 ],
-"comp": true
+"changes": null
+}
+},
+"players": {
+"Sotiris Kontouris": "Absent",
+"Santino Andino": "Absent",
+"Azzedine Ounahi": "Absent",
+"Rick van Drongelen": "Absent",
+"Pavlos Pantelidis": "Absent",
+"Stavros Ioannou": "Absent",
+"Sverrir Ingi Ingason": "Absent",
+"Lewis Dunk": "Absent",
+"Kaoru Mitoma": "Absent",
+"Malick Yalcouye": "Absent",
+"Stefanos Tzimas": "Absent",
+"Evan Ferguson": "Absent",
+"Zadok Yohanna": "Absent"
+},
+"notes": [
+"Brighton n'a besoin que d'un point pour se qualifier directement en huitièmes ; Panathinaikos est déjà assuré des barrages et vise encore le top 8."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/panathinaikos/europa-conference-league/preview/panathinaikos-vs-brighton-prediction-team-news-lineups_611230.html"
+],
+"ctx": {
+"enjeu": "Brighton vise la qualification directe (un point suffit) ; Panathinaikos vise encore le top 8."
+},
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
+],
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915622",
 "match": "Red Star - Trabzonspor",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491729.5936525,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Red Star",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Trabzonspor",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915613",
 "match": "Craiova - København",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491729.5936525,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Craiova",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "København",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
-{
-"country": "Romania",
-"ch": "DIGI"
-},
-{
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
-}
+"Canal+"
 ],
 "sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -3112,6 +3085,103 @@
 "https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401932186",
+"match": "Fleetwood Town - Everton",
+"kickoff": 1797537600.0,
+"at": 1797491729.5936525,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Fleetwood Town",
+"out": [
+{
+"pn": "Will Johnson",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Danny Andrew",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.5
+},
+{
+"pn": "Kane Thompson Summers",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Finley Potter",
+"st": "Incertain",
+"share": 0,
+"raison": "non précisé",
+"pos": "D",
+"start": 1.0
+}
+],
+"changes": null
+},
+"a": {
+"team": "Everton",
+"out": [
+{
+"pn": "Christian Nørgaard",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (opération du tendon d'Achille)",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Thierno Barry",
+"st": "Incertain",
+"share": 0.2337,
+"raison": "blessure",
+"pos": "F",
+"start": 1.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Will Johnson": "Absent",
+"Danny Andrew": "Incertain",
+"Kane Thompson Summers": "Incertain",
+"Finley Potter": "Incertain",
+"Christian Nørgaard": "Absent",
+"Thierno Barry": "Incertain"
+},
+"notes": [
+"Quart de finale de League Cup : Fleetwood (9e de League Two) a éliminé Arsenal aux tirs au but en octobre ; Everton, 13e de Premier League, reste sur cinq matchs sans victoire en championnat."
+],
+"sources": [
+"https://sportsmole.co.uk/football/fleetwood-town/league-cup/preview/fleetwood-vs-everton-prediction-team-news-lineups_611227.html"
+],
+"ctx": {
+"enjeu": "Quart de finale de League Cup."
+},
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.cbnews.fr/node/38896"
+],
+"comp": false,
+"match": true
 }
 }
 ]
