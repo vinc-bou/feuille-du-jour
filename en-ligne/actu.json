@@ -1,6 +1,6 @@
 {
 "day": "20261217",
-"made": 1797491830.4202743,
+"made": 1797520141.1830633,
 "rec": [
 {
 "match_id": "187608",
@@ -1935,7 +1935,7 @@
 "match_id": "2026020551",
 "match": "Bruins - Blues",
 "kickoff": 1797552000.0,
-"at": 1797491392.9983778,
+"at": 1797520141.1830633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1943,93 +1943,29 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"NHL.TV sur DAZN (streaming)"
 ],
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-by-country",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.cbssports.com/nhl/schedule/20261217"
+],
+"comp": true,
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "ESPN+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020555",
 "match": "Capitals - Red Wings",
 "kickoff": 1797552000.0,
-"at": 1797491392.9983778,
+"at": 1797520141.1830633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2037,93 +1973,29 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"NHL.TV sur DAZN (streaming)"
 ],
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-by-country",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.cbssports.com/nhl/schedule/20261217"
+],
+"comp": true,
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "ESPN+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020556",
 "match": "Blue Jackets - Kraken",
 "kickoff": 1797552000.0,
-"at": 1797491392.9983778,
+"at": 1797520141.1830633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2131,93 +2003,29 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"NHL.TV sur DAZN (streaming)"
 ],
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-by-country",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.cbssports.com/nhl/schedule/20261217"
+],
+"comp": true,
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "ESPN+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020554",
 "match": "Penguins - Kings",
 "kickoff": 1797552000.0,
-"at": 1797491392.9983778,
+"at": 1797520141.1830633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2225,93 +2033,29 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"NHL.TV sur DAZN (streaming)"
 ],
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-by-country",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.cbssports.com/nhl/schedule/20261217"
+],
+"comp": true,
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "ESPN+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020552",
 "match": "Lightning - Flames",
 "kickoff": 1797552000.0,
-"at": 1797491392.9983778,
+"at": 1797520141.1830633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2319,93 +2063,29 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"NHL.TV sur DAZN (streaming)"
 ],
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-by-country",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.cbssports.com/nhl/schedule/20261217"
+],
+"comp": true,
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "ESPN+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020553",
 "match": "Devils - Maple Leafs",
 "kickoff": 1797553800.0,
-"at": 1797491392.9983778,
+"at": 1797520141.1830633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2413,93 +2093,42 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"NHL.TV sur DAZN (streaming)"
 ],
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-by-country",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-14-2026",
+"https://www.cbssports.com/nhl/schedule/20261217"
+],
+"comp": true,
 "other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
 {
 "country": "Canada",
 "ch": "TSN4"
 },
 {
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
+"country": "United States",
+"ch": "Disney+ (streaming)"
 },
 {
 "country": "United States",
-"ch": "MSG Sports Network"
+"ch": "Hulu (streaming)"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020557",
 "match": "Oilers - Stars",
 "kickoff": 1797555600.0,
-"at": 1797491392.9983778,
+"at": 1797520141.1830633,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2507,86 +2136,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"NHL.TV sur DAZN (streaming)"
 ],
+"sources": [
+"https://www.nhl.com/fr/info/how-to-watch-by-country",
+"https://www.dazn.com/fr-FR/help/articles/29693674363549",
+"https://www.cbssports.com/nhl/schedule/20261217"
+],
+"comp": true,
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
+"ch": "ESPN+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2728,6 +2293,18 @@
 {
 "country": "United States",
 "ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
 }
 ],
 "sources": [
@@ -3080,6 +2657,37 @@
 "https://www.cbnews.fr/node/38896"
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873124",
+"match": "Los Angeles Chargers - San Francisco 49ers",
+"kickoff": 1797556500.0,
+"at": 1797520141.1830633,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.primevideo.com/detail/B0H1XRVZZ7",
+"https://aboutamazon.com/news/entertainment/thursday-night-football-schedule-prime-video"
+],
+"other": [
+{
+"country": "United States",
+"ch": "Prime Video (streaming)"
+},
+{
+"country": "United States",
+"ch": "Twitch (Prime Video, streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
