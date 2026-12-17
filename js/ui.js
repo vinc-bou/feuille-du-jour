@@ -1240,8 +1240,9 @@
       : acct === 'mine' ? `<span class="akind">${esc(v.src === 'canal' ? v.canal || 'Canal' : v.src === 'perso' ? 'Mon prono' : 'Analyste')}</span>${v.shot ? ` <img class="shotmini" src="${esc(v.shot)}" alt="Capture" title="Capture d’écran enregistrée : cliquez sur le pari pour l’agrandir">` : ''}${v.late ? ` <span class="shotmark" title="Ajouté après coup">⏱</span>` : ''}`
       : acct === 'mart' ? `<span class="akind fiable" title="Fiabilité ${t.pct(b.p)}">Pari ${x.step}/${MART.MAXN}</span>`
       : `<span class="akind fiable">${t.pct(b.p)}</span>`;
-    const canPlay = !own && b.ts > now && findBet(b.id), on = state.played.has(b.id);
-    const act = canPlay ? `<button class="wal-play ${on ? 'on' : ''}" data-play="${esc(b.id)}">${on ? '✓ Joué' : 'Je le joue'}</button>`
+    // jouable aussi en direct (Winamax le permet) : les paris 2, 3… de la martingale commencent juste après la fin du précédent
+    const canPlay = !own && v.result == null && b.ts > now - 6 * 3600000, on = state.played.has(b.id) || !!v.played;
+    const act = canPlay ? `<button class="wal-play ${on ? 'on' : ''}" data-play="${esc(b.id)}" data-pday="${esc(v.day)}">${on ? '✓ Joué' : 'Je le joue'}</button>`
       : own && v.src ? `${v.result == null && v.src === 'perso' && b.sport === 'soccer' && b.settle?.k === '1x2' ? `<button class="wal-play" data-cscore="${esc(v._k)}">Corriger le score exact</button> ` : ''}<button class="wal-play del" data-mdel="${esc(v._k)}" title="Retirer de mon compte">Retirer</button>` : '';
     const when = (d.ymd(new Date(b.ts)) !== d.ymd(new Date(keyDate(v.day))) ? new Date(b.ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' : '') + hmJ(b.ts);
     return `<tr class="hrow" data-h="${esc(k)}"><td class="num" style="color:var(--muted)">${v.manual ? '–' : when}${scoreSlot(b)}</td>
@@ -2315,9 +2316,11 @@ ${App.compte.html()}
     if (pb) {
       const isC = !!pb.dataset.playc, id = isC ? pb.dataset.playc : pb.dataset.play;
       const r = state.result, C = r.combos;
-      const item = isC ? [...C.doubles, ...C.triples, ...(C.hard || [])].find(c => c.id === id) : findBet(id);
+      // portefeuille : le pari peut venir d'un autre jour que celui affiché (on le reprend dans l'historique)
+      const pday = !isC && pb.dataset.pday, saved = pday ? await App.db.get('history', `${pday}|B|${id}`) : null;
+      const item = isC ? [...C.doubles, ...C.triples, ...(C.hard || [])].find(c => c.id === id) : (saved && saved.bet) || findBet(id);
       if (!item) return;
-      const on = await App.engine.togglePlayed(r.W.key, item, isC);
+      const on = await App.engine.togglePlayed(pday || r.W.key, item, isC);
       if (on) state.played.add(id); else state.played.delete(id);
       render(); return;
     }
