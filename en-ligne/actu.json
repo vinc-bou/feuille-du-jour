@@ -1,6 +1,6 @@
 {
 "day": "20261217",
-"made": 1797491538.9018593,
+"made": 1797491645.658185,
 "rec": [
 {
 "match_id": "187608",
@@ -564,7 +564,7 @@
 "match_id": "E2026_172",
 "match": "Ldlc Asvel Villeurbanne - Dubai Basketball",
 "kickoff": 1797534000.0,
-"at": 1797491392.9983778,
+"at": 1797491645.658185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -572,87 +572,40 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
+"beIN Sports 1",
+"EuroLeague TV (streaming)"
 ],
 "sources": [
+"https://tv-sports.fr/",
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:WjCeS5iC",
 "match": "Zhang A. - Wu Y.",
 "kickoff": 1797534000.0,
-"at": 1797491392.9983778,
+"at": 1797491645.658185,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"Eurosport"
+],
+"sources": [
+"https://tv-sports.fr/",
+"https://www.snooker.org/res/index.asp?template=45&event=2756",
+"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
+"https://scottishopensnooker2026.co.uk/schedule/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
@@ -667,28 +620,31 @@
 "ch": "WST Play (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:vsNk5Osf",
 "match": "Zhao X. - Si Jiahui",
 "kickoff": 1797534000.0,
-"at": 1797491392.9983778,
+"at": 1797491645.658185,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"Eurosport"
+],
+"sources": [
+"https://tv-sports.fr/",
+"https://www.snooker.org/res/index.asp?template=45&event=2756",
+"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
+"https://scottishopensnooker2026.co.uk/schedule/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
@@ -703,21 +659,15 @@
 "ch": "WST Play (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:Y1F8iHoL",
 "match": "Brooks B. - Krohne P.",
 "kickoff": 1797534900.0,
-"at": 1797491392.9983778,
+"at": 1797491645.658185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -727,28 +677,19 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-}
-],
 "sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
+"https://dicodusport.fr/blog/championnats-du-monde-flechettes-2027-programme-tableau-resultats-en-direct/",
+"https://programmetv.ouest-france.fr/sport/flechettes/flechettes-championnat-du-monde-pdc-m210050838/flechettes-championnat-du-monde-pdc-c455367553/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "E2026_174",
 "match": "Real Madrid - Valencia Basket",
 "kickoff": 1797536700.0,
-"at": 1797491392.9983778,
+"at": 1797491645.658185,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -756,238 +697,334 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401915731",
 "match": "Ajax - Getafe",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491645.658185,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
+"sides": {
+"h": {
+"team": "Ajax",
+"out": [
 {
-"country": "Romania",
-"ch": "DIGI"
+"pn": "Jorthy Mokio",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.4
 },
 {
-"country": "Romania",
-"ch": "Prima Sport"
+"pn": "Marcos Leonardo",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.4
 },
 {
-"country": "Romania",
-"ch": "Prima Play (streaming)"
+"pn": "Marc-André ter Stegen",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "G",
+"start": 0.8
 },
 {
-"country": "Romania",
-"ch": "Digi Online (streaming)"
+"pn": "Rayane Bounida",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.2
 },
 {
-"country": "United Kingdom",
-"ch": "TNT Sports"
+"pn": "Kasper Dolberg",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
 },
 {
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
+"pn": "Owen Wijndal",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.6
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"changes": null
+},
+"a": {
+"team": "Getafe",
+"out": [
+{
+"pn": "Dani Carvajal",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Orel Mangala",
+"st": "Absent",
+"share": 0.0529,
+"raison": "blessure",
+"pos": "M",
+"start": 0.2
+},
+{
+"pn": "Djené Dakonam",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Juanmi",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Kiko Femenía",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.6
+},
+{
+"pn": "Christantus Uche",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+},
+{
+"pn": "Ramon Terrats",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.8
+}
 ],
-"comp": true
+"changes": null
+}
+},
+"players": {
+"Jorthy Mokio": "Absent",
+"Marcos Leonardo": "Absent",
+"Marc-André ter Stegen": "Absent",
+"Rayane Bounida": "Absent",
+"Kasper Dolberg": "Absent",
+"Owen Wijndal": "Absent",
+"Dani Carvajal": "Absent",
+"Orel Mangala": "Absent",
+"Djené Dakonam": "Absent",
+"Juanmi": "Absent",
+"Kiko Femenía": "Absent",
+"Christantus Uche": "Absent",
+"Ramon Terrats": "Incertain"
+},
+"notes": [
+"Dernière journée de la phase de ligue : Ajax, 10e, vise le top 8 (un point derrière) ; Getafe, 25e, doit gagner pour espérer les barrages."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/getafe/europa-conference-league/preview/ajax-vs-getafe-prediction-team-news-lineups_611241.html"
+],
+"ctx": {
+"enjeu": "Ajax vise le top 8 ; Getafe doit gagner pour espérer une place en barrages."
+},
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
+],
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915627",
 "match": "Monaco - Red Imps",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491645.658185,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
+"sides": {
+"h": {
+"team": "Monaco",
+"out": [
 {
-"country": "Romania",
-"ch": "DIGI"
+"pn": "Paris Brunner",
+"st": "Absent",
+"share": 0.0787,
+"raison": "blessure",
+"pos": "F",
+"start": 0.6
 },
 {
-"country": "Romania",
-"ch": "Prima Sport"
-},
-{
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
+"pn": "Aleksandr Golovin",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.2
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"changes": null
+},
+"a": {
+"team": "Red Imps",
+"out": [
+{
+"pn": "Ethan Jolley",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+}
 ],
-"comp": true
+"changes": null
+}
+},
+"players": {
+"Paris Brunner": "Absent",
+"Aleksandr Golovin": "Incertain",
+"Ethan Jolley": "Incertain"
+},
+"notes": [
+"Monaco, invaincu en phase de ligue, se qualifie directement pour les huitièmes avec une victoire ; Lincoln Red Imps (34e) ne peut plus espérer que la 24e place."
+],
+"sources": [
+"https://sportsmole.co.uk/football/as-monaco/europa-conference-league/preview/monaco-vs-lincoln-prediction-team-news-lineups_611213.html",
+"https://news.footeo.com/2026/12/17/monaco-lincoln-red-imps-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-de-ligue-conference-20356"
+],
+"ctx": {
+"enjeu": "Une victoire de Monaco garantit le top 8 et la qualification directe pour les huitièmes."
+},
+"tv": {
+"fr": [
+"Canal+ Foot"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
+],
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401915626",
 "match": "Atalanta - Mjällby",
 "kickoff": 1797537600.0,
-"at": 1797491392.9983778,
+"at": 1797491645.658185,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Canal+",
-"Canal+ Live 15",
-"Canal+ Live 18"
-],
-"other": [
+"sides": {
+"h": {
+"team": "Atalanta",
+"out": [
 {
-"country": "Romania",
-"ch": "DIGI"
+"pn": "Franck Kessié",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
 },
 {
-"country": "Romania",
-"ch": "Prima Sport"
+"pn": "Giacomo Raspadori",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.4
 },
 {
-"country": "Romania",
-"ch": "Prima Play (streaming)"
-},
-{
-"country": "Romania",
-"ch": "Digi Online (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports"
-},
-{
-"country": "Sweden",
-"ch": "Disney+"
-},
-{
-"country": "Sweden",
-"ch": "Disney+ (streaming)"
+"pn": "Marco Carnesecchi",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "G",
+"start": 0.6
 }
 ],
-"sources": [
-"https://www.uefa.com/uefaconferenceleague/news/0285-18f79eae3aac-5c7eb199a66d-1000%E2%80%93where-to-watch-the-conference-league-tv-broadcast-partners-live-streams/",
-"https://news.footeo.com/2026/12/10/ligue-europa-et-ligue-conference-programme-tv-et-multiplex-du-jeudi-10-decembre-19765",
-"https://fr.uefa.com/uefaconferenceleague/news/0285-18f7d9c5838f-4b80e4bccf86-1000--ou-voir-la-conference-league-diffuseurs-tv-partenaires-st/",
-"https://matchs.tv/jour/10-decembre/"
+"changes": null
+},
+"a": {
+"team": "Mjällby",
+"out": [
+{
+"pn": "Timo Stavitski",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Villum Dalsgaard",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+}
 ],
-"comp": true
+"changes": null
+}
+},
+"players": {
+"Franck Kessié": "Incertain",
+"Giacomo Raspadori": "Absent",
+"Marco Carnesecchi": "Absent",
+"Timo Stavitski": "Absent",
+"Villum Dalsgaard": "Absent"
+},
+"notes": [
+"Atalanta, 6e avec 10 points, vise la qualification directe ; Mjällby, 20e, n'est pas assuré d'une place en barrages."
+],
+"sources": [
+"https://sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-mjallby-aif-prediction-team-news-lineups_611263.html"
+],
+"ctx": {
+"enjeu": "Atalanta vise la qualification directe en huitièmes ; Mjällby lutte pour les barrages."
+},
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-17-12-2026-549452.html",
+"https://www.foot01.com/europa-conference-league/cl-programme-tv-et-resultats-de-la-6e-journee-333066"
+],
+"comp": false,
+"match": true
 }
 },
 {
@@ -1857,7 +1894,9 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"Eurosport"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1877,7 +1916,8 @@
 "https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
 "https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
 "https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/"
+"https://scottishopensnooker2026.co.uk/schedule/",
+"https://tv-sports.fr/"
 ],
 "comp": true
 }
@@ -1893,7 +1933,9 @@
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"Eurosport"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -1913,7 +1955,8 @@
 "https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
 "https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
 "https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/"
+"https://scottishopensnooker2026.co.uk/schedule/",
+"https://tv-sports.fr/"
 ],
 "comp": true
 }

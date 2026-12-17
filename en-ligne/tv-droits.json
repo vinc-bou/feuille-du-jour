@@ -403,7 +403,8 @@
 "fr": [
 "beIN Sports",
 "EuroLeague TV (streaming)",
-"beIN Sports 3"
+"beIN Sports 3",
+"beIN Sports 1"
 ],
 "other": [
 {
@@ -469,7 +470,7 @@
 "https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
 "at": 1794381412.5731423,
-"stream_at": 1797491538.9018593
+"stream_at": 1797491645.658185
 },
 "Australia · NBL": {
 "fr": [],
@@ -1795,7 +1796,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1797491538.9018593
+"stream_at": 1797491645.658185
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -2119,7 +2120,9 @@
 "stream_at": 0
 },
 "Snooker · Scottish Open": {
-"fr": [],
+"fr": [
+"Eurosport"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -2140,10 +2143,11 @@
 "https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
 "https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
 "https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/"
+"https://scottishopensnooker2026.co.uk/schedule/",
+"https://tv-sports.fr/"
 ],
 "at": 1797232428.888201,
-"stream_at": 1797491538.9018593
+"stream_at": 1797491645.658185
 },
 "Ligue des champions féminine": {
 "fr": [
@@ -2182,6 +2186,6 @@
 "https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17"
 ],
 "at": 1797491538.9018593,
-"stream_at": 1797491538.9018593
+"stream_at": 1797491645.658185
 }
 }
