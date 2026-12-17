@@ -1,6 +1,6 @@
 {
 "day": "20261217",
-"made": 1797491464.4303913,
+"made": 1797491538.9018593,
 "rec": [
 {
 "match_id": "187608",
@@ -431,9 +431,20 @@
 "match_id": "401900850",
 "match": "Al Hilal - Abha",
 "kickoff": 1797523200.0,
-"at": 1797491392.9983778,
+"at": 1797491538.9018593,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Hilal",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Abha",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -441,32 +452,19 @@
 "fr": [
 "DAZN"
 ],
-"other": [
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah (streaming)"
-},
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah"
-}
-],
 "sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
+"https://www.livesoccertv.com/fr/competitions/saudi-arabia/pro-league/watch/france/",
+"https://www.footmercato.net/a1238946213823730542-dazn-recupere-les-droits-de-la-saudi-pro-league"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:jq34u1dB",
 "match": "Clarke S. - Feiertag T.",
 "kickoff": 1797523500.0,
-"at": 1797491392.9983778,
+"at": 1797491538.9018593,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -474,40 +472,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/?p=42231",
+"https://news.bet365.com/en-gb/article/how-to-watch-and-live-stream-phil-taylor-and-adrian-lewis-at-the-modus-international-pairs-4-this-week/2026112315102721773"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:fuhrYIlo",
 "match": "Clarke S. - Gulliver T.",
 "kickoff": 1797525600.0,
-"at": 1797491392.9983778,
+"at": 1797491538.9018593,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -515,40 +499,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/?p=42231",
+"https://news.bet365.com/en-gb/article/how-to-watch-and-live-stream-phil-taylor-and-adrian-lewis-at-the-modus-international-pairs-4-this-week/2026112315102721773"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
 "ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_171",
 "match": "Hapoel Ibi Tel Aviv - Zalgiris Kaunas",
 "kickoff": 1797530400.0,
-"at": 1797491392.9983778,
+"at": 1797491538.9018593,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -556,80 +526,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_173",
 "match": "Fenerbahce Tarfin Istanbul - Maccabi Rapyd Tel Aviv",
 "kickoff": 1797534000.0,
-"at": 1797491392.9983778,
+"at": 1797491538.9018593,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -637,73 +549,15 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/news/euroleague-returns-to-bein-in-france-after-skweek-termination/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3196,6 +3050,190 @@
 "comp": false,
 "stream_ok": true,
 "match": true
+}
+},
+{
+"match_id": "187615",
+"match": "Sara Sorribes Tormo - Alice Tubello",
+"kickoff": 1797523200.0,
+"at": 1797491538.9018593,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"WTA 125Live (streaming, 2 courts)"
+],
+"sources": [
+"https://www.wtatennis.com/where-to-watch-tennis",
+"https://www.universtennis.com/2026/12/12/wta-125-limoges-2026-programme-diffusion/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401938068",
+"match": "Cádiz - Gijón",
+"kickoff": 1797530400.0,
+"at": 1797491538.9018593,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Cádiz",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Gijón",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
+"https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "M+ LaLiga 3"
+},
+{
+"country": "Spain",
+"ch": "Movistar Plus+ (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401938073",
+"match": "FC Andorra - Tenerife",
+"kickoff": 1797530400.0,
+"at": 1797491538.9018593,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Andorra",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Tenerife",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Seizièmes de finale de Coupe du Roi ; premier match entre les deux clubs depuis la mort de l'attaquant de Tenerife Jesús de Miguel après le choc survenu lors de leur match de championnat du 2 novembre"
+],
+"sources": [
+"https://rtvc.es/fc-andorra-vs-cd-tenerife-dieciseisavos-de-final-copa-del-rey-17-diciembre-2026/"
+],
+"ctx": {
+"enjeu": "Seizièmes de finale de Coupe du Roi : le vainqueur affrontera un huitième de finale.",
+"emotion": "Premier match entre Andorre et Tenerife depuis le décès de Jesús de Miguel (Tenerife) le 2 novembre."
+},
+"tv": {
+"fr": [],
+"sources": [
+"https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17",
+"https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
+"https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/"
+],
+"other": [
+{
+"country": "Spain",
+"ch": "M+ LaLiga 4"
+},
+{
+"country": "Spain",
+"ch": "Movistar Plus+ (streaming)"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401938070",
+"match": "Granada - Athletic",
+"kickoff": 1797537600.0,
+"at": 1797491538.9018593,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Spain",
+"ch": "M+ LaLiga 3"
+},
+{
+"country": "Spain",
+"ch": "Movistar Plus+ (streaming)"
+},
+{
+"country": "Spain",
+"ch": "M+ LaLiga 4"
+}
+],
+"sources": [
+"https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
+"https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/",
+"https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17"
+],
+"comp": true
+}
+},
+{
+"match_id": "401938083",
+"match": "Real Ávila - Real Madrid",
+"kickoff": 1797537600.0,
+"at": 1797491538.9018593,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Spain",
+"ch": "M+ LaLiga 3"
+},
+{
+"country": "Spain",
+"ch": "Movistar Plus+ (streaming)"
+},
+{
+"country": "Spain",
+"ch": "M+ LaLiga 4"
+}
+],
+"sources": [
+"https://futbolporlatele.com/dieciseisavos-de-la-copa-del-rey-2026-2027-partidos-horarios-y-donde-ver-por-tv/",
+"https://www.emesa-m30.es/copa-del-rey-dieciseisavos-horarios-television/",
+"https://futboltotal.futbol/partido/fc-andorra-vs-tenerife-copa-del-rey-2026-12-17"
+],
+"comp": true
 }
 }
 ]
