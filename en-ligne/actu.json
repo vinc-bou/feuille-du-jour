@@ -1,6 +1,6 @@
 {
 "day": "20261218",
-"made": 1797606576.8084478,
+"made": 1797606654.7113836,
 "rec": [
 {
 "match_id": "187604",
@@ -470,6 +470,10 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "sources": [
@@ -571,6 +575,10 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "sources": [
@@ -651,6 +659,10 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "sources": [
@@ -668,7 +680,7 @@
 "match_id": "fs14:fHqKbYhl",
 "match": "Schindler M. - Vandenbogaerde M.",
 "kickoff": 1797607800.0,
-"at": 1797606576.8084478,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -701,7 +713,7 @@
 "match_id": "fs14:0GwSk3Xp",
 "match": "Gulliver T. - Feiertag T.",
 "kickoff": 1797607800.0,
-"at": 1797606576.8084478,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -711,16 +723,12 @@
 "fr": [],
 "sources": [
 "https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://www.sportsgrid.com/shows/modus-super-series-darts"
+"https://www.advanced-television.com/2025/11/26/modus-super-series-pluto-tv-ready-adc-global-championship/"
 ],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "comp": true,
@@ -732,7 +740,7 @@
 "match_id": "fs14:0zULBpf4",
 "match": "Watson E. - Gulliver T.",
 "kickoff": 1797609900.0,
-"at": 1797606576.8084478,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -742,16 +750,12 @@
 "fr": [],
 "sources": [
 "https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://www.sportsgrid.com/shows/modus-super-series-darts"
+"https://www.advanced-television.com/2025/11/26/modus-super-series-pluto-tv-ready-adc-global-championship/"
 ],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "comp": true,
@@ -763,7 +767,7 @@
 "match_id": "fs14:08ky82gT",
 "match": "Gilbert N. - Feiertag T.",
 "kickoff": 1797611100.0,
-"at": 1797606576.8084478,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -773,16 +777,12 @@
 "fr": [],
 "sources": [
 "https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://www.sportsgrid.com/shows/modus-super-series-darts"
+"https://www.advanced-television.com/2025/11/26/modus-super-series-pluto-tv-ready-adc-global-championship/"
 ],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "comp": true,
@@ -794,7 +794,7 @@
 "match_id": "fs14:OpThQq9c",
 "match": "Clarke S. - Gilbert N.",
 "kickoff": 1797613200.0,
-"at": 1797577721.6071835,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -802,44 +802,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://www.advanced-television.com/2025/11/26/modus-super-series-pluto-tv-ready-adc-global-championship/"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:WAW0ONwA",
 "match": "Feiertag T. - Watson E.",
 "kickoff": 1797614400.0,
-"at": 1797577721.6071835,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -847,53 +829,51 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://www.advanced-television.com/2025/11/26/modus-super-series-pluto-tv-ready-adc-global-championship/"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401875016",
 "match": "Frosinone - Lazio",
 "kickoff": 1797615000.0,
-"at": 1797577721.6071835,
+"at": 1797606654.7113836,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Frosinone",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lazio",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Match de Serie A du vendredi soir (20h45 en Italie)."
+],
+"sources": [
+"https://www.fantacalcio.it/news/calcio-italia/16_12_2026/frosinone-lazio-orario-dove-vedere-tv-streaming-sky-dazn-data-diretta-501997"
+],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.fantacalcio.it/news/calcio-italia/16_12_2026/frosinone-lazio-orario-dove-vedere-tv-streaming-sky-dazn-data-diretta-501997",
+"https://www.punto-informatico.it/dove-vedere-frosinone-lazio-in-streaming/"
 ],
 "other": [
 {
@@ -902,33 +882,27 @@
 },
 {
 "country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
+"ch": "Sky (canal 251)"
 },
 {
 "country": "Italy",
 "ch": "DAZN (app)"
+},
+{
+"country": "Italy",
+"ch": "NOW (streaming)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_176",
 "match": "Anadolu Efes Istanbul - Armani Olimpia Milan",
 "kickoff": 1797615000.0,
-"at": 1797577721.6071835,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -936,138 +910,40 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/media/euroleague-tv-adds-several-domestic-leagues-slb-renews-with-dazn/",
+"https://www.sportcal.com/newsletters/euroleague-basketball-renews-sky-italia-ties",
+"https://sport.sky.it/basket/eurolega/2026/01/09/olimpia-milano-efes-istanbul-eurolega-streaming-dove-vedere"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport"
+}
+],
+"match": true
 }
 },
 {
 "match_id": "2026020560",
 "match": "Senators - Blackhawks",
 "kickoff": 1797616800.0,
-"at": 1797577721.6071835,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-14-2026"
 ],
 "other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
 {
 "country": "Canada",
 "ch": "RDS"
@@ -1075,56 +951,17 @@
 {
 "country": "Canada",
 "ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-},
-{
-"country": "United States",
-"ch": "ESPN+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Disney+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Hulu (streaming)"
-},
-{
-"country": "Canada",
-"ch": "SN+"
-},
-{
-"country": "United States",
-"ch": "Mammoth+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "E2026_180",
 "match": "Olympiacos Piraeus - Partizan Mozzart Bet Belgrade",
 "kickoff": 1797618600.0,
-"at": 1797577721.6071835,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1132,74 +969,14 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/media/euroleague-tv-adds-several-domestic-leagues-slb-renews-with-dazn/"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -1319,6 +1096,10 @@
 {
 "country": "Italy",
 "ch": "Sky Italia"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
 }
 ],
 "sources": [
@@ -1555,6 +1336,10 @@
 {
 "country": "Italy",
 "ch": "Sky Italia"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
 }
 ],
 "sources": [
@@ -1637,6 +1422,10 @@
 {
 "country": "Italy",
 "ch": "Sky Italia"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
 }
 ],
 "sources": [
@@ -1814,6 +1603,10 @@
 {
 "country": "Italy",
 "ch": "Sky Italia"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
 }
 ],
 "sources": [
@@ -1919,6 +1712,10 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "sources": [
@@ -1964,6 +1761,10 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "sources": [
@@ -2009,6 +1810,10 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "sources": [
@@ -3568,7 +3373,7 @@
 "match_id": "usf:ncaa:401874405",
 "match": "Florida Atlantic Owls - UConn Huskies",
 "kickoff": 1797609600.0,
-"at": 1797606576.8084478,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3594,7 +3399,7 @@
 "match_id": "401888363",
 "match": "Amed SFK - Goztepe",
 "kickoff": 1797613200.0,
-"at": 1797606576.8084478,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {
 "h": {
@@ -3684,7 +3489,7 @@
 "match_id": "401888219",
 "match": "Kasimpasa - Fenerbahce",
 "kickoff": 1797613200.0,
-"at": 1797606576.8084478,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {
 "h": {
@@ -3756,7 +3561,7 @@
 "match_id": "401937565",
 "match": "Nice - Toulouse",
 "kickoff": 1797613200.0,
-"at": 1797606576.8084478,
+"at": 1797606654.7113836,
 "src": "actu",
 "sides": {
 "h": {
@@ -3787,6 +3592,212 @@
 ],
 "comp": false,
 "match": true
+}
+},
+{
+"match_id": "401937562",
+"match": "Nimes - Cannes",
+"kickoff": 1797613200.0,
+"at": 1797606654.7113836,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nimes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Cannes",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"32es de finale de Coupe de France ; beIN Sports diffuse les 32 matchs."
+],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026"
+],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+],
+"comp": true,
+"match": true
+}
+},
+{
+"match_id": "401937597",
+"match": "Reims - Rouen",
+"kickoff": 1797613200.0,
+"at": 1797606654.7113836,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Reims",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Rouen",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"32es de finale de Coupe de France ; beIN Sports diffuse les 32 matchs."
+],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026"
+],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+],
+"comp": true,
+"match": true
+}
+},
+{
+"match_id": "401937569",
+"match": "Bayonne - Angers",
+"kickoff": 1797623100.0,
+"at": 1797606654.7113836,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"other": [],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401937571",
+"match": "Clermont Foot - Red Star FC ",
+"kickoff": 1797623100.0,
+"at": 1797606654.7113836,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"other": [],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401937581",
+"match": "Oberlauterbach - Strasbourg",
+"kickoff": 1797623100.0,
+"at": 1797606654.7113836,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"other": [],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401937579",
+"match": "Stade Bordelais - Lorient",
+"kickoff": 1797623100.0,
+"at": 1797606654.7113836,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"other": [],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401937593",
+"match": "Versailles - Nantes",
+"kickoff": 1797623100.0,
+"at": 1797606654.7113836,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"other": [],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401937563",
+"match": "Pontarlier - St. Étienne",
+"kickoff": 1797624000.0,
+"at": 1797606654.7113836,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports"
+],
+"other": [],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+],
+"comp": true
 }
 }
 ]

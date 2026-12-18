@@ -462,6 +462,10 @@
 {
 "country": "Italy",
 "ch": "Sky Italia"
+},
+{
+"country": "Italy",
+"ch": "Sky Sport"
 }
 ],
 "none": false,
@@ -1812,6 +1816,10 @@
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
 "none": false,
@@ -1824,7 +1832,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1797606576.8084478
+"stream_at": 1797606654.7113836
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -2117,7 +2125,7 @@
 "https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
 ],
 "at": 1796973410.7660732,
-"stream_at": 1797606576.8084478
+"stream_at": 1797606654.7113836
 },
 "Championship": {
 "fr": [],
@@ -2244,6 +2252,19 @@
 "https://www.wtatennis.com/where-to-watch-tennis"
 ],
 "at": 1797577721.6071835,
-"stream_at": 1797606576.8084478
+"stream_at": 1797606654.7113836
+},
+"Coupe de France": {
+"fr": [
+"beIN Sports"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+],
+"at": 1797606654.7113836,
+"stream_at": 0
 }
 }
