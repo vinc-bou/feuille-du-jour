@@ -1824,7 +1824,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1797577721.6071835
+"stream_at": 1797577773.5524166
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -2149,7 +2149,8 @@
 },
 "Snooker · Scottish Open": {
 "fr": [
-"Eurosport"
+"Eurosport",
+"Eurosport 1"
 ],
 "other": [
 {
@@ -2239,6 +2240,6 @@
 "https://www.wtatennis.com/where-to-watch-tennis"
 ],
 "at": 1797577721.6071835,
-"stream_at": 1797577721.6071835
+"stream_at": 1797577773.5524166
 }
 }
