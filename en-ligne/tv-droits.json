@@ -1824,7 +1824,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1797577773.5524166
+"stream_at": 1797606576.8084478
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -2101,6 +2101,10 @@
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
+},
+{
+"country": "Belgium",
+"ch": "VTM GO (streaming)"
 }
 ],
 "none": false,
@@ -2113,7 +2117,7 @@
 "https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
 ],
 "at": 1796973410.7660732,
-"stream_at": 0
+"stream_at": 1797606576.8084478
 },
 "Championship": {
 "fr": [],
@@ -2240,6 +2244,6 @@
 "https://www.wtatennis.com/where-to-watch-tennis"
 ],
 "at": 1797577721.6071835,
-"stream_at": 1797577773.5524166
+"stream_at": 1797606576.8084478
 }
 }

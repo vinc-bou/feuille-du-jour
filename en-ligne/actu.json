@@ -1,6 +1,6 @@
 {
 "day": "20261218",
-"made": 1797577773.5524166,
+"made": 1797606576.8084478,
 "rec": [
 {
 "match_id": "187604",
@@ -522,6 +522,10 @@
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
+},
+{
+"country": "Belgium",
+"ch": "VTM GO (streaming)"
 }
 ],
 "sources": [
@@ -664,38 +668,40 @@
 "match_id": "fs14:fHqKbYhl",
 "match": "Schindler M. - Vandenbogaerde M.",
 "kickoff": 1797607800.0,
-"at": 1797577721.6071835,
+"at": 1797606576.8084478,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"La Chaîne L'Équipe"
+"fr": [],
+"sources": [
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.skysports.com/darts/news/12288/13302934/sky-sports-to-remain-home-of-darts-until-2030-after-deal-with-pdc-extended-following-unprecedented-success",
+"https://www.sportcal.com/news/belgiums-vtm-secures-pdc-rights-expansion-from-2027",
+"https://dartsnews.com/pdc/vtm-significantly-expands-darts-tv-rights-all-pdc-tournaments-to-air-live-in-belgium-soon"
 ],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
+},
+{
+"country": "Belgium",
+"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:0GwSk3Xp",
 "match": "Gulliver T. - Feiertag T.",
 "kickoff": 1797607800.0,
-"at": 1797577721.6071835,
+"at": 1797606576.8084478,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -703,15 +709,11 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://www.sportsgrid.com/shows/modus-super-series-darts"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV (streaming gratuit)"
@@ -719,28 +721,18 @@
 {
 "country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:0zULBpf4",
 "match": "Watson E. - Gulliver T.",
 "kickoff": 1797609900.0,
-"at": 1797577721.6071835,
+"at": 1797606576.8084478,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -748,15 +740,11 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://www.sportsgrid.com/shows/modus-super-series-darts"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV (streaming gratuit)"
@@ -764,28 +752,18 @@
 {
 "country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:08ky82gT",
 "match": "Gilbert N. - Feiertag T.",
 "kickoff": 1797611100.0,
-"at": 1797577721.6071835,
+"at": 1797606576.8084478,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -793,15 +771,11 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://www.sportsgrid.com/shows/modus-super-series-darts"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV (streaming gratuit)"
@@ -809,21 +783,11 @@
 {
 "country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1466,6 +1430,10 @@
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
+},
+{
+"country": "Belgium",
+"ch": "VTM GO (streaming)"
 }
 ],
 "sources": [
@@ -1902,6 +1870,10 @@
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
+},
+{
+"country": "Belgium",
+"ch": "VTM GO (streaming)"
 }
 ],
 "sources": [
@@ -3590,6 +3562,231 @@
 "https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
 ],
 "comp": true
+}
+},
+{
+"match_id": "usf:ncaa:401874405",
+"match": "Florida Atlantic Owls - UConn Huskies",
+"kickoff": 1797609600.0,
+"at": 1797606576.8084478,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://legionreport.com/boca-raton-bowl/",
+"https://thesportscast.net/2026/12/14/where-to-watch-uconn-florida-atlantic-boca-raton-bowl-2026/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888363",
+"match": "Amed SFK - Goztepe",
+"kickoff": 1797613200.0,
+"at": 1797606576.8084478,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Amed SFK",
+"out": [
+{
+"pn": "Samuel Ballet",
+"st": "Absent",
+"share": 0.1511,
+"raison": "suspension",
+"pos": "F",
+"start": 0.73
+},
+{
+"pn": "Krasniqi",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Ali Turap",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Goztepe",
+"out": [
+{
+"pn": "Efkan Bekiroglu",
+"st": "Absent",
+"share": 0.0914,
+"raison": "indisponible",
+"pos": "M",
+"start": 0.13
+},
+{
+"pn": "Anjorin",
+"st": "Absent",
+"share": 0,
+"raison": "indisponible",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Samuel Ballet": "Absent",
+"Krasniqi": "Absent",
+"Ali Turap": "Absent",
+"Efkan Bekiroglu": "Absent",
+"Anjorin": "Absent"
+},
+"notes": [
+"Amed reçoit Göztepe en Süper Lig ; Amed privé de Samuel Ballet (suspendu)."
+],
+"sources": [
+"https://www.gzt.com/spor/amed-goztepe-maci-hangi-kanalda-sifresiz-mi-amedspor-goztepe-mac-kadrosu-muhtemel-11-amedspor-goztepe-maci-saat-kacta-4290705",
+"https://ajansspor.com/haber/amedspor-goztepe-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-741000"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://beinsports.com.tr/haber/amedspor-goztepe",
+"https://www.noktagazetesi.com.tr/yararli-bilgiler/amed-goztepe-maci-canli-yayin-18122026-amed-goztepe-maci-hangi-kanaldan-izlenir-396516"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 2"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888219",
+"match": "Kasimpasa - Fenerbahce",
+"kickoff": 1797613200.0,
+"at": 1797606576.8084478,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kasimpasa",
+"out": [
+{
+"pn": "Kerem",
+"st": "Absent",
+"share": 0,
+"raison": "suspension",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Fenerbahce",
+"out": [
+{
+"pn": "Marco Asensio",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.2
+},
+{
+"pn": "Mert Hakan Yandaş",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Kerem": "Absent",
+"Marco Asensio": "Absent",
+"Mert Hakan Yandaş": "Absent"
+},
+"notes": [
+"Fenerbahçe en déplacement à Kasımpaşa ; Skriniar, Semedo et Greenwood sont menacés de suspension (cartons jaunes)."
+],
+"sources": [
+"https://www.anadoludabugun.com.tr/spor/kasimpasa-fenerbahce-maci-saat-kacta-hangi-kanalda-muhtemel-11ler/424705",
+"https://ajansspor.com/haber/kasimpasa-fenerbahce-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-741001"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.anadoludabugun.com.tr/spor/kasimpasa-fenerbahce-maci-saat-kacta-hangi-kanalda-muhtemel-11ler/424705",
+"https://ajansspor.com/haber/kasimpasa-fenerbahce-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-741001"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401937565",
+"match": "Nice - Toulouse",
+"kickoff": 1797613200.0,
+"at": 1797606576.8084478,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nice",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Toulouse",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"32es de finale de Coupe de France ; beIN Sports diffuse les 32 matchs du tour."
+],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026"
+],
+"tv": {
+"fr": [
+"beIN Sports 2"
+],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
+"https://www.livefoot.fr/direct/coupe-de-france-france/match-nice-vs-toulouse-8823a8f5"
+],
+"comp": false,
+"match": true
 }
 }
 ]
