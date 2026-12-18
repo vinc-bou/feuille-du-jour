@@ -1832,7 +1832,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1797606654.7113836
+"stream_at": 1797606759.4071083
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -2125,7 +2125,7 @@
 "https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
 ],
 "at": 1796973410.7660732,
-"stream_at": 1797606654.7113836
+"stream_at": 1797606759.4071083
 },
 "Championship": {
 "fr": [],
@@ -2176,6 +2176,10 @@
 {
 "country": "United Kingdom",
 "ch": "WST Play (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "HBO Max (streaming)"
 }
 ],
 "none": false,
@@ -2188,7 +2192,7 @@
 "https://tv-sports.fr/"
 ],
 "at": 1797232428.888201,
-"stream_at": 1797520174.3350637
+"stream_at": 1797606759.4071083
 },
 "Ligue des champions féminine": {
 "fr": [
@@ -2252,7 +2256,7 @@
 "https://www.wtatennis.com/where-to-watch-tennis"
 ],
 "at": 1797577721.6071835,
-"stream_at": 1797606654.7113836
+"stream_at": 1797606759.4071083
 },
 "Coupe de France": {
 "fr": [

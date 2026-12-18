@@ -1,6 +1,6 @@
 {
 "day": "20261218",
-"made": 1797606654.7113836,
+"made": 1797606759.4071083,
 "rec": [
 {
 "match_id": "187604",
@@ -680,7 +680,7 @@
 "match_id": "fs14:fHqKbYhl",
 "match": "Schindler M. - Vandenbogaerde M.",
 "kickoff": 1797607800.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -713,7 +713,7 @@
 "match_id": "fs14:0GwSk3Xp",
 "match": "Gulliver T. - Feiertag T.",
 "kickoff": 1797607800.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -740,7 +740,7 @@
 "match_id": "fs14:0zULBpf4",
 "match": "Watson E. - Gulliver T.",
 "kickoff": 1797609900.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -767,7 +767,7 @@
 "match_id": "fs14:08ky82gT",
 "match": "Gilbert N. - Feiertag T.",
 "kickoff": 1797611100.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -794,7 +794,7 @@
 "match_id": "fs14:OpThQq9c",
 "match": "Clarke S. - Gilbert N.",
 "kickoff": 1797613200.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -821,7 +821,7 @@
 "match_id": "fs14:WAW0ONwA",
 "match": "Feiertag T. - Watson E.",
 "kickoff": 1797614400.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -848,7 +848,7 @@
 "match_id": "401875016",
 "match": "Frosinone - Lazio",
 "kickoff": 1797615000.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {
 "h": {
@@ -902,7 +902,7 @@
 "match_id": "E2026_176",
 "match": "Anadolu Efes Istanbul - Armani Olimpia Milan",
 "kickoff": 1797615000.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -932,7 +932,7 @@
 "match_id": "2026020560",
 "match": "Senators - Blackhawks",
 "kickoff": 1797616800.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -961,7 +961,7 @@
 "match_id": "E2026_180",
 "match": "Olympiacos Piraeus - Partizan Mozzart Bet Belgrade",
 "kickoff": 1797618600.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -983,55 +983,51 @@
 "match_id": "401875503",
 "match": "Telstar - Willem II",
 "kickoff": 1797620400.0,
-"at": 1797577721.6071835,
+"at": 1797606759.4071083,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Telstar",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Willem II",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.tilbo.com/matchday-willem-ii-kan-met-zege-op-telstar-weer-volledig-aanhaken/",
+"https://www.ajaxshowtime.com/voetbalnieuws/live-2000-uur-degradatiekraker-tussen-telstar-en-willem-ii-opent-laatste-speelronde-van-2026",
+"https://www.voetbalzone.nl/nieuws/waar-je-Telstar-vs-Willem%20II-kunt-kijken-tv-zender-online-livestream-aanvangstijdstip-en-recente-vorm-van-beide-teams/bltf537c2b3d98fccba",
+"https://www.bet-experts.nl/nieuws/telstar-willem-2-live-gratis-kijken-18-12-2026"
 ],
 "other": [
-{
-"country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
-},
 {
 "country": "Netherlands",
 "ch": "ESPN 2"
 },
 {
 "country": "Netherlands",
-"ch": "ESPN"
+"ch": "Watch ESPN (streaming)"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_179",
 "match": "Fc Bayern Munich - Panathinaikos Aktor Athens",
 "kickoff": 1797620400.0,
-"at": 1797577721.6071835,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1039,94 +1035,31 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/media/euroleague-tv-adds-several-domestic-leagues-slb-renews-with-dazn/"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:xxJOsgQH",
 "match": "Lyu H. - Wu Y.",
 "kickoff": 1797620400.0,
-"at": 1797577721.6071835,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"Eurosport",
-"Eurosport 1"
+"fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.hbomax.com/gb/en/sport/2026-12-16/ed97eca5-c5f1-5127-b3f0-223fe7edbb27"
 ],
 "other": [
 {
@@ -1135,38 +1068,29 @@
 },
 {
 "country": "United Kingdom",
-"ch": "TNT Sports sur HBO Max (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "WST Play (streaming)"
+"ch": "HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/",
-"https://tv-sports.fr/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:rghTAif4",
 "match": "Si Jiahui - Higgins J.",
 "kickoff": 1797620400.0,
-"at": 1797577721.6071835,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"Eurosport",
-"Eurosport 1"
+"fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
+"https://www.hbomax.com/gb/en/sport/2026-12-16/ed97eca5-c5f1-5127-b3f0-223fe7edbb27"
 ],
 "other": [
 {
@@ -1175,29 +1099,99 @@
 },
 {
 "country": "United Kingdom",
-"ch": "TNT Sports sur HBO Max (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "WST Play (streaming)"
+"ch": "HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/",
-"https://tv-sports.fr/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:8xRoqmff",
 "match": "Mansell M. - Crabtree C.",
 "kickoff": 1797621300.0,
-"at": 1797577721.6071835,
+"at": 1797606759.4071083,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.skysports.com/darts/news/12288/13302934/sky-sports-to-remain-home-of-darts-until-2030-after-deal-with-pdc-extended-following-unprecedented-success"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Darts"
+}
+],
+"comp": true,
+"match": true
+}
+},
+{
+"match_id": "401884700",
+"match": "Bayern - Bremen",
+"kickoff": 1797622200.0,
+"at": 1797606759.4071083,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bayern",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bremen",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Bundesliga, 14e journée, à l'Allianz Arena ; match diffusé en clair en Allemagne sur Sat.1."
+],
+"sources": [
+"https://www.bundesliga.com/de/bundesliga/news/wer-ubertragt-bayern-gegen-bremen-im-tv-40350"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.bundesliga.com/de/bundesliga/news/wer-ubertragt-bayern-gegen-bremen-im-tv-40350",
+"https://ran.joyn.de/sports/fussball/bundesliga/bundesliga-fc-bayern-muenchen-vs-werder-bremen-live-im-free-tv-auf-sat1-und-im-kostenlosen-joyn-livestream-225989"
+],
+"other": [
+{
+"country": "Germany",
+"ch": "Sat.1"
+},
+{
+"country": "Germany",
+"ch": "Sky Sport Bundesliga 1"
+},
+{
+"country": "Germany",
+"ch": "Joyn (streaming gratuit)"
+},
+{
+"country": "Germany",
+"ch": "WOW (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "E2026_175",
+"match": "Crvena Zvezda Meridianbet Belgrade - Besiktas Fuzul Istanbul",
+"kickoff": 1797622200.0,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1205,34 +1199,21 @@
 "sources": [],
 "tv": {
 "fr": [
-"La Chaîne L'Équipe"
-],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
+"https://www.sportcal.com/media/euroleague-tv-adds-several-domestic-leagues-slb-renews-with-dazn/"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
-"match_id": "401884700",
-"match": "Bayern - Bremen",
+"match_id": "E2026_177",
+"match": "Kosner Baskonia Vitoria-Gasteiz - Paris Basketball",
 "kickoff": 1797622200.0,
-"at": 1797577721.6071835,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1242,201 +1223,12 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
-},
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga"
-}
-],
 "sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true
-}
-},
-{
-"match_id": "E2026_175",
-"match": "Crvena Zvezda Meridianbet Belgrade - Besiktas Fuzul Istanbul",
-"kickoff": 1797622200.0,
-"at": 1797577721.6071835,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
-],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
 "https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/"
 ],
-"comp": true
-}
-},
-{
-"match_id": "E2026_177",
-"match": "Kosner Baskonia Vitoria-Gasteiz - Paris Basketball",
-"kickoff": 1797622200.0,
-"at": 1797577721.6071835,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
-],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -3373,7 +3165,7 @@
 "match_id": "usf:ncaa:401874405",
 "match": "Florida Atlantic Owls - UConn Huskies",
 "kickoff": 1797609600.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3399,7 +3191,7 @@
 "match_id": "401888363",
 "match": "Amed SFK - Goztepe",
 "kickoff": 1797613200.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {
 "h": {
@@ -3489,7 +3281,7 @@
 "match_id": "401888219",
 "match": "Kasimpasa - Fenerbahce",
 "kickoff": 1797613200.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {
 "h": {
@@ -3561,7 +3353,7 @@
 "match_id": "401937565",
 "match": "Nice - Toulouse",
 "kickoff": 1797613200.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {
 "h": {
@@ -3598,7 +3390,7 @@
 "match_id": "401937562",
 "match": "Nimes - Cannes",
 "kickoff": 1797613200.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {
 "h": {
@@ -3635,7 +3427,7 @@
 "match_id": "401937597",
 "match": "Reims - Rouen",
 "kickoff": 1797613200.0,
-"at": 1797606654.7113836,
+"at": 1797606759.4071083,
 "src": "actu",
 "sides": {
 "h": {
