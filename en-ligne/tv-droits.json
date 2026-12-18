@@ -1808,6 +1808,10 @@
 {
 "country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
+},
+{
+"country": "United Kingdom",
+"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
 }
 ],
 "none": false,
@@ -1820,7 +1824,7 @@
 "https://whatchan.co.uk/darts/pages/modus-super-series.html"
 ],
 "at": 1796714083.421265,
-"stream_at": 1797520174.3350637
+"stream_at": 1797577721.6071835
 },
 "ATP · Next Gen ATP Finals": {
 "fr": [
@@ -2224,5 +2228,17 @@
 ],
 "at": 1797491538.9018593,
 "stream_at": 1797520174.3350637
+},
+"WTA · Open BLS de Limoges": {
+"fr": [
+"WTA Unlocked / 125Live (2 courts)"
+],
+"other": [],
+"none": false,
+"sources": [
+"https://www.wtatennis.com/where-to-watch-tennis"
+],
+"at": 1797577721.6071835,
+"stream_at": 1797577721.6071835
 }
 }
