@@ -48,3 +48,19 @@ jobs:
             for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done
           fi
           [ -z "$PANNE" ] || exit 1
+      # journal d'erreurs de l'app (Réglages) : dans la même tâche, pour ne pas lancer une machine GitHub de plus à chaque fois
+      - name: Signaler au journal
+        if: always() && (job.status == 'success' || job.status == 'failure')
+        env:
+          CANAL_TOKEN: ${{ secrets.CANAL_TOKEN }}
+          NOM: ${{ github.workflow }}
+          CONCL: ${{ job.status }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -z "$CANAL_TOKEN" ] && { echo "Secret CANAL_TOKEN absent : rien envoyé."; exit 0; }
+          if [ "$CONCL" = "failure" ]; then
+            CORPS=$(jq -n --arg s "GitHub : $NOM" --arg l "$LIEN" '{source:$s, titre:"Traitement en échec", detail:$l}')
+          else
+            CORPS=$(jq -n --arg s "GitHub : $NOM" '{source:$s, ok:true}')
+          fi
+          curl -s -m 20 -X POST -H "X-Canal-Token: $CANAL_TOKEN" -H "Content-Type: application/json" -d "$CORPS" https://analyste.igo-famille-relais.workers.dev/erreur || true

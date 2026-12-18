@@ -63,3 +63,19 @@ jobs:
           if [ -n "$SESSION_SECRET" ]; then printf '%s' "$SESSION_SECRET" | tr -d '[:space:]' | wrangler secret put SESSION_SECRET; fi
           # jeton GitHub : jamais écrasé par une valeur vide si le secret manque (le Worker garde l'ancien)
           if [ -n "$GH_TOKEN_W" ]; then printf '%s' "$GH_TOKEN_W" | tr -d '[:space:]' | wrangler secret put GH_TOKEN; else echo "::warning::WORKER_GH_TOKEN absent : jeton du Worker inchangé"; fi
+      # journal d'erreurs de l'app (Réglages) : dans la même tâche, pour ne pas lancer une machine GitHub de plus à chaque fois
+      - name: Signaler au journal
+        if: always() && (job.status == 'success' || job.status == 'failure')
+        env:
+          CANAL_TOKEN: ${{ secrets.CANAL_TOKEN }}
+          NOM: ${{ github.workflow }}
+          CONCL: ${{ job.status }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -z "$CANAL_TOKEN" ] && { echo "Secret CANAL_TOKEN absent : rien envoyé."; exit 0; }
+          if [ "$CONCL" = "failure" ]; then
+            CORPS=$(jq -n --arg s "GitHub : $NOM" --arg l "$LIEN" '{source:$s, titre:"Traitement en échec", detail:$l}')
+          else
+            CORPS=$(jq -n --arg s "GitHub : $NOM" '{source:$s, ok:true}')
+          fi
+          curl -s -m 20 -X POST -H "X-Canal-Token: $CANAL_TOKEN" -H "Content-Type: application/json" -d "$CORPS" https://analyste.igo-famille-relais.workers.dev/erreur || true
