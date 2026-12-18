@@ -1,6 +1,6 @@
 {
 "day": "20261218",
-"made": 1797606799.2900867,
+"made": 1797606877.8076086,
 "rec": [
 {
 "match_id": "187604",
@@ -680,7 +680,7 @@
 "match_id": "fs14:fHqKbYhl",
 "match": "Schindler M. - Vandenbogaerde M.",
 "kickoff": 1797607800.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -713,7 +713,7 @@
 "match_id": "fs14:0GwSk3Xp",
 "match": "Gulliver T. - Feiertag T.",
 "kickoff": 1797607800.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -740,7 +740,7 @@
 "match_id": "fs14:0zULBpf4",
 "match": "Watson E. - Gulliver T.",
 "kickoff": 1797609900.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -767,7 +767,7 @@
 "match_id": "fs14:08ky82gT",
 "match": "Gilbert N. - Feiertag T.",
 "kickoff": 1797611100.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -794,7 +794,7 @@
 "match_id": "fs14:OpThQq9c",
 "match": "Clarke S. - Gilbert N.",
 "kickoff": 1797613200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -821,7 +821,7 @@
 "match_id": "fs14:WAW0ONwA",
 "match": "Feiertag T. - Watson E.",
 "kickoff": 1797614400.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -848,7 +848,7 @@
 "match_id": "401875016",
 "match": "Frosinone - Lazio",
 "kickoff": 1797615000.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -902,7 +902,7 @@
 "match_id": "E2026_176",
 "match": "Anadolu Efes Istanbul - Armani Olimpia Milan",
 "kickoff": 1797615000.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -932,7 +932,7 @@
 "match_id": "2026020560",
 "match": "Senators - Blackhawks",
 "kickoff": 1797616800.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -961,7 +961,7 @@
 "match_id": "E2026_180",
 "match": "Olympiacos Piraeus - Partizan Mozzart Bet Belgrade",
 "kickoff": 1797618600.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -983,7 +983,7 @@
 "match_id": "401875503",
 "match": "Telstar - Willem II",
 "kickoff": 1797620400.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -1027,7 +1027,7 @@
 "match_id": "E2026_179",
 "match": "Fc Bayern Munich - Panathinaikos Aktor Athens",
 "kickoff": 1797620400.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1049,7 +1049,7 @@
 "match_id": "fs15:xxJOsgQH",
 "match": "Lyu H. - Wu Y.",
 "kickoff": 1797620400.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1080,7 +1080,7 @@
 "match_id": "fs15:rghTAif4",
 "match": "Si Jiahui - Higgins J.",
 "kickoff": 1797620400.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1111,7 +1111,7 @@
 "match_id": "fs14:8xRoqmff",
 "match": "Mansell M. - Crabtree C.",
 "kickoff": 1797621300.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1137,7 +1137,7 @@
 "match_id": "401884700",
 "match": "Bayern - Bremen",
 "kickoff": 1797622200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -1159,11 +1159,16 @@
 "https://www.bundesliga.com/de/bundesliga/news/wer-ubertragt-bayern-gegen-bremen-im-tv-40350"
 ],
 "tv": {
-"fr": [],
+"fr": [
+"beIN Sports Max 10"
+],
 "sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-18-12-2026-549545.html",
+"https://www.bundesliga.com/en/bundesliga/info/broadcasters/france/fr",
 "https://www.bundesliga.com/de/bundesliga/news/wer-ubertragt-bayern-gegen-bremen-im-tv-40350",
 "https://ran.joyn.de/sports/fussball/bundesliga/bundesliga-fc-bayern-muenchen-vs-werder-bremen-live-im-free-tv-auf-sat1-und-im-kostenlosen-joyn-livestream-225989"
 ],
+"comp": false,
 "other": [
 {
 "country": "Germany",
@@ -1182,7 +1187,6 @@
 "ch": "WOW (streaming)"
 }
 ],
-"comp": false,
 "stream_ok": true,
 "match": true
 }
@@ -1191,7 +1195,7 @@
 "match_id": "E2026_175",
 "match": "Crvena Zvezda Meridianbet Belgrade - Besiktas Fuzul Istanbul",
 "kickoff": 1797622200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1213,7 +1217,7 @@
 "match_id": "E2026_177",
 "match": "Kosner Baskonia Vitoria-Gasteiz - Paris Basketball",
 "kickoff": 1797622200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1235,7 +1239,7 @@
 "match_id": "401874996",
 "match": "Lecce - Inter Milan",
 "kickoff": 1797623100.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -1281,7 +1285,7 @@
 "match_id": "401878914",
 "match": "Antwerp - OH Leuven",
 "kickoff": 1797623100.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -1322,7 +1326,7 @@
 "match_id": "E2026_178",
 "match": "Fc Barcelona - Virtus Bologna",
 "kickoff": 1797623100.0,
-"at": 1797577721.6071835,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1330,145 +1334,92 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.sportcal.com/media/euroleague-tv-adds-several-domestic-leagues-slb-renews-with-dazn/",
+"https://www.sportcal.com/newsletters/euroleague-basketball-renews-sky-italia-ties",
+"https://sport.sky.it/basket/2025/11/14/barcellona-virtus-bologna-eurolega-risultato"
 ],
-"comp": true
+"comp": true,
+"other": [
+{
+"country": "Italy",
+"ch": "Sky Sport Basket"
+}
+],
+"match": true
 }
 },
 {
 "match_id": "401880078",
 "match": "West Brom - Sheffield Utd",
 "kickoff": 1797624000.0,
-"at": 1797577721.6071835,
+"at": 1797606877.8076086,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "West Brom",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sheffield Utd",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.skysports.com/football/west-bromwich-albion-vs-sheffield-united/6142595484307243232",
+"https://www.live-footballontv.com/west-brom-on-tv.html"
+],
 "other": [
 {
-"country": "United States",
-"ch": "Paramount+ (streaming)"
+"country": "United Kingdom",
+"ch": "Sky Sports Football"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:pKJQeQw0",
 "match": "Barry K. - Sherrock F.",
 "kickoff": 1797624000.0,
-"at": 1797577721.6071835,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"La Chaîne L'Équipe"
+"fr": [],
+"sources": [
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
+"https://www.skysports.com/darts/news/12288/13302934/sky-sports-to-remain-home-of-darts-until-2030-after-deal-with-pdc-extended-following-unprecedented-success"
 ],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:4OU8M18M",
 "match": "Hyde L. - Hutchinson K.",
 "kickoff": 1797631800.0,
-"at": 1797577721.6071835,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1476,48 +1427,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://www.advanced-television.com/2025/11/26/modus-super-series-pluto-tv-ready-adc-global-championship/"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:EcGvHuWq",
 "match": "Byrne R. - Viinikainen K.",
 "kickoff": 1797633000.0,
-"at": 1797577721.6071835,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1525,48 +1454,26 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://www.advanced-television.com/2025/11/26/modus-super-series-pluto-tv-ready-adc-global-championship/"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:MNJnFJ0d",
 "match": "Hutchinson K. - McKinlay S.",
 "kickoff": 1797633900.0,
-"at": 1797577721.6071835,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1574,41 +1481,19 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
+"https://www.advanced-television.com/2025/11/26/modus-super-series-pluto-tv-ready-adc-global-championship/"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
-},
 {
 "country": "United Kingdom",
 "ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3157,7 +3042,7 @@
 "match_id": "usf:ncaa:401874405",
 "match": "Florida Atlantic Owls - UConn Huskies",
 "kickoff": 1797609600.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3183,7 +3068,7 @@
 "match_id": "401888363",
 "match": "Amed SFK - Goztepe",
 "kickoff": 1797613200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3273,7 +3158,7 @@
 "match_id": "401888219",
 "match": "Kasimpasa - Fenerbahce",
 "kickoff": 1797613200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3345,7 +3230,7 @@
 "match_id": "401937565",
 "match": "Nice - Toulouse",
 "kickoff": 1797613200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3382,7 +3267,7 @@
 "match_id": "401937562",
 "match": "Nimes - Cannes",
 "kickoff": 1797613200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3419,7 +3304,7 @@
 "match_id": "401937597",
 "match": "Reims - Rouen",
 "kickoff": 1797613200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3456,7 +3341,7 @@
 "match_id": "401937569",
 "match": "Bayonne - Angers",
 "kickoff": 1797623100.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3493,7 +3378,7 @@
 "match_id": "401937571",
 "match": "Clermont Foot - Red Star FC ",
 "kickoff": 1797623100.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3530,7 +3415,7 @@
 "match_id": "401937581",
 "match": "Oberlauterbach - Strasbourg",
 "kickoff": 1797623100.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3567,7 +3452,7 @@
 "match_id": "401937579",
 "match": "Stade Bordelais - Lorient",
 "kickoff": 1797623100.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3604,7 +3489,7 @@
 "match_id": "401937593",
 "match": "Versailles - Nantes",
 "kickoff": 1797623100.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {
 "h": {
@@ -3641,29 +3526,45 @@
 "match_id": "401937563",
 "match": "Pontarlier - St. Étienne",
 "kickoff": 1797624000.0,
-"at": 1797606654.7113836,
+"at": 1797606877.8076086,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Pontarlier",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "St. Étienne",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32es de finale de Coupe de France : Pontarlier (N2) reçoit Saint-Étienne (leader de Ligue 2) ; rencontre délocalisée à Besançon selon macommune.info."
+],
+"sources": [
+"https://www.macommune.info/coupe-de-france-le-match-pontarlier-saint-etienne-delocalise-a-besancon/"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports 1"
 ],
-"other": [],
 "sources": [
 "https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-18-12-2026-549545.html",
+"https://www.livefoot.fr/direct/coupe-de-france-france/match-pontarlier-vs-saint-etienne-fb6183a0"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "usf:ncaa:401874406",
 "match": "Alabama Crimson Tide - Cincinnati Bearcats",
 "kickoff": 1797622200.0,
-"at": 1797606799.2900867,
+"at": 1797606877.8076086,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -3680,6 +3581,43 @@
 "country": "United States",
 "ch": "ESPN"
 }
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885595",
+"match": "Marseille - Montpellier",
+"kickoff": 1797624000.0,
+"at": 1797606877.8076086,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Marseille",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Montpellier",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Match de Première Ligue féminine (J12), vendredi 21h."
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-18-12-2026-549545.html"
+],
+"tv": {
+"fr": [
+"Canal+ Foot"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-programme-tv-foot-les-matchs-du-jour-a-la-television-18-12-2026-549545.html",
+"https://tv-sports.fr/marseille-feminine-montpellier-feminine-tv-x1183357"
 ],
 "comp": false,
 "match": true
