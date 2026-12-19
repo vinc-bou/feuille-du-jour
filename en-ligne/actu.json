@@ -1,6 +1,6 @@
 {
 "day": "20261219",
-"made": 1797664234.5906732,
+"made": 1797664286.992093,
 "rec": [
 {
 "match_id": "401888217",
@@ -941,7 +941,7 @@
 "match_id": "fs14:SvgirIUr",
 "match": "Hyde L. - Byrne R.",
 "kickoff": 1797684600.0,
-"at": 1797664169.411746,
+"at": 1797664286.992093,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -949,81 +949,65 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://modussuperseries.com/",
+"https://dartsworld.com/2026/12/osullivan-holds-off-viinikainen-to-win-group-a/"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401882758",
 "match": "Sevilla - Racing",
 "kickoff": 1797685200.0,
-"at": 1797664169.411746,
+"at": 1797664286.992093,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sevilla",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Racing",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
 "DAZN",
-"Disney+"
+"Disney+ (streaming)"
 ],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://matchs.tv/jour/19-decembre/",
+"https://bolavip.com/laliga/donde-ver-en-vivo-sevilla-vs-racing-de-santander-por-la-jornada-17-de-la-laliga-tv-y-streaming-online",
+"https://orgullobiri.com/horario-donde-ver-gratis-y-posible-once-de-gala-del-sevilla-fc-ante-el-racing/"
+],
+"comp": false,
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
+"ch": "DAZN LaLiga"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"match": true
 }
 },
 {
@@ -1074,16 +1058,17 @@
 "match_id": "fs15:KChyZaRP",
 "match": "Zhou Y. - Pang J.",
 "kickoff": 1797685200.0,
-"at": 1797664169.411746,
+"at": 1797664286.992093,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"Eurosport",
-"Eurosport 1"
+"fr": [],
+"sources": [
+"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
+"https://www.snooker.org/res/index.asp?template=24&event=2756"
 ],
 "other": [
 {
@@ -1097,28 +1082,18 @@
 {
 "country": "United Kingdom",
 "ch": "WST Play (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/",
-"https://tv-sports.fr/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:bsQthrwP",
 "match": "Chisnall D. - Ashton L.",
 "kickoff": 1797687000.0,
-"at": 1797664169.411746,
+"at": 1797664286.992093,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1128,108 +1103,116 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://tv-sports.fr/samedi-19-decembre-2026",
+"https://www.goal.com/en-us/news/watch-live-stream-pdc-world-darts-championship/blt0da3e518772e7549",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-18/236109",
+"https://www.wheresthematch.com/live-darts-on-tv/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "401874973",
 "match": "Sassuolo - Parma",
 "kickoff": 1797688800.0,
-"at": 1797664169.411746,
+"at": 1797664286.992093,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sassuolo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Parma",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"DAZN",
-"DAZN (streaming)"
+"DAZN"
 ],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://matchs.tv/jour/19-decembre/",
+"https://www.calciomercato.com/notizie/sassuolo-parma-dove-vederla-in-tv-e-streaming-canale-orario-formazioni/blt1a84e572ca844433",
+"https://www.juloo.it/sport/sassuolo-parma-dove-vederla-19-dicembre-2026/"
+],
+"comp": false,
 "other": [
 {
 "country": "Italy",
-"ch": "DAZN"
+"ch": "DAZN 1 (Sky 214)"
 },
 {
 "country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401884698",
 "match": "Leverkusen - Frankfurt",
 "kickoff": 1797690600.0,
-"at": 1797664169.411746,
+"at": 1797664286.992093,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Leverkusen",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Frankfurt",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://matchs.tv/jour/19-decembre/",
+"https://radiofrankfurt.de/leverkusen-gegen-frankfurt-samstag-live-im-tv-und-stream-verfolgen/",
+"https://www.fussballnationalmannschaft.net/fussball-heute-bundesliga-leverkusen-frankfurt-uebertragung-123357784.html"
+],
+"comp": false,
 "other": [
 {
 "country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
+"ch": "Sky Sport Bundesliga 1"
 },
 {
 "country": "Germany",
-"ch": "DAZN (Konferenz)"
+"ch": "WOW (streaming)"
 },
 {
 "country": "Germany",
-"ch": "Sky Sport Bundesliga"
+"ch": "Sky Go (streaming)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3920,6 +3903,159 @@
 "players": {},
 "notes": [],
 "sources": []
+},
+{
+"match_id": "401888218",
+"match": "Istanbul BB - Erzurum",
+"kickoff": 1797685200.0,
+"at": 1797664286.992093,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Istanbul BB",
+"out": [
+{
+"pn": "Hamza Güreler",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (déchirure musculaire)",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Abbosbek Fayzullaev",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (cheville)",
+"pos": "M",
+"start": 0.33
+},
+{
+"pn": "Jakub Kaluzinski",
+"st": "Absent",
+"share": 0,
+"raison": "suspension (cumul de cartons jaunes)",
+"pos": "M",
+"start": 0.73
+},
+{
+"pn": "Emin Bayram",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (genou)",
+"pos": "D",
+"start": 0.8
+},
+{
+"pn": "Yusuf Sarı",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (ménisque)",
+"pos": null,
+"start": null
+},
+{
+"pn": "Christopher Operi",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (post-opératoire)",
+"pos": "D",
+"start": 0.33
+},
+{
+"pn": "Ousseynou Ba",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.4
+}
+],
+"changes": null
+},
+"a": {
+"team": "Erzurum",
+"out": [
+{
+"pn": "Festy Ebosele",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (ischio-jambiers)",
+"pos": "D",
+"start": 0.07
+},
+{
+"pn": "Mustafa Yumlu",
+"st": "Absent",
+"share": 0,
+"raison": "suspension (carton rouge)",
+"pos": "D",
+"start": 0.6
+},
+{
+"pn": "Nihad Mujakic",
+"st": "Absent",
+"share": 0,
+"raison": "blessure (mollet)",
+"pos": "D",
+"start": 0.87
+},
+{
+"pn": "Nariman Akhundzade",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Gyrano Kerk",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.27
+}
+],
+"changes": null
+}
+},
+"players": {
+"Hamza Güreler": "Absent",
+"Abbosbek Fayzullaev": "Absent",
+"Jakub Kaluzinski": "Absent",
+"Emin Bayram": "Absent",
+"Yusuf Sarı": "Absent",
+"Christopher Operi": "Absent",
+"Ousseynou Ba": "Absent",
+"Festy Ebosele": "Absent",
+"Mustafa Yumlu": "Absent",
+"Nihad Mujakic": "Absent",
+"Nariman Akhundzade": "Absent",
+"Gyrano Kerk": "Absent"
+},
+"notes": [
+"Süper Lig : Erzurumspor reste sur 5 matchs sans victoire en championnat."
+],
+"sources": [
+"https://www.mynet.com/istanbul-basaksehir-erzurumspor-fk-2026-12-19-maci-oncesi-analiz-529789-myspor",
+"https://www.sporkolik.net/basaksehir-erzurumspor-erzurumspor-ligde-son-5-macta-kazanamadi.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.aspor.com.tr/spor-toto-super-lig/2026/12/19/basaksehir-fk-erzurumspor-fk-maci-hangi-kanalda-saat-kacta-ne-zaman",
+"https://www.sporekrani.com/home/match/497177/2026/12/19/istanbul-basaksehir-erzurumspor-trendyol-super-lig-hangi-kanalda"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
 }
 ]
 }
