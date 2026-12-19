@@ -1,6 +1,6 @@
 {
 "day": "20261219",
-"made": 1797664385.956988,
+"made": 1797664438.084529,
 "rec": [
 {
 "match_id": "401888217",
@@ -1583,125 +1583,243 @@
 "match_id": "401880086",
 "match": "Burnley - Stoke",
 "kickoff": 1797692400.0,
-"at": 1797664169.411746,
+"at": 1797664438.084529,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Burnley",
+"out": [
+{
+"pn": "Kyle Walker",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.95
+},
+{
+"pn": "Hannibal Mejbri",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.21
+},
+{
+"pn": "Hjalmar Ekdal",
+"st": "Incertain",
+"share": 0,
+"raison": "à évaluer",
+"pos": "D",
+"start": 0.47
+}
+],
+"changes": null
+},
+"a": {
+"team": "Stoke",
+"out": [
+{
+"pn": "Ben Johnson",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure contre West Brom",
+"pos": "D",
+"start": 0.95
+},
+{
+"pn": "Ethan Galbraith",
+"st": "Incertain",
+"share": 0.1231,
+"raison": "blessure contre West Brom",
+"pos": "M",
+"start": 0.9
+}
+],
+"changes": null
+}
+},
+"players": {
+"Kyle Walker": "Incertain",
+"Hannibal Mejbri": "Incertain",
+"Hjalmar Ekdal": "Incertain",
+"Ben Johnson": "Incertain",
+"Ethan Galbraith": "Incertain"
+},
+"notes": [
+"Stoke, 3e du Championship (41 pts), se déplace à Burnley, 23e (16 pts)."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-stoke-prediction-team-news-lineups_611343.html",
+"https://www.sixtownsdaily.co.uk/stoke/burnley-v-stoke-city-preview-potters-head-to-turf-moor-third-in-the-championship"
+],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880085",
 "match": "Derby - Lincoln City",
 "kickoff": 1797692400.0,
-"at": 1797664169.411746,
+"at": 1797664438.084529,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Derby",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lincoln City",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://sports.justwatch.com/us/soccer/efl-championship"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880084",
 "match": "Boro - Portsmouth",
 "kickoff": 1797692400.0,
-"at": 1797664169.411746,
+"at": 1797664438.084529,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Boro",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Portsmouth",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880082",
 "match": "Norwich City - Wolves",
 "kickoff": 1797692400.0,
-"at": 1797664169.411746,
+"at": 1797664438.084529,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Norwich City",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Wolves",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880081",
 "match": "Southampton - Blackburn",
 "kickoff": 1797692400.0,
-"at": 1797664169.411746,
+"at": 1797664438.084529,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Southampton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Blackburn",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.goal.com/en-us/news/live-stream-online-tv-where-to-watch-southampton-v-blackburn-rovers/blt4922ed2980fe7f40"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1724,7 +1842,11 @@
 ],
 "sources": [
 "https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
 ],
 "comp": true
 }
@@ -4570,6 +4692,117 @@
 "Dundee United Kilmarnock Premiership preview injuries",
 "wheresthematch Dundee United fixtures on TV",
 "footaz Dundee Utd vs Kilmarnock where to watch"
+]
+}
+},
+{
+"match_id": "401878306",
+"match": "Hibernian - St Johnstone",
+"kickoff": 1797692400.0,
+"at": 1797664438.084529,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hibernian",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "St Johnstone",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.hibernianfc.co.uk/news/2026/december/17/preview-st-johnstone-h-",
+"https://www.hibernianfc.co.uk/news/2026/december/17/how-to-watch-st-johnstone-h-"
+],
+"other": [
+{
+"country": "International (outside UK and ",
+"ch": "Hibs TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401878303",
+"match": "St Mirren - Falkirk",
+"kickoff": 1797692400.0,
+"at": 1797664438.084529,
+"src": "actu",
+"sides": {
+"h": {
+"team": "St Mirren",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Falkirk",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://falkirkfc.co.uk/matchday-guide-st-mirren-a-2/",
+"https://www.flashscore.co.uk/match/football/falkirk-nHDF1ZUj/st-mirren-tAVXZEyT/"
+],
+"other": [
+{
+"country": "International (outside UK and ",
+"ch": "Falkirk TV (streaming)"
+},
+{
+"country": "International (outside UK and ",
+"ch": "St Mirren TV (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401878305",
+"match": "Motherwell - Dundee",
+"kickoff": 1797692400.0,
+"at": 1797664438.084529,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Motherwell",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dundee",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"introuvable": {
+"recherches": [
+"Motherwell vs Dundee where to watch TV channel live stream 19 December",
+"Hibernian St Johnstone Motherwell Dundee St Mirren Falkirk Saturday 19 December 3pm TV Premiership",
+"livesoccertv schedule 19 December 2026 Scottish Premiership",
+"footaz Motherwell vs Dundee where to watch",
+"Dundee United Kilmarnock TV blackout 3pm Scottish Premiership"
 ]
 }
 }
