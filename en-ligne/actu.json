@@ -1,6 +1,6 @@
 {
 "day": "20261219",
-"made": 1797664169.411746,
+"made": 1797664234.5906732,
 "rec": [
 {
 "match_id": "401888217",
@@ -548,107 +548,339 @@
 "match_id": "401880087",
 "match": "Bristol City - Cardiff",
 "kickoff": 1797683400.0,
-"at": 1797664169.411746,
+"at": 1797664234.5906732,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Bristol City",
+"out": [
+{
+"pn": "Lorent Tolaj",
+"st": "Absent",
+"share": 0.0966,
+"raison": "blessure",
+"pos": "F",
+"start": 0.67
+},
+{
+"pn": "Cam Pring",
+"st": "Absent",
+"share": 0,
+"raison": "blessure longue durée",
+"pos": "D",
+"start": 0.48
+},
+{
+"pn": "Luke McNally",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.29
+}
+],
+"changes": null
+},
+"a": {
+"team": "Cardiff",
+"out": [
+{
+"pn": "Calum Chambers",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Gabriel Osho",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.48
+},
+{
+"pn": "Perry Ng",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.67
+},
+{
+"pn": "Dylan Lawlor",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.1
+},
+{
+"pn": "Will Fish",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.38
+},
+{
+"pn": "Isaak Davies",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Lorent Tolaj": "Absent",
+"Cam Pring": "Absent",
+"Luke McNally": "Incertain",
+"Calum Chambers": "Incertain",
+"Gabriel Osho": "Incertain",
+"Perry Ng": "Incertain",
+"Dylan Lawlor": "Incertain",
+"Will Fish": "Incertain",
+"Isaak Davies": "Absent"
+},
+"notes": [
+"Derby de Severnside : Bristol City (20e, entraîneur par intérim Louis Carey) reste sur 4 défaites ; Cardiff (16e) n'a gagné aucun de ses 10 derniers déplacements en championnat. Blackout TV au Royaume"
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/bristol-city/preview/bristol-city-vs-cardiff-prediction-team-news-lineups_611379.html",
+"https://dave.sport/news/bristol-city-v-cardiff-injury-news/"
+],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.footaz.net/match/bristol-city-vs-cardiff/",
+"https://www.paramountplus.com/shows/english-football-league/"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880083",
 "match": "Millwall - Charlton",
 "kickoff": 1797683400.0,
-"at": 1797664169.411746,
+"at": 1797664234.5906732,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Millwall",
+"out": [
+{
+"pn": "Josh Coburn",
+"st": "Incertain",
+"share": 0.1231,
+"raison": "blessure au mollet",
+"pos": "F",
+"start": 0.38
+},
+{
+"pn": "Will Mannion",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Nathaniel Chalobah",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Harvey Knibbs",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Micah Mbick",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Charlton",
+"out": [
+{
+"pn": "Sonny Carey",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure musculaire",
+"pos": "M",
+"start": 0.43
+},
+{
+"pn": "Collins Sichenje",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Rob Apter",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au genou",
+"pos": "M",
+"start": 0.0
+}
+],
+"changes": null
+}
+},
+"players": {
+"Josh Coburn": "Incertain",
+"Will Mannion": "Absent",
+"Nathaniel Chalobah": "Absent",
+"Harvey Knibbs": "Absent",
+"Micah Mbick": "Absent",
+"Sonny Carey": "Incertain",
+"Collins Sichenje": "Absent",
+"Rob Apter": "Absent"
+},
+"notes": [
+"Derby londonien : Millwall (entraîneur Alex Neil suspendu en touche) reçoit Charlton, les deux clubs étant voisins au classement (18e et 17e)."
+],
+"sources": [
+"https://www.cafc.co.uk/news/match-preview-millwall-v-charlton-0",
+"https://www.sportsmole.co.uk/football/millwall/preview/millwall-vs-charlton-prediction-team-news-lineups_611355.html"
+],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.footaz.net/match/bristol-city-vs-cardiff/",
+"https://www.paramountplus.com/shows/english-football-league/"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880080",
 "match": "Swansea - Preston",
 "kickoff": 1797683400.0,
-"at": 1797664169.411746,
+"at": 1797664234.5906732,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Swansea",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Preston",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://goal.com/en/news/live-stream-online-tv-where-to-watch-swansea-city-v-preston-north-end/blta8d0e55468be27fa",
+"https://www.live-footballontv.com/swansea-city-on-tv.html",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://www.paramountplus.com/shows/english-football-league/"
+],
 "other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401880079",
 "match": "Watford - Bolton",
 "kickoff": 1797683400.0,
-"at": 1797664169.411746,
+"at": 1797664234.5906732,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Watford",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bolton",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-watford-v-bolton-wanderers/bltb48b6ded4ffc1128",
+"https://www.footaz.net/match/watford-vs-bolton/",
+"https://www.paramountplus.com/shows/english-football-league/"
+],
 "other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+},
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:bsfEk0x9",
 "match": "Viinikainen K. - McKinlay S.",
 "kickoff": 1797683400.0,
-"at": 1797664169.411746,
+"at": 1797664234.5906732,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -656,48 +888,30 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://modussuperseries.com/",
+"https://dartsworld.com/2026/12/osullivan-holds-off-viinikainen-to-win-group-a/"
+],
 "other": [
 {
 "country": "United Kingdom",
-"ch": "MODUS Super Series (YouTube / Pluto TV)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV (streaming gratuit)"
+"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 },
 {
 "country": "United Kingdom",
 "ch": "MODUS Super Series (YouTube)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – chaîne MODUS Super Series (streaming gratuit)"
-},
-{
-"country": "United Kingdom",
-"ch": "Pluto TV – MODUS Super Series (streaming gratuit)"
 }
 ],
-"sources": [
-"https://dartsworld.com/2026/12/part-an-early-leader-at-modus-super-series/",
-"https://darts501.com/Modus-Super-Series.html",
-"https://dartsworld.com/2025/11/modus-super-series-raising-the-bar-for-2026/",
-"https://advanced-television.com/2025/01/13/modus-super-series-darts-on-pluto-tv",
-"https://modussuperseries.com/about.html",
-"https://whatchan.co.uk/darts/pages/modus-super-series.html"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:lGS1u5gJ",
 "match": "Veenstra R. - Leung M. L.",
 "kickoff": 1797684300.0,
-"at": 1797664169.411746,
+"at": 1797664234.5906732,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -707,25 +921,20 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://tv-sports.fr/samedi-19-decembre-2026",
+"https://www.goal.com/en-us/news/watch-live-stream-pdc-world-darts-championship/blt0da3e518772e7549",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778",
+"https://www.wheresthematch.com/live-darts-on-tv/"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
@@ -3646,6 +3855,71 @@
 ],
 "comp": true
 }
+},
+{
+"match_id": "401902841",
+"match": "Aston Villa - London City",
+"kickoff": 1797684300.0,
+"at": 1797664234.5906732,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Aston Villa",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "London City",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://www.wheresthematch.com/football/london-city-lionesses.asp",
+"https://www.espn.com/where-to-watch/_/dates/20261219"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports"
+},
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401902844",
+"match": "Brighton - Chelsea ",
+"kickoff": 1797684300.0,
+"at": 1797664234.5906732,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Brighton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Chelsea ",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": []
 }
 ]
 }
