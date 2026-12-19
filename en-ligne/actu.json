@@ -1,6 +1,6 @@
 {
 "day": "20261219",
-"made": 1797664286.992093,
+"made": 1797664319.3968465,
 "rec": [
 {
 "match_id": "401888217",
@@ -1219,205 +1219,260 @@
 "match_id": "401884696",
 "match": "Augsburg - Paderborn",
 "kickoff": 1797690600.0,
-"at": 1797664169.411746,
+"at": 1797664319.3968465,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Augsburg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Paderborn",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
-],
-"other": [
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
-},
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga"
-}
+"beIN Sports Max"
 ],
 "sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://matchs.tv/jour/19-decembre/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401884695",
 "match": "Mainz - Cologne",
 "kickoff": 1797690600.0,
-"at": 1797664169.411746,
+"at": 1797664319.3968465,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Mainz",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Cologne",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://matchs.tv/jour/19-decembre/",
+"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
+"https://www.fussballnationalmannschaft.net/bundesliga-spielplan-tabelle-14-spieltag-123357736.html"
+],
+"comp": false,
 "other": [
 {
 "country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
-},
-{
-"country": "Germany",
 "ch": "Sky Sport Bundesliga"
+},
+{
+"country": "Germany",
+"ch": "WOW (streaming)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401884692",
 "match": "Elversberg - Hamburg",
 "kickoff": 1797690600.0,
-"at": 1797664169.411746,
+"at": 1797664319.3968465,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Elversberg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hamburg",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
-],
-"other": [
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
-},
-{
-"country": "Germany",
-"ch": "DAZN (Konferenz)"
-},
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga"
-}
+"beIN Sports Max"
 ],
 "sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://matchs.tv/jour/19-decembre/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401937594",
 "match": "Thaon - US Quevilly",
 "kickoff": 1797690600.0,
-"at": 1797664169.411746,
+"at": 1797664319.3968465,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Thaon",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "US Quevilly",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32e de finale de Coupe de France : Thaon (National 2) reçoit Quevilly (Ligue 3)."
+],
+"sources": [
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401937595",
 "match": "FC Chambly - Epinal",
 "kickoff": 1797690600.0,
-"at": 1797664169.411746,
+"at": 1797664319.3968465,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Chambly",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Epinal",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32e de finale de Coupe de France : duel de National 1, Chambly contre Épinal."
+],
+"sources": [
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401937575",
 "match": "Limonest - Annecy",
 "kickoff": 1797690600.0,
-"at": 1797664169.411746,
+"at": 1797664319.3968465,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Limonest",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Annecy",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32e de finale de Coupe de France : Limonest (National 1) reçoit Annecy (Ligue 2)."
+],
+"sources": [
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401937561",
 "match": "Montpellier - La Tamponnaise",
 "kickoff": 1797690600.0,
-"at": 1797664169.411746,
+"at": 1797664319.3968465,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Montpellier",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "La Tamponnaise",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32e de finale de Coupe de France : Montpellier (Ligue 2) affronte La Tamponnaise (Régional 1)."
+],
+"sources": [
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
