@@ -160,3 +160,7 @@
 2026-12-18 00:36:59 Programme public indisponible pour le 20261218 ; analyse avec les sources sportives habituelles.
 2026-12-18 00:36:59 Analyse automatique : lancement (google-chrome).
 2026-12-18 00:37:32 Analyse terminée en 33 s : 82 paris, 82 matchs.
+2026-12-19 00:37:23 Import Winamax du 20261219 impossible : Command '['pwsh', '-NoProfile', '-Command', "[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); (Invoke-WebRequest -ErrorAction Stop -TimeoutSec 20 'https://www.winamax.fr/paris-sportifs/sports/1').Content"]' returned non-zero exit status 1.
+2026-12-19 00:37:23 Programme public indisponible pour le 20261219 ; analyse avec les sources sportives habituelles.
+2026-12-19 00:37:23 Analyse automatique : lancement (google-chrome).
+2026-12-19 00:38:21 Analyse terminée en 58 s : 100 paris, 103 matchs.
