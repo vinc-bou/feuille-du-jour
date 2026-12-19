@@ -1,6 +1,6 @@
 {
 "day": "20261219",
-"made": 1797664517.7231286,
+"made": 1797692957.7227678,
 "rec": [
 {
 "match_id": "401888217",
@@ -5261,6 +5261,91 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401879200",
+"match": "Liverpool - Spurs",
+"kickoff": 1797701400.0,
+"at": 1797692957.7227678,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Liverpool",
+"out": [
+{
+"pn": "Bradley",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Leoni",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Ekitike",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Gravenberch",
+"st": "Absent",
+"share": 0,
+"raison": "non précisée",
+"pos": null,
+"start": null
+},
+{
+"pn": "Virgil van Dijk",
+"st": "Incertain",
+"share": 0,
+"raison": "non précisée",
+"pos": "D",
+"start": 0.93
+}
+],
+"changes": null
+},
+"a": {
+"team": "Spurs",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Bradley": "Absent",
+"Leoni": "Absent",
+"Ekitike": "Absent",
+"Gravenberch": "Absent",
+"Virgil van Dijk": "Incertain"
+},
+"notes": [
+"Liverpool (4e, 26 pts) reçoit Tottenham (12e, 20 pts, sans victoire depuis trois matchs) à Anfield pour la 16e journée."
+],
+"sources": [
+"https://www.titrespresse.com/33366972603/liverpool-tottenham-ekitike",
+"https://news.footeo.com/2026/12/18/liverpool-tottenham-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-de-premier-league-20508"
+],
+"tv": {
+"fr": [
+"Canal+ Foot"
+],
+"sources": [
+"https://news.footeo.com/2026/12/18/liverpool-tottenham-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-de-premier-league-20508",
+"https://madeinfoot.ouest-france.fr/infos/article-premier-league-liverpool-tottenham-canal-foot-a-18-30-le-match-en-direct-549277.html"
+],
+"comp": false,
 "match": true
 }
 }
