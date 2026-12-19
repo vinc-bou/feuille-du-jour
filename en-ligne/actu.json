@@ -1,6 +1,6 @@
 {
 "day": "20261219",
-"made": 1797664438.084529,
+"made": 1797664498.0998409,
 "rec": [
 {
 "match_id": "401888217",
@@ -1826,124 +1826,203 @@
 "match_id": "401880077",
 "match": "Wrexham - QPR",
 "kickoff": 1797692400.0,
-"at": 1797664169.411746,
+"at": 1797664498.0998409,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Wrexham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "QPR",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Wrexham sort d'une défaite 1-0 à Bolton ; match non télévisé au Royaume-Uni (blackout de 15h)."
+],
+"sources": [
+"https://wrexhamisthegame.substack.com/p/witg-wrexham-vs-qpr-preview-lets"
+],
 "tv": {
 "fr": [],
+"sources": [
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.cbssports.com/watch/efl/LET-211535708"
+],
 "other": [
 {
 "country": "United States",
 "ch": "Paramount+ (streaming)"
 }
 ],
-"sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
-"https://www.livesoccertv.com/schedules/2026-12-19/",
-"https://sports.justwatch.com/us/soccer/efl-championship",
-"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
-"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401882757",
 "match": "Valencia - Espanyol",
 "kickoff": 1797693300.0,
-"at": 1797664169.411746,
+"at": 1797664498.0998409,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Valencia",
+"out": [
+{
+"pn": "Hugo Duro",
+"st": "Absent",
+"share": 0.1417,
+"raison": "suspension (carton rouge contre l'Atlético)",
+"pos": "F",
+"start": 0.31
+},
+{
+"pn": "Diego López",
+"st": "Absent",
+"share": 0,
+"raison": "rupture des ligaments croisés",
+"pos": "F",
+"start": 0.0
+},
+{
+"pn": "Aliou Dieng",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure aux ischio-jambiers",
+"pos": "M",
+"start": 0.12
+},
+{
+"pn": "Canós",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Espanyol",
+"out": [
+{
+"pn": "Kike García",
+"st": "Absent",
+"share": 0,
+"raison": "blessure aux ischio-jambiers",
+"pos": null,
+"start": null
+},
+{
+"pn": "Gabriel Moscardo",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.19
+},
+{
+"pn": "Álex Calatrava",
+"st": "Absent",
+"share": 0,
+"raison": "rupture des ligaments croisés",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Hugo Duro": "Absent",
+"Diego López": "Absent",
+"Aliou Dieng": "Incertain",
+"Canós": "Absent",
+"Kike García": "Absent",
+"Gabriel Moscardo": "Absent",
+"Álex Calatrava": "Absent"
+},
+"notes": [
+"17e journée de LaLiga à Mestalla."
+],
+"sources": [
+"https://www.goal.com/es/noticias/valencia-espanyol-en-directo-hoy-donde-ver-el-partido-por-television-y-streaming/blt00baeca940b61ab6",
+"https://www.jornadaperfecta.com/blog/alineaciones-valencia-espanyol-j17-26-27/"
+],
 "tv": {
 "fr": [
 "DAZN",
-"Disney+"
+"Disney+ (streaming)"
 ],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://matchs.tv/jour/19-decembre/",
+"https://www.goal.com/es/noticias/valencia-espanyol-en-directo-hoy-donde-ver-el-partido-por-television-y-streaming/blt00baeca940b61ab6",
+"https://news.bet365.es/es-es/article/valencia-vs-espanyol-alineaciones-estadisticas-horario-y-donde-ver/2026121809595476228"
+],
+"comp": false,
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
+"ch": "M+ LaLiga"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "401875511",
 "match": "Excelsior - AZ Alkmaar",
 "kickoff": 1797694200.0,
-"at": 1797664169.411746,
+"at": 1797664498.0998409,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Excelsior",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "AZ Alkmaar",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"DAZN",
-"DAZN (streaming)"
+"DAZN"
 ],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://matchs.tv/jour/19-decembre/",
+"https://www.azfanpage.nl/wedstrijd/excelsior-vs-az-alkmaar-1552262",
+"https://www.voetbalwedstrijdenvandaag.nl/eredivisie"
+],
+"comp": false,
 "other": [
 {
 "country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
-},
-{
-"country": "Netherlands",
 "ch": "ESPN 2"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "187617",
 "match": "Zhang Shuai - Ekaterina Alexandrova",
 "kickoff": 1797694200.0,
-"at": 1797664169.411746,
+"at": 1797664498.0998409,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1951,57 +2030,145 @@
 "sources": [],
 "tv": {
 "fr": [
-"WTA Unlocked / 125Live (2 courts)"
+"125Live (WTA, streaming gratuit avec compte WTA Unlocked)"
 ],
-"other": [],
 "sources": [
-"https://www.wtatennis.com/where-to-watch-tennis"
+"https://www.universtennis.com/2026/12/12/wta-125-limoges-2026-programme-diffusion/",
+"https://www.openblslimoges.fr/programme-des-matchs/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401875044",
 "match": "Milan - Como",
 "kickoff": 1797699600.0,
-"at": 1797664169.411746,
+"at": 1797664498.0998409,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Milan",
+"out": [
+{
+"pn": "Alexis Saelemaekers",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.13
+},
+{
+"pn": "Gabbia",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Chukwueze",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Rabiot",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Estupiñán",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Loftus-Cheek",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+},
+"a": {
+"team": "Como",
+"out": [
+{
+"pn": "Kean",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Rodríguez",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+},
+{
+"pn": "Addai",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": null,
+"start": null
+}
+],
+"changes": null
+}
+},
+"players": {
+"Alexis Saelemaekers": "Absent",
+"Gabbia": "Absent",
+"Chukwueze": "Absent",
+"Rabiot": "Absent",
+"Estupiñán": "Absent",
+"Loftus-Cheek": "Incertain",
+"Kean": "Absent",
+"Rodríguez": "Absent",
+"Addai": "Incertain"
+},
+"notes": [
+"16e journée de Serie A à San Siro ; les listes d'indisponibles varient selon les médias."
+],
+"sources": [
+"https://www.acmilaninside.it/dove-vedere-milan-como-tv-streaming-formazioni/",
+"https://www.goal.com/it/notizie/formazioni-milan-como-le-ultime-sulla-partita-e-dove-vederla-in-tv-e-streaming/blt25b9abe46f6398e7"
+],
 "tv": {
 "fr": [
-"DAZN",
-"DAZN (streaming)"
+"DAZN"
 ],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://matchs.tv/jour/19-decembre/",
+"https://www.calciomercato.com/notizie/milan-como-dove-vederla-in-tv-e-streaming-canale-orario-formazioni/blt6f49719c3bfcbfdd",
+"https://www.tuttosport.com/news/calcio/serie-a/2026/12/18-153372940/milan-como_probabili_formazioni_orario_e_dove_vedere_in_tv_e_streaming_la_serie_a"
+],
+"comp": false,
 "other": [
 {
 "country": "Italy",
-"ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
+"ch": "DAZN 1 (Sky 214)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"match": true
 }
 },
 {
@@ -4804,6 +4971,154 @@
 "footaz Motherwell vs Dundee where to watch",
 "Dundee United Kilmarnock TV blackout 3pm Scottish Premiership"
 ]
+}
+},
+{
+"match_id": "401888216",
+"match": "Galatasaray - Alanyaspor",
+"kickoff": 1797696000.0,
+"at": 1797664498.0998409,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Galatasaray",
+"out": [
+{
+"pn": "Victor Osimhen",
+"st": "Absent",
+"share": 0.2023,
+"raison": "blessure",
+"pos": "F",
+"start": 0.47
+},
+{
+"pn": "Rafael Leão",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.33
+}
+],
+"changes": null
+},
+"a": {
+"team": "Alanyaspor",
+"out": [
+{
+"pn": "Yusuf Özdemir",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "M",
+"start": 0.27
+},
+{
+"pn": "İbrahim Kaya",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.6
+}
+],
+"changes": null
+}
+},
+"players": {
+"Victor Osimhen": "Absent",
+"Rafael Leão": "Absent",
+"Yusuf Özdemir": "Absent",
+"İbrahim Kaya": "Absent"
+},
+"notes": [
+"16e journée de Süper Lig ; Barış Alper Yılmaz et Roland Sallai sont à un jaune de la suspension."
+],
+"sources": [
+"https://ajansspor.com/haber/galatasaray-alanyaspor-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-741135"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://ajansspor.com/haber/galatasaray-alanyaspor-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-741135",
+"https://www.ntvspor.net/futbol/galeri-super-lig-galatasaray-alanyaspor-maci-ne-zaman-saat-kacta-hangi-kanalda-muhtemel-11-435045"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885690",
+"match": "Le Havre AC - Toulouse",
+"kickoff": 1797699600.0,
+"at": 1797664498.0998409,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Le Havre AC",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Toulouse",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Arkema Première Ligue (YouTube)"
+],
+"sources": [
+"https://fff.fr/article/18002-les-resultats-du-week-end.html",
+"https://matchs.tv/jour/19-decembre/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401888023",
+"match": "Lens - Paris FC",
+"kickoff": 1797699600.0,
+"at": 1797664498.0998409,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Lens",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Paris FC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Arkema Première Ligue (YouTube)"
+],
+"sources": [
+"https://fff.fr/article/18002-les-resultats-du-week-end.html",
+"https://matchs.tv/jour/19-decembre/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
