@@ -1,6 +1,6 @@
 {
 "day": "20261219",
-"made": 1797664498.0998409,
+"made": 1797664517.7231286,
 "rec": [
 {
 "match_id": "401888217",
@@ -2175,110 +2175,185 @@
 "match_id": "401937572",
 "match": "Chateaubrian - Brest",
 "kickoff": 1797699600.0,
-"at": 1797664169.411746,
+"at": 1797664517.7231286,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Chateaubrian",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Brest",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32e de finale de Coupe de France : Châteaubriant (National 1) reçoit Brest (Ligue 1)."
+],
+"sources": [
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports 3"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401937576",
 "match": "Lannion - Le Mans",
 "kickoff": 1797699600.0,
-"at": 1797664169.411746,
+"at": 1797664517.7231286,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Lannion",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Le Mans",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32e de finale de Coupe de France : Lannion (National 2) reçoit Le Mans (Ligue 1)."
+],
+"sources": [
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401937582",
 "match": "Racing CF - Le Havre AC",
 "kickoff": 1797699600.0,
-"at": 1797664169.411746,
+"at": 1797664517.7231286,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Racing CF",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Le Havre AC",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32e de finale de Coupe de France : Racing Club de France (National 1) reçoit Le Havre (Ligue 1)."
+],
+"sources": [
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401937560",
 "match": "Jarez - Troyes",
 "kickoff": 1797699600.0,
-"at": 1797664169.411746,
+"at": 1797664517.7231286,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Jarez",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Troyes",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32e de finale de Coupe de France : Saint-Paul-en-Jarez (Régional 3), le club le plus modeste encore en lice, reçoit Troyes (Ligue 1)."
+],
+"sources": [
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401937564",
 "match": "Cosnoise - Auxerre",
 "kickoff": 1797699600.0,
-"at": 1797664169.411746,
+"at": 1797664517.7231286,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Cosnoise",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Auxerre",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"32e de finale de Coupe de France : Union Cosnoise (Régional 1) reçoit Auxerre (Ligue 1)."
+],
+"sources": [
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports Max"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-le-programme-tv-foot-du-jour-19-12-2026-549659.html",
+"https://news.footeo.com/2026/12/19/coupe-de-france-le-programme-tv-et-les-multiplex-du-samedi-19-decembre-20510"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -5101,6 +5176,74 @@
 },
 "a": {
 "team": "Paris FC",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Arkema Première Ligue (YouTube)"
+],
+"sources": [
+"https://fff.fr/article/18002-les-resultats-du-week-end.html",
+"https://matchs.tv/jour/19-decembre/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401885689",
+"match": "Nantes - Saint-Malo",
+"kickoff": 1797699600.0,
+"at": 1797664517.7231286,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nantes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Saint-Malo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Arkema Première Ligue (YouTube)"
+],
+"sources": [
+"https://fff.fr/article/18002-les-resultats-du-week-end.html",
+"https://matchs.tv/jour/19-decembre/"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401885594",
+"match": "Strasbourg - PSG",
+"kickoff": 1797699600.0,
+"at": 1797664517.7231286,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Strasbourg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "PSG",
 "out": [],
 "changes": null
 }
