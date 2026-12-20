@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797750699.2684135,
+"made": 1797750764.8337,
 "rec": [
 {
 "match_id": "401888362",
@@ -783,90 +783,91 @@
 "match_id": "401875118",
 "match": "Venezia - Monza",
 "kickoff": 1797775200.0,
-"at": 1797750601.252603,
+"at": 1797750764.8337,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Venezia",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Monza",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.calciomercato.com/notizie/venezia-monza-dove-vederla-in-tv-e-streaming-canale-orario-formazioni/blt4018e27351714188",
+"https://www.calcioefinanza.it/2026/12/20/dove-vedere-venezia-monza-in-tv-e-streaming-gratis-orario-e-diretta/"
 ],
 "other": [
 {
 "country": "Italy",
-"ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
+"ch": "DAZN 1"
 },
 {
 "country": "Italy",
 "ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401884697",
 "match": "Freiburg - Stuttgart",
 "kickoff": 1797777000.0,
-"at": 1797750601.252603,
+"at": 1797750764.8337,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Freiburg",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Stuttgart",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports"
+"fr": [],
+"sources": [
+"https://www.dazn.com/de-DE/news/fussball/dazn-oder-sky-wo-laeuft-sc-freiburg-vfb-stuttgart-live-bundesliga/ccmt14834gox1cowdu3kf9gyd",
+"https://www.goal.com/de/meldungen/wer-zeigt-uebertraegt-sc-freiburg-vs-vfb-stuttgart-heute-live-im-tv-und-livestream/bltcdc6e2b6cf7e7f50"
 ],
 "other": [
 {
 "country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
+"ch": "DAZN 1"
 },
 {
 "country": "Germany",
-"ch": "DAZN (Konferenz)"
-},
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga"
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "187618",
 "match": "Joanna Garland - Ekaterina Alexandrova",
 "kickoff": 1797777000.0,
-"at": 1797750601.252603,
+"at": 1797750764.8337,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -876,18 +877,20 @@
 "fr": [
 "WTA Unlocked / 125Live (2 courts)"
 ],
-"other": [],
 "sources": [
-"https://www.wtatennis.com/where-to-watch-tennis"
+"https://www.universtennis.com/2026/12/09/wta-125-limoges-2026-programme-diffusion/",
+"https://www.wtatennis.com/tournaments/1072/limoges-125/2026/scores/LS014"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:fsJYRZQi",
 "match": "Drayton J. - de Graaf J.",
 "kickoff": 1797777600.0,
-"at": 1797750601.252603,
+"at": 1797750764.8337,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -897,25 +900,20 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://pleinebull.fr/blogs/actualites/championnat-du-monde-flechettes-pdc",
+"https://treblelab.fr/flechettes-tele-ou-regarder-france/",
+"https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-day-two-predictions-betting-tips-acca-order-of-play-and-tv-time-for-saturday-december-12/235992"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
@@ -3492,6 +3490,159 @@
 }
 ],
 "comp": false,
+"match": true
+}
+},
+{
+"match_id": "401902840",
+"match": "Liverpool  - C Palace",
+"kickoff": 1797775200.0,
+"at": 1797750764.8337,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Liverpool ",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "C Palace",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/wsl-on-tv.html",
+"https://livefooty.tv/competitions/womens/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401902838",
+"match": "West Ham  - Birmingham",
+"kickoff": 1797775200.0,
+"at": 1797750764.8337,
+"src": "actu",
+"sides": {
+"h": {
+"team": "West Ham ",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Birmingham",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/wsl-on-tv.html",
+"https://livefooty.tv/competitions/womens/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401902842",
+"match": "Man Utd - Spurs",
+"kickoff": 1797777000.0,
+"at": 1797750764.8337,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Man Utd",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Spurs",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/wsl-on-tv.html",
+"https://livefooty.tv/competitions/womens/"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Mix"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878304",
+"match": "Rangers - Hearts",
+"kickoff": 1797777000.0,
+"at": 1797750764.8337,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Rangers",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hearts",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.beloud.com/news/153263044",
+"https://britbrief.co.uk/sports/football/rangers-vs-hearts-tv-stream-and-kick-off-for-premiership-clash.html"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Football"
+},
+{
+"country": "United Kingdom",
+"ch": "Sky Go / NOW (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
 "match": true
 }
 }
