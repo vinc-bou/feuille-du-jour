@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797779547.6933153,
+"made": 1797779560.2396195,
 "rec": [
 {
 "match_id": "401888362",
@@ -2501,114 +2501,27 @@
 "match_id": "2026020584",
 "match": "Avalanche - Kraken",
 "kickoff": 1797814800.0,
-"at": 1797779547.6933153,
+"at": 1797779560.2396195,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.directv.com/insider/seattle-kraken-vs-colorado-avalanche/",
+"https://www.sportsmediawatch.com/tv-schedules/nhl-tv-schedule/colorado-avalanche/"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-},
-{
-"country": "United States",
-"ch": "ESPN+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Disney+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Hulu (streaming)"
-},
-{
-"country": "Canada",
-"ch": "SN+"
-},
-{
-"country": "United States",
-"ch": "Mammoth+ (streaming)"
+"ch": "Prime Video (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
