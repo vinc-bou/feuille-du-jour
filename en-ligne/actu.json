@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797750601.252603,
+"made": 1797750656.0451677,
 "rec": [
 {
 "match_id": "401888362",
@@ -296,25 +296,29 @@
 "match_id": "fs14:jZcWRYmR",
 "match": "Dekker C. - White I.",
 "kickoff": 1797770400.0,
-"at": 1797750601.252603,
+"at": 1797750656.0451677,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
+"fr": [
+"La Chaîne L'Équipe"
+],
 "sources": [
+"https://pleinebull.fr/blogs/actualites/championnat-du-monde-flechettes-pdc",
+"https://treblelab.fr/flechettes-tele-ou-regarder-france/",
 "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
 "https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-day-two-predictions-betting-tips-acca-order-of-play-and-tv-time-for-saturday-december-12/235992"
 ],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 }
 ],
-"comp": true,
 "match": true
 }
 },
@@ -347,301 +351,180 @@
 "match_id": "401882759",
 "match": "Rayo - Málaga",
 "kickoff": 1797771600.0,
-"at": 1797750601.252603,
+"at": 1797750656.0451677,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Rayo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Málaga",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"Disney+"
+"fr": [],
+"sources": [
+"https://www.elespanol.com/malaga/deporte/malaga-c-f/20261219/rayo-vallecano-vs-malaga-cf-primera-division-fecha-horario-ver-seguir-partido-online/1003744501156_0.html",
+"https://www.fvscore.com/es/futbol-en-tv/partido/rayo-vallecano-malaga-863427"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
+"ch": "DAZN LaLiga"
 },
 {
 "country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:6JysCKZI",
 "match": "Zhou Y. - Wu Y.",
 "kickoff": 1797771600.0,
-"at": 1797750601.252603,
+"at": 1797750656.0451677,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"Eurosport",
-"Eurosport 1"
+"fr": [],
+"sources": [
+"https://www.snooker.org/res/index.asp?event=2756",
+"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2026/scottish-open-live-zhou-yuelong-and-pang-junxu-meet-in-first-semi-final-john-higgins-takes-on-wu-yize-later_lci50032576/liveevent.shtml"
 ],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "TNT Sports"
-},
-{
-"country": "United Kingdom",
-"ch": "TNT Sports sur HBO Max (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "WST Play (streaming)"
-},
-{
-"country": "United Kingdom",
-"ch": "HBO Max (streaming)"
 }
 ],
-"sources": [
-"https://www.tntsports.co.uk/snooker/chris-wakelin-defending-champion-how-to-watch-prize-money-schedule-final-tournament-of-year-stephen-hendry-trophy_sto23363848/story.shtml",
-"https://whichchannel.co.uk/snooker/2026-27/scottish-open/",
-"https://www.tvguide.co.uk/schedule/001a67a1-4d9b-51fe-9ab7-4edfffa5735e/live-snooker-home-nations-series-scottish-open",
-"https://www.tntsports.co.uk/snooker/betvictor-scottish-open/2025-2026/scores-schedule-results-prize-money-chris-wakelin-edinburgh-tournament_sto23362482/story.shtml",
-"https://scottishopensnooker2026.co.uk/schedule/",
-"https://tv-sports.fr/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "2026020577",
 "match": "Blackhawks - Senators",
 "kickoff": 1797771600.0,
-"at": 1797750601.252603,
+"at": 1797750656.0451677,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://sports.yahoo.com/nhl/articles/blackhawks-vs-senators-global-series-114924079.html",
+"https://www.channeltonight.com/guides/nhl-global-series-germany-2026"
 ],
 "other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
 {
 "country": "United States",
 "ch": "NHL Network"
 },
 {
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-},
-{
 "country": "United States",
 "ch": "ESPN+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Disney+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Hulu (streaming)"
-},
-{
-"country": "Canada",
-"ch": "SN+"
-},
-{
-"country": "United States",
-"ch": "Mammoth+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401875509",
 "match": "Feyenoord - FC Twente",
 "kickoff": 1797773400.0,
-"at": 1797750601.252603,
+"at": 1797750656.0451677,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Feyenoord",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Twente",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/feyenoord-fc-twente-20-12-2026",
+"https://www.ziggo.nl/entertainment/sport/voetbal/fc-twente"
 ],
 "other": [
 {
 "country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
 "ch": "ESPN 1"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 2"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401875504",
 "match": "Cambuur - FC Groningen",
 "kickoff": 1797773400.0,
-"at": 1797750601.252603,
+"at": 1797750656.0451677,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Cambuur",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Groningen",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.livesoccertv.com/schedules/2026-12-20/",
+"https://www.ziggo.nl/entertainment/sport/voetbal/fc-groningen"
 ],
 "other": [
 {
 "country": "Netherlands",
 "ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 2"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:CSnm7iZh",
 "match": "Gilding A. - Muramatsu H.",
 "kickoff": 1797774000.0,
-"at": 1797750601.252603,
+"at": 1797750656.0451677,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -651,47 +534,58 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://pleinebull.fr/blogs/actualites/championnat-du-monde-flechettes-pdc",
+"https://treblelab.fr/flechettes-tele-ou-regarder-france/",
+"https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-day-two-predictions-betting-tips-acca-order-of-play-and-tv-time-for-saturday-december-12/235992"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "401937566",
 "match": "Castanet - Marseille",
 "kickoff": 1797774300.0,
-"at": 1797750601.252603,
+"at": 1797750656.0451677,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Castanet",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Marseille",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
+"France 3",
+"beIN Sports 1",
+"france.tv (streaming)",
+"beIN SPORTS CONNECT (streaming)"
 ],
-"other": [],
 "sources": [
+"https://www.francetvpro.fr/contenu-de-presse/79625123",
 "https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://www.livesoccertv.com/schedules/2026-12-20/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3387,6 +3281,48 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401888214",
+"match": "Samsunspor - Gaziantep",
+"kickoff": 1797771600.0,
+"at": 1797750656.0451677,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Samsunspor",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Gaziantep",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.gaziantepinhabercisi.com/haber/29361842/20-aralik-pazar-gunun-maclari-samsunspor-gaziantep-fk-saat-kacta-hangi-kanalda-iste-dev-mac-programi",
+"https://www.haber61.net/spor/samsunspor-gaziantep-fk-maci-ne-zaman-saat-kacta-hangi-kanalda/653235"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+},
+{
+"country": "Turkey",
+"ch": "TOD / beIN CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 }
 ]
