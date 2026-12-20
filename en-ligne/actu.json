@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797779365.4459064,
+"made": 1797779426.9730575,
 "rec": [
 {
 "match_id": "401888362",
@@ -1604,7 +1604,7 @@
 "match_id": "fs14:EPnJfkn9",
 "match": "Doets K. - Scutt C.",
 "kickoff": 1797794100.0,
-"at": 1797779365.4459064,
+"at": 1797779426.9730575,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1616,9 +1616,17 @@
 ],
 "sources": [
 "https://dicodusport.fr/blog/championnats-du-monde-flechettes-2027-programme-tableau-resultats-en-direct/",
-"https://www.eurosport.fr/flechettes/"
+"https://www.eurosport.fr/flechettes/",
+"https://www.sportinglife.com/darts/news/world-darts-thursday-tips/236085",
+"https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title"
 ],
 "comp": true,
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Darts"
+}
+],
 "match": true
 }
 },
@@ -1782,7 +1790,7 @@
 "match_id": "fs14:4dKp3RMP",
 "match": "Greaves B. - Clemens G.",
 "kickoff": 1797797700.0,
-"at": 1797779365.4459064,
+"at": 1797779426.9730575,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1792,32 +1800,27 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://dicodusport.fr/blog/championnats-du-monde-flechettes-2027-programme-tableau-resultats-en-direct/",
+"https://www.eurosport.fr/flechettes/",
+"https://www.sportinglife.com/darts/news/world-darts-thursday-tips/236085",
+"https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "401910150",
 "match": "Toronto Raptors - Houston Rockets",
 "kickoff": 1797798600.0,
-"at": 1797750601.252603,
+"at": 1797779426.9730575,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1880,7 +1883,7 @@
 "match_id": "401910151",
 "match": "Memphis Grizzlies - Phoenix Suns",
 "kickoff": 1797800400.0,
-"at": 1797750601.252603,
+"at": 1797779426.9730575,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1943,7 +1946,7 @@
 "match_id": "fs14:2NpvTP4F",
 "match": "Littler L. - Sevada A.",
 "kickoff": 1797801300.0,
-"at": 1797750601.252603,
+"at": 1797779426.9730575,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1953,25 +1956,20 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://dicodusport.fr/blog/championnats-du-monde-flechettes-2027-programme-tableau-resultats-en-direct/",
+"https://www.eurosport.fr/flechettes/",
+"https://www.sportinglife.com/darts/news/world-darts-thursday-tips/236085",
+"https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
@@ -3983,7 +3981,7 @@
 "match_id": "usf:nfl:401873135",
 "match": "Arizona Cardinals - New York Jets",
 "kickoff": 1797800700.0,
-"at": 1797750918.2027185,
+"at": 1797779426.9730575,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4016,7 +4014,7 @@
 "match_id": "usf:nfl:401873137",
 "match": "Las Vegas Raiders - Denver Broncos",
 "kickoff": 1797801900.0,
-"at": 1797750918.2027185,
+"at": 1797779426.9730575,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4049,7 +4047,7 @@
 "match_id": "usf:nfl:401873136",
 "match": "Los Angeles Rams - Dallas Cowboys",
 "kickoff": 1797801900.0,
-"at": 1797750918.2027185,
+"at": 1797779426.9730575,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4109,6 +4107,47 @@
 "https://www.dazn.com/fr-BE/l/nfl-game-pass"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401885359",
+"match": "Santa Clara - Vitória ",
+"kickoff": 1797798600.0,
+"at": 1797779426.9730575,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Santa Clara",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Vitória ",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [
+"Vitória SC a un nouvel entraîneur (Álvaro Pacheco, débuts victorieux)."
+],
+"sources": [
+"https://maisguimaraes.pt/vitoria-procura-dar-sequencia-a-estreia-vitoriosa-de-alvaro-pacheco/"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sporttv.pt/jogos/mg:sportevent:jvi7yrv7pgnk/santa-clara-vs-vitoria-sc",
+"https://canoticias.pt/15-a-jornada-da-liga-portugal-betclic-jogos-horas-tv-arbitros-e-classificacao/"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 1"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
