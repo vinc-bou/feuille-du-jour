@@ -2276,5 +2276,29 @@
 ],
 "at": 1797606654.7113836,
 "stream_at": 0
+},
+"Foot US · NFL": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+},
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"none": false,
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"at": 1797750918.2027185,
+"stream_at": 1797750918.2027185
 }
 }

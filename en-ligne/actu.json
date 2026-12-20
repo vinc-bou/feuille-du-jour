@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797750867.568962,
+"made": 1797750918.2027185,
 "rec": [
 {
 "match_id": "401888362",
@@ -1406,51 +1406,42 @@
 "match_id": "401878908",
 "match": "Union SG - Club Brugge",
 "kickoff": 1797787800.0,
-"at": 1797750601.252603,
+"at": 1797750918.2027185,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Union SG",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Club Brugge",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.dazn.com/en-US/home/1n4gwbeqk67fl1h72qacqb2vzp/1dooezzqghlebihzkiqeee2k3",
+"https://www.livesoccertv.com/schedules/2026-12-20/"
 ],
 "other": [
 {
 "country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
+"ch": "DAZN"
 },
 {
 "country": "Belgium",
 "ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-},
-{
-"country": "Belgium",
-"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3824,6 +3815,427 @@
 ],
 "comp": false,
 "match": true
+}
+},
+{
+"match_id": "401885365",
+"match": "Estrela - Maritimo",
+"kickoff": 1797789600.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Estrela",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Maritimo",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.sport-flash.com/sports/football/pt/events/liga-portugal-2026-2027/estrela-da-amadora-maritimo",
+"https://www.livesoccertv.com/schedules/2026-12-20/"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873133",
+"match": "Green Bay Packers - Miami Dolphins",
+"kickoff": 1797789600.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873131",
+"match": "Tennessee Titans - Indianapolis Colts",
+"kickoff": 1797789600.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"other": [
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873130",
+"match": "New York Giants - Cleveland Browns",
+"kickoff": 1797789600.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"other": [
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873128",
+"match": "Pittsburgh Steelers - Baltimore Ravens",
+"kickoff": 1797789600.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"other": [
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873134",
+"match": "Tampa Bay Buccaneers - New Orleans Saints",
+"kickoff": 1797789600.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873127",
+"match": "Washington Commanders - Atlanta Falcons",
+"kickoff": 1797789600.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+}
+],
+"comp": true,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873129",
+"match": "Carolina Panthers - Cincinnati Bengals",
+"kickoff": 1797789600.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+},
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"comp": true
+}
+},
+{
+"match_id": "usf:nfl:401873132",
+"match": "Houston Texans - Jacksonville Jaguars",
+"kickoff": 1797789600.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+},
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"comp": true
+}
+},
+{
+"match_id": "usf:nfl:401873135",
+"match": "Arizona Cardinals - New York Jets",
+"kickoff": 1797800700.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+},
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"comp": true
+}
+},
+{
+"match_id": "usf:nfl:401873137",
+"match": "Las Vegas Raiders - Denver Broncos",
+"kickoff": 1797801900.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+},
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"comp": true
+}
+},
+{
+"match_id": "usf:nfl:401873136",
+"match": "Los Angeles Rams - Dallas Cowboys",
+"kickoff": 1797801900.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+},
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"comp": true
+}
+},
+{
+"match_id": "usf:nfl:401873138",
+"match": "Minnesota Vikings - Detroit Lions",
+"kickoff": 1797816000.0,
+"at": 1797750918.2027185,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+},
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"comp": true
 }
 }
 ]
