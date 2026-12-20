@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797750656.0451677,
+"made": 1797750699.2684135,
 "rec": [
 {
 "match_id": "401888362",
@@ -592,132 +592,191 @@
 "match_id": "401937584",
 "match": "Lyon - Nancy",
 "kickoff": 1797774300.0,
-"at": 1797750601.252603,
+"at": 1797750699.2684135,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Lyon",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Nancy",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
+"France 3",
+"beIN Sports",
+"france.tv (streaming)"
 ],
-"other": [],
 "sources": [
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/",
 "https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://www.francetvpro.fr/contenu-de-presse/79625123"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401937599",
 "match": "Paris FC - Sochaux",
 "kickoff": 1797774300.0,
-"at": 1797750601.252603,
+"at": 1797750699.2684135,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Paris FC",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sochaux",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
+"France 3",
+"beIN Sports",
+"france.tv (streaming)"
 ],
-"other": [],
 "sources": [
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/",
 "https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://www.francetvpro.fr/contenu-de-presse/79625123"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401937568",
 "match": "Sablé FC - Rennes",
 "kickoff": 1797774300.0,
-"at": 1797750601.252603,
+"at": 1797750699.2684135,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sablé FC",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Rennes",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
+"France 3",
+"beIN Sports",
+"france.tv (streaming)"
 ],
-"other": [],
 "sources": [
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/",
 "https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://www.francetvpro.fr/contenu-de-presse/79625123"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401937596",
 "match": "Valenciennes - Lille",
 "kickoff": 1797774300.0,
-"at": 1797750601.252603,
+"at": 1797750699.2684135,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Valenciennes",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Lille",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports"
+"France 3",
+"beIN Sports",
+"france.tv (streaming)"
 ],
-"other": [],
 "sources": [
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/",
 "https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://www.francetvpro.fr/contenu-de-presse/79625123"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401874785",
 "match": "Torino - Cagliari",
 "kickoff": 1797775200.0,
-"at": 1797750601.252603,
+"at": 1797750699.2684135,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Torino",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Cagliari",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.virgilio.it/sport/dove-vedere-torino-cagliari-sky-o-dazn-2638280",
+"https://www.juloo.it/sport/torino-cagliari-dove-vederla-20-dicembre-2026/",
+"https://www.calciomercato.com/notizie/torino-cagliari-dove-vederla-in-tv-e-streaming-canale-orario-formazioni/blte58154abbaf5df8a"
 ],
 "other": [
 {
 "country": "Italy",
-"ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
+"ch": "DAZN 1"
 },
 {
 "country": "Italy",
 "ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3322,6 +3381,117 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401878739",
+"match": "Brighton - Ipswich",
+"kickoff": 1797775200.0,
+"at": 1797750699.2684135,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Brighton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Ipswich",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/",
+"https://www.skysports.com/football/aberdeen-vs-celtic/23731"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Premier League"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879198",
+"match": "Nottm Forest - Everton",
+"kickoff": 1797775200.0,
+"at": 1797750699.2684135,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nottm Forest",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Everton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/",
+"https://www.skysports.com/football/aberdeen-vs-celtic/23731"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports Main Event"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878738",
+"match": "Sunderland - C Palace",
+"kickoff": 1797775200.0,
+"at": 1797750699.2684135,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sunderland",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "C Palace",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.live-footballontv.com/",
+"https://www.skysports.com/football/aberdeen-vs-celtic/23731"
+],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "Sky Sports+"
+}
+],
+"comp": false,
 "match": true
 }
 }
