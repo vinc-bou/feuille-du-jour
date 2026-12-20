@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797779466.139747,
+"made": 1797779499.7601728,
 "rec": [
 {
 "match_id": "401888362",
@@ -1820,70 +1820,34 @@
 "match_id": "401910150",
 "match": "Toronto Raptors - Houston Rockets",
 "kickoff": 1797798600.0,
-"at": 1797779466.139747,
+"at": 1797779499.7601728,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/nba-tv-schedule/toronto-raptors/",
+"https://www.sportsmediawatch.com/tv-schedules/nba-tv-schedule/houston-rockets/",
+"https://www.vavel.com/en-us/nba/2026/12/01/1281613-rockets-vs-raptors-live-score-nba.html"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
 "country": "Canada",
 "ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401910151",
 "match": "Memphis Grizzlies - Phoenix Suns",
 "kickoff": 1797800400.0,
-"at": 1797779466.139747,
+"at": 1797779499.7601728,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1976,126 +1940,47 @@
 "match_id": "2026020578",
 "match": "Red Wings - Lightning",
 "kickoff": 1797804000.0,
-"at": 1797779466.139747,
+"at": 1797779499.7601728,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/nhl-tv-schedule/detroit-red-wings/",
+"https://www.nhl.com/de/redwings/tickets/broadcast"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-},
-{
-"country": "United States",
-"ch": "ESPN+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Disney+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Hulu (streaming)"
-},
-{
-"country": "Canada",
-"ch": "SN+"
-},
-{
-"country": "United States",
-"ch": "Mammoth+ (streaming)"
+"ch": "Detroit SportsNet"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "2026020580",
 "match": "Jets - Stars",
 "kickoff": 1797804000.0,
-"at": 1797779466.139747,
+"at": 1797779499.7601728,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Stars Jets NHL December 20 2026 how to watch",
+"Jets Stars 20 décembre 2026 TV",
+"Dallas Stars at Winnipeg Jets broadcast Sportsnet TSN",
+"NHL December 20 2026 ESPN+ Hulu games",
+"Stars vs Jets 12/20/2026 TV channel"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -2230,7 +2115,7 @@
 "match_id": "401910152",
 "match": "Cleveland Cavaliers - Utah Jazz",
 "kickoff": 1797807600.0,
-"at": 1797750601.252603,
+"at": 1797779499.7601728,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2293,7 +2178,7 @@
 "match_id": "401910153",
 "match": "Miami Heat - Sacramento Kings",
 "kickoff": 1797807600.0,
-"at": 1797750601.252603,
+"at": 1797779499.7601728,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2356,12 +2241,21 @@
 "match_id": "2026020579",
 "match": "Sabres - Kings",
 "kickoff": 1797807600.0,
-"at": 1797750601.252603,
+"at": 1797779499.7601728,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Sabres Kings NHL December 20 2026 how to watch",
+"Kings at Sabres 20 décembre 2026 TV",
+"Los Angeles Kings Buffalo Sabres broadcast MSG Spectrum",
+"NHL December 20 2026 ESPN+ games",
+"Sabres Kings 12/20/2026 TV channel"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -2470,7 +2364,7 @@
 "match_id": "401910154",
 "match": "Atlanta Hawks - Oklahoma City Thunder",
 "kickoff": 1797811200.0,
-"at": 1797750601.252603,
+"at": 1797779499.7601728,
 "src": "actu",
 "sides": {},
 "players": {},
