@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797750955.4947743,
+"made": 1797779365.4459064,
 "rec": [
 {
 "match_id": "401888362",
@@ -1520,94 +1520,91 @@
 "match_id": "401884693",
 "match": "Schalke - Gladbach",
 "kickoff": 1797791400.0,
-"at": 1797750601.252603,
+"at": 1797779365.4459064,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Schalke",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Gladbach",
+"out": [],
+"changes": null
+}
+},
 "players": {},
-"notes": [],
-"sources": [],
+"notes": [
+"Aucun absent signalé ; Schallenberg et Vozar sont rétablis, Tanaka a repris l'entraînement."
+],
+"sources": [
+"https://schalketotal.de/2026/12/20/bundesliga-im-tv-und-stream-wer-zeigt-schalke-04-gegen-gladbach-live/"
+],
 "tv": {
-"fr": [
-"beIN Sports"
+"fr": [],
+"sources": [
+"https://schalketotal.de/2026/12/20/bundesliga-im-tv-und-stream-wer-zeigt-schalke-04-gegen-gladbach-live/",
+"https://www.dazn.com/de-DE/news/fussball/sender-bundesliga-sonntag-schalke-borussia-mgladbach-tv-live-stream/1p6qd2qvyu0p41sv27e3r6b6m0"
 ],
 "other": [
 {
 "country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
+"ch": "DAZN 1"
 },
 {
 "country": "Germany",
-"ch": "DAZN (Konferenz)"
-},
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga"
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401875505",
 "match": "PSV - PEC Zwolle",
 "kickoff": 1797793200.0,
-"at": 1797750601.252603,
+"at": 1797779365.4459064,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "PSV",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "PEC Zwolle",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
-"sources": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/psv-eindhoven-pec-zwolle-20-12-2026"
+],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/psv-eindhoven-pec-zwolle-20-12-2026"
 ],
 "other": [
 {
 "country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
 "ch": "ESPN 1"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 2"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:EPnJfkn9",
 "match": "Doets K. - Scutt C.",
 "kickoff": 1797794100.0,
-"at": 1797750601.252603,
+"at": 1797779365.4459064,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1617,202 +1614,175 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
-"other": [
-{
-"country": "United Kingdom",
-"ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-}
-],
 "sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
+"https://dicodusport.fr/blog/championnats-du-monde-flechettes-2027-programme-tableau-resultats-en-direct/",
+"https://www.eurosport.fr/flechettes/"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401874777",
 "match": "Atalanta - Napoli",
 "kickoff": 1797795900.0,
-"at": 1797750601.252603,
+"at": 1797779365.4459064,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Atalanta",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Napoli",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
-"sources": [],
+"sources": [
+"https://www.tomshw.it/offerte/atalanta-vs-napoli-dove-vedere-la-partita-di-serie-a-in-tv-e-streaming"
+],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.tomshw.it/offerte/atalanta-vs-napoli-dove-vedere-la-partita-di-serie-a-in-tv-e-streaming",
+"https://www.sport-flash.com/sports/football/it/events/serie-a-2026-2027/atalanta-ssc-napoli"
 ],
 "other": [
 {
 "country": "Italy",
 "ch": "DAZN"
-},
-{
-"country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app et site)"
-},
-{
-"country": "Italy",
-"ch": "DAZN (app)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401882763",
 "match": "Deportivo - Real Madrid",
 "kickoff": 1797796800.0,
-"at": 1797750601.252603,
+"at": 1797779365.4459064,
 "src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
+"sides": {
+"h": {
+"team": "Deportivo",
+"out": [
+{
+"pn": "José María Giménez",
+"st": "Absent",
+"share": 0,
+"raison": "suspension (cartons)",
+"pos": "D",
+"start": 0.75
+}
+],
+"changes": null
+},
+"a": {
+"team": "Real Madrid",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"José María Giménez": "Absent"
+},
+"notes": [
+"Giménez suspendu côté Deportivo ; le Real doit retrouver plusieurs joueurs ménagés en Coupe du Roi."
+],
+"sources": [
+"https://www.clarosports.com/futbol/laliga/deportivo-la-coruna-vs-real-madrid-en-vivo-horario-alineaciones-y-donde-ver-la-jornada-17-de-laliga-2026/"
+],
 "tv": {
-"fr": [
-"DAZN",
-"Disney+"
+"fr": [],
+"sources": [
+"https://www.compradiccion.com/television/deportivo-real-madrid-se-juega-dazn-este-domingo-estas-a-tiempo-aprovechar-promocion-para-verlo-descuento",
+"https://www.realmadrid.com/es-ES/futbol/partidos/amistosos/toledo-real-madrid-c/11-08-2023"
 ],
 "other": [
-{
-"country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-},
 {
 "country": "Spain",
 "ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401937580",
 "match": "Lens - Reiperts",
 "kickoff": 1797796800.0,
-"at": 1797750601.252603,
+"at": 1797779365.4459064,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Lens",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Reiperts",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
-"sources": [],
+"sources": [
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026"
+],
 "tv": {
 "fr": [
-"beIN Sports"
+"beIN Sports 1"
 ],
-"other": [],
 "sources": [
 "https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html",
-"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/"
+"https://ontourfootball.com/fixtures/reipertswiller-vs-lens-2026-12-20"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401910149",
 "match": "Brooklyn Nets - Washington Wizards",
 "kickoff": 1797796800.0,
-"at": 1797750601.252603,
+"at": 1797779365.4459064,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/nba-tv-schedule/washington-wizards/",
+"https://www.directv.com/sports-info/leagues/nba/teams/washington-wizards-20/schedule"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
+"country": "United States",
+"ch": "YES Network"
 },
 {
 "country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
+"ch": "Monumental Sports Network"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:4dKp3RMP",
 "match": "Greaves B. - Clemens G.",
 "kickoff": 1797797700.0,
-"at": 1797750601.252603,
+"at": 1797779365.4459064,
 "src": "actu",
 "sides": {},
 "players": {},
