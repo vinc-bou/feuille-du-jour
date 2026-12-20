@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797779426.9730575,
+"made": 1797779466.139747,
 "rec": [
 {
 "match_id": "401888362",
@@ -1820,7 +1820,7 @@
 "match_id": "401910150",
 "match": "Toronto Raptors - Houston Rockets",
 "kickoff": 1797798600.0,
-"at": 1797779426.9730575,
+"at": 1797779466.139747,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1883,7 +1883,7 @@
 "match_id": "401910151",
 "match": "Memphis Grizzlies - Phoenix Suns",
 "kickoff": 1797800400.0,
-"at": 1797779426.9730575,
+"at": 1797779466.139747,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1976,7 +1976,7 @@
 "match_id": "2026020578",
 "match": "Red Wings - Lightning",
 "kickoff": 1797804000.0,
-"at": 1797750601.252603,
+"at": 1797779466.139747,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2090,7 +2090,7 @@
 "match_id": "2026020580",
 "match": "Jets - Stars",
 "kickoff": 1797804000.0,
-"at": 1797750601.252603,
+"at": 1797779466.139747,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -2204,35 +2204,26 @@
 "match_id": "fs14:QZCedhuB",
 "match": "Wattimena J. - Evans R.",
 "kickoff": 1797804900.0,
-"at": 1797750601.252603,
+"at": 1797779466.139747,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"La Chaîne L'Équipe"
+"fr": [],
+"sources": [
+"https://www.thestatszone.com/jermaine-wattimena-vs-ricky-evans-preview-prediction-2026-27-pdc-world-darts-championship-second-round-253499",
+"https://www.sportinglife.com/darts/news/world-darts-thursday-tips/236085"
 ],
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
@@ -3981,99 +3972,78 @@
 "match_id": "usf:nfl:401873135",
 "match": "Arizona Cardinals - New York Jets",
 "kickoff": 1797800700.0,
-"at": 1797779426.9730575,
+"at": 1797779466.139747,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NFL Game Pass (DAZN)"
+"fr": [],
+"sources": [
+"https://www.sportsmediawatch.com/nfl-tv-schedule-2020-fox-nbc-cbs-espn-tnf-snf-mnf/",
+"https://www.nfl.com/schedules/2026/by-week/reg-15"
 ],
 "other": [
 {
 "country": "United States",
 "ch": "FOX"
-},
-{
-"country": "United States",
-"ch": "CBS"
 }
 ],
-"sources": [
-"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
-"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
-"https://www.tv-direct.fr/sport-en-direct/nfl/",
-"https://www.dazn.com/fr-BE/l/nfl-game-pass"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "usf:nfl:401873137",
 "match": "Las Vegas Raiders - Denver Broncos",
 "kickoff": 1797801900.0,
-"at": 1797779426.9730575,
+"at": 1797779466.139747,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NFL Game Pass (DAZN)"
+"fr": [],
+"sources": [
+"https://www.sportsmediawatch.com/nfl-tv-schedule-2020-fox-nbc-cbs-espn-tnf-snf-mnf/",
+"https://www.nfl.com/schedules/2026/by-week/reg-15"
 ],
 "other": [
-{
-"country": "United States",
-"ch": "FOX"
-},
 {
 "country": "United States",
 "ch": "CBS"
 }
 ],
-"sources": [
-"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
-"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
-"https://www.tv-direct.fr/sport-en-direct/nfl/",
-"https://www.dazn.com/fr-BE/l/nfl-game-pass"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "usf:nfl:401873136",
 "match": "Los Angeles Rams - Dallas Cowboys",
 "kickoff": 1797801900.0,
-"at": 1797779426.9730575,
+"at": 1797779466.139747,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NFL Game Pass (DAZN)"
+"fr": [],
+"sources": [
+"https://www.sportsmediawatch.com/nfl-tv-schedule-2020-fox-nbc-cbs-espn-tnf-snf-mnf/",
+"https://www.nfl.com/schedules/2026/by-week/reg-15"
 ],
 "other": [
-{
-"country": "United States",
-"ch": "FOX"
-},
 {
 "country": "United States",
 "ch": "CBS"
 }
 ],
-"sources": [
-"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
-"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
-"https://www.tv-direct.fr/sport-en-direct/nfl/",
-"https://www.dazn.com/fr-BE/l/nfl-game-pass"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
