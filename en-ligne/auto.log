@@ -168,3 +168,7 @@
 2026-12-20 00:36:54 Programme public indisponible pour le 20261220 ; analyse avec les sources sportives habituelles.
 2026-12-20 00:36:54 Analyse automatique : lancement (google-chrome).
 2026-12-20 00:37:42 Analyse terminée en 48 s : 92 paris, 92 matchs.
+2026-12-21 00:35:17 Import Winamax du 20261221 impossible : Réponse Winamax sans catalogue de sports (champs : browser, cc, events, notifications, terms). Détail : {"cc": "{'boosters': [{'boosterId': 'BOOSTER-PERMANENT-2025', 'title': 'Combo booster', 'rule': 'var accepted_lines = 0;\\nvar hasNext = false;\\nvar ranges = [\\n  null,\\n  null,\\n  null,\\n  [0.50,1,1.50,2.50,5,10],\\n  [1,2,3,5,10,20],\\n  [2,4,6,10,20,40],\\n  [3,6,9,15,30,60],\\n  [4,8,12,20,40,80],\\n  [5,10,1", "terms": "False", "notifications": "", "browser": "{'mobile': False, 'embed': False}", "events": "bool:0"}
+2026-12-21 00:35:17 Programme public indisponible pour le 20261221 ; analyse avec les sources sportives habituelles.
+2026-12-21 00:35:17 Analyse automatique : lancement (google-chrome).
+2026-12-21 00:35:40 Analyse terminée en 23 s : 45 paris, 45 matchs.
