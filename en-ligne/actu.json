@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797750918.2027185,
+"made": 1797750955.4947743,
 "rec": [
 {
 "match_id": "401888362",
@@ -1448,18 +1448,17 @@
 "match_id": "2026020576",
 "match": "Bruins - Flyers",
 "kickoff": 1797789600.0,
-"at": 1797750601.252603,
+"at": 1797750955.4947743,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.directv.com/insider/philadelphia-flyers-vs-boston-bruins/",
+"https://sports.yahoo.com/nhl/articles/watch-bruins-vs-flyers-today-060001559.html"
 ],
 "other": [
 {
@@ -1467,146 +1466,54 @@
 "ch": "NESN"
 },
 {
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
 "country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-},
-{
-"country": "United States",
-"ch": "ESPN+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Disney+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Hulu (streaming)"
-},
-{
-"country": "Canada",
-"ch": "SN+"
-},
-{
-"country": "United States",
-"ch": "Mammoth+ (streaming)"
+"ch": "ESPN"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401878907",
 "match": "Westerlo - KAA Gent",
 "kickoff": 1797790500.0,
-"at": 1797750601.252603,
+"at": 1797750955.4947743,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Westerlo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "KAA Gent",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://forzaontv.com/nl-be/dit-weekend",
+"https://www.livesoccertv.com/teams/belgium/gent/"
 ],
 "other": [
 {
 "country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
+"ch": "DAZN"
 },
 {
 "country": "Belgium",
 "ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-},
-{
-"country": "Belgium",
-"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -4044,7 +3951,7 @@
 "match_id": "usf:nfl:401873129",
 "match": "Carolina Panthers - Cincinnati Bengals",
 "kickoff": 1797789600.0,
-"at": 1797750918.2027185,
+"at": 1797750955.4947743,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4054,30 +3961,28 @@
 "fr": [
 "NFL Game Pass (DAZN)"
 ],
+"sources": [
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
 "other": [
 {
 "country": "United States",
 "ch": "FOX"
-},
-{
-"country": "United States",
-"ch": "CBS"
 }
 ],
-"sources": [
-"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
-"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
-"https://www.tv-direct.fr/sport-en-direct/nfl/",
-"https://www.dazn.com/fr-BE/l/nfl-game-pass"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "usf:nfl:401873132",
 "match": "Houston Texans - Jacksonville Jaguars",
 "kickoff": 1797789600.0,
-"at": 1797750918.2027185,
+"at": 1797750955.4947743,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -4087,23 +3992,21 @@
 "fr": [
 "NFL Game Pass (DAZN)"
 ],
+"sources": [
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
 "other": [
-{
-"country": "United States",
-"ch": "FOX"
-},
 {
 "country": "United States",
 "ch": "CBS"
 }
 ],
-"sources": [
-"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
-"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
-"https://www.tv-direct.fr/sport-en-direct/nfl/",
-"https://www.dazn.com/fr-BE/l/nfl-game-pass"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
