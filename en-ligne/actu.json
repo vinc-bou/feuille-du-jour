@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797750764.8337,
+"made": 1797750818.363127,
 "rec": [
 {
 "match_id": "401888362",
@@ -920,98 +920,90 @@
 "match_id": "401878909",
 "match": "Sint-Truidense - KV Kortrijk",
 "kickoff": 1797778800.0,
-"at": 1797750601.252603,
+"at": 1797750818.363127,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Sint-Truidense",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "KV Kortrijk",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN"
+"fr": [],
+"sources": [
+"https://www.dazn.com/en-BE/home/1eoqcfkpgm43xx7rwp35smh3d0/ciek3juc5z1agygkdnwc3i6bq",
+"https://www.livesoccertv.com/teams/belgium/sint-truiden/"
 ],
 "other": [
 {
 "country": "Belgium",
-"ch": "DAZN Pro League 1"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Belgium"
-},
-{
-"country": "Belgium",
-"ch": "Proximus Pickx"
+"ch": "DAZN"
 },
 {
 "country": "Belgium",
 "ch": "DAZN (streaming)"
-},
-{
-"country": "Belgium",
-"ch": "DAZN Pro League"
-},
-{
-"country": "Belgium",
-"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
-"https://www.livesoccertv.com/schedules/2026-11-22/",
-"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
-"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
-"https://www.dazn.com/fr-BE/help/articles/16184063399709"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401882764",
 "match": "Celta Vigo - Atlético",
 "kickoff": 1797779700.0,
-"at": 1797750601.252603,
+"at": 1797750818.363127,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Celta Vigo",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Atlético",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"Disney+"
+"fr": [],
+"sources": [
+"https://www.eldebate.com/deportes/futbol/la-liga/20261218/celta-vigo-atletico-madrid-horario-donde-ver-tv-jornada-17-laliga_493352.html",
+"https://www.movistarplus.es/blog/rc-celta-atletico-madrid-jornada-17-donde-ver"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
+"ch": "Movistar Plus+"
 },
 {
 "country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
+"ch": "M+ LaLiga"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:EDvUbyc5",
 "match": "Cullen J. - Williams S.",
 "kickoff": 1797781200.0,
-"at": 1797750601.252603,
+"at": 1797750818.363127,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1021,112 +1013,99 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://pleinebull.fr/blogs/actualites/championnat-du-monde-flechettes-pdc",
+"https://treblelab.fr/flechettes-tele-ou-regarder-france/",
+"https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-day-two-predictions-betting-tips-acca-order-of-play-and-tv-time-for-saturday-december-12/235992"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
-},
-{
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"match": true
 }
 },
 {
 "match_id": "401875507",
 "match": "Go Ahead Eagles - Ajax",
 "kickoff": 1797781500.0,
-"at": 1797750601.252603,
+"at": 1797750818.363127,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Go Ahead Eagles",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Ajax",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/go-ahead-eagles-ajax-20-12-2026",
+"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-go-ahead-eagles-17-01-2026"
 ],
 "other": [
 {
 "country": "Netherlands",
-"ch": "ESPN 3"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN app (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN 1"
-},
-{
-"country": "Netherlands",
 "ch": "ESPN 2"
-},
-{
-"country": "Netherlands",
-"ch": "ESPN"
 }
 ],
-"sources": [
-"https://www.nrmagazine.com/?p=41164",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/ajax-ado-den-haag-22-11-2026",
-"https://www.sport-flash.com/sports/football/nl/events/eredivisie-2026-2027/ajax-ado-den-haag",
-"https://eredivisie.nl/competitie/live/",
-"https://www.vi.nl/nieuws/eredivisie-op-tv-duels-van-feyenoord-en-az-op-espn-1-dit-weekend"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401884694",
 "match": "Union Berlin - Hoffenheim",
 "kickoff": 1797784200.0,
-"at": 1797750601.252603,
+"at": 1797750818.363127,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Union Berlin",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Hoffenheim",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports"
+"fr": [],
+"sources": [
+"https://www.dazn.com/de-DE/news/fussball/union-berlin-tsg-hoffenheim-tv-live-stream-uebertragung-bundesliga/dsoqzwi701gp1kju7f21yerxg",
+"https://www.goal.com/de/meldungen/wer-zeigt-uebertraegt-union-berlin-vs-hoffenheim-heute-live-im-tv-und-livestream/blte511554643d2b547"
 ],
 "other": [
 {
 "country": "Germany",
-"ch": "Sky Sport Bundesliga (Einzelspiel)"
+"ch": "DAZN 1"
 },
 {
 "country": "Germany",
-"ch": "DAZN (Konferenz)"
-},
-{
-"country": "Germany",
-"ch": "Sky Sport Bundesliga"
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
-"https://www.flashscore.fr/actualites/football-bundesliga-bundesliga-2026-27-toutes-les-equipes-matchs-dates-et-diffusions-tv/AHbnP0Dk/",
-"https://www.maxifoot.fr/football/article-65585.htm",
-"https://www.beinsports.com/en-my/football/articles/bundesliga-2025-26-how-to-watch-live-bein-sports",
-"https://www.bundesliga.com/de/bundesliga/news/bundesliga-spiele-im-fernsehen-tv-sender-rtl-dazn-sky-prime-363",
-"https://www.90min.de/bvb-vs-augsburg-ubertragung-heute-live-im-tv-stream-12-12-2026"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -3643,6 +3622,146 @@
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401885361",
+"match": "Nacional - Moreirense",
+"kickoff": 1797780600.0,
+"at": 1797750818.363127,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Nacional",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Moreirense",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://diadejogo.pt/noticias/nacional-moreirense-a-que-horas-onde-ver-2026-12-20",
+"https://canoticias.pt/15-a-jornada-da-liga-portugal-betclic-jogos-horas-tv-arbitros-e-classificacao/"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888215",
+"match": "Besiktas - Caykur Rizespor",
+"kickoff": 1797782400.0,
+"at": 1797750818.363127,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Besiktas",
+"out": [
+{
+"pn": "Leandro Trossard",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "F",
+"start": 0.87
+},
+{
+"pn": "Emmanuel Agbadou",
+"st": "Absent",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.87
+}
+],
+"changes": null
+},
+"a": {
+"team": "Caykur Rizespor",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Leandro Trossard": "Absent",
+"Emmanuel Agbadou": "Absent"
+},
+"notes": [
+"Beşiktaş doit se passer de Trossard et Agbadou, blessés, selon la presse turque."
+],
+"sources": [
+"https://www.gzt.com/spor/besiktas-rizespor-maci-muhtemel-11leri-bjk-rize-mac-kadrosu-vincenzo-italiano-kadrosunu-belirledi-trossard-ve-agbadou-sahada-yok-4291180"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.aspor.com.tr/besiktas/2026/12/20/besiktas-caykur-rizespor-maci-saat-kacta-hangi-kanalda",
+"https://www.ntvspor.net/futbol/galeri-super-lig-besiktas-rizespor-maci-ne-zaman-saat-kacta-hangi-kanalda-muhtemel-11-435107"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+},
+{
+"country": "Turkey",
+"ch": "TOD / beIN CONNECT (streaming)"
+}
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401879204",
+"match": "Arsenal - Man Utd",
+"kickoff": 1797784200.0,
+"at": 1797750818.363127,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Arsenal",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Man Utd",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.ziggo.nl/entertainment/sport/voetbal/premier-league/arsenal-manchester-united-20-12-2026",
+"https://www.livesoccertv.com/schedules/2026-12-20/"
+],
+"other": [
+{
+"country": "Netherlands",
+"ch": "Viaplay"
+}
+],
+"comp": false,
 "match": true
 }
 }
