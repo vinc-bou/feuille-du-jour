@@ -1,6 +1,6 @@
 {
 "day": "20261220",
-"made": 1797750818.363127,
+"made": 1797750867.568962,
 "rec": [
 {
 "match_id": "401888362",
@@ -1112,9 +1112,20 @@
 "match_id": "401937570",
 "match": "Bressuire - Anglet Genets",
 "kickoff": 1797784200.0,
-"at": 1797750601.252603,
+"at": 1797750867.568962,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Bressuire",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Anglet Genets",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1122,21 +1133,32 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/",
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401937578",
 "match": "FC Fleury 91 - Concarneau",
 "kickoff": 1797784200.0,
-"at": 1797750601.252603,
+"at": 1797750867.568962,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "FC Fleury 91",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Concarneau",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1144,21 +1166,32 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/",
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401937583",
 "match": "Saint-Omer - Racing Besan",
 "kickoff": 1797784200.0,
-"at": 1797750601.252603,
+"at": 1797750867.568962,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Saint-Omer",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Racing Besan",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1166,21 +1199,32 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/",
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401937573",
 "match": "Riviera - Monaco",
 "kickoff": 1797784200.0,
-"at": 1797750601.252603,
+"at": 1797750867.568962,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Riviera",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Monaco",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1188,21 +1232,32 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/",
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401937574",
 "match": "US Marseille - Bourg-Peronnas",
 "kickoff": 1797784200.0,
-"at": 1797750601.252603,
+"at": 1797750867.568962,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "US Marseille",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bourg-Peronnas",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -1210,37 +1265,49 @@
 "fr": [
 "beIN Sports"
 ],
-"other": [],
 "sources": [
-"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/",
+"https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026"
 ],
-"comp": true
+"comp": true,
+"match": true
 }
 },
 {
 "match_id": "401875045",
 "match": "Genoa - Udinese",
 "kickoff": 1797786000.0,
-"at": 1797750601.252603,
+"at": 1797750867.568962,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Genoa",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Udinese",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"DAZN (streaming)"
+"fr": [],
+"sources": [
+"https://www.calciomercato.com/notizie/genoa-udinese-dove-vederla-in-tv-e-streaming-canale-orario-formazioni/blte7c1875e40a24f31",
+"https://www.eurosport.it/calcio/serie-a/2026-2027/genoa-udinese-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23365615/story.shtml"
 ],
 "other": [
 {
 "country": "Italy",
-"ch": "DAZN"
+"ch": "DAZN 1"
 },
 {
 "country": "Italy",
-"ch": "DAZN 1 (Sky 214, Zona DAZN)"
+"ch": "Sky Sport Calcio"
 },
 {
 "country": "Italy",
@@ -1248,98 +1315,91 @@
 },
 {
 "country": "Italy",
-"ch": "DAZN (app)"
+"ch": "NOW (streaming)"
 }
 ],
-"sources": [
-"https://www.tv-direct.fr/actualites/serie-a-sur-quelle-chaine-regarder-le-championnat-italien-en-france/",
-"https://www.advanced-television.com/2026/06/25/france-dazn-extends-serie-a-rights/",
-"https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
-"https://www.goal.com/it/notizie/guarda-sassuolo-contro-genoa-in-diretta-oggi-chi-trasmette-la-partita-in-tv-e-in-live-streaming/bltdca9863e73d264b7",
-"https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-"https://fr.themedialeader.com/dazn-prolonge-les-droits-de-la-serie-a-en-france-jusquen-2029/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401882766",
 "match": "Alavés - Elche",
 "kickoff": 1797787800.0,
-"at": 1797750601.252603,
+"at": 1797750867.568962,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Alavés",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Elche",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"Disney+"
+"fr": [],
+"sources": [
+"https://www.eldesmarque.com/futbol/liga-1a-division/20261130/horarios-fechas-tv-jornada-17-laliga-ea-sports_18_020852204.html",
+"https://www.comuniate.com/partido/26/3/17/alaves-elche"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
 "ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401882761",
 "match": "Getafe - Levante",
 "kickoff": 1797787800.0,
-"at": 1797750601.252603,
+"at": 1797750867.568962,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Getafe",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Levante",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"DAZN",
-"Disney+"
+"fr": [],
+"sources": [
+"https://www.eldesmarque.com/futbol/liga-1a-division/20261130/horarios-fechas-tv-jornada-17-laliga-ea-sports_18_020852204.html",
+"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-17a-jornada-de-liga-18-12-2026"
 ],
 "other": [
 {
 "country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
+"ch": "DAZN LaLiga"
 },
 {
 "country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
+"ch": "DAZN (streaming)"
 }
 ],
-"sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -1781,7 +1841,8 @@
 "other": [],
 "sources": [
 "https://www.echosdunet.net/tv/actualites/coupe-de-france-32es-om-france-3-gratuit-bein-sports-15-euros-psg-18-20-decembre-2026",
-"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html"
+"https://www.fff.fr/article/15975-bein-sports-diffuseur-de-la-coupe-de-france-credit-agricole-jusqu-en-2030.html",
+"https://stephanelarue.com/france-3-diffuse-cinq-matchs-de-coupe-de-france-en-clair-dimanche-dont-castanet-om/"
 ],
 "comp": true
 }
