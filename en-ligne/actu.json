@@ -1,6 +1,6 @@
 {
 "day": "20261221",
-"made": 1797837108.0301023,
+"made": 1797837156.211427,
 "rec": [
 {
 "match_id": "fs15:48tAfGHb",
@@ -911,189 +911,85 @@
 "match_id": "401910161",
 "match": "Orlando Magic - Sacramento Kings",
 "kickoff": 1797897600.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.channeltonight.com/nba",
+"https://www.essentiallysports.com/complete-sports-schedule-where-when-and-how-to-watch-your-favorite-sports-event/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
+"country": "United States",
+"ch": "WFTV Channel 9"
 },
 {
 "country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
+"ch": "NBC Sports California"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "2026020587",
 "match": "Flyers - Blue Jackets",
 "kickoff": 1797897600.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-21-2026"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
+"ch": "NBC Sports Philadelphia"
 },
 {
 "country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
+"ch": "CBJHN"
 },
 {
 "country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-},
-{
-"country": "United States",
-"ch": "ESPN+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Disney+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Hulu (streaming)"
-},
-{
-"country": "Canada",
-"ch": "SN+"
-},
-{
-"country": "United States",
-"ch": "Mammoth+ (streaming)"
+"ch": "SN+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020586",
 "match": "Panthers - Blues",
 "kickoff": 1797897600.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Panthers Blues Golden Knights Hurricanes NHL December 21 2026 TV channel",
+"NHL nationally televised games week of December 21 2026",
+"NHL games today December 21 2026 broadcasters",
+"sportbusy NHL schedule December 2026",
+"essentiallysports December 21 complete sports schedule NHL"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1202,537 +1098,270 @@
 "match_id": "401910162",
 "match": "Brooklyn Nets - Portland Trail Blazers",
 "kickoff": 1797899400.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.channeltonight.com/nba",
+"https://ripcityradio.iheart.com/content/2026-12-21-trail-blazers-vs-nets-time-tv-stream-dec-21/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
+"country": "United States",
+"ch": "YES Network"
 },
 {
 "country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
+"ch": "KATU"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401910163",
 "match": "Miami Heat - Chicago Bulls",
 "kickoff": 1797899400.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.channeltonight.com/nba",
+"https://www.essentiallysports.com/complete-sports-schedule-where-when-and-how-to-watch-your-favorite-sports-event/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
 "country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
+"ch": "WPLG Local 10"
 },
 {
 "country": "United States",
 "ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401910164",
 "match": "Minnesota Timberwolves - Phoenix Suns",
 "kickoff": 1797901200.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.channeltonight.com/nba",
+"https://www.essentiallysports.com/complete-sports-schedule-where-when-and-how-to-watch-your-favorite-sports-event/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
+"country": "United States",
+"ch": "KARE 11"
 },
 {
 "country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
+"ch": "Arizona's Family Sports"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401910165",
 "match": "New Orleans Pelicans - Memphis Grizzlies",
 "kickoff": 1797901200.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.channeltonight.com/nba",
+"https://www.essentiallysports.com/complete-sports-schedule-where-when-and-how-to-watch-your-favorite-sports-event/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
 "country": "United States",
-"ch": "NBC Sports Philadelphia"
+"ch": "GCSEN"
 },
 {
 "country": "United States",
 "ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401910166",
 "match": "San Antonio Spurs - Milwaukee Bucks",
 "kickoff": 1797901200.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.channeltonight.com/nba",
+"https://www.essentiallysports.com/complete-sports-schedule-where-when-and-how-to-watch-your-favorite-sports-event/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
 "country": "United States",
-"ch": "NBC Sports Philadelphia"
+"ch": "MY24"
 },
 {
 "country": "United States",
 "ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "usf:nfl:401873139",
 "match": "Kansas City Chiefs - New England Patriots",
 "kickoff": 1797902100.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NFL Game Pass (DAZN)"
+"fr": [],
+"sources": [
+"https://www.patriots.com/news/how-to-watch-and-stream-monday-s-patriots-game-against-the-chiefs-nfl-week-15",
+"https://www.chiefs.com/news/how-to-watch-and-listen-week-15-chiefs-vs-patriots"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "FOX"
+"ch": "ESPN"
 },
 {
 "country": "United States",
-"ch": "CBS"
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN app (streaming)"
 }
 ],
-"sources": [
-"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
-"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
-"https://www.tv-direct.fr/sport-en-direct/nfl/",
-"https://www.dazn.com/fr-BE/l/nfl-game-pass"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020588",
 "match": "Canucks - Mammoth",
 "kickoff": 1797904800.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-21-2026"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
-{
-"country": "United States",
-"ch": "NHL Network"
-},
-{
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
-"country": "United States",
-"ch": "MSG Sports Network"
-},
-{
-"country": "United States",
-"ch": "ESPN+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Disney+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Hulu (streaming)"
-},
-{
-"country": "Canada",
-"ch": "SN+"
+"ch": "Utah16"
 },
 {
 "country": "United States",
 "ch": "Mammoth+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "SN+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401910167",
 "match": "Los Angeles Lakers - Indiana Pacers",
 "kickoff": 1797908400.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.channeltonight.com/nba",
+"https://www.essentiallysports.com/complete-sports-schedule-where-when-and-how-to-watch-your-favorite-sports-event/"
 ],
 "other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
 {
 "country": "United States",
 "ch": "NBA TV"
 },
 {
 "country": "United States",
-"ch": "Altitude Sports"
+"ch": "Spectrum SportsNet"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "2026020589",
 "match": "Golden Knights - Hurricanes",
 "kickoff": 1797908400.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"Panthers Blues Golden Knights Hurricanes NHL December 21 2026 TV channel",
+"NHL nationally televised games week of December 21 2026",
+"NHL games today December 21 2026 broadcasters",
+"sportbusy NHL schedule December 2026",
+"essentiallysports December 21 complete sports schedule NHL"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1841,63 +1470,30 @@
 "match_id": "401910168",
 "match": "LA Clippers - Denver Nuggets",
 "kickoff": 1797910200.0,
-"at": 1797836938.719163,
+"at": 1797837156.211427,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"fr": [],
+"sources": [
+"https://www.channeltonight.com/nba",
+"https://www.essentiallysports.com/complete-sports-schedule-where-when-and-how-to-watch-your-favorite-sports-event/"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
 "country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
+"ch": "ClipperVision"
 },
 {
 "country": "United States",
 "ch": "Altitude Sports"
 }
 ],
-"sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
