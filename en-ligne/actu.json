@@ -1,6 +1,6 @@
 {
 "day": "20261221",
-"made": 1797836938.719163,
+"made": 1797836981.9047794,
 "rec": [
 {
 "match_id": "fs15:48tAfGHb",
@@ -270,15 +270,16 @@
 "match_id": "fs14:j394pmv8",
 "match": "Gawlas A. - Manby C.",
 "kickoff": 1797864000.0,
-"at": 1797836938.719163,
+"at": 1797836981.9047794,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"La Chaîne L'Équipe"
+"fr": [],
+"sources": [
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler"
 ],
 "other": [
 {
@@ -286,32 +287,33 @@
 "ch": "Sky Sports Darts"
 },
 {
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-},
-{
 "country": "United Kingdom",
 "ch": "NOW (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401900900",
 "match": "Al Riyadh - Al Hilal",
 "kickoff": 1797864300.0,
-"at": 1797836938.719163,
+"at": 1797836981.9047794,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Riyadh",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Hilal",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -319,40 +321,36 @@
 "fr": [
 "DAZN"
 ],
+"sources": [
+"https://www.zawya.com/en/press-release/companies-news/roshn-saudi-league-expands-global-reach-with-landmark-international-broadcast-deals-qp86tt39",
+"https://www.goal.com/fr/news/apres-le-retrait-de-canal-la-saudi-pro-league-a-un-nouveau-diffuseur-europeen/blt9d9abdbfbd608ec6",
+"https://www.moroccoworldnews.com/2026/10/344385/europe-wants-fans-to-pay-saudi-football-is-giving-its-matches-away/"
+],
+"comp": true,
 "other": [
 {
 "country": "Saudi Arabia",
 "ch": "Thmanyah (streaming)"
-},
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:8tomNprK",
 "match": "Cross R. - Pietreczko R.",
 "kickoff": 1797867600.0,
-"at": 1797836938.719163,
+"at": 1797836981.9047794,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"La Chaîne L'Équipe"
+"fr": [],
+"sources": [
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler"
 ],
 "other": [
 {
@@ -360,30 +358,20 @@
 "ch": "Sky Sports Darts"
 },
 {
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-},
-{
 "country": "United Kingdom",
 "ch": "NOW (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:nmxc5XVG",
 "match": "Brecel L. - Surety Z.",
 "kickoff": 1797870600.0,
-"at": 1797836938.719163,
+"at": 1797836981.9047794,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -391,6 +379,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -405,17 +396,16 @@
 "ch": "Matchroom Multi Sport YouTube (table 2)"
 }
 ],
-"sources": [
-"https://championshipleaguesnooker.co.uk/watch/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:0Wwk7g14",
 "match": "Wilson G. - Page J.",
 "kickoff": 1797870600.0,
-"at": 1797836938.719163,
+"at": 1797836981.9047794,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -423,6 +413,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -437,19 +430,29 @@
 "ch": "Matchroom Multi Sport YouTube (table 2)"
 }
 ],
-"sources": [
-"https://championshipleaguesnooker.co.uk/watch/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401900903",
 "match": "Al Ittihad - Al Shabab",
 "kickoff": 1797872400.0,
-"at": 1797836938.719163,
+"at": 1797836981.9047794,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Al Ittihad",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Al Shabab",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -457,25 +460,20 @@
 "fr": [
 "DAZN"
 ],
+"sources": [
+"https://www.zawya.com/en/press-release/companies-news/roshn-saudi-league-expands-global-reach-with-landmark-international-broadcast-deals-qp86tt39",
+"https://www.goal.com/fr/news/apres-le-retrait-de-canal-la-saudi-pro-league-a-un-nouveau-diffuseur-europeen/blt9d9abdbfbd608ec6",
+"https://www.moroccoworldnews.com/2026/10/344385/europe-wants-fans-to-pay-saudi-football-is-giving-its-matches-away/"
+],
+"comp": true,
 "other": [
 {
 "country": "Saudi Arabia",
 "ch": "Thmanyah (streaming)"
-},
-{
-"country": "Saudi Arabia",
-"ch": "Thmanyah"
 }
 ],
-"sources": [
-"https://www.saff.com.sa/en/news.php?id=3719",
-"https://www.sportcal.com/media/srmgs-thmanyah-secures-exclusive-saudi-league-rights-until-2031/",
-"https://www.livesoccertv.com/pl/competitions/saudi-arabia/pro-league/",
-"https://www.apwin.com/streams/al-qadsiah-vs-al-fateh-11-12-2026/",
-"https://africasoccer.com/?p=573741",
-"https://www.livesoccertv.com/it/match/al-taawon-vs-neom/8fnqe9"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2033,6 +2031,84 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
+}
+},
+{
+"match_id": "usf:ncaa:401874407",
+"match": "Middle Tennessee Blue Raiders - App State Mountaineers",
+"kickoff": 1797868800.0,
+"at": 1797836981.9047794,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://sportsbrackets.net/2026/12/08/myrtle-beach-bowl-2026-app-state-vs-middle-tennessee/",
+"https://legionreport.com/myrtle-beach-bowl/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401888220",
+"match": "Trabzonspor - Kocaelispor",
+"kickoff": 1797872400.0,
+"at": 1797836981.9047794,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Trabzonspor",
+"out": [
+{
+"pn": "Fabinho",
+"st": "Absent",
+"share": 0,
+"raison": "suspension (carton jaune)",
+"pos": "M",
+"start": 0.87
+}
+],
+"changes": null
+},
+"a": {
+"team": "Kocaelispor",
+"out": [],
+"changes": null
+}
+},
+"players": {
+"Fabinho": "Absent"
+},
+"notes": [
+"Trabzonspor sans Fabinho, suspendu, pour la réception de Kocaelispor."
+],
+"sources": [
+"https://www.cagdaskocaeli.com.tr/haber/29365786/trabzonspor-kocaelispor-maci-saat-kacta-hangi-kanalda-21-aralik-2026"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.milligazete.com.tr/trabzonspor-kocaelispor-hangi-kanalda-yayinlanacak-bein-sports-1-digiturk-numarasi",
+"https://www.cagdaskocaeli.com.tr/haber/29365786/trabzonspor-kocaelispor-maci-saat-kacta-hangi-kanalda-21-aralik-2026"
+],
+"other": [
+{
+"country": "Turkey",
+"ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
