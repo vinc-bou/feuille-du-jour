@@ -2114,6 +2114,10 @@
 {
 "country": "Belgium",
 "ch": "VTM GO (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "NOW (streaming)"
 }
 ],
 "none": false,
@@ -2126,7 +2130,7 @@
 "https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
 ],
 "at": 1796973410.7660732,
-"stream_at": 1797607009.6660073
+"stream_at": 1797836938.719163
 },
 "Championship": {
 "fr": [],
@@ -2300,5 +2304,28 @@
 ],
 "at": 1797750918.2027185,
 "stream_at": 1797779560.2396195
+},
+"Snooker · Championship League": {
+"fr": [],
+"other": [
+{
+"country": "United Kingdom",
+"ch": "WNT TV"
+},
+{
+"country": "United Kingdom",
+"ch": "WNT TV (streaming)"
+},
+{
+"country": "United Kingdom",
+"ch": "Matchroom Multi Sport YouTube (table 2)"
+}
+],
+"none": false,
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
+"at": 1797836938.719163,
+"stream_at": 1797836938.719163
 }
 }
