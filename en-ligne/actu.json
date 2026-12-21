@@ -1,6 +1,6 @@
 {
 "day": "20261221",
-"made": 1797837027.6872835,
+"made": 1797837108.0301023,
 "rec": [
 {
 "match_id": "fs15:48tAfGHb",
@@ -681,9 +681,20 @@
 "match_id": "401882765",
 "match": "Athletic - Betis",
 "kickoff": 1797883200.0,
-"at": 1797836938.719163,
+"at": 1797837108.0301023,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Athletic",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Betis",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
@@ -692,36 +703,19 @@
 "DAZN",
 "Disney+"
 ],
-"other": [
-{
-"country": "Spain",
-"ch": "M+ LaLiga (Movistar)"
-},
-{
-"country": "Spain",
-"ch": "Movistar LaLiga"
-},
-{
-"country": "Spain",
-"ch": "DAZN"
-}
-],
 "sources": [
-"https://www.mediasportif.fr/2026/08/06/dazn-et-disney-deviennent-les-diffuseurs-de-la-liga-en-france-des-la-saison-2026-2027/",
-"https://www.echosdunet.net/tv/sport/football",
-"https://www.flashscore.es/noticias/futbol-laliga-horarios-canales-television-donde-ver-jornada-13-temporada-26-27-real-madrid-barcelona/CdBrsthU/",
-"https://www.comuniate.com/partido/9/13/racing-de-santander-real-sociedad",
-"https://www.cbnews.fr/node/102623",
-"https://www.sport-flash.com/sports/football/fr/events/laliga-2026-2027/real-madrid-deportivo-alaves"
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-21-12-2026-549878.html",
+"https://www.programmefoot.com/aujourdhui"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "fs14:GxVIraBd",
 "match": "Hunt J. - Self A.",
 "kickoff": 1797884100.0,
-"at": 1797836938.719163,
+"at": 1797837108.0301023,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -731,36 +725,31 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://www.flashscore.fr/actualites/flechettes-championnat-du-monde-pdc-tout-ce-qu-il-faut-savoir-sur-le-championnat-du-monde-pdc-2026-littler-peut-il-vraiment-le-perdre/6kaEBTUp/",
+"https://tv-sports.fr/lundi-21-decembre-2026",
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 },
 {
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-},
-{
 "country": "United Kingdom",
 "ch": "NOW (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:n3MKaW74",
 "match": "Humphries L. - Brooks B.",
 "kickoff": 1797887700.0,
-"at": 1797836938.719163,
+"at": 1797837108.0301023,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -770,36 +759,31 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://www.flashscore.fr/actualites/flechettes-championnat-du-monde-pdc-tout-ce-qu-il-faut-savoir-sur-le-championnat-du-monde-pdc-2026-littler-peut-il-vraiment-le-perdre/6kaEBTUp/",
+"https://tv-sports.fr/lundi-21-decembre-2026",
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 },
 {
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-},
-{
 "country": "United Kingdom",
 "ch": "NOW (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:QuzRF2zf",
 "match": "Aspinall N. - Rydz C.",
 "kickoff": 1797891300.0,
-"at": 1797836938.719163,
+"at": 1797837108.0301023,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -809,41 +793,45 @@
 "fr": [
 "La Chaîne L'Équipe"
 ],
+"sources": [
+"https://www.flashscore.fr/actualites/flechettes-championnat-du-monde-pdc-tout-ce-qu-il-faut-savoir-sur-le-championnat-du-monde-pdc-2026-littler-peut-il-vraiment-le-perdre/6kaEBTUp/",
+"https://tv-sports.fr/lundi-21-decembre-2026",
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler"
+],
+"comp": true,
 "other": [
 {
 "country": "United Kingdom",
 "ch": "Sky Sports Darts"
 },
 {
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-},
-{
 "country": "United Kingdom",
 "ch": "NOW (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "401910159",
 "match": "Charlotte Hornets - Philadelphia 76ers",
 "kickoff": 1797897600.0,
-"at": 1797836938.719163,
+"at": 1797837108.0301023,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"introuvable": {
+"recherches": [
+"NBA 21 décembre 2026 programme TV Hornets 76ers beIN Sports Prime Video",
+"NBA nuit du 21 au 22 décembre 2026 Charlotte Philadelphie chaîne TV",
+"Hornets vs 76ers December 21 2026 how to watch TV channel stream",
+"tv-sports.fr programme TV sport lundi 21 décembre 2026",
+"bleublancdunk diffusions NBA 21-22 décembre"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -901,7 +889,7 @@
 "match_id": "401910160",
 "match": "Cleveland Cavaliers - New York Knicks",
 "kickoff": 1797897600.0,
-"at": 1797836938.719163,
+"at": 1797837108.0301023,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -909,55 +897,14 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
-],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-}
+"beIN Sports"
 ],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://bleublancdunk.com/diffusions",
+"https://tv-sports.fr/lundi-21-decembre-2026"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
@@ -2089,6 +2036,77 @@
 "country": "United States",
 "ch": "ESPN"
 }
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879202",
+"match": "Chelsea - Aston Villa",
+"kickoff": 1797883200.0,
+"at": 1797837108.0301023,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Chelsea",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Aston Villa",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Foot",
+"myCANAL (streaming)"
+],
+"sources": [
+"https://www.programmefoot.com/competition/angleterre/premier-league/chelsea-vs-aston-villa",
+"https://tv-sports.fr/lundi-21-decembre-2026",
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-21-12-2026-549878.html",
+"https://www.mediaterranee.com/2072026-chelsea-recoit-aston-villa-lundi-soir-21-h-sur-canal-foot.html",
+"https://news.footeo.com/2026/12/21/chelsea-aston-villa-a-quelle-heure-et-sur-quelle-chaine-voir-le-match-de-premier-league-20724"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401885362",
+"match": "FC Famalicao - FC Porto",
+"kickoff": 1797885900.0,
+"at": 1797837108.0301023,
+"src": "actu",
+"sides": {
+"h": {
+"team": "FC Famalicao",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "FC Porto",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports MAX 4"
+],
+"sources": [
+"https://madeinfoot.ouest-france.fr/infos/article-match-ce-soir-a-quelle-heure-et-sur-quelle-chaine-voir-les-matchs-de-foot-du-jour-21-12-2026-549878.html",
+"https://www.programmefoot.com/aujourdhui"
 ],
 "comp": false,
 "match": true
