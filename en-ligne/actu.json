@@ -1,6 +1,6 @@
 {
 "day": "20261221",
-"made": 1797836981.9047794,
+"made": 1797837027.6872835,
 "rec": [
 {
 "match_id": "fs15:48tAfGHb",
@@ -480,7 +480,7 @@
 "match_id": "fs15:jqRzbkOj",
 "match": "Brecel L. - Wells D.",
 "kickoff": 1797876000.0,
-"at": 1797836938.719163,
+"at": 1797837027.6872835,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -488,6 +488,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -502,17 +505,16 @@
 "ch": "Matchroom Multi Sport YouTube (table 2)"
 }
 ],
-"sources": [
-"https://championshipleaguesnooker.co.uk/watch/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:fDu53B0T",
 "match": "Vafaei H. - Moody S.",
 "kickoff": 1797876000.0,
-"at": 1797836938.719163,
+"at": 1797837027.6872835,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -520,6 +522,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -534,139 +539,60 @@
 "ch": "Matchroom Multi Sport YouTube (table 2)"
 }
 ],
-"sources": [
-"https://championshipleaguesnooker.co.uk/watch/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "2026020585",
 "match": "Maple Leafs - Capitals",
 "kickoff": 1797879600.0,
-"at": 1797836938.719163,
+"at": 1797837027.6872835,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NHL.TV sur DAZN (streaming)",
-"DAZN (NHL.TV)",
-"DAZN (NHL.TV, streaming)",
-"NHL.TV sur DAZN"
+"fr": [],
+"sources": [
+"https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-21-2026",
+"https://insidetherink.com/stats/nhl/games/2026-12-21-capitals-at-maple-leafs-2026020585/"
 ],
 "other": [
-{
-"country": "United States",
-"ch": "NESN"
-},
-{
-"country": "USA",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "MSG Networks"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-},
-{
-"country": "United States",
-"ch": "NBC Sports California"
-},
-{
-"country": "United States",
-"ch": "NHL Power Play sur ESPN+"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "Wild+"
-},
 {
 "country": "United States",
 "ch": "NHL Network"
 },
 {
-"country": "Canada",
-"ch": "TSN4"
-},
-{
-"country": "Canada",
-"ch": "TVAS"
-},
-{
-"country": "Canada",
-"ch": "RDS"
-},
-{
-"country": "Canada",
-"ch": "TSN5"
-},
-{
-"country": "Canada",
-"ch": "SN"
-},
-{
-"country": "Canada",
-"ch": "SN1"
-},
-{
 "country": "United States",
-"ch": "MSG Sports Network"
+"ch": "MNMT"
 },
 {
 "country": "United States",
 "ch": "ESPN+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Disney+ (streaming)"
-},
-{
-"country": "United States",
-"ch": "Hulu (streaming)"
-},
-{
-"country": "Canada",
-"ch": "SN+"
-},
-{
-"country": "United States",
-"ch": "Mammoth+ (streaming)"
 }
 ],
-"sources": [
-"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
-"https://www.nhl.com/bruins/team/broadcast-schedule",
-"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
-"https://www.nhl.com/info/where-to-watch-by-country",
-"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
-"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
-],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:Cn5ZJQHj",
 "match": "Schindler M. - Sedlacek K.",
 "kickoff": 1797880500.0,
-"at": 1797836938.719163,
+"at": 1797837027.6872835,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"La Chaîne L'Équipe"
+"fr": [],
+"sources": [
+"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler"
 ],
 "other": [
 {
@@ -674,30 +600,20 @@
 "ch": "Sky Sports Darts"
 },
 {
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-},
-{
 "country": "United Kingdom",
 "ch": "NOW (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:OnMUJWpA",
 "match": "Page J. - Wells D.",
 "kickoff": 1797881400.0,
-"at": 1797836938.719163,
+"at": 1797837027.6872835,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -705,6 +621,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -719,17 +638,16 @@
 "ch": "Matchroom Multi Sport YouTube (table 2)"
 }
 ],
-"sources": [
-"https://championshipleaguesnooker.co.uk/watch/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:IkJMLhGc",
 "match": "Wilson G. - Surety Z.",
 "kickoff": 1797881400.0,
-"at": 1797836938.719163,
+"at": 1797837027.6872835,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -737,6 +655,9 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
 "other": [
 {
 "country": "United Kingdom",
@@ -751,10 +672,9 @@
 "ch": "Matchroom Multi Sport YouTube (table 2)"
 }
 ],
-"sources": [
-"https://championshipleaguesnooker.co.uk/watch/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2105,6 +2025,69 @@
 {
 "country": "Turkey",
 "ch": "beIN Sports 1"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885360",
+"match": "Rio Ave - Benfica",
+"kickoff": 1797878700.0,
+"at": 1797837027.6872835,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Rio Ave",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Benfica",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.record.pt/casas-de-apostas/onde-ver/onde-ver-rio-ave-vs-sl-benfica-21-12-2026/",
+"https://diadejogo.pt/noticias/rio-ave-benfica-a-que-horas-onde-ver-2026-12-21"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 2"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:ncaa:401874408",
+"match": "Texas State Bobcats - Western Michigan Broncos",
+"kickoff": 1797881400.0,
+"at": 1797837027.6872835,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://sportsbrackets.net/2026/12/08/famous-idaho-potato-bowl-2026-western-michigan-vs-texas-state/",
+"https://legionreport.com/famous-idaho-potato-bowl/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN"
 }
 ],
 "comp": false,
