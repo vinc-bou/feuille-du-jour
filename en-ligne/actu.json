@@ -1,6 +1,6 @@
 {
 "day": "20261222",
-"made": 1797923544.5687003,
+"made": 1797923552.1569805,
 "rec": [
 {
 "match_id": "fs15:SrB8Clwp",
@@ -1127,7 +1127,7 @@
 "match_id": "401910171",
 "match": "Golden State Warriors - Dallas Mavericks",
 "kickoff": 1797996600.0,
-"at": 1797923344.8274155,
+"at": 1797923552.1569805,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -1135,55 +1135,15 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
 "NBA League Pass (streaming, via Prime Video Channels)"
 ],
-"other": [
-{
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
-},
-{
-"country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
-}
-],
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
 "https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.basket-mag.com/nba-league-pass-prix-abonnement-etudiant-france-2027/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
