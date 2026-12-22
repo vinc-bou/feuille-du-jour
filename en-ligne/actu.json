@@ -1,6 +1,6 @@
 {
 "day": "20261222",
-"made": 1797923344.8274155,
+"made": 1797923390.4880884,
 "rec": [
 {
 "match_id": "fs15:SrB8Clwp",
@@ -250,15 +250,17 @@
 "match_id": "fs14:G03Swumd",
 "match": "Noppert D. - Hood J.",
 "kickoff": 1797950400.0,
-"at": 1797923344.8274155,
+"at": 1797923390.4880884,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"La Chaîne L'Équipe"
+"fr": [],
+"sources": [
+"https://www.skysports.com/darts/news/12040/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/"
 ],
 "other": [
 {
@@ -266,34 +268,20 @@
 "ch": "Sky Sports Darts"
 },
 {
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-},
-{
 "country": "United Kingdom",
 "ch": "NOW (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:vsukCuq1",
 "match": "Vafaei H. - Surety Z.",
 "kickoff": 1797953400.0,
-"at": 1797923344.8274155,
+"at": 1797923390.4880884,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -301,43 +289,39 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "WNT TV"
-},
 {
 "country": "United Kingdom",
 "ch": "WNT TV (streaming)"
 },
 {
 "country": "United Kingdom",
-"ch": "Matchroom Multi Sport YouTube (table 2)"
-},
-{
-"country": "United Kingdom",
 "ch": "Matchroom Multi Sport YouTube"
 }
 ],
-"sources": [
-"https://championshipleaguesnooker.co.uk/watch/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:tMiblJR9",
 "match": "Bunting S. - Wenig L.",
 "kickoff": 1797954000.0,
-"at": 1797923344.8274155,
+"at": 1797923390.4880884,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"La Chaîne L'Équipe"
+"fr": [],
+"sources": [
+"https://www.skysports.com/darts/news/12040/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
+"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/"
 ],
 "other": [
 {
@@ -345,34 +329,20 @@
 "ch": "Sky Sports Darts"
 },
 {
-"country": "Belgium",
-"ch": "VTM GO (streaming)"
-},
-{
 "country": "United Kingdom",
 "ch": "NOW (streaming)"
-},
-{
-"country": "Netherlands",
-"ch": "Viaplay (streaming)"
 }
 ],
-"sources": [
-"https://www.flashscore.com/news/pdc-world-darts-championship-2027-schedule-results-and-where-to-watch/C6v56zjB/",
-"https://www.scotsman.com/sport/other-sport/pdc-world-darts-championship-2027-day-one-friday-order-of-play-prize-money-trophy-how-to-watch-as-luke-littler-starts-his-title-defence-9495473",
-"https://dave.sport/news/when-does-world-darts-championship-start/",
-"https://sports.yahoo.com/general/articles/luke-littler-next-match-world-120001358.html",
-"https://www.skysports.com/darts/news/12288/13474781/world-darts-championship-2026-dates-format-how-to-watch-and-favourites-who-can-challenge-luke-littler",
-"https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-night-one-predictions-betting-tips-acca-order-of-play-and-tv-time-for-friday-december-11/235937"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_175",
 "match": "Bahcesehir College Istanbul - Bosna Bh Telecom Sarajevo",
 "kickoff": 1797955200.0,
-"at": 1797923344.8274155,
+"at": 1797923390.4880884,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -382,40 +352,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.euroleaguebasketball.net/euroleague/eltv-help-center",
+"https://www.eurohoops.net/en/euroleague/2008894/euroleague-tv-expands-offering-with-addition-of-domestic-leagues/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:n7rcAJDD",
 "match": "Brecel L. - Page J.",
 "kickoff": 1797957000.0,
-"at": 1797923344.8274155,
+"at": 1797923390.4880884,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -423,35 +373,29 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "WNT TV"
-},
 {
 "country": "United Kingdom",
 "ch": "WNT TV (streaming)"
 },
 {
 "country": "United Kingdom",
-"ch": "Matchroom Multi Sport YouTube (table 2)"
-},
-{
-"country": "United Kingdom",
 "ch": "Matchroom Multi Sport YouTube"
 }
 ],
-"sources": [
-"https://championshipleaguesnooker.co.uk/watch/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs15:CpzqYM5K",
 "match": "Surety Z. - Moody S.",
 "kickoff": 1797957000.0,
-"at": 1797923344.8274155,
+"at": 1797923390.4880884,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -459,121 +403,29 @@
 "sources": [],
 "tv": {
 "fr": [],
+"sources": [
+"https://championshipleaguesnooker.co.uk/watch/"
+],
 "other": [
-{
-"country": "United Kingdom",
-"ch": "WNT TV"
-},
 {
 "country": "United Kingdom",
 "ch": "WNT TV (streaming)"
 },
 {
 "country": "United Kingdom",
-"ch": "Matchroom Multi Sport YouTube (table 2)"
-},
-{
-"country": "United Kingdom",
 "ch": "Matchroom Multi Sport YouTube"
 }
 ],
-"sources": [
-"https://championshipleaguesnooker.co.uk/watch/"
-],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_181",
 "match": "Besiktas Fuzul Istanbul - Fenerbahce Tarfin Istanbul",
 "kickoff": 1797958800.0,
-"at": 1797923344.8274155,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
-],
-"sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
-],
-"comp": true
-}
-},
-{
-"match_id": "U2026_173",
-"match": "Lietkabelis Panevezys - Balkan Botevgrad",
-"kickoff": 1797958800.0,
-"at": 1797923344.8274155,
+"at": 1797923390.4880884,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -583,33 +435,36 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
+"sources": [
+"https://www.euroleaguebasketball.net/euroleague/eltv-help-center",
+"https://www.eurohoops.net/en/euroleague/2008894/euroleague-tv-expands-offering-with-addition-of-domestic-leagues/"
+],
+"comp": true,
+"stream_ok": true,
+"match": true
 }
+},
+{
+"match_id": "U2026_173",
+"match": "Lietkabelis Panevezys - Balkan Botevgrad",
+"kickoff": 1797958800.0,
+"at": 1797923390.4880884,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"EuroLeague TV (streaming)"
 ],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.euroleaguebasketball.net/euroleague/eltv-help-center",
+"https://www.eurohoops.net/en/euroleague/2008894/euroleague-tv-expands-offering-with-addition-of-domestic-leagues/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
