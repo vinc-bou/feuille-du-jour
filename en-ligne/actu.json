@@ -1,6 +1,6 @@
 {
 "day": "20261222",
-"made": 1797923390.4880884,
+"made": 1797923441.2016108,
 "rec": [
 {
 "match_id": "fs15:SrB8Clwp",
@@ -471,7 +471,7 @@
 "match_id": "U2026_171",
 "match": "Neptunas Klaipeda - Buducnost Voli Podgorica",
 "kickoff": 1797958800.0,
-"at": 1797923344.8274155,
+"at": 1797923441.2016108,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -481,40 +481,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.euroleaguebasketball.net/euroleague/eltv-help-center",
+"https://www.eurohoops.net/en/euroleague/2008894/euroleague-tv-expands-offering-with-addition-of-domestic-leagues/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_169",
 "match": "Slask Wroclaw - Niners Chemnitz",
 "kickoff": 1797962400.0,
-"at": 1797923344.8274155,
+"at": 1797923441.2016108,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -524,40 +504,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.euroleaguebasketball.net/euroleague/eltv-help-center",
+"https://www.eurohoops.net/en/euroleague/2008894/euroleague-tv-expands-offering-with-addition-of-domestic-leagues/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_170",
 "match": "Dolomiti Energia Trento - Cosea Jl Bourg-En-Bresse",
 "kickoff": 1797962400.0,
-"at": 1797923344.8274155,
+"at": 1797923441.2016108,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -567,40 +527,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.euroleaguebasketball.net/euroleague/eltv-help-center",
+"https://www.eurohoops.net/en/euroleague/2008894/euroleague-tv-expands-offering-with-addition-of-domestic-leagues/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_162",
 "match": "Aris Thessaloniki - Rostock Seawolves",
 "kickoff": 1797962400.0,
-"at": 1797923344.8274155,
+"at": 1797923441.2016108,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -610,40 +550,20 @@
 "fr": [
 "EuroLeague TV (streaming)"
 ],
-"other": [
-{
-"country": "Turkey",
-"ch": "TRT Spor Yıldız"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-},
-{
-"country": "Europe",
-"ch": "EuroLeague TV (streaming)"
-}
-],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/1937268/skweek-loses-broadcasting-rights-france-euroleague/amp/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/",
-"https://www.sporekrani.com/home/match/495664/2026/11/17/turk-telekom-iberostar-tenerife-eurocup-hangi-kanalda",
-"https://www.sporx.com/tvdebugun/"
+"https://www.euroleaguebasketball.net/euroleague/eltv-help-center",
+"https://www.eurohoops.net/en/euroleague/2008894/euroleague-tv-expands-offering-with-addition-of-domestic-leagues/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_182",
 "match": "Hapoel Ibi Tel Aviv - Partizan Mozzart Bet Belgrade",
 "kickoff": 1797965100.0,
-"at": 1797923344.8274155,
+"at": 1797923441.2016108,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -651,85 +571,22 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.euroleaguebasketball.net/euroleague/eltv-help-center",
+"https://www.eurohoops.net/en/euroleague/2008894/euroleague-tv-expands-offering-with-addition-of-domestic-leagues/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "E2026_183",
 "match": "Ldlc Asvel Villeurbanne - Fc Barcelona",
 "kickoff": 1797966000.0,
-"at": 1797923344.8274155,
+"at": 1797923441.2016108,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -738,77 +595,17 @@
 "tv": {
 "fr": [
 "beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
 "https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://www.basket-mag.com/euroleague-tv-france-regarder-matchs-2026-2027/",
+"https://www.euroleaguebasketball.net/euroleague/eltv-help-center",
+"https://www.eurohoops.net/en/euroleague/2008894/euroleague-tv-expands-offering-with-addition-of-domestic-leagues/"
 ],
-"comp": true
+"comp": true,
+"stream_ok": true,
+"match": true
 }
 },
 {
@@ -2682,6 +2479,125 @@
 "https://www.nba.com/fr/league-pass-purchase"
 ],
 "comp": true
+}
+},
+{
+"match_id": "usf:ncaa:401874409",
+"match": "Miami (OH) RedHawks - Delaware Blue Hens",
+"kickoff": 1797964200.0,
+"at": 1797923441.2016108,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://udel.edu/udaily/2026/december/delaware-football-puerto-rico-bowl/",
+"https://www.fubo.tv/welcome/matches/EP062700993739"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN"
+},
+{
+"country": "United States",
+"ch": "ESPN Deportes"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401885363",
+"match": "Braga - Académico",
+"kickoff": 1797965100.0,
+"at": 1797923441.2016108,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Braga",
+"out": [
+{
+"pn": "Sikou Niakaté",
+"st": "Absent",
+"share": 0,
+"raison": "blessure au tendon d'Achille",
+"pos": "D",
+"start": 0.0
+},
+{
+"pn": "Gustaf Lagerbielke",
+"st": "Absent",
+"share": 0,
+"raison": "blessure musculaire",
+"pos": "D",
+"start": 0.71
+},
+{
+"pn": "Adrian Barisic",
+"st": "Incertain",
+"share": 0,
+"raison": "blessure",
+"pos": "D",
+"start": 0.5
+}
+],
+"changes": null
+},
+"a": {
+"team": "Académico",
+"out": [
+{
+"pn": "Luis Silva",
+"st": "Absent",
+"share": 0,
+"raison": "suspension (5 cartons jaunes)",
+"pos": "M",
+"start": 0.79
+},
+{
+"pn": "Miguel Brau",
+"st": "Incertain",
+"share": 0,
+"raison": "retour de blessure",
+"pos": "D",
+"start": 0.29
+}
+],
+"changes": null
+}
+},
+"players": {
+"Sikou Niakaté": "Absent",
+"Gustaf Lagerbielke": "Absent",
+"Adrian Barisic": "Incertain",
+"Luis Silva": "Absent",
+"Miguel Brau": "Incertain"
+},
+"notes": [
+"Braga (7e) reçoit Viseu (8e) lors de la 15e journée, les deux équipes étant à égalité de points."
+],
+"sources": [
+"https://www.sportsmole.co.uk/football/braga/preview/braga-vs-viseu-prediction-team-news-lineups_611573.html"
+],
+"tv": {
+"fr": [],
+"sources": [
+"https://sporticos.com/en-gb/match/braga-vs-academico-viseu",
+"https://diadejogo.pt/noticias/sc-braga-academico-de-viseu-a-que-horas-onde-ver-2026-12-22"
+],
+"other": [
+{
+"country": "Portugal",
+"ch": "Sport TV 2"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
