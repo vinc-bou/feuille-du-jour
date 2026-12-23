@@ -1,12 +1,12 @@
 {
 "day": "20261223",
-"made": 1798038587.1344514,
+"made": 1798038615.8245246,
 "rec": [
 {
 "match_id": "E2026_187",
 "match": "Dubai Basketball - Panathinaikos Aktor Athens",
 "kickoff": 1798041600.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -29,7 +29,7 @@
 "match_id": "E2026_188",
 "match": "Zalgiris Kaunas - Valencia Basket",
 "kickoff": 1798048800.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -52,7 +52,7 @@
 "match_id": "E2026_186",
 "match": "Crvena Zvezda Meridianbet Belgrade - Kosner Baskonia Vitoria-Gasteiz",
 "kickoff": 1798052400.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -75,7 +75,7 @@
 "match_id": "fs14:WdTSZNRP",
 "match": "Woodhouse L. - Leung M. L.",
 "kickoff": 1798040400.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -123,7 +123,7 @@
 "match_id": "U2026_167",
 "match": "Siauliai Basketball - Turk Telekom Ankara",
 "kickoff": 1798043400.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -171,7 +171,7 @@
 "match_id": "U2026_164",
 "match": "Riga Zelli - Hapoel Midtown Jerusalem",
 "kickoff": 1798045200.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -219,7 +219,7 @@
 "match_id": "U2026_172",
 "match": "Tofas Bursa - Napoli Basketball",
 "kickoff": 1798045200.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -267,7 +267,7 @@
 "match_id": "U2026_176",
 "match": "Ratiopharm Ulm - Paok Thessaloniki",
 "kickoff": 1798048800.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -401,7 +401,7 @@
 "match_id": "U2026_163",
 "match": "Le Mans Sarthe Basket - Cedevita Olimpija Ljubljana",
 "kickoff": 1798052400.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -450,7 +450,7 @@
 "match_id": "U2026_168",
 "match": "Umana Reyer Venice - Maxima Roma",
 "kickoff": 1798052400.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -498,7 +498,7 @@
 "match_id": "E2026_189",
 "match": "Maccabi Rapyd Tel Aviv - Anadolu Efes Istanbul",
 "kickoff": 1798052700.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -569,7 +569,7 @@
 "match_id": "E2026_190",
 "match": "Armani Olimpia Milan - Paris Basketball",
 "kickoff": 1798054200.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -592,7 +592,7 @@
 "match_id": "U2026_166",
 "match": "London Lions - U-Bt Cluj-Napoca",
 "kickoff": 1798054200.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -640,7 +640,7 @@
 "match_id": "U2026_165",
 "match": "La Laguna Tenerife - Skyliners Frankfurt",
 "kickoff": 1798056000.0,
-"at": 1798038587.1344514,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -688,12 +688,17 @@
 "match_id": "fs14:0tDyDRNk",
 "match": "Searle R. - Crabtree C.",
 "kickoff": 1798056900.0,
-"at": 1798038535.7062185,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"championnat du monde fléchettes PDC 23 décembre 2026 chaîne L'Équipe programme TV"
+]
+},
 "tv": {
 "fr": [
 "La Chaîne L'Équipe"
@@ -731,12 +736,17 @@
 "match_id": "fs14:8payMsOH",
 "match": "van Gerwen M. - Barry K.",
 "kickoff": 1798060500.0,
-"at": 1798038535.7062185,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"championnat du monde fléchettes PDC 23 décembre 2026 chaîne L'Équipe programme TV"
+]
+},
 "tv": {
 "fr": [
 "La Chaîne L'Équipe"
@@ -774,12 +784,17 @@
 "match_id": "fs14:p4PIT6fU",
 "match": "Heta D. - Chisnall D.",
 "kickoff": 1798064100.0,
-"at": 1798038535.7062185,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"championnat du monde fléchettes PDC 23 décembre 2026 chaîne L'Équipe programme TV"
+]
+},
 "tv": {
 "fr": [
 "La Chaîne L'Équipe"
@@ -817,12 +832,17 @@
 "match_id": "401910172",
 "match": "Atlanta Hawks - Detroit Pistons",
 "kickoff": 1798070400.0,
-"at": 1798038535.7062185,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NBA 23 décembre 2026 Hawks Pistons Magic Hornets Wizards Cavaliers où regarder France"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -880,12 +900,17 @@
 "match_id": "401910173",
 "match": "Orlando Magic - Charlotte Hornets",
 "kickoff": 1798070400.0,
-"at": 1798038535.7062185,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NBA 23 décembre 2026 Hawks Pistons Magic Hornets Wizards Cavaliers où regarder France"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -943,12 +968,17 @@
 "match_id": "401910174",
 "match": "Washington Wizards - Cleveland Cavaliers",
 "kickoff": 1798070400.0,
-"at": 1798038535.7062185,
+"at": 1798038615.8245246,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NBA 23 décembre 2026 Hawks Pistons Magic Hornets Wizards Cavaliers où regarder France"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -1768,6 +1798,32 @@
 "players": {},
 "notes": [],
 "sources": []
+},
+{
+"match_id": "usf:ncaa:401874413",
+"match": "Air Force Falcons - UTSA Roadrunners",
+"kickoff": 1798065000.0,
+"at": 1798038615.8245246,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://fbschedules.com/college-football-bowl-games-2026-schedule-tv-channels-for-dec-21-24/amp/",
+"https://legionreport.com/armed-forces-bowl/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"comp": false,
+"match": true
+}
 }
 ]
 }
