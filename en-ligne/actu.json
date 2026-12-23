@@ -1,12 +1,12 @@
 {
 "day": "20261223",
-"made": 1798038535.7062185,
+"made": 1798038587.1344514,
 "rec": [
 {
 "match_id": "E2026_187",
 "match": "Dubai Basketball - Panathinaikos Aktor Athens",
 "kickoff": 1798041600.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -29,7 +29,7 @@
 "match_id": "E2026_188",
 "match": "Zalgiris Kaunas - Valencia Basket",
 "kickoff": 1798048800.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -52,7 +52,7 @@
 "match_id": "E2026_186",
 "match": "Crvena Zvezda Meridianbet Belgrade - Kosner Baskonia Vitoria-Gasteiz",
 "kickoff": 1798052400.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -75,7 +75,7 @@
 "match_id": "fs14:WdTSZNRP",
 "match": "Woodhouse L. - Leung M. L.",
 "kickoff": 1798040400.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -123,7 +123,7 @@
 "match_id": "U2026_167",
 "match": "Siauliai Basketball - Turk Telekom Ankara",
 "kickoff": 1798043400.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -171,7 +171,7 @@
 "match_id": "U2026_164",
 "match": "Riga Zelli - Hapoel Midtown Jerusalem",
 "kickoff": 1798045200.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -219,7 +219,7 @@
 "match_id": "U2026_172",
 "match": "Tofas Bursa - Napoli Basketball",
 "kickoff": 1798045200.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -267,7 +267,7 @@
 "match_id": "U2026_176",
 "match": "Ratiopharm Ulm - Paok Thessaloniki",
 "kickoff": 1798048800.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -401,12 +401,18 @@
 "match_id": "U2026_163",
 "match": "Le Mans Sarthe Basket - Cedevita Olimpija Ljubljana",
 "kickoff": 1798052400.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"Le Mans Cedevita Olimpija EuroCup 23 décembre où regarder",
+"EuroLeague TV France regarder Euroligue EuroCup streaming officiel abonnement"
+]
+},
 "tv": {
 "fr": [
 "EuroLeague TV (streaming)"
@@ -444,12 +450,17 @@
 "match_id": "U2026_168",
 "match": "Umana Reyer Venice - Maxima Roma",
 "kickoff": 1798052400.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"EuroLeague TV France regarder Euroligue EuroCup streaming officiel abonnement"
+]
+},
 "tv": {
 "fr": [
 "EuroLeague TV (streaming)"
@@ -487,7 +498,7 @@
 "match_id": "E2026_189",
 "match": "Maccabi Rapyd Tel Aviv - Anadolu Efes Istanbul",
 "kickoff": 1798052700.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -495,90 +506,32 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://sports.justwatch.com/fr/basket/euroligue",
+"https://www.basket-mag.com/euroleague-tv-france-regarder-matchs-2026-2027/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "fs14:4CrZ8FL5",
 "match": "Nijman W. - Hopp M.",
 "kickoff": 1798053300.0,
-"at": 1798038535.7062185,
+"at": 1798038578.1206498,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"Woodhouse Leung PDC World Championship 23 December where to watch"
+]
+},
 "tv": {
 "fr": [
 "La Chaîne L'Équipe"
@@ -616,7 +569,7 @@
 "match_id": "E2026_190",
 "match": "Armani Olimpia Milan - Paris Basketball",
 "kickoff": 1798054200.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -624,90 +577,32 @@
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"EuroLeague TV (streaming)",
-"beIN Sports 3",
-"beIN Sports 1"
-],
-"other": [
-{
-"country": "Spain",
-"ch": "Movistar Plus+"
-},
-{
-"country": "Turkey",
-"ch": "S Sport 2"
-},
-{
-"country": "Turkey",
-"ch": "S Sport Plus"
-},
-{
-"country": "Israel",
-"ch": "Sport 5"
-},
-{
-"country": "Lithuania",
-"ch": "Go3 (GoŽalgiris)"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport Basket"
-},
-{
-"country": "Spain",
-"ch": "M+ Baloncesto 2"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 2"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport"
-},
-{
-"country": "Germany",
-"ch": "MagentaSport (streaming)"
-},
-{
-"country": "Serbia",
-"ch": "Arena Sport Premium 1"
-},
-{
-"country": "Turkey",
-"ch": "S Sport"
-},
-{
-"country": "Italy",
-"ch": "Sky Italia"
-},
-{
-"country": "Italy",
-"ch": "Sky Sport"
-}
+"EuroLeague TV (streaming)"
 ],
 "sources": [
-"https://www.eurohoops.net/en/euroleague/2004140/bein-sports-to-broadcast-euroleague-in-france/",
-"https://parisbasketball.com/en/2026/09/paris-basketball-is-coming-to-bein-sports/",
-"https://www.sportcal.com/media/euroleague-strips-skweek-of-french-rights-as-monaco-ownership-goes-to-court/",
-"https://www.olympics.com/en/news/euroleague-2026-27-preview-how-to-watch-live-schedule-stars",
-"https://www.gasteizhoy.com/la-euroliga-se-vera-por-movistar/",
-"https://www.sportcal.com/media/euroleague-returns-to-bein-in-france-after-skweek-termination/"
+"https://sports.justwatch.com/fr/basket/euroligue",
+"https://www.basket-mag.com/euroleague-tv-france-regarder-matchs-2026-2027/"
 ],
-"comp": true
+"comp": false,
+"stream_ok": true,
+"match": true
 }
 },
 {
 "match_id": "U2026_166",
 "match": "London Lions - U-Bt Cluj-Napoca",
 "kickoff": 1798054200.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"EuroLeague TV France regarder Euroligue EuroCup streaming officiel abonnement"
+]
+},
 "tv": {
 "fr": [
 "EuroLeague TV (streaming)"
@@ -745,12 +640,17 @@
 "match_id": "U2026_165",
 "match": "La Laguna Tenerife - Skyliners Frankfurt",
 "kickoff": 1798056000.0,
-"at": 1798038535.7062185,
+"at": 1798038587.1344514,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"EuroLeague TV France regarder Euroligue EuroCup streaming officiel abonnement"
+]
+},
 "tv": {
 "fr": [
 "EuroLeague TV (streaming)"
@@ -1857,6 +1757,17 @@
 ],
 "comp": true
 }
+},
+{
+"match_id": "usf:ncaa:401874412",
+"match": "Jacksonville State Gamecocks - Louisiana Ragin' Cajuns",
+"kickoff": 1798052400.0,
+"at": 1798038578.1206498,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": []
 }
 ]
 }
