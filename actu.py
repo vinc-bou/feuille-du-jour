@@ -114,7 +114,7 @@ def liste():
     for m in t:
         m['deja_etudie'] = m['match_id'] in deja
         rr = recs.get(m['match_id']) or {}
-        m['verifie_pour_ce_match'] = bool((rr.get('tv') or {}).get('match') or rr.get('introuvable'))  # false = À CHERCHER pour CE match précis
+        m['verifie_pour_ce_match'] = bool((rr.get('tv') or {}).get('match') or rr.get('introuvable') or rr.get('tente'))  # false = À CHERCHER pour CE match précis
         e = dr.get(m.get('competition'))
         m['habituel_competition'] = ({'france': e.get('fr', []), 'etranger': [o['ch'] + ' (' + o['country'] + ')' for o in e.get('other', [])]}
                                      if e and droit_valide(dr, m.get('competition')) else None)  # simple indice : à CONFIRMER pour le match
@@ -270,13 +270,17 @@ def ecrire(path):
         qs = [clean_str(q, 120) for q in (intr.get('recherches') or [])[:12] if clean_str(q, 120)]
         if not r.get('tv', {}).get('match') and len(qs) >= 5:
             r['introuvable'] = {'recherches': qs}  # vraiment rien après au moins 5 recherches différentes (listées)
+        elif not r.get('tv', {}).get('match') and qs:
+            r['tente'] = {'recherches': qs}  # cherché moins de 5 fois (seulement les recherches vraiment faites) : passé pour ce passage
         if 'tv' not in r and rec.get(mid, {}).get('tv'):
             r['tv'] = rec[mid]['tv']
         if not r.get('introuvable') and rec.get(mid, {}).get('introuvable') and not r.get('tv', {}).get('match'):
             r['introuvable'] = rec[mid]['introuvable']
+        if not r.get('introuvable') and not r.get('tente') and rec.get(mid, {}).get('tente') and not r.get('tv', {}).get('match'):
+            r['tente'] = rec[mid]['tente']
         # 2e passage (16 h) : ce qui a été trouvé le matin (absents, buteurs, infos…) est gardé si la nouvelle recherche revient vide
         for k, v in (rec.get(mid) or {}).items():
-            if k not in ('tv', 'introuvable') and (k not in r or r[k] in (None, '', [], {})):
+            if k not in ('tv', 'introuvable', 'tente') and (k not in r or r[k] in (None, '', [], {})):
                 r[k] = v
         rec[mid] = r
         n += 1
@@ -340,7 +344,7 @@ def controle():
         return
     o = load(OUT, {})
     recs = {r['match_id']: r for r in o.get('rec', [])} if o.get('day') == d['W']['key'] else {}
-    manque = [m for m in targets(d) if not ((recs.get(m['match_id']) or {}).get('tv', {}).get('match') or (recs.get(m['match_id']) or {}).get('introuvable'))]
+    manque = [m for m in targets(d) if not ((recs.get(m['match_id']) or {}).get('tv', {}).get('match') or (recs.get(m['match_id']) or {}).get('introuvable') or (recs.get(m['match_id']) or {}).get('tente'))]
     for m in manque:
         print(f"A FAIRE : {m['match_id']} | {m['match']} | {m['competition']} | {m['coup_envoi_paris']}")
     print(f'{len(manque)} match(s) sans verification propre sur {len(targets(d))}.')
