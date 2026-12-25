@@ -235,56 +235,27 @@
 "NBA": {
 "fr": [
 "beIN Sports",
-"Prime Video",
-"NBA League Pass (streaming)",
-"beIN Sports 1",
-"NBA League Pass (streaming, via Prime Video Channels)"
+"NBA League Pass (streaming)"
 ],
 "other": [
 {
-"country": "International",
-"ch": "NBA League Pass (streaming)"
-},
-{
-"country": "Canada",
-"ch": "TSN"
+"country": "United States",
+"ch": "ABC"
 },
 {
 "country": "United States",
-"ch": "NBC Sports Philadelphia"
-},
-{
-"country": "United States",
-"ch": "DAZN"
-},
-{
-"country": "United States",
-"ch": "YES"
-},
-{
-"country": "United States",
-"ch": "CHSN"
-},
-{
-"country": "United States",
-"ch": "NBA TV"
-},
-{
-"country": "United States",
-"ch": "Altitude Sports"
+"ch": "ESPN"
 }
 ],
 "none": false,
 "sources": [
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/333493-nba-on-prime-video-how-to-follow-the-2026-2027-season-in-france",
-"https://www.cbnews.fr/node/102891",
-"https://sports.justwatch.com/fr/basket/nba",
-"https://www.sportbuzzbusiness.fr/nba-2026-2027-sur-quelles-chaines-et-plateformes-de-streaming-regarder-les-matchs-en-france.html",
-"https://www.nba.com/news/comment-regarder-le-nba-league-pass-en-france",
-"https://www.nba.com/fr/league-pass-purchase"
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
 ],
-"at": 1794250612.5209067,
-"stream_at": 1797923552.1569805
+"at": 1798182536.8512049,
+"stream_at": 1798182536.8512049
 },
 "Portugal · Segunda Liga": {
 "fr": [],

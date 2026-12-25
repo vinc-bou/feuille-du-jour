@@ -1,87 +1,260 @@
 {
-"day": "20261224",
-"made": 1798096135.255081,
+"day": "20261225",
+"made": 1798182536.8512049,
 "rec": [
 {
-"match_id": "usf:ncaa:401874415",
-"match": "Tulane Green Wave - Wyoming Cowboys",
-"kickoff": 1798140600.0,
-"at": 1798096135.255081,
+"match_id": "401909097",
+"match": "New York Knicks - San Antonio Spurs",
+"kickoff": 1798218000.0,
+"at": 1798182536.8512049,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://fbschedules.com/college-football-bowl-games-2026-schedule-tv-channels-for-dec-21-24/amp/",
-"https://thesportscast.net/2026/12/08/2026-new-mexico-bowl-date-time-location-tv/"
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
 ],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true,
 "other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
 {
 "country": "United States",
 "ch": "ESPN"
 }
 ],
-"comp": false,
+"stream_ok": true,
 "match": true
 }
 },
 {
-"match_id": "usf:ncaa:401874416",
-"match": "UNLV Rebels - San Diego State Aztecs",
-"kickoff": 1798156800.0,
-"at": 1798096135.255081,
+"match_id": "401909098",
+"match": "Boston Celtics - Miami Heat",
+"kickoff": 1798227000.0,
+"at": 1798182536.8512049,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://fbschedules.com/college-football-bowl-games-2026-schedule-tv-channels-for-dec-21-24/amp/",
-"https://sportsbrackets.net/2026/12/09/hawaii-bowl-2026-san-diego-state-vs-unlv/"
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
 ],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true,
 "other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
 {
 "country": "United States",
 "ch": "ESPN"
 }
 ],
-"comp": false,
+"stream_ok": true,
 "match": true
 }
 },
 {
-"match_id": "usf:nfl:401873140",
-"match": "Philadelphia Eagles - Houston Texans",
-"kickoff": 1798161300.0,
-"at": 1798096135.255081,
+"match_id": "401909099",
+"match": "Los Angeles Lakers - Philadelphia 76ers",
+"kickoff": 1798236000.0,
+"at": 1798182536.8512049,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
-"sources": [
-"https://www.nbcsportsphiladelphia.com/nfl/nfl-christmas-schedule-watch-games-2026-rams-bears-eagles/774700/",
-"https://www.directv.com/insider/nfl-christmas-games/"
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
 ],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true,
 "other": [
 {
 "country": "United States",
-"ch": "Prime Video"
+"ch": "ABC"
 },
 {
 "country": "United States",
-"ch": "Prime Video (streaming)"
+"ch": "ESPN"
 }
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401909100",
+"match": "Minnesota Timberwolves - Oklahoma City Thunder",
+"kickoff": 1798246800.0,
+"at": 1798182536.8512049,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true,
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "401909101",
+"match": "Golden State Warriors - Denver Nuggets",
+"kickoff": 1798255800.0,
+"at": 1798182536.8512049,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true,
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873141",
+"match": "Chicago Bears - Green Bay Packers",
+"kickoff": 1798221600.0,
+"at": 1798182536.8512049,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Netflix",
+"Netflix (streaming)"
+],
+"sources": [
+"https://www.tv-direct.fr/actualites/nfl-noel-2026-netflix-matchs-horaires-direct/",
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/358872-packers-vs-bears-the-nfl-christmas-game-on-netflix",
+"https://x.com/NFLFrance/status/2135472979983126861"
 ],
 "comp": false,
 "stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873142",
+"match": "Denver Broncos - Buffalo Bills",
+"kickoff": 1798234200.0,
+"at": 1798182536.8512049,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Netflix",
+"Netflix (streaming)"
+],
+"sources": [
+"https://www.tv-direct.fr/actualites/nfl-noel-2026-netflix-matchs-horaires-direct/",
+"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/358872-packers-vs-bears-the-nfl-christmas-game-on-netflix",
+"https://x.com/NFLFrance/status/2135472979983126861"
+],
+"comp": false,
+"stream_ok": true,
+"match": true
+}
+},
+{
+"match_id": "usf:nfl:401873143",
+"match": "Seattle Seahawks - Los Angeles Rams",
+"kickoff": 1798247700.0,
+"at": 1798182536.8512049,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://www.tv-direct.fr/actualites/nfl-noel-2026-netflix-matchs-horaires-direct/",
+"https://deadline.com/2026/12/nfl-christmas-games-tv-schedule-1237257019/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+}
+],
+"comp": false,
 "match": true
 }
 }
