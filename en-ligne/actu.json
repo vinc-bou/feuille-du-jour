@@ -1,6 +1,6 @@
 {
 "day": "20261226",
-"made": 1798269043.7988136,
+"made": 1798269084.3073182,
 "rec": [
 {
 "match_id": "401878737",
@@ -857,12 +857,30 @@
 "match_id": "401878902",
 "match": "OH Leuven - Westerlo",
 "kickoff": 1798305300.0,
-"at": 1798268942.5628846,
+"at": 1798269084.3073182,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "OH Leuven",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Westerlo",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Jupiler Pro League speeldag 16 26 december 2026 Standard Union OH Leuven Westerlo La Louvière Waasland live DAZN Play Sp"
+]
+},
 "tv": {
 "fr": [
 "DAZN"
@@ -908,12 +926,17 @@
 "match_id": "401910187",
 "match": "Washington Wizards - Portland Trail Blazers",
 "kickoff": 1798308000.0,
-"at": 1798268942.5628846,
+"at": 1798269084.3073182,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"Washington Wizards Portland Trail Blazers December 26 2026 TV channel League Pass"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -942,12 +965,30 @@
 "match_id": "401878899",
 "match": "La Louvière - Waasland-Beveren",
 "kickoff": 1798314300.0,
-"at": 1798268942.5628846,
+"at": 1798269084.3073182,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "La Louvière",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Waasland-Beveren",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Jupiler Pro League speeldag 16 26 december 2026 Standard Union OH Leuven Westerlo La Louvière Waasland live DAZN Play Sp"
+]
+},
 "tv": {
 "fr": [
 "DAZN"
@@ -993,12 +1034,30 @@
 "match_id": "401878898",
 "match": "Standard Liege - Union SG",
 "kickoff": 1798314300.0,
-"at": 1798268942.5628846,
+"at": 1798269084.3073182,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Standard Liege",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Union SG",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Jupiler Pro League speeldag 16 26 december 2026 Standard Union OH Leuven Westerlo La Louvière Waasland live DAZN Play Sp"
+]
+},
 "tv": {
 "fr": [
 "DAZN"
@@ -2759,6 +2818,127 @@
 {
 "country": "United States",
 "ch": "ABC"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878733",
+"match": "Hull - Liverpool",
+"kickoff": 1798306200.0,
+"at": 1798269084.3073182,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Hull",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Liverpool",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878732",
+"match": "Newcastle - Man City",
+"kickoff": 1798315200.0,
+"at": 1798269084.3073182,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Newcastle",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Man City",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+"
+],
+"sources": [
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878298",
+"match": "Kilmarnock - Rangers",
+"kickoff": 1798307100.0,
+"at": 1798269084.3073182,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Kilmarnock",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Rangers",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Kilmarnock Rangers 26 December 2026 Premier Sports TV channel live stream",
+"Scottish Premiership 26 December 2026 TV channel Sky Sports Premier Sports Dundee St Mirren Falkirk Dundee United St Joh"
+]
+}
+},
+{
+"match_id": "usf:ncaa:401874418",
+"match": "Pittsburgh Panthers - James Madison Dukes",
+"kickoff": 1798311600.0,
+"at": 1798269084.3073182,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://espnpressroom.com/press-release/espns-extensive-college-football-postseason-presentation-continues-with-2026-27-bowl-season/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN"
 }
 ],
 "comp": false,
