@@ -1,6 +1,6 @@
 {
 "day": "20261226",
-"made": 1798269141.9925225,
+"made": 1798269163.8726895,
 "rec": [
 {
 "match_id": "401878737",
@@ -2156,12 +2156,17 @@
 "match_id": "401910193",
 "match": "Dallas Mavericks - Phoenix Suns",
 "kickoff": 1798333200.0,
-"at": 1798268942.5628846,
+"at": 1798269163.8726895,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"Mavericks Suns Clippers Grizzlies December 26 2026 NBA TV channel"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -2190,45 +2195,42 @@
 "match_id": "usf:nfl:401873147",
 "match": "Minnesota Vikings - Washington Commanders",
 "kickoff": 1798333200.0,
-"at": 1798268942.5628846,
+"at": 1798269163.8726895,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NFL Game Pass (DAZN)"
+"fr": [],
+"sources": [
+"https://www.vikings.com/news/how-to-watch-listen-to-stream-commanders-week-16-2026"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "FOX"
-},
-{
-"country": "United States",
-"ch": "CBS"
+"ch": "NFL Network"
 }
 ],
-"sources": [
-"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
-"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
-"https://www.tv-direct.fr/sport-en-direct/nfl/",
-"https://www.dazn.com/fr-BE/l/nfl-game-pass"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "2026020605",
 "match": "Capitals - Blue Jackets",
 "kickoff": 1798333200.0,
-"at": 1798268942.5628846,
+"at": 1798269163.8726895,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -2337,12 +2339,17 @@
 "match_id": "2026020611",
 "match": "Sharks - Golden Knights",
 "kickoff": 1798340400.0,
-"at": 1798268942.5628846,
+"at": 1798269163.8726895,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -2451,12 +2458,17 @@
 "match_id": "2026020609",
 "match": "Flames - Canucks",
 "kickoff": 1798340400.0,
-"at": 1798268942.5628846,
+"at": 1798269163.8726895,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -2565,12 +2577,17 @@
 "match_id": "2026020610",
 "match": "Kings - Mammoth",
 "kickoff": 1798340400.0,
-"at": 1798268942.5628846,
+"at": 1798269163.8726895,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -2679,12 +2696,17 @@
 "match_id": "401910194",
 "match": "LA Clippers - Memphis Grizzlies",
 "kickoff": 1798342200.0,
-"at": 1798268942.5628846,
+"at": 1798269163.8726895,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"Mavericks Suns Clippers Grizzlies December 26 2026 NBA TV channel"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -2713,12 +2735,28 @@
 "match_id": "401913215",
 "match": "Melbourne C - Sydney FC",
 "kickoff": 1798344900.0,
-"at": 1798268942.5628846,
+"at": 1798269163.8726895,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Melbourne C",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sydney FC",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"Melbourne City Sydney FC A-League Women 27 December 2026 broadcast Paramount+ Network 10 where to watch"
+]
+},
 "tv": {
 "fr": [],
 "other": [
