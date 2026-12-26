@@ -1,6 +1,6 @@
 {
 "day": "20261226",
-"made": 1798268942.5628846,
+"made": 1798269002.3524756,
 "rec": [
 {
 "match_id": "401878737",
@@ -326,12 +326,29 @@
 "match_id": "401878903",
 "match": "KV Kortrijk - Cercle Brugge",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269002.3524756,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "KV Kortrijk",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Cercle Brugge",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)"
+]
+},
 "tv": {
 "fr": [
 "DAZN"
@@ -377,41 +394,63 @@
 "match_id": "401880076",
 "match": "Blackburn - Birmingham",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269002.3524756,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Blackburn",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Birmingham",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [],
-"other": [
-{
-"country": "United States",
-"ch": "Paramount+ (streaming)"
-}
+"fr": [
+"beIN Sports MAX 4"
 ],
 "sources": [
-"https://www.livesoccertv.com/competitions/england/championship/",
-"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
-"https://www.livesoccertv.com/schedules/2026-12-19/",
-"https://sports.justwatch.com/us/soccer/efl-championship",
-"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
-"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+"https://www.matchaujourdhui.fr/",
+"https://www.tv-sports.fr/"
 ],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401880074",
 "match": "Cardiff - Millwall",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269002.3524756,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Cardiff",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Millwall",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Cardiff City Millwall Charlton Southampton 26 December 2026 Championship Sky Sports TV schedule"
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -435,12 +474,30 @@
 "match_id": "401880073",
 "match": "Charlton - Southampton",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269002.3524756,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Charlton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Southampton",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Cardiff City Millwall Charlton Southampton 26 December 2026 Championship Sky Sports TV schedule"
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -2431,6 +2488,123 @@
 "https://au.variety.com/?p=36865"
 ],
 "comp": true
+}
+},
+{
+"match_id": "401878302",
+"match": "Celtic - Motherwell",
+"kickoff": 1798297200.0,
+"at": 1798269002.3524756,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Celtic",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Motherwell",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Celtic Motherwell 26 December 2026 TV channel live stream Premiership Sky Sports",
+"Scottish Premiership 26 December 2026 TV channel Sky Sports Premier Sports Dundee St Mirren Falkirk Dundee United St Joh"
+]
+}
+},
+{
+"match_id": "401878301",
+"match": "Dundee - St Mirren",
+"kickoff": 1798297200.0,
+"at": 1798269002.3524756,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Dundee",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "St Mirren",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Scottish Premiership 26 December 2026 TV channel Sky Sports Premier Sports Dundee St Mirren Falkirk Dundee United St Joh"
+]
+}
+},
+{
+"match_id": "401878300",
+"match": "Falkirk - Dundee Utd",
+"kickoff": 1798297200.0,
+"at": 1798269002.3524756,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Falkirk",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Dundee Utd",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Scottish Premiership 26 December 2026 TV channel Sky Sports Premier Sports Dundee St Mirren Falkirk Dundee United St Joh"
+]
+}
+},
+{
+"match_id": "401878297",
+"match": "St Johnstone - Aberdeen",
+"kickoff": 1798297200.0,
+"at": 1798269002.3524756,
+"src": "actu",
+"sides": {
+"h": {
+"team": "St Johnstone",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Aberdeen",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"Scottish Premiership 26 December 2026 TV channel Sky Sports Premier Sports Dundee St Mirren Falkirk Dundee United St Joh"
+]
 }
 }
 ]
