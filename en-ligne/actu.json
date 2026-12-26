@@ -1,217 +1,332 @@
 {
-"day": "20261225",
-"made": 1798182536.8512049,
+"day": "20261226",
+"made": 1798268942.5628846,
 "rec": [
 {
-"match_id": "401909097",
-"match": "New York Knicks - San Antonio Spurs",
-"kickoff": 1798218000.0,
-"at": 1798182536.8512049,
+"match_id": "401878737",
+"match": "Aston Villa - Leeds",
+"kickoff": 1798288200.0,
+"at": 1798268942.5628846,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Aston Villa",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Leeds",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
 "fr": [
-"beIN Sports",
-"NBA League Pass (streaming)"
+"Canal+"
 ],
 "sources": [
-"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
-"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
-"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
-"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
-],
-"comp": true,
-"other": [
-{
-"country": "United States",
-"ch": "ABC"
-},
-{
-"country": "United States",
-"ch": "ESPN"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909098",
-"match": "Boston Celtics - Miami Heat",
-"kickoff": 1798227000.0,
-"at": 1798182536.8512049,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
-"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
-"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
-"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
-],
-"comp": true,
-"other": [
-{
-"country": "United States",
-"ch": "ABC"
-},
-{
-"country": "United States",
-"ch": "ESPN"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909099",
-"match": "Los Angeles Lakers - Philadelphia 76ers",
-"kickoff": 1798236000.0,
-"at": 1798182536.8512049,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
-"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
-"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
-"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
-],
-"comp": true,
-"other": [
-{
-"country": "United States",
-"ch": "ABC"
-},
-{
-"country": "United States",
-"ch": "ESPN"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909100",
-"match": "Minnesota Timberwolves - Oklahoma City Thunder",
-"kickoff": 1798246800.0,
-"at": 1798182536.8512049,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
-"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
-"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
-"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
-],
-"comp": true,
-"other": [
-{
-"country": "United States",
-"ch": "ABC"
-},
-{
-"country": "United States",
-"ch": "ESPN"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "401909101",
-"match": "Golden State Warriors - Denver Nuggets",
-"kickoff": 1798255800.0,
-"at": 1798182536.8512049,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"beIN Sports",
-"NBA League Pass (streaming)"
-],
-"sources": [
-"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
-"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
-"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
-"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
-],
-"comp": true,
-"other": [
-{
-"country": "United States",
-"ch": "ABC"
-},
-{
-"country": "United States",
-"ch": "ESPN"
-}
-],
-"stream_ok": true,
-"match": true
-}
-},
-{
-"match_id": "usf:nfl:401873141",
-"match": "Chicago Bears - Green Bay Packers",
-"kickoff": 1798221600.0,
-"at": 1798182536.8512049,
-"src": "actu",
-"sides": {},
-"players": {},
-"notes": [],
-"sources": [],
-"tv": {
-"fr": [
-"Netflix",
-"Netflix (streaming)"
-],
-"sources": [
-"https://www.tv-direct.fr/actualites/nfl-noel-2026-netflix-matchs-horaires-direct/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/358872-packers-vs-bears-the-nfl-christmas-game-on-netflix",
-"https://x.com/NFLFrance/status/2135472979983126861"
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/",
+"https://www.tv-sports.fr/"
 ],
 "comp": false,
-"stream_ok": true,
 "match": true
 }
 },
 {
-"match_id": "usf:nfl:401873142",
-"match": "Denver Broncos - Buffalo Bills",
-"kickoff": 1798234200.0,
-"at": 1798182536.8512049,
+"match_id": "401879197",
+"match": "Everton - Sunderland",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Everton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Sunderland",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Sport 360"
+],
+"sources": [
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/",
+"https://www.tv-sports.fr/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878731",
+"match": "Spurs - Bournemouth",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Spurs",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bournemouth",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Foot"
+],
+"sources": [
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/",
+"https://www.tv-sports.fr/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879196",
+"match": "Ipswich - Brentford",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Ipswich",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Brentford",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live 4"
+],
+"sources": [
+"https://www.matchaujourdhui.fr/",
+"https://www.tv-sports.fr/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401878734",
+"match": "Fulham - Brighton",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Fulham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Brighton",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"Canal+ Live"
+],
+"sources": [
+"https://www.matchaujourdhui.fr/",
+"https://www.programmetv-foot.fr/",
+"https://www.tv-sports.fr/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401879681",
+"match": "Sheffield Utd - Boro",
+"kickoff": 1798288200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Sheffield Utd",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Boro",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports MAX 4"
+],
+"sources": [
+"https://www.matchaujourdhui.fr/",
+"https://www.tv-sports.fr/"
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "401880075",
+"match": "Bolton - Burnley",
+"kickoff": 1798288200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Bolton",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Burnley",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"guide TV foot samedi 26 décembre 2026 (tv-sports.fr)",
+"Bolton Wanderers Burnley 26 December 2026 how to watch Sky Sports iFollow"
+]
+},
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401878906",
+"match": "Club Brugge - Royal Charleroi",
+"kickoff": 1798288200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {
+"h": {
+"team": "Club Brugge",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Royal Charleroi",
+"out": [],
+"changes": null
+}
+},
+"players": {},
+"notes": [],
+"sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"guide TV foot samedi 26 décembre 2026 (tv-sports.fr)",
+"Club Brugge Charleroi 26 december 2026 waar kijken DAZN"
+]
+},
+"tv": {
+"fr": [
+"DAZN"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"comp": true
+}
+},
+{
+"match_id": "401878903",
+"match": "KV Kortrijk - Cercle Brugge",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -219,24 +334,50 @@
 "sources": [],
 "tv": {
 "fr": [
-"Netflix",
-"Netflix (streaming)"
+"DAZN"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
 ],
 "sources": [
-"https://www.tv-direct.fr/actualites/nfl-noel-2026-netflix-matchs-horaires-direct/",
-"https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/358872-packers-vs-bears-the-nfl-christmas-game-on-netflix",
-"https://x.com/NFLFrance/status/2135472979983126861"
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
 ],
-"comp": false,
-"stream_ok": true,
-"match": true
+"comp": true
 }
 },
 {
-"match_id": "usf:nfl:401873143",
-"match": "Seattle Seahawks - Los Angeles Rams",
-"kickoff": 1798247700.0,
-"at": 1798182536.8512049,
+"match_id": "401880076",
+"match": "Blackburn - Birmingham",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
 "src": "actu",
 "sides": {},
 "players": {},
@@ -244,18 +385,2052 @@
 "sources": [],
 "tv": {
 "fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
 "sources": [
-"https://www.tv-direct.fr/actualites/nfl-noel-2026-netflix-matchs-horaires-direct/",
-"https://deadline.com/2026/12/nfl-christmas-games-tv-schedule-1237257019/"
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880074",
+"match": "Cardiff - Millwall",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880073",
+"match": "Charlton - Southampton",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880072",
+"match": "Lincoln City - West Brom",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880071",
+"match": "Portsmouth - Watford",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880070",
+"match": "Preston - Derby",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401880069",
+"match": "QPR - Bristol City",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401879680",
+"match": "Stoke - Wrexham",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401879679",
+"match": "West Ham - Norwich City",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401879678",
+"match": "Wolves - Swansea",
+"kickoff": 1798297200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "United States",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://www.livesoccertv.com/competitions/england/championship/",
+"https://www.paramountplus.com/sneak-peak/how-to-watch-efl-championship/",
+"https://www.livesoccertv.com/schedules/2026-12-19/",
+"https://sports.justwatch.com/us/soccer/efl-championship",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-middlesbrough-v-portsmouth/blt6fe15ecfd82be7a6",
+"https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-norwich-city-v-wolverhampton-wanderers/blt2f9ce07470818523"
+],
+"comp": true
+}
+},
+{
+"match_id": "401878902",
+"match": "OH Leuven - Westerlo",
+"kickoff": 1798305300.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910187",
+"match": "Washington Wizards - Portland Trail Blazers",
+"kickoff": 1798308000.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401878899",
+"match": "La Louvière - Waasland-Beveren",
+"kickoff": 1798314300.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"comp": true
+}
+},
+{
+"match_id": "401878898",
+"match": "Standard Liege - Union SG",
+"kickoff": 1798314300.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"DAZN"
+],
+"other": [
+{
+"country": "Belgium",
+"ch": "DAZN Pro League 1"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Belgium"
+},
+{
+"country": "Belgium",
+"ch": "Proximus Pickx"
+},
+{
+"country": "Belgium",
+"ch": "DAZN (streaming)"
+},
+{
+"country": "Belgium",
+"ch": "DAZN Pro League"
+},
+{
+"country": "Belgium",
+"ch": "DAZN"
+}
+],
+"sources": [
+"https://www.echosdunet.net/tv/sport/football",
+"https://www.ariase.com/streaming/actualite/coup-de-tonnerre-dans-le-streaming-foot-dazn-rafle-les-droits-de-laliga-jusqu-en-2029",
+"https://www.livesoccertv.com/schedules/2026-11-22/",
+"https://sporza.be/nl/2026/07/30/waar-kan-ik-dit-seizoen-terecht-en-wat-kost-het-mij-jouw-gids-om-het-belgische-voetbal-te-bekijken~1785396875888/",
+"https://www.lalibre.be/economie/entreprises-startup/2026/07/29/apres-des-mois-de-guerre-dazn-et-la-pro-league-ont-conclu-un-accord-de-diffusion-pour-le-football-belge-jusquen-2030-GATUIUZPBBE3RAH4C6XH",
+"https://www.dazn.com/fr-BE/help/articles/16184063399709"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910188",
+"match": "Atlanta Hawks - Charlotte Hornets",
+"kickoff": 1798317000.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "usf:nfl:401873145",
+"match": "Indianapolis Colts - Cincinnati Bengals",
+"kickoff": 1798320600.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
 ],
 "other": [
 {
 "country": "United States",
 "ch": "FOX"
+},
+{
+"country": "United States",
+"ch": "CBS"
 }
 ],
-"comp": false,
-"match": true
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910189",
+"match": "Utah Jazz - Indiana Pacers",
+"kickoff": 1798322400.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910190",
+"match": "Brooklyn Nets - New Orleans Pelicans",
+"kickoff": 1798326000.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020601",
+"match": "Panthers - Lightning",
+"kickoff": 1798326000.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910191",
+"match": "Orlando Magic - Toronto Raptors",
+"kickoff": 1798329600.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020602",
+"match": "Bruins - Islanders",
+"kickoff": 1798329600.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020606",
+"match": "Hurricanes - Penguins",
+"kickoff": 1798329600.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020604",
+"match": "Canadiens - Maple Leafs",
+"kickoff": 1798329600.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020607",
+"match": "Predators - Red Wings",
+"kickoff": 1798329600.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020603",
+"match": "Sabres - Devils",
+"kickoff": 1798329600.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020608",
+"match": "Wild - Jets",
+"kickoff": 1798329600.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910192",
+"match": "Chicago Bulls - Detroit Pistons",
+"kickoff": 1798333200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910193",
+"match": "Dallas Mavericks - Phoenix Suns",
+"kickoff": 1798333200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "usf:nfl:401873147",
+"match": "Minnesota Vikings - Washington Commanders",
+"kickoff": 1798333200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NFL Game Pass (DAZN)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "FOX"
+},
+{
+"country": "United States",
+"ch": "CBS"
+}
+],
+"sources": [
+"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
+"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
+"https://www.tv-direct.fr/sport-en-direct/nfl/",
+"https://www.dazn.com/fr-BE/l/nfl-game-pass"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020605",
+"match": "Capitals - Blue Jackets",
+"kickoff": 1798333200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020611",
+"match": "Sharks - Golden Knights",
+"kickoff": 1798340400.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020609",
+"match": "Flames - Canucks",
+"kickoff": 1798340400.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "2026020610",
+"match": "Kings - Mammoth",
+"kickoff": 1798340400.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"NHL.TV sur DAZN (streaming)",
+"DAZN (NHL.TV)",
+"DAZN (NHL.TV, streaming)",
+"NHL.TV sur DAZN"
+],
+"other": [
+{
+"country": "United States",
+"ch": "NESN"
+},
+{
+"country": "USA",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "MSG Networks"
+},
+{
+"country": "United States",
+"ch": "Altitude Sports"
+},
+{
+"country": "United States",
+"ch": "NBC Sports California"
+},
+{
+"country": "United States",
+"ch": "NHL Power Play sur ESPN+"
+},
+{
+"country": "United States",
+"ch": "CHSN"
+},
+{
+"country": "United States",
+"ch": "Wild+"
+},
+{
+"country": "United States",
+"ch": "NHL Network"
+},
+{
+"country": "Canada",
+"ch": "TSN4"
+},
+{
+"country": "Canada",
+"ch": "TVAS"
+},
+{
+"country": "Canada",
+"ch": "RDS"
+},
+{
+"country": "Canada",
+"ch": "TSN5"
+},
+{
+"country": "Canada",
+"ch": "SN"
+},
+{
+"country": "Canada",
+"ch": "SN1"
+},
+{
+"country": "United States",
+"ch": "MSG Sports Network"
+},
+{
+"country": "United States",
+"ch": "ESPN+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Disney+ (streaming)"
+},
+{
+"country": "United States",
+"ch": "Hulu (streaming)"
+},
+{
+"country": "Canada",
+"ch": "SN+"
+},
+{
+"country": "United States",
+"ch": "Mammoth+ (streaming)"
+}
+],
+"sources": [
+"https://www.sportsmediawatch.com/tv-schedules/NHL-tv-schedule/boston-bruins/",
+"https://www.nhl.com/bruins/team/broadcast-schedule",
+"https://www.nhl.com/fr/info/how-to-watch-and-stream-nhl-games",
+"https://www.nhl.com/info/where-to-watch-by-country",
+"https://www.tv-direct.fr/sport-direct/hockey-sur-glace/",
+"https://cybernews.com/fr/regarder-en-ligne/comment-regarder-les-playoffs-nhl-gratuitement-2026/"
+],
+"comp": true
+}
+},
+{
+"match_id": "401910194",
+"match": "LA Clippers - Memphis Grizzlies",
+"kickoff": 1798342200.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [
+"beIN Sports",
+"NBA League Pass (streaming)"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+},
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"sources": [
+"https://www.sportsillustrated.fr/basket/nba-christmas-games-2026-programme-horaires-francais-et-diffusion/",
+"https://wesportfr.com/nba-noel-2026-spurs-knicks-heure-chaine/",
+"https://www.espn.com/nba/story/_/id/50869310/nba-christmas-day-2026-schedule-where-watch",
+"https://sports.yahoo.com/nba/articles/watch-nba-games-christmas-day-004500257.html"
+],
+"comp": true
+}
+},
+{
+"match_id": "401913215",
+"match": "Melbourne C - Sydney FC",
+"kickoff": 1798344900.0,
+"at": 1798268942.5628846,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"other": [
+{
+"country": "Australia",
+"ch": "Paramount+ (streaming)"
+}
+],
+"sources": [
+"https://aleagues.com.au/more/watch-on-paramount",
+"https://au.variety.com/?p=36865"
+],
+"comp": true
 }
 }
 ]
