@@ -1,6 +1,6 @@
 {
 "day": "20261226",
-"made": 1798269116.4283051,
+"made": 1798269141.9925225,
 "rec": [
 {
 "match_id": "401878737",
@@ -1403,12 +1403,17 @@
 "match_id": "2026020602",
 "match": "Bruins - Islanders",
 "kickoff": 1798329600.0,
-"at": 1798268942.5628846,
+"at": 1798269141.9925225,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1517,12 +1522,17 @@
 "match_id": "2026020606",
 "match": "Hurricanes - Penguins",
 "kickoff": 1798329600.0,
-"at": 1798268942.5628846,
+"at": 1798269141.9925225,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1631,12 +1641,17 @@
 "match_id": "2026020604",
 "match": "Canadiens - Maple Leafs",
 "kickoff": 1798329600.0,
-"at": 1798268942.5628846,
+"at": 1798269141.9925225,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1745,12 +1760,17 @@
 "match_id": "2026020607",
 "match": "Predators - Red Wings",
 "kickoff": 1798329600.0,
-"at": 1798268942.5628846,
+"at": 1798269141.9925225,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1859,12 +1879,17 @@
 "match_id": "2026020603",
 "match": "Sabres - Devils",
 "kickoff": 1798329600.0,
-"at": 1798268942.5628846,
+"at": 1798269141.9925225,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1973,12 +1998,17 @@
 "match_id": "2026020608",
 "match": "Wild - Jets",
 "kickoff": 1798329600.0,
-"at": 1798268942.5628846,
+"at": 1798269141.9925225,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NHL December 26 2026 TV schedule Bruins Islanders Hurricanes Penguins Canadiens Maple Leafs Predators Red Wings Sabres D"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -2087,12 +2117,17 @@
 "match_id": "401910192",
 "match": "Chicago Bulls - Detroit Pistons",
 "kickoff": 1798333200.0,
-"at": 1798268942.5628846,
+"at": 1798269141.9925225,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"Chicago Bulls Detroit Pistons December 26 2026 TV channel"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -3006,6 +3041,31 @@
 {
 "country": "United States",
 "ch": "ESPN"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:ncaa:401874422",
+"match": "UCF Knights - Minnesota Golden Gophers",
+"kickoff": 1798331400.0,
+"at": 1798269141.9925225,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://espnpressroom.com/press-release/espns-extensive-college-football-postseason-presentation-continues-with-2026-27-bowl-season/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
 }
 ],
 "comp": false,
