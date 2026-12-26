@@ -1,6 +1,6 @@
 {
 "day": "20261226",
-"made": 1798269002.3524756,
+"made": 1798269043.7988136,
 "rec": [
 {
 "match_id": "401878737",
@@ -521,12 +521,31 @@
 "match_id": "401880072",
 "match": "Lincoln City - West Brom",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269043.7988136,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Lincoln City",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "West Brom",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"guide TV foot samedi 26 décembre 2026 (tv-sports.fr)",
+"Championship Boxing Day 2026 Lincoln West Brom Portsmouth Watford Preston Derby QPR Bristol City Stoke Wrexham West Ham "
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -550,12 +569,31 @@
 "match_id": "401880071",
 "match": "Portsmouth - Watford",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269043.7988136,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Portsmouth",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Watford",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"guide TV foot samedi 26 décembre 2026 (tv-sports.fr)",
+"Championship Boxing Day 2026 Lincoln West Brom Portsmouth Watford Preston Derby QPR Bristol City Stoke Wrexham West Ham "
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -579,12 +617,31 @@
 "match_id": "401880070",
 "match": "Preston - Derby",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269043.7988136,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Preston",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Derby",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"guide TV foot samedi 26 décembre 2026 (tv-sports.fr)",
+"Championship Boxing Day 2026 Lincoln West Brom Portsmouth Watford Preston Derby QPR Bristol City Stoke Wrexham West Ham "
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -608,12 +665,31 @@
 "match_id": "401880069",
 "match": "QPR - Bristol City",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269043.7988136,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "QPR",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Bristol City",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"guide TV foot samedi 26 décembre 2026 (tv-sports.fr)",
+"Championship Boxing Day 2026 Lincoln West Brom Portsmouth Watford Preston Derby QPR Bristol City Stoke Wrexham West Ham "
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -637,12 +713,31 @@
 "match_id": "401879680",
 "match": "Stoke - Wrexham",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269043.7988136,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Stoke",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Wrexham",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"guide TV foot samedi 26 décembre 2026 (tv-sports.fr)",
+"Championship Boxing Day 2026 Lincoln West Brom Portsmouth Watford Preston Derby QPR Bristol City Stoke Wrexham West Ham "
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -666,12 +761,31 @@
 "match_id": "401879679",
 "match": "West Ham - Norwich City",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269043.7988136,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "West Ham",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Norwich City",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"guide TV foot samedi 26 décembre 2026 (tv-sports.fr)",
+"Championship Boxing Day 2026 Lincoln West Brom Portsmouth Watford Preston Derby QPR Bristol City Stoke Wrexham West Ham "
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -695,12 +809,31 @@
 "match_id": "401879678",
 "match": "Wolves - Swansea",
 "kickoff": 1798297200.0,
-"at": 1798268942.5628846,
+"at": 1798269043.7988136,
 "src": "actu",
-"sides": {},
+"sides": {
+"h": {
+"team": "Wolves",
+"out": [],
+"changes": null
+},
+"a": {
+"team": "Swansea",
+"out": [],
+"changes": null
+}
+},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"guide TV foot samedi 26 décembre 2026 (matchaujourdhui.fr)",
+"guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
+"guide TV foot samedi 26 décembre 2026 (tv-sports.fr)",
+"Championship Boxing Day 2026 Lincoln West Brom Portsmouth Watford Preston Derby QPR Bristol City Stoke Wrexham West Ham "
+]
+},
 "tv": {
 "fr": [],
 "other": [
@@ -2605,6 +2738,31 @@
 "guide TV foot samedi 26 décembre 2026 (programmetv-foot.fr)",
 "Scottish Premiership 26 December 2026 TV channel Sky Sports Premier Sports Dundee St Mirren Falkirk Dundee United St Joh"
 ]
+}
+},
+{
+"match_id": "usf:ncaa:401874417",
+"match": "Northwestern Wildcats - Virginia Cavaliers",
+"kickoff": 1798304400.0,
+"at": 1798269043.7988136,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://espnpressroom.com/press-release/espns-extensive-college-football-postseason-presentation-continues-with-2026-27-bowl-season/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+}
+],
+"comp": false,
+"match": true
 }
 }
 ]
