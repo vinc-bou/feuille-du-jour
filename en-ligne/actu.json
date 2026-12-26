@@ -1,6 +1,6 @@
 {
 "day": "20261226",
-"made": 1798269084.3073182,
+"made": 1798269116.4283051,
 "rec": [
 {
 "match_id": "401878737",
@@ -1103,12 +1103,17 @@
 "match_id": "401910188",
 "match": "Atlanta Hawks - Charlotte Hornets",
 "kickoff": 1798317000.0,
-"at": 1798268942.5628846,
+"at": 1798269116.4283051,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NBA schedule December 26 2026 national TV Hawks Hornets Jazz Pacers Nets Pelicans Magic Raptors"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -1137,45 +1142,42 @@
 "match_id": "usf:nfl:401873145",
 "match": "Indianapolis Colts - Cincinnati Bengals",
 "kickoff": 1798320600.0,
-"at": 1798268942.5628846,
+"at": 1798269116.4283051,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
 "tv": {
-"fr": [
-"NFL Game Pass (DAZN)"
+"fr": [],
+"sources": [
+"https://colts.com/news/where-to-watch-indianapolis-colts-vs-cincinnati-bengals-regular-nfl-season-week-16-2026"
 ],
 "other": [
 {
 "country": "United States",
-"ch": "FOX"
-},
-{
-"country": "United States",
-"ch": "CBS"
+"ch": "NFL Network"
 }
 ],
-"sources": [
-"https://www.fox13news.com/sports/how-to-watch-nfl-football-week-15-2026",
-"https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/",
-"https://www.tv-direct.fr/sport-en-direct/nfl/",
-"https://www.dazn.com/fr-BE/l/nfl-game-pass"
-],
-"comp": true
+"comp": false,
+"match": true
 }
 },
 {
 "match_id": "401910189",
 "match": "Utah Jazz - Indiana Pacers",
 "kickoff": 1798322400.0,
-"at": 1798268942.5628846,
+"at": 1798269116.4283051,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NBA schedule December 26 2026 national TV Hawks Hornets Jazz Pacers Nets Pelicans Magic Raptors"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -1204,12 +1206,17 @@
 "match_id": "401910190",
 "match": "Brooklyn Nets - New Orleans Pelicans",
 "kickoff": 1798326000.0,
-"at": 1798268942.5628846,
+"at": 1798269116.4283051,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NBA schedule December 26 2026 national TV Hawks Hornets Jazz Pacers Nets Pelicans Magic Raptors"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -1238,12 +1245,17 @@
 "match_id": "2026020601",
 "match": "Panthers - Lightning",
 "kickoff": 1798326000.0,
-"at": 1798268942.5628846,
+"at": 1798269116.4283051,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"Florida Panthers Tampa Bay Lightning December 26 2026 TV channel ESPN TNT"
+]
+},
 "tv": {
 "fr": [
 "NHL.TV sur DAZN (streaming)",
@@ -1352,12 +1364,17 @@
 "match_id": "401910191",
 "match": "Orlando Magic - Toronto Raptors",
 "kickoff": 1798329600.0,
-"at": 1798268942.5628846,
+"at": 1798269116.4283051,
 "src": "actu",
 "sides": {},
 "players": {},
 "notes": [],
 "sources": [],
+"tente": {
+"recherches": [
+"NBA schedule December 26 2026 national TV Hawks Hornets Jazz Pacers Nets Pelicans Magic Raptors"
+]
+},
 "tv": {
 "fr": [
 "beIN Sports",
@@ -2925,6 +2942,56 @@
 "match": "Pittsburgh Panthers - James Madison Dukes",
 "kickoff": 1798311600.0,
 "at": 1798269084.3073182,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://espnpressroom.com/press-release/espns-extensive-college-football-postseason-presentation-continues-with-2026-27-bowl-season/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ESPN"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:ncaa:401874419",
+"match": "North Carolina Tar Heels - Illinois Fighting Illini",
+"kickoff": 1798317000.0,
+"at": 1798269116.4283051,
+"src": "actu",
+"sides": {},
+"players": {},
+"notes": [],
+"sources": [],
+"tv": {
+"fr": [],
+"sources": [
+"https://espnpressroom.com/press-release/espns-extensive-college-football-postseason-presentation-continues-with-2026-27-bowl-season/"
+],
+"other": [
+{
+"country": "United States",
+"ch": "ABC"
+}
+],
+"comp": false,
+"match": true
+}
+},
+{
+"match_id": "usf:ncaa:401874420",
+"match": "Central Michigan Chippewas - Marshall Thundering Herd",
+"kickoff": 1798324200.0,
+"at": 1798269116.4283051,
 "src": "actu",
 "sides": {},
 "players": {},
